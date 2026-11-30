@@ -1,0 +1,2457 @@
+{
+  "summary": {
+    "tiles": 64,
+    "verifiedTmdlTiers": 192,
+    "trianglesPerLevel": [
+      32768,
+      14336,
+      4992
+    ],
+    "foldsOnEachTransition": [
+      50,
+      234
+    ],
+    "adjacentPairs": 112,
+    "sharedSampleComparisons": 1904,
+    "maxOriginalSeamHeightDifferenceMeters": 0.0013427734375,
+    "morphAddedSeamDisplacementMeters": 0,
+    "baseBytes": 745992,
+    "baseSha256": "4041368d8127dddd79569da7be5744acc33b285b5528fdd52c144b7da11af9b4",
+    "morphBytes": 262920,
+    "morphSha256": "72938082243c5f5c99f58e370e66688317fbf1f077a222c20ad086b50088d363"
+  },
+  "tiles": [
+    {
+      "name": "terrain_x00_z00",
+      "object": "826986718c66e4c4",
+      "gridX": 0,
+      "gridZ": 0,
+      "bounds": [
+        [
+          -2048,
+          286.968017578125,
+          -2048
+        ],
+        [
+          -1536,
+          887.6400146484375,
+          -1536
+        ]
+      ],
+      "objSha256": "1861a5d9a88619967438eacad1e9ee4a0b6dbc0cd1878f9b9f1daf0a7cb53365",
+      "tmdlSha256": "233e5eee839a5f4f0729f38e7a5bea0c3d6b1f6ede80b2cd1e67278b76234539",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 142.66544461301518
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 180.09361720035776
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x01_z00",
+      "object": "639ec7ea94500854",
+      "gridX": 1,
+      "gridZ": 0,
+      "bounds": [
+        [
+          -1536,
+          126.42800903320312,
+          -2048
+        ],
+        [
+          -1024,
+          421.1000061035156,
+          -1536
+        ]
+      ],
+      "objSha256": "13076b1fb3cfd4e79f9da8a4f04de000f40d90fc5276dd27acc4790828d30af6",
+      "tmdlSha256": "c5321e4f1b6155a5ad1cae9ee8f683a1519d18a231de2d4a3d805da6c5ac23ae",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 135.55629243606063
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 14,
+          "maxTravelMeters": 261.40021591316355
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x02_z00",
+      "object": "f72a77123fc6d248",
+      "gridX": 2,
+      "gridZ": 0,
+      "bounds": [
+        [
+          -1024,
+          131.85202026367188,
+          -2048
+        ],
+        [
+          -512,
+          504.6000061035156,
+          -1536
+        ]
+      ],
+      "objSha256": "fcce6f04c55ce7602aef38a2c189a102050f8ba190049616630d73476ad03c4e",
+      "tmdlSha256": "f8bde2750865c87b8eb007dc62557829dfe53765e48d2863c781064f626a8b30",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 119.3968102962629
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 3,
+          "maxTravelMeters": 186.9461524127841
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x03_z00",
+      "object": "f6c47bf86d59aa95",
+      "gridX": 3,
+      "gridZ": 0,
+      "bounds": [
+        [
+          -512,
+          240.22500610351562,
+          -2048
+        ],
+        [
+          0,
+          816.2650146484375,
+          -1536
+        ]
+      ],
+      "objSha256": "76e4ba706a1a4659ece44e51e9071c3d2e0e4f9e2b6a44c0b5942941aaeaebc4",
+      "tmdlSha256": "410cace5c6ea4adf164baaf0362bedd6f86463d5a53838f47ab1be56330c9bd0",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 178.1421470354564
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 236.7439173019136
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x04_z00",
+      "object": "db3908ac7b1a8964",
+      "gridX": 4,
+      "gridZ": 0,
+      "bounds": [
+        [
+          0,
+          148.27999877929688,
+          -2048
+        ],
+        [
+          512,
+          524.6400146484375,
+          -1536
+        ]
+      ],
+      "objSha256": "c57ca4109b83a23a8788d26718f7e73cda868f20c4893b3549e6a6296e5fc547",
+      "tmdlSha256": "6f526fd4be26d952b261b75e4bd039de7b6ed4f739ab02ed3f55dd757771f09d",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 104.44461061852594
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 236.36649859276363
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x05_z00",
+      "object": "0a776734509acdd7",
+      "gridX": 5,
+      "gridZ": 0,
+      "bounds": [
+        [
+          512,
+          185.927001953125,
+          -2048
+        ],
+        [
+          1024,
+          764.4409790039062,
+          -1536
+        ]
+      ],
+      "objSha256": "d95d4bad7a21a745a024938d054068228ad6a1c2ee79ae28c6ad15a1055ebdb9",
+      "tmdlSha256": "f8a345da920028112186d6a454ccdb367f87f784dec10a2cbf670c49fc17aa02",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 126.0668041779849
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 242.6834661142608
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x06_z00",
+      "object": "0a501d7b8d691bf5",
+      "gridX": 6,
+      "gridZ": 0,
+      "bounds": [
+        [
+          1024,
+          223.06100463867188,
+          -2048
+        ],
+        [
+          1536,
+          738.9189453125,
+          -1536
+        ]
+      ],
+      "objSha256": "83f39842a414b50a4932220ab2671550e484cd2057eefb8044aa159196ef3a6a",
+      "tmdlSha256": "b5f6b70a8aa89a7208b4360bf0d833c022340de36b23d0b69a49fc40454a5c84",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 120.6693320555458
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 7,
+          "maxTravelMeters": 225.06376918480686
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x07_z00",
+      "object": "139bf39f705dd1e8",
+      "gridX": 7,
+      "gridZ": 0,
+      "bounds": [
+        [
+          1536,
+          196.85699462890625,
+          -2048
+        ],
+        [
+          2048,
+          591.9609985351562,
+          -1536
+        ]
+      ],
+      "objSha256": "fd3e4554033de1f9306da9bd0efaeeddec3d24731eae9d30216d9b581e9d08eb",
+      "tmdlSha256": "b8eee7bc7a61b47a482500d28007f0c3fd24ec3ceb2287e5af85256f7fb08695",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 158.8573746222773
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 253.2455515815696
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x00_z01",
+      "object": "d95d25a3d7f95842",
+      "gridX": 0,
+      "gridZ": 1,
+      "bounds": [
+        [
+          -2048,
+          241.62698364257812,
+          -1536
+        ],
+        [
+          -1536,
+          827.26904296875,
+          -1024
+        ]
+      ],
+      "objSha256": "b88a2f8d63a24b66193f6bc7e4afdb4590d2e7a8c776fbe88c7d660564efa8cc",
+      "tmdlSha256": "e41eaf93d2508ff69bcfea4fc4dfc15498361c108564e7a2a62c3194c060318f",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 171.45498650831885
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 226.10522108787896
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x01_z01",
+      "object": "b92a135c8fa46a38",
+      "gridX": 1,
+      "gridZ": 1,
+      "bounds": [
+        [
+          -1536,
+          120.36399841308594,
+          -1536
+        ],
+        [
+          -1024,
+          322.76397705078125,
+          -1024
+        ]
+      ],
+      "objSha256": "5a0479607127bc53885a28a2c2d0f529cfa8f2681764204d4b6102ea8398a6c3",
+      "tmdlSha256": "1a28d69f88cb6a22dc029b11adceb14bcd777290a173b7249ae1189254fda08c",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 4,
+          "maxTravelMeters": 168.15806777782768
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 5,
+          "maxTravelMeters": 164.68365554116394
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x02_z01",
+      "object": "984e7bc2ec6e0f74",
+      "gridX": 2,
+      "gridZ": 1,
+      "bounds": [
+        [
+          -1024,
+          147.96798706054688,
+          -1536
+        ],
+        [
+          -512,
+          517.8819580078125,
+          -1024
+        ]
+      ],
+      "objSha256": "12567fae1ce376ebb6638282ffa88cd83e3ceeea62a0c6d52ba346acfa72eb3b",
+      "tmdlSha256": "976277c8c4e296eb1149190fb8c473728cc47c9b37dacb49672346a6ab6e519b",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 93.51849141615759
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 3,
+          "maxTravelMeters": 202.4008633929214
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x03_z01",
+      "object": "2ee3d95b9f114034",
+      "gridX": 3,
+      "gridZ": 1,
+      "bounds": [
+        [
+          -512,
+          248.63299560546875,
+          -1536
+        ],
+        [
+          0,
+          585.9849853515625,
+          -1024
+        ]
+      ],
+      "objSha256": "5b462d0f50d2f34b40008bc4c01dc03972d7bd0bc0f62fa1f1bf37b628b19076",
+      "tmdlSha256": "fcb17dfc6d3adf2f428b08171888cf5f5c321c18dc752d5120b3efb27176a102",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 154.56164727521266
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 277.46488325579395
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x04_z01",
+      "object": "fe5959ee198371fb",
+      "gridX": 4,
+      "gridZ": 1,
+      "bounds": [
+        [
+          0,
+          191.11398315429688,
+          -1536
+        ],
+        [
+          512,
+          661.0980224609375,
+          -1024
+        ]
+      ],
+      "objSha256": "67d803faae0b3051b609e0efa3b411ae7bf86dde4886e95e416031167d5d7e64",
+      "tmdlSha256": "73b4bbf6bcd5063b11bac2cb76910028bd4eddf5c146d4fff171ea64a2106467",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 118.59405102330746
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 6,
+          "maxTravelMeters": 383.3320873145659
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x05_z01",
+      "object": "133580ed9648619b",
+      "gridX": 5,
+      "gridZ": 1,
+      "bounds": [
+        [
+          512,
+          345.9530029296875,
+          -1536
+        ],
+        [
+          1024,
+          819.2969970703125,
+          -1024
+        ]
+      ],
+      "objSha256": "ccdfb2f4e691a757e449cd813a820230362b9c342372080c873428bbf4e01cca",
+      "tmdlSha256": "24789f45243301b2bca846b6329cc552a84d6107188a4865bcb5a3f8169511cc",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 6,
+          "maxTravelMeters": 296.193250438937
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 7,
+          "maxTravelMeters": 233.5690498670084
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x06_z01",
+      "object": "eba19b5391e143ac",
+      "gridX": 6,
+      "gridZ": 1,
+      "bounds": [
+        [
+          1024,
+          217.57000732421875,
+          -1536
+        ],
+        [
+          1536,
+          743.8179931640625,
+          -1024
+        ]
+      ],
+      "objSha256": "82fc8e366c404685b366ef5241732f7218d020c474c59872393cb39ec9e82a96",
+      "tmdlSha256": "219960cdc8a03e82084d5812859d5bf69428bb9be64bde5b41c389928236a184",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 150.347479427109
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 218.44893236819206
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x07_z01",
+      "object": "42ae9be362135f28",
+      "gridX": 7,
+      "gridZ": 1,
+      "bounds": [
+        [
+          1536,
+          195.00201416015625,
+          -1536
+        ],
+        [
+          2048,
+          532.364013671875,
+          -1024
+        ]
+      ],
+      "objSha256": "e6fda36226c0bdfd18b454b3f2fb2a96185592f6b96bd0281aa8669c2d41225f",
+      "tmdlSha256": "739bbbc52e7e561a7d8e50a2698a78670133e2c38124aaf92f5a765757640532",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 115.39140139427153
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 166.513960768056
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x00_z02",
+      "object": "1f6bec7dda1e88a5",
+      "gridX": 0,
+      "gridZ": 2,
+      "bounds": [
+        [
+          -2048,
+          302.8429870605469,
+          -1024
+        ],
+        [
+          -1536,
+          787.240966796875,
+          -512
+        ]
+      ],
+      "objSha256": "06164595f9ad02033d817ef3adb37e628fa4613f8e62dd751f014f5bc79d381f",
+      "tmdlSha256": "dd210dd91e28b4675987ac0d09718129f59acbb33b21b280af24a7ee59c96ee8",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 140.22361378351172
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 194.12024882477468
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x01_z02",
+      "object": "305e639c35b44d2b",
+      "gridX": 1,
+      "gridZ": 2,
+      "bounds": [
+        [
+          -1536,
+          142.02101135253906,
+          -1024
+        ],
+        [
+          -1024,
+          587.5350341796875,
+          -512
+        ]
+      ],
+      "objSha256": "cfa7162d167c5344d23736d8de9b5ace561ba49d1d8ccadb79402e77c8845dce",
+      "tmdlSha256": "8ff3731256ff597839806d62025cbd2930dcca019457d4ba5d2f656e5dc350d6",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 145.88277865276214
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 204.6812232202542
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x02_z02",
+      "object": "2b5799bd908f4fd6",
+      "gridX": 2,
+      "gridZ": 2,
+      "bounds": [
+        [
+          -1024,
+          170.02297973632812,
+          -1024
+        ],
+        [
+          -512,
+          795.2249755859375,
+          -512
+        ]
+      ],
+      "objSha256": "f8b26f8ccba0bf66d39bbb4e2834b1b64c97b26368f8f1f059fc73145c5c2699",
+      "tmdlSha256": "9b01b75c6ba2919fa5b3bebf266642ab320ab0ff840992646263c1a5f378c43a",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 6,
+          "maxTravelMeters": 197.49057331079933
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 1,
+          "maxTravelMeters": 262.0113255095046
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x03_z02",
+      "object": "6a6a771a09d5825f",
+      "gridX": 3,
+      "gridZ": 2,
+      "bounds": [
+        [
+          -512,
+          212.47900390625,
+          -1024
+        ],
+        [
+          0,
+          626.427001953125,
+          -512
+        ]
+      ],
+      "objSha256": "82bc372bc609aabef30b21ebab498dfdc302bfac0e7f8d1c879fc43983ce4d2e",
+      "tmdlSha256": "b6c089bd5bb7cae91bc222c2c27295cf082a794db72aa064686859efb92816ed",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 102.36604934971783
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 12,
+          "maxTravelMeters": 285.8898235607991
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x04_z02",
+      "object": "a1c61a9a242b7399",
+      "gridX": 4,
+      "gridZ": 2,
+      "bounds": [
+        [
+          0,
+          209.14300537109375,
+          -1024
+        ],
+        [
+          512,
+          589.6069946289062,
+          -512
+        ]
+      ],
+      "objSha256": "7f97e12a35559b7851fb6dfd79f013bb8927af002a71625ac5ab8948cc6ba35e",
+      "tmdlSha256": "aacbfab14151bcc9ed11d35a9ff0f9fd13e9390309b9254ee9e7b17afe44d365",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 95.5771964779583
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 1,
+          "maxTravelMeters": 210.70083327279903
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x05_z02",
+      "object": "1119ffb55203a12f",
+      "gridX": 5,
+      "gridZ": 2,
+      "bounds": [
+        [
+          512,
+          276.427001953125,
+          -1024
+        ],
+        [
+          1024,
+          637.5449829101562,
+          -512
+        ]
+      ],
+      "objSha256": "7c6711f88d3909c523f52b71631ae73bd74fed84fa12f47f9fb1c980e8357cf3",
+      "tmdlSha256": "c5457d2c1cd9ba0ca77387dbb7da7183e1f3d35888d2d8111577c724720dccc2",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 131.84622617029683
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 4,
+          "maxTravelMeters": 215.1185350528624
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x06_z02",
+      "object": "508499327e0a4bb7",
+      "gridX": 6,
+      "gridZ": 2,
+      "bounds": [
+        [
+          1024,
+          314.4110107421875,
+          -1024
+        ],
+        [
+          1536,
+          620.5570068359375,
+          -512
+        ]
+      ],
+      "objSha256": "a9075a3bd4e044e0c3c38d13cec69eaa07cca821e48424025fad29bd53c9a424",
+      "tmdlSha256": "f7bf09c610f9ad6dff3715687b7650c0a7f33a299bf756faa4e3b888ca886f26",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 112.60656827365412
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 239.73100210264965
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x07_z02",
+      "object": "b9cba0a55d0ef404",
+      "gridX": 7,
+      "gridZ": 2,
+      "bounds": [
+        [
+          1536,
+          355.218994140625,
+          -1024
+        ],
+        [
+          2048,
+          788.7249755859375,
+          -512
+        ]
+      ],
+      "objSha256": "f9c31a703da76fe2c74ac43a6aa3da03649b556a60add77e26b88770ebfa322b",
+      "tmdlSha256": "f0b280a9d31ec91f8b2a26f44c2c18878d6c44f7c01f3fa3d38990ef4c0d82ee",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 129.0158314658776
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 5,
+          "maxTravelMeters": 196.79757724226275
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x00_z03",
+      "object": "470d75bca76cc6ce",
+      "gridX": 0,
+      "gridZ": 3,
+      "bounds": [
+        [
+          -2048,
+          424.55999755859375,
+          -512
+        ],
+        [
+          -1536,
+          908.7429809570312,
+          0
+        ]
+      ],
+      "objSha256": "64b2f5c1d272b5d07ff711d3f0d057d63b1df4703564d0abf7628810b19289bf",
+      "tmdlSha256": "f8db104af0e68ae045c0978560b23b8454ec097daf4817c573a5fdbf4b7f4bbd",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 143.80583112478192
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 5,
+          "maxTravelMeters": 183.7877527146992
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x01_z03",
+      "object": "b0f0c25a38aea0ab",
+      "gridX": 1,
+      "gridZ": 3,
+      "bounds": [
+        [
+          -1536,
+          229.2270050048828,
+          -512
+        ],
+        [
+          -1024,
+          589.5170288085938,
+          0
+        ]
+      ],
+      "objSha256": "355e3a023616f72e3f732a63ab4e1a7b3338ade6c0648d2a215e8841ae83bb6a",
+      "tmdlSha256": "337aa336733bf75c93aecca75b511798eb4cf964a27a550919b9ca38f03d30d1",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 111.5424796895257
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 1,
+          "maxTravelMeters": 194.21950333407744
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x02_z03",
+      "object": "1fb95873cbbd62f3",
+      "gridX": 2,
+      "gridZ": 3,
+      "bounds": [
+        [
+          -1024,
+          301.541015625,
+          -512
+        ],
+        [
+          -512,
+          820.22900390625,
+          0
+        ]
+      ],
+      "objSha256": "21328786132f8f792772b9505f03e5b47a57e70058acda2d5365aa0b032d341b",
+      "tmdlSha256": "65f6f0dee8da4a4560dfe9d4af0b7764b0892c50b3497100356fd54a090c186e",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 206.4241403394144
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 268.6164242688434
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x03_z03",
+      "object": "c47472e53a3ce405",
+      "gridX": 3,
+      "gridZ": 3,
+      "bounds": [
+        [
+          -512,
+          205.58700561523438,
+          -512
+        ],
+        [
+          0,
+          636.301025390625,
+          0
+        ]
+      ],
+      "objSha256": "0b8d25ec5de7c69db4403f5fccc01cf2b6a0fe2f69dc40567428df0487bfee5d",
+      "tmdlSha256": "911b402a595608c936a621baf4d5cfd929c670fce0cab1301c71a5868b134579",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 151.49825495740683
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 5,
+          "maxTravelMeters": 214.8488287812496
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x04_z03",
+      "object": "55cf639b52fa0fce",
+      "gridX": 4,
+      "gridZ": 3,
+      "bounds": [
+        [
+          0,
+          191.4254150390625,
+          -512
+        ],
+        [
+          512,
+          327.8185119628906,
+          0
+        ]
+      ],
+      "objSha256": "20483c6c1ada459e6110429d57c4ad9c28f9ab9cd388deb30a88f3f242ddeffb",
+      "tmdlSha256": "681c1795f1a695e002b797e070660253721381cbc16c2bf4eb1f378fdaf279eb",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 72.8881476613261
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 1,
+          "maxTravelMeters": 226.28446876673
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x05_z03",
+      "object": "f49ce88ccf19403a",
+      "gridX": 5,
+      "gridZ": 3,
+      "bounds": [
+        [
+          512,
+          163.84100341796875,
+          -512
+        ],
+        [
+          1024,
+          425.56298828125,
+          0
+        ]
+      ],
+      "objSha256": "21aaf7dd7298ba83220ab93383dd524b68b67f0890aa85166b01ca0aa2d4ba24",
+      "tmdlSha256": "9682d6a3887bc75afc6bd13ea0666c0c54ad489281d8a4725002338b5c9f8b38",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 4,
+          "maxTravelMeters": 118.29650053497133
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 3,
+          "maxTravelMeters": 257.03077700493145
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x06_z03",
+      "object": "81e166e44ebe7ed8",
+      "gridX": 6,
+      "gridZ": 3,
+      "bounds": [
+        [
+          1024,
+          246.81100463867188,
+          -512
+        ],
+        [
+          1536,
+          702.760986328125,
+          0
+        ]
+      ],
+      "objSha256": "9e51972a95843b394bba362ca040fe788aec6783df75f04efe9a1225530b0711",
+      "tmdlSha256": "c8a7b9f629cb4d50db105af7546d8fee9d947f146d571556a6ee21a29a5664f9",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 147.7074477255291
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 201.07424311085165
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x07_z03",
+      "object": "48fc856c4d8a6c17",
+      "gridX": 7,
+      "gridZ": 3,
+      "bounds": [
+        [
+          1536,
+          380.30902099609375,
+          -512
+        ],
+        [
+          2048,
+          821.1389770507812,
+          0
+        ]
+      ],
+      "objSha256": "fbc283e723a78662f4cade90806ba9cc165cf77c64126e794247b85fd60b5311",
+      "tmdlSha256": "3825dbf8dca5653db9fe5a83fbdfd0c33ed8d2e3f034cf23a1a6b58d58c4b832",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 154.69395624907045
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 5,
+          "maxTravelMeters": 176.3277946731049
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x00_z04",
+      "object": "80f368388a7a4be3",
+      "gridX": 0,
+      "gridZ": 4,
+      "bounds": [
+        [
+          -2048,
+          329.10699462890625,
+          0
+        ],
+        [
+          -1536,
+          947.8729858398438,
+          512
+        ]
+      ],
+      "objSha256": "b9219ece72e71296f09ce91fdb11df94d698f219a83e05ac46e71bc8e5e63995",
+      "tmdlSha256": "6fb4877843e12efa65e75a1caab52af09fa642963bc6bd93d53ee3ed795a0e58",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 140.14100092695733
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 3,
+          "maxTravelMeters": 223.17369295191344
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x01_z04",
+      "object": "6c6a5d79235f9dda",
+      "gridX": 1,
+      "gridZ": 4,
+      "bounds": [
+        [
+          -1536,
+          136.07200622558594,
+          0
+        ],
+        [
+          -1024,
+          424.55999755859375,
+          512
+        ]
+      ],
+      "objSha256": "703eb017f4ff43fc5cde67b96bf49638fb08afc199d13e41d8feb515fe831019",
+      "tmdlSha256": "c75077be6567390bb7fbffbd775aa57350aca0c5c73388381c28ebb9a26e9b46",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 106.91013055943459
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 4,
+          "maxTravelMeters": 218.97545304076544
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x02_z04",
+      "object": "7a6c84df07f4669f",
+      "gridX": 2,
+      "gridZ": 4,
+      "bounds": [
+        [
+          -1024,
+          135.92300415039062,
+          0
+        ],
+        [
+          -512,
+          671.2449951171875,
+          512
+        ]
+      ],
+      "objSha256": "8efbe7070e9c3b90ea48ccd1ded7186ddbfc4b633bca23125380a035b10cd4e9",
+      "tmdlSha256": "96c370793571312a32bad6c67ddde29c3484a403dc3080e9026c5e96d5c9816b",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 167.26213523330927
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 4,
+          "maxTravelMeters": 313.9854673823378
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x03_z04",
+      "object": "e3dcec8d24072262",
+      "gridX": 3,
+      "gridZ": 4,
+      "bounds": [
+        [
+          -512,
+          213.26699829101562,
+          0
+        ],
+        [
+          0,
+          636.301025390625,
+          512
+        ]
+      ],
+      "objSha256": "7c7e5bd6d6a43754d2254a6e6442c25b09aafd1f0fbe0ea9ccc34f20716e139c",
+      "tmdlSha256": "d9de57d96b5897c597bc40dd8982fa59b617d8cd7f226b4d9cd33122deb554fe",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 136.0980791306715
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 4,
+          "maxTravelMeters": 384.72384718541844
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x04_z04",
+      "object": "0235849130ce1730",
+      "gridX": 4,
+      "gridZ": 4,
+      "bounds": [
+        [
+          0,
+          215.97500610351562,
+          0
+        ],
+        [
+          512,
+          418.7909851074219,
+          512
+        ]
+      ],
+      "objSha256": "0c066660107e2599af3ce42f6fa5fd85788681d199a4005233f3f57e256b1464",
+      "tmdlSha256": "814ff016203adb0b5da0470851dee76206f47d867851a51543586a7247482ff4",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 132.4653368796694
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 1,
+          "maxTravelMeters": 193.73346837795606
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x05_z04",
+      "object": "34220bd974e8dbb0",
+      "gridX": 5,
+      "gridZ": 4,
+      "bounds": [
+        [
+          512,
+          213.63900756835938,
+          0
+        ],
+        [
+          1024,
+          869.5889892578125,
+          512
+        ]
+      ],
+      "objSha256": "15ba293adb99e43e8f2c5ddbc7afedc446863e9ffa90c6dec789bcbfc64570c6",
+      "tmdlSha256": "35e7b465d6b064eedb750ecb6b2938f661e23cb2f8878b74186d3318e33fa433",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 162.68567745080534
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 3,
+          "maxTravelMeters": 297.4413194411392
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x06_z04",
+      "object": "5f02b8eadae1e93a",
+      "gridX": 6,
+      "gridZ": 4,
+      "bounds": [
+        [
+          1024,
+          425.56304931640625,
+          0
+        ],
+        [
+          1536,
+          831.9190063476562,
+          512
+        ]
+      ],
+      "objSha256": "4d96eecd7bfc7d9146d19d137a0ebbe53cc13d04653db9126df32845aabe9c52",
+      "tmdlSha256": "c461e1dde9e7a4bad8782eab00e85af507377ed7e06f1c45300e82b16fd62b12",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 143.40494947660483
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 3,
+          "maxTravelMeters": 225.88980163969342
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x07_z04",
+      "object": "efd9165982563b19",
+      "gridX": 7,
+      "gridZ": 4,
+      "bounds": [
+        [
+          1536,
+          367.3130187988281,
+          0
+        ],
+        [
+          2048,
+          868.1390380859375,
+          512
+        ]
+      ],
+      "objSha256": "9b86b3825aa6849eec42a29e89c21b445ebd2337714672bc0ccfb88c8600cc00",
+      "tmdlSha256": "ddc971664c7bb9870f6314be933cd1830aa18763bfbad6524e3c540bc2ddf59a",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 182.1651133575163
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 11,
+          "maxTravelMeters": 236.24191583004514
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x00_z05",
+      "object": "3d5f8dfe666db752",
+      "gridX": 0,
+      "gridZ": 5,
+      "bounds": [
+        [
+          -2048,
+          356.4449768066406,
+          512
+        ],
+        [
+          -1536,
+          711.7650146484375,
+          1024
+        ]
+      ],
+      "objSha256": "6a34de5f432b60105149c0b4d71e27a712b62e912c041eed654f04c8e5136747",
+      "tmdlSha256": "3f3e9bf9a660c5b500f6e63c05fcd4c84861ef23c8f3232fb45846cb001c886c",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 172.97961016206222
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 172.0895616577875
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x01_z05",
+      "object": "fc9383bd966af50f",
+      "gridX": 1,
+      "gridZ": 5,
+      "bounds": [
+        [
+          -1536,
+          136.63400268554688,
+          512
+        ],
+        [
+          -1024,
+          736.907958984375,
+          1024
+        ]
+      ],
+      "objSha256": "9b9010e22cf26f1ada63c51698a28e0f252e7b189def678b2de8c76b4d3a29a5",
+      "tmdlSha256": "133f10f6e0616b43243a353be339ede05b1f841a052a60f12ebb93c4ccf7426b",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 245.53822018708487
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 3,
+          "maxTravelMeters": 283.9084247360317
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x02_z05",
+      "object": "c7f2b14ac8c1bd06",
+      "gridX": 2,
+      "gridZ": 5,
+      "bounds": [
+        [
+          -1024,
+          136.63400268554688,
+          512
+        ],
+        [
+          -512,
+          456.0580139160156,
+          1024
+        ]
+      ],
+      "objSha256": "b8322ef4bfbba1245477ec26868353b5ce4f6f650db856c15f80f04862d5efe5",
+      "tmdlSha256": "2e23ef9d9df999cd46fc402bd263bd9531596cc97727584e2e832454f9d55dd9",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 135.7677416726666
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 3,
+          "maxTravelMeters": 297.73368685494586
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x03_z05",
+      "object": "6d682609d3936340",
+      "gridX": 3,
+      "gridZ": 5,
+      "bounds": [
+        [
+          -512,
+          186.62901306152344,
+          512
+        ],
+        [
+          0,
+          532.468994140625,
+          1024
+        ]
+      ],
+      "objSha256": "6c6c5869df8085848d8c0f6fc284e982c54d7096f08ea45dd5a7c34b98805c91",
+      "tmdlSha256": "af939f375d2f683b980f4afbe37c129eeda431ea95d3ea346182ef60330d53e0",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 146.92831248435712
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 4,
+          "maxTravelMeters": 212.45549411274078
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x04_z05",
+      "object": "2854c57fde839384",
+      "gridX": 4,
+      "gridZ": 5,
+      "bounds": [
+        [
+          0,
+          166.5659942626953,
+          512
+        ],
+        [
+          512,
+          400.04400634765625,
+          1024
+        ]
+      ],
+      "objSha256": "b960d797c0f53cb81f54d8045121f21c812386632439078ea25c2b3e7f35f436",
+      "tmdlSha256": "28d256a5712a78ce2f2d4e60eb0d38fa3f6af3bd5ff3a8b85d9d9c67c5246d99",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 107.6206224735933
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 175.71835425426895
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x05_z05",
+      "object": "27e92add944bba6b",
+      "gridX": 5,
+      "gridZ": 5,
+      "bounds": [
+        [
+          512,
+          254.2340087890625,
+          512
+        ],
+        [
+          1024,
+          858.2039794921875,
+          1024
+        ]
+      ],
+      "objSha256": "bf7747dbdf879704ebaac7de652fea45a8f6075084b690f53b6c25ad9d3a170b",
+      "tmdlSha256": "79c344b559bce5fba53c3093851d3a7c45d07947140ae84d1b140b3f2cafd1d1",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 224.54102012393253
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 3,
+          "maxTravelMeters": 304.82987696036
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x06_z05",
+      "object": "e1af5de82864524e",
+      "gridX": 6,
+      "gridZ": 5,
+      "bounds": [
+        [
+          1024,
+          297.9690246582031,
+          512
+        ],
+        [
+          1536,
+          823.8890380859375,
+          1024
+        ]
+      ],
+      "objSha256": "b74b7b6d11df21bcc9614069839464d34a6d534523109559a679f44cb5cbf16b",
+      "tmdlSha256": "eedaa3460b182478fc4cf58e79800aa4badd4e232724c2bfaf75eef6d4c7d63f",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 131.95837566789564
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 1,
+          "maxTravelMeters": 273.63655569891216
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x07_z05",
+      "object": "db45894578e54585",
+      "gridX": 7,
+      "gridZ": 5,
+      "bounds": [
+        [
+          1536,
+          347.25799560546875,
+          512
+        ],
+        [
+          2048,
+          816.4860229492188,
+          1024
+        ]
+      ],
+      "objSha256": "2aa0baa5878cd18a9eac5755e747c0e08c5c44daa47b9f2ceb57f8cce8e72d50",
+      "tmdlSha256": "097aa74a902727d297422eff1d962a8107f02521d49b2f79bf2544996423f6e5",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 192.31258002534022
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 9,
+          "maxTravelMeters": 203.93770948561337
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x00_z06",
+      "object": "bcb563fcf9988c4b",
+      "gridX": 0,
+      "gridZ": 6,
+      "bounds": [
+        [
+          -2048,
+          476.333984375,
+          1024
+        ],
+        [
+          -1536,
+          809.8280029296875,
+          1536
+        ]
+      ],
+      "objSha256": "eba13c55dfe97c5664823e760cadeb9f8834b40818f25c15d10355ab40e7e5c5",
+      "tmdlSha256": "39ec67ebf6f7c31a8d9d96d15b2c5b679bfa7de6b507b9cbfce851a50ad7b900",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 103.4947256245832
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 6,
+          "maxTravelMeters": 182.25054608111634
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x01_z06",
+      "object": "0d584c08eb028a42",
+      "gridX": 1,
+      "gridZ": 6,
+      "bounds": [
+        [
+          -1536,
+          362.2850036621094,
+          1024
+        ],
+        [
+          -1024,
+          767.4849853515625,
+          1536
+        ]
+      ],
+      "objSha256": "9032dcb3d2e22d26f12525b3285545f33ba5f738548f15eacff0a8fdf67e8a6a",
+      "tmdlSha256": "fd68609fc348cfd47277b80ec47fb379aa35ab1fbfd4df044b730d59bf8948e5",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 130.05136734124275
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 1,
+          "maxTravelMeters": 325.1819080099024
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x02_z06",
+      "object": "5271e40abf1573a4",
+      "gridX": 2,
+      "gridZ": 6,
+      "bounds": [
+        [
+          -1024,
+          324.79803466796875,
+          1024
+        ],
+        [
+          -512,
+          760.5599975585938,
+          1536
+        ]
+      ],
+      "objSha256": "477e843d6e90dfe1cc9f35f6729ef46898d2dbf57529789844c83a065b84da12",
+      "tmdlSha256": "97f8dad74bc328696c24d5b9b04a898752062adc6b55fff568817f4c34cac7d4",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 166.578635365753
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 8,
+          "maxTravelMeters": 209.47596754523764
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x03_z06",
+      "object": "ecac598596c35cc7",
+      "gridX": 3,
+      "gridZ": 6,
+      "bounds": [
+        [
+          -512,
+          233.906005859375,
+          1024
+        ],
+        [
+          0,
+          846.260009765625,
+          1536
+        ]
+      ],
+      "objSha256": "ec96d3e83b31bea6095914c303d04a505130c1a75ff4202c837c7f0466a83b08",
+      "tmdlSha256": "455ff525f26ecf427cf1b98a2085b9e867fa9f1634575dc30e36a130c93ba97c",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 172.48546956204473
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 1,
+          "maxTravelMeters": 296.22854005059094
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x04_z06",
+      "object": "86e8f108267d8c07",
+      "gridX": 4,
+      "gridZ": 6,
+      "bounds": [
+        [
+          0,
+          173.0170135498047,
+          1024
+        ],
+        [
+          512,
+          578.6929931640625,
+          1536
+        ]
+      ],
+      "objSha256": "6d944b045e22871cd4e6614952529d2fe980862185b2f9866a59a701170f6b80",
+      "tmdlSha256": "2da0c0293b0bbdad95084c79d866ad83629968fb5290224a993b28b1fa3e7059",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 151.24466504828825
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 274.4613055666244
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x05_z06",
+      "object": "ea5e1bedbd147024",
+      "gridX": 5,
+      "gridZ": 6,
+      "bounds": [
+        [
+          512,
+          126.0419921875,
+          1024
+        ],
+        [
+          1024,
+          489.0260009765625,
+          1536
+        ]
+      ],
+      "objSha256": "b20d65415ec0ab9f44229e70a2b79153ae6b9dd8a867030361d7274aca320384",
+      "tmdlSha256": "397c192be344d6175e6416096f27a9e344d998b951d93ab7ff458c962d446ee7",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 102.61788098435288
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 4,
+          "maxTravelMeters": 331.5043350832377
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x06_z06",
+      "object": "a9b5b508352f4227",
+      "gridX": 6,
+      "gridZ": 6,
+      "bounds": [
+        [
+          1024,
+          178.156982421875,
+          1024
+        ],
+        [
+          1536,
+          730.2869873046875,
+          1536
+        ]
+      ],
+      "objSha256": "2f0c36bb1f62f0f85e1b75e247ae6f1b29845881a5f0676923ae85f585a0e098",
+      "tmdlSha256": "722889a3cc51483d74e4e394a5471ecdf3ef7d570b314dbe57125db961f76514",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 160.58441042688136
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 1,
+          "maxTravelMeters": 206.73154312970496
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x07_z06",
+      "object": "7f58a93f68a765ca",
+      "gridX": 7,
+      "gridZ": 6,
+      "bounds": [
+        [
+          1536,
+          270.66497802734375,
+          1024
+        ],
+        [
+          2048,
+          712.072998046875,
+          1536
+        ]
+      ],
+      "objSha256": "84a54623fa2970a2441c8c5b6e9d8c4e0f4ac6d715e4b2ccf17879c85969db06",
+      "tmdlSha256": "92c6fdb91440dd71a4f391198717ad85652dc98c77e9086a43439e5068ed99e1",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 4,
+          "maxTravelMeters": 107.3258662672387
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 1,
+          "maxTravelMeters": 207.03494226686652
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x00_z07",
+      "object": "3dd4fdd42aa1bf93",
+      "gridX": 0,
+      "gridZ": 7,
+      "bounds": [
+        [
+          -2048,
+          462.38201904296875,
+          1536
+        ],
+        [
+          -1536,
+          926.4440307617188,
+          2048
+        ]
+      ],
+      "objSha256": "f649075a855824ac2c64fcfd098d7da298fdfb3806a181ce16dc3ce070f020aa",
+      "tmdlSha256": "d02d86fb64764cf22b3ace7ccd9fb1cbd4d83b5e421c9614b781a37271207d0f",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 174.4188832724786
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 9,
+          "maxTravelMeters": 345.4135263296815
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x01_z07",
+      "object": "33cca35475401c28",
+      "gridX": 1,
+      "gridZ": 7,
+      "bounds": [
+        [
+          -1536,
+          551.0469970703125,
+          1536
+        ],
+        [
+          -1024,
+          854.1729736328125,
+          2048
+        ]
+      ],
+      "objSha256": "8ce67ae7c8a4737476f27ce1c6a2800fb85f915a426fbd4a1fecaec6ef17a2ff",
+      "tmdlSha256": "1a2aad62709939822117345c14ce7a60767810aebe3f5f4f5217fd183b777514",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 116.34386248229947
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 7,
+          "maxTravelMeters": 246.86302894324086
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x02_z07",
+      "object": "7cbdc633e9b030c6",
+      "gridX": 2,
+      "gridZ": 7,
+      "bounds": [
+        [
+          -1024,
+          310.5229797363281,
+          1536
+        ],
+        [
+          -512,
+          680.7230224609375,
+          2048
+        ]
+      ],
+      "objSha256": "5b8692bd3c5face066cc5e150727d5c0d67392cbad704ec87a15a3d3367e9881",
+      "tmdlSha256": "91769b50bf8cfb582eb202e929b6360a5139c52f29ecc3cb27ecf2476c8f0b5c",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 118.12618614312721
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 6,
+          "maxTravelMeters": 252.5249868941333
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x03_z07",
+      "object": "24d0504de9d91732",
+      "gridX": 3,
+      "gridZ": 7,
+      "bounds": [
+        [
+          -512,
+          361.051025390625,
+          1536
+        ],
+        [
+          0,
+          860.4010009765625,
+          2048
+        ]
+      ],
+      "objSha256": "ca78de0252433fa2ce8900e54e8e8e96d1fad46d9ee5293ee0730159da456a18",
+      "tmdlSha256": "670b479d18c263135307417a9ae9ad4a7226a9bd9b54b92a0b484cabdc1b4b82",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 148.5576425715481
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 3,
+          "maxTravelMeters": 278.32156906355743
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x04_z07",
+      "object": "b45c7c7d250cc749",
+      "gridX": 4,
+      "gridZ": 7,
+      "bounds": [
+        [
+          0,
+          232.55299377441406,
+          1536
+        ],
+        [
+          512,
+          598.9110107421875,
+          2048
+        ]
+      ],
+      "objSha256": "7ec37410f85f2c51d4e2421ebd02be5ba32d8abb5e64c79209fb1667acb0960d",
+      "tmdlSha256": "0bb246153d9acbeb8c9c880cc82c53a458387fa27f71cb900999cac7573b657c",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 125.55678022056371
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 7,
+          "maxTravelMeters": 204.73684975658392
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x05_z07",
+      "object": "356fffa23385572c",
+      "gridX": 5,
+      "gridZ": 7,
+      "bounds": [
+        [
+          512,
+          127.88798522949219,
+          1536
+        ],
+        [
+          1024,
+          475.96197509765625,
+          2048
+        ]
+      ],
+      "objSha256": "4bd42946bb1b9d7c332ddd32dec206f52a2f1467e585d29f0b81b8f1b5b2fd27",
+      "tmdlSha256": "df380d91dd0cb55e85f85808a0e0a5eb62598f110bd4047c0a6a656f4bc3a0e9",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 131.32553212363078
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 4,
+          "maxTravelMeters": 190.94614944044224
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x06_z07",
+      "object": "62a5cccee6b76093",
+      "gridX": 6,
+      "gridZ": 7,
+      "bounds": [
+        [
+          1024,
+          180.4110107421875,
+          1536
+        ],
+        [
+          1536,
+          767.3510131835938,
+          2048
+        ]
+      ],
+      "objSha256": "d0d9fdece9c724273e7330c91e2b9e95f4923528f8165d21605043df40299c12",
+      "tmdlSha256": "902bba8a61ae5c50ef7b7380cf3cedd1157164320db8604cbb139cc0c8631bc2",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 0,
+          "maxTravelMeters": 189.8475104993357
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 1,
+          "maxTravelMeters": 245.22312534527038
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    },
+    {
+      "name": "terrain_x07_z07",
+      "object": "269313fe0bf98583",
+      "gridX": 7,
+      "gridZ": 7,
+      "bounds": [
+        [
+          1536,
+          186.99600219726562,
+          1536
+        ],
+        [
+          2048,
+          677.634033203125,
+          2048
+        ]
+      ],
+      "objSha256": "0ea6ce949e9c57a202f6ffd013022a55577aa3878e4d88f7bedbc9b8fc01a591",
+      "tmdlSha256": "f256de2f7ea5afcbb872ad3d802c2e535c90e86d825e64aa979bfbf00baa2087",
+      "tiers": [
+        {
+          "triangles": 512,
+          "vertices": 289,
+          "facesWithNewIntermediateXZFold": 2,
+          "maxTravelMeters": 174.19246595035514
+        },
+        {
+          "triangles": 224,
+          "vertices": 145,
+          "facesWithNewIntermediateXZFold": 7,
+          "maxTravelMeters": 312.25072992219657
+        },
+        {
+          "triangles": 78,
+          "vertices": 72
+        }
+      ]
+    }
+  ]
+}
