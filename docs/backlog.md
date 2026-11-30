@@ -185,12 +185,12 @@ and physical button-to-TV latency.
 1.173.0 shipped the redesigned main window (docs/editor-theme.md) - built and
 driven on macOS only. Open:
 
-- **Windows and Linux.** Build (`build.ps1` compiles the two in-tree ImGui
-  patches and the new WndProc subclass for the first time) and drive each.
-  Windows merged title bar, by hand: drag, Aero Snap, double-click maximize,
-  every resize edge incl. the top one, a maximized window's top row, a DPI
-  change between monitors, the caption buttons. Also the font picks (Segoe UI
-  Semibold, Inter SemiBold, the mono chains).
+- **Windows and Linux.** Check the Linux build and drive the window on both
+  platforms. Windows 2.16.1 aligns the rendered client and native input in
+  restored and maximized windows on Intel HD 4000. Remaining Windows checks:
+  drag, Aero Snap, every resize edge including the top, per-monitor DPI
+  changes, the caption buttons and the font picks (Segoe UI Semibold, Inter
+  SemiBold, the mono chains).
 - **macOS title bar by hand**: drag the empty bar, double-click it, click File
   and the other menus in the top ~28 pt (the enlarged title-bar container must
   not swallow them) - synthetic events could not test this.

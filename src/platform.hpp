@@ -369,10 +369,9 @@ void setDialogOwner(GLFWwindow* window);
 //           over a full-size content view; the traffic lights stay where they
 //           are drawn by AppKit, re-centred vertically on our bar, and the bar
 //           keeps titleBarInsetLeft() free for them.
-//   Windows the GLFW HWND is subclassed: WM_NCCALCSIZE drops the caption but
-//           keeps the sizing frame (and with it the DWM shadow), and App draws
-//           minimize / maximize / close at the bar's right end
-//           (titleBarHasCaptionButtons). UNVERIFIED on a real Windows box.
+//   Windows the GLFW HWND style drops the caption and keeps the native sizing
+//           frame and DWM shadow. The subclass handles dragging and App draws
+//           minimize / maximize / close (titleBarHasCaptionButtons).
 //   Linux   not merged: the desktop's own decorations stay (client-side
 //           decorations on Wayland / X11 are a separate project).
 //
