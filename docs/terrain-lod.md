@@ -238,7 +238,11 @@ correct in them, but the SHARE of the frame each producer holds is not - the
 models are missing from the denominator. The per-frame counts quoted above come
 from the real example, with its real assets, and those are the ones to quote.
 
-### The hardware number (2026-09-23)
+### Runtime heightfield example
+
+The [heightfield flight sample](../examples/heightfield-flight) builds and morphs visible mesh patches from a compressed height raster using the full 3D camera distance.
+
+## The hardware number (2026-09-23)
 
 Physical PS2, the same parked street vantage, six `--profile-frame` samples per
 arm, paired against the stored baseline. This arm carries the terrain LOD AND
