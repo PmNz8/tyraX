@@ -8,6 +8,10 @@ history.
 A heading names the version only: the release workflow publishes the section
 under it as that release's notes, and the release's own page carries the date.
 
+## 2.16.1
+
+- Fixed the vertical offset between the mouse pointer and editor controls on affected Windows OpenGL drivers when the merged title bar is active.
+
 ## 2.16.0
 
 - **Exported PS2 ISOs work again.** A disc made with *Project > Export PS2 ISO* booted, but the game came up without most of its models, textures and materials. The PS2's own CD driver only looks at the first ~40 files of a folder, and a project's asset folders hold far more than that. The export now stores files under short names in small folders and writes a map the game reads at start-up, so nothing changes in your project or your code. The export also refuses to write an image the console could not read. Rebuild the game before exporting, so it knows how to read the map. See `docs/disc-image.md`.

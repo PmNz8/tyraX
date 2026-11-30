@@ -6,8 +6,8 @@
 //
 // What it does to GLFW's NSWindow (docs/editor-theme.md, "Title bar"):
 //   - titlebarAppearsTransparent + titleVisibility hidden + a full-size
-//     content view: the content (our GL view) now covers the title bar row,
-//     and AppKit draws only the traffic lights, over our top bar;
+//     content view: AppKit lays out the GL view through the title bar row
+//     and draws the traffic lights over our top bar;
 //   - the traffic lights are re-centred on our bar's height (their container
 //     view made as tall as the bar), every frame it differs and on every
 //     resize - AppKit puts them back at its own 28 pt row whenever it re-lays

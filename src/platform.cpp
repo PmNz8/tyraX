@@ -1485,10 +1485,6 @@ void setDialogOwner(GLFWwindow* window) {
 // ---------------------------------------------------------------------------
 
 #ifdef _WIN32
-// UNVERIFIED ON WINDOWS: written and compile-checked on macOS, never run. The
-// approach is the one Windows Terminal and Chromium use - verify drag, Aero
-// Snap, double-click, the resize edges (the top one included), a maximized
-// window's top row and a DPI change between monitors before trusting it.
 namespace {
 
 struct WinTitleBar {
@@ -1501,27 +1497,6 @@ struct WinTitleBar {
 };
 WinTitleBar g_titleBar;
 
-// The sizing frame's thickness at this window's DPI. GetDpiForWindow and
-// GetSystemMetricsForDpi are Windows 10 1607+; resolved at runtime so the
-// editor still starts (with system-DPI metrics) on anything older.
-int frameThickness(HWND hwnd, bool vertical) {
-    using DpiForWindowFn = UINT(WINAPI*)(HWND);
-    using MetricsForDpiFn = int(WINAPI*)(int, UINT);
-    static const HMODULE user32 = GetModuleHandleW(L"user32.dll");
-    static const auto dpiForWindow =
-        user32 ? (DpiForWindowFn)(void*)GetProcAddress(user32, "GetDpiForWindow") : nullptr;
-    static const auto metricsForDpi =
-        user32 ? (MetricsForDpiFn)(void*)GetProcAddress(user32, "GetSystemMetricsForDpi")
-               : nullptr;
-    const int frame = vertical ? SM_CYFRAME : SM_CXFRAME;
-    const int padded = 92;  // SM_CXPADDEDBORDER (MinGW hides it below 0x0600)
-    if (dpiForWindow && metricsForDpi) {
-        const UINT dpi = dpiForWindow(hwnd);
-        return metricsForDpi(frame, dpi) + metricsForDpi(padded, dpi);
-    }
-    return GetSystemMetrics(frame) + GetSystemMetrics(padded);
-}
-
 POINT lparamPoint(LPARAM lp) {
     return POINT{(LONG)(short)LOWORD(lp), (LONG)(short)HIWORD(lp)};
 }
@@ -1533,38 +1508,40 @@ bool onEmptyBar(const WinTitleBar& t, POINT client) {
 LRESULT CALLBACK titleBarProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     WinTitleBar& t = g_titleBar;
     switch (msg) {
-        case WM_NCCALCSIZE: {
-            // Let the default proposal shrink the rect by the whole frame, then
-            // give the caption row back to the client: left / right / bottom
-            // keep their (invisible, DWM-drawn) sizing border, so resizing and
-            // the shadow work as before, and the top edge is ours.
-            if (!wp) break;
-            auto* p = reinterpret_cast<NCCALCSIZE_PARAMS*>(lp);
-            const LONG top = p->rgrc[0].top;
-            const LRESULT r = CallWindowProcW(t.orig, hwnd, msg, wp, lp);
-            if (r != 0) return r;
-            p->rgrc[0].top = top;
-            // A maximized window hangs its frame off every monitor edge; without
-            // this its top frame-width of client would be off-screen.
-            if (IsZoomed(hwnd)) p->rgrc[0].top += frameThickness(hwnd, true);
-            return 0;
-        }
-        case WM_NCHITTEST: {
-            // The default answers the three edges that still have a frame. The
-            // top one is client now, so its resize strip is answered here.
-            const LRESULT hit = CallWindowProcW(t.orig, hwnd, msg, wp, lp);
-            if (hit != HTCLIENT || IsZoomed(hwnd)) return hit;
-            POINT pt = lparamPoint(lp);
-            ScreenToClient(hwnd, &pt);
-            if (pt.y < frameThickness(hwnd, true) / 2) {
-                RECT rc;
-                GetClientRect(hwnd, &rc);
-                const int corner = frameThickness(hwnd, false) * 2;
-                if (pt.x < corner) return HTTOPLEFT;
-                if (pt.x >= rc.right - corner) return HTTOPRIGHT;
-                return HTTOP;
+        case WM_WINDOWPOSCHANGING: {
+            const LRESULT result = CallWindowProcW(t.orig, hwnd, msg, wp, lp);
+            auto& pos = *reinterpret_cast<WINDOWPOS*>(lp);
+            if (!IsZoomed(hwnd) || IsIconic(hwnd) || (pos.flags & SWP_NOSIZE)) return result;
+
+            // A captionless window can maximize across the taskbar. Fit the
+            // proposed monitor's work area and allow the native sizing frame
+            // to extend past its edges.
+            RECT bounds{};
+            if (pos.flags & SWP_NOMOVE) {
+                if (!GetWindowRect(hwnd, &bounds)) return result;
+            } else {
+                bounds.left = pos.x;
+                bounds.top = pos.y;
             }
-            return HTCLIENT;
+            bounds.right = bounds.left + pos.cx;
+            bounds.bottom = bounds.top + pos.cy;
+            MONITORINFO monitor{};
+            monitor.cbSize = sizeof(monitor);
+            WINDOWINFO frame{};
+            frame.cbSize = sizeof(frame);
+            if (!GetMonitorInfoW(MonitorFromRect(&bounds, MONITOR_DEFAULTTONEAREST), &monitor) ||
+                !GetWindowInfo(hwnd, &frame))
+                return result;
+
+            bounds = monitor.rcWork;
+            InflateRect(&bounds, static_cast<int>(frame.cxWindowBorders),
+                        static_cast<int>(frame.cyWindowBorders));
+            pos.x = bounds.left;
+            pos.y = bounds.top;
+            pos.cx = bounds.right - bounds.left;
+            pos.cy = bounds.bottom - bounds.top;
+            pos.flags &= ~SWP_NOMOVE;
+            return result;
         }
         case WM_LBUTTONDOWN: {
             // A press on a bare part of the bar moves the window: hand it to
@@ -1642,18 +1619,28 @@ bool mergeTitleBar(GLFWwindow* window) {
         g_titleBar.hwnd = nullptr;
         return false;
     }
+    // WS_CAPTION is WS_BORDER | WS_DLGFRAME. Keep the border and sizing
+    // frame, and let Windows calculate their client insets and hit tests.
+    // Intel HD 4000's OpenGL driver presents with the native style insets,
+    // so overriding WM_NCCALCSIZE put the picture below the input coordinates.
+    const LONG_PTR style = GetWindowLongPtrW(hwnd, GWL_STYLE);
+    if ((style & WS_DLGFRAME) &&
+        !SetWindowLongPtrW(hwnd, GWL_STYLE, style & ~static_cast<LONG_PTR>(WS_DLGFRAME))) {
+        SetWindowLongPtrW(hwnd, GWLP_WNDPROC, (LONG_PTR)g_titleBar.orig);
+        g_titleBar = {};
+        return false;
+    }
     // One pixel of DWM frame into the client keeps the thin top border and
     // the shadow Windows 10 draws only around a frame it owns.
     const MARGINS margins{0, 0, 1, 0};
     DwmExtendFrameIntoClientArea(hwnd, &margins);
-    // Re-run WM_NCCALCSIZE now rather than at the next resize.
+    // Recalculate the system frame now rather than at the next resize.
     SetWindowPos(hwnd, nullptr, 0, 0, 0, 0,
                  SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
     return true;
 #else
-    // Linux: the native decorations stay. Merging would mean client-side
-    // decorations (libdecor on Wayland, _MOTIF_WM_HINTS + _NET_WM_MOVERESIZE
-    // on X11) - a separate project with its own compositor matrix.
+    // Linux leaves the frame and client insets to the desktop. A merged
+    // caption would need client-side decorations on Wayland and X11.
     (void)window;
     return false;
 #endif

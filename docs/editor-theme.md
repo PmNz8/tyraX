@@ -137,9 +137,11 @@ A few things worth knowing because they are decisions rather than defaults:
   inside it, centred, and the logo starts after them; on Windows the bar ends
   with its own minimize, maximize/restore and close buttons. Any empty part of
   the bar moves the window when dragged and zooms or maximizes it on
-  double-click (macOS follows the system's double-click setting; on Windows a
-  right-click opens the system menu). *Edit > Preferences > Appearance > Use the
-  native title bar* brings the OS title bar back at the next start (editor.ini
+  double-click. macOS follows the system's double-click setting. On Windows
+  the native resize frame remains, a maximized window fits the desktop work
+  area, and a right-click opens the system menu.
+  *Edit > Preferences > Appearance > Use the native title bar* brings
+  the OS title bar back at the next start (editor.ini
   `nativeTitleBar`). Linux always keeps the desktop's own decorations.
 - **The window has a frame: a top bar and a status bar, both on the ground.**
   The top bar starts with the mark (the "Tx" app icon, "TyraX" and a caret): one button that opens the ten menus as submenus of one popup (F10
@@ -288,6 +290,14 @@ A few things worth knowing because they are decisions rather than defaults:
   deliberately *darker* than a window: a graph is a surface you look into.
   Per-node and per-pin colours are left alone — those encode node category and
   pin type, which is data, not decoration.
+
+### Checking Windows pointer alignment
+
+On some Intel HD 4000 drivers, extending the client area across a caption that Windows still believed was present displaced the OpenGL image vertically. A control could respond several rows above its visible position. The merged title bar now uses the native client frame for both rendering and hit testing.
+
+The Win32 regression probe draws two strips at known client coordinates and samples the displayed pixels after restoring and maximizing the window. The captured rows below come from a restored window on the affected Intel driver.
+
+![Win32 input rows and the actual OpenGL pixels before and after the frame change](img/win32-pointer-alignment.png)
 
 ## Tool windows
 
