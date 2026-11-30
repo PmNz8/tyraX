@@ -39,7 +39,7 @@ tyrax_copy_tree() {  # tyrax_copy_tree <src-dir> <dst-dir> <find-prune-args...>
 #   <stage>/bin/tyrax-editor
 #   <stage>/vendor/tyra/...    the engine, as sources
 #   <stage>/vendor/openvcl, vendor/vclpp   the VU tools the toolchain builds
-#   <stage>/tools/...          ps2client, toolchain + ps2link scripts, the .vsix
+#   <stage>/tools/...          ps2client, shared toolchain + ps2link scripts, the .vsix
 #   <stage>/src/...            the nine VU framework files a project is given
 #   <stage>/examples/...
 #

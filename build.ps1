@@ -12,6 +12,15 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
+. (Join-Path $PSScriptRoot 'tools/toolchain/msys2.ps1')
+$msys = Find-TyraXMsys2
+if ($msys) {
+    $ucrtBin = Join-Path $msys 'ucrt64/bin'
+    if (Test-Path -LiteralPath (Join-Path $ucrtBin 'g++.exe')) {
+        $env:PATH = "$ucrtBin;$env:PATH"
+    }
+}
+
 # Dependencies in vendor/. The list comes from deps.ps1 so this guard can never
 # drift behind setup.ps1 again: every dependency CMake compiles is probed by a
 # real source file, and a missing one is fixed here instead of surfacing later

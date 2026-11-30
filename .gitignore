@@ -1,4 +1,5 @@
 build/
+/.tyrax-tools/
 # Every other build tree too: build.ps1 -Dev writes build-dev/, and a session
 # that compares two configurations invents its own (build-demo/, build-rig/...).
 # None of them are ever tracked, and an unignored one is ~1300 artifacts that a
@@ -161,6 +162,7 @@ tools/toolchain/*
 !tools/toolchain/prepare-host.sh
 !tools/toolchain/native-build.ps1
 !tools/toolchain/native-build.sh
+!tools/toolchain/msys2.ps1
 !tools/toolchain/machorelink.c
 !tools/toolchain/gdb-relay.c
 !tools/toolchain/gdb-relay.sh

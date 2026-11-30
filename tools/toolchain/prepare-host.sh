@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks or installs the Linux or macOS host packages used to assemble TyraX's pinned
+# Checks or installs the host packages used to assemble TyraX's pinned
 # PS2DEV/OpenVCL toolchain. Installation is always an explicit opt-in.
 set -euo pipefail
 
@@ -8,6 +8,43 @@ case "$MODE" in
   --check|--install) ;;
   *) echo "usage: prepare-host.sh [--check|--install]" >&2; exit 2 ;;
 esac
+
+if [[ $(uname -s) == MSYS* ]]; then
+  if [ "$MODE" = --install ]; then
+    pacman -S --needed --noconfirm gcc cmake diffutils make rsync \
+      mingw-w64-i686-libiconv mingw-w64-i686-libwinpthread mingw-w64-i686-mpc \
+      mingw-w64-i686-isl mingw-w64-i686-zstd mingw-w64-i686-gcc-libs \
+      mingw-w64-i686-expat mingw-w64-i686-xz
+    if [ ! -f /mingw32/bin/libtermcap-0.dll ]; then
+      # PS2DEV's GDB links termcap. MSYS2 still hosts the signed package in its
+      # archive even though the current MINGW32 package index omits it.
+      (
+        temp=$(mktemp -d)
+        trap 'rm -rf -- "$temp"' EXIT
+        package=mingw-w64-i686-termcap-1.3.1-8-any.pkg.tar.zst
+        curl --fail --location --retry 3 --output "$temp/$package" \
+          "https://repo.msys2.org/mingw/mingw32/$package"
+        echo "0ca17704d8ca67424488ae85ec30af1d980c4de635e61933130789a48e136103  $temp/$package" | sha256sum -c -
+        pacman -U --needed --noconfirm "$temp/$package"
+      )
+    fi
+  fi
+  missing=()
+  for tool in curl tar sha256sum cmake cmp make g++ gcc rsync; do
+    command -v "$tool" >/dev/null 2>&1 || missing+=("$tool")
+  done
+  for dll in libiconv-2 libwinpthread-1 libgmp-10 libmpc-3 libmpfr-6 libisl-23 libzstd \
+             libexpat-1 libgcc_s_dw2-1 liblzma-5 libstdc++-6 libtermcap-0; do
+    [ -f "/mingw32/bin/$dll.dll" ] || missing+=("$dll.dll")
+  done
+  if [ "${#missing[@]}" -eq 0 ]; then
+    echo "[toolchain] MSYS2 host prerequisites are ready."
+    exit 0
+  fi
+  echo "[toolchain] missing MSYS2 tools: ${missing[*]}" >&2
+  echo "[toolchain] Run tools/toolchain/prepare-host.ps1 -Install in PowerShell." >&2
+  exit 1
+fi
 
 # macOS: the Xcode Command Line Tools give clang (as gcc/g++), and Homebrew
 # gives cmake (OpenVCL's build). The system make 3.81 and rsync (openrsync
@@ -84,8 +121,7 @@ fi
 
 echo "[toolchain] missing host tools: ${missing[*]}" >&2
 if [ "$MODE" = --check ]; then
-  echo "[toolchain] Run tools/toolchain/prepare-host.sh --install, or on Windows:" >&2
-  echo "[toolchain]   powershell -File tools/toolchain/prepare-host.ps1 -Install" >&2
+  echo "[toolchain] Run tools/toolchain/prepare-host.sh --install." >&2
   exit 1
 fi
 

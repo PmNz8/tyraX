@@ -21962,9 +21962,8 @@ void App::drawEditorPreferencesModal() {
         const char* backendLabels[] = {"Native (PS2DEV + OpenVCL)", "Docker fallback"};
         ImGui::SetNextItemWidth(scaled(260));
         if (ImGui::Combo("##Build backend", &prefBuildBackend_, backendLabels, 2)) apply();
-        rowDesc("Native needs no Docker: the bundled PS2DEV toolchain runs directly (through WSL on "
-                "Windows) and the first build sets it up in the editor cache. Docker is the compatibility "
-                "fallback.");
+        rowDesc("Native builds use PS2DEV and OpenVCL (via MSYS2 on Windows). The first build "
+                "sets up the PS2 toolchain in the editor cache.");
     }
     if (show(3, "GPU", "GPU bakes global illumination GI impostor Metal OpenGL compute graphics card")) {
         rowStart("GPU");

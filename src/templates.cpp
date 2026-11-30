@@ -38581,10 +38581,7 @@ void tyraxScriptDebugPoll() {
     return s;
 }
 
-/** The GDB port the editor serves a project on. Two ports in fact - on Windows
- * GDB runs inside WSL, which cannot reach Windows' localhost, so a relay in WSL
- * listens on this one for GDB and on +1 for the editor to connect INTO.
- * Derived from the project path so two projects debugged at once do not
+/** The GDB port is derived from the project path so two projects debugged at once do not
  * collide, and stable so a launch configuration can name it. */
 int scriptDebugPort(const Project& p) {
     const std::string key = std::filesystem::path(p.dir).lexically_normal().string();
@@ -38606,7 +38603,7 @@ std::string debugJsonEscape(const std::string& s) {
 
 // .vscode/tyrax.json - what the VS Code extension needs to start a debug
 // session for this project on this machine: the editor to launch, the ELF with
-// symbols, the GDB to run (inside WSL on Windows), the port and the source
+// symbols, the host's GDB, the port and the source
 // path map. Machine-specific like c_cpp_properties.json, so always rewritten,
 // in every project, so F5 there works before the debugger is switched on:
 // `scriptDebugger` and `profile` say whether the extension has to turn it on
@@ -38618,20 +38615,9 @@ static std::string vscodeTyraxJson(const Project& p) {
     const std::filesystem::path elf =
         dir / "bin" / (p.name + ".elf.sym");
     std::string gdb;
-    bool wsl = false;
-    std::string sourceMapFrom;
     if (const std::filesystem::path cfg = platform::configDir(); !cfg.empty()) {
-        const std::filesystem::path tc = cfg / "toolchain" / "ps2dev" / "ee" / "bin" /
-                                         "mips64r5900el-ps2-elf-gdb";
-#ifdef _WIN32
-        // The pinned toolchain is a Linux bundle run through WSL
-        // (tools/toolchain/setup.ps1), so GDB is a Linux binary too.
-        gdb = scriptdbg::wslPath(tc.string());
-        wsl = true;
-        sourceMapFrom = scriptdbg::wslPath(dir.string());
-#else
-        gdb = tc.string();
-#endif
+        const std::string binary = std::string("mips64r5900el-ps2-elf-gdb") + platform::exeSuffix();
+        gdb = (cfg / "toolchain" / "ps2dev" / "ee" / "bin" / binary).make_preferred().string();
     }
     std::ostringstream o;
     o << "{\n"
@@ -38643,9 +38629,9 @@ static std::string vscodeTyraxJson(const Project& p) {
          "  \"project\": \"" << debugJsonEscape(dir.string()) << "\",\n"
          "  \"elf\": \"" << debugJsonEscape(elf.string()) << "\",\n"
          "  \"gdb\": \"" << debugJsonEscape(gdb) << "\",\n"
-         "  \"wsl\": " << (wsl ? "true" : "false") << ",\n"
+         "  \"wsl\": false,\n"
          "  \"port\": " << scriptDebugPort(p) << ",\n"
-         "  \"sourceMapFrom\": \"" << debugJsonEscape(sourceMapFrom) << "\"\n"
+         "  \"sourceMapFrom\": \"\"\n"
          "}\n";
     return o.str();
 }

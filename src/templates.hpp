@@ -254,8 +254,7 @@ std::string vscodeExtensionsMerged(const std::string& existing);
 // ProjectSettings::scriptDebugger set. Gates the generated BREAK handler, the
 // unoptimised script objects, PINE on launch and the editor's GDB server.
 bool scriptDebugOn(const Project& p);
-// The TCP port GDB connects to for this project (the WSL relay's on Windows,
-// whose editor side is port + 1). Stable per project directory.
+// The local TCP port GDB connects to. Stable per project directory.
 int scriptDebugPort(const Project& p);
 
 // The VS Code extension's id - one place for codegen (extensions.json) and the

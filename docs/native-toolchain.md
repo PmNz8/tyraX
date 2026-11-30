@@ -11,13 +11,11 @@ it. Both are once. Later builds are the incremental `make` and take seconds.
 
 ## What the first build installs
 
-The editor runs `tools/toolchain/setup.sh` lazily. On Linux and macOS it runs
-directly; on Windows `setup.ps1` invokes the same script through WSL, so Windows
-and Linux use the same Linux binaries. macOS uses the same release's macOS
-build of the same toolchain (GCC 15.2, binutils, PS2SDK). The only downloaded
-artifact is the official PS2DEV v2.0.0 release archive for the host
-(`ps2dev-ubuntu-latest`, `ps2dev-macos-latest` on Apple silicon,
-`ps2dev-macos-15-intel` on Intel Macs). Its SHA-256 is pinned and
+The editor runs `tools/toolchain/setup.sh` on demand. On Windows, the PowerShell
+entry points run the shared scripts in MSYS2 and PS2DEV runs as Windows
+executables. The official PS2DEV v2.0.0 release archive is selected for the host
+(`ps2dev-windows-latest`, `ps2dev-ubuntu-latest`, `ps2dev-macos-latest` on Apple
+silicon or `ps2dev-macos-15-intel` on Intel Macs). Its SHA-256 is pinned and
 verified before extraction. It contains GCC, binutils, PS2SDK and the console
 utilities that are impractical to bootstrap during every editor installation.
 
@@ -31,6 +29,7 @@ The parts TyraX changes are in this repository and are compiled locally:
 Setup runs the complete OpenVCL suite before installing it. A content hash of
 those source trees forms the toolchain identity, so changing a compiler flag or
 vendored source invalidates both the tool install and cached VU/engine objects.
+On MSYS2 the test build enables the libc extensions used by its temporary files.
 
 It lands in the editor's own configuration directory, under `toolchain/ps2dev`:
 `%LOCALAPPDATA%\tyra-editor\toolchain\ps2dev` on Windows,
@@ -49,10 +48,9 @@ encoded but newer output is repaired instead of being accepted as fresh.
 
 ## Host prerequisites
 
-Linux needs `build-essential`, CMake, curl, tar and rsync. Windows needs WSL
-with a Debian/Ubuntu distribution and the same packages inside it. macOS needs
-the Xcode Command Line Tools and a few Homebrew packages - see
-[macOS](#macos).
+Linux needs `build-essential`, CMake, curl, tar and rsync. Windows needs
+[MSYS2](#windows). macOS needs the Xcode Command Line Tools and a few Homebrew
+packages. See [macOS](#macos).
 
 **On Linux you normally install none of this by hand.** `./setup.sh --deps` in
 the repository root installs the editor's own build dependencies *and* these,
@@ -61,23 +59,12 @@ that builds the editor and then fails the first game build on a missing `curl`
 is the least helpful way to learn about the split. `prepare-host.sh` is the
 game half on its own, for a host that wants nothing else.
 
-A normal build only checks these host prerequisites and never changes the
-distribution. The dedicated bootstrap installs them through `apt` only after an
-explicit `--install`/`-Install` choice:
+On Debian and Ubuntu, the dedicated host setup can install those packages
+through `apt`:
 
 ```bash
 bash ./tools/toolchain/prepare-host.sh --install
 ```
-
-```powershell
-.\tools\toolchain\prepare-host.ps1 -Install
-```
-
-The Windows installer exposes the same operation as the unchecked **Prepare the
-native PS2 toolchain in the default WSL distribution** task. Selecting it may
-open a console for the WSL user's `sudo` password; it then provisions the pinned
-toolchain too. Updates do not silently inherit the choice. Docker and Docker
-Desktop are not required for normal builds.
 
 For a manual install — the same install the first build would do, so afterwards
 Build & Run has nothing left to fetch:
@@ -86,14 +73,38 @@ Build & Run has nothing left to fetch:
 ./tools/toolchain/setup.sh
 ```
 
+### Windows
+
+Install and update [MSYS2](https://www.msys2.org/). TyraX looks for it in
+`.tyrax-tools/msys64` under the checkout or package, or in `C:\msys64`.
+For another location, set `TYRAX_MSYS2_ROOT` before starting TyraX or running
+the PowerShell scripts.
+
+If you are building the editor from source, install the Windows compiler and
+build tools from an MSYS2 terminal:
+
+```bash
+pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
+```
+
+From the TyraX checkout or installation directory in PowerShell, install the
+game build packages and the pinned Windows PS2DEV toolchain:
+
 ```powershell
 .\tools\toolchain\setup.ps1 -InstallHostDependencies
 ```
 
-For CI or a scripted build, `native-build.ps1 -PrepareHost` performs the same
-opt-in bootstrap before compiling. Without that switch it remains read-only with
-respect to the WSL distribution and prints the command above when a tool is
-missing.
+Use `prepare-host.ps1 -Install` when you want the packages now and the PS2DEV
+download on the first game build. The installer offers the same full setup as
+the unchecked **Prepare the native PS2 toolchain in an existing MSYS2
+installation** task. `native-build.ps1 -PrepareHost` installs the packages before
+building in a scripted workflow. Normal builds check the MSYS2 packages and
+provision PS2DEV on demand.
+
+The Windows PS2DEV compiler and GDB use the 32-bit MinGW packages, even on a
+64-bit Windows host. Host setup verifies the archived termcap package for GDB
+and installs it through MSYS2. The PS2DEV setup copies GDB's DLLs beside its
+executable so VS Code can launch it directly.
 
 ### macOS
 
@@ -227,7 +238,12 @@ game on the next build, because every object file depends on `Makefile` and
 
 ## Incremental builds
 
-On Windows, native builds mirror the installed toolchain and generated project
+Windows builds run directly in the project's directories through MSYS2. The
+engine build is cached under the editor's configuration directory. The project
+keeps its generated objects in `obj/` and the game in `bin/`.
+
+When TyraX itself runs inside WSL, builds from a Windows-mounted project can
+mirror the installed toolchain and generated project
 into the WSL distribution's Linux filesystem under `~/.cache/tyrax/native/`.
 Engine and project cache names hash their original absolute paths, keeping
 different checkouts and projects isolated. The authored Windows project and
@@ -241,10 +257,9 @@ every build, including deletions, while cached `obj/` and `bin/` survive. Runtim
 channels written on Windows are preserved during output sync. The first mirror
 costs disk space and a cold engine/game build; later builds reuse it.
 
-Linux projects already on a Linux filesystem build directly. For an A/B on
-Windows, set `$env:TYRAX_NATIVE_DIRECT = '1'` before building to use the original
-Windows paths; remove the environment variable to restore WSL caching. Rebuild
-clears both the WSL intermediates and Windows project outputs. Removing the WSL
+Linux projects already on a Linux filesystem build directly. Inside WSL, set
+`TYRAX_NATIVE_DIRECT=1` before building to use the mounted paths directly.
+Rebuild clears both the WSL intermediates and Windows project outputs. Removing the WSL
 cache also starts a cold build, without changing authored sources.
 
 The shared Makefile tracks the actual `bin/<name>.elf` and `bin/libtyra.a`
@@ -424,8 +439,8 @@ compiler/engine cache once before returning to ordinary warmed iteration.
 
 ### Coming back from the Docker fallback
 
-The container writes into the project through a bind mount **as root**, and on
-Windows WSL stores that ownership in the file's metadata. A later native build
+The container writes into the project through a bind mount **as root**, and
+WSL stores that ownership in the file's metadata. A later build inside WSL
 runs as your normal user, so every generated file the container left behind is
 undeletable from WSL - `rm` reports *"Permission denied"* for the whole of
 `bin/` and `obj/` even though the NTFS ACL grants you full control, and the

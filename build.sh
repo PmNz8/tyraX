@@ -25,7 +25,7 @@ done
 # The toolchain and the X11/Wayland/GL development headers. Installing them
 # needs root, so this only DIAGNOSES - it names what is missing and prints the
 # one command that fixes it on this distro, the way build.ps1 names the scoop
-# packages. `./setup.sh --deps` is that command.
+# or MSYS2 UCRT64 packages. `./setup.sh --deps` is that command here.
 say_how_to_fix() {
     local spec manager install packages
     spec="$(tyrax_system_packages)"

@@ -59,7 +59,7 @@ tools/ps2link/** text=auto eol=lf
 # would check it out CRLF and the image build would stop there.
 docker/openvcl-tyrax.patch text eol=lf
 
-# Native PS2 builds execute these sources and scripts on Linux or in WSL.
+# Native PS2 builds execute these sources and scripts in POSIX shells, including MSYS2.
 vendor/openvcl/** text=auto eol=lf
 vendor/vclpp/** text=auto eol=lf
 tools/toolchain/** text=auto eol=lf

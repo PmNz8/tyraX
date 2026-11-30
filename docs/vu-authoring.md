@@ -288,7 +288,7 @@ src/gen/vu0_script*.vclpp + _kernel.cpp  + vu0_kernels.gen.hpp
 ```
 
 The default native build compiles it with the build machine's `g++`
-(`tools/toolchain/native-build.sh`; on Windows the one inside WSL, which
+(`tools/toolchain/native-build.sh`; on Windows it runs in MSYS2, which
 `prepare-host` checks for). The Docker backend's image ships no host compiler (it
 is a ps2dev image), so there the first build with a script or a kernel installs
 `g++` once - about a minute, stamped, and paid again only if the container is

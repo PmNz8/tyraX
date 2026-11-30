@@ -124,7 +124,7 @@ public:
 
     // How the script debugger's GDB server serves this project's running game
     // (docs/script-debugger.md): its symbol ELF, the PINE slot the last launch
-    // enabled, the GDB port and - on Windows - the WSL relay to start.
+    // enabled, the local GDB port to serve.
     gdbstub::Config scriptDebugConfig(const Project& p) const;
 
 private:
