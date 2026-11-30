@@ -156,13 +156,9 @@ block of RAM, the mailbox `g_tyraxScriptDbg`:
    poll executes `break 7`, which the handler steps over on the way out, so a
    pause stops in `tyraxScriptDebugPoll`. Step out to reach the frame loop.
 
-On Windows the GDB that ships with the PS2 toolchain runs inside WSL, and WSL's
-default networking cannot reach a socket listening on Windows' `127.0.0.1`. The
-other direction works, so the editor starts a small relay in WSL
-(`tools/toolchain/gdb-relay.c`, compiled on first use with WSL's `cc`). It
-listens on the GDB port for GDB and on the next port for the editor, which
-connects into it. The VS Code extension runs GDB through `wsl.exe` and maps the
-`/mnt/<drive>/...` paths in the debug info to `C:\...`.
+On Windows, the PS2DEV toolchain provides `mips64r5900el-ps2-elf-gdb.exe`.
+VS Code starts it directly and it connects to the editor on `127.0.0.1`.
+Rebuild an older project to refresh its machine-specific `.vscode/tyrax.json`.
 
 ### What a step costs
 
@@ -215,7 +211,7 @@ A batch of 140 words costs about as much as a single word (~0.1 ms).
 | Breakpoint lands on a strange line | The file is not one of your scripts (it is `-O3`), or the build predates the switch. Rebuild with the debugger on. |
 | VS Code: "Unable to start debugging ... Parameter 'arch'" | An old extension. Update TyraX in VS Code (0.5.0+). |
 | VS Code: "the script debugger is off for this project" | `.vscode/tyrax.json` is missing: switch the debugger on in the editor and build once. |
-| Windows: "the WSL relay exited" | WSL has no C compiler. Run `tools/toolchain/prepare-host.ps1 -Install`, which the toolchain needs anyway. |
+| Windows GDB fails to start | Run `tools/toolchain/setup.ps1 -InstallHostDependencies` and build again to refresh `.vscode/tyrax.json`. |
 
 ## Files
 
@@ -228,4 +224,3 @@ A batch of 140 words costs about as much as a single word (~0.1 ms).
 | `bin/gdbserver.request` | VS Code's F5 asking the open editor for a debug run: `{"id": ..., "rebuild": true\|false}`. The editor deletes it, acts once no build is running, and echoes the id in `gdbserver.json` (`request`) so VS Code never attaches to the game it asked to replace; a failed build comes back as `failed` |
 | `src/scriptdbg.hpp` (editor) | the mailbox layout, the protocol both sides compile against |
 | `src/gdbstub.cpp` (editor) | PINE client, GDB remote protocol, software single-step |
-| `tools/toolchain/gdb-relay.*` | the WSL relay (Windows) |

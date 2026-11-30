@@ -14,10 +14,14 @@ REPO=$(cd "$HERE/../.." && pwd)
 # into another 943 MB directory. setup.ps1 has always defaulted to the
 # editor's own path on Windows; this is that parity restored.
 ROOT=${1:-${TYRAX_PS2DEV:-"${XDG_CONFIG_HOME:-$HOME/.config}/tyra-editor/toolchain/ps2dev"}}
-# One pinned PS2DEV v2.0.0 archive per host: the upstream release builds the
-# same toolchain for Linux and macOS, so only the asset (and its hash) differ.
-# The Windows path never reaches this switch - it runs this script inside WSL.
+# One pinned PS2DEV v2.0.0 archive per host, with its own verified hash.
+EXE=
 case "$(uname -s)-$(uname -m)" in
+  MSYS_NT-*-x86_64)
+    PS2DEV_ASSET=ps2dev-windows-latest.tar.gz
+    PS2DEV_HOST=windows-x86
+    PS2DEV_SHA256=bab98ee210c62aa3bd98d9bdda2af3f92a628e6e3d63e4b52f243ae56e3eb4ce
+    EXE=.exe ;;
   Linux-x86_64)
     PS2DEV_ASSET=ps2dev-ubuntu-latest.tar.gz
     PS2DEV_HOST=ubuntu-x86_64
@@ -43,7 +47,8 @@ case "$ROOT" in
   /*) ;;
   *) echo "[toolchain] install root must be absolute: $ROOT" >&2; exit 2 ;;
 esac
-if [ "$ROOT" = / ] || [ "$ROOT" = "$HOME" ]; then
+if [ "$ROOT" = / ] || [ "$ROOT" = "$HOME" ] ||
+   { [ -n "$EXE" ] && [[ ${ROOT%/} == /[a-zA-Z] ]]; }; then
   echo "[toolchain] refusing unsafe install root: $ROOT" >&2
   exit 2
 fi
@@ -91,7 +96,7 @@ fi
 mkdir -p "$ROOT" "$ROOT/.sources"
 ARCHIVE="$ROOT/.sources/ps2dev-v2.0.0-$PS2DEV_HOST.tar.gz"
 if [ ! -f "$ARCHIVE" ] || [ "$(sha256 "$ARCHIVE" | awk '{print $1}')" != "$PS2DEV_SHA256" ]; then
-  echo "[toolchain] downloading pinned PS2DEV v2.0.0 (254 MiB)..."
+  echo "[toolchain] downloading pinned PS2DEV v2.0.0 for $PS2DEV_HOST..."
   rm -f "$ARCHIVE"
   curl --fail --location --retry 3 --output "$ARCHIVE" "$PS2DEV_URL"
 fi
@@ -166,7 +171,13 @@ BASE_EXPECTED="ps2dev-v2.0.0-$PS2DEV_SHA256$HOSTLIBS_ID"
 if [ ! -f "$BASE_MARKER" ] || [ "$(cat "$BASE_MARKER")" != "$BASE_EXPECTED" ]; then
   echo "[toolchain] installing PS2DEV..."
   find "$ROOT" -mindepth 1 -maxdepth 1 ! -name .sources -exec rm -rf -- {} +
-  tar -xzf "$ARCHIVE" --strip-components=1 -C "$ROOT"
+  if [ -n "$EXE" ]; then
+    # The archive contains dangling aliases for optional PS2SDK port tools.
+    # MSYS2's default symlink-as-copy mode cannot extract them.
+    MSYS=winsymlinks:lnk tar -xzf "$ARCHIVE" --strip-components=1 -C "$ROOT"
+  else
+    tar -xzf "$ARCHIVE" --strip-components=1 -C "$ROOT"
+  fi
   [ -z "$HOSTLIBS_ID" ] || relink_macos_toolchain
   printf '%s\n' "$BASE_EXPECTED" > "$BASE_MARKER"
 else
@@ -176,6 +187,16 @@ fi
 export PS2DEV="$ROOT"
 export PS2SDK="$ROOT/ps2sdk"
 export PATH="$ROOT/bin:$ROOT/ee/bin:$ROOT/iop/bin:$ROOT/dvp/bin:$ROOT/ps2sdk/bin:$PATH"
+if [ -n "$EXE" ]; then
+  # The upstream Windows cross-compilers are 32-bit MinGW programs.
+  # Keep the MSYS compiler and CMake ahead of any MinGW32 host tools.
+  export PATH="$PATH:/mingw32/bin"
+  # VS Code starts GDB as a Windows process, outside the MSYS2 PATH.
+  for dll in libexpat-1 libgcc_s_dw2-1 libgmp-10 libiconv-2 liblzma-5 libmpfr-6 \
+             libstdc++-6 libtermcap-0 libwinpthread-1 libzstd; do
+    install -m 0644 "/mingw32/bin/$dll.dll" "$ROOT/ee/bin/$dll.dll"
+  done
+fi
 
 if [ -x "$MAC_BUNDLE/bin/openvcl" ] && [ -x "$MAC_BUNDLE/bin/vclpp" ] \
    && [ -x "$MAC_BUNDLE/bin/bin2s" ]; then
@@ -191,24 +212,28 @@ else
   BUILD_TMP=$(mktemp -d "${TMPDIR:-/tmp}/tyrax-toolchain.XXXXXXXX")
   trap 'rm -rf -- "$BUILD_TMP"' EXIT
   OV_BUILD="$BUILD_TMP/openvcl"
-  cmake -S "$REPO/vendor/openvcl" -B "$OV_BUILD" -DCMAKE_BUILD_TYPE=Release \
-    -DBUILD_EXAMPLES=OFF -DBUILD_TESTING=ON
+  OV_FLAGS=(-DBUILD_EXAMPLES=OFF -DBUILD_TESTING=ON)
+  if [ -n "$EXE" ]; then
+    # GCC on MSYS2 spends several minutes optimizing CodeGenerator.cpp at -O3.
+    OV_FLAGS+=('-DCMAKE_CXX_FLAGS_RELEASE=-O1 -DNDEBUG')
+  fi
+  cmake -S "$REPO/vendor/openvcl" -B "$OV_BUILD" -DCMAKE_BUILD_TYPE=Release "${OV_FLAGS[@]}"
   cmake --build "$OV_BUILD" -j"$(getconf _NPROCESSORS_ONLN)"
   ctest --test-dir "$OV_BUILD" --output-on-failure
-  install -m 0755 "$OV_BUILD/openvcl" "$ROOT/bin/openvcl"
+  install -m 0755 "$OV_BUILD/openvcl$EXE" "$ROOT/bin/openvcl$EXE"
 
   echo "[toolchain] building vclpp and bin2s from in-tree sources..."
   g++ -std=c++14 -O2 -Wall -Wextra -pedantic \
-    "$REPO/vendor/vclpp/vclpp_main.cpp" -o "$ROOT/bin/vclpp"
-  gcc -O2 "$HERE/bin2s/bin2s.c" -o "$ROOT/ps2sdk/bin/bin2s"
+    "$REPO/vendor/vclpp/vclpp_main.cpp" -o "$ROOT/bin/vclpp$EXE"
+  gcc -O2 "$HERE/bin2s/bin2s.c" -o "$ROOT/ps2sdk/bin/bin2s$EXE"
 fi
 
 cat > "$ROOT/bin/vcl" <<EOF
 #!/usr/bin/env bash
 exec "\$(dirname "\$0")/openvcl" $VCL_FLAGS "\$@"
 EOF
-chmod 0755 "$ROOT/bin/vcl" "$ROOT/bin/openvcl" "$ROOT/bin/vclpp" \
-  "$ROOT/ps2sdk/bin/bin2s"
+chmod 0755 "$ROOT/bin/vcl" "$ROOT/bin/openvcl$EXE" "$ROOT/bin/vclpp$EXE" \
+  "$ROOT/ps2sdk/bin/bin2s$EXE"
 
 # Build the vendored TyraX EE audsrv fork directly against the installed SDK.
 # This intentionally avoids cloning a second PS2SDK source tree at setup time.

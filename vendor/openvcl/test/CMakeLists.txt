@@ -103,6 +103,10 @@ target_compile_definitions(openvcl_unit_tests PRIVATE
     OPENVCL_SOURCE_ROOT="${OPENVCL_ROOT}"
     OPENVCL_TEST_VSM_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/fixtures/vsm_cost"
 )
+if(MSYS)
+    # MSYS2's libc hides mkstemps in strict C++ mode unless extensions are enabled.
+    target_compile_definitions(openvcl_unit_tests PRIVATE _DEFAULT_SOURCE)
+endif()
 
 # Deliberately NOT adding ${OPENVCL_ROOT}/src to the include path: macOS's
 # default case-insensitive filesystem would let libc++'s <cmath> resolve

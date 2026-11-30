@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build one generated game directly with the bundled PS2DEV/OpenVCL toolchain.
+# Build one generated game with PS2DEV/OpenVCL on Linux, macOS or Windows/MSYS2.
 set -euo pipefail
 
 if [ "$#" -ne 5 ]; then
@@ -31,12 +31,13 @@ if [ "$CACHE_ROOT" = / ] || [ "$CACHE_ROOT" = "$HOME" ]; then
   exit 2
 fi
 
-"$HERE/setup.sh" "$PS2DEV_ROOT"
+bash "$HERE/setup.sh" "$PS2DEV_ROOT"
 PROJECT_HOST=
 NATIVE_DEBUG_FLAGS=
 # DrvFS is particularly expensive for make's dependency stats and the EE
 # linker's large objects. Keep the public Windows install/project paths, but
-# compile their mirrors on WSL's Linux filesystem. Linux builds need no mirror.
+# compile their mirrors on WSL's Linux filesystem when TyraX runs inside WSL.
+# A Windows TyraX build runs this script in MSYS2 and uses its files directly.
 # The override is useful for A/B timings and distributions without disk space.
 if command -v wslpath >/dev/null 2>&1 && [[ "$PROJECT" == /mnt/* ]] \
    && [ "${TYRAX_NATIVE_DIRECT:-0}" != 1 ]; then
@@ -74,6 +75,9 @@ fi
 export PS2DEV="$PS2DEV_ROOT"
 export PS2SDK="$PS2DEV_ROOT/ps2sdk"
 export PATH="$PS2DEV_ROOT/bin:$PS2DEV_ROOT/ee/bin:$PS2DEV_ROOT/iop/bin:$PS2DEV_ROOT/dvp/bin:$PS2SDK/bin:$PATH"
+if [[ $(uname -s) == MSYS* ]]; then
+  export PATH="$PATH:/mingw32/bin"
+fi
 
 ENGINE_ROOT="$CACHE_ROOT/tyra"
 ENGINE="$ENGINE_ROOT/engine"

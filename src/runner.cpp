@@ -5,7 +5,6 @@
 #include "isoexport.hpp"
 #include "elfsym.hpp"
 #include "pcsx2_config.hpp"
-#include "scriptdbg.hpp"
 #include "platform.hpp"
 #include "shadowbake.hpp"  // the baked-shadow cache: warn on a stale one
 #include "templates.hpp"
@@ -836,16 +835,6 @@ gdbstub::Config Runner::scriptDebugConfig(const Project& p) const {
     c.pineSlot = slot > 0 ? slot : pcsx2::kDefaultPineSlot;
     c.port = templates::scriptDebugPort(p);
     c.sessionFile = (fs::path(p.dir) / "bin" / "gdbserver.json").lexically_normal().string();
-#ifdef _WIN32
-    // GDB lives in WSL with the rest of the toolchain and cannot reach a
-    // Windows listener; the relay there can be reached (tools/toolchain/
-    // gdb-relay.c says why).
-    const std::string relay = findTool((fs::path("toolchain") / "gdb-relay.sh").string());
-    if (!relay.empty())
-        c.relayCommand = "wsl.exe --exec bash " +
-                         platform::shellArg(scriptdbg::wslPath(relay)) + " " +
-                         std::to_string(c.port);
-#endif
     return c;
 }
 
@@ -1503,7 +1492,7 @@ void Runner::worker(Project p, bool build, bool run, bool ps2, bool rebuild,
                                        templates::engineVolumeName();
                 const fs::path toolchain = config / "toolchain" / "ps2dev";
                 // The helper changes into the project before handing paths to
-                // WSL/bash. A relative project argument would therefore be
+                // Bash. A relative project argument would therefore be
                 // appended to itself (examples/x/examples/x). Resolve it once
                 // here and use the same directory as argument and child cwd.
                 const std::string projectDir = absoluteNativePath(p.dir);

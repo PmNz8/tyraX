@@ -207,9 +207,13 @@ themselves; a `.deb` or `.rpm` is your package manager's to update.
 **Windows — build it**
 
 ```powershell
-scoop install mingw cmake ninja      # editor toolchain (+ optional: scoop install ccache)
-./build.ps1 -Run                     # everything else, including the first-run setup
+./tools/toolchain/prepare-host.ps1 -Install   # game build packages in MSYS2
+./build.ps1 -Run                              # build and start the editor
 ```
+
+Install [MSYS2](https://www.msys2.org/) and the UCRT64 compiler, CMake and Ninja
+first. See [Windows setup](docs/native-toolchain.md#windows) for commands and
+installation paths. Scoop's `mingw cmake ninja` packages also build the editor.
 
 **Linux**
 
@@ -274,18 +278,17 @@ Then, in the editor:
 
 ## Requirements
 
-**Windows, Linux or macOS**, [PCSX2](https://pcsx2.net/) with a BIOS, and on Windows
-WSL with a Debian/Ubuntu distribution. No Docker in the default path.
+**Windows, Linux or macOS**. The default Windows game build uses MSYS2 and PS2DEV
+without Docker or WSL. [PCSX2](https://pcsx2.net/) with a BIOS is needed to run
+games in the emulator.
 
 <details>
 <summary><b>The full list, and the one path-length trap</b></summary>
 
 - **Windows, Linux or macOS** (11+, Apple silicon or Intel).
-- On Windows, WSL with a Debian/Ubuntu distribution. The installer can
-  optionally prepare its host packages and pinned PS2 toolchain; the same
-  explicit bootstrap is available in `tools/toolchain/prepare-host.*`. On
-  Linux and macOS nothing extra is needed — the toolchain runs on the host. Docker is an
-  optional fallback only.
+- On Windows, the installer can prepare the pinned PS2 toolchain in an existing
+  MSYS2 installation. See [Windows setup](docs/native-toolchain.md#windows).
+  Docker is an optional build backend.
 - [PCSX2](https://pcsx2.net/) with a BIOS configured (auto-detected in
   `Program Files\PCSX2`, on `PATH`, in `/usr/games`, as a flatpak or an
   AppImage, or as `PCSX2.app` in `/Applications` / `~/Applications`; any other
@@ -301,8 +304,8 @@ WSL with a Debian/Ubuntu distribution. No Docker in the default path.
   - *optional* — `zenity` (or `kdialog`) for the native file dialogs, and
     `ccache`, which the build picks up off `PATH` automatically.
 
-  On Windows the editor toolchain is `scoop install mingw cmake ninja`; the PS2
-  side lives inside WSL. On macOS it is the Xcode Command Line Tools plus the
+  On Windows the editor uses MinGW-w64, and MSYS2 provides the game build tools.
+  On macOS the editor uses the Xcode Command Line Tools plus the
   Homebrew list above (`./setup.sh --deps`); file dialogs use the system's own
   panels through `osascript`.
 - **Keep the project path short.** PCSX2's `host:` loader silently refuses an ELF
