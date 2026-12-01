@@ -21,6 +21,8 @@ constexpr int QuadrantCells = Cells / 2;
 constexpr unsigned AllQuadrants = 0x0f;
 // Indexed by the parent being subdivided. All distances are in world metres.
 constexpr std::array<float, LevelCount> SplitDistance = {0, 16, 32, 64, 128, 256, 512};
+constexpr int StepsPerUnit = 4;
+constexpr int MaxRangeSteps = 2 * StepsPerUnit;
 using Tint = std::array<float, 3>;
 constexpr Tint LodTints[] = {
   {1.f, 0.f, 0.f},     // LOD 0: red
@@ -165,8 +167,24 @@ struct Runtime {
   struct Strip { std::array<u8,Geometry::Capacity> ids{}; int count=0; };
   std::array<Strip,AllQuadrants> strips{};
   std::array<u32,LevelCount> selected{};
+  int rangeSteps=StepsPerUnit, enabledLevels=LevelCount;
+  LodButtons previousButtons{};
+  std::array<float,LevelCount> splitSquared{}, inverseBand{};
+  char lodText[32]{};
+  bool lodChanged=true;
+  void updateLodSettings() {
+    constexpr float innerFraction=.65f;
+    const float scale=static_cast<float>(rangeSteps)/StepsPerUnit;
+    for (int l=1;l<LevelCount;++l) {
+      const float outer=SplitDistance[l]*scale;
+      splitSquared[l]=outer*outer;
+      inverseBand[l]=outer>0.f ? 1.f/(splitSquared[l]*(1.f-innerFraction*innerFraction)) : 0.f;
+    }
+    std::snprintf(lodText,sizeof(lodText),"RANGE %.2fX  LODS %d/%d",scale,enabledLevels,LevelCount);
+    lodChanged=true;
+  }
   Vec4 previousEye;
-  bool moved=true;
+  bool selectionChanged=true;
   std::unordered_map<u32,std::unique_ptr<Geometry>> cache;
   Geometry* oldest=nullptr;
   Geometry* newest=nullptr;
@@ -240,7 +258,7 @@ struct Runtime {
   }
   void visit(int l,int ix,int iz,const Vec4& eye) {
     u8 mask=0;
-    const float limit2=SplitDistance[l]*SplitDistance[l];
+    const float limit2=splitSquared[l];
     if (l && dist2(l,ix,iz,eye)<limit2) {
       for (int z=0;z<2;++z) for (int x=0;x<2;++x) {
         const int ax=ix*2+x,az=iz*2+z;
@@ -250,9 +268,10 @@ struct Runtime {
       }
     }
     if (l) masks[l][iz*grid(l)+ix]=mask;
-    if (mask!=AllQuadrants) ++selected[l];
+    if (l<enabledLevels && mask!=AllQuadrants) ++selected[l];
   }
   void prepare(Geometry& tile,int l,int ix,int iz,bool vu,bool neutral);
+  CornerWeights detailWeights(int level,int ix,int iz,const Vec4& eye,const SurfaceGrid& raw) const;
   void pack(Geometry& tile,int l,int ix,int iz,u8 mask,StaticPipeline& pipe,StaPipInfoBag& info);
   void renderTree(int l,int ix,int iz,Geometry* parent,const Vec4& eye,const Range rootBounds,
                   const Plane* planes,StaticPipeline& pipe,StaPipInfoBag& info,bool vu,bool neutral);
@@ -305,12 +324,10 @@ void Runtime::prepare(Geometry& tile,int l,int ix,int iz,bool vu,bool neutral) {
   }
 }
 
-CornerWeights detailWeights(int level,int ix,int iz,const Vec4& eye,const SurfaceGrid& raw) {
+CornerWeights Runtime::detailWeights(int level,int ix,int iz,const Vec4& eye,const SurfaceGrid& raw) const {
   constexpr CornerWeights full={FullDetail,FullDetail,FullDetail,FullDetail};
-  if (level==RootLevel) return full;
-  constexpr float innerFraction=.65f;
-  const float outer=SplitDistance[level+1],outer2=outer*outer;
-  const float invBand=1.f/(outer2*(1.f-innerFraction*innerFraction));
+  if (level==enabledLevels-1) return full;
+  const float outer2=splitSquared[level+1],invBand=inverseBand[level+1];
   const int width=span(level);
   CornerWeights weights{};
   for (int k=0;k<4;++k) {
@@ -380,6 +397,8 @@ void Runtime::pack(Geometry& tile,int l,int ix,int iz,u8 mask,StaticPipeline& pi
 
 void Runtime::renderTree(int l,int ix,int iz,Geometry* parent,const Vec4& eye,const Range rootBounds,
                          const Plane* planes,StaticPipeline& pipe,StaPipInfoBag& info,bool vu,bool neutral) {
+  const u8 mask=l?masks[l][iz*grid(l)+ix]:0;
+  if (l>=enabledLevels && !mask) return;
   const int width=span(l);
   if (planes) {
     // All parent-triangle interpolants are contained in the root's height range.
@@ -389,13 +408,22 @@ void Runtime::renderTree(int l,int ix,int iz,Geometry* parent,const Vec4& eye,co
     if (visibility==OUTSIDE_FRUSTUM) return;
     if (visibility==IN_FRUSTUM) planes=nullptr;
   }
+  auto renderChildren=[&](Geometry* coarse) {
+    for (int child=0;child<4;++child) if (mask&(1U<<child))
+      renderTree(l-1,2*ix+(child&1),2*iz+(child>>1),coarse,eye,rootBounds,planes,pipe,info,vu,neutral);
+  };
+  if (l>=enabledLevels) {
+    // Keep subdividing inside the original radii. A disabled node needs no mesh.
+    renderChildren(nullptr);
+    return;
+  }
   const int quadrant=(ix&1)+2*(iz&1);
   const u32 key=(static_cast<u32>(l)<<20)|(iz<<9)|ix;
   auto& tile=acquire(key,pipe);
   tile.onStack=true;
   const bool fresh=!tile.surfaceVersion;
   if (fresh) prepare(tile,l,ix,iz,vu,neutral);
-  const auto weights=(fresh || moved || tile.lastSeen!=frame-1)
+  const auto weights=(fresh || selectionChanged || tile.lastSeen!=frame-1)
       ? detailWeights(l,ix,iz,eye,tile.native) : tile.weights;
   constexpr CornerWeights full={FullDetail,FullDetail,FullDetail,FullDetail};
   const u32 dependency=weights==full?0:parent->surfaceVersion;
@@ -420,9 +448,7 @@ void Runtime::renderTree(int l,int ix,int iz,Geometry* parent,const Vec4& eye,co
     tile.surfaceVersion=++version;
   }
   tile.lastSeen=frame;
-  const u8 mask=l?masks[l][iz*grid(l)+ix]:0;
-  for (int child=0;child<4;++child) if (mask&(1U<<child))
-    renderTree(l-1,2*ix+(child&1),2*iz+(child>>1),&tile,eye,rootBounds,planes,pipe,info,vu,neutral);
+  renderChildren(&tile);
   if (mask!=AllQuadrants) {
     pack(tile,l,ix,iz,mask,pipe,info);
     tile.pinnedBatch=batchId;draws.push_back(&tile);++last.drawn[l];
@@ -439,6 +465,7 @@ bool load() {
   for (int l=1;l<LevelCount;++l) s->masks[l].resize(grid(l)*grid(l));
   s->draws.reserve(Runtime::MaxSlots);s->cache.reserve(Runtime::MaxSlots);
   s->buildStrips();
+  s->updateLodSettings();
   s->last.assetBytes=s->f.bytes;
   scene=s.release();
   return true;
@@ -458,6 +485,26 @@ float height(float worldX,float worldZ) {
   return d+(1.f-u)*(c-d)+(1.f-v)*(b-d);
 }
 const Stats& stats() {return scene?scene->last:emptyStats;}
+void updateLodInput(const LodButtons& held, bool gameplayOwnsPad) {
+  if (!scene) return;
+  auto& s=*scene;
+  // The same key can arrive on the emulated pad and USB in different frames.
+  // Take one edge from their merged held state, including across menu ownership.
+  const LodButtons previous=s.previousButtons;
+  s.previousButtons=held;
+  if (!gameplayOwnsPad) return;
+  const int rangeStep=(held.rangeUp && !previous.rangeUp) - (held.rangeDown && !previous.rangeDown);
+  const int levelStep=(held.restoreLevel && !previous.restoreLevel) - (held.removeLevel && !previous.removeLevel);
+  if (!rangeStep && !levelStep) return;
+  const int range=std::clamp(s.rangeSteps+rangeStep,0,MaxRangeSteps);
+  const int levels=std::clamp(s.enabledLevels+levelStep,0,LevelCount);
+  if (range!=s.rangeSteps || levels!=s.enabledLevels) {
+    s.rangeSteps=range;
+    s.enabledLevels=levels;
+    s.updateLodSettings();
+  }
+}
+const char* lodLabel() {return scene?scene->lodText:"";}
 void draw(StaticPipeline& pipe,StaPipInfoBag& info,const Vec4& eye,const Plane* planes, bool vu, bool neutral) {
   if (!scene) return;
   auto& s=*scene;const u32 start=ticks();
@@ -466,19 +513,26 @@ void draw(StaticPipeline& pipe,StaPipInfoBag& info,const Vec4& eye,const Plane* 
   s.terrainInfo.shadingType=TyraShadingGouraud;
   auto& m=s.last;m={};m.assetBytes=s.f.bytes;
   ++s.frame;s.existingStreamsDrained=false;s.draws.clear();
-  s.moved=s.frame==1 || eye.x!=s.previousEye.x || eye.y!=s.previousEye.y || eye.z!=s.previousEye.z;
-  if (s.moved) {
+  s.selectionChanged=s.lodChanged || eye.x!=s.previousEye.x || eye.y!=s.previousEye.y || eye.z!=s.previousEye.z;
+  const int rootsPerAxis=s.enabledLevels?grid(RootLevel):0;
+  if (s.selectionChanged) {
     s.selected.fill(0);
-    for (int z=0;z<grid(RootLevel);++z) for (int x=0;x<grid(RootLevel);++x)
+    for (int z=0;z<rootsPerAxis;++z) for (int x=0;x<rootsPerAxis;++x)
       s.visit(RootLevel,x,z,eye);
     s.previousEye=eye;
   }
   std::copy(s.selected.begin(),s.selected.end(),m.selected);
-  for (int z=0;z<grid(RootLevel);++z) for (int x=0;x<grid(RootLevel);++x)
+  for (int z=0;z<rootsPerAxis;++z) for (int x=0;x<rootsPerAxis;++x)
     s.renderTree(RootLevel,x,z,nullptr,eye,s.f.range(RootLevel,x,z),planes,pipe,s.terrainInfo,vu,neutral);
   m.bufferBytes=static_cast<u32>(s.cache.size()*
       (sizeof(Geometry::xyz)+sizeof(Geometry::colors)));
   m.updateTicks=ticks()-start-m.drawTicks;
   s.submit(pipe);
+  if (s.lodChanged) {
+    const auto& drawn=m.drawn;
+    TYRA_LOG("FLIGHT_LOD ",s.lodText," tris=",m.triangles," drawn=",
+             drawn[0],',',drawn[1],',',drawn[2],',',drawn[3],',',drawn[4],',',drawn[5],',',drawn[6]);
+    s.lodChanged=false;
+  }
 }
 }  // namespace heightflight

@@ -241,6 +241,7 @@ from the real example, with its real assets, and those are the ones to quote.
 ### Runtime heightfield example
 
 The [heightfield flight sample](../examples/heightfield-flight) builds and morphs visible mesh patches from a compressed height raster using the full 3D camera distance.
+During flight, L1/R1 scale the split distances and their morph bands from 0× to 2×. D-pad Down/Up removes or restores the farthest level. Each remaining level keeps its own outer edge.
 
 ## The hardware number (2026-09-23)
 
