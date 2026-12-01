@@ -7,6 +7,8 @@
 
 extern u32 TerrainMorphCull_CodeStart, TerrainMorphCull_CodeEnd;
 extern u32 TerrainMorphClip_CodeStart, TerrainMorphClip_CodeEnd;
+extern u32 TerrainWireCull_CodeStart, TerrainWireCull_CodeEnd;
+extern u32 TerrainWireClip_CodeStart, TerrainWireClip_CodeEnd;
 
 namespace terrainvu {
 namespace {
@@ -14,16 +16,23 @@ using namespace Tyra;
 
 class TerrainProgram final : public StaPipVU1Program {
  public:
-  TerrainProgram(StaPipProgramName slot, u32* start, u32* end)
+  TerrainProgram(StaPipProgramName slot, u32* start, u32* end, bool withUV = false)
       : StaPipVU1Program(slot, start, end,
-            (static_cast<u64>(GIF_REG_XYZF2) << 4) | GIF_REG_RGBAQ, 2, 2) {}
-  std::string getStringName() const override { return "Two-stream terrain"; }
+            withUV ? GIF_REG_ST | (static_cast<u64>(GIF_REG_RGBAQ) << 4) | (static_cast<u64>(GIF_REG_XYZF2) << 8)
+                   : GIF_REG_RGBAQ | (static_cast<u64>(GIF_REG_XYZF2) << 4),
+            withUV ? 3 : 2, withUV ? 3 : 2), textured(withUV) {}
+  std::string getStringName() const override { return textured ? "Terrain wire" : "Terrain fill"; }
  private:
+  bool textured;
   void addProgramQBufferDataToPacket(packet2_t* packet, StaPipQBuffer* source) const override {
     packet2_utils_vu_add_unpack_data(packet, VU1_STAPIP_VERT_DATA_ADDR,
                                     source->vertices, source->size, true);
-    packet2_utils_vu_add_unpack_data(packet, VU1_STAPIP_VERT_DATA_ADDR + source->size,
-                                    source->colors, source->size, true);
+    u32 addr = VU1_STAPIP_VERT_DATA_ADDR + source->size;
+    if (textured) {
+      packet2_utils_vu_add_unpack_data(packet, addr, source->sts, source->size, true);
+      addr += source->size;
+    }
+    packet2_utils_vu_add_unpack_data(packet, addr, source->colors, source->size, true);
   }
 };
 
@@ -46,16 +55,19 @@ const Color* boundDeltas(const Vec4* first, unsigned count) {
 }
 }
 
-void install(Tyra::StaticPipeline& pipeline) {
+void install(Tyra::StaticPipeline& pipeline, bool withWirePrograms) {
   using namespace Tyra;
   static TerrainProgram cull(StaPipCullColor, &TerrainMorphCull_CodeStart,
                              &TerrainMorphCull_CodeEnd);
   static TerrainProgram clip(StaPipClipColor, &TerrainMorphClip_CodeStart,
                              &TerrainMorphClip_CodeEnd);
-  const StaPipProgramName names[] = {StaPipCullColor, StaPipClipColor};
-  StaPipVU1Program* programs[] = {&cull, &clip};
-  pipeline.core.setResidentClasses(StaPipQBufferRenderer::StaPipClassColor);
-  pipeline.core.setProgramOverrides(names, programs, 2);
+  static TerrainProgram wireCull(StaPipCullTextureColor, &TerrainWireCull_CodeStart,
+                                 &TerrainWireCull_CodeEnd, true);
+  static TerrainProgram wireClip(StaPipClipTextureColor, &TerrainWireClip_CodeStart,
+                                 &TerrainWireClip_CodeEnd, true);
+  const StaPipProgramName names[] = {StaPipCullColor, StaPipClipColor, StaPipCullTextureColor, StaPipClipTextureColor};
+  StaPipVU1Program* programs[] = {&cull, &clip, &wireCull, &wireClip};
+  pipeline.core.setProgramOverrides(names, programs, withWirePrograms ? 4 : 2);
   pipeline.core.setVuCustomEnabled(true);
   previousWeight = -2.f;
 }

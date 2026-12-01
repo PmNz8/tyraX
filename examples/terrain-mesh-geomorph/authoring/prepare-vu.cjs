@@ -37,15 +37,16 @@ function decode(doneLabel) {
   return lines.join('\n')+'\n';
 }
 const outputs = [
-  ['cull', 'TerrainMorphCull'],
-  ['clip', 'TerrainMorphClip']
+  ['cull', 'c', 'TerrainMorphCull'], ['clip', 'c', 'TerrainMorphClip'],
+  ['cull', 'tc', 'TerrainWireCull'], ['clip', 'tc', 'TerrainWireClip']
 ];
-for (const [kind, name] of outputs) {
-  const emit = fs.readFileSync(path.join(tmp,'stapip_'+kind+'_c_vu1.vclpp'),'utf8').replace(/\r/g,'');
+for (const [kind, material, name] of outputs) {
+  const textured = material === 'tc';
+  const emit = fs.readFileSync(path.join(tmp,'stapip_'+kind+'_'+material+'_vu1.vclpp'),'utf8').replace(/\r/g,'');
   let s = emit.slice(emit.indexOf('.syntax new'));
   s = replace(s,/^\.name +\w+/m,'.name '+name);
   s = replace(s,/^#vuprog +\w+/m,'#vuprog '+name);
-  const tagLoads=s.split('\n').filter(line=>/^\s+lq\s+(gifSetTag|lodGifTag|testsTag|alphaGifTag),/.test(line));
+  const tagLoads=s.split('\n').filter(line=>/^\s+lq\s+(gifSetTag|lodGifTag|testsTag|alphaGifTag|texBufferClutGifTag),/.test(line));
   // Keep each packet's GIF state live only until its store. Holding it around
   // the repeated batch loop can let OpenVCL reuse a tag register.
   s=s.split('\n').filter(line=>!tagLoads.includes(line)).join('\n');
@@ -58,12 +59,21 @@ for (const [kind, name] of outputs) {
     const n=s.indexOf('    ilw.y      sceFlag, 8(vi00)',head);
     const end=s.indexOf('sharedAttributesReady:\n',n);
     if(n<0||end<0) throw new Error('Unrecognized clip corner stream');
-    s=s.slice(0,n)+[1,2,3].map(i=>'    lq         color'+i+', '+(i-1)+'(colorData)').join('\n')+'\n'+decode('clipPositionReady')+s.slice(end);
+    if (textured) {
+      // The stock TC loop has already loaded positions, colours and UVs.
+      // This sample always supplies a colour stream. Drop its single-colour path.
+      const multiColor = s.indexOf('multiColor:\n', head);
+      if (multiColor < head || multiColor >= n) throw new Error('Unrecognized textured clip loop');
+      s=s.slice(0,head)+'triLoop:\n'+s.slice(multiColor+'multiColor:\n'.length,n)
+          +decode('clipPositionReady')+s.slice(end);
+    } else {
+      s=s.slice(0,n)+[1,2,3].map(i=>'    lq         color'+i+', '+(i-1)+'(colorData)').join('\n')+'\n'+decode('clipPositionReady')+s.slice(end);
+    }
   }
-  // These two programs target this game's untextured, prelit terrain only.
+  // The terrain is prelit. Its wire variant carries the ordinary corner UVs.
   s=s.split('\n').filter(line=>!/^    (lq\s+(spotPos|spotDirV|spotColV|singleColor),|ilw\.y\s+spotEnabled,)/.test(line) || kind==='cull' && /singleColor,/.test(line)).join('\n');
   const credit='; Terrain geomorph program derived from TyraX '+kind+' colour renderer.\n; Tyra / TyraX, Apache License 2.0. Reproduce with authoring/prepare-vu.cjs.\n';
-  fs.writeFileSync(path.join(root,'src','terrain_'+kind+'.vclpp'),credit+s);
+  fs.writeFileSync(path.join(root,'src','terrain_'+(textured?'wire_':'')+kind+'.vclpp'),credit+s);
 }
 const stockBBox = path.join(repo,'vendor/tyra/engine/src/renderer/3d/pipeline/static/core/bag/packaging/stapip_bag_packages_bbox.cpp');
 let bbox = fs.readFileSync(stockBBox,'utf8').replace(/\r/g,'');
@@ -71,4 +81,4 @@ bbox = replace(bbox, /#include <tamtypes.h>/, '#include "terrain_bounds.hpp"\n#i
 bbox = replace(bbox, /bboxParts->push_back\(RenderBBox\(t_vertices \+ i \* splitPartSize, partSize\)\);/, 'bboxParts->push_back(terrainvu::partBounds(t_vertices, i * splitPartSize, partSize));');
 bbox = replace(bbox, /\(\*bboxParts\)\[i\] = CoreBBox\(t_vertices \+ i \* splitPartSize, partSize\);/, '(*bboxParts)[i] = terrainvu::partBounds(t_vertices, i * splitPartSize, partSize);');
 fs.writeFileSync(path.join(root,'src/terrain_package_bounds.cpp'),bbox);
-console.log('Prepared both VU1 programs and endpoint-aware package boxes.');
+console.log('Prepared the filled and wire VU1 programs and endpoint-aware package boxes.');

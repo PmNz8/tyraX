@@ -1,4 +1,5 @@
 #include "terrain.hpp"
+#include "terrain_debug.hpp"
 #include <screenshot.h>
 #include <kernel.h>
 #include <delaythread.h>
@@ -60,7 +61,11 @@ struct Selection { u8 id,level; float d2; };
 
 class GameRun : public Game {
  public:
-  GameRun(Engine& e,Config c):engine(e),cfg(c) {}
+  GameRun(Engine& e,Config c):engine(e),cfg(c),smooth(c.arm!=Arm::Hard) {
+    // An interactive hard start can switch on morphing at any time. The
+    // dedicated hard benchmark still loads only the base asset.
+    if (cfg.mode == Run::Play && cfg.arm == Arm::Hard) cfg.arm = Arm::VU;
+  }
   size_t availableBytes() {return static_cast<size_t>(engine.info.getAvailableRAM()*1048576.f);}
   void init() override {
     if(cfg.mode!=Run::Play) {
@@ -76,8 +81,10 @@ class GameRun : public Game {
     engine.renderer.setFrameLimit(cfg.mode==Run::Play);
     engine.renderer.setClearScreenColor(Color(44,105,167,128));
     pipe.setRenderer(&engine.renderer.core);pipe.core.setVU1Clipping(true);
-    pipe.core.setResidentClasses(StaPipQBufferRenderer::StaPipClassColor);
-    if(cfg.arm==Arm::VU) terrainvu::install(pipe);
+    unsigned classes = StaPipQBufferRenderer::StaPipClassColor;
+    if (cfg.mode == Run::Play) classes |= StaPipQBufferRenderer::StaPipClassTextureColor;
+    pipe.core.setResidentClasses(classes);
+    if(cfg.arm==Arm::VU) terrainvu::install(pipe, cfg.mode == Run::Play);
     engine.renderer.renderer3D.usePipeline(pipe);
     if(cfg.mode!=Run::Play) memory("renderer",-1,availableBytes());
     scene.load(cfg.arm,info);
@@ -127,6 +134,12 @@ class GameRun : public Game {
       pipe.core.render(&draws[i].stream->bag);
     }
     pipe.core.endSubmissionBatch();
+    if (play && debug.showHud) {
+      std::array<unsigned, 3> triangles{};
+      for (unsigned i = 0; i < r.visible; ++i)
+        triangles[selected[i].level] += draws[i].stream->bag.count / 3;
+      debug.drawHud(engine, triangles, smooth);
+    }
     engine.renderer.endFrame();
     engine.renderer.core.sync.align3D();
     u32 end=ticks();
@@ -164,7 +177,10 @@ class GameRun : public Game {
  private:
   Pose manual() {
     auto& pad=engine.pad; auto& kb=engine.kbdMouse;
-    if(pad.getClicked().Select || kb.isKeyClicked(0x10)) smooth=!smooth;
+    const auto& clicked = pad.getClicked();
+    if (clicked.Select || kb.isKeyClicked(0x10)) smooth = !smooth;           // M
+    if (clicked.Square || kb.isKeyClicked(0x19)) debug.toggleWire(engine, scene);  // V
+    if (clicked.Triangle || kb.isKeyClicked(0x11)) debug.showHud = !debug.showHud; // N
     if(pad.getClicked().Start || kb.isKeyClicked(0x15)) {
       eye=Vec4(112,290,416); yaw=-0.234f; pitch=0.072f;
     }
@@ -217,7 +233,8 @@ class GameRun : public Game {
   size_t minFree=32u*1024u*1024u;
   unsigned step=0;
   int block=0;
-  bool smooth=true;
+  TerrainDebug debug;
+  bool smooth;
 };
 }
 int main() {

@@ -16,7 +16,7 @@ every tile at full detail.
 
 ## Imported mesh transitions
 
-The [terrain mesh geomorph sample](../examples/terrain-mesh-geomorph) bakes collapse targets for imported meshes and interpolates their positions and shades on VU1.
+The [terrain mesh geomorph sample](../examples/terrain-mesh-geomorph) bakes collapse targets for imported meshes and interpolates their positions and shades on VU1. During free flight, switch morphing with **M**, overlay triangle edges with **V**, and toggle the lower-left triangle counts with **N**.
 
 ## What it does not touch
 

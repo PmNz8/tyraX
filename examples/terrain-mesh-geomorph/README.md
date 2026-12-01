@@ -8,11 +8,25 @@ This standalone PS2 sample uses all 64 tiles of a 4096 × 4096 m Hesiod landscap
 
 Build a native TyraX game once to prepare the PS2DEV toolchain and the Tyra library. From this folder, run `bash build.sh <prepared-tyra-root> <ps2dev-root>`. The first directory contains `Makefile.base` and `engine/bin/libtyra.a`. The PowerShell entry point takes `-EngineRoot`, `-Ps2dev` and `-MsysRoot`. It calls the same build. Both assets ship with the sample.
 
-Open `bin/geomorph-full.elf` in PCSX2 with Host Filesystem enabled. Keep `terrain.bin` and `morph.bin` beside the ELF. The left stick moves, the right stick looks, R1/L1 climb and descend, R2 boosts, Select toggles smooth transitions and Start resets the view. USB keyboard and mouse controls include WASD, mouse look, Space to climb, Q to descend and M to toggle the effect.
+Open `bin/geomorph-full.elf` in PCSX2 with Host Filesystem enabled. Keep `terrain.bin`, `morph.bin` and the `hud/` directory beside the ELF. The left stick moves, the right stick looks, R1/L1 climb and descend, R2 boosts and Start resets the view. With a USB keyboard and mouse, use WASD and mouse look, Space to climb, E to descend, left Shift to boost and R to reset.
+
+## Live comparison
+
+| Action | USB keyboard | PS2 controller |
+|---|---|---|
+| Switch between smooth and hard LOD transitions | M | Select |
+| Show or hide triangle edges on the filled mesh | V | Square |
+| Show or hide the terrain counters | N | Triangle |
+
+The default flight starts with morphing on, edges off and the counters visible at the bottom left. The two view switches work independently and keep the camera in place. Fly through the 448–512 m or 960–1024 m transition band to compare the shapes from one viewpoint.
+
+`TRIS` is the sum of `LOD0`, `LOD1` and `LOD2` for the terrain tiles submitted in the current frame. The counts come from the selected meshes before per-package rejection and VU clipping. Enabling edges draws the same triangles with an edge texture. In the illustrated frame, 2,048 + 1,120 + 1,404 gives 4,572.
+
+![Filled terrain with triangle edges and the per-level triangle counts at bottom left](../../docs/img/terrain-mesh-geomorph-debug.png)
 
 ## Compare the three render paths
 
-The default is VU1. Put `play hard`, `play ee`, or `play vu` in `bin/run.cfg` before booting to choose discrete LOD, interpolation on EE, or interpolation on VU1. `perf vu 3` runs the deterministic ridge flight, diagonal crossing and high overview. The game writes its measurements beside the ELF. The original measurements used PCSX2 2.8.2. [Frame times](results/times.csv) · [EE memory](results/memory.csv) · [VU1 stream layout](VU1.md)
+The default is VU1. Put `play hard`, `play ee`, or `play vu` in `bin/run.cfg` before booting. `play hard` starts with discrete LOD and enables VU1 morphing on the first toggle. `play ee` keeps interpolation on the EE. For repeatable timings, `perf hard 3`, `perf ee 3` and `perf vu 3` run the ridge flight, diagonal crossing and high overview with their original render paths. The benchmark and reference-capture modes omit the HUD and edge material. The game writes its measurements beside the ELF. The original measurements used PCSX2 2.8.2. [Frame times](results/times.csv) · [EE memory](results/memory.csv) · [VU1 stream layout](VU1.md)
 
 ## Asset contract
 
