@@ -1,0 +1,87 @@
+{
+  "config": {
+    "shape": [
+      512,
+      512
+    ],
+    "tiling": [
+      8,
+      8
+    ],
+    "overlap": 0.25
+  },
+  "graphs": [
+    {
+      "id": "graph",
+      "origin": [
+        0,
+        0
+      ],
+      "size": [
+        4096,
+        4096
+      ],
+      "nodes": [
+        {
+          "id": "relief",
+          "type": "CoherentNoise",
+          "params": {
+            "kw": [
+              5.5,
+              4.0
+            ],
+            "seed": 73129,
+            "octaves": 8,
+            "persistence": 0.52
+          }
+        },
+        {
+          "id": "thermal",
+          "type": "Thermal",
+          "params": {
+            "talus_global": 1.3,
+            "duration": 0.18
+          }
+        },
+        {
+          "id": "hydraulic",
+          "type": "HydraulicParticle",
+          "params": {
+            "seed": 73130,
+            "particle_density": 0.15,
+            "c_erosion": 0.065
+          }
+        }
+      ],
+      "links": [
+        [
+          "relief.output",
+          "thermal.input"
+        ],
+        [
+          "thermal.output",
+          "hydraulic.input"
+        ]
+      ]
+    }
+  ],
+  "export": {
+    "path": "teren.png",
+    "ids": [
+      [
+        "graph",
+        "hydraulic",
+        "output"
+      ]
+    ],
+    "shape": [
+      4096,
+      4096
+    ],
+    "tiling": [
+      8,
+      8
+    ],
+    "overlap": 0.25
+  }
+}

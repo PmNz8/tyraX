@@ -1,0 +1,59 @@
+--- a/src/terrain_game.cpp
++++ b/src/terrain_game.cpp
+@@ -1,3 +1,6 @@
++extern "C" { unsigned flightDone=0, flightTable[4560][13]{}; }
++static unsigned flightMark=0,flightPose=0;
++static bool routeActive=false;
+ #include "height_flight.hpp"
+ #include <cstdlib>
+ #include "game_runtime.gen.hpp"
+@@ -238,6 +241,18 @@
+ 
+ 
+ void TerrainGame::loop() {
++  unsigned now;
++  asm volatile("mfc0 %0,$9":"=r"(now)::"memory");
++  if (routeActive && flightDone<4560) {
++    const auto& m=heightflight::stats();
++    unsigned drawn=0, sig=2166136261U;for(auto n:m.drawn){drawn+=n;sig=(sig^n)*16777619U;}
++    const unsigned row[]={flightDone,now-flightMark,flightPose,drawn,sig,m.triangles,m.nativePrepared,
++       m.morphUpdates,m.packWrites,m.surfaceRepacks,m.bufferRecycles,m.poolFences,m.poolFenceTicks};
++    for (unsigned j=0;j<13;++j) flightTable[flightDone][j]=row[j];
++    ++flightDone;
++  }
++  flightMark=now;
++
+   Tyra::HardwareTrace::Scope traceUpdate("Update", Tyra::HardwareTrace::Kind::Span, false);
+   beamBatchCall = 0;  // the light-beam batch slots start over (see BeamBatch)
+ #if TYRA_FRAME_PROFILE
+@@ -823,6 +838,30 @@
+   if (!menuActive) settleStaticBatches();
+   if (!menuActive) settleTerrainChunks();
+   traceUpdate.finish();
++  if (flightDone<4560) {
++    constexpr unsigned targetHz=60, prewarmFrames=4*targetHz,duration=36;
++    const unsigned index=flightDone,step=(index>=prewarmFrames?index-prewarmFrames:0)%(duration*targetHz);
++    static float headingX=.997551f,headingZ=.069943f;
++    const float u=prewarmFrames && index<prewarmFrames?0.f:float(step)/float(duration*targetHz);
++    float x=-300.f,z=-80.f,h=16.f,dx=headingX,dz=headingZ;
++    if(index>=prewarmFrames){
++      const auto routePoint=[&](float v){
++        const float points[][4]={{0.f,-300.f,-80.f,16.f},{.16f,-20.f,-60.f,16.f},{.30f,220.f,60.f,70.f},{.44f,180.f,260.f,95.f},{.58f,180.f,260.f,95.f},{.70f,160.f,245.f,78.f},{.86f,-50.f,150.f,36.f},{1.f,-300.f,-80.f,16.f}};
++        v-=floorf(v);unsigned i=1;while(i<8 && v>points[i][0])++i;const auto&a=points[i-1];const auto&b=points[i];const float q=(v-a[0])/(b[0]-a[0]),s=q*q*(3.f-2.f*q);
++        return Vec4(a[1]+(b[1]-a[1])*s,a[2]+(b[2]-a[2])*s,a[3]+(b[3]-a[3])*s,0);
++      };
++      const auto routeHeading=[&](float v){
++        const float headings[][2]={{0.f,.07f},{.16f,.30f},{.30f,.85f},{.44f,1.65f},{.58f,1.65f},{.70f,3.45f},{.86f,3.65f},{1.f,6.3531853f}};
++        v-=floorf(v);unsigned i=1;while(i<8 && v>headings[i][0])++i;const auto&a=headings[i-1];const auto&b=headings[i];const float q=(v-a[0])/(b[0]-a[0]),s=q*q*(3.f-2.f*q);return a[1]+(b[1]-a[1])*s;
++      };
++      const auto p=routePoint(u);x=p.x;z=p.y;h=p.z;const float yaw=routeHeading(u);headingX=cosf(yaw);headingZ=sinf(yaw);dx=headingX;dz=headingZ;
++    }
++    Vec4 eye(x,heightflight::height(x,z)+h,z);Vec4 look(x+dx*60.f,eye.y+(h-16.f)*.25f,z+dz*60.f);
++    cameraPosition=eye;cameraLookAt=look;
++    unsigned stamp=2166136261U;
++    for (float v : {eye.x,eye.y,eye.z,look.x,look.y,look.z}) {unsigned u;__builtin_memcpy(&u,&v,4);stamp=(stamp^u)*16777619U;}
++    flightPose=stamp;routeActive=true;
++  }
+   engine->renderer.beginFrame(CameraInfo3D(&cameraPosition, &cameraLookAt, &cameraUp));
+   {
+     engine->renderer.renderer3D.usePipeline(stapip);

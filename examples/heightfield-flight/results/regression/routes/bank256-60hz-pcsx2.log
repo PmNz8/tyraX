@@ -1,0 +1,398 @@
+[    0,0447] Program Path: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\pcsx2-qt.exe
+[    0,0448] AppRoot Directory: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz
+[    0,0449] Resources Directory: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\resources
+[    0,0451] DataRoot Directory: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz
+[    0,0452] Loading config from F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\inis\PCSX2.ini.
+[    0,0468] Loading secrets from F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\inis\secrets.ini.
+[    0,0506] BIOS Directory: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\bios
+[    0,0507] Snapshots Directory: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\snaps
+[    0,0507] Savestates Directory: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\sstates
+[    0,0507] MemoryCards Directory: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\memcards
+[    0,0507] Logs Directory: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\logs
+[    0,0507] Cheats Directory: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\cheats
+[    0,0507] Patches Directory: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\patches
+[    0,0508] Covers Directory: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\covers
+[    0,0508] Game Settings Directory: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\gamesettings
+[    0,0508] Resources Directory: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\resources
+[    0,0508] User Resources Directory: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\resources
+[    0,0508] Cache Directory: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\cache
+[    0,0508] Textures Directory: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\textures
+[    0,0509] Input Profile Directory: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\inputprofiles
+[    0,0509] Video Dumping Directory: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\videos
+[    0,0509] Debugger Layouts Directory: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\inis\debuggerlayouts
+[    0,0509] Debugger Settings Directory: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\inis\debuggersettings
+[    0,0564] Loaded translation file for language pl-PL
+[    0,0623] PCSX2 v2.8.2
+[    0,0624] Savestate version: 0x9a590000
+[    0,0624] 
+[    0,0624] 
+[    0,0625] Host Machine Init:
+[    0,0626]   Operating System = Microsoft Windows 10+
+[    0,0626]   Available RAM    = 8952 MB (8.74 GB)
+[    0,0626]   Physical RAM     = 32100 MB (31.35 GB)
+[    0,0626] 
+[    0,0627]   Processor        = Intel 11th Gen Core i5-11400T
+[    0,0627]   Core Count       = 6 cores
+[    0,0627]   Thread Count     = 12 threads
+[    0,0627]   Cluster Count    = 1 clusters
+[    0,0652]   Power Profile    = 'Wysoka wydajność'
+[    0,0653]   Power States (min/max)
+[    0,0653]     AC             = 100% / 100%
+[    0,0653]     Battery        = 5% / 100%
+[    0,0653] 
+[    0,0653] CPU Extensions Detected:
+[    0,0654]   AVX AVX2 AVX512F
+[    0,0654] 
+[    0,0654] Graphics Adapters Detected:
+[    0,0762]   GPU              = Intel(R) UHD Graphics 730
+[    0,0763]   Driver Version   = 32.0.101.7092
+[    0,0763] 
+[    0,0772]   GPU              = Microsoft Basic Render Driver
+[    0,0773]   Driver Version   = 10.0.19041.5794
+[    0,0773] 
+[    0,0774] Allocating host memory for virtual systems...
+[    0,0837]   EE Main Memory                   @ 0x000001F82C690000 -> 0x000001F835590000 [143mb]
+[    0,0838]   IOP Main Memory                  @ 0x000001F835590000 -> 0x000001F83D690000 [129mb]
+[    0,0839]   VU0/1 On-Chip Memory             @ 0x000001F83D690000 -> 0x000001F83D790000 [1mb]
+[    0,0839]   VTLB Virtual Map                 @ 0x000001F83D790000 -> 0x000001F83DF90000 [8mb]
+[    0,0839]   VTLB Address Map                 @ 0x000001F83DF90000 -> 0x000001F83E390000 [4mb]
+[    0,0839]   R5900 Recompiler Cache           @ 0x000001F83E390000 -> 0x000001F842390000 [64mb]
+[    0,0840]   R3000A Recompiler Cache          @ 0x000001F842390000 -> 0x000001F844390000 [32mb]
+[    0,0840]   Micro VU0 Recompiler Cache       @ 0x000001F845390000 -> 0x000001F849390000 [64mb]
+[    0,0840]   Micro VU1 Recompiler Cache       @ 0x000001F849390000 -> 0x000001F84D390000 [64mb]
+[    0,0840]   VIF0 Unpack Recompiler Cache     @ 0x000001F844390000 -> 0x000001F844B90000 [8mb]
+[    0,0840]   VIF1 Unpack Recompiler Cache     @ 0x000001F844B90000 -> 0x000001F845390000 [8mb]
+[    0,0841]   VIF Unpack Recompiler Cache      @ 0x000001F84D390000 -> 0x000001F84D490000 [1mb]
+[    0,0841]   GS Software Renderer             @ 0x000001F84D490000 -> 0x000001F851490000 [64mb]
+[    0,0853] Fastmem area: 000001F852460000 - 000001F95245FFFF
+[    0,0865] Generating SSE-optimized unpacking functions for VIF interpreters...
+[    0,0867] Unpack function generation complete.  Generated function statistics:
+[    0,0867]   Reserved buffer    : 1048576 bytes @ 0x000001F84D390000
+[    0,0867]   x86 code generated : 7422 bytes
+[    0,0867] 
+[    0,0923] SDLInputSource: Using Controller DB from resources.
+[    0,3670] SDLInputSource: 886 gamepad mappings are loaded.
+[    0,3829] Surface refresh rate: 143.9992 Hz
+[    0,4307] Enumerated 1 devices
+[    0,4373] Wireless Controller has 14 buttons, 6 axes, 1 hats
+[    0,4654] Settings: Advanced Settings are enabled; only proceed if you know what you're doing! No support will be provided if you have the option enabled.
+[    0,4669] Loading BIOS...
+[    0,4673] BIOS Found: Europe  v02.00(14/06/2004)  Console 20040614-100914
+[    0,4711] BIOS rom1 module not found, skipping...
+[    0,4713] BIOS rom2 module not found, skipping...
+[    0,4715] Mechacon version: 0x00020603
+[    0,4716] Opening CDVD...
+[    0,4741] Initializing Elf: 3061596 bytes
+[    0,4749] Disc changed to .
+[    0,4750]   Name: height-route [?]
+[    0,4750]   Serial: height-route
+[    0,4750]   Version: 
+[    0,4751]   CRC: A99573C1
+[    0,4752] No game settings found (tried 'F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\gamesettings\A99573C1.ini')
+[    0,4753] Applying settings...
+[    0,4779] [Unsafe Settings] Wykrywanie pętli oczekiwania EE nie jest włączone, może to zmniejszyć wydajność.
+[    0,4779] [Unsafe Settings]est wyłączone, może to zmniejszyć wydajność.
+[    0,4779] [Unsafe Settings]
+[    0,4780] OSD [performance_settings_warning]:  Wykrywanie pętli oczekiwania EE nie jest włączone, może to zmniejszyć wydajność.
+[    0,4780]  Wykrywanie wirowania INTC nie jest włączone, może to zmniejszyć wydajność.
+[    0,4780]  Natychmiastowe VU1 jest wyłączone, może to zmniejszyć wydajność.
+[    0,4780]  Poprawka dla flagi mVU nie jest włączona, to może zmniejszyć wydajność.
+[    0,4783] GameDB: Has not been initialized yet, initializing...
+[    0,6032] GameDB: 12841 games on record (loaded in 124,90ms)
+[    0,6959] Reopening memory cards...
+[    0,6961] (FileMcd) Creating new 8MB memory card: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\memcards\Mcd001.ps2
+[    0,7305] McdSlot 0 [File]: Mcd001.ps2 [8 MB, UNFORMATTED]
+[    0,7307] (FileMcd) Creating new 8MB memory card: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\pcsx2-reg-route-256-60hz\memcards\Mcd002.ps2
+[    0,7648] McdSlot 1 [File]: Mcd002.ps2 [8 MB, UNFORMATTED]
+[    0,7668] HLE Host: Set 'host:' root path to: F:\CD\PS2_TEST\.tyrax-tools\reg-routes\final-route\bank256-60hz\bin
+[    0,7676] EE/iR5900 Recompiler Reset
+[    0,8058] iR3000A Recompiler reset.
+[    0,8319] Resetting host memory for virtual systems...
+[    1,5165] Time Zone Offset: GMT+00:00
+[    1,5167] Time Zone Location: London
+[    1,5168] DST: Winter Time
+[    1,5168] Time Format: 24-Hour
+[    1,5168] Date Format: YYYY/MM/DD
+[    1,5168] System Time Basis: Operating System Time
+[    1,5169] Resulting System Time: 2026-12-02 15:17:45
+[    1,5169] Close virtual disk tray
+[    1,5169] Media already loaded (fast boot)
+[    1,5169] Opening GS...
+[    1,5982] VK: Enabling extension: VK_KHR_get_surface_capabilities2
+[    1,6273] Sampler feedback tier 0.9 found for Intel GPU, defaulting to Vulkan.
+[    1,6450] acquireRenderWindow() recreate=true fullscreen=false render_to_main=true surfaceless=false
+[    1,6503] Surface refresh rate: 143.9992 Hz
+[    1,6504] updateRelativeMode(): relative=yes, clip=no
+[    1,6506] updateCursor(): Cursor is now hidden
+[    1,6681] VK: Enabling extension: VK_KHR_surface
+[    1,6682] VK: Enabling extension: VK_KHR_win32_surface
+[    1,6682] VK: Enabling extension: VK_KHR_get_surface_capabilities2
+[    1,7042] No GPU requested, using first (Intel(R) UHD Graphics 730)
+[    1,7043] 2 vulkan queue families
+[    1,7044] VK: Enabling extension: VK_KHR_swapchain
+[    1,7044] VK: Enabling extension: VK_KHR_push_descriptor
+[    1,7045] VK: Enabling extension: VK_EXT_provoking_vertex
+[    1,7045] VK: Enabling extension: VK_EXT_memory_budget
+[    1,7045] VK: Enabling extension: VK_EXT_calibrated_timestamps
+[    1,7045] VK: Enabling extension: VK_EXT_attachment_feedback_loop_layout
+[    1,7045] VK: Enabling extension: VK_EXT_line_rasterization
+[    1,7046] VK: Enabling extension: VK_KHR_driver_properties
+[    1,7046] VK: Enabling extension: VK_EXT_full_screen_exclusive
+[    1,7046] VK: Enabling extension: VK_EXT_fragment_shader_interlock
+[    1,7251] GPU timing is supported (TS=1 TS valid bits=36, TS period=83,333336)
+[    1,7252] GPU pipeline statistics is supported
+[    1,7252] VK_EXT_provoking_vertex is supported
+[    1,7252] VK_EXT_memory_budget is supported
+[    1,7253] VK_EXT_calibrated_timestamps is supported
+[    1,7253] VK_EXT_rasterization_order_attachment_access is NOT supported
+[    1,7253] VK_EXT_swapchain_maintenance1 is NOT supported
+[    1,7253] VK_EXT_full_screen_exclusive is supported
+[    1,7253] VK_KHR_driver_properties is supported
+[    1,7253] VK_EXT_attachment_feedback_loop_layout is supported
+[    1,7254] VK_EXT_fragment_shader_interlock is supported
+[    1,7272] Creating a swap chain with 2 images in present mode VK_PRESENT_MODE_IMMEDIATE_KHR
+[    1,7985] Optional features: primitive_id texture_barrier provoking_vertex_last vs_expand
+[    1,7986] Using hardware for point expansion and hardware for line expansion.
+[    4,4035] Vulkan Graphics Driver Info:
+[    4,4036] Driver 0.405.2996
+[    4,4036] Vulkan 1.4.323
+[    4,4036] Conformance Version 1.4.0.0
+[    4,4037] 101.7092
+[    4,4037] Intel Corporation
+[    4,4037] Intel(R) UHD Graphics 730
+[    4,4073] Processor count: 6 cores, 12 processors, 1 clusters
+[    4,4074] Ordered processor list: 0, 2, 4, 6, 8, 10
+[    4,4077] Opening SPU2...
+[    4,4092] Creating Cubeb audio stream, sample rate = 48000, expansion = Disabled, buffer = 50, latency = 20, stretching enabled, driver = , device = 
+[    4,4181] MultiPause time: 496ns
+[    4,4182] MultiPause time: 535ns
+[    4,4184] MultiPause time: 515ns
+[    4,4353] cubeb_wasapi.cpp:2019:default device period: 100000, minimum device period: 30000
+[    4,4354] cubeb_wasapi.cpp:2034:Minimum latency in frames: 480
+[    4,4355] Minimum latency: 10 ms (480 audio frames)
+[    4,4356] Allocated buffer of 38400 frames for buffer of 50 ms [expansion Disabled (block size 2048), stretch enabled, target size 2432].
+[    4,4358] cubeb_wasapi.cpp:2724:(000001F95BCF2110) Setup render: device=0000000000000000
+[    4,4543] cubeb_wasapi.cpp:2440:Setup requested=[f=2 r=48000 c=2 l=3] mix=[f=2 r=48000 c=2 l=3]
+[    4,5199] cubeb_wasapi.cpp:2538:Buffer size is: 1056 for render
+[    4,5199] 
+[    4,5481] cubeb_wasapi.cpp:2791:Target sample rate: 48000
+[    4,5482] cubeb_resampler_internal.h:553:Input and output sample-rate match, target rate of 48000Hz
+[    4,5482] cubeb_wasapi.cpp:2999:Follow the system default input or/and output devices
+[    4,5487] cubeb_wasapi.cpp:3027:Stream init successful (000001F95BCF2110)
+[    4,5498] Initializing Pad...
+[    4,5499] cubeb_wasapi.cpp:1552:MMCSS render thread promoted (task index 505)
+[    4,5499] Initializing SIO2...
+[    4,5500] Initializing SIO0...
+[    4,5500] Opening DEV9...
+[    4,5500] DEV9: DEV9init
+[    4,5501] DEV9: DEV9init2
+[    4,5501] DEV9: DEV9init3
+[    4,5564] DEV9: DEV9init ok
+[    4,5565] DEV9: DEV9open
+[    4,5565] Opening USB...
+[    4,5566] (USB) Creating a HID Keyboard (Konami) in port 1
+[    4,5567] (UsbHIDState): Missing host mapping for QKey 'ACBack'
+[    4,5567] (UsbHIDState): Missing host mapping for QKey 'ACBookmarks'
+[    4,5567] (UsbHIDState): Missing host mapping for QKey 'ACForward'
+[    4,5570] (UsbHIDState): Missing host mapping for QKey 'ACHome'
+[    4,5581] (UsbHIDState): Missing host mapping for QKey 'ACRefresh'
+[    4,5581] (UsbHIDState): Missing host mapping for QKey 'Again'
+[    4,5582] (UsbHIDState): Missing host mapping for QKey 'Alt_r'
+[    4,5582] (UsbHIDState): Missing host mapping for QKey 'AudioMute'
+[    4,5582] (UsbHIDState): Missing host mapping for QKey 'AudioNext'
+[    4,5582] (UsbHIDState): Missing host mapping for QKey 'AudioPlay'
+[    4,5583] (UsbHIDState): Missing host mapping for QKey 'AudioPrev'
+[    4,5583] (UsbHIDState): Missing host mapping for QKey 'AudioStop'
+[    4,5583] (UsbHIDState): Missing host mapping for QKey 'Caps_lock'
+[    4,5583] (UsbHIDState): Missing host mapping for QKey 'Compose'
+[    4,5584] (UsbHIDState): Missing host mapping for QKey 'Computer'
+[    4,5584] (UsbHIDState): Missing host mapping for QKey 'Control_r'
+[    4,5585] (UsbHIDState): Missing host mapping for QKey 'Front'
+[    4,5585] (UsbHIDState): Missing host mapping for QKey 'KatakanaHiragana'
+[    4,5586] (UsbHIDState): Missing host mapping for QKey 'Lf'
+[    4,5586] (UsbHIDState): Missing host mapping for QKey 'Mail'
+[    4,5586] (UsbHIDState): Missing host mapping for QKey 'MediaSelect'
+[    4,5587] (UsbHIDState): Missing host mapping for QKey 'Num_lock'
+[    4,5587] (UsbHIDState): Missing host mapping for QKey 'Power'
+[    4,5587] (UsbHIDState): Missing host mapping for QKey 'Props'
+[    4,5590] (UsbHIDState): Missing host mapping for QKey 'Ro'
+[    4,5590] (UsbHIDState): Missing host mapping for QKey 'Scroll_lock'
+[    4,5592] (UsbHIDState): Missing host mapping for QKey 'Shift_r'
+[    4,5592] (UsbHIDState): Missing host mapping for QKey 'Sysrq'
+[    4,5594] (UsbHIDState): Missing host mapping for QKey 'Wake'
+[    4,5596] (UsbHIDState): Missing host mapping for QKey 'Yen'
+[    4,5597] (USB) Creating a HID Mouse in port 2
+[    4,5600] Opening FW...
+[    4,5617] Frame rate: 60, target speed: 1, target frame rate: 60, ticks per frame: 166666
+[    4,5842] VM subsystems initialized in 4118,71 ms
+[    4,6017] SDLInputSource: Gamepad 1 inserted
+[    4,6021] SDLInputSource: Opened gamepad 1 (instance id 1, player id 0): PS4 Controller
+[    4,6022] SDLInputSource: Gamepad 0 has 6 axes and 12 buttons
+[    4,6023] SDLInputSource: Rumble is supported on 'PS4 Controller' via gamepad
+[    4,6023] OSD [controller_connected_SDL-0]: Kontroler SDL-0 podłączony.
+[    4,8076] R3000 Debugger: Branch to 0x890 (SYSMEM). Clearing modules.
+[    4,8111] RegisterLibraryEntries: excepman version 1.01
+[    4,8132] RegisterLibraryEntries:  intrman version 1.02
+[    4,8135] RegisterLibraryEntries:   ssbusc version 1.01
+[    4,8141] RegisterLibraryEntries:  dmacman version 1.02
+[    4,8149] RegisterLibraryEntries:  timrman version 1.01
+[    4,8153] RegisterLibraryEntries:  sysclib version 1.01
+[    4,8155] RegisterLibraryEntries:    stdio version 1.01
+[    4,8157] RegisterLibraryEntries:  heaplib version 1.01
+[    4,8166] FW: read mem 0x1f80847c: 0x10000001
+[    4,8166] FW: write mem 0x1f808414: 0x417f0000
+[    4,8166] FW: read mem 0x1f808400: 0xffc00001
+[    4,8166] FW: write mem 0x1f80844c: 0xffffffff
+[    4,8167] FW: write mem 0x1f808420: 0xffffffff
+[    4,8167] FW: write mem 0x1f808428: 0xffffffff
+[    4,8167] FW: write mem 0x1f808430: 0xffffffff
+[    4,8182] RegisterLibraryEntries:   thbase version 1.01
+[    4,8185] RegisterLibraryEntries:  thevent version 1.01
+[    4,8186] RegisterLibraryEntries:  thsemap version 1.01
+[    4,8186] RegisterLibraryEntries:  thmsgbx version 1.01
+[    4,8187] RegisterLibraryEntries:  thfpool version 1.01
+[    4,8188] RegisterLibraryEntries:  thvpool version 1.01
+[    4,8208] RegisterLibraryEntries:   vblank version 1.01
+[    4,8219] RegisterLibraryEntries:    ioman version 1.02
+[    4,8236] RegisterLibraryEntries:  modload version 1.01
+[    4,8243] RegisterLibraryEntries:   romdrv version 2.01
+[    4,8248] RegisterLibraryEntries:    stdio version 1.02
+[    4,8255] RegisterLibraryEntries:   sifman version 1.01
+[    4,8273] Creating a swap chain with 2 images in present mode VK_PRESENT_MODE_IMMEDIATE_KHR
+[    5,2808] RegisterLibraryEntries:   sifcmd version 1.01
+[    5,2844] Initializing Elf: 3061596 bytes
+[    5,2867] ELF Loading: host:height-route.elf, Game CRC = A99573C1, EntryPoint = 0x00100CA0
+[    5,2939] RegisterLibraryEntries:  cdvdman version 1.01
+[    5,2976] RegisterLibraryEntries:  cdvdfsv version 1.01
+[    5,3020] RegisterLibraryEntries:  secrman version 1.03
+[    5,3024] RegisterLibraryEntries:   eesync version 1.01
+[    5,3420] ELF host:height-route.elf with entry point at 0x00100CA0 is executing.
+[    5,3422] ELF changed, active CRC A99573C1 (host:height-route.elf)
+[    5,3451] Applying core settings...
+[    5,3465] [Unsafe Settings] Wykrywanie pętli oczekiwania EE nie jest włączone, może to zmniejszyć wydajność.
+[    5,3466] [Unsafe Settings]est wyłączone, może to zmniejszyć wydajność.
+[    5,3466] [Unsafe Settings]
+[    5,3467] OSD [performance_settings_warning]:  Wykrywanie pętli oczekiwania EE nie jest włączone, może to zmniejszyć wydajność.
+[    5,3467]  Wykrywanie wirowania INTC nie jest włączone, może to zmniejszyć wydajność.
+[    5,3467]  Natychmiastowe VU1 jest wyłączone, może to zmniejszyć wydajność.
+[    5,3468]  Poprawka dla flagi mVU nie jest włączona, to może zmniejszyć wydajność.
+[    5,3468] Updating CPU configuration...
+[    5,3468] iR3000A Recompiler reset.
+[    5,4505] iR3000A Recompiler reset.
+[    5,4751] EE/iR5900 Recompiler Reset
+[    5,4948] BIOS: Successfully found the instruction pattern. Assuming the thread list is here: 8001a640
+[    5,4999] Warning: GetOsdConfigParam2 Reading extended language/version configs, may be incorrect!
+[    5,5264] R3000 Debugger: Branch to 0x890 (SYSMEM). Clearing modules.
+[    5,5317] RegisterLibraryEntries: excepman version 1.01
+[    5,5344] RegisterLibraryEntries:  intrman version 1.02
+[    5,5348] RegisterLibraryEntries:   ssbusc version 1.01
+[    5,5368] RegisterLibraryEntries:  dmacman version 1.02
+[    5,5381] RegisterLibraryEntries:  timrman version 1.01
+[    5,5391] RegisterLibraryEntries:  sysclib version 1.01
+[    5,5407] RegisterLibraryEntries:    stdio version 1.01
+[    5,5414] RegisterLibraryEntries:  heaplib version 1.01
+[    5,5482] RegisterLibraryEntries:   thbase version 1.01
+[    5,5486] RegisterLibraryEntries:  thevent version 1.01
+[    5,5487] RegisterLibraryEntries:  thsemap version 1.01
+[    5,5491] RegisterLibraryEntries:  thmsgbx version 1.01
+[    5,5510] RegisterLibraryEntries:  thfpool version 1.01
+[    5,5511] RegisterLibraryEntries:  thvpool version 1.01
+[    5,5538] RegisterLibraryEntries:   vblank version 1.01
+[    5,5553] RegisterLibraryEntries:    ioman version 1.02
+[    5,5581] RegisterLibraryEntries:  modload version 1.01
+[    5,5593] RegisterLibraryEntries:   romdrv version 2.01
+[    5,5602] RegisterLibraryEntries:    stdio version 1.02
+[    5,5616] RegisterLibraryEntries:   sifman version 1.01
+[    5,5642] RegisterLibraryEntries:   sifcmd version 1.01
+[    5,5713] RegisterLibraryEntries:  cdvdman version 1.01
+[    5,5749] RegisterLibraryEntries:  cdvdfsv version 1.01
+[    5,5790] RegisterLibraryEntries:  secrman version 1.03
+[    5,5797] RegisterLibraryEntries:   eesync version 1.01
+[    5,6066] RegisterLibraryEntries:   iomanx version 1.01
+[    5,6126] RegisterLibraryEntries:  sio2man version 2.07
+[    5,6130] RegisterLibraryEntries:  sio2man version 1.02
+[    5,6157] RegisterLibraryEntries:   padman version 1.02
+[    5,6183] RegisterLibraryEntries:    libsd version 1.04
+[    5,6430] RegisterLibraryEntries:   audsrv version 1.04
+[    5,6537] UpdateVSyncRate: Mode Changed to SDTV 480p.
+[    5,6537] Frame rate: 59.94, target speed: 1, target frame rate: 59.94, ticks per frame: 166833
+[    5,6538] Set GS CRTC configuration. SDTV   720x480 @ 59.94 Progressive (FRAME)
+[    6,0521] Pad: DS2 Config Finished - P1/S1 - AL: Off - AB: Usable - VS: Disabled - VL: Disabled - RB: D (0x00000000)
+[    6,1521] Pad: DS2 Config Finished - P1/S1 - AL: On - AB: Locked - VS: Disabled - VL: Disabled - RB: D (0x00000000)
+[    6,3523] Pad: DS2 Config Finished - P1/S1 - AL: On - AB: Locked - VS: Disabled - VL: Disabled - RB: D (0x00000000)
+[    6,6525] Pad: DS2 Config Finished - P1/S1 - AL: On - AB: Locked - VS: Disabled - VL: Disabled - RB: D+A+P (0x0003FFFF)
+[    6,8526] Pad: DS2 Config Finished - P1/S1 - AL: On - AB: Locked - VS: Disabled - VL: Disabled - RB: D+A+P (0x0003FFFF)
+[    6,9531] Pad: DS2 Config Finished - P1/S1 - AL: On - AB: Locked - VS: Normal - VL: Normal - RB: D+A+P (0x0003FFFF)
+[    8,4895] microVU1: Cached Prog = [000] [PC=0000] [List=01] (Cache=0,000%) [0,0mb]
+[    8,4929] microVU1: Cached Prog = [001] [PC=0700] [List=01] (Cache=0,253%) [0,1mb]
+[    8,5034] microVU1: Cached Prog = [002] [PC=3fd0] [List=01] (Cache=0,506%) [0,3mb]
+[   11,3398] microVU1: Cached Prog = [003] [PC=0710] [List=01] (Cache=0,507%) [0,3mb]
+[   11,3399] microVU1: 2 cycle stall on branch instruction [07c8]
+[   11,3409] microVU1: 3 cycle stall on branch instruction [0a60]
+[   11,3419] microVU1: 3 cycle stall on branch instruction [0a60]
+[   11,3426] microVU1: 3 cycle stall on branch instruction [0a60]
+[   11,3432] microVU1: 3 cycle stall on branch instruction [0a60]
+[   11,3432] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   11,3498] microVU1: 3 cycle stall on branch instruction [0a60]
+[   11,3500] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   11,3506] microVU1: 3 cycle stall on branch instruction [0a60]
+[   11,3507] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   11,3513] microVU1: 3 cycle stall on branch instruction [0a60]
+[   11,3513] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   11,3518] microVU1: 3 cycle stall on branch instruction [0a60]
+[   11,3519] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   11,3523] microVU1: 3 cycle stall on branch instruction [0a60]
+[   11,3524] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   11,3526] microVU1: 3 cycle stall on branch instruction [0a60]
+[   11,3527] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   11,3531] microVU1: 3 cycle stall on branch instruction [0a60]
+[   11,3531] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   11,3536] microVU1: 3 cycle stall on branch instruction [0a60]
+[   11,3537] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   11,3543] microVU1: 3 cycle stall on branch instruction [0a60]
+[   11,3544] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   11,3550] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   11,3553] microVU1: 3 cycle stall on branch instruction [0a60]
+[   11,3553] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   11,3557] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   11,3563] microVU1: 3 cycle stall on branch instruction [0a60]
+[   11,3564] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   11,3569] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   11,3574] microVU1: 3 cycle stall on branch instruction [0a60]
+[   11,3575] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   11,3580] microVU1: 3 cycle stall on branch instruction [07f0]
+[   18,6958] microVU1: Cached Prog = [004] [PC=12b0] [List=01] (Cache=1,512%) [0,9mb]
+[   18,6960] microVU1: 2 cycle stall on branch instruction [07c8]
+[   18,6972] microVU1: 3 cycle stall on branch instruction [0a60]
+[   18,6984] microVU1: 3 cycle stall on branch instruction [0a60]
+[   18,6992] microVU1: 3 cycle stall on branch instruction [0a60]
+[   18,7001] microVU1: 3 cycle stall on branch instruction [0a60]
+[   18,7002] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   18,7078] microVU1: 3 cycle stall on branch instruction [0a60]
+[   18,7080] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   18,7086] microVU1: 3 cycle stall on branch instruction [0a60]
+[   18,7087] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   18,7093] microVU1: 3 cycle stall on branch instruction [0a60]
+[   18,7094] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   18,7099] microVU1: 3 cycle stall on branch instruction [0a60]
+[   18,7100] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   18,7105] microVU1: 3 cycle stall on branch instruction [0a60]
+[   18,7106] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   18,7110] microVU1: 3 cycle stall on branch instruction [0a60]
+[   18,7110] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   18,7115] microVU1: 3 cycle stall on branch instruction [0a60]
+[   18,7116] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   18,7120] microVU1: 3 cycle stall on branch instruction [0a60]
+[   18,7121] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   18,7125] microVU1: 3 cycle stall on branch instruction [0a60]
+[   18,7126] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   18,7130] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   18,7135] microVU1: 3 cycle stall on branch instruction [0a60]
+[   18,7136] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   18,7140] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   18,7145] microVU1: 3 cycle stall on branch instruction [0a60]
+[   18,7146] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   18,7151] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   18,7156] microVU1: 3 cycle stall on branch instruction [0a60]
+[   18,7156] microVU1: 3 cycle stall on branch instruction [0ae8]
+[   18,7161] microVU1: 3 cycle stall on branch instruction [07f0]

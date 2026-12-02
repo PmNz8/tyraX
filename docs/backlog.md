@@ -4,6 +4,21 @@ This is only unfinished work that still has a clear payoff and a testable end.
 Finished investigations belong in commit history; reusable facts belong in the
 relevant guide or developer skill.
 
+## Recent completion
+
+- **Immediate presentation and VU1 completion.** Fixed the race between the
+  final PATH1 primitive and the PATH3 draw-target switch. The runnable
+  [heightfield coverage test](../examples/heightfield-flight/results/post-benchmark.md)
+  checks the disputed pixels at both split distances.
+
+- **PR #4 heightfield surface/draw-bank ownership — DONE 2026-12-02.** The
+  production example now separates 384 logical surfaces from 320 on-demand expanded draw
+  banks by default, with generation-checked ownership, conditional VIF1 fences
+  and separate preparation/repack/recycling counters. See
+  [heightfield-flight](../examples/heightfield-flight/README.md). The
+  follow-up measured the complete VIF bodies owned by these mutable strips.
+  The playable example uses package caching during movement and allows whole-packet replay after eight stable draws. The [regression report](../examples/heightfield-flight/results/regression/README.md) records the CPU and RAM trade-off.
+
 ## devlink: what is left (2026-11-08)
 
 All five phases are in and verified on a PS2 (docs/devlink.md). Left:

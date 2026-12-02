@@ -231,6 +231,10 @@ class StaPipBag {
    * the full field-by-field facts, always correct. */
   u8 revisionClass = 0;
 
+  /** Set before submission. Deferred command construction reads this hint;
+   * stream versions and pending-reader fences still govern data lifetime. */
+  bool cacheWholeBody = true;
+
   /** Modified by TyraX: renderer-owned. The frame recorder's list
    * generation this bag was last recorded in (StaPipCore::recordSeq), so
    * "is this bag already in the recorded list" is one compare instead of a

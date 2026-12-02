@@ -1,0 +1,84 @@
+--- a/src/terrain_game.cpp
++++ b/src/terrain_game.cpp
+@@ -1,3 +1,19 @@
++extern "C" { unsigned testDone=0, testBanks=0,testCache=0; int testSteps=4; unsigned testTable[12*24][17]{}; }
++static constexpr float testPoses[12][6]={{-0x1.bf00000000000p+9F,0x1.5a7b560000000p+9F,-0x1.c980000000000p+9F,-0x1.be8fac0000000p+9F,0x1.5ab8b20000000p+9F,-0x1.c980000000000p+9F},
++{0x1.8b80f60000000p+2F,0x1.e843aa0000000p+7F,-0x1.4710d00000000p+8F,0x1.bc6efa0000000p+2F,0x1.e9434c0000000p+7F,-0x1.47792e0000000p+8F},
++{-0x1.7e00000000000p+8F,0x1.f0817e0000000p+7F,0x1.6d00000000000p+8F,-0x1.7d2d440000000p+8F,0x1.f176f40000000p+7F,0x1.6cb21e0000000p+8F},
++{0x1.d400000000000p+6F,0x1.bdfd5c0000000p+8F,0x1.b680000000000p+9F,0x1.d376360000000p+6F,0x1.be6cb40000000p+8F,0x1.b60e0a0000000p+9F},
++{0x1.d400000000000p+6F,0x1.b7f3de0000000p+8F,0x1.a980000000000p+9F,0x1.d376360000000p+6F,0x1.b863360000000p+8F,0x1.a90e0a0000000p+9F},
++{0x1.d400000000000p+6F,0x1.baf3de0000000p+8F,0x1.a980000000000p+9F,0x1.d376360000000p+6F,0x1.bb63360000000p+8F,0x1.a90e0a0000000p+9F},
++{0x1.c100000000000p+9F,0x1.0a58080000000p+9F,0x1.3680000000000p+9F,0x1.c099540000000p+9F,0x1.0a0b980000000p+9F,0x1.3680000000000p+9F},
++{0x1.0400000000000p+7F,0x1.bbd9620000000p+8F,0x1.b680000000000p+9F,0x1.0400000000000p+7F,0x1.bb40800000000p+8F,0x1.b619540000000p+9F},
++{0x1.ba80000000000p+9F,0x1.0368da0000000p+9F,0x1.2980000000000p+9F,0x1.ba233c0000000p+9F,0x1.03a0860000000p+9F,0x1.293b980000000p+9F},
++{0x1.ba80000000000p+9F,0x1.0368da0000000p+9F,0x1.2980000000000p+9F,0x1.ba233c0000000p+9F,0x1.03a0860000000p+9F,0x1.293b980000000p+9F},
++{0x1.ba80000000000p+9F,0x1.0368da0000000p+9F,0x1.2980000000000p+9F,0x1.ba233c0000000p+9F,0x1.03a0860000000p+9F,0x1.293b980000000p+9F},
++{0x1.ba80000000000p+9F,0x1.0368da0000000p+9F,0x1.2980000000000p+9F,0x1.ba233c0000000p+9F,0x1.03a0860000000p+9F,0x1.293b980000000p+9F}};
++static constexpr int steps[12]={4,4,4,4,4,4,4,4,4,5,6,8};
++static unsigned phaseFrame=0, previousTime=0;
++static bool testActive=false;
+ #include "height_flight.hpp"
+ #include <cstdlib>
+ #include "game_runtime.gen.hpp"
+@@ -238,6 +254,23 @@
+ 
+ 
+ void TerrainGame::loop() {
++  unsigned now;
++  asm volatile("mfc0 %0,$9":"=r"(now)::"memory");
++  if (testActive && phaseFrame<12*96) {
++    const auto& m=heightflight::stats();
++    if (phaseFrame%96>=72) {
++      auto* out=testTable[testDone];
++      unsigned drawn=0; for(auto v:m.drawn) drawn+=v;
++      const unsigned row[]={phaseFrame/96,phaseFrame%96,now-previousTime,drawn,m.triangles,
++         m.cacheMisses,m.nativePrepared,m.morphUpdates,m.packWrites,m.surfaceRepacks,
++         m.tileRecycles,m.bufferRecycles,m.poolFences,m.poolFenceTicks,testBanks,testCache,m.deferredSubmits};
++      static_assert(sizeof(row)==sizeof(testTable[0]));
++      for(int i=0;i<17;++i) out[i]=row[i];
++      ++testDone;
++    }
++    ++phaseFrame;
++  }
++  previousTime=now;
+   Tyra::HardwareTrace::Scope traceUpdate("Update", Tyra::HardwareTrace::Kind::Span, false);
+   beamBatchCall = 0;  // the light-beam batch slots start over (see BeamBatch)
+ #if TYRA_FRAME_PROFILE
+@@ -823,6 +856,13 @@
+   if (!menuActive) settleStaticBatches();
+   if (!menuActive) settleTerrainChunks();
+   traceUpdate.finish();
++  if (phaseFrame<12*96) {
++    const unsigned phase=phaseFrame/96;
++    const auto* v=testPoses[phase];
++    cameraPosition.set(v[0],v[1],v[2],1.f);
++    cameraLookAt.set(v[3],v[4],v[5],1.f);
++    testSteps=steps[phase]; testActive=true;
++  }
+   engine->renderer.beginFrame(CameraInfo3D(&cameraPosition, &cameraLookAt, &cameraUp));
+   {
+     engine->renderer.renderer3D.usePipeline(stapip);
+--- a/src/height_flight.cpp
++++ b/src/height_flight.cpp
+@@ -1,3 +1,4 @@
++extern "C" {extern int testSteps; extern unsigned testBanks,testCache;}
+ #include "height_flight.hpp"
+ #include "height_flight_vu.hpp"
+ #include "height_morph.hpp"
+@@ -607,6 +608,7 @@
+ void draw(StaticPipeline& pipe,StaPipInfoBag& info,const Vec4& eye,const Plane* planes) {
+   if (!scene) return;
+   auto& s=*scene;const u32 start=ticks();
++  if (s.rangeSteps!=testSteps) {s.rangeSteps=testSteps; s.updateLodSettings();}
+   // The GS must interpolate the same vertex colors as the parent triangle.
+   s.terrainInfo=info;
+   s.terrainInfo.shadingType=TyraShadingGouraud;
+@@ -623,7 +625,7 @@
+   std::copy(s.selected.begin(),s.selected.end(),m.selected);
+   for (int z=0;z<rootsPerAxis;++z) for (int x=0;x<rootsPerAxis;++x)
+     s.renderTree(RootLevel,x,z,nullptr,eye,s.f.range(RootLevel,x,z),planes,pipe,s.terrainInfo);
+-  m.bufferBytes=s.bankBytes();
++  testBanks=s.banks.size(); testCache=s.cache.size(); m.bufferBytes=s.bankBytes();
+   m.updateTicks=ticks()-start-m.drawTicks;
+   s.submit(pipe);
+   if (s.lodChanged) {

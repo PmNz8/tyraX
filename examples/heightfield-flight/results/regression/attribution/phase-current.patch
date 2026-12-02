@@ -1,0 +1,133 @@
+--- a/src/terrain_game.cpp
++++ b/src/terrain_game.cpp
+@@ -1,3 +1,6 @@
++#include "fixture_phase.hpp"
++extern "C" { unsigned phaseCosts[6]{},phaseCalls[6]{},phaseRows[128][23]{},phaseDone=0; }
++static unsigned marks[7]{},phaseWarmStart=0;
+ #include "height_flight.hpp"
+ #include <cstdlib>
+ #include "game_runtime.gen.hpp"
+@@ -238,6 +241,26 @@
+ 
+ 
+ void TerrainGame::loop() {
++  const unsigned now=phaseClock();
++  const auto& prior=heightflight::stats();
++  if (prior.triangles && !phaseWarmStart) phaseWarmStart=now;
++  if (phaseWarmStart && now-phaseWarmStart>=3U*294912000U && phaseDone<128 && marks[6]) {
++    const unsigned pack=phaseCosts[2]-phaseCosts[5];
++    const unsigned terrain=marks[4]-marks[3];
++    unsigned drawn=0;for(auto v:prior.drawn) drawn+=v;
++    const unsigned row[]={phaseDone,now-marks[0],marks[1]-marks[0],marks[2]-marks[1],
++       marks[3]-marks[2],terrain-phaseCosts[0]-phaseCosts[1]-pack-phaseCosts[3]-phaseCosts[4],
++       phaseCosts[0],phaseCosts[1],pack,phaseCosts[3],phaseCosts[4],marks[5]-marks[4],
++       marks[6]-marks[5],now-marks[6],drawn,prior.triangles,
++       phaseCalls[0],phaseCalls[1],phaseCalls[2],phaseCalls[3],phaseCalls[4],
++       prior.rebuilt,phaseCosts[5]};
++    static_assert(sizeof(row)==sizeof(phaseRows[0]));
++    for(int i=0;i<23;++i)phaseRows[phaseDone][i]=row[i];
++    ++phaseDone;
++  }
++  for(int i=0;i<6;++i)phaseCosts[i]=phaseCalls[i]=0;
++  marks[0]=now;
++
+   Tyra::HardwareTrace::Scope traceUpdate("Update", Tyra::HardwareTrace::Kind::Span, false);
+   beamBatchCall = 0;  // the light-beam batch slots start over (see BeamBatch)
+ #if TYRA_FRAME_PROFILE
+@@ -823,7 +846,15 @@
+   if (!menuActive) settleStaticBatches();
+   if (!menuActive) settleTerrainChunks();
+   traceUpdate.finish();
++  if (phaseDone>=64 && phaseDone<128) {
++    const float i=float(phaseDone-64);
++    const float x=6.17974615f+i*.54f,z=-327.065674f-i*.27f;
++    const float y=heightflight::height(x,z)+3.f;
++    cameraPosition.set(x,y,z,1.f);cameraLookAt.set(x+.85f,y+.08f,z-.51f,1.f);
++  }
++  marks[1]=phaseClock();
+   engine->renderer.beginFrame(CameraInfo3D(&cameraPosition, &cameraLookAt, &cameraUp));
++  marks[2]=phaseClock();
+   {
+     engine->renderer.renderer3D.usePipeline(stapip);
+     // Split screen (two players): the scene renders twice, top half from
+@@ -859,8 +890,10 @@
+       splitPassActive = false;
+     } else {
+       renderScene();
++      marks[3]=phaseClock();
+       heightflight::draw(stapip, *infoBag, cameraPosition,
+           engine->renderer.core.renderer3D.frustumPlanes.getAll());
++      marks[4]=phaseClock();
+     }
+     // Depth of field composites right after the 3D scene, BEFORE any 2D:
+     // sprites stamp z = max across their whole rect (transparent margins
+@@ -1004,7 +1037,9 @@
+     drawDebugHud(engine, cameraPosition, cameraLookAt);
+     drawVideoConfirm(engine);
+   }
++  marks[5]=phaseClock();
+   engine->renderer.endFrame();
++  marks[6]=phaseClock();
+   // Frame extrapolation (docs/frame-extrapolation.md): synthesise one extra
+   // presented frame from the one just finished, so the television keeps the
+   // field rate while the world runs at half of it. Compiled away entirely
+--- a/src/height_flight.cpp
++++ b/src/height_flight.cpp
+@@ -1,3 +1,4 @@
++#include "fixture_phase.hpp"
+ #include "height_flight.hpp"
+ #include "height_flight_vu.hpp"
+ #include "height_morph.hpp"
+@@ -238,6 +239,7 @@
+         banks.size()*sizeof(DrawBank));
+   }
+   void submit(StaticPipeline& pipe) {
++    PhaseCost measure(3);
+     if (draws.empty()) return;
+     const u32 start=ticks();
+     pipe.core.beginSubmissionBatch();
+@@ -257,6 +259,7 @@
+     ++batchId;
+   }
+   void fence(StaticPipeline& pipe) {
++    PhaseCost measure(4);
+     if (!pendingBanks) return;
+     const u32 start=ticks();
+     pipe.core.flushDeferred();
+@@ -379,6 +382,7 @@
+ Runtime* scene=nullptr;
+ Stats emptyStats{};
+ void Runtime::prepare(Geometry& tile,int l,int ix,int iz) {
++  PhaseCost measure(0);
+   alignas(16) float heights[81], shade[81];
+   const int step=stride(l),sx=ix*span(l),sz=iz*span(l);
+   const float spacing=.5f*step;
+@@ -448,6 +452,7 @@
+   const bool topology=tile.packedMask!=mask;
+   const bool bankValid=tile.bank && owns(tile,*tile.bank);
+   if (!topology && bankValid && tile.packedSurface==tile.surfaceVersion) return;
++  PhaseCost measure(2);
+   const bool repack=!fresh;
+   auto& bank=acquireBank(tile,pipe);
+   if (bank.pendingEpoch==fenceEpoch) fence(pipe);
+@@ -527,7 +532,7 @@
+     tile.weights=weights;tile.full=weights==full;tile.parentVersion=dependency;
+     if (!tile.full) {
+       if (active) ++last.morphUpdates;
+-      morphGrid(parent->surface(),quadrant,tile.native,weights,tile.blended);
++      {PhaseCost measure(1); morphGrid(parent->surface(),quadrant,tile.native,weights,tile.blended);}
+     }
+     tile.surfaceVersion=++version;
+   }
+--- /dev/null
++++ b/inc/fixture_phase.hpp
+@@ -0,0 +1,9 @@
++#pragma once
++extern "C" { extern unsigned phaseCosts[6],phaseCalls[6],phaseRows[128][23],phaseDone; }
++inline unsigned phaseClock() { unsigned t; asm volatile("mfc0 %0,$9":"=r"(t)::"memory"); return t; }
++inline unsigned phasePackDepth=0;
++struct PhaseCost {
++  unsigned cost,at;
++  explicit PhaseCost(unsigned kind):cost(kind),at(phaseClock()) { ++phaseCalls[cost]; if(cost==2)++phasePackDepth; }
++  ~PhaseCost(){ unsigned delta=phaseClock()-at; phaseCosts[cost]+=delta; if(cost==2)--phasePackDepth; if(phasePackDepth && (cost==3||cost==4))phaseCosts[5]+=delta; }
++};

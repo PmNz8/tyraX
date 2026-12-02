@@ -1,0 +1,85 @@
+Subject: Add allocation-free heightfield pool snapshots for the RAM census
+
+This is a source-level reconstruction of the small PR #4 measurement delta.
+It is intentionally limited to counters and does not add an allocation hook.
+
+--- a/inc/height_flight.hpp
++++ b/inc/height_flight.hpp
+@@
+ struct Stats {
+   uint32_t rebuilt, selected[LevelCount], drawn[LevelCount], triangles;
+   uint32_t bufferBytes, assetBytes, updateTicks, drawTicks;
+   uint32_t cacheMisses, nativePrepared, morphUpdates, packWrites;
+   uint32_t surfaceRepacks, tileRecycles, bufferRecycles, poolFences;
+   uint32_t poolFenceTicks, deferredSubmits;
+ };
++struct PoolStats {
++  uint32_t bankCount, bankCapacity, cacheCount, cacheBuckets;
++  uint32_t bankBytes, assetBytes;
++};
+@@
+ const Stats& stats();
++PoolStats poolStats();
+
+--- a/src/height_flight.cpp
++++ b/src/height_flight.cpp
+@@
+   std::vector<std::unique_ptr<DrawBank>> banks;
+@@
++  unsigned bankBytes() const {
++    return static_cast<unsigned>(
++        banks.capacity() * sizeof(std::unique_ptr<DrawBank>) +
++        banks.size() * sizeof(DrawBank));
++  }
+@@
+ const Stats& stats() {return scene ? scene->last : emptyStats;}
++PoolStats poolStats() {
++  if (!scene) return {};
++  PoolStats result{};
++  result.bankCount=static_cast<u32>(scene->banks.size());
++  result.bankCapacity=static_cast<u32>(scene->banks.capacity());
++  result.cacheCount=static_cast<u32>(scene->cache.size());
++  result.cacheBuckets=static_cast<u32>(scene->cache.bucket_count());
++  result.bankBytes=scene->bankBytes();
++  result.assetBytes=scene->f.bytes;
++  return result;
++}
+
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@
+ #include "terrain_game.hpp"
++void ramBegin();
+@@
+ int main(int argc, char** argv) {
++  ramBegin();
+   // Existing generated TyraX setup follows here.
+
+--- a/src/terrain_game.cpp
++++ b/src/terrain_game.cpp
+@@
+ #include "height_flight.hpp"
++void ramMapReady();
++void ramCamera(Tyra::Vec4&, Tyra::Vec4&);
++void ramEndFrame();
+@@
+   if (!heightflight::load()) {
+     TYRA_LOG("Cannot load heightflight/field.bin and bounds.bin");
+     std::abort();
+   }
++  ramMapReady();
+@@
+   traceUpdate.finish();
++  ramCamera(cameraPosition,cameraLookAt);
+   engine->renderer.beginFrame(CameraInfo3D(&cameraPosition, &cameraLookAt,
+                                            &cameraUp));
+@@
+   engine->renderer.endFrame();
++  ramEndFrame();
+
+The normal generated loop must call `ramCamera` immediately before the normal
+camera `beginFrame`, and `ramEndFrame` after `endFrame`; this keeps the sample
+at the same frame boundary as the shipped CSVs. `ramMapReady` runs immediately
+after `heightflight::load()`, before the first rendered frame. The driver calls
+`heightflight::stats()` only for the compact draw signature and
+`heightflight::poolStats()` for logical pool occupancy.

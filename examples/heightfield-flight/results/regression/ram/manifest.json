@@ -1,0 +1,115 @@
+{
+  "source_commit": "09942b8c018254ee96f131e6e58be041a406167e",
+  "source_note": "PR #4 worktree; height_flight.cpp/.hpp match the frozen production source hashes",
+  "height_flight_cpp_sha256": "1B184E7705DEE9532D06D8500A270E8E0ABCAF1717EDFDCCB461B076E05FD47C",
+  "height_flight_hpp_sha256": "245FAA7A025A27D4C8D682ED783860960E4E80C815B6665CC997D722E0912552",
+  "engine_build": "tyra-engine-37706b23",
+  "engine_lib_sha256": "13F7DB9DD6CE8FF15A387F7E5E7A157CFCD05035EF9CBCE8C23BB1CE33D5B53A",
+  "field_sha256": "AE33894C5C5FB7A3A1E77AEB3855FB1AF6EDEBC841A71444735A7EC105808B25",
+  "bounds_sha256": "B338DB3076520A49B88D70D462DBA2065FBA87EFBF1CA2010B0E674B976C4CEA",
+  "toolchain": "PS2DEV GCC 15.2.0, debug profile, -O3, -g, KEEPSYM",
+  "emulator": "PCSX2 2.8.2, Software GS (Renderer=13), MTVU off, Instant VU1 off, VSync off",
+  "ordinary_elf_sha256": "CF9B6C0D69AFC26C72EB5F6B53FB561C0703572CF226569C16E20DC0975BD948",
+  "ordinary_elf_bytes": 4130196,
+  "ordinary_elf_text_data_bss": [3586025, 228568, 706524],
+  "instrumented_128_elf_sha256": "FC39653BD4618AAC7CA7523EB87D81BDF764498E25A9BB9897E067D04461FA00",
+  "instrumented_256_elf_sha256": "0690C7745CAB06568DF6013FB34B1AF63B84895EB8B6BE1E44523197B2E3AF80",
+  "instrumented_320_elf_sha256": "62B61BDD9646C3455CDC2BFADB480EA35A0E26B6444B5AE3F3C1E2E48E45328B",
+  "instrumented_elf_bytes": 4135380,
+  "instrumented_128_elf_bytes": 4135380,
+  "instrumented_256_elf_bytes": 4135380,
+  "instrumented_128_256_elf_text_data_bss": [3590577, 229016, 706524],
+  "instrumented_320_elf_bytes": 4135636,
+  "instrumented_320_elf_text_data_bss": [3590829, 229016, 706524],
+  "cfix_320_elf_sha256": "D5F13E829B042E2D311AF32A1265C04F09A2A2350C60125B6E88FE7F31C948D6",
+  "cfix_320_elf_bytes": 4135636,
+  "cfix_320_elf_text_data_bss": [3590829, 229016, 706524],
+  "instrumentation_loadable_delta_bytes": 5000,
+  "instrumentation_file_delta_bytes": 5184,
+  "pool_default_variants": [128, 256, 320],
+  "draw_bank_size_bytes": 6160,
+  "pool_formula": "banks.capacity()*sizeof(unique_ptr<DrawBank>) + banks.size()*sizeof(DrawBank)",
+  "route_phases": {
+    "map_entry": 0,
+    "captured_211_stationary": 1,
+    "flight_lap_1": 2,
+    "flight_lap_2": 3,
+    "captured_211_return": 4,
+    "simple_44_return": 5,
+    "frames_30hz": [0, 120, 1080, 1080, 120, 120],
+    "frames_60hz": [0, 240, 2160, 2160, 240, 240]
+  },
+  "captured_camera": {
+    "eye": [6.179746150970459, 244.1321563720703, -327.065673828125],
+    "look_at": [6.944273471832275, 244.6314392089844, -327.4733581542969]
+  },
+  "simple_stand": {
+    "x": -300.0,
+    "z": -80.0,
+    "height_offset": 16.0,
+    "heading": [0.997551, 0.069943],
+    "expected_visible_patches": 44
+  },
+  "renderer_cache_limits": {
+    "baked_vif_budget_qwords": 262144,
+    "baked_vif_single_block_qwords": 1024,
+    "retained_command_budget_qwords": 8192,
+    "retained_command_single_block_qwords": 7,
+    "lifetime_frames": 250,
+    "max_evictions_per_frame": 8
+  },
+  "cfix_source_delta": "F:/CD/PS2_TEST/.tyrax-tools/reg-root/add_replay.py",
+  "legacy_five_phase_csv": "ram-30-320-natural.csv",
+  "reproduction_sources": [
+    "normal_ram.cpp",
+    "normal_route.inc",
+    "heightfield_pool.patch"
+  ],
+  "route_signatures": {
+    "30hz": [2166136261, 598519989, 19028577, 19028577, 598519989, 4231790949],
+    "60hz": [2166136261, 824133221, 4243406436, 4243406436, 824133221, 4259207173]
+  },
+  "stationary_cache_attribution": {
+    "source": "../attribution/cache-residency.csv",
+    "route_cache_entries": 260,
+    "route_cache_buckets": 409,
+    "current_c256_c320": {
+      "geometry_sizeof_dwarf": 2752,
+      "geometry_objects": 260,
+      "geometry_payload_bytes": 715520,
+      "retained_bytes": 28560,
+      "baked_bytes": 2400,
+      "renderer_used_bytes_total": 30960
+    },
+    "c320_fix": {
+      "geometry_sizeof_dwarf": 2752,
+      "geometry_objects": 260,
+      "geometry_payload_bytes": 715520,
+      "retained_bytes": 0,
+      "baked_bytes": 549792,
+      "renderer_used_bytes_total": 549792
+    },
+    "historical_h": {
+      "geometry_sizeof_dwarf": 8880,
+      "geometry_objects": 260,
+      "geometry_payload_bytes": 2308800,
+      "retained_bytes": 0,
+      "baked_bytes": 549792,
+      "renderer_used_bytes_total": 549792
+    }
+  },
+  "raw_csv": [
+    "ram-30-128.csv",
+    "ram-30-256.csv",
+    "ram-60-128.csv",
+    "ram-60-256.csv",
+    "ram-30-320-natural.csv",
+    "ram-30-320-full.csv",
+    "ram-60-320-full.csv",
+    "ram-30-320-cfix-natural.csv",
+    "ram-60-320-cfix-natural.csv",
+    "ram-30-320-cfix-full.csv",
+    "ram-60-320-cfix-full.csv",
+    "REPRODUCE.md"
+  ]
+}

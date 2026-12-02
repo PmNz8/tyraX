@@ -1,0 +1,53 @@
+{
+  "title": "Eroded mountain terrain",
+  "source": {
+    "app": "Hesiod 0.6.0",
+    "highmap_commit": "4fb63ae6ccd793b6e1e3bfa86a2c1a124c7a43dd",
+    "graph": "teren.hsd",
+    "spec": "teren.spec.json",
+    "nodes": [
+      "CoherentNoise",
+      "Thermal",
+      "HydraulicParticle"
+    ]
+  },
+  "raster": {
+    "width": 4096,
+    "height": 4096,
+    "pixel_size_m": [
+      1.0,
+      1.0
+    ],
+    "local_bounds_m": [
+      0.0,
+      0.0,
+      4096.0,
+      4096.0
+    ],
+    "bounds_order": [
+      "west",
+      "south",
+      "east",
+      "north"
+    ],
+    "origin": "north-west",
+    "registration": "pixel area",
+    "coordinates": "local Cartesian metres"
+  },
+  "height_png": {
+    "file": "teren.png",
+    "type": "uint16",
+    "sha256": "d9fe850044db6e444df796036ea7c00511209d2ea3433a173693ec0fd596cb7c",
+    "png_zero_m": 120.0,
+    "png_max_m": 960.0,
+    "metres_per_count": 0.012817578393224994
+  },
+  "elevation_tiff": {
+    "file": "teren-metry.tif",
+    "type": "float32",
+    "unit": "metre",
+    "vertical_reference": "local",
+    "min_m": 120.0,
+    "max_m": 960.0
+  }
+}

@@ -1,0 +1,10 @@
+Matched view: field topology 2392129827; 211 packed/drawn terrain records; 24832 triangles.
+Per-LOD draw counts: 61,44,38,23,18,16,11.
+
+C128: buffer_recycle=83, fence=1, fence_ticks=3447016, deferred_submit=2
+C256: buffer_recycle=0, fence=0, deferred_submit=1
+C256 always replay: buffer_recycle=0, fence=0, deferred_submit=1
+
+Independent native optical C256 cross-check: the slow observed endFrame stage
+comes from flushing deferred commands while closing the HUD VIF1 chain. The
+actual GS wait/flip is approximately 0.008 ms and stable.

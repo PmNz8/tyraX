@@ -1,0 +1,341 @@
+{
+  "route_fixture": "B finalization fixture: 36-second two-lap fixed simulation route",
+  "source_root": "F:\\CD\\PS2_TEST\\.tyrax-tools\\s2-gameplay",
+  "private_root": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route",
+  "engine_root": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\engine-final",
+  "pcsx2": {
+    "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\PCSX2\\pcsx2-qt.exe",
+    "bytes": 15257088,
+    "sha256": "982C7C62600A999CF15A25C18349426166C785E7867B2FCC5018D733245B71A3"
+  },
+  "cases": {
+    "bank128-30hz": {
+      "expanded_buffer_slots": 128,
+      "route_cfg": "1 384 0 4 0 30 120 36",
+      "elf": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\bank128-30hz\\bin\\height-route.elf",
+        "bytes": 3061596,
+        "sha256": "1DBF73715A4A348C17116E1572F67FDA607EB6A499A25D2FA0F0F997DB95AA31"
+      },
+      "route_csv": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\results\\bank128-30hz-route.csv",
+        "bytes": 679616,
+        "sha256": "4766A17DFE0F8BDCD70CD8EB87E6B23074A3B2C9BD68317BA73343ECA9BCC841"
+      },
+      "source_height_flight": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\s2-gameplay\\B-gameplay-30hz-timing\\src\\height_flight.cpp",
+        "bytes": 28282,
+        "sha256": "92032C3D554CDA861A3D526C28D4B99628F36A2F9D487E9A89B356DBE5E95D06"
+      },
+      "source_main": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\s2-gameplay\\B-gameplay-30hz-timing\\src\\main.cpp",
+        "bytes": 9833,
+        "sha256": "A2955C8508444334A2B6CAEC147A0B8E2AB6BEECECE82E6B59331645D1848EB8"
+      },
+      "header": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\bank128-30hz\\inc\\height_flight.hpp",
+        "bytes": 1360,
+        "sha256": "A5FA04074D790A9EF5E9C05DD88FD9537E219A6EB67CF4170F8B0E6F4F1D3013"
+      },
+      "pcsx2_profile_ini": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\PCSX2\\inis\\PCSX2.ini",
+        "bytes": 14723,
+        "sha256": "5DC1C23CB852907FA317AF79FA76A575D54872B338E990953596B117D8E6A166"
+      }
+    },
+    "bank128-60hz": {
+      "expanded_buffer_slots": 128,
+      "route_cfg": "1 384 0 4 0 60 240 36",
+      "elf": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\bank128-60hz\\bin\\height-route.elf",
+        "bytes": 3061596,
+        "sha256": "1DBF73715A4A348C17116E1572F67FDA607EB6A499A25D2FA0F0F997DB95AA31"
+      },
+      "route_csv": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\results\\bank128-60hz-route.csv",
+        "bytes": 1350741,
+        "sha256": "500887676E9E198BCDEEB90C811A8A4B8573691E02E368D3E3981BA3ECF9E2D0"
+      },
+      "source_height_flight": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\s2-gameplay\\B-gameplay-60hz-timing\\src\\height_flight.cpp",
+        "bytes": 28282,
+        "sha256": "92032C3D554CDA861A3D526C28D4B99628F36A2F9D487E9A89B356DBE5E95D06"
+      },
+      "source_main": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\s2-gameplay\\B-gameplay-60hz-timing\\src\\main.cpp",
+        "bytes": 9833,
+        "sha256": "A2955C8508444334A2B6CAEC147A0B8E2AB6BEECECE82E6B59331645D1848EB8"
+      },
+      "header": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\bank128-60hz\\inc\\height_flight.hpp",
+        "bytes": 1360,
+        "sha256": "A5FA04074D790A9EF5E9C05DD88FD9537E219A6EB67CF4170F8B0E6F4F1D3013"
+      },
+      "pcsx2_profile_ini": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\PCSX2\\inis\\PCSX2.ini",
+        "bytes": 14723,
+        "sha256": "5DC1C23CB852907FA317AF79FA76A575D54872B338E990953596B117D8E6A166"
+      }
+    },
+    "bank256-30hz": {
+      "expanded_buffer_slots": 256,
+      "route_cfg": "1 384 0 4 0 30 120 36",
+      "elf": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\bank256-30hz\\bin\\height-route.elf",
+        "bytes": 3061596,
+        "sha256": "79E61737D3D41F8A1D23C5D358004198598D7596D2A955439EA67D31519DB6E7"
+      },
+      "route_csv": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\results\\bank256-30hz-route.csv",
+        "bytes": 681220,
+        "sha256": "171B092CE4CF235BCB3D7B2A256A7CAB481FDF8F305F8B5013A2C0C7B74B76BE"
+      },
+      "source_height_flight": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\bank256-30hz\\src\\height_flight.cpp",
+        "bytes": 28282,
+        "sha256": "92032C3D554CDA861A3D526C28D4B99628F36A2F9D487E9A89B356DBE5E95D06"
+      },
+      "source_main": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\bank256-30hz\\src\\main.cpp",
+        "bytes": 9833,
+        "sha256": "A2955C8508444334A2B6CAEC147A0B8E2AB6BEECECE82E6B59331645D1848EB8"
+      },
+      "header": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\bank256-30hz\\inc\\height_flight.hpp",
+        "bytes": 1360,
+        "sha256": "D7F6010C92A27CE65846FF3866DBB30A6BA2B826364E053FEFE8DE4D1E6C10CE"
+      },
+      "pcsx2_profile_ini": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\pcsx2-reg-route-256-30hz\\inis\\PCSX2.ini",
+        "bytes": 14728,
+        "sha256": "17BD72AE0DE268D0CAFFA703471A0D50EC00A9BF007E8BE5B1756721524D8686"
+      }
+    },
+    "bank256-60hz": {
+      "expanded_buffer_slots": 256,
+      "route_cfg": "1 384 0 4 0 60 240 36",
+      "elf": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\bank256-60hz\\bin\\height-route.elf",
+        "bytes": 3061596,
+        "sha256": "79E61737D3D41F8A1D23C5D358004198598D7596D2A955439EA67D31519DB6E7"
+      },
+      "route_csv": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\results\\bank256-60hz-route.csv",
+        "bytes": 1353859,
+        "sha256": "264F506E262A5A93F4EE010AAACBE0E88E9C36BEA9D4AB98B8B386F29352B14B"
+      },
+      "source_height_flight": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\bank256-60hz\\src\\height_flight.cpp",
+        "bytes": 28282,
+        "sha256": "92032C3D554CDA861A3D526C28D4B99628F36A2F9D487E9A89B356DBE5E95D06"
+      },
+      "source_main": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\bank256-60hz\\src\\main.cpp",
+        "bytes": 9833,
+        "sha256": "A2955C8508444334A2B6CAEC147A0B8E2AB6BEECECE82E6B59331645D1848EB8"
+      },
+      "header": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\bank256-60hz\\inc\\height_flight.hpp",
+        "bytes": 1360,
+        "sha256": "D7F6010C92A27CE65846FF3866DBB30A6BA2B826364E053FEFE8DE4D1E6C10CE"
+      },
+      "pcsx2_profile_ini": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\pcsx2-reg-route-256-60hz\\inis\\PCSX2.ini",
+        "bytes": 14728,
+        "sha256": "B4446A071B5B45CB4F26405251746C7EF9E6AE8980B90AA4546DA155E7575089"
+      }
+    },
+    "bank320-30hz": {
+      "expanded_buffer_slots": 320,
+      "route_cfg": "1 384 0 4 0 30 120 36",
+      "elf": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\bank320-30hz\\bin\\height-route.elf",
+        "bytes": 3061596,
+        "sha256": "B4987E45BC8AE9FB89825812A4681EF3D605018F573CFBA95F88588311D2B5BA"
+      },
+      "route_csv": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\results\\bank320-30hz-route.csv",
+        "bytes": 680938,
+        "sha256": "2632FCB77F5E4805D7D265D4618890C1687F8F5E73A3E4C7855D363E9C6BEE03"
+      },
+      "source_height_flight": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\bank320-30hz\\src\\height_flight.cpp",
+        "bytes": 28282,
+        "sha256": "92032C3D554CDA861A3D526C28D4B99628F36A2F9D487E9A89B356DBE5E95D06"
+      },
+      "source_main": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\bank320-30hz\\src\\main.cpp",
+        "bytes": 9833,
+        "sha256": "A2955C8508444334A2B6CAEC147A0B8E2AB6BEECECE82E6B59331645D1848EB8"
+      },
+      "header": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\bank320-30hz\\inc\\height_flight.hpp",
+        "bytes": 1360,
+        "sha256": "7399016D21F5955CE07B40B61121967132CA86E59A35119DE46DCCCEF3CDAFFD"
+      },
+      "pcsx2_profile_ini": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\pcsx2-reg-route-320-30hz\\inis\\PCSX2.ini",
+        "bytes": 14728,
+        "sha256": "13010D2835E4724381522A466D800F302CD90705842204A8613A9ACDE66EE8ED"
+      }
+    },
+    "bank320-60hz": {
+      "expanded_buffer_slots": 320,
+      "route_cfg": "1 384 0 4 0 60 240 36",
+      "elf": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\bank320-60hz\\bin\\height-route.elf",
+        "bytes": 3061596,
+        "sha256": "B4987E45BC8AE9FB89825812A4681EF3D605018F573CFBA95F88588311D2B5BA"
+      },
+      "route_csv": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\results\\bank320-60hz-route.csv",
+        "bytes": 1353870,
+        "sha256": "530A60EB6C3DDE7BC83ECEBDD8080FEDF4A7CA38DDB05377430AA3CD1DA4F795"
+      },
+      "source_height_flight": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\bank320-60hz\\src\\height_flight.cpp",
+        "bytes": 28282,
+        "sha256": "92032C3D554CDA861A3D526C28D4B99628F36A2F9D487E9A89B356DBE5E95D06"
+      },
+      "source_main": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\bank320-60hz\\src\\main.cpp",
+        "bytes": 9833,
+        "sha256": "A2955C8508444334A2B6CAEC147A0B8E2AB6BEECECE82E6B59331645D1848EB8"
+      },
+      "header": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\bank320-60hz\\inc\\height_flight.hpp",
+        "bytes": 1360,
+        "sha256": "7399016D21F5955CE07B40B61121967132CA86E59A35119DE46DCCCEF3CDAFFD"
+      },
+      "pcsx2_profile_ini": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\pcsx2-reg-route-320-60hz\\inis\\PCSX2.ini",
+        "bytes": 14728,
+        "sha256": "F5D4BF57A4A4971ACE98BCBFF45009E45C6FD8292288FC49FD2E07FD2392EDEF"
+      }
+    },
+    "cfix320-30hz": {
+      "expanded_buffer_slots": 320,
+      "variant": "Cfix replay cache: cacheWholeBody after eight unchanged eye/LOD frames",
+      "route_cfg": "1 384 0 4 0 30 120 36",
+      "elf": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\cfix320-30hz\\bin\\height-route.elf",
+        "bytes": 3061724,
+        "sha256": "0EAAC895E6F7B7C7A91F07FECD53C686E5AE105DBC3490B14865209522A12A29"
+      },
+      "route_csv": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\results\\cfix320-30hz-route.csv",
+        "bytes": 681387,
+        "sha256": "44C5AEE9FAF3E74DC92E432ACC886FF5F23BB1B7F7809F6CA6D1D6D921988DB3"
+      },
+      "source_height_flight": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\cfix320-30hz\\src\\height_flight.cpp",
+        "bytes": 28020,
+        "sha256": "7B827DA10FE8630D1D34EE4439595887F7EF28D641D528EBF4F1138D56A032B8"
+      },
+      "source_main": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\cfix320-30hz\\src\\main.cpp",
+        "bytes": 9833,
+        "sha256": "A2955C8508444334A2B6CAEC147A0B8E2AB6BEECECE82E6B59331645D1848EB8"
+      },
+      "header": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\cfix320-30hz\\inc\\height_flight.hpp",
+        "bytes": 1360,
+        "sha256": "7399016D21F5955CE07B40B61121967132CA86E59A35119DE46DCCCEF3CDAFFD"
+      },
+      "replay_adapter": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-root\\add_replay.py",
+        "bytes": 1157,
+        "sha256": "BA7D2EA8AA3E5BBC0EB1168E3ECF2A208CE704593CEF070908A00DA6BE250322"
+      },
+      "reference_cfix_source": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\worktrees\\pr4\\examples\\heightfield-flight\\src\\height_flight.cpp",
+        "bytes": 24108,
+        "sha256": "D081E1F9C19905E184523723FB0C90C9903360597CAC0C3E97496F58C361B7BC"
+      },
+      "pcsx2_profile_ini": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\pcsx2-reg-route-cfix320-30hz\\inis\\PCSX2.ini",
+        "bytes": 14728,
+        "sha256": "B4446A071B5B45CB4F26405251746C7EF9E6AE8980B90AA4546DA155E7575089"
+      }
+    },
+    "cfix320-60hz": {
+      "expanded_buffer_slots": 320,
+      "variant": "Cfix replay cache: cacheWholeBody after eight unchanged eye/LOD frames",
+      "route_cfg": "1 384 0 4 0 60 240 36",
+      "elf": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\cfix320-60hz\\bin\\height-route.elf",
+        "bytes": 3061724,
+        "sha256": "0EAAC895E6F7B7C7A91F07FECD53C686E5AE105DBC3490B14865209522A12A29"
+      },
+      "route_csv": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\results\\cfix320-60hz-route.csv",
+        "bytes": 1354768,
+        "sha256": "27619D2E0D99DB903B718CD7C94E798D5B13C5A8DDD3255B0185239F73A8989F"
+      },
+      "source_height_flight": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\cfix320-60hz\\src\\height_flight.cpp",
+        "bytes": 28020,
+        "sha256": "7B827DA10FE8630D1D34EE4439595887F7EF28D641D528EBF4F1138D56A032B8"
+      },
+      "source_main": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\cfix320-60hz\\src\\main.cpp",
+        "bytes": 9833,
+        "sha256": "A2955C8508444334A2B6CAEC147A0B8E2AB6BEECECE82E6B59331645D1848EB8"
+      },
+      "header": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\cfix320-60hz\\inc\\height_flight.hpp",
+        "bytes": 1360,
+        "sha256": "7399016D21F5955CE07B40B61121967132CA86E59A35119DE46DCCCEF3CDAFFD"
+      },
+      "replay_adapter": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-root\\add_replay.py",
+        "bytes": 1157,
+        "sha256": "BA7D2EA8AA3E5BBC0EB1168E3ECF2A208CE704593CEF070908A00DA6BE250322"
+      },
+      "reference_cfix_source": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\worktrees\\pr4\\examples\\heightfield-flight\\src\\height_flight.cpp",
+        "bytes": 24108,
+        "sha256": "D081E1F9C19905E184523723FB0C90C9903360597CAC0C3E97496F58C361B7BC"
+      },
+      "pcsx2_profile_ini": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\final-route\\pcsx2-reg-route-cfix320-60hz\\inis\\PCSX2.ini",
+        "bytes": 14728,
+        "sha256": "13010D2835E4724381522A466D800F302CD90705842204A8613A9ACDE66EE8ED"
+      }
+    }
+  },
+  "pcsx2_conditions": {
+    "settings": {
+      "Renderer": "13",
+      "vuThread": "false",
+      "HostFs": "true",
+      "EnablePINE": "false",
+      "WaitLoop": "false",
+      "UseVSyncForTiming": "false",
+      "IntcStat": "false",
+      "vuFlagHack": "false",
+      "vu1Instant": "false",
+      "SkipDuplicateFrames": "false",
+      "EECycleRate": "0",
+      "EECycleSkip": "0",
+      "PauseOnFocusLoss": "false",
+      "VsyncEnable": "false",
+      "SyncToHostRefreshRate": "false",
+      "EnableEE": "true",
+      "EnableEECache": "false"
+    },
+    "sha256": "757FF57B92AC7ED49AFB3547B5E0557018D837C3C3AAB2972BF5508A1A774484"
+  },
+  "engine_files": [
+    {
+      "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\engine-final\\Makefile.base",
+      "bytes": 8894,
+      "sha256": "02B8E1B14E63123B5D978271A016A280A06F03AC78ABCB9871D0AF84972F56C9"
+    },
+    {
+      "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\engine-final\\engine\\bin\\libtyra.a",
+      "bytes": 3686412,
+      "sha256": "D41587884ECA97B3B5FBC628ADFC6AFD2B45D52476187FFDA5474BA22F4F79C1"
+    }
+  ]
+}

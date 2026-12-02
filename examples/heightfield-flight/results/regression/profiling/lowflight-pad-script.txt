@@ -1,0 +1,18 @@
+Private lowflight smoke-test input (Tyra editor pad automation)
+
+wait 2
+stick r 0 90
+wait .5
+stick r 0 0
+stick l 0 -90
+wait 2.5
+stick l 0 0
+hold cross
+wait .4
+release cross
+stick l 0 -90
+wait 2
+neutral
+
+The editor pad runner completed all 13 steps in 7.5 seconds and released the
+pad. The emulator was then stopped by its exact private PID.

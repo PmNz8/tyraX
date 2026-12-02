@@ -1,0 +1,75 @@
+--- a/src/terrain_game.cpp
++++ b/src/terrain_game.cpp
+@@ -37,6 +37,22 @@
+ int g_menuDispOpt = -1;
+ int g_menuWideOpt = -1;
+ int g_defaultDispMode = 0;
++// The player entity supplies TyraX's camera-relative noclip movement. Its
++// built-in look multiplier is zero so this controller owns both look axes.
++static void turnFlightCamera(const Tyra::PadJoy& stick, float& yaw, float& pitch) {
++  auto axis = [](u8 raw) {
++    return (static_cast<int>(raw) - 128) / (raw < 128 ? 128.0F : 127.0F);
++  };
++  const float x = axis(stick.h), y = axis(stick.v);
++  const float radius = sqrtf(x * x + y * y);
++  if (radius <= g_deadzoneR || g_playerLocked) return;
++  constexpr float maxRadiansPerSecond = 100.0F * 3.14159265F / 180.0F;
++  const float magnitude = (fminf(radius, 1.0F) - g_deadzoneR) / (1.0F - g_deadzoneR);
++  const float step = maxRadiansPerSecond * g_frameDt * magnitude / radius;
++  yaw -= x * step;
++  pitch = fmaxf(-1.35F, fminf(1.35F, pitch - y * step));
++}
++
+ namespace Heightfield_first {
+ unsigned int g_contentStamp = 0;
+   // namespace
+@@ -236,7 +252,15 @@
+ #else
+ #define UPD_LAP(i) ((void)0)
+ #endif
+-  updateFrameClock();  // real dt: frame drops slow the picture, not the game
++  const u32 previousFrameTick = g_frameClockLast;
++  updateFrameClock();
++  if (previousFrameTick) {
++    // At very high uncapped FPS the standard minimum step would speed up
++    // flight. Use the actual EE frame interval, with only a hitch cap.
++    const u32 elapsedTicks = g_frameClockLast - previousFrameTick;
++    g_frameDt = fminf(elapsedTicks / 294912000.0F, 0.1F);
++    g_frameScale = g_frameDt * 50.0F;
++  }
+ #ifdef TYRAX_KBD_MOUSE
+   // USB keyboard/mouse (controls.hpp): fold onto the pad before anything
+   // reads input this frame. No-op when the drivers are not loaded.
+@@ -384,6 +408,7 @@
+     setPlayerTwoActive(true);
+   UPD_LAP(0);
+   if (!menuOwnsPad) {
++    turnFlightCamera(engine->pad.getRightJoyPad(), players[0].yaw, players[0].pitch);
+     if (!updatePlayerEntity()) updatePlayer();
+     updateUseTarget();
+   }
+@@ -965,6 +990,11 @@
+     sequences::renderOverlay(engine, scriptCtx);
+     renderGameMenu();
+     renderSaveMenu();
++    if (!menuOwnsPad) {
++      const float bottom=engine->renderer.core.getSettings().getHeight();
++      drawHudText(engine, "RANGE 1.00X  MORPH ON", 16.f, bottom-48.f);
++      drawHudText(engine, "LOD 0123456  ALL 7 ON", 16.f, bottom-28.f);
++    }
+     drawDebugHud(engine, cameraPosition, cameraLookAt);
+     drawVideoConfirm(engine);
+   }
+@@ -1740,6 +1770,12 @@
+     TYRA_LOG("Cannot load heightflight/field.bin and bounds.bin");
+     std::abort();
+   }
++  // Matched camera pose from the running game, stored as exact EE floats.
++  players[0].x = 0x1.8b80f60000000p+2F;
++  players[0].y = 0x1.e843aa0000000p+7F;
++  players[0].z = -0x1.4710d00000000p+8F;
++  players[0].yaw = 0x1.4e905e0000000p+4F;
++  players[0].pitch = 0x1.0ba9be0000000p-1F;
+   scriptCtx.engine = engine;
+   scriptCtx.objects = runtimeObjects.data();
+   scriptCtx.objectCount = (int)runtimeObjects.size();
