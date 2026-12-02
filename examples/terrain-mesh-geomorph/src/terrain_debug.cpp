@@ -30,8 +30,8 @@ void TerrainDebug::makeWireMaterial(Engine& engine, const Scene& scene) {
   wireMaterial.texture = engine.renderer.getTextureRepository().add(new Texture(&image));
   unsigned maxCorners = 0;
   for (const Tile& tile : scene.tiles)
-    for (const Tier& tier : tile.tiers)
-      maxCorners = std::max(maxCorners, tier.fixed.bag.count);
+    for (const Stream& tier : tile.tiers)
+      maxCorners = std::max(maxCorners, tier.bag.count);
   const float a = Inset / Texels, b = 1.f - a;
   const Vec4 triangle[] = {Vec4(a, a, 1, 0), Vec4(b, a, 1, 0), Vec4(a, b, 1, 0)};
   wireUV.resize(maxCorners);
@@ -43,14 +43,13 @@ void TerrainDebug::toggleWire(Engine& engine, Scene& scene) {
   if (!wireMaterial.texture) makeWireMaterial(engine, scene);
   wireEnabled = !wireEnabled;
   // The preceding frame has finished. Release old DMA span registrations
-  // before changing a bag's texture stream. EE morph scratch uses it too.
+  // before changing a bag's texture stream.
   auto setMaterial = [this](Stream& stream) {
     stream.bag.releaseImmutableStreams();
     stream.bag.texture = wireEnabled ? &wireMaterial : nullptr;
   };
   for (Tile& tile : scene.tiles)
-    for (Tier& tier : tile.tiers) setMaterial(tier.fixed);
-  for (Stream& stream : scene.scratch) setMaterial(stream);
+    for (Stream& tier : tile.tiers) setMaterial(tier);
 }
 
 void TerrainDebug::drawText(Engine& engine, const char* text, float y) {
@@ -65,7 +64,7 @@ void TerrainDebug::drawText(Engine& engine, const char* text, float y) {
   }
 }
 
-void TerrainDebug::drawHud(Engine& engine, const std::array<unsigned, 3>& triangles, bool smooth) {
+void TerrainDebug::drawHud(Engine& engine, const std::array<unsigned, 3>& triangles) {
   if (!fontReady) {
     auto* texture = engine.renderer.getTextureRepository().add(FileUtils::fromCwd("hud/debugfont.png"));
     texture->addLink(glyph.id);
@@ -80,8 +79,8 @@ void TerrainDebug::drawHud(Engine& engine, const std::array<unsigned, 3>& triang
     fontReady = true;
   }
   char total[64], levels[64];
-  std::snprintf(total, sizeof(total), "TRIS %u   MORPH %s   WIRE %s",
-                triangles[0] + triangles[1] + triangles[2], smooth ? "ON" : "OFF",
+  std::snprintf(total, sizeof(total), "TRIS %u   MORPH ON   WIRE %s",
+                triangles[0] + triangles[1] + triangles[2],
                 wireEnabled ? "ON" : "OFF");
   std::snprintf(levels, sizeof(levels), "LOD0 %u   LOD1 %u   LOD2 %u",
                 triangles[0], triangles[1], triangles[2]);

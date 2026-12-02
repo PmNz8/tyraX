@@ -6,7 +6,7 @@ namespace fullmap {
 class TerrainDebug {
  public:
   void toggleWire(Engine& engine, Scene& scene);
-  void drawHud(Engine& engine, const std::array<unsigned, 3>& triangles, bool smooth);
+  void drawHud(Engine& engine, const std::array<unsigned, 3>& triangles);
   bool showHud = true;
 
  private:
