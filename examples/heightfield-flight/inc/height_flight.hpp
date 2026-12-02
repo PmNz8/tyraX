@@ -18,7 +18,7 @@ struct Stats {
 // presets of the same ownership model, not an alternate renderer backend.
 struct Config {
   uint32_t logicalTileSlots = 384;
-  uint32_t expandedBufferSlots = 128;
+  uint32_t expandedBufferSlots = 320;
 };
 
 // Loads the Hesiod height source and its conservative block bounds once.

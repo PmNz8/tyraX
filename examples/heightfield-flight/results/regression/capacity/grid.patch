@@ -1,0 +1,40 @@
+--- a/src/terrain_game.cpp
++++ b/src/terrain_game.cpp
+@@ -1,3 +1,4 @@
++extern "C" { unsigned scanDone=0; struct ScanEntry {float x,y,z,lx,ly,lz; unsigned patches,triangles;}; ScanEntry scanData[4097]{}; }
+ #include "height_flight.hpp"
+ #include <cstdlib>
+ #include "game_runtime.gen.hpp"
+@@ -823,6 +824,17 @@
+   if (!menuActive) settleStaticBatches();
+   if (!menuActive) settleTerrainChunks();
+   traceUpdate.finish();
++  if (scanDone>0 && scanDone<4097) {
++    unsigned i=scanDone-1;
++    unsigned cell=i/64;
++    const float x=-894.f+256.f*(cell%8), z=-915.f+256.f*(cell/8);
++    const float dy[]={1.f,8.f,22.f,50.f};
++    const float pitch[]={-1.42f,-.64f,0.f,.50f};
++    const float a=pitch[(i/4)%4], b=(i%4)*1.57079633f+((cell%5)*.177f);
++    const float y=heightflight::height(x,z)+dy[(i/16)%4];
++    cameraPosition.set(x,y,z,1.f);
++    cameraLookAt.set(x+cosf(a)*sinf(b),y+sinf(a),z+cosf(a)*cosf(b),1.f);
++  }
+   engine->renderer.beginFrame(CameraInfo3D(&cameraPosition, &cameraLookAt, &cameraUp));
+   {
+     engine->renderer.renderer3D.usePipeline(stapip);
+@@ -1005,6 +1017,14 @@
+     drawVideoConfirm(engine);
+   }
+   engine->renderer.endFrame();
++  if (scanDone<4097) {
++    const auto& m=heightflight::stats();
++    unsigned patches=0;
++    for (auto v:m.drawn) patches+=v;
++    scanData[scanDone]={cameraPosition.x,cameraPosition.y,cameraPosition.z,
++        cameraLookAt.x,cameraLookAt.y,cameraLookAt.z,patches,m.triangles};
++    ++scanDone;
++  }
+   // Frame extrapolation (docs/frame-extrapolation.md): synthesise one extra
+   // presented frame from the one just finished, so the television keeps the
+   // field rate while the world runs at half of it. Compiled away entirely

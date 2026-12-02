@@ -8,6 +8,10 @@ history.
 A heading names the version only: the release workflow publishes the section
 under it as that release's notes, and the release's own page carries the date.
 
+## 2.16.4
+
+- The flight example can retain up to 320 visible terrain strips. Wide views that exceeded the old 128-bank pool keep their original detail without rebuilding their draw data every frame.
+
 ## 2.16.3
 
 - The heightfield flight example now runs a single FP32/VU0 terrain path. Generated scenes start with the sky dome disabled so the horizon can be checked against a solid background. The seven LOD levels and manual range controls are available on the first flight.

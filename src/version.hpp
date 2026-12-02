@@ -5619,7 +5619,8 @@
 // District's open road on a PS2.
 #define TYRAX_VERSION_MAJOR 2
 #define TYRAX_VERSION_MINOR 16
-#define TYRAX_VERSION_PATCH 3
+#define TYRAX_VERSION_PATCH 4
+// 2.16.4: Retain the playable heightfield draw set in wider views.
 // 2.16.3: Keep the playable heightfield on its VU0 path.
 // 2.16.2: save EE RAM by omitting whole-bag VIF bodies for mutable heightfield strips.
 // 2.16.1: complete VU1 drawing before switching the immediate frame's GS target.

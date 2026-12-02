@@ -1,5 +1,7 @@
 # Heightfield flight acceptance
 
+These measurements describe the historical 384/128 configuration at 59337dc4. The [capacity follow-up](regression/capacity/README.md) records the wider views that changed the production limit.
+
 The generated project boots from F5 with FP32/VU0 terrain, 384 logical tiles, 128 draw banks, 1× split distances, seven levels and full range. Distance and level controls work in flight. The scene and its ambience preset use a solid sky background. The compressed heightfield and bounds match the original bake.
 
 ## Gameplay after prewarm

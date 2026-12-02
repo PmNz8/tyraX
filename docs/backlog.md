@@ -12,7 +12,7 @@ relevant guide or developer skill.
   checks the disputed pixels at both split distances.
 
 - **PR #4 heightfield surface/draw-bank ownership — DONE 2026-12-02.** The
-  production example now separates 384 logical surfaces from 128 expanded draw
+  production example now separates 384 logical surfaces from 320 on-demand expanded draw
   banks by default, with generation-checked ownership, conditional VIF1 fences
   and separate preparation/repack/recycling counters. See
   [heightfield-flight](../examples/heightfield-flight/README.md). The

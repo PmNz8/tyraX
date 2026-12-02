@@ -37,7 +37,7 @@ Removing levels works from LOD6 inwards. At 1×, removing LOD6 leaves LOD5 with 
 
 ## How the renderer works
 
-The baked assets ship with the sample. The EE loads the compressed 2 m reference lattice, independently packed residual blocks and conservative height bounds. The renderer keeps up to **384 logical tile surfaces** and expands visible strips through a separate pool of **128 draw banks**. Releasing a draw bank never discards the tile's native or blended surface; a bank is overwritten only after its old owner is no longer submitted and the VIF1/deferred queue has been fenced. The complete finest mesh would contain over 33 million triangles. During the measured low flight the renderer submitted approximately 18,034 triangles per frame.
+The baked assets ship with the sample. The EE loads the compressed 2 m reference lattice, independently packed residual blocks and conservative height bounds. The renderer keeps up to **384 logical tile surfaces** and expands visible strips through a separate pool of **up to 320 draw banks**, allocated on demand. Releasing a draw bank never discards the tile's native or blended surface; a bank is overwritten only after its old owner is no longer submitted and the VIF1/deferred queue has been fenced. The complete finest mesh would contain over 33 million triangles. During the measured low flight the renderer submitted approximately 18,034 triangles per frame.
 
 The split distances are 16, 32, 64, 128, 256 and 512 m. Over the outer 35% of each radius, fine vertices approach the surface of the current coarse triangle. Adjacent patches share their edge weights. VU0 interpolates heights and RGB together. Static-pipeline VU1 programs draw the resulting strips with Gouraud shading. The finest level is red and the coarsest magenta. A camera moving more than the width of a band in one rendered frame can skip intermediate shapes. [Transition recording](results/transition.webp)
 
@@ -75,7 +75,9 @@ format quantization error.
 
 The [draw-buffer comparison and right-edge regression](results/post-benchmark.md) records the current pool's guest RAM and frame times, the verified terrain coverage for the failing pose and the results of the follow-up cache and scheduling experiments.
 
-The [final gameplay acceptance](results/finalization.md) compares complete no-dome frames, the full F5 game loop and allocation peaks against the session-2 terrain.
+The [camera regression](results/regression/camera/README.md) records three fresh optical boots per build and a pixel-exact reference. The [capacity sweep](results/regression/capacity/README.md) covers 13,696 default-quality views and documents what happens when the working set exceeds either cache.
+
+The [earlier gameplay acceptance](results/finalization.md) compares complete no-dome frames, the full F5 game loop and allocation peaks against the session-2 terrain.
 
 ## Rebuild the height data
 
