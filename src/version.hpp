@@ -5619,7 +5619,8 @@
 // District's open road on a PS2.
 #define TYRAX_VERSION_MAJOR 2
 #define TYRAX_VERSION_MINOR 16
-#define TYRAX_VERSION_PATCH 0
+#define TYRAX_VERSION_PATCH 1
+// 2.16.1: complete VU1 drawing before switching the immediate frame's GS target.
 // 2.16.0: exported ISOs boot with every asset - the BIOS's cdvdman reads one
 // sector of a directory (64 entries) and keeps names in 16 bytes, so bin/'s
 // 100+-file folders were invisible past their first ~35 files on a disc.

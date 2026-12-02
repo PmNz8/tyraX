@@ -688,17 +688,16 @@ void RendererCore::endFrame() {
     return;
   }
 #if TYRA_FRAME_PROFILE
-  // THE FAIRNESS FENCE (inc/debug/frame_profile.hpp, tDrain). One guarded
-  // drain, at one point, in BOTH arms - a BLSS frame is already serialised by
-  // its three brackets, a plain frame would otherwise defer its whole GS load
-  // past the vsync wait into flipBuffers and read as free. Guarded on
-  // isVU1Configured() because the handshake spins forever before VU1 is up
-  // (the pure-2D loading screen).
+  const u32 drainStart = FrameProfile::ticks();
+#endif
+  // VIF1 DMA and FIFO idle can precede VU1's final PATH1 XGKICK. Finish the
+  // 3D pass before flipBuffers can switch FRAME on PATH3. Recorded frames
+  // already await their own FINISH in completePipelineFrame() above.
+  if (path1.isVU1Configured()) sync.align3D();
+#if TYRA_FRAME_PROFILE
   {
-    const u32 d0 = FrameProfile::ticks();
-    if (path1.isVU1Configured()) sync.align3D();
     const u32 d1 = FrameProfile::ticks();
-    FrameProfile::tDrain = d1 - d0;
+    FrameProfile::tDrain = d1 - drainStart;
     // The game's own once-a-second sort + snprintf + TYRA_LOG is host: file
     // I/O; it is measurement apparatus, not frame work, so it comes back out.
     FrameProfile::tFrameWork =

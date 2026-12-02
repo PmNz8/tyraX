@@ -8,6 +8,10 @@ history.
 A heading names the version only: the release workflow publishes the section
 under it as that release's notes, and the release's own page carries the date.
 
+## 2.16.1
+
+- Fixed missing triangles at the edge of a frame when the PS2 renderer switched draw buffers before VU1 finished submitting geometry. Rebuild the game to include the fix.
+
 ## 2.16.0
 
 - **Heightfield terrain keeps surfaces separate from draw buffers.** The

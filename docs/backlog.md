@@ -6,6 +6,11 @@ relevant guide or developer skill.
 
 ## Recent completion
 
+- **Immediate presentation and VU1 completion.** Fixed the race between the
+  final PATH1 primitive and the PATH3 draw-target switch. The runnable
+  [heightfield coverage test](../examples/heightfield-flight/results/post-benchmark.md)
+  checks the disputed pixels at both split distances.
+
 - **PR #4 heightfield surface/draw-bank ownership — DONE 2026-12-02.** The
   production example now separates 384 logical surfaces from 128 expanded draw
   banks by default, with generation-checked ownership, conditional VIF1 fences

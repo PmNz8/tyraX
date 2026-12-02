@@ -33,6 +33,30 @@ For a 1× capture use `--density 4`. [0.75× fixture](right-edge/lod1-3.json) ·
 
 ## Follow-up experiments
 
+The subsequent frame-presentation investigation found the missing triangle
+in the next draw buffer. The original and split-batch draws submitted
+identical VIF1 chains and REF data at the DMA boundary. A PATH1 FINISH
+before the PATH3 draw-target switch restored all 51 disputed pixels at
+0.75× and removed them from the following buffer. The shared renderer now
+orders these operations once per immediate 3D frame. The independent
+coverage check now passes all 51 samples at 0.75× and all 49 at 1×.
+
+To reproduce either case, start in `results/right-edge` with PS2DEV on
+the path and `TYRA` set to the absolute path of the Tyra tree containing
+the freshly built `engine/bin/libtyra.a`.
+
+```sh
+python prepare_probe.py /tmp/terrain-edge --density 3
+make -C /tmp/terrain-edge ENGINEDIR="$TYRA/engine" TYRA_MAKEFILE="$TYRA/Makefile.base"
+```
+
+Boot `bin/present.elf` with PCSX2 Host Filesystem enabled and its working
+directory set to `bin`. Once `probe.done` appears, run
+`python check.py /tmp/terrain-edge/bin/displayed.ppm --density 3`.
+Use a fresh directory and density 4 for the 1× case. Both adjacent frames
+of the longer route also matched their original captures in full.
+The following measurements describe the earlier build.
+
 At frame 327 the standard renderer held 492 complete VIF bodies (2,911,008 payload bytes), plus 257 package copies (519,456 bytes), command blocks and metadata. The zero-delta diagnostic program bypassed these caches while rendering the same CPU/VU0-prepared geometry. In a separate test, skipping only whole-body capture/replay for terrain lowered the whole-example peak by 2.825 MiB at 1× and 2.353 MiB at 0.75×. The shared renderer still missed the right-edge triangle, so the playable sample retains its established caching behavior.
 
 In another A/B, limiting new surface preparation reduced the cold maximum from 39.41 to 25.59 ms. Warm mean rose from 6.50 to 7.03 ms. After a teleport the target topology arrived two frames later and the fully morphed image six frames later. Whole-frame budgeting extended that delay to eight frames. Predictive preparation used 162 of 324 speculative requests and increased mean frame time. These mechanisms remain experimental. The figures describe this emulator route. Physical-console timing and stack high-water remain unmeasured.

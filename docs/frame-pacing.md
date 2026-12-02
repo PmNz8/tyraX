@@ -49,10 +49,13 @@ has waited for it to reach -1 the handler is inert and `displayedBuffer` cannot
 move under it. `flipBuffers` therefore writes `context` first and
 `pendingBuffer` last — that store is what hands ownership over.
 
-The other ordering rule is the `draw_finish` handshake inside
-`emitDrawTargetSwitch`: the GIF is in-order, so when FINISH comes back every
-triangle of the finished frame has been rasterised. Queueing before that would
-let the handler put a half-drawn frame on screen.
+VU1 issues geometry on GIF PATH1. The immediate 3D presenter waits for a
+PATH1 FINISH before changing the GS draw target on PATH3. VIF1 DMA and FIFO
+can both be idle while VU1 still has a final primitive to send. Switching
+early draws that primitive into the following buffer. Recorded frames use
+the FINISH already attached to their job. The separate PATH3 `draw_finish`
+inside `emitDrawTargetSwitch` acknowledges the target change before the
+buffer is handed to the display queue.
 
 ## Hybrid triple buffering
 
