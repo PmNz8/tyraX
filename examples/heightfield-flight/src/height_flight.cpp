@@ -34,7 +34,6 @@ constexpr Tint LodTints[] = {
   {1.f, 0.f, 1.f}      // LOD 6: magenta
 };
 static_assert(std::size(LodTints) == LevelCount);
-constexpr Tint NeutralTint = {1.f, 1.f, 1.f};
 constexpr int stride(int level) { return 1 << level; }
 int span(int level) { return Cells*stride(level); }
 constexpr int grid(int level) { return (Side/Cells)>>level; }
@@ -197,8 +196,6 @@ struct Runtime {
   Geometry* oldest=nullptr;
   Geometry* newest=nullptr;
   std::vector<Geometry*> draws;
-  bool checkedMorph=false;
-  bool checkedVu=false;
   std::vector<std::unique_ptr<DrawBank>> banks;
   unsigned nextBank=0,pendingBanks=0;
   u32 fenceEpoch=1;
@@ -357,46 +354,27 @@ struct Runtime {
     if (l) masks[l][iz*grid(l)+ix]=mask;
     if (l<enabledLevels && mask!=AllQuadrants) ++selected[l];
   }
-  void prepare(Geometry& tile,int l,int ix,int iz,bool vu,bool neutral);
+  void prepare(Geometry& tile,int l,int ix,int iz);
   CornerWeights detailWeights(int level,int ix,int iz,const Vec4& eye,const SurfaceGrid& raw) const;
   void pack(Geometry& tile,int l,int ix,int iz,u8 mask,bool fresh,
             StaticPipeline& pipe,StaPipInfoBag& info);
   void renderTree(int l,int ix,int iz,Geometry* parent,const Vec4& eye,const Range rootBounds,
-                  const Plane* planes,StaticPipeline& pipe,StaPipInfoBag& info,bool vu,bool neutral);
+                  const Plane* planes,StaticPipeline& pipe,StaPipInfoBag& info);
   void buildStrips();
 };
 Runtime* scene=nullptr;
 Stats emptyStats{};
-void shadeEe(const float* h,float spacing,float* intensity) {
-  for (int z=0;z<9;++z) for (int x=0;x<9;++x) {
-    const float nx=(h[z*9+std::max(0,x-1)]-h[z*9+std::min(8,x+1)])*((x==0||x==8)?1.f:.5f);
-    const float nz=(h[std::max(0,z-1)*9+x]-h[std::min(8,z+1)*9+x])*((z==0||z==8)?1.f:.5f);
-    const float light=(.37f*nx+.82f*spacing+.44f*nz)/sqrtf(nx*nx+spacing*spacing+nz*nz);
-    intensity[z*9+x]=220.f*(.55f+.45f*std::clamp(light,0.f,1.f));
-  }
-}
-void Runtime::prepare(Geometry& tile,int l,int ix,int iz,bool vu,bool neutral) {
+void Runtime::prepare(Geometry& tile,int l,int ix,int iz) {
   alignas(16) float heights[81], shade[81];
   const int step=stride(l),sx=ix*span(l),sz=iz*span(l);
   const float spacing=.5f*step;
   for (int z=0;z<9;++z) for (int x=0;x<9;++x)
     heights[9*z+x]=f.sample(sx+x*step,sz+z*step);
 
-  if (vu) {
-    shadeVu(heights,spacing,shade);
-    if (!checkedVu) {
-      alignas(16) float reference[81];
-      shadeEe(heights,spacing,reference);
-      float error=0;
-      for (int i=0;i<81;++i) error=std::max(error,fabsf(shade[i]-reference[i]));
-      TYRA_ASSERT(error<.002f,"Heightfield VU0 shade mismatch");
-      TYRA_LOG("FLIGHT_VU_CHECK sample_count=81 max_color=",error);
-      checkedVu=true;
-    }
-  } else shadeEe(heights,spacing,shade);
+  shadeVu(heights,spacing,shade);
 
   // The two patches sharing a border must have the same native lighting there.
-  const auto& tint=neutral?NeutralTint:LodTints[l];
+  const auto& tint=LodTints[l];
   for (int z=0;z<9;++z) for (int x=0;x<9;++x) {
     const int i=9*z+x,px=sx+x*step,pz=sz+z*step;
     if (x==0 || x==8 || z==0 || z==8) {
@@ -491,7 +469,7 @@ void Runtime::pack(Geometry& tile,int l,int ix,int iz,u8 mask,bool fresh,
 }
 
 void Runtime::renderTree(int l,int ix,int iz,Geometry* parent,const Vec4& eye,const Range rootBounds,
-                         const Plane* planes,StaticPipeline& pipe,StaPipInfoBag& info,bool vu,bool neutral) {
+                         const Plane* planes,StaticPipeline& pipe,StaPipInfoBag& info) {
   const u8 mask=l?masks[l][iz*grid(l)+ix]:0;
   if (l>=enabledLevels && !mask) return;
   const int width=span(l);
@@ -505,7 +483,7 @@ void Runtime::renderTree(int l,int ix,int iz,Geometry* parent,const Vec4& eye,co
   }
   auto renderChildren=[&](Geometry* coarse) {
     for (int child=0;child<4;++child) if (mask&(1U<<child))
-      renderTree(l-1,2*ix+(child&1),2*iz+(child>>1),coarse,eye,rootBounds,planes,pipe,info,vu,neutral);
+      renderTree(l-1,2*ix+(child&1),2*iz+(child>>1),coarse,eye,rootBounds,planes,pipe,info);
   };
   if (l>=enabledLevels) {
     // Keep subdividing inside the original radii. A disabled node needs no mesh.
@@ -518,7 +496,7 @@ void Runtime::renderTree(int l,int ix,int iz,Geometry* parent,const Vec4& eye,co
   tile.onStack=true;
   const bool fresh=!tile.surfaceVersion;
   if (fresh) {
-    prepare(tile,l,ix,iz,vu,neutral);
+    prepare(tile,l,ix,iz);
     ++last.nativePrepared;
   }
   const auto weights=(fresh || selectionChanged || tile.lastSeen!=frame-1)
@@ -529,20 +507,7 @@ void Runtime::renderTree(int l,int ix,int iz,Geometry* parent,const Vec4& eye,co
     tile.weights=weights;tile.full=weights==full;tile.parentVersion=dependency;
     if (!tile.full) {
       ++last.morphUpdates;
-      morphGrid(parent->surface(),quadrant,tile.native,weights,tile.blended,vu);
-      if (vu && !checkedMorph && weights!=CornerWeights{}) {
-        SurfaceGrid reference;
-        morphGrid(parent->surface(),quadrant,tile.native,weights,reference,false);
-        float error=0;
-        for (int i=0;i<81;++i) {
-          const auto& a=tile.blended[i];const auto& b=reference[i];
-          error=std::max({error,fabsf(a.height-b.height),fabsf(a.red-b.red),
-                          fabsf(a.green-b.green),fabsf(a.blue-b.blue)});
-        }
-        TYRA_ASSERT(error<.002f,"Heightfield VU0 geomorph mismatch");
-        TYRA_LOG("FLIGHT_MORPH_CHECK sample_count=81 max_error=",error);
-        checkedMorph=true;
-      }
+      morphGrid(parent->surface(),quadrant,tile.native,weights,tile.blended);
     }
     tile.surfaceVersion=++version;
   }
@@ -606,7 +571,7 @@ void updateLodInput(const LodButtons& held, bool gameplayOwnsPad) {
   }
 }
 const char* lodLabel() {return scene?scene->lodText:"";}
-void draw(StaticPipeline& pipe,StaPipInfoBag& info,const Vec4& eye,const Plane* planes, bool vu, bool neutral) {
+void draw(StaticPipeline& pipe,StaPipInfoBag& info,const Vec4& eye,const Plane* planes) {
   if (!scene) return;
   auto& s=*scene;const u32 start=ticks();
   // The GS must interpolate the same vertex colors as the parent triangle.
@@ -624,7 +589,7 @@ void draw(StaticPipeline& pipe,StaPipInfoBag& info,const Vec4& eye,const Plane* 
   }
   std::copy(s.selected.begin(),s.selected.end(),m.selected);
   for (int z=0;z<rootsPerAxis;++z) for (int x=0;x<rootsPerAxis;++x)
-    s.renderTree(RootLevel,x,z,nullptr,eye,s.f.range(RootLevel,x,z),planes,pipe,s.terrainInfo,vu,neutral);
+    s.renderTree(RootLevel,x,z,nullptr,eye,s.f.range(RootLevel,x,z),planes,pipe,s.terrainInfo);
   m.bufferBytes=s.bankBytes();
   m.updateTicks=ticks()-start-m.drawTicks;
   s.submit(pipe);

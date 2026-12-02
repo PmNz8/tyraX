@@ -2,7 +2,7 @@
 
 This example turns a 4096 × 4096 Hesiod height raster into visible mesh patches on the PS2. The playable footprint is 2048 × 2048 m. The 3D camera distance selects seven cell sizes from 0.5 m through 32 m. Approaching a mountainside adds detail even when the valley floor is far below.
 
-![The same location from 7 m and 140 m above the ground in PCSX2](../../docs/img/heightfield-flight.png)
+![The terrain outline against a clear sky in the dome-free PCSX2 comparison](../../docs/img/heightfield-flight.png)
 
 ## Create and play
 
@@ -13,6 +13,8 @@ python examples/heightfield-flight/create_project.py /path/to/height-flight --ed
 ```
 
 Open the resulting project in TyraX and press **F5**, or run `tyrax-editor --build /path/to/height-flight --run`. Free flight uses the project's normal noclip controls. The generated project owns its terrain game hook, so subsequent F5 builds preserve it. The editor viewport shows the player. The procedural landscape is built in the running game. Exposure of this renderer in the editor's terrain tools and heightfield collision are outside this sample.
+
+The generated scene and its ambience preset both start with the sky dome off. The horizon shows the clear color. The renderer shades and morphs its grids on VU0 using FP32. The scalar validation and neutral-tint diagnostic are preserved with the original measurements at `ff7f5334`. [Session-2 source](https://github.com/PmNz8/tyraX/tree/ff7f53342a3d8de884068b500b810c305c5d6dea/examples/heightfield-flight)
 
 ## Adjust LOD during flight
 
@@ -66,12 +68,14 @@ The generated project was rebuilt with the native PS2DEV/OpenVCL toolchain and
 boot-smoked in a private PCSX2 2.8.2 Software Renderer profile (`Renderer=13`,
 `vuThread=false`, `VsyncEnable=false`, `WaitLoop=false`). PCSX2 reported the ELF
 executing, and the first frame logged 11,008 triangles with 121 native
-preparations, 77 morph updates and 93 pack writes. The VU0 checks reported a
+preparations, 77 morph updates and 93 pack writes. In that earlier build the one-time VU0 checks reported a
 maximum difference of `1.52588e-5` from the scalar reference; this is the
 comparison of two implementations of the same decoded data, not a height
 format quantization error.
 
 The [draw-buffer comparison and right-edge regression](results/post-benchmark.md) records the current pool's guest RAM and frame times, the verified terrain coverage for the failing pose and the results of the follow-up cache and scheduling experiments.
+
+The [final gameplay acceptance](results/finalization.md) compares complete no-dome frames, the full F5 game loop and allocation peaks against the session-2 terrain.
 
 ## Rebuild the height data
 

@@ -8,6 +8,10 @@ history.
 A heading names the version only: the release workflow publishes the section
 under it as that release's notes, and the release's own page carries the date.
 
+## 2.16.3
+
+- The heightfield flight example now runs a single FP32/VU0 terrain path. Generated scenes start with the sky dome disabled so the horizon can be checked against a solid background. The seven LOD levels and manual range controls are available on the first flight.
+
 ## 2.16.2
 
 - The heightfield flight example uses less EE memory by retaining package data for terrain strips and skipping their complete VIF packet copies. Regenerate the example and rebuild its game and engine together.

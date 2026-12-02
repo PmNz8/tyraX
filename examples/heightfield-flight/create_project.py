@@ -59,7 +59,11 @@ def create(editor, target):
     project = json.loads(manifest.read_text(encoding="utf-8-sig"))
     project["settings"].update(keyboardMouse=True, unitsPerMeter=1, displayMode="progressive",
                                framePipeline=True, disableVsync=True, showProfiler=True,
-                               clipping="vu1", skyDome=True, walkSpeed=40)
+                               clipping="vu1", skyDome=False, walkSpeed=40)
+    # The scene environment and its ambience preset can override the project sky.
+    project["scenes"][0]["settings"]["sky"]["dome"] = False
+    for ambience in project["ambience"]:
+        ambience["skyDome"] = False
     for action, label, pad, key in LOD_ACTIONS:
         project["input"]["actions"].append({"name": action, "label": label})
         for preset in project["input"]["presets"]:

@@ -205,33 +205,17 @@ void morphRowVu(const SurfaceVertex* parent,const Pair* pair,const SurfaceVertex
         [out]"+&r"(out),[count]"+&r"(count)
       : [base]"r"(parent),[ramp]"r"(&ramp) : "memory");
 }
-inline float blendChannel(float a,float b,float fine,float weight) {
-  const float coarse=(a+b)*.5f;
-  return coarse+(fine-coarse)*weight;
-}
 }
 
 void morphGrid(const SurfaceGrid& parent,int quadrant,const SurfaceGrid& detail,
-               const CornerWeights& weights,SurfaceGrid& out,bool useVu) {
+               const CornerWeights& weights,SurfaceGrid& out) {
   const auto* base=parent.data()+4*(quadrant&1)+36*(quadrant>>1);
   for (int z=0;z<9;++z) {
     const int left=(8-z)*weights[0]+z*weights[2];
     const int right=(8-z)*weights[1]+z*weights[3];
     const Quad ramp{left*(1.f/(8*FullDetail)),(right-left)*(1.f/(64*FullDetail)),.5f,0.f};
     const int offset=9*z;
-    if (useVu) {
-      morphRowVu(base,Pairs.data()+offset,detail.data()+offset,out.data()+offset,ramp);
-    } else {
-      float weight=ramp.x;
-      for (int x=0;x<9;++x,weight+=ramp.y) {
-        const int i=offset+x;
-        const auto& a=base[Pairs[i].first/16];
-        const auto& b=base[Pairs[i].second/16];
-        const auto& v=detail[i];
-        out[i]={blendChannel(a.red,b.red,v.red,weight),blendChannel(a.green,b.green,v.green,weight),
-                blendChannel(a.blue,b.blue,v.blue,weight),blendChannel(a.height,b.height,v.height,weight)};
-      }
-    }
+    morphRowVu(base,Pairs.data()+offset,detail.data()+offset,out.data()+offset,ramp);
   }
 }
 }  // namespace heightflight

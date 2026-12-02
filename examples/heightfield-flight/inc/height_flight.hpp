@@ -30,7 +30,6 @@ struct LodButtons {
 void updateLodInput(const LodButtons& held, bool gameplayOwnsPad);
 const char* lodLabel();
 void draw(Tyra::StaticPipeline& pipeline, Tyra::StaPipInfoBag& worldInfo,
-          const Tyra::Vec4& eye, const Tyra::Plane* frustum,
-          bool useVu0 = true, bool neutralTint = false);
+          const Tyra::Vec4& eye, const Tyra::Plane* frustum);
 const Stats& stats();
 }
