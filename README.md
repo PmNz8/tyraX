@@ -582,6 +582,7 @@ wait for their polish pass.
 | [procedural](examples/procedural) | Every node in the scatter library at work in six volumes, baked down to 17 chunk meshes |
 | [ambient-occlusion](examples/ambient-occlusion) | A village on sculpted ground: contact shadows, a ravine that darkens and a bare bank that does not |
 | [baked-shadows](examples/baked-shadows) | A late-afternoon yard where ten casters throw long shadows for ONE draw call — onto a textured brick wall, which is the one thing a lightmap cannot do |
+| [terrain-mesh-geomorph](examples/terrain-mesh-geomorph) | Fly over three baked mesh LODs with VU1 geomorphing, wire overlay and triangle counts in an F5 project |
 | [blocks-terrain](examples/blocks-terrain) | A cube world the EE invents at boot. Press TRIANGLE for a new one. Still 50 FPS |
 | [cube](examples/cube) | A 3×3×3 lattice of Blender-authored industrial rooms — tinted prefabs, shared atlas and runtime reshuffling |
 | [world-facts](examples/world-facts) | Every fact type and all four persistence tiers, exercised across a two-scene level |

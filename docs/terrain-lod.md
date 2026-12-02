@@ -14,6 +14,10 @@ second: the tiles you can see far away are built from fewer heightmap samples.
 `0` (the default, and what every project did before the setting existed) builds
 every tile at full detail.
 
+## Imported mesh transitions
+
+The [terrain mesh geomorph sample](../examples/terrain-mesh-geomorph) bakes collapse targets for imported meshes and interpolates their positions and shades on VU1. The playable project starts directly in smooth flight on F5. Overlay triangle edges with **V** and toggle the lower-left triangle counts with **N**.
+
 ## What it does not touch
 
 **Gameplay.** Collision, the walkers, physics, the AI's ground height and every
