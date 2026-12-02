@@ -138,27 +138,35 @@ bool loadField(Field& f) {
   return true;
 }
 
+struct DrawBank;
 struct Geometry {
-  // Holds the complete 8x8 strip including degenerate joins and package padding.
+  // Logical tile state deliberately does not own the expanded draw stream.
+  // A bank can move between tiles only after all users of its old contents
+  // have been submitted and fenced.
   static constexpr unsigned Capacity=192;
-  std::array<Vec4,Capacity> xyz;
-  std::array<Color,Capacity> colors;
   SurfaceGrid native, blended;
   CornerWeights weights{};
   u32 version=0,surfaceVersion=0,parentVersion=0,packedSurface=0;
   u32 lastSeen=0,key=0,pinnedBatch=0;
   int packedMask=-1;
   bool full=true, onStack=false;
+  DrawBank* bank=nullptr;
+  u32 bankGeneration=0;
   const SurfaceGrid& surface() const { return full ? native : blended; }
   Geometry* older=nullptr;
   Geometry* newer=nullptr;
   StaPipColorBag color;
   StaPipBag bag;
 };
+struct DrawBank {
+  std::array<Vec4,Geometry::Capacity> xyz;
+  std::array<Color,Geometry::Capacity> colors;
+  Geometry* owner=nullptr;
+  u32 generation=1;
+  u32 pendingEpoch=0;
+};
 struct Runtime {
-  // Keep the four-level prototype's memory budget. If an unusually wide view
-  // pins the entire pool, submit the current batch before recycling any slot.
-  static constexpr unsigned MaxSlots=384;
+  Config config;
   Field f;
   StaPipInfoBag terrainInfo;
   Stats last{};
@@ -190,25 +198,101 @@ struct Runtime {
   Geometry* newest=nullptr;
   std::vector<Geometry*> draws;
   bool checkedMorph=false;
-  bool existingStreamsDrained=false;
   bool checkedVu=false;
+  std::vector<std::unique_ptr<DrawBank>> banks;
+  unsigned nextBank=0,pendingBanks=0;
+  u32 fenceEpoch=1;
+  explicit Runtime(const Config& value):config(value) {
+    config.logicalTileSlots=std::max<uint32_t>(static_cast<uint32_t>(LevelCount),config.logicalTileSlots);
+    config.expandedBufferSlots=std::max<uint32_t>(1,config.expandedBufferSlots);
+  }
+  bool owns(const Geometry& tile,const DrawBank& bank) const {
+    return tile.bank==&bank && bank.owner==&tile &&
+        tile.bankGeneration==bank.generation;
+  }
+  void detach(DrawBank& bank) {
+    auto* old=bank.owner;
+    if (old && old->bank==&bank) {
+      old->bank=nullptr;
+      old->bankGeneration=0;
+      old->packedMask=-1;
+      old->packedSurface=0;
+      old->bag.vertices=nullptr;
+      old->bag.count=0;
+      old->color.many=nullptr;
+    }
+    bank.owner=nullptr;
+    ++bank.generation;
+    if (!bank.generation) ++bank.generation;
+  }
+  unsigned bankBytes() const {
+    return static_cast<unsigned>(banks.capacity()*sizeof(std::unique_ptr<DrawBank>) +
+        banks.size()*sizeof(DrawBank));
+  }
   void submit(StaticPipeline& pipe) {
     if (draws.empty()) return;
     const u32 start=ticks();
     pipe.core.beginSubmissionBatch();
-    for (auto* tile:draws) pipe.core.render(&tile->bag);
+    for (auto* tile:draws) {
+      TYRA_ASSERT(tile->bank && owns(*tile,*tile->bank),
+                  "Heightfield draw bank ownership");
+      if (tile->bank->pendingEpoch!=fenceEpoch) {
+        tile->bank->pendingEpoch=fenceEpoch;
+        ++pendingBanks;
+      }
+      pipe.core.render(&tile->bag);
+    }
     pipe.core.endSubmissionBatch();
     last.drawTicks+=ticks()-start;
+    ++last.deferredSubmits;
     draws.clear();
     ++batchId;
-    existingStreamsDrained=false;
   }
   void fence(StaticPipeline& pipe) {
-    if (!existingStreamsDrained) {
-      pipe.core.flushDeferred();
-      Vif1Queue::drain();
-      existingStreamsDrained=true;
+    if (!pendingBanks) return;
+    const u32 start=ticks();
+    pipe.core.flushDeferred();
+    Vif1Queue::drain();
+    last.poolFenceTicks+=ticks()-start;
+    pendingBanks=0;
+    ++fenceEpoch;
+    if (!fenceEpoch) {
+      fenceEpoch=1;
+      for (auto& bank:banks) bank->pendingEpoch=0;
     }
+    ++last.poolFences;
+  }
+  DrawBank& acquireBank(Geometry& tile,StaticPipeline& pipe) {
+    if (tile.bank && owns(tile,*tile.bank)) return *tile.bank;
+    tile.bank=nullptr;
+    tile.bankGeneration=0;
+    if (banks.size()<config.expandedBufferSlots) {
+      auto bank=std::make_unique<DrawBank>();
+      auto* result=bank.get();
+      result->owner=&tile;
+      tile.bank=result;
+      tile.bankGeneration=result->generation;
+      banks.push_back(std::move(bank));
+      tile.packedMask=-1;
+      tile.packedSurface=0;
+      return *result;
+    }
+
+    const unsigned count=static_cast<unsigned>(banks.size());
+    auto& candidate=*banks[nextBank];
+    nextBank=(nextBank+1)%count;
+    auto* old=candidate.owner;
+    if (old && old->pinnedBatch==batchId) submit(pipe);
+    if (candidate.pendingEpoch==fenceEpoch) fence(pipe);
+    detach(candidate);
+    auto* result=&candidate;
+    result->owner=&tile;
+    tile.bank=result;
+    tile.bankGeneration=result->generation;
+    tile.packedMask=-1;
+    tile.packedSurface=0;
+    ++last.bufferRecycles;
+    return *result;
   }
   Geometry& acquire(u32 key,StaticPipeline& pipe) {
     auto it=cache.find(key);
@@ -216,11 +300,13 @@ struct Runtime {
     if (it!=cache.end()) {
       slot=it->second.get();
     } else {
+      ++last.cacheMisses;
       auto* recyclable=oldest;
       while (recyclable && recyclable->onStack) recyclable=recyclable->newer;
-      if (recyclable && (frame-recyclable->lastSeen>12 || cache.size()>=MaxSlots)) {
+      if (recyclable && (frame-recyclable->lastSeen>12 ||
+                         cache.size()>=config.logicalTileSlots)) {
         if (recyclable->pinnedBatch==batchId) submit(pipe);
-        fence(pipe);
+        if (recyclable->bank && recyclable->bank->pendingEpoch==fenceEpoch) fence(pipe);
         slot=recyclable;
         auto node=cache.extract(slot->key);
         node.key()=key;
@@ -228,6 +314,7 @@ struct Runtime {
         slot->key=key;
         slot->version=slot->surfaceVersion=slot->packedSurface=0;
         slot->packedMask=-1;
+        ++last.tileRecycles;
       } else {
         auto owner=std::make_unique<Geometry>();
         slot=owner.get();
@@ -272,7 +359,8 @@ struct Runtime {
   }
   void prepare(Geometry& tile,int l,int ix,int iz,bool vu,bool neutral);
   CornerWeights detailWeights(int level,int ix,int iz,const Vec4& eye,const SurfaceGrid& raw) const;
-  void pack(Geometry& tile,int l,int ix,int iz,u8 mask,StaticPipeline& pipe,StaPipInfoBag& info);
+  void pack(Geometry& tile,int l,int ix,int iz,u8 mask,bool fresh,
+            StaticPipeline& pipe,StaPipInfoBag& info);
   void renderTree(int l,int ix,int iz,Geometry* parent,const Vec4& eye,const Range rootBounds,
                   const Plane* planes,StaticPipeline& pipe,StaPipInfoBag& info,bool vu,bool neutral);
   void buildStrips();
@@ -365,10 +453,14 @@ void Runtime::buildStrips() {
   }
 }
 
-void Runtime::pack(Geometry& tile,int l,int ix,int iz,u8 mask,StaticPipeline& pipe,StaPipInfoBag& info) {
+void Runtime::pack(Geometry& tile,int l,int ix,int iz,u8 mask,bool fresh,
+                   StaticPipeline& pipe,StaPipInfoBag& info) {
   const bool topology=tile.packedMask!=mask;
-  if (!topology && tile.packedSurface==tile.surfaceVersion) return;
-  if (tile.version) fence(pipe);
+  const bool bankValid=tile.bank && owns(tile,*tile.bank);
+  if (!topology && bankValid && tile.packedSurface==tile.surfaceVersion) return;
+  const bool repack=!fresh;
+  auto& bank=acquireBank(tile,pipe);
+  if (bank.pendingEpoch==fenceEpoch) fence(pipe);
   const auto& strip=strips[mask];
   const auto& gridData=tile.surface();
   if (topology) {
@@ -376,23 +468,25 @@ void Runtime::pack(Geometry& tile,int l,int ix,int iz,u8 mask,StaticPipeline& pi
     const float left=world(ix*span(l)),top=world(iz*span(l));
     for (int i=0;i<strip.count;++i) {
       const auto id=strip.ids[i];
-      tile.xyz[i].set(left+(id%9)*spacing,0,top+(id/9)*spacing,1.f);
-      tile.colors[i].a=128.f;
+      bank.xyz[i].set(left+(id%9)*spacing,0,top+(id/9)*spacing,1.f);
+      bank.colors[i].a=128.f;
     }
     tile.packedMask=mask;
-    tile.color.many=tile.colors.data();tile.color.contentVersion=&tile.version;
-    auto& bag=tile.bag;bag.info=&info;bag.color=&tile.color;bag.vertices=tile.xyz.data();
+    tile.color.many=bank.colors.data();tile.color.contentVersion=&tile.version;
+    auto& bag=tile.bag;bag.info=&info;bag.color=&tile.color;bag.vertices=bank.xyz.data();
     bag.count=strip.count;bag.packageSize=75;bag.stripped=true;
     bag.contentVersion=&tile.version;bag.immutableStreams=false;
   }
   for (int i=0;i<strip.count;++i) {
     const auto& src=gridData[strip.ids[i]];
-    tile.xyz[i].y=src.height;
-    auto& c=tile.colors[i];c.r=src.red;c.g=src.green;c.b=src.blue;
+    bank.xyz[i].y=src.height;
+    auto& c=bank.colors[i];c.r=src.red;c.g=src.green;c.b=src.blue;
   }
   tile.bag.bboxVersion=tile.version=++version;
   tile.packedSurface=tile.surfaceVersion;
-  ++last.rebuilt;
+  ++last.packWrites;
+  if (repack) ++last.surfaceRepacks;
+  last.rebuilt=last.packWrites;
 }
 
 void Runtime::renderTree(int l,int ix,int iz,Geometry* parent,const Vec4& eye,const Range rootBounds,
@@ -422,7 +516,10 @@ void Runtime::renderTree(int l,int ix,int iz,Geometry* parent,const Vec4& eye,co
   auto& tile=acquire(key,pipe);
   tile.onStack=true;
   const bool fresh=!tile.surfaceVersion;
-  if (fresh) prepare(tile,l,ix,iz,vu,neutral);
+  if (fresh) {
+    prepare(tile,l,ix,iz,vu,neutral);
+    ++last.nativePrepared;
+  }
   const auto weights=(fresh || selectionChanged || tile.lastSeen!=frame-1)
       ? detailWeights(l,ix,iz,eye,tile.native) : tile.weights;
   constexpr CornerWeights full={FullDetail,FullDetail,FullDetail,FullDetail};
@@ -430,6 +527,7 @@ void Runtime::renderTree(int l,int ix,int iz,Geometry* parent,const Vec4& eye,co
   if (fresh || weights!=tile.weights || dependency!=tile.parentVersion) {
     tile.weights=weights;tile.full=weights==full;tile.parentVersion=dependency;
     if (!tile.full) {
+      ++last.morphUpdates;
       morphGrid(parent->surface(),quadrant,tile.native,weights,tile.blended,vu);
       if (vu && !checkedMorph && weights!=CornerWeights{}) {
         SurfaceGrid reference;
@@ -450,7 +548,7 @@ void Runtime::renderTree(int l,int ix,int iz,Geometry* parent,const Vec4& eye,co
   tile.lastSeen=frame;
   renderChildren(&tile);
   if (mask!=AllQuadrants) {
-    pack(tile,l,ix,iz,mask,pipe,info);
+    pack(tile,l,ix,iz,mask,fresh,pipe,info);
     tile.pinnedBatch=batchId;draws.push_back(&tile);++last.drawn[l];
     last.triangles+=2*(Cells*Cells-QuadrantCells*QuadrantCells*__builtin_popcount(static_cast<unsigned>(mask)));
   }
@@ -458,12 +556,14 @@ void Runtime::renderTree(int l,int ix,int iz,Geometry* parent,const Vec4& eye,co
 }
 }  // namespace
 
-bool load() {
+bool load(const Config& config) {
   if (scene) return true;
-  auto s=std::make_unique<Runtime>();
+  auto s=std::make_unique<Runtime>(config);
   if (!loadField(s->f)) return false;
   for (int l=1;l<LevelCount;++l) s->masks[l].resize(grid(l)*grid(l));
-  s->draws.reserve(Runtime::MaxSlots);s->cache.reserve(Runtime::MaxSlots);
+  s->banks.reserve(s->config.expandedBufferSlots);
+  s->draws.reserve(s->config.expandedBufferSlots);
+  s->cache.reserve(s->config.logicalTileSlots);
   s->buildStrips();
   s->updateLodSettings();
   s->last.assetBytes=s->f.bytes;
@@ -512,7 +612,7 @@ void draw(StaticPipeline& pipe,StaPipInfoBag& info,const Vec4& eye,const Plane* 
   s.terrainInfo=info;
   s.terrainInfo.shadingType=TyraShadingGouraud;
   auto& m=s.last;m={};m.assetBytes=s.f.bytes;
-  ++s.frame;s.existingStreamsDrained=false;s.draws.clear();
+  ++s.frame;s.draws.clear();
   s.selectionChanged=s.lodChanged || eye.x!=s.previousEye.x || eye.y!=s.previousEye.y || eye.z!=s.previousEye.z;
   const int rootsPerAxis=s.enabledLevels?grid(RootLevel):0;
   if (s.selectionChanged) {
@@ -524,14 +624,19 @@ void draw(StaticPipeline& pipe,StaPipInfoBag& info,const Vec4& eye,const Plane* 
   std::copy(s.selected.begin(),s.selected.end(),m.selected);
   for (int z=0;z<rootsPerAxis;++z) for (int x=0;x<rootsPerAxis;++x)
     s.renderTree(RootLevel,x,z,nullptr,eye,s.f.range(RootLevel,x,z),planes,pipe,s.terrainInfo,vu,neutral);
-  m.bufferBytes=static_cast<u32>(s.cache.size()*
-      (sizeof(Geometry::xyz)+sizeof(Geometry::colors)));
+  m.bufferBytes=s.bankBytes();
   m.updateTicks=ticks()-start-m.drawTicks;
   s.submit(pipe);
   if (s.lodChanged) {
     const auto& drawn=m.drawn;
     TYRA_LOG("FLIGHT_LOD ",s.lodText," tris=",m.triangles," drawn=",
              drawn[0],',',drawn[1],',',drawn[2],',',drawn[3],',',drawn[4],',',drawn[5],',',drawn[6]);
+    TYRA_LOG("FLIGHT_POOL cache_miss=",m.cacheMisses," native=",m.nativePrepared,
+             " morph=",m.morphUpdates," pack=",m.packWrites," repack=",m.surfaceRepacks,
+             " tile_recycle=",
+             m.tileRecycles," buffer_recycle=",m.bufferRecycles," fence=",
+             m.poolFences," fence_ticks=",m.poolFenceTicks," deferred_submit=",
+             m.deferredSubmits);
     s.lodChanged=false;
   }
 }

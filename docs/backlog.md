@@ -4,6 +4,15 @@ This is only unfinished work that still has a clear payoff and a testable end.
 Finished investigations belong in commit history; reusable facts belong in the
 relevant guide or developer skill.
 
+## Recent completion
+
+- **PR #4 heightfield surface/draw-bank ownership — DONE 2026-12-02.** The
+  production example now separates 384 logical surfaces from 128 expanded draw
+  banks by default, with generation-checked ownership, conditional VIF1 fences
+  and separate preparation/repack/recycling counters. See
+  [heightfield-flight](../examples/heightfield-flight/README.md). The cache
+  attribution and cold-entry work in §§5–6 remains intentionally open.
+
 ## devlink: what is left (2026-11-08)
 
 All five phases are in and verified on a PS2 (docs/devlink.md). Left:

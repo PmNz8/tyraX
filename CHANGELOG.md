@@ -10,6 +10,13 @@ under it as that release's notes, and the release's own page carries the date.
 
 ## 2.16.0
 
+- **Heightfield terrain keeps surfaces separate from draw buffers.** The
+  heightfield example now keeps 384 logical tile surfaces and a separate pool
+  of 128 expanded strip banks by default. Bank ownership carries a generation
+  stamp, and a VIF1/deferred fence is paid only before a still-referenced bank
+  is reused. Terrain telemetry separates surface misses, native preparation,
+  morph updates, repacks, tile/bank recycling and waits. Rebuild the example
+  to use the PR #4 384/128/1× profile.
 - **Exported PS2 ISOs work again.** A disc made with *Project > Export PS2 ISO* booted, but the game came up without most of its models, textures and materials. The PS2's own CD driver only looks at the first ~40 files of a folder, and a project's asset folders hold far more than that. The export now stores files under short names in small folders and writes a map the game reads at start-up, so nothing changes in your project or your code. The export also refuses to write an image the console could not read. Rebuild the game before exporting, so it knows how to read the map. See `docs/disc-image.md`.
 - **Title ID.** *Project Preferences > Build & debug > Title ID* gives the game a product code shaped like a retail one (`TYRA_141.83`). The exported disc boots a file of that name, like a retail disc, PCSX2 and Open PS2 Loader use it for per-game settings, memory cards and covers, and the memory card save folder is named after it (`BATYRA-14183`), so renaming the project no longer moves the saves. New projects get one automatically. Existing projects keep their current boot name and save folder until you set one. Without a title ID, a long project name is shortened to fit the console's 8.3 file names.
 - **Tidier Player panel.** The walk, run and sprint speed fields are the same width again (an explicit Run speed used to shrink its field next to an invisible Auto button); right-click an explicit tier and choose *Back to auto* to clear it. "Can jump" no longer wraps, the player-slot and controls notes are one line, and the long tooltips there are a sentence or two.

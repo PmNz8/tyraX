@@ -35,9 +35,36 @@ Removing levels works from LOD6 inwards. At 1×, removing LOD6 leaves LOD5 with 
 
 ## How the renderer works
 
-The baked assets ship with the sample. The EE loads the compressed 2 m reference lattice, independently packed residual blocks and conservative height bounds. It selects and culls tiles, expands their strips and reuses up to 384 resident slots. The complete finest mesh would contain over 33 million triangles. During the measured low flight the renderer submitted approximately 18,034 triangles per frame.
+The baked assets ship with the sample. The EE loads the compressed 2 m reference lattice, independently packed residual blocks and conservative height bounds. The renderer keeps up to **384 logical tile surfaces** and expands visible strips through a separate pool of **128 draw banks**. Releasing a draw bank never discards the tile's native or blended surface; a bank is overwritten only after its old owner is no longer submitted and the VIF1/deferred queue has been fenced. The complete finest mesh would contain over 33 million triangles. During the measured low flight the renderer submitted approximately 18,034 triangles per frame.
 
 The split distances are 16, 32, 64, 128, 256 and 512 m. Over the outer 35% of each radius, fine vertices approach the surface of the current coarse triangle. Adjacent patches share their edge weights. VU0 interpolates heights and RGB together. Static-pipeline VU1 programs draw the resulting strips with Gouraud shading. The finest level is red and the coarsest magenta. A camera moving more than the width of a band in one rendered frame can skip intermediate shapes. [Transition recording](results/transition.webp)
+
+## Surface and draw-bank ownership
+
+The default runtime profile is `heightflight::Config{384, 128}`: logical tile
+slots and expanded strip-buffer slots. The existing LOD controls keep their
+normal 1.0× starting distance and full map range. Smaller values such as
+`Config{192, 16}` are manual presets of the same renderer and are not an
+automatic runtime fallback.
+
+The `Stats` result separates `cacheMisses`/`nativePrepared` from
+`morphUpdates`/`packWrites`/`surfaceRepacks`, and also reports
+`tileRecycles`, `bufferRecycles`, `poolFences`, `poolFenceTicks` and
+`deferredSubmits`. `rebuilt` remains only as a compatibility alias for
+`packWrites`; repacking an existing surface does not mean that its height data
+was decompressed again. A draw bank carries a generation stamp and an owner,
+so a stale tile reference cannot silently reuse another tile's stream. The pool
+fence is conditional: it runs only before a bank with pending DMA/deferred
+readers is reassigned or rewritten.
+
+The generated project was rebuilt with the native PS2DEV/OpenVCL toolchain and
+boot-smoked in a private PCSX2 2.8.2 Software Renderer profile (`Renderer=13`,
+`vuThread=false`, `VsyncEnable=false`, `WaitLoop=false`). PCSX2 reported the ELF
+executing, and the first frame logged 11,008 triangles with 121 native
+preparations, 77 morph updates and 93 pack writes. The VU0 checks reported a
+maximum difference of `1.52588e-5` from the scalar reference; this is the
+comparison of two implementations of the same decoded data, not a height
+format quantization error.
 
 ## Rebuild the height data
 
