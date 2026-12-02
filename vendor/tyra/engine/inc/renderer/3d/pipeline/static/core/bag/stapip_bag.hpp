@@ -231,6 +231,10 @@ class StaPipBag {
    * the full field-by-field facts, always correct. */
   u8 revisionClass = 0;
 
+  /** Set before the first draw. Mutable terrain strips can skip whole-bag
+   * VIF capture and replay while still sharing the package caches. */
+  bool cacheWholeBody = true;
+
   /** Modified by TyraX: renderer-owned. The frame recorder's list
    * generation this bag was last recorded in (StaPipCore::recordSeq), so
    * "is this bag already in the recorded list" is one compare instead of a

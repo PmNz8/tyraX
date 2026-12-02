@@ -102,3 +102,4 @@ docs/record-renderer.md "Draws that stay on the general path". `TYRA_STAPIP_REPE
 ## Generated-game submission notes
 - Light beams (1.127.4): coronas in one bag, cones in another, brightness in vertex colours at FIX 128, one slot per call per frame (the chain REFs the arrays), EE frustum test per lamp so offscreen lamps don't turn the batch into clip work.
 - Immediate presentation must finish the VU1 pass on GIF PATH1 before the PATH3 FRAME switch. VIF1 FIFO and DMAC idle still permit a final XGKICK to reach the next draw buffer. When investigating missing tail geometry, capture both draw buffers. Recorded frames use their job's existing FINISH.
+- Set `StaPipBag::cacheWholeBody` once before the bag's first draw. Mutable heightfield strips set it to false. The default enables whole-bag VIF bodies. Package copies, retained commands and the owner's lifetime fences are separate.

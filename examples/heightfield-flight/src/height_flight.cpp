@@ -476,6 +476,7 @@ void Runtime::pack(Geometry& tile,int l,int ix,int iz,u8 mask,bool fresh,
     auto& bag=tile.bag;bag.info=&info;bag.color=&tile.color;bag.vertices=bank.xyz.data();
     bag.count=strip.count;bag.packageSize=75;bag.stripped=true;
     bag.contentVersion=&tile.version;bag.immutableStreams=false;
+    bag.cacheWholeBody=false;
   }
   for (int i=0;i<strip.count;++i) {
     const auto& src=gridData[strip.ids[i]];

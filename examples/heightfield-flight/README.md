@@ -47,6 +47,11 @@ normal 1.0× starting distance and full map range. Smaller values such as
 `Config{192, 16}` are manual presets of the same renderer and are not an
 automatic runtime fallback.
 
+The generated heightfield sets `StaPipBag::cacheWholeBody` to false for
+its mutable strips. The shared renderer still caches packages and retained
+commands. Other scene geometry uses the default whole-bag capture and
+replay. Rebuild the engine and regenerate the example to pick up both sides.
+
 The `Stats` result separates `cacheMisses`/`nativePrepared` from
 `morphUpdates`/`packWrites`/`surfaceRepacks`, and also reports
 `tileRecycles`, `bufferRecycles`, `poolFences`, `poolFenceTicks` and

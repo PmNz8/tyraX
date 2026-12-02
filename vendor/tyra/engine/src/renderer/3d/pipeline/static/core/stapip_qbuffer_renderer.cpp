@@ -2740,7 +2740,7 @@ bool StaPipQBufferRenderer::beginBakedBag(StaPipBag* bag,
   bakedCurrent = nullptr;
   bakedPartial = partial;
   bakeScratch.clear();
-  if (bag == nullptr || packageSize == 0) return false;
+  if (bag == nullptr || !bag->cacheWholeBody || packageSize == 0) return false;
   // Same two exclusions the retained cache and the submission-batch scope
   // make, for the same two reasons.
   if (bag->billboard != nullptr || repository.hasAnyOverride()) return false;

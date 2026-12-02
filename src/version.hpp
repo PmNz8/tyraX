@@ -5619,7 +5619,8 @@
 // District's open road on a PS2.
 #define TYRAX_VERSION_MAJOR 2
 #define TYRAX_VERSION_MINOR 16
-#define TYRAX_VERSION_PATCH 1
+#define TYRAX_VERSION_PATCH 2
+// 2.16.2: save EE RAM by omitting whole-bag VIF bodies for mutable heightfield strips.
 // 2.16.1: complete VU1 drawing before switching the immediate frame's GS target.
 // 2.16.0: exported ISOs boot with every asset - the BIOS's cdvdman reads one
 // sector of a directory (64 entries) and keeps names in 16 bytes, so bin/'s

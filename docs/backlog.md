@@ -15,8 +15,9 @@ relevant guide or developer skill.
   production example now separates 384 logical surfaces from 128 expanded draw
   banks by default, with generation-checked ownership, conditional VIF1 fences
   and separate preparation/repack/recycling counters. See
-  [heightfield-flight](../examples/heightfield-flight/README.md). The cache
-  attribution and cold-entry work in §§5–6 remains intentionally open.
+  [heightfield-flight](../examples/heightfield-flight/README.md). The
+  follow-up measured the complete VIF bodies owned by these mutable strips.
+  The playable example now skips that cache for its heightfield bags.
 
 ## devlink: what is left (2026-11-08)
 

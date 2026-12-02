@@ -60,3 +60,30 @@ The following measurements describe the earlier build.
 At frame 327 the standard renderer held 492 complete VIF bodies (2,911,008 payload bytes), plus 257 package copies (519,456 bytes), command blocks and metadata. The zero-delta diagnostic program bypassed these caches while rendering the same CPU/VU0-prepared geometry. In a separate test, skipping only whole-body capture/replay for terrain lowered the whole-example peak by 2.825 MiB at 1× and 2.353 MiB at 0.75×. The shared renderer still missed the right-edge triangle, so the playable sample retains its established caching behavior.
 
 In another A/B, limiting new surface preparation reduced the cold maximum from 39.41 to 25.59 ms. Warm mean rose from 6.50 to 7.03 ms. After a teleport the target topology arrived two frames later and the fully morphed image six frames later. Whole-frame budgeting extended that delay to eight frames. Predictive preparation used 162 of 324 speculative requests and increased mean frame time. These mechanisms remain experimental. The figures describe this emulator route. Physical-console timing and stack high-water remain unmeasured.
+
+## Terrain cache after the presentation fix
+
+The generated heightfield now skips complete VIF packet bodies for its mutable
+strips. The comparison used the same fixed renderer, seven levels, full range,
+384 logical surfaces and 128 expanded banks. Three independent PCSX2 Software
+boots each ran four passes through the five stress scenarios with a single
+cache initialization. Separate boots observed allocator calls and GPU command
+residency. Peak RAM includes the guest executable and test instrumentation.
+
+| Metric | Whole-bag cache | Terrain opt-out |
+|---|---:|---:|
+| Whole guest peak at 1× | 20.810 MiB | 19.416 MiB |
+| Whole guest peak at 0.75× | 20.872 MiB | 19.458 MiB |
+| End of the four passes at 1×, MiB | 20.431 / 20.406 / 20.400 / 20.420 | 19.386 / 19.385 / 19.383 / 19.385 |
+| Mean repeat frame period at 1× | 6.527 ms | 6.409 ms |
+| Parked low view, repeat period P95 at 1× | 2.677 ms | 2.887 ms |
+
+At 1× the renderer's peak whole-body allocation dropped from 989,416 usable
+bytes to zero. Package copies remained active (peaks 652,460 and 661,020 bytes),
+as did retained commands (42,000 bytes in both arms). The 26 full captures per
+density matched at every pixel. Draw signatures, triangle counts, per-level
+counts and range matched across 4,800 paired timing rows per density. A
+192/16 forced-reuse run exercised 77 bank reassignments and five fences.
+In the ordinary generated flight game, a visible box drawn through the
+standard object path changed 7,036 pixels below the HUD in each arm.
+The complete mixed scene below the HUD matched between arms.

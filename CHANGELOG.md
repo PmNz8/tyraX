@@ -8,6 +8,10 @@ history.
 A heading names the version only: the release workflow publishes the section
 under it as that release's notes, and the release's own page carries the date.
 
+## 2.16.2
+
+- The heightfield flight example uses less EE memory by retaining package data for terrain strips and skipping their complete VIF packet copies. Regenerate the example and rebuild its game and engine together.
+
 ## 2.16.1
 
 - Fixed missing triangles at the edge of a frame when the PS2 renderer switched draw buffers before VU1 finished submitting geometry. Rebuild the game to include the fix.
