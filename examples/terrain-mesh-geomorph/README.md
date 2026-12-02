@@ -26,7 +26,24 @@ The default flight starts with morphing on, edges off and the counters visible a
 
 ## Compare the three render paths
 
-The default is VU1. Put `play hard`, `play ee`, or `play vu` in `bin/run.cfg` before booting. `play hard` starts with discrete LOD and enables VU1 morphing on the first toggle. `play ee` keeps interpolation on the EE. For repeatable timings, `perf hard 3`, `perf ee 3` and `perf vu 3` run the ridge flight, diagonal crossing and high overview with their original render paths. The benchmark and reference-capture modes omit the HUD and edge material. The game writes its measurements beside the ELF. The original measurements used PCSX2 2.8.2. [Frame times](results/times.csv) · [EE memory](results/memory.csv) · [VU1 stream layout](VU1.md)
+The default is VU1 with the offline V4-32 attribute command pairs. Put `play hard`, `play ee`, or `play vu` in `bin/run.cfg` before booting. `play hard` starts with discrete LOD and enables VU1 morphing on the first toggle. `play ee` keeps interpolation on the EE. Offline mode copies a prepared pair of `REF/UNPACK` headers and patches only the two live attribute addresses; the textured debug-edge programs continue to use the SDK writer. For repeatable timings, `perf hard 3`, `perf ee 3` and `perf vu 3` run the ridge flight, diagonal crossing and high overview with their original render paths. The game writes its measurements beside the ELF. The original measurements used PCSX2 2.8.2. [Frame times](results/times.csv) · [EE memory](results/memory.csv) · [VU1 stream layout](VU1.md)
+
+## Post-benchmark PR3 acceptance
+
+The default VU1 fill path now uses the compile-time offline V4-32 command
+table. It contains entries for package sizes 0..256, patches only the two
+live source addresses, and is guarded by the current `VU1_STAPIP_VERT_DATA_ADDR`
+ABI. The textured debug-edge programs intentionally keep the SDK command
+writer. The A/B evidence and reproduction runner are in
+[`examples/terrain-benchmark/post-integration/mesh`](../terrain-benchmark/post-integration/mesh/README.md).
+
+On the frozen five-segment route, three PCSX2 Software GS boots measured a
+repeat guest-period mean of 2.10031 ms for the SDK path and 2.10552 ms for the
+offline path. Repeat P95 was 2.72823 ms and 2.72801 ms respectively. Selection
+matched on all 1,974 compared rows, and all 32 paired 448x448 captures were
+pixel-identical. DMA footprint was identical (VIF1 chain-RAM P95 472,320 B;
+FIFO P95 465,952 B; zero invalid chains). These are emulator results and are
+reported as correctness/parity evidence, not a hardware performance claim.
 
 ## Asset contract
 
