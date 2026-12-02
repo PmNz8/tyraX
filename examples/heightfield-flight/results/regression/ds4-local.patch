@@ -1,0 +1,272 @@
+--- a/src/height_flight.cpp
++++ b/src/height_flight.cpp
+@@ -148,6 +148,7 @@
+   u32 version=0,surfaceVersion=0,parentVersion=0,packedSurface=0;
+   u32 lastSeen=0,key=0,pinnedBatch=0;
+   int packedMask=-1;
++  int surfaceLevel=0;
+   bool full=true, onStack=false;
+   DrawBank* bank=nullptr;
+   u32 bankGeneration=0;
+@@ -174,11 +175,21 @@
+   struct Strip { std::array<u8,Geometry::Capacity> ids{}; int count=0; };
+   std::array<Strip,AllQuadrants> strips{};
+   std::array<u32,LevelCount> selected{};
+-  int rangeSteps=StepsPerUnit, enabledLevels=LevelCount;
++  int rangeSteps=StepsPerUnit, cursor=0;
++  unsigned enabledMask=(1U<<LevelCount)-1;
++  bool morphEnabled=true;
+   LodButtons previousButtons{};
+   std::array<float,LevelCount> splitSquared{}, inverseBand{};
+-  char lodText[32]{};
++  char lodText[32]{}, rangeText[32]{};
+   bool lodChanged=true;
++  bool enabled(int level) const { return (enabledMask & (1U<<level)) != 0; }
++  void updateLabels() {
++    char levels[LevelCount+1]{};
++    for (int l=0;l<LevelCount;++l) levels[l]=enabled(l)?char('0'+l):'-';
++    std::snprintf(lodText,sizeof(lodText),"LOD %s  SEL %d %s",levels,cursor,enabled(cursor)?"ON":"OFF");
++    std::snprintf(rangeText,sizeof(rangeText),"RANGE %.2fX  MORPH %s",
++                  static_cast<float>(rangeSteps)/StepsPerUnit,morphEnabled?"ON":"OFF");
++  }
+   void updateLodSettings() {
+     constexpr float innerFraction=.65f;
+     const float scale=static_cast<float>(rangeSteps)/StepsPerUnit;
+@@ -187,7 +198,7 @@
+       splitSquared[l]=outer*outer;
+       inverseBand[l]=outer>0.f ? 1.f/(splitSquared[l]*(1.f-innerFraction*innerFraction)) : 0.f;
+     }
+-    std::snprintf(lodText,sizeof(lodText),"RANGE %.2fX  LODS %d/%d",scale,enabledLevels,LevelCount);
++    updateLabels();
+     lodChanged=true;
+   }
+   Vec4 previousEye;
+@@ -340,19 +351,22 @@
+     const float dz=std::max(0.f,std::max(z-eye.z,eye.z-z-sz));
+     return dx*dx+dy*dy+dz*dz;
+   }
+-  void visit(int l,int ix,int iz,const Vec4& eye) {
++  bool visit(int l,int ix,int iz,const Vec4& eye,int coveringLevel=LevelCount) {
++    const bool active=enabled(l);
++    if (active) coveringLevel=l;
+     u8 mask=0;
+     const float limit2=splitSquared[l];
+-    if (l && dist2(l,ix,iz,eye)<limit2) {
++    const bool finerEnabled=(enabledMask & ((1U<<l)-1)) != 0;
++    if (finerEnabled && dist2(l,ix,iz,eye)<limit2) {
+       for (int z=0;z<2;++z) for (int x=0;x<2;++x) {
+         const int ax=ix*2+x,az=iz*2+z;
+-        if (dist2(l-1,ax,az,eye)<limit2) {
+-          mask|=static_cast<u8>(1U<<(2*z+x)); visit(l-1,ax,az,eye);
+-        }
++        if (dist2(l-1,ax,az,eye)<limit2 && visit(l-1,ax,az,eye,coveringLevel))
++          mask|=static_cast<u8>(1U<<(2*z+x));
+       }
+     }
+     if (l) masks[l][iz*grid(l)+ix]=mask;
+-    if (l<enabledLevels && mask!=AllQuadrants) ++selected[l];
++    if ((active || mask) && coveringLevel<LevelCount && mask!=AllQuadrants) ++selected[coveringLevel];
++    return active || mask;
+   }
+   void prepare(Geometry& tile,int l,int ix,int iz);
+   CornerWeights detailWeights(int level,int ix,int iz,const Vec4& eye,const SurfaceGrid& raw) const;
+@@ -391,8 +405,6 @@
+ }
+ 
+ CornerWeights Runtime::detailWeights(int level,int ix,int iz,const Vec4& eye,const SurfaceGrid& raw) const {
+-  constexpr CornerWeights full={FullDetail,FullDetail,FullDetail,FullDetail};
+-  if (level==enabledLevels-1) return full;
+   const float outer2=splitSquared[level+1],invBand=inverseBand[level+1];
+   const int width=span(level);
+   CornerWeights weights{};
+@@ -471,7 +483,8 @@
+ void Runtime::renderTree(int l,int ix,int iz,Geometry* parent,const Vec4& eye,const Range rootBounds,
+                          const Plane* planes,StaticPipeline& pipe,StaPipInfoBag& info) {
+   const u8 mask=l?masks[l][iz*grid(l)+ix]:0;
+-  if (l>=enabledLevels && !mask) return;
++  const bool active=enabled(l);
++  if (!active && !mask) return;
+   const int width=span(l);
+   if (planes) {
+     // All parent-triangle interpolants are contained in the root's height range.
+@@ -485,8 +498,8 @@
+     for (int child=0;child<4;++child) if (mask&(1U<<child))
+       renderTree(l-1,2*ix+(child&1),2*iz+(child>>1),coarse,eye,rootBounds,planes,pipe,info);
+   };
+-  if (l>=enabledLevels) {
+-    // Keep subdividing inside the original radii. A disabled node needs no mesh.
++  if (!active && !parent) {
++    // Outside the outermost enabled band there is no covering surface.
+     renderChildren(nullptr);
+     return;
+   }
+@@ -499,14 +512,21 @@
+     prepare(tile,l,ix,iz);
+     ++last.nativePrepared;
+   }
+-  const auto weights=(fresh || selectionChanged || tile.lastSeen!=frame-1)
+-      ? detailWeights(l,ix,iz,eye,tile.native) : tile.weights;
+   constexpr CornerWeights full={FullDetail,FullDetail,FullDetail,FullDetail};
++  auto weights=tile.weights;
++  if (fresh || selectionChanged || tile.lastSeen!=frame-1) {
++    // A skipped intermediate level only partitions its ancestor's triangles
++    // where finer detail cuts into them. It contributes no native detail.
++    if (!active) weights={};
++    else if (!morphEnabled || !parent) weights=full;
++    else weights=detailWeights(l,ix,iz,eye,tile.native);
++  }
++  tile.surfaceLevel=active?l:parent->surfaceLevel;
+   const u32 dependency=weights==full?0:parent->surfaceVersion;
+   if (fresh || weights!=tile.weights || dependency!=tile.parentVersion) {
+     tile.weights=weights;tile.full=weights==full;tile.parentVersion=dependency;
+     if (!tile.full) {
+-      ++last.morphUpdates;
++      if (active) ++last.morphUpdates;
+       morphGrid(parent->surface(),quadrant,tile.native,weights,tile.blended);
+     }
+     tile.surfaceVersion=++version;
+@@ -515,7 +535,7 @@
+   renderChildren(&tile);
+   if (mask!=AllQuadrants) {
+     pack(tile,l,ix,iz,mask,fresh,pipe,info);
+-    tile.pinnedBatch=batchId;draws.push_back(&tile);++last.drawn[l];
++    tile.pinnedBatch=batchId;draws.push_back(&tile);++last.drawn[tile.surfaceLevel];
+     last.triangles+=2*(Cells*Cells-QuadrantCells*QuadrantCells*__builtin_popcount(static_cast<unsigned>(mask)));
+   }
+   tile.onStack=false;
+@@ -561,15 +581,28 @@
+   if (!gameplayOwnsPad) return;
+   const int rangeStep=(held.rangeUp && !previous.rangeUp) - (held.rangeDown && !previous.rangeDown);
+   const int levelStep=(held.restoreLevel && !previous.restoreLevel) - (held.removeLevel && !previous.removeLevel);
+-  if (!rangeStep && !levelStep) return;
++  const int selectStep=(held.nextLevel && !previous.nextLevel) - (held.previousLevel && !previous.previousLevel);
++  const bool toggleLevel=held.toggleLevel && !previous.toggleLevel;
++  const bool toggleMorph=held.toggleMorph && !previous.toggleMorph;
++  if (!rangeStep && !levelStep && !selectStep && !toggleLevel && !toggleMorph) return;
++  s.cursor=(s.cursor+LevelCount+selectStep)%LevelCount;
+   const int range=std::clamp(s.rangeSteps+rangeStep,0,MaxRangeSteps);
+-  const int levels=std::clamp(s.enabledLevels+levelStep,0,LevelCount);
+-  if (range!=s.rangeSteps || levels!=s.enabledLevels) {
++  unsigned mask=s.enabledMask;
++  if (levelStep) {
++    int outer=LevelCount-1;
++    while (outer>=0 && !s.enabled(outer)) --outer;
++    if (levelStep<0 && outer>=0) mask &= ~(1U<<outer);
++    if (levelStep>0 && outer+1<LevelCount) mask |= 1U<<(outer+1);
++  }
++  if (toggleLevel) mask ^= 1U<<s.cursor;
++  if (range!=s.rangeSteps || mask!=s.enabledMask || toggleMorph) {
+     s.rangeSteps=range;
+-    s.enabledLevels=levels;
++    s.enabledMask=mask;
++    if (toggleMorph) s.morphEnabled=!s.morphEnabled;
+     s.updateLodSettings();
+-  }
+-}
++  } else if (selectStep) s.updateLabels();
++}
++const char* rangeLabel() {return scene?scene->rangeText:"";}
+ const char* lodLabel() {return scene?scene->lodText:"";}
+ void draw(StaticPipeline& pipe,StaPipInfoBag& info,const Vec4& eye,const Plane* planes) {
+   if (!scene) return;
+@@ -580,7 +613,7 @@
+   auto& m=s.last;m={};m.assetBytes=s.f.bytes;
+   ++s.frame;s.draws.clear();
+   s.selectionChanged=s.lodChanged || eye.x!=s.previousEye.x || eye.y!=s.previousEye.y || eye.z!=s.previousEye.z;
+-  const int rootsPerAxis=s.enabledLevels?grid(RootLevel):0;
++  const int rootsPerAxis=s.enabledMask?grid(RootLevel):0;
+   if (s.selectionChanged) {
+     s.selected.fill(0);
+     for (int z=0;z<rootsPerAxis;++z) for (int x=0;x<rootsPerAxis;++x)
+@@ -595,7 +628,7 @@
+   s.submit(pipe);
+   if (s.lodChanged) {
+     const auto& drawn=m.drawn;
+-    TYRA_LOG("FLIGHT_LOD ",s.lodText," tris=",m.triangles," drawn=",
++    TYRA_LOG("FLIGHT_LOD ",s.rangeText," ",s.lodText," tris=",m.triangles," drawn=",
+              drawn[0],',',drawn[1],',',drawn[2],',',drawn[3],',',drawn[4],',',drawn[5],',',drawn[6]);
+     TYRA_LOG("FLIGHT_POOL cache_miss=",m.cacheMisses," native=",m.nativePrepared,
+              " morph=",m.morphUpdates," pack=",m.packWrites," repack=",m.surfaceRepacks,
+--- a/inc/height_flight.hpp
++++ b/inc/height_flight.hpp
+@@ -26,8 +26,10 @@
+ float height(float worldX, float worldZ);
+ struct LodButtons {
+   bool rangeDown, rangeUp, removeLevel, restoreLevel;
++  bool previousLevel, nextLevel, toggleLevel, toggleMorph;
+ };
+ void updateLodInput(const LodButtons& held, bool gameplayOwnsPad);
++const char* rangeLabel();
+ const char* lodLabel();
+ void draw(Tyra::StaticPipeline& pipeline, Tyra::StaPipInfoBag& worldInfo,
+           const Tyra::Vec4& eye, const Tyra::Plane* frustum);
+--- a/src/terrain_game.cpp
++++ b/src/terrain_game.cpp
+@@ -37,6 +37,23 @@
+ int g_menuDispOpt = -1;
+ int g_menuWideOpt = -1;
+ int g_defaultDispMode = 0;
++
++// The player entity supplies TyraX's camera-relative noclip movement. Its
++// built-in look multiplier is zero so this controller owns both look axes.
++static void turnFlightCamera(const Tyra::PadJoy& stick, float& yaw, float& pitch) {
++  auto axis = [](u8 raw) {
++    return (static_cast<int>(raw) - 128) / (raw < 128 ? 128.0F : 127.0F);
++  };
++  const float x = axis(stick.h), y = axis(stick.v);
++  const float radius = sqrtf(x * x + y * y);
++  if (radius <= g_deadzoneR || g_playerLocked) return;
++  constexpr float maxRadiansPerSecond = 100.0F * 3.14159265F / 180.0F;
++  const float magnitude = (fminf(radius, 1.0F) - g_deadzoneR) / (1.0F - g_deadzoneR);
++  const float step = maxRadiansPerSecond * g_frameDt * magnitude / radius;
++  yaw -= x * step;
++  pitch = fmaxf(-1.35F, fminf(1.35F, pitch - y * step));
++}
++
+ namespace Heightfield_ds4 {
+ unsigned int g_contentStamp = 0;
+   // namespace
+@@ -236,7 +253,15 @@
+ #else
+ #define UPD_LAP(i) ((void)0)
+ #endif
+-  updateFrameClock();  // real dt: frame drops slow the picture, not the game
++  const u32 previousFrameTick = g_frameClockLast;
++  updateFrameClock();
++  if (previousFrameTick) {
++    // At very high uncapped FPS the standard minimum step would speed up
++    // flight. Use the actual EE frame interval, with only a hitch cap.
++    const u32 elapsedTicks = g_frameClockLast - previousFrameTick;
++    g_frameDt = fminf(elapsedTicks / 294912000.0F, 0.1F);
++    g_frameScale = g_frameDt * 50.0F;
++  }
+ #ifdef TYRAX_KBD_MOUSE
+   // USB keyboard/mouse (controls.hpp): fold onto the pad before anything
+   // reads input this frame. No-op when the drivers are not loaded.
+@@ -385,8 +410,11 @@
+   UPD_LAP(0);
+   heightflight::updateLodInput({
+       inputPressed(engine->pad, IA_LOD_RANGE_DOWN), inputPressed(engine->pad, IA_LOD_RANGE_UP),
+-      inputPressed(engine->pad, IA_LOD_REMOVE), inputPressed(engine->pad, IA_LOD_RESTORE)}, !menuOwnsPad);
++      inputPressed(engine->pad, IA_LOD_REMOVE), inputPressed(engine->pad, IA_LOD_RESTORE),
++      inputPressed(engine->pad, IA_LOD_PREV), inputPressed(engine->pad, IA_LOD_NEXT),
++      inputPressed(engine->pad, IA_LOD_TOGGLE), inputPressed(engine->pad, IA_MORPH_TOGGLE)}, !menuOwnsPad);
+   if (!menuOwnsPad) {
++    turnFlightCamera(engine->pad.getRightJoyPad(), players[0].yaw, players[0].pitch);
+     if (!updatePlayerEntity()) updatePlayer();
+     updateUseTarget();
+   }
+@@ -968,8 +996,11 @@
+     sequences::renderOverlay(engine, scriptCtx);
+     renderGameMenu();
+     renderSaveMenu();
+-    if (!menuOwnsPad) drawHudText(engine, heightflight::lodLabel(), 16.f,
+-        engine->renderer.core.getSettings().getHeight() - 28.f);
++    if (!menuOwnsPad) {
++      const float bottom = engine->renderer.core.getSettings().getHeight();
++      drawHudText(engine, heightflight::rangeLabel(), 16.f, bottom - 48.f);
++      drawHudText(engine, heightflight::lodLabel(), 16.f, bottom - 28.f);
++    }
+     drawDebugHud(engine, cameraPosition, cameraLookAt);
+     drawVideoConfirm(engine);
+   }

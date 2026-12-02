@@ -1,0 +1,1000 @@
+{
+  "heightfield-ds4": {
+    "project": {
+      "projectId": "4cec6d5e36c95f9d",
+      "scenes": [
+        {
+          "name": "main",
+          "terrain": {
+            "width": 2048,
+            "depth": 2048,
+            "enabled": false
+          },
+          "settings": {
+            "lighting": {
+              "dir": [
+                0.37,
+                0.82,
+                0.44
+              ],
+              "ambient": 0.55,
+              "diffuse": 0.45,
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "brightness": 1
+            },
+            "sky": {
+              "color": [
+                0.25,
+                0.55,
+                0.78
+              ],
+              "topColor": [
+                0.08,
+                0.3,
+                0.65
+              ],
+              "dome": false,
+              "zenithSize": 0.5
+            },
+            "clipping": "vu1",
+            "terrainMaterial": "",
+            "postfx": {
+              "bloom": 0,
+              "bloomThreshold": 0,
+              "bloomSpread": 0,
+              "grain": 0,
+              "motionBlur": 0,
+              "dofAmount": 0,
+              "dofFocus": 20,
+              "dofRange": 15,
+              "flare": 0,
+              "godRays": 0
+            },
+            "fog": {
+              "enabled": false,
+              "color": [
+                0.5,
+                0.5,
+                0.55
+              ],
+              "start": 15,
+              "end": 120
+            },
+            "highlight": {
+              "usable": false,
+              "distance": 6,
+              "color": [
+                1,
+                0.85,
+                0.15
+              ],
+              "width": 0.35,
+              "steps": 4,
+              "opacity": 0.56,
+              "overlay": false
+            },
+            "dynamicLightReceivers": "all"
+          },
+          "overrides": {
+            "lighting": false,
+            "sky": false,
+            "clipping": false,
+            "terrainMat": false,
+            "postFx": false,
+            "fog": false,
+            "highlight": false
+          },
+          "objects": [
+            "186f776e6686e71f"
+          ]
+        }
+      ],
+      "input": {
+        "activePreset": 0,
+        "allowRebind": true,
+        "actions": [
+          {
+            "name": "move-forward",
+            "label": "Move forward",
+            "role": "move-forward"
+          },
+          {
+            "name": "move-back",
+            "label": "Move back",
+            "role": "move-back"
+          },
+          {
+            "name": "move-left",
+            "label": "Move left",
+            "role": "move-left"
+          },
+          {
+            "name": "move-right",
+            "label": "Move right",
+            "role": "move-right"
+          },
+          {
+            "name": "jump",
+            "label": "Jump",
+            "role": "jump"
+          },
+          {
+            "name": "sprint",
+            "label": "Sprint",
+            "role": "sprint"
+          },
+          {
+            "name": "use",
+            "label": "Use",
+            "role": "use"
+          },
+          {
+            "name": "throw",
+            "label": "Throw",
+            "role": "throw"
+          },
+          {
+            "name": "fly-up",
+            "label": "Fly up",
+            "role": "fly-up"
+          },
+          {
+            "name": "fly-down",
+            "label": "Fly down",
+            "role": "fly-down"
+          },
+          {
+            "name": "confirm",
+            "label": "Confirm",
+            "role": "confirm",
+            "rebindable": false
+          },
+          {
+            "name": "back",
+            "label": "Back",
+            "role": "back",
+            "rebindable": false
+          },
+          {
+            "name": "menu",
+            "label": "Pause menu",
+            "role": "menu",
+            "rebindable": false
+          },
+          {
+            "name": "alt",
+            "label": "Alternate",
+            "role": "alt",
+            "rebindable": false
+          },
+          {
+            "name": "menu-up",
+            "label": "Menu up",
+            "role": "menu-up",
+            "rebindable": false
+          },
+          {
+            "name": "menu-down",
+            "label": "Menu down",
+            "role": "menu-down",
+            "rebindable": false
+          },
+          {
+            "name": "menu-left",
+            "label": "Menu left",
+            "role": "menu-left",
+            "rebindable": false
+          },
+          {
+            "name": "menu-right",
+            "label": "Menu right",
+            "role": "menu-right",
+            "rebindable": false
+          },
+          {
+            "name": "veh-throttle",
+            "label": "Vehicle throttle",
+            "role": "veh-throttle"
+          },
+          {
+            "name": "veh-brake",
+            "label": "Vehicle brake",
+            "role": "veh-brake"
+          },
+          {
+            "name": "veh-handbrake",
+            "label": "Vehicle handbrake",
+            "role": "veh-handbrake"
+          },
+          {
+            "name": "veh-nitrous",
+            "label": "Vehicle nitrous",
+            "role": "veh-nitrous"
+          },
+          {
+            "name": "veh-camera",
+            "label": "Vehicle camera",
+            "role": "veh-camera"
+          },
+          {
+            "name": "veh-rearview",
+            "label": "Vehicle rear view",
+            "role": "veh-rearview"
+          },
+          {
+            "name": "lod-range-down",
+            "label": "Decrease LOD range"
+          },
+          {
+            "name": "lod-range-up",
+            "label": "Increase LOD range"
+          },
+          {
+            "name": "lod-remove",
+            "label": "Remove farthest LOD"
+          },
+          {
+            "name": "lod-restore",
+            "label": "Restore farthest LOD"
+          },
+          {
+            "name": "lod-prev",
+            "label": "Select previous terrain LOD"
+          },
+          {
+            "name": "lod-next",
+            "label": "Select next terrain LOD"
+          },
+          {
+            "name": "lod-toggle",
+            "label": "Toggle selected terrain LOD"
+          },
+          {
+            "name": "morph-toggle",
+            "label": "Toggle terrain geomorphing"
+          }
+        ],
+        "presets": [
+          {
+            "name": "Default",
+            "bindings": [
+              {
+                "action": "move-forward",
+                "key": 26
+              },
+              {
+                "action": "move-back",
+                "key": 22
+              },
+              {
+                "action": "move-left",
+                "key": 4
+              },
+              {
+                "action": "move-right",
+                "key": 7
+              },
+              {
+                "action": "jump",
+                "pad": "Cross",
+                "key": 44,
+                "mouse": 2
+              },
+              {
+                "action": "sprint",
+                "pad": "R2",
+                "key": 225
+              },
+              {
+                "action": "use",
+                "pad": "Square",
+                "key": 8,
+                "mouse": 1
+              },
+              {
+                "action": "throw",
+                "pad": "Circle",
+                "mouse": 3
+              },
+              {
+                "action": "fly-up",
+                "pad": "Cross",
+                "key": 44
+              },
+              {
+                "action": "fly-down",
+                "pad": "Square",
+                "key": 8
+              },
+              {
+                "action": "confirm",
+                "pad": "Cross",
+                "key": 40
+              },
+              {
+                "action": "back",
+                "pad": "Triangle",
+                "key": 42
+              },
+              {
+                "action": "menu",
+                "pad": "Start",
+                "key": 41
+              },
+              {
+                "action": "alt",
+                "pad": "Circle",
+                "key": 21,
+                "mouse": 3
+              },
+              {
+                "action": "menu-up",
+                "pad": "DpadUp",
+                "key": 82
+              },
+              {
+                "action": "menu-down",
+                "pad": "DpadDown",
+                "key": 81
+              },
+              {
+                "action": "menu-left",
+                "pad": "DpadLeft",
+                "key": 80
+              },
+              {
+                "action": "menu-right",
+                "pad": "DpadRight",
+                "key": 79
+              },
+              {
+                "action": "veh-throttle",
+                "pad": "R2",
+                "key": 26
+              },
+              {
+                "action": "veh-brake",
+                "pad": "L2",
+                "key": 22
+              },
+              {
+                "action": "veh-handbrake",
+                "pad": "Circle",
+                "key": 44
+              },
+              {
+                "action": "veh-nitrous",
+                "pad": "Cross",
+                "key": 225
+              },
+              {
+                "action": "veh-camera",
+                "pad": "Triangle",
+                "key": 6
+              },
+              {
+                "action": "veh-rearview",
+                "pad": "R3",
+                "key": 21
+              },
+              {
+                "action": "lod-range-down",
+                "pad": "L1",
+                "key": 34
+              },
+              {
+                "action": "lod-range-up",
+                "pad": "R1",
+                "key": 35
+              },
+              {
+                "action": "lod-remove",
+                "pad": "DpadDown",
+                "key": 36
+              },
+              {
+                "action": "lod-restore",
+                "pad": "DpadUp",
+                "key": 37
+              },
+              {
+                "action": "lod-prev",
+                "pad": "DpadLeft",
+                "key": 80
+              },
+              {
+                "action": "lod-next",
+                "pad": "DpadRight",
+                "key": 79
+              },
+              {
+                "action": "lod-toggle",
+                "pad": "Triangle",
+                "key": 23
+              },
+              {
+                "action": "morph-toggle",
+                "pad": "R3",
+                "key": 16
+              }
+            ]
+          }
+        ]
+      },
+      "ambience": [
+        {
+          "name": "Default",
+          "skyColor": [
+            0.25,
+            0.55,
+            0.78
+          ],
+          "skyTopColor": [
+            0.08,
+            0.3,
+            0.65
+          ],
+          "skyDome": false,
+          "zenithSize": 0.5,
+          "lightDir": [
+            0.37,
+            0.82,
+            0.44
+          ],
+          "ambient": 0.55,
+          "diffuse": 0.45,
+          "lightColor": [
+            1,
+            1,
+            1
+          ],
+          "brightness": 1,
+          "aoEnabled": true,
+          "aoStrength": 0.55,
+          "aoRadius": 2.5,
+          "fogEnabled": false,
+          "fogColor": [
+            0.5,
+            0.5,
+            0.55
+          ],
+          "fogStart": 15,
+          "fogEnd": 120
+        }
+      ]
+    },
+    "player": {
+      "id": "186f776e6686e71f",
+      "name": "player-1",
+      "type": "player",
+      "position": [
+        -24,
+        209.3,
+        -24
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "color": [
+        0.15,
+        0.9,
+        0.9
+      ],
+      "physics": false,
+      "player": {
+        "mode": "noclip",
+        "walkSpeed": 0.8,
+        "lookSpeed": 0,
+        "eyeHeight": 1.8,
+        "jumpSpeed": 4.5,
+        "canJump": true,
+        "thirdPerson": {
+          "idleClip": "",
+          "walkClip": "",
+          "runClip": "",
+          "jumpClip": "",
+          "backClip": "",
+          "strafeLeftClip": "",
+          "strafeRightClip": "",
+          "faceCamera": false,
+          "runThreshold": 0.55,
+          "camDist": 6,
+          "camHeight": 1.6,
+          "camShoulder": 0,
+          "turnRate": 0.25,
+          "camStyle": "orbit",
+          "camPitch": 55,
+          "camYaw": 45,
+          "camRotate": false
+        },
+        "flashlight": {
+          "enabled": false,
+          "color": [
+            0.75,
+            0.75,
+            0.62
+          ],
+          "range": 30,
+          "angle": 20,
+          "toggle": ""
+        },
+        "runSpeed": 1.6,
+        "sprintSpeed": 3.2
+      }
+    }
+  },
+  "heightfield-first": {
+    "project": {
+      "projectId": "0e52d5cedfffea6a",
+      "scenes": [
+        {
+          "name": "main",
+          "terrain": {
+            "width": 2048,
+            "depth": 2048,
+            "enabled": false
+          },
+          "settings": {
+            "lighting": {
+              "dir": [
+                0.37,
+                0.82,
+                0.44
+              ],
+              "ambient": 0.55,
+              "diffuse": 0.45,
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "brightness": 1
+            },
+            "sky": {
+              "color": [
+                0.25,
+                0.55,
+                0.78
+              ],
+              "topColor": [
+                0.08,
+                0.3,
+                0.65
+              ],
+              "dome": false,
+              "zenithSize": 0.5
+            },
+            "clipping": "vu1",
+            "terrainMaterial": "",
+            "postfx": {
+              "bloom": 0,
+              "bloomThreshold": 0,
+              "bloomSpread": 0,
+              "grain": 0,
+              "motionBlur": 0,
+              "dofAmount": 0,
+              "dofFocus": 20,
+              "dofRange": 15,
+              "flare": 0,
+              "godRays": 0
+            },
+            "fog": {
+              "enabled": false,
+              "color": [
+                0.5,
+                0.5,
+                0.55
+              ],
+              "start": 15,
+              "end": 120
+            },
+            "highlight": {
+              "usable": false,
+              "distance": 6,
+              "color": [
+                1,
+                0.85,
+                0.15
+              ],
+              "width": 0.35,
+              "steps": 4,
+              "opacity": 0.56,
+              "overlay": false
+            },
+            "dynamicLightReceivers": "all"
+          },
+          "overrides": {
+            "lighting": false,
+            "sky": false,
+            "clipping": false,
+            "terrainMat": false,
+            "postFx": false,
+            "fog": false,
+            "highlight": false
+          },
+          "objects": [
+            "a05e60d4535dff6f"
+          ]
+        }
+      ],
+      "input": {
+        "activePreset": 0,
+        "allowRebind": true,
+        "actions": [
+          {
+            "name": "move-forward",
+            "label": "Move forward",
+            "role": "move-forward"
+          },
+          {
+            "name": "move-back",
+            "label": "Move back",
+            "role": "move-back"
+          },
+          {
+            "name": "move-left",
+            "label": "Move left",
+            "role": "move-left"
+          },
+          {
+            "name": "move-right",
+            "label": "Move right",
+            "role": "move-right"
+          },
+          {
+            "name": "jump",
+            "label": "Jump",
+            "role": "jump"
+          },
+          {
+            "name": "sprint",
+            "label": "Sprint",
+            "role": "sprint"
+          },
+          {
+            "name": "use",
+            "label": "Use",
+            "role": "use"
+          },
+          {
+            "name": "throw",
+            "label": "Throw",
+            "role": "throw"
+          },
+          {
+            "name": "fly-up",
+            "label": "Fly up",
+            "role": "fly-up"
+          },
+          {
+            "name": "fly-down",
+            "label": "Fly down",
+            "role": "fly-down"
+          },
+          {
+            "name": "confirm",
+            "label": "Confirm",
+            "role": "confirm",
+            "rebindable": false
+          },
+          {
+            "name": "back",
+            "label": "Back",
+            "role": "back",
+            "rebindable": false
+          },
+          {
+            "name": "menu",
+            "label": "Pause menu",
+            "role": "menu",
+            "rebindable": false
+          },
+          {
+            "name": "alt",
+            "label": "Alternate",
+            "role": "alt",
+            "rebindable": false
+          },
+          {
+            "name": "menu-up",
+            "label": "Menu up",
+            "role": "menu-up",
+            "rebindable": false
+          },
+          {
+            "name": "menu-down",
+            "label": "Menu down",
+            "role": "menu-down",
+            "rebindable": false
+          },
+          {
+            "name": "menu-left",
+            "label": "Menu left",
+            "role": "menu-left",
+            "rebindable": false
+          },
+          {
+            "name": "menu-right",
+            "label": "Menu right",
+            "role": "menu-right",
+            "rebindable": false
+          },
+          {
+            "name": "veh-throttle",
+            "label": "Vehicle throttle",
+            "role": "veh-throttle"
+          },
+          {
+            "name": "veh-brake",
+            "label": "Vehicle brake",
+            "role": "veh-brake"
+          },
+          {
+            "name": "veh-handbrake",
+            "label": "Vehicle handbrake",
+            "role": "veh-handbrake"
+          },
+          {
+            "name": "veh-nitrous",
+            "label": "Vehicle nitrous",
+            "role": "veh-nitrous"
+          },
+          {
+            "name": "veh-camera",
+            "label": "Vehicle camera",
+            "role": "veh-camera"
+          },
+          {
+            "name": "veh-rearview",
+            "label": "Vehicle rear view",
+            "role": "veh-rearview"
+          }
+        ],
+        "presets": [
+          {
+            "name": "Default",
+            "bindings": [
+              {
+                "action": "move-forward",
+                "key": 26
+              },
+              {
+                "action": "move-back",
+                "key": 22
+              },
+              {
+                "action": "move-left",
+                "key": 4
+              },
+              {
+                "action": "move-right",
+                "key": 7
+              },
+              {
+                "action": "jump",
+                "pad": "Cross",
+                "key": 44,
+                "mouse": 2
+              },
+              {
+                "action": "sprint",
+                "pad": "R2",
+                "key": 225
+              },
+              {
+                "action": "use",
+                "pad": "Square",
+                "key": 8,
+                "mouse": 1
+              },
+              {
+                "action": "throw",
+                "pad": "Circle",
+                "mouse": 3
+              },
+              {
+                "action": "fly-up",
+                "pad": "Cross",
+                "key": 44
+              },
+              {
+                "action": "fly-down",
+                "pad": "Square",
+                "key": 8
+              },
+              {
+                "action": "confirm",
+                "pad": "Cross",
+                "key": 40
+              },
+              {
+                "action": "back",
+                "pad": "Triangle",
+                "key": 42
+              },
+              {
+                "action": "menu",
+                "pad": "Start",
+                "key": 41
+              },
+              {
+                "action": "alt",
+                "pad": "Circle",
+                "key": 21,
+                "mouse": 3
+              },
+              {
+                "action": "menu-up",
+                "pad": "DpadUp",
+                "key": 82
+              },
+              {
+                "action": "menu-down",
+                "pad": "DpadDown",
+                "key": 81
+              },
+              {
+                "action": "menu-left",
+                "pad": "DpadLeft",
+                "key": 80
+              },
+              {
+                "action": "menu-right",
+                "pad": "DpadRight",
+                "key": 79
+              },
+              {
+                "action": "veh-throttle",
+                "pad": "R2",
+                "key": 26
+              },
+              {
+                "action": "veh-brake",
+                "pad": "L2",
+                "key": 22
+              },
+              {
+                "action": "veh-handbrake",
+                "pad": "Circle",
+                "key": 44
+              },
+              {
+                "action": "veh-nitrous",
+                "pad": "Cross",
+                "key": 225
+              },
+              {
+                "action": "veh-camera",
+                "pad": "Triangle",
+                "key": 6
+              },
+              {
+                "action": "veh-rearview",
+                "pad": "R3",
+                "key": 21
+              }
+            ]
+          }
+        ]
+      },
+      "ambience": [
+        {
+          "name": "Default",
+          "skyColor": [
+            0.25,
+            0.55,
+            0.78
+          ],
+          "skyTopColor": [
+            0.08,
+            0.3,
+            0.65
+          ],
+          "skyDome": false,
+          "zenithSize": 0.5,
+          "lightDir": [
+            0.37,
+            0.82,
+            0.44
+          ],
+          "ambient": 0.55,
+          "diffuse": 0.45,
+          "lightColor": [
+            1,
+            1,
+            1
+          ],
+          "brightness": 1,
+          "aoEnabled": true,
+          "aoStrength": 0.55,
+          "aoRadius": 2.5,
+          "fogEnabled": false,
+          "fogColor": [
+            0.5,
+            0.5,
+            0.55
+          ],
+          "fogStart": 15,
+          "fogEnd": 120
+        }
+      ]
+    },
+    "player": {
+      "id": "a05e60d4535dff6f",
+      "name": "player-1",
+      "type": "player",
+      "position": [
+        6.179746150970459,
+        244.1321563720703,
+        -327.065673828125
+      ],
+      "rotation": [
+        -29.953053529565974,
+        1198.0688383863562,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "color": [
+        0.15,
+        0.9,
+        0.9
+      ],
+      "physics": false,
+      "player": {
+        "mode": "noclip",
+        "walkSpeed": 0.8,
+        "lookSpeed": 0,
+        "eyeHeight": 1.8,
+        "jumpSpeed": 4.5,
+        "canJump": true,
+        "thirdPerson": {
+          "idleClip": "",
+          "walkClip": "",
+          "runClip": "",
+          "jumpClip": "",
+          "backClip": "",
+          "strafeLeftClip": "",
+          "strafeRightClip": "",
+          "faceCamera": false,
+          "runThreshold": 0.55,
+          "camDist": 6,
+          "camHeight": 1.6,
+          "camShoulder": 0,
+          "turnRate": 0.25,
+          "camStyle": "orbit",
+          "camPitch": 55,
+          "camYaw": 45,
+          "camRotate": false
+        },
+        "flashlight": {
+          "enabled": false,
+          "color": [
+            0.75,
+            0.75,
+            0.62
+          ],
+          "range": 30,
+          "angle": 20,
+          "toggle": ""
+        },
+        "runSpeed": 1.6,
+        "sprintSpeed": 3.2
+      }
+    }
+  }
+}
