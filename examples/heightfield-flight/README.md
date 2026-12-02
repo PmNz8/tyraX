@@ -43,16 +43,22 @@ The split distances are 16, 32, 64, 128, 256 and 512 m. Over the outer 35% of ea
 
 ## Surface and draw-bank ownership
 
-The default runtime profile is `heightflight::Config{384, 128}`: logical tile
-slots and expanded strip-buffer slots. The existing LOD controls keep their
-normal 1.0× starting distance and full map range. Smaller values such as
-`Config{192, 16}` are manual presets of the same renderer and are not an
-automatic runtime fallback.
+The default runtime profile is `heightflight::Config{384, 320}`: 384 logical
+tile slots and a maximum of 320 expanded strip-buffer slots. Banks are allocated
+on demand and retained at their high-water count; there is no automatic
+shrinking of the pool. Once full, it reassigns banks using bounded round-robin
+replacement. The existing LOD controls keep their normal 1.0× starting distance
+and full map range. Smaller values such as `Config{192, 16}` are manual presets
+of the same renderer, not an automatic runtime fallback.
 
-The generated heightfield sets `StaPipBag::cacheWholeBody` to false for
-its mutable strips. The shared renderer still caches packages and retained
-commands. Other scene geometry uses the default whole-bag capture and
-replay. Rebuild the engine and regenerate the example to pick up both sides.
+The terrain uses the existing package/retained-command caches and allows
+whole-bag VIF replay only after eight consecutive draws with unchanged eye
+position and LOD settings and no pack writes in the preceding draw. Movement
+of the eye, changed LOD settings or a recent stream rewrite resets eligibility.
+The hint (`StaPipBag::cacheWholeBody`) does not bypass the renderer's version
+checks or pending-reader fences. Other scene geometry retains its normal
+cache policy. There is one FP32/VU0 terrain path, not two renderers. Rebuild
+the engine and regenerate the example to pick up the current implementation.
 
 The `Stats` result separates `cacheMisses`/`nativePrepared` from
 `morphUpdates`/`packWrites`/`surfaceRepacks`, and also reports
@@ -73,9 +79,17 @@ maximum difference of `1.52588e-5` from the scalar reference; this is the
 comparison of two implementations of the same decoded data, not a height
 format quantization error.
 
-The [draw-buffer comparison and right-edge regression](results/post-benchmark.md) records the current pool's guest RAM and frame times, the verified terrain coverage for the failing pose and the results of the follow-up cache and scheduling experiments.
+The [historical draw-buffer comparison and right-edge regression](results/post-benchmark.md) records the earlier 384/128 profile, the verified terrain coverage for the failing pose and the follow-up cache and scheduling experiments. The 384/128 default and the unconditional terrain whole-bag-cache opt-out were superseded by the 384/320 regression fix.
 
-While moving, the terrain keeps package caching. After eight consecutive draws with unchanged eye and LOD selection and no packing in the preceding frame, it also allows complete VIF packet replay. Existing version checks and pending-reader fences protect the underlying data in both cases. [Frame times, memory and limitations](results/regression/README.md)
+The [current regression report](results/regression/README.md) records the
+final 384/320 profile. At the captured 211-patch camera it restores the
+guest frame period from 21.2816 ms (128 banks) to 3.6161 ms, compared with
+3.5410 ms in the first revision. The measured 1× sweep reached 271 drawn
+patches; 256 banks were insufficient in some views. In the separate public
+game RAM census, the on-demand 320-bank profile peaked at 25.565/25.371 MiB
+(30/60 Hz routes). These are PCSX2 results, not physical-console guarantees.
+The 1.25× stress exceeded both caches in one sampled view; the higher
+quality settings are not guaranteed to meet the default profile's frame budget.
 
 The [camera regression](results/regression/camera/README.md) records three fresh optical boots per build and a pixel-exact reference. The [capacity sweep](results/regression/capacity/README.md) covers 13,696 default-quality views and documents what happens when the working set exceeds either cache.
 
