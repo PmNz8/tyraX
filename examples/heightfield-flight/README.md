@@ -66,6 +66,8 @@ maximum difference of `1.52588e-5` from the scalar reference; this is the
 comparison of two implementations of the same decoded data, not a height
 format quantization error.
 
+The [draw-buffer comparison and right-edge regression](results/post-benchmark.md) records the current pool's guest RAM and frame times, the verified terrain coverage for the failing pose and the results of the follow-up cache and scheduling experiments.
+
 ## Rebuild the height data
 
 `authoring/teren.hsd` is the Hesiod graph. Export a 4096 × 4096 unsigned 16-bit grayscale PNG with the elevation scale in `authoring/teren-skala.json`. To reproduce the recorded bake, place the original `teren.png` alongside that metadata. For another heightfield at this scale, update the filename and SHA-256 first. The baker uses Python 3.11+, NumPy and Pillow. It checks every decoded sample and writes both assets and a verification report.
