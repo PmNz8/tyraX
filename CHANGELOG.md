@@ -10,7 +10,7 @@ under it as that release's notes, and the release's own page carries the date.
 
 ## 2.16.4
 
-- The flight example can retain up to 320 visible terrain strips. Wide views that exceeded the old 128-bank pool keep their original detail without rebuilding their draw data every frame.
+- The flight example can retain up to 320 visible terrain strips. Wide views that exceeded the old 128-bank pool keep their original detail without rebuilding their draw data every frame. A stationary camera can reuse complete terrain packets after eight stable draws.
 
 ## 2.16.3
 

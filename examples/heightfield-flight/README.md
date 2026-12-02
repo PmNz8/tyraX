@@ -75,6 +75,8 @@ format quantization error.
 
 The [draw-buffer comparison and right-edge regression](results/post-benchmark.md) records the current pool's guest RAM and frame times, the verified terrain coverage for the failing pose and the results of the follow-up cache and scheduling experiments.
 
+While moving, the terrain keeps package caching. After eight consecutive draws with unchanged eye and LOD selection and no packing in the preceding frame, it also allows complete VIF packet replay. Existing version checks and pending-reader fences protect the underlying data in both cases. [Frame times, memory and limitations](results/regression/README.md)
+
 The [camera regression](results/regression/camera/README.md) records three fresh optical boots per build and a pixel-exact reference. The [capacity sweep](results/regression/capacity/README.md) covers 13,696 default-quality views and documents what happens when the working set exceeds either cache.
 
 The [earlier gameplay acceptance](results/finalization.md) compares complete no-dome frames, the full F5 game loop and allocation peaks against the session-2 terrain.

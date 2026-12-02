@@ -1,0 +1,71 @@
+--- a/vendor/tyra/engine/src/renderer/core/renderer_core.cpp
++++ b/vendor/tyra/engine/src/renderer/core/renderer_core.cpp
+@@ -1,3 +1,6 @@
++extern "C" { extern unsigned phaseDone; unsigned jobTable[63][14]{},jobStarts=0,jobSeals=0,jobPresents=0,jobImmediate=0;
++ unsigned jobVif=0,jobGs=0,jobFlip=0,jobFinishedSequence=0; }
++static unsigned jobNow(){ unsigned t; asm volatile("mfc0 %0,$9":"=r"(t)::"memory");return t; }
+ // Modified by TyraX: optional ordered frame submission.
+ /*
+ # _____        ____   ___
+@@ -495,6 +498,7 @@
+ }
+ 
+ void RendererCore::beginFrameRecording() {
++  ++jobStarts; jobVif=jobGs=jobFlip=0;
+   ++recordingGeneration;  // Modified by TyraX: ordinary/loading render starts
+   // Field bias and temporal readbacks retain synchronous compatibility.
+   pipelineFrameActive = framePipelineRequested && !settings.isFieldRendering() &&
+@@ -533,16 +537,16 @@
+ #endif
+   HardwareTrace::Scope traceCompletion("PendingPresent", HardwareTrace::Kind::Span, false);
+   { HardwareTrace::Scope trace("VIF_completion_wait", HardwareTrace::Kind::Wait, false);
+-    Vif1Queue::waitFor(pipelineSequence); }
++    const unsigned j=jobNow(); Vif1Queue::waitFor(pipelineSequence); jobVif+=jobNow()-j; }
+   gs.setRecordingContext(pipelineContext);
+   // The final FLUSHA/DIRECT FINISH was recorded in this job's sole chain.
+   // Wait its GS tail, then consume the exclusive event before the next job.
+-  sync.waitAndClear();
++  const unsigned waitGs=jobNow(); sync.waitAndClear(); jobGs+=jobNow()-waitGs;
+   HardwareTrace::Scope tracePacing("Present", HardwareTrace::Kind::Pacing, false);
+   u32 t0, t1;
+   __asm__ volatile("mfc0 %0, $9" : "=r"(t0));
+   if (gs.getFrameBufferCount() < 3 && isFrameLimitOn) graph_wait_vsync();
+-  gs.flipBuffers(isFrameLimitOn);
++  gs.flipBuffers(isFrameLimitOn); ++jobPresents; jobFinishedSequence=pipelineSequence; jobFlip+=jobNow()-t0;
+   __asm__ volatile("mfc0 %0, $9" : "=r"(t1));
+   stallAccum += t1 - t0;
+   stallTotal += t1 - t0;
+@@ -558,6 +562,7 @@
+ }
+ 
+ void RendererCore::endFrame() {
++  const unsigned enterJob=jobNow();
+   HardwareTrace::Scope traceEnd("EndFrame", HardwareTrace::Kind::Span, false);
+   if (frameYield) Threading::switchThread();  // Modified by TyraX: see setFrameYield
+   // Modified by TyraX (TYRA_2D_VIF1_DIRECT): the frame's sprites may still be
+@@ -566,7 +571,7 @@
+   // not finished until they have gone out. This is where the wait the stock
+   // path paid before its first sprite (sync.align3D) now lands, after the EE
+   // has built the whole 2D pass alongside the GS.
+-  path3Fence();
++  const unsigned beforeHud=jobNow(); path3Fence(); const unsigned afterHud=jobNow();
+ #if TYRA_VIF1_QUEUE_HOLD
+   // The GPU-only frame probe (vif1_queue.hpp). The frame's VIF1 work ran in
+   // segments with the EE waiting - normally ONE, released by the fence just
+@@ -666,7 +671,15 @@
+     gs.setTextureWrap(RendererCoreGS::repeatWrap());
+   }
+   { HardwareTrace::Scope trace("PostFx", HardwareTrace::Kind::Span, false); applyPostFx(); }
+-  Vif1Queue::endRecordingFrame();
++  const unsigned beforeSeal=jobNow(); Vif1Queue::endRecordingFrame(); const unsigned afterSeal=jobNow();
++  if (pipelineFrameActive) ++jobSeals; else ++jobImmediate;
++  if (phaseDone>0 && phaseDone<64) {
++    auto* out=jobTable[phaseDone-1];
++    const unsigned row[]={phaseDone,jobStarts,jobSeals,jobPresents,jobImmediate,
++      Vif1Queue::lastSequence(),jobFinishedSequence,
++      beforeHud-enterJob,afterHud-beforeHud,beforeSeal-afterHud,afterSeal-beforeSeal,jobVif,jobGs,jobFlip};
++    for(int i=0;i<14;++i)out[i]=row[i];
++  }
+   if (pipelineFrameActive) {
+     pipelineContext = recordingContext;
+     pipelineSequence = Vif1Queue::lastSequence();

@@ -1,0 +1,277 @@
+{
+  "test": "Cfix right-edge, mixed object+terrain, and frozen PR3 visual/count coverage",
+  "source": "F:\\CD\\PS2_TEST\\.tyrax-tools\\worktrees\\pr4\\examples\\heightfield-flight",
+  "engine_root": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\engine-final",
+  "engine_files": {
+    "Makefile.base": {
+      "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\engine-final\\Makefile.base",
+      "bytes": 8894,
+      "sha256": "02B8E1B14E63123B5D978271A016A280A06F03AC78ABCB9871D0AF84972F56C9"
+    },
+    "libtyra.a": {
+      "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\engine-final\\engine\\bin\\libtyra.a",
+      "bytes": 3686412,
+      "sha256": "D41587884ECA97B3B5FBC628ADFC6AFD2B45D52476187FFDA5474BA22F4F79C1"
+    }
+  },
+  "pcsx2_executable": {
+    "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\PCSX2\\pcsx2-qt.exe",
+    "bytes": 15257088,
+    "sha256": "982C7C62600A999CF15A25C18349426166C785E7867B2FCC5018D733245B71A3"
+  },
+  "pcsx2_settings": {
+    "Renderer": "13",
+    "vuThread": "false",
+    "vu1Instant": "false",
+    "vuFlagHack": "false",
+    "WaitLoop": "false",
+    "UseVSyncForTiming": "false",
+    "VsyncEnable": "false",
+    "SyncToHostRefreshRate": "false",
+    "HostFs": "true",
+    "EnablePINE": "false",
+    "EnableEE": "true",
+    "EnableEECache": "false"
+  },
+  "source_files": {
+    "height_flight.cpp": {
+      "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\worktrees\\pr4\\examples\\heightfield-flight\\src\\height_flight.cpp",
+      "bytes": 24108,
+      "sha256": "D081E1F9C19905E184523723FB0C90C9903360597CAC0C3E97496F58C361B7BC"
+    },
+    "height_flight.hpp": {
+      "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\worktrees\\pr4\\examples\\heightfield-flight\\inc\\height_flight.hpp",
+      "bytes": 1304,
+      "sha256": "DC58A099A3D3AC1D588E941ABE24BCCB228D043B0C6D7CD1CC2AB5E52B9973FF"
+    },
+    "height_flight_vu.cpp": {
+      "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\worktrees\\pr4\\examples\\heightfield-flight\\src\\height_flight_vu.cpp",
+      "bytes": 9344,
+      "sha256": "0B2FAEE693259240A4B4582677F221D8C79D21F44C103F46E24BFF3D7BEABAD7"
+    },
+    "height_flight_vu.hpp": {
+      "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\worktrees\\pr4\\examples\\heightfield-flight\\inc\\height_flight_vu.hpp",
+      "bytes": 330,
+      "sha256": "1B1BB326993B7BEDEDF5FFBBDA0551BB65A1A4B8C6F7A523F899D67CFC9F922D"
+    },
+    "height_morph.hpp": {
+      "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\worktrees\\pr4\\examples\\heightfield-flight\\inc\\height_morph.hpp",
+      "bytes": 592,
+      "sha256": "85C14643D904AFCB11A3D6341CF7DB3AC6093E5B2B4FCDE78C378B7000E977E8"
+    },
+    "field.bin": {
+      "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\worktrees\\pr4\\examples\\heightfield-flight\\res\\heightflight\\field.bin",
+      "bytes": 11846812,
+      "sha256": "AE33894C5C5FB7A3A1E77AEB3855FB1AF6EDEBC841A71444735A7EC105808B25"
+    },
+    "bounds.bin": {
+      "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\worktrees\\pr4\\examples\\heightfield-flight\\res\\heightflight\\bounds.bin",
+      "bytes": 262144,
+      "sha256": "B338DB3076520A49B88D70D462DBA2065FBA87EFBF1CA2010B0E674B976C4CEA"
+    }
+  },
+  "fixture_files": {
+    "lod1-3.json": {
+      "path": "F:\\CD\\PS2_TEST\\examples\\heightfield-flight\\results\\right-edge\\lod1-3.json",
+      "bytes": 1802,
+      "sha256": "D9CD2EA8C515DBEA77F33FC041A4B797BE94EFC741D5CA3CEEF42D69A2B1374B"
+    },
+    "lod1-4.json": {
+      "path": "F:\\CD\\PS2_TEST\\examples\\heightfield-flight\\results\\right-edge\\lod1-4.json",
+      "bytes": 1754,
+      "sha256": "8EC8FF3FA1749D2C840EB0807499A7D719F53C23BD67F61F6ADB670D70535BEB"
+    },
+    "probe.cpp": {
+      "path": "F:\\CD\\PS2_TEST\\examples\\heightfield-flight\\results\\right-edge\\probe.cpp",
+      "bytes": 3401,
+      "sha256": "2E56A7837F2F112BB8008F9C56AAFE18B0EC75E35AEFF785382241FE446388BE"
+    },
+    "probe.mk": {
+      "path": "F:\\CD\\PS2_TEST\\examples\\heightfield-flight\\results\\right-edge\\probe.mk",
+      "bytes": 338,
+      "sha256": "B4B9DE003A7B73355F25AFB42FDAC7C56CAC37CF4149F2183DA7D6477321DFCD"
+    }
+  },
+  "cases": {
+    "3": {
+      "project": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\edge-cfix-probe-075x",
+      "density": 3,
+      "route": "fixed right-edge probe, frame 40",
+      "elf": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\edge-cfix-probe-075x\\bin\\present.elf",
+        "bytes": 3053276,
+        "sha256": "817F7A3E0757C770DC3B5D78134A950CC3F433BE37D295FC7047282B089E9B89"
+      },
+      "displayed_check": {
+        "density": 3,
+        "label": "0.75x",
+        "image": {
+          "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\edge-cfix-probe-075x\\bin\\displayed.ppm",
+          "bytes": 602127,
+          "sha256": "41916495520F22433024BC9940F1EF85608BADB5677511F5072D8D2506DCC452"
+        },
+        "framebuffer": [
+          448,
+          448
+        ],
+        "fixture_ground_pixels": 51,
+        "observed_non_clear_fixture_pixels": 51,
+        "missing_fixture_pixels": 0,
+        "missing_coordinates": [],
+        "pass": true
+      },
+      "other_framebuffer": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\edge-cfix-probe-075x\\bin\\other.ppm",
+        "bytes": 602127,
+        "sha256": "5D7AEDFD3E1A8F65910CE720F66AC89509BB742C38956B93A7600327615083C6"
+      },
+      "pcsx2_log": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\pcsx2-edge-cfix-3.log",
+        "bytes": 26630,
+        "sha256": "A2F2FD55EAF0D5B7AFFBC4D0C25398239F90CB6E72759AF5450DBBE3E68B84DB"
+      },
+      "pcsx2_profile_ini": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\edge-coverage-pcsx2\\pcsx2-edge-cfix-3\\inis\\PCSX2.ini",
+        "bytes": 14728,
+        "sha256": "7A2D288805F83DC71D44FF2611B34803E8A051861F72356874048BFAA9425CED"
+      }
+    },
+    "4": {
+      "project": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\edge-cfix-probe-1x",
+      "density": 4,
+      "route": "fixed right-edge probe, frame 40",
+      "elf": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\edge-cfix-probe-1x\\bin\\present.elf",
+        "bytes": 3053276,
+        "sha256": "817F7A3E0757C770DC3B5D78134A950CC3F433BE37D295FC7047282B089E9B89"
+      },
+      "displayed_check": {
+        "density": 4,
+        "label": "1x",
+        "image": {
+          "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\edge-cfix-probe-1x\\bin\\displayed.ppm",
+          "bytes": 602127,
+          "sha256": "2B86FC84E53B98BE803BFCE741355447F321514A3A08889773958D4CB8CABAA5"
+        },
+        "framebuffer": [
+          448,
+          448
+        ],
+        "fixture_ground_pixels": 49,
+        "observed_non_clear_fixture_pixels": 49,
+        "missing_fixture_pixels": 0,
+        "missing_coordinates": [],
+        "pass": true
+      },
+      "other_framebuffer": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\edge-cfix-probe-1x\\bin\\other.ppm",
+        "bytes": 602127,
+        "sha256": "AF61F29E572589E1B2BA45BCD72C29F3227D69177800CA6C8FB8DC6435FCD58F"
+      },
+      "pcsx2_log": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\pcsx2-edge-cfix-4.log",
+        "bytes": 26628,
+        "sha256": "545AB41CE4A6AF2922B5DAF1126AC3339DA3BB6B7244D07021783605BC84E480"
+      },
+      "pcsx2_profile_ini": {
+        "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\edge-coverage-pcsx2\\pcsx2-edge-cfix-4\\inis\\PCSX2.ini",
+        "bytes": 14728,
+        "sha256": "F5D4BF57A4A4971ACE98BCBFF45009E45C6FD8292288FC49FD2E07FD2392EDEF"
+      }
+    }
+  },
+  "all_pass": true,
+  "mixed_object_terrain_control": {
+    "source": {
+      "root": "F:\\CD\\PS2_TEST\\.tyrax-tools\\worktrees\\pr4\\examples\\heightfield-flight",
+      "files": {
+        "src/height_flight.cpp": "d081e1f9c19905e184523723fb0c90c9903360597cac0c3e97496f58c361b7bc",
+        "src/height_flight_vu.cpp": "0b2faee693259240a4b4582677f221d8c79d21f44c103f46e24bff3d7beabad7",
+        "inc/height_flight.hpp": "dc58a099a3d3ac1d588e941abe24bccb228d043b0c6d7cd1cc2ab5e52b9973ff",
+        "inc/height_flight_vu.hpp": "1b1bb326993b7bededf5ffbbda0551bb65a1a4b8c6f7a523f899d67cfc9f922d",
+        "inc/height_morph.hpp": "85c14643d904afcb11a3d6341cf7db3ac6093e5b2b4fcde78c378b7000e977e8",
+        "res/heightflight/field.bin": "ae33894c5c5fb7a3a1e77aeb3855fb1af6edebc841a71444735a7ec105808b25",
+        "res/heightflight/bounds.bin": "b338db3076520a49b88d70d462dba2065fba87efbf1ca2010b0e674b976c4cea"
+      }
+    },
+    "engine_root": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\engine-final",
+    "standard": {
+      "image": "F:\\CD\\PS2_TEST\\.tyrax-tools\\worktrees\\pr4\\examples\\heightfield-flight\\results\\regression\\coverage\\mixed-standard.png",
+      "sha256": "06b820a1f9047f0b0bc69a2a8e3696fdb350f78e8ff0f578a8c86945782ffa3d",
+      "dimensions": [
+        448,
+        448
+      ],
+      "elf_sha256": "a487ef27f94860de2b28fe730b5c5679a8448e07a2b858abb14d019d529224bd",
+      "diagnostic_lines": [
+        "LOG: FLIGHT_LOD RANGE 1.00X  LODS 7/7 tris=11008 drawn=16,12,14,13,12,13,13",
+        "LOG: FLIGHT_POOL cache_miss=121 native=121 morph=77 pack=93 repack=0 tile_recycle=0 buffer_recycle=0 fence=0 fence_ticks=0 deferred_submit=1",
+        "LOG: Frame capture: 448x448 psm 0 at frame 89, waited 0 ms, readback 38 ms, written to frame.tga"
+      ]
+    },
+    "mixed": {
+      "image": "F:\\CD\\PS2_TEST\\.tyrax-tools\\worktrees\\pr4\\examples\\heightfield-flight\\results\\regression\\coverage\\mixed-object-terrain.png",
+      "sha256": "eae5dd1984c8b4345c3a903bcb485d15ea54cd25b0c19bfb214dfd569c39f185",
+      "dimensions": [
+        448,
+        448
+      ],
+      "elf_sha256": "79885656b044847f654007d07987414e75fdf47b7864da382b86caddbad6d3e5",
+      "diagnostic_lines": [
+        "LOG: MIXED_OBJECT index=1 type=box pos=-24,217.1,-14 before terrain",
+        "LOG: FLIGHT_LOD RANGE 1.00X  LODS 7/7 tris=11008 drawn=16,12,14,13,12,13,13",
+        "LOG: FLIGHT_POOL cache_miss=121 native=121 morph=77 pack=93 repack=0 tile_recycle=0 buffer_recycle=0 fence=0 fence_ticks=0 deferred_submit=1",
+        "LOG: Frame capture: 448x448 psm 0 at frame 89, waited 0 ms, readback 38 ms, written to frame.tga"
+      ]
+    },
+    "visual_check": {
+      "changed_pixels_standard_to_mixed_total": 15605,
+      "changed_pixels_outside_hud_y56_to_y399": 4263,
+      "changed_pixels_foreground_band_y64_to_y99": 2824,
+      "mixed_marker": "MIXED_OBJECT index=1 type=box",
+      "terrain_triangles_standard": 11008,
+      "terrain_triangles_mixed": 11008,
+      "pass": true
+    }
+  },
+  "pr3_control": {
+    "source": "F:\\CD\\PS2_TEST\\.tyrax-tools\\worktrees\\pr3\\examples\\terrain-mesh-geomorph",
+    "source_head": "8894e2123d86018f38580e84908826a30a3dce4d",
+    "engine_root": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\engine-final",
+    "libtyra_sha256": "d41587884eca97b3b5fbc628adfc6afd2b45d52476187ffda5474ba22f4f79c1",
+    "elf": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\pr3-control-20261202\\project\\bin\\geomorph-full.elf",
+    "elf_sha256": "d65a46007ffbcf1ddcddef636b502e021f6dadc9fb0a47f0dc8bf82633497002",
+    "full_capture": {
+      "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\pr3-control-20261202\\pr3-control.png",
+      "sha256": "0444396350bf21185ae7232d8499bf819e86458df0327fab82a7411d753bb232",
+      "dimensions": [
+        2560,
+        1331
+      ]
+    },
+    "publication_thumbnail": {
+      "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\worktrees\\pr4\\examples\\heightfield-flight\\results\\regression\\coverage\\pr3-control.png",
+      "sha256": "07b81ff385d39a985274c9ec5b7edf6856972054933e9523c92a7b9f1a8f666a",
+      "dimensions": [
+        448,
+        278
+      ]
+    },
+    "visual_check": {
+      "render_crop_dimensions": [
+        1997,
+        1331
+      ],
+      "render_nonblack_pixels": 2658007,
+      "hud_dark_pixels": 92299,
+      "expected_triangles": 4572,
+      "expected_lod_triangles": [
+        2048,
+        1120,
+        1404
+      ],
+      "vu1_init_observed": true,
+      "pass": true
+    }
+  }
+}

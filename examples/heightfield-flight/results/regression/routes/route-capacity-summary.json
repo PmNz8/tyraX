@@ -1,0 +1,2269 @@
+{
+  "ticks_per_ms": 294912.0,
+  "cases": {
+    "bank128-30hz": {
+      "hz": 30,
+      "rows": 2280,
+      "row_integrity": {
+        "expected_total_rows": 2280,
+        "gameplay_sim_frame_contiguous": true,
+        "lap0_rows": 1080,
+        "lap1_rows": 1080,
+        "prewarm_all_static": true
+      },
+      "first_gameplay_frame": {
+        "frame_ms": 1.0750901963975694,
+        "period_ms": 1.1088392469618056,
+        "terrain_ms": 0.4375644259982639,
+        "update_ms": 0.3190646701388889,
+        "submit_ms": 0.11808946397569445,
+        "end_frame_ms": 0.6101447211371528,
+        "align_ms": 0.009877522786458334,
+        "triangles": 5248,
+        "lod": [
+          2,
+          3,
+          3,
+          3,
+          3,
+          7,
+          23
+        ],
+        "buffer_bytes": 271552,
+        "cache_misses": 0,
+        "native_prepared": 0,
+        "morph_updates": 0,
+        "pack_writes": 0
+      },
+      "prewarm_rows": 120,
+      "static_stand": {
+        "rows": 120,
+        "frame_ms": {
+          "mean": 1.2022114223904081,
+          "median": 1.0917765299479167,
+          "p95": 1.1032935248480902,
+          "p99": 1.105905524359809,
+          "max": 14.857079399956596
+        },
+        "period_ms": {
+          "mean": 1.2420652601453992,
+          "median": 1.12384033203125,
+          "p95": 1.1353568183051215,
+          "p99": 1.1379610866970487,
+          "max": 15.801259358723959
+        },
+        "visible_patches": {
+          "mean": 44.0,
+          "median": 44.0,
+          "p95": 44.0,
+          "p99": 44.0,
+          "max": 44.0
+        },
+        "maximum_buffer_bytes": 271552
+      },
+      "gameplay_rows": 2160,
+      "warm_rows_lap1": 1080,
+      "laps": [
+        "0",
+        "1"
+      ],
+      "trajectory": {
+        "first": {
+          "sim_frame": "978",
+          "segment": "0",
+          "lap": "0",
+          "step": "978",
+          "x": "-112.185",
+          "y": "326.476",
+          "z": "92.789",
+          "sim_ms": "32600.000"
+        },
+        "last": {
+          "sim_frame": "2159",
+          "segment": "0",
+          "lap": "1",
+          "step": "1079",
+          "x": "-299.967",
+          "y": "723.469",
+          "z": "-79.970",
+          "sim_ms": "71966.664"
+        }
+      },
+      "frame_ms_warm_lap1": {
+        "mean": 3.7619018523290815,
+        "median": 3.7988416883680554,
+        "p95": 6.627979363335504,
+        "p99": 9.218184882269966,
+        "max": 11.869591606987846
+      },
+      "period_ms_warm_lap1": {
+        "mean": 3.8034431897073127,
+        "median": 3.8360137939453125,
+        "p95": 6.666442023383246,
+        "p99": 9.256280381944446,
+        "max": 11.90771484375
+      },
+      "period_ms_gameplay_all": {
+        "mean": 3.8052563529936867,
+        "median": 3.8454471164279513,
+        "p95": 6.678812493218311,
+        "p99": 9.265542670355897,
+        "max": 11.90771484375
+      },
+      "budgets": {
+        "30fps": {
+          "budget_ms": 33.333333333333336,
+          "warm_period_over": 0,
+          "warm_frame_over": 0,
+          "gameplay_period_over": 0
+        },
+        "60fps": {
+          "budget_ms": 16.666666666666668,
+          "warm_period_over": 0,
+          "warm_frame_over": 0,
+          "gameplay_period_over": 0
+        }
+      },
+      "visible_patches_gameplay": {
+        "mean": 62.75,
+        "median": 62.0,
+        "p95": 98.0,
+        "p99": 112.40999999999985,
+        "max": 123.0
+      },
+      "visible_patches_warm_lap1": {
+        "mean": 62.75,
+        "median": 62.0,
+        "p95": 98.0,
+        "p99": 112.21000000000004,
+        "max": 123.0
+      },
+      "maximum_visible_patches": {
+        "count": 123,
+        "row": {
+          "sim_frame": "978",
+          "segment": "0",
+          "lap": "0",
+          "step": "978",
+          "x": "-112.185",
+          "y": "326.476",
+          "z": "92.789",
+          "sim_ms": "32600.000"
+        },
+        "lod": [
+          29,
+          18,
+          20,
+          14,
+          11,
+          16,
+          15
+        ]
+      },
+      "maximum_triangles_gameplay": 14400,
+      "maximum_buffer_bytes_gameplay": 788992,
+      "maximum_used_ram_gameplay": 21045528,
+      "counters_warm_lap1": {
+        "rebuilt": {
+          "mean": 42.50092592592593,
+          "median": 41.5,
+          "p95": 79.0,
+          "p99": 100.0,
+          "max": 112.0,
+          "sum": 45901.0
+        },
+        "cache_misses": {
+          "mean": 1.6574074074074074,
+          "median": 1.0,
+          "p95": 7.0,
+          "p99": 10.210000000000036,
+          "max": 22.0,
+          "sum": 1790.0
+        },
+        "native_prepared": {
+          "mean": 1.6574074074074074,
+          "median": 1.0,
+          "p95": 7.0,
+          "p99": 10.210000000000036,
+          "max": 22.0,
+          "sum": 1790.0
+        },
+        "morph_updates": {
+          "mean": 44.071296296296296,
+          "median": 43.0,
+          "p95": 81.0,
+          "p99": 107.0,
+          "max": 121.0,
+          "sum": 47597.0
+        },
+        "pack_writes": {
+          "mean": 42.50092592592593,
+          "median": 41.5,
+          "p95": 79.0,
+          "p99": 100.0,
+          "max": 112.0,
+          "sum": 45901.0
+        },
+        "surface_repacks": {
+          "mean": 40.91851851851852,
+          "median": 39.0,
+          "p95": 75.04999999999995,
+          "p99": 89.21000000000004,
+          "max": 101.0,
+          "sum": 44192.0
+        },
+        "tile_recycles": {
+          "mean": 1.6574074074074074,
+          "median": 1.0,
+          "p95": 7.0,
+          "p99": 10.210000000000036,
+          "max": 22.0,
+          "sum": 1790.0
+        },
+        "buffer_recycles": {
+          "mean": 2.8518518518518516,
+          "median": 1.0,
+          "p95": 11.0,
+          "p99": 28.0,
+          "max": 42.0,
+          "sum": 3080.0
+        },
+        "pool_fences": {
+          "mean": 1.025925925925926,
+          "median": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "max": 5.0,
+          "sum": 1108.0
+        },
+        "pool_fence_ticks": {
+          "mean": 91234.30925925926,
+          "median": 185.0,
+          "p95": 648648.2,
+          "p99": 964001.8900000008,
+          "max": 1376886.0,
+          "sum": 98533054.0
+        },
+        "deferred_submits": {
+          "mean": 1.2138888888888888,
+          "median": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "max": 5.0,
+          "sum": 1311.0
+        }
+      }
+    },
+    "bank128-60hz": {
+      "hz": 60,
+      "rows": 4560,
+      "row_integrity": {
+        "expected_total_rows": 4560,
+        "gameplay_sim_frame_contiguous": true,
+        "lap0_rows": 2160,
+        "lap1_rows": 2160,
+        "prewarm_all_static": true
+      },
+      "first_gameplay_frame": {
+        "frame_ms": 1.0737677680121527,
+        "period_ms": 1.1075168185763888,
+        "terrain_ms": 0.4375644259982639,
+        "update_ms": 0.3190646701388889,
+        "submit_ms": 0.11808946397569445,
+        "end_frame_ms": 0.6088222927517362,
+        "align_ms": 0.009877522786458334,
+        "triangles": 5248,
+        "lod": [
+          2,
+          3,
+          3,
+          3,
+          3,
+          7,
+          23
+        ],
+        "buffer_bytes": 271552,
+        "cache_misses": 0,
+        "native_prepared": 0,
+        "morph_updates": 0,
+        "pack_writes": 0
+      },
+      "prewarm_rows": 240,
+      "static_stand": {
+        "rows": 240,
+        "frame_ms": {
+          "mean": 1.1449290522822626,
+          "median": 1.0917765299479167,
+          "p95": 1.10341305202908,
+          "p99": 1.1065678236219618,
+          "max": 14.857079399956596
+        },
+        "period_ms": {
+          "mean": 1.1809864750614874,
+          "median": 1.12384033203125,
+          "p95": 1.1359117296006944,
+          "p99": 1.1388035413953994,
+          "max": 15.801259358723959
+        },
+        "visible_patches": {
+          "mean": 44.0,
+          "median": 44.0,
+          "p95": 44.0,
+          "p99": 44.0,
+          "max": 44.0
+        },
+        "maximum_buffer_bytes": 271552
+      },
+      "gameplay_rows": 4320,
+      "warm_rows_lap1": 2160,
+      "laps": [
+        "0",
+        "1"
+      ],
+      "trajectory": {
+        "first": {
+          "sim_frame": "1956",
+          "segment": "0",
+          "lap": "0",
+          "step": "1956",
+          "x": "-112.185",
+          "y": "326.476",
+          "z": "92.789",
+          "sim_ms": "32600.000"
+        },
+        "last": {
+          "sim_frame": "4319",
+          "segment": "0",
+          "lap": "1",
+          "step": "2159",
+          "x": "-299.992",
+          "y": "723.449",
+          "z": "-79.992",
+          "sim_ms": "71983.336"
+        }
+      },
+      "frame_ms_warm_lap1": {
+        "mean": 3.552997801038954,
+        "median": 3.5411919487847223,
+        "p95": 6.126392788357204,
+        "p99": 8.24014092339408,
+        "max": 10.488355848524305
+      },
+      "period_ms_warm_lap1": {
+        "mean": 3.594365458233366,
+        "median": 3.5827094184027777,
+        "p95": 6.164113193088108,
+        "p99": 8.278286166720902,
+        "max": 10.52671644422743
+      },
+      "period_ms_gameplay_all": {
+        "mean": 3.5894306080822105,
+        "median": 3.559085422092014,
+        "p95": 6.15140618218316,
+        "p99": 8.24484554714627,
+        "max": 10.52671644422743
+      },
+      "budgets": {
+        "30fps": {
+          "budget_ms": 33.333333333333336,
+          "warm_period_over": 0,
+          "warm_frame_over": 0,
+          "gameplay_period_over": 0
+        },
+        "60fps": {
+          "budget_ms": 16.666666666666668,
+          "warm_period_over": 0,
+          "warm_frame_over": 0,
+          "gameplay_period_over": 0
+        }
+      },
+      "visible_patches_gameplay": {
+        "mean": 62.77546296296296,
+        "median": 62.0,
+        "p95": 98.0,
+        "p99": 112.8100000000004,
+        "max": 123.0
+      },
+      "visible_patches_warm_lap1": {
+        "mean": 62.77546296296296,
+        "median": 62.0,
+        "p95": 98.0,
+        "p99": 112.40999999999985,
+        "max": 123.0
+      },
+      "maximum_visible_patches": {
+        "count": 123,
+        "row": {
+          "sim_frame": "1956",
+          "segment": "0",
+          "lap": "0",
+          "step": "1956",
+          "x": "-112.185",
+          "y": "326.476",
+          "z": "92.789",
+          "sim_ms": "32600.000"
+        },
+        "lod": [
+          29,
+          18,
+          20,
+          14,
+          11,
+          16,
+          15
+        ]
+      },
+      "maximum_triangles_gameplay": 14400,
+      "maximum_buffer_bytes_gameplay": 788992,
+      "maximum_used_ram_gameplay": 20934200,
+      "counters_warm_lap1": {
+        "rebuilt": {
+          "mean": 41.2375,
+          "median": 40.0,
+          "p95": 78.0,
+          "p99": 98.40999999999985,
+          "max": 112.0,
+          "sum": 89073.0
+        },
+        "cache_misses": {
+          "mean": 0.8439814814814814,
+          "median": 0.0,
+          "p95": 4.0,
+          "p99": 6.0,
+          "max": 11.0,
+          "sum": 1823.0
+        },
+        "native_prepared": {
+          "mean": 0.8439814814814814,
+          "median": 0.0,
+          "p95": 4.0,
+          "p99": 6.0,
+          "max": 11.0,
+          "sum": 1823.0
+        },
+        "morph_updates": {
+          "mean": 42.9537037037037,
+          "median": 42.0,
+          "p95": 80.0,
+          "p99": 107.0,
+          "max": 121.0,
+          "sum": 92780.0
+        },
+        "pack_writes": {
+          "mean": 41.2375,
+          "median": 40.0,
+          "p95": 78.0,
+          "p99": 98.40999999999985,
+          "max": 112.0,
+          "sum": 89073.0
+        },
+        "surface_repacks": {
+          "mean": 40.43194444444445,
+          "median": 39.0,
+          "p95": 76.0,
+          "p99": 93.81999999999971,
+          "max": 111.0,
+          "sum": 87333.0
+        },
+        "tile_recycles": {
+          "mean": 0.8439814814814814,
+          "median": 0.0,
+          "p95": 4.0,
+          "p99": 6.0,
+          "max": 11.0,
+          "sum": 1823.0
+        },
+        "buffer_recycles": {
+          "mean": 1.5435185185185185,
+          "median": 0.0,
+          "p95": 7.0,
+          "p99": 17.409999999999854,
+          "max": 35.0,
+          "sum": 3334.0
+        },
+        "pool_fences": {
+          "mean": 0.9703703703703703,
+          "median": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "max": 4.0,
+          "sum": 2096.0
+        },
+        "pool_fence_ticks": {
+          "mean": 66785.81481481482,
+          "median": 185.0,
+          "p95": 600102.1499999991,
+          "p99": 904396.2799999992,
+          "max": 1217896.0,
+          "sum": 144257360.0
+        },
+        "deferred_submits": {
+          "mean": 1.1453703703703704,
+          "median": 1.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "max": 5.0,
+          "sum": 2474.0
+        }
+      }
+    },
+    "bank256-30hz": {
+      "hz": 30,
+      "rows": 2280,
+      "row_integrity": {
+        "expected_total_rows": 2280,
+        "gameplay_sim_frame_contiguous": true,
+        "lap0_rows": 1080,
+        "lap1_rows": 1080,
+        "prewarm_all_static": true
+      },
+      "first_gameplay_frame": {
+        "frame_ms": 1.074981689453125,
+        "period_ms": 1.1087307400173612,
+        "terrain_ms": 0.4375644259982639,
+        "update_ms": 0.3190646701388889,
+        "submit_ms": 0.11808946397569445,
+        "end_frame_ms": 0.6100362141927084,
+        "align_ms": 0.009877522786458334,
+        "triangles": 5248,
+        "lod": [
+          2,
+          3,
+          3,
+          3,
+          3,
+          7,
+          23
+        ],
+        "buffer_bytes": 272064,
+        "cache_misses": 0,
+        "native_prepared": 0,
+        "morph_updates": 0,
+        "pack_writes": 0
+      },
+      "prewarm_rows": 120,
+      "static_stand": {
+        "rows": 120,
+        "frame_ms": {
+          "mean": 1.202146996392144,
+          "median": 1.0916680230034723,
+          "p95": 1.1031850179036458,
+          "p99": 1.1045386759440103,
+          "max": 14.886549207899305
+        },
+        "period_ms": {
+          "mean": 1.242072211371528,
+          "median": 1.1237318250868056,
+          "p95": 1.135248819986979,
+          "p99": 1.136592305501302,
+          "max": 15.827162000868055
+        },
+        "visible_patches": {
+          "mean": 44.0,
+          "median": 44.0,
+          "p95": 44.0,
+          "p99": 44.0,
+          "max": 44.0
+        },
+        "maximum_buffer_bytes": 272064
+      },
+      "gameplay_rows": 2160,
+      "warm_rows_lap1": 1080,
+      "laps": [
+        "0",
+        "1"
+      ],
+      "trajectory": {
+        "first": {
+          "sim_frame": "978",
+          "segment": "0",
+          "lap": "0",
+          "step": "978",
+          "x": "-112.185",
+          "y": "326.476",
+          "z": "92.789",
+          "sim_ms": "32600.000"
+        },
+        "last": {
+          "sim_frame": "2159",
+          "segment": "0",
+          "lap": "1",
+          "step": "1079",
+          "x": "-299.967",
+          "y": "723.469",
+          "z": "-79.970",
+          "sim_ms": "71966.664"
+        }
+      },
+      "frame_ms_warm_lap1": {
+        "mean": 3.735241297341178,
+        "median": 3.766999986436632,
+        "p95": 6.4369930691189206,
+        "p99": 8.44524071587457,
+        "max": 11.07705349392361
+      },
+      "period_ms_warm_lap1": {
+        "mean": 3.779603391419713,
+        "median": 3.8050587972005205,
+        "p95": 6.475775146484372,
+        "p99": 8.483901028103302,
+        "max": 11.115349663628471
+      },
+      "period_ms_gameplay_all": {
+        "mean": 3.7693215138627667,
+        "median": 3.825785319010417,
+        "p95": 6.458876546223954,
+        "p99": 8.638951348198779,
+        "max": 12.47198486328125
+      },
+      "budgets": {
+        "30fps": {
+          "budget_ms": 33.333333333333336,
+          "warm_period_over": 0,
+          "warm_frame_over": 0,
+          "gameplay_period_over": 0
+        },
+        "60fps": {
+          "budget_ms": 16.666666666666668,
+          "warm_period_over": 0,
+          "warm_frame_over": 0,
+          "gameplay_period_over": 0
+        }
+      },
+      "visible_patches_gameplay": {
+        "mean": 62.75,
+        "median": 62.0,
+        "p95": 98.0,
+        "p99": 112.40999999999985,
+        "max": 123.0
+      },
+      "visible_patches_warm_lap1": {
+        "mean": 62.75,
+        "median": 62.0,
+        "p95": 98.0,
+        "p99": 112.21000000000004,
+        "max": 123.0
+      },
+      "maximum_visible_patches": {
+        "count": 123,
+        "row": {
+          "sim_frame": "978",
+          "segment": "0",
+          "lap": "0",
+          "step": "978",
+          "x": "-112.185",
+          "y": "326.476",
+          "z": "92.789",
+          "sim_ms": "32600.000"
+        },
+        "lod": [
+          29,
+          18,
+          20,
+          14,
+          11,
+          16,
+          15
+        ]
+      },
+      "maximum_triangles_gameplay": 14400,
+      "maximum_buffer_bytes_gameplay": 1577984,
+      "maximum_used_ram_gameplay": 22129416,
+      "counters_warm_lap1": {
+        "rebuilt": {
+          "mean": 42.18425925925926,
+          "median": 41.0,
+          "p95": 78.0,
+          "p99": 98.0,
+          "max": 108.0,
+          "sum": 45559.0
+        },
+        "cache_misses": {
+          "mean": 1.6574074074074074,
+          "median": 1.0,
+          "p95": 7.0,
+          "p99": 10.210000000000036,
+          "max": 22.0,
+          "sum": 1790.0
+        },
+        "native_prepared": {
+          "mean": 1.6574074074074074,
+          "median": 1.0,
+          "p95": 7.0,
+          "p99": 10.210000000000036,
+          "max": 22.0,
+          "sum": 1790.0
+        },
+        "morph_updates": {
+          "mean": 44.071296296296296,
+          "median": 43.0,
+          "p95": 81.0,
+          "p99": 107.0,
+          "max": 121.0,
+          "sum": 47597.0
+        },
+        "pack_writes": {
+          "mean": 42.18425925925926,
+          "median": 41.0,
+          "p95": 78.0,
+          "p99": 98.0,
+          "max": 108.0,
+          "sum": 45559.0
+        },
+        "surface_repacks": {
+          "mean": 40.601851851851855,
+          "median": 38.0,
+          "p95": 74.0,
+          "p99": 87.21000000000004,
+          "max": 98.0,
+          "sum": 43850.0
+        },
+        "tile_recycles": {
+          "mean": 1.6574074074074074,
+          "median": 1.0,
+          "p95": 7.0,
+          "p99": 10.210000000000036,
+          "max": 22.0,
+          "sum": 1790.0
+        },
+        "buffer_recycles": {
+          "mean": 0.23425925925925925,
+          "median": 0.0,
+          "p95": 2.0,
+          "p99": 3.0,
+          "max": 5.0,
+          "sum": 253.0
+        },
+        "pool_fences": {
+          "mean": 0.8925925925925926,
+          "median": 1.0,
+          "p95": 1.0,
+          "p99": 2.0,
+          "max": 2.0,
+          "sum": 964.0
+        },
+        "pool_fence_ticks": {
+          "mean": 19309.533333333333,
+          "median": 185.0,
+          "p95": 185.0,
+          "p99": 624795.3800000001,
+          "max": 1299763.0,
+          "sum": 20854296.0
+        },
+        "deferred_submits": {
+          "mean": 1.038888888888889,
+          "median": 1.0,
+          "p95": 1.0,
+          "p99": 2.0,
+          "max": 2.0,
+          "sum": 1122.0
+        }
+      }
+    },
+    "bank256-60hz": {
+      "hz": 60,
+      "rows": 4560,
+      "row_integrity": {
+        "expected_total_rows": 4560,
+        "gameplay_sim_frame_contiguous": true,
+        "lap0_rows": 2160,
+        "lap1_rows": 2160,
+        "prewarm_all_static": true
+      },
+      "first_gameplay_frame": {
+        "frame_ms": 1.074066162109375,
+        "period_ms": 1.1078152126736112,
+        "terrain_ms": 0.4375644259982639,
+        "update_ms": 0.3190646701388889,
+        "submit_ms": 0.11808946397569445,
+        "end_frame_ms": 0.6091206868489584,
+        "align_ms": 0.009877522786458334,
+        "triangles": 5248,
+        "lod": [
+          2,
+          3,
+          3,
+          3,
+          3,
+          7,
+          23
+        ],
+        "buffer_bytes": 272064,
+        "cache_misses": 0,
+        "native_prepared": 0,
+        "morph_updates": 0,
+        "pack_writes": 0
+      },
+      "prewarm_rows": 240,
+      "static_stand": {
+        "rows": 240,
+        "frame_ms": {
+          "mean": 1.1446552700466581,
+          "median": 1.0916680230034723,
+          "p95": 1.1032816569010417,
+          "p99": 1.1066351996527777,
+          "max": 14.886549207899305
+        },
+        "period_ms": {
+          "mean": 1.1808148984555844,
+          "median": 1.1237216525607638,
+          "p95": 1.135345458984375,
+          "p99": 1.1386990017361112,
+          "max": 15.827162000868055
+        },
+        "visible_patches": {
+          "mean": 44.0,
+          "median": 44.0,
+          "p95": 44.0,
+          "p99": 44.0,
+          "max": 44.0
+        },
+        "maximum_buffer_bytes": 272064
+      },
+      "gameplay_rows": 4320,
+      "warm_rows_lap1": 2160,
+      "laps": [
+        "0",
+        "1"
+      ],
+      "trajectory": {
+        "first": {
+          "sim_frame": "1956",
+          "segment": "0",
+          "lap": "0",
+          "step": "1956",
+          "x": "-112.185",
+          "y": "326.476",
+          "z": "92.789",
+          "sim_ms": "32600.000"
+        },
+        "last": {
+          "sim_frame": "4319",
+          "segment": "0",
+          "lap": "1",
+          "step": "2159",
+          "x": "-299.992",
+          "y": "723.449",
+          "z": "-79.992",
+          "sim_ms": "71983.336"
+        }
+      },
+      "frame_ms_warm_lap1": {
+        "mean": 3.52982322002144,
+        "median": 3.524961683485243,
+        "p95": 6.020663113064235,
+        "p99": 7.674310845269094,
+        "max": 9.220591227213541
+      },
+      "period_ms_warm_lap1": {
+        "mean": 3.572710299393768,
+        "median": 3.5703362358940973,
+        "p95": 6.05874515109592,
+        "p99": 7.71224704318576,
+        "max": 9.258917914496529
+      },
+      "period_ms_gameplay_all": {
+        "mean": 3.5655266750006027,
+        "median": 3.5575680202907987,
+        "p95": 6.038313123914931,
+        "p99": 7.766690911187084,
+        "max": 10.091684977213541
+      },
+      "budgets": {
+        "30fps": {
+          "budget_ms": 33.333333333333336,
+          "warm_period_over": 0,
+          "warm_frame_over": 0,
+          "gameplay_period_over": 0
+        },
+        "60fps": {
+          "budget_ms": 16.666666666666668,
+          "warm_period_over": 0,
+          "warm_frame_over": 0,
+          "gameplay_period_over": 0
+        }
+      },
+      "visible_patches_gameplay": {
+        "mean": 62.77546296296296,
+        "median": 62.0,
+        "p95": 98.0,
+        "p99": 112.8100000000004,
+        "max": 123.0
+      },
+      "visible_patches_warm_lap1": {
+        "mean": 62.77546296296296,
+        "median": 62.0,
+        "p95": 98.0,
+        "p99": 112.40999999999985,
+        "max": 123.0
+      },
+      "maximum_visible_patches": {
+        "count": 123,
+        "row": {
+          "sim_frame": "1956",
+          "segment": "0",
+          "lap": "0",
+          "step": "1956",
+          "x": "-112.185",
+          "y": "326.476",
+          "z": "92.789",
+          "sim_ms": "32600.000"
+        },
+        "lod": [
+          29,
+          18,
+          20,
+          14,
+          11,
+          16,
+          15
+        ]
+      },
+      "maximum_triangles_gameplay": 14400,
+      "maximum_buffer_bytes_gameplay": 1325424,
+      "maximum_used_ram_gameplay": 21667032,
+      "counters_warm_lap1": {
+        "rebuilt": {
+          "mean": 41.05324074074074,
+          "median": 40.0,
+          "p95": 77.0,
+          "p99": 96.40999999999985,
+          "max": 108.0,
+          "sum": 88675.0
+        },
+        "cache_misses": {
+          "mean": 0.8439814814814814,
+          "median": 0.0,
+          "p95": 4.0,
+          "p99": 6.0,
+          "max": 11.0,
+          "sum": 1823.0
+        },
+        "native_prepared": {
+          "mean": 0.8439814814814814,
+          "median": 0.0,
+          "p95": 4.0,
+          "p99": 6.0,
+          "max": 11.0,
+          "sum": 1823.0
+        },
+        "morph_updates": {
+          "mean": 42.9537037037037,
+          "median": 42.0,
+          "p95": 80.0,
+          "p99": 107.0,
+          "max": 121.0,
+          "sum": 92780.0
+        },
+        "pack_writes": {
+          "mean": 41.05324074074074,
+          "median": 40.0,
+          "p95": 77.0,
+          "p99": 96.40999999999985,
+          "max": 108.0,
+          "sum": 88675.0
+        },
+        "surface_repacks": {
+          "mean": 40.24768518518518,
+          "median": 38.0,
+          "p95": 75.04999999999973,
+          "p99": 91.40999999999985,
+          "max": 103.0,
+          "sum": 86935.0
+        },
+        "tile_recycles": {
+          "mean": 0.8439814814814814,
+          "median": 0.0,
+          "p95": 4.0,
+          "p99": 6.0,
+          "max": 11.0,
+          "sum": 1823.0
+        },
+        "buffer_recycles": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        },
+        "pool_fences": {
+          "mean": 0.8592592592592593,
+          "median": 1.0,
+          "p95": 1.0,
+          "p99": 1.0,
+          "max": 1.0,
+          "sum": 1856.0
+        },
+        "pool_fence_ticks": {
+          "mean": 158.96296296296296,
+          "median": 185.0,
+          "p95": 185.0,
+          "p99": 185.0,
+          "max": 185.0,
+          "sum": 343360.0
+        },
+        "deferred_submits": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "p99": 1.0,
+          "max": 1.0,
+          "sum": 2160.0
+        }
+      }
+    },
+    "bank320-30hz": {
+      "hz": 30,
+      "rows": 2280,
+      "row_integrity": {
+        "expected_total_rows": 2280,
+        "gameplay_sim_frame_contiguous": true,
+        "lap0_rows": 1080,
+        "lap1_rows": 1080,
+        "prewarm_all_static": true
+      },
+      "first_gameplay_frame": {
+        "frame_ms": 1.0747002495659723,
+        "period_ms": 1.1084493001302083,
+        "terrain_ms": 0.4375644259982639,
+        "update_ms": 0.3190646701388889,
+        "submit_ms": 0.11808946397569445,
+        "end_frame_ms": 0.6097547743055556,
+        "align_ms": 0.009877522786458334,
+        "triangles": 5248,
+        "lod": [
+          2,
+          3,
+          3,
+          3,
+          3,
+          7,
+          23
+        ],
+        "buffer_bytes": 272320,
+        "cache_misses": 0,
+        "native_prepared": 0,
+        "morph_updates": 0,
+        "pack_writes": 0
+      },
+      "prewarm_rows": 120,
+      "static_stand": {
+        "rows": 120,
+        "frame_ms": {
+          "mean": 1.2023835076226128,
+          "median": 1.0921783447265625,
+          "p95": 1.1020821465386286,
+          "p99": 1.1042572360568577,
+          "max": 14.886098225911459
+        },
+        "period_ms": {
+          "mean": 1.2423125372992623,
+          "median": 1.1242319742838542,
+          "p95": 1.1341454399956596,
+          "p99": 1.1363127983940973,
+          "max": 15.827168782552084
+        },
+        "visible_patches": {
+          "mean": 44.0,
+          "median": 44.0,
+          "p95": 44.0,
+          "p99": 44.0,
+          "max": 44.0
+        },
+        "maximum_buffer_bytes": 272320
+      },
+      "gameplay_rows": 2160,
+      "warm_rows_lap1": 1080,
+      "laps": [
+        "0",
+        "1"
+      ],
+      "trajectory": {
+        "first": {
+          "sim_frame": "978",
+          "segment": "0",
+          "lap": "0",
+          "step": "978",
+          "x": "-112.185",
+          "y": "326.476",
+          "z": "92.789",
+          "sim_ms": "32600.000"
+        },
+        "last": {
+          "sim_frame": "2159",
+          "segment": "0",
+          "lap": "1",
+          "step": "1079",
+          "x": "-299.967",
+          "y": "723.469",
+          "z": "-79.970",
+          "sim_ms": "71966.664"
+        }
+      },
+      "frame_ms_warm_lap1": {
+        "mean": 3.7330302391523196,
+        "median": 3.795657687717014,
+        "p95": 6.408607821994356,
+        "p99": 8.399155307345923,
+        "max": 10.83762953016493
+      },
+      "period_ms_warm_lap1": {
+        "mean": 3.777445742132242,
+        "median": 3.8346320258246527,
+        "p95": 6.446805826822915,
+        "p99": 8.437335205078128,
+        "max": 10.875891791449654
+      },
+      "period_ms_gameplay_all": {
+        "mean": 3.768386754479428,
+        "median": 3.839285956488715,
+        "p95": 6.446083916558156,
+        "p99": 8.597120429144963,
+        "max": 12.471839057074654
+      },
+      "budgets": {
+        "30fps": {
+          "budget_ms": 33.333333333333336,
+          "warm_period_over": 0,
+          "warm_frame_over": 0,
+          "gameplay_period_over": 0
+        },
+        "60fps": {
+          "budget_ms": 16.666666666666668,
+          "warm_period_over": 0,
+          "warm_frame_over": 0,
+          "gameplay_period_over": 0
+        }
+      },
+      "visible_patches_gameplay": {
+        "mean": 62.75,
+        "median": 62.0,
+        "p95": 98.0,
+        "p99": 112.40999999999985,
+        "max": 123.0
+      },
+      "visible_patches_warm_lap1": {
+        "mean": 62.75,
+        "median": 62.0,
+        "p95": 98.0,
+        "p99": 112.21000000000004,
+        "max": 123.0
+      },
+      "maximum_visible_patches": {
+        "count": 123,
+        "row": {
+          "sim_frame": "978",
+          "segment": "0",
+          "lap": "0",
+          "step": "978",
+          "x": "-112.185",
+          "y": "326.476",
+          "z": "92.789",
+          "sim_ms": "32600.000"
+        },
+        "lod": [
+          29,
+          18,
+          20,
+          14,
+          11,
+          16,
+          15
+        ]
+      },
+      "maximum_triangles_gameplay": 14400,
+      "maximum_buffer_bytes_gameplay": 1646000,
+      "maximum_used_ram_gameplay": 22212024,
+      "counters_warm_lap1": {
+        "rebuilt": {
+          "mean": 42.17037037037037,
+          "median": 40.5,
+          "p95": 78.0,
+          "p99": 98.0,
+          "max": 108.0,
+          "sum": 45544.0
+        },
+        "cache_misses": {
+          "mean": 1.6574074074074074,
+          "median": 1.0,
+          "p95": 7.0,
+          "p99": 10.210000000000036,
+          "max": 22.0,
+          "sum": 1790.0
+        },
+        "native_prepared": {
+          "mean": 1.6574074074074074,
+          "median": 1.0,
+          "p95": 7.0,
+          "p99": 10.210000000000036,
+          "max": 22.0,
+          "sum": 1790.0
+        },
+        "morph_updates": {
+          "mean": 44.071296296296296,
+          "median": 43.0,
+          "p95": 81.0,
+          "p99": 107.0,
+          "max": 121.0,
+          "sum": 47597.0
+        },
+        "pack_writes": {
+          "mean": 42.17037037037037,
+          "median": 40.5,
+          "p95": 78.0,
+          "p99": 98.0,
+          "max": 108.0,
+          "sum": 45544.0
+        },
+        "surface_repacks": {
+          "mean": 40.58796296296296,
+          "median": 38.0,
+          "p95": 74.0,
+          "p99": 87.21000000000004,
+          "max": 98.0,
+          "sum": 43835.0
+        },
+        "tile_recycles": {
+          "mean": 1.6574074074074074,
+          "median": 1.0,
+          "p95": 7.0,
+          "p99": 10.210000000000036,
+          "max": 22.0,
+          "sum": 1790.0
+        },
+        "buffer_recycles": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        },
+        "pool_fences": {
+          "mean": 0.8601851851851852,
+          "median": 1.0,
+          "p95": 1.0,
+          "p99": 1.0,
+          "max": 1.0,
+          "sum": 929.0
+        },
+        "pool_fence_ticks": {
+          "mean": 159.13425925925927,
+          "median": 185.0,
+          "p95": 185.0,
+          "p99": 185.0,
+          "max": 185.0,
+          "sum": 171865.0
+        },
+        "deferred_submits": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "p99": 1.0,
+          "max": 1.0,
+          "sum": 1080.0
+        }
+      }
+    },
+    "bank320-60hz": {
+      "hz": 60,
+      "rows": 4560,
+      "row_integrity": {
+        "expected_total_rows": 4560,
+        "gameplay_sim_frame_contiguous": true,
+        "lap0_rows": 2160,
+        "lap1_rows": 2160,
+        "prewarm_all_static": true
+      },
+      "first_gameplay_frame": {
+        "frame_ms": 1.0751580132378473,
+        "period_ms": 1.1089070638020833,
+        "terrain_ms": 0.4375644259982639,
+        "update_ms": 0.3190646701388889,
+        "submit_ms": 0.11808946397569445,
+        "end_frame_ms": 0.6102125379774306,
+        "align_ms": 0.009877522786458334,
+        "triangles": 5248,
+        "lod": [
+          2,
+          3,
+          3,
+          3,
+          3,
+          7,
+          23
+        ],
+        "buffer_bytes": 272320,
+        "cache_misses": 0,
+        "native_prepared": 0,
+        "morph_updates": 0,
+        "pack_writes": 0
+      },
+      "prewarm_rows": 240,
+      "static_stand": {
+        "rows": 240,
+        "frame_ms": {
+          "mean": 1.145009994506836,
+          "median": 1.0918443467881944,
+          "p95": 1.1034579806857638,
+          "p99": 1.1068115234375,
+          "max": 14.886098225911459
+        },
+        "period_ms": {
+          "mean": 1.1811633781150535,
+          "median": 1.1238979763454862,
+          "p95": 1.1355121188693578,
+          "p99": 1.1388753255208333,
+          "max": 15.827168782552084
+        },
+        "visible_patches": {
+          "mean": 44.0,
+          "median": 44.0,
+          "p95": 44.0,
+          "p99": 44.0,
+          "max": 44.0
+        },
+        "maximum_buffer_bytes": 272320
+      },
+      "gameplay_rows": 4320,
+      "warm_rows_lap1": 2160,
+      "laps": [
+        "0",
+        "1"
+      ],
+      "trajectory": {
+        "first": {
+          "sim_frame": "1956",
+          "segment": "0",
+          "lap": "0",
+          "step": "1956",
+          "x": "-112.185",
+          "y": "326.476",
+          "z": "92.789",
+          "sim_ms": "32600.000"
+        },
+        "last": {
+          "sim_frame": "4319",
+          "segment": "0",
+          "lap": "1",
+          "step": "2159",
+          "x": "-299.992",
+          "y": "723.449",
+          "z": "-79.992",
+          "sim_ms": "71983.336"
+        }
+      },
+      "frame_ms_warm_lap1": {
+        "mean": 3.530097876654731,
+        "median": 3.522167629665798,
+        "p95": 6.019678243001302,
+        "p99": 7.633655192057281,
+        "max": 9.23570081922743
+      },
+      "period_ms_warm_lap1": {
+        "mean": 3.5729918899850097,
+        "median": 3.566274007161458,
+        "p95": 6.057787238226995,
+        "p99": 7.676768934461796,
+        "max": 9.274027506510416
+      },
+      "period_ms_gameplay_all": {
+        "mean": 3.565715621037738,
+        "median": 3.556735568576389,
+        "p95": 6.039864942762587,
+        "p99": 7.768034396701405,
+        "max": 10.091661241319445
+      },
+      "budgets": {
+        "30fps": {
+          "budget_ms": 33.333333333333336,
+          "warm_period_over": 0,
+          "warm_frame_over": 0,
+          "gameplay_period_over": 0
+        },
+        "60fps": {
+          "budget_ms": 16.666666666666668,
+          "warm_period_over": 0,
+          "warm_frame_over": 0,
+          "gameplay_period_over": 0
+        }
+      },
+      "visible_patches_gameplay": {
+        "mean": 62.77546296296296,
+        "median": 62.0,
+        "p95": 98.0,
+        "p99": 112.8100000000004,
+        "max": 123.0
+      },
+      "visible_patches_warm_lap1": {
+        "mean": 62.77546296296296,
+        "median": 62.0,
+        "p95": 98.0,
+        "p99": 112.40999999999985,
+        "max": 123.0
+      },
+      "maximum_visible_patches": {
+        "count": 123,
+        "row": {
+          "sim_frame": "1956",
+          "segment": "0",
+          "lap": "0",
+          "step": "1956",
+          "x": "-112.185",
+          "y": "326.476",
+          "z": "92.789",
+          "sim_ms": "32600.000"
+        },
+        "lod": [
+          29,
+          18,
+          20,
+          14,
+          11,
+          16,
+          15
+        ]
+      },
+      "maximum_triangles_gameplay": 14400,
+      "maximum_buffer_bytes_gameplay": 1325680,
+      "maximum_used_ram_gameplay": 21667544,
+      "counters_warm_lap1": {
+        "rebuilt": {
+          "mean": 41.05324074074074,
+          "median": 40.0,
+          "p95": 77.0,
+          "p99": 96.40999999999985,
+          "max": 108.0,
+          "sum": 88675.0
+        },
+        "cache_misses": {
+          "mean": 0.8439814814814814,
+          "median": 0.0,
+          "p95": 4.0,
+          "p99": 6.0,
+          "max": 11.0,
+          "sum": 1823.0
+        },
+        "native_prepared": {
+          "mean": 0.8439814814814814,
+          "median": 0.0,
+          "p95": 4.0,
+          "p99": 6.0,
+          "max": 11.0,
+          "sum": 1823.0
+        },
+        "morph_updates": {
+          "mean": 42.9537037037037,
+          "median": 42.0,
+          "p95": 80.0,
+          "p99": 107.0,
+          "max": 121.0,
+          "sum": 92780.0
+        },
+        "pack_writes": {
+          "mean": 41.05324074074074,
+          "median": 40.0,
+          "p95": 77.0,
+          "p99": 96.40999999999985,
+          "max": 108.0,
+          "sum": 88675.0
+        },
+        "surface_repacks": {
+          "mean": 40.24768518518518,
+          "median": 38.0,
+          "p95": 75.04999999999973,
+          "p99": 91.40999999999985,
+          "max": 103.0,
+          "sum": 86935.0
+        },
+        "tile_recycles": {
+          "mean": 0.8439814814814814,
+          "median": 0.0,
+          "p95": 4.0,
+          "p99": 6.0,
+          "max": 11.0,
+          "sum": 1823.0
+        },
+        "buffer_recycles": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        },
+        "pool_fences": {
+          "mean": 0.8592592592592593,
+          "median": 1.0,
+          "p95": 1.0,
+          "p99": 1.0,
+          "max": 1.0,
+          "sum": 1856.0
+        },
+        "pool_fence_ticks": {
+          "mean": 160.8800925925926,
+          "median": 185.0,
+          "p95": 185.0,
+          "p99": 185.0,
+          "max": 3761.0,
+          "sum": 347501.0
+        },
+        "deferred_submits": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "p99": 1.0,
+          "max": 1.0,
+          "sum": 2160.0
+        }
+      }
+    },
+    "cfix320-30hz": {
+      "hz": 30,
+      "rows": 2280,
+      "row_integrity": {
+        "expected_total_rows": 2280,
+        "gameplay_sim_frame_contiguous": true,
+        "lap0_rows": 1080,
+        "lap1_rows": 1080,
+        "prewarm_all_static": true
+      },
+      "first_gameplay_frame": {
+        "frame_ms": 1.0967169867621527,
+        "period_ms": 1.1302659776475694,
+        "terrain_ms": 0.4457329644097222,
+        "update_ms": 0.3202311197916667,
+        "submit_ms": 0.1250881618923611,
+        "end_frame_ms": 0.6236029730902778,
+        "align_ms": 0.009877522786458334,
+        "triangles": 5248,
+        "lod": [
+          2,
+          3,
+          3,
+          3,
+          3,
+          7,
+          23
+        ],
+        "buffer_bytes": 272320,
+        "cache_misses": 0,
+        "native_prepared": 0,
+        "morph_updates": 0,
+        "pack_writes": 0
+      },
+      "prewarm_rows": 120,
+      "static_stand": {
+        "rows": 120,
+        "frame_ms": {
+          "mean": 1.240749924271195,
+          "median": 1.1011827256944444,
+          "p95": 1.116922844780816,
+          "p99": 3.149091186523443,
+          "max": 14.882754855685764
+        },
+        "period_ms": {
+          "mean": 1.2805780481409144,
+          "median": 1.1334313286675348,
+          "p95": 1.155275641547309,
+          "p99": 3.1811493598090332,
+          "max": 15.818023681640625
+        },
+        "visible_patches": {
+          "mean": 44.0,
+          "median": 44.0,
+          "p95": 44.0,
+          "p99": 44.0,
+          "max": 44.0
+        },
+        "maximum_buffer_bytes": 272320
+      },
+      "gameplay_rows": 2160,
+      "warm_rows_lap1": 1080,
+      "laps": [
+        "0",
+        "1"
+      ],
+      "trajectory": {
+        "first": {
+          "sim_frame": "978",
+          "segment": "0",
+          "lap": "0",
+          "step": "978",
+          "x": "-112.185",
+          "y": "326.476",
+          "z": "92.789",
+          "sim_ms": "32600.000"
+        },
+        "last": {
+          "sim_frame": "2159",
+          "segment": "0",
+          "lap": "1",
+          "step": "1079",
+          "x": "-299.967",
+          "y": "723.469",
+          "z": "-79.970",
+          "sim_ms": "71966.664"
+        }
+      },
+      "frame_ms_warm_lap1": {
+        "mean": 3.7349050576794784,
+        "median": 3.8026360405815973,
+        "p95": 6.432798597547741,
+        "p99": 8.410962626139327,
+        "max": 10.872568766276041
+      },
+      "period_ms_warm_lap1": {
+        "mean": 3.7798939112282586,
+        "median": 3.848936292860243,
+        "p95": 6.472166781955293,
+        "p99": 8.450244886610246,
+        "max": 10.911129421657986
+      },
+      "period_ms_gameplay_all": {
+        "mean": 3.7710937248826517,
+        "median": 3.846067640516493,
+        "p95": 6.4700602213541645,
+        "p99": 8.616325683593741,
+        "max": 12.51310560438368
+      },
+      "budgets": {
+        "30fps": {
+          "budget_ms": 33.333333333333336,
+          "warm_period_over": 0,
+          "warm_frame_over": 0,
+          "gameplay_period_over": 0
+        },
+        "60fps": {
+          "budget_ms": 16.666666666666668,
+          "warm_period_over": 0,
+          "warm_frame_over": 0,
+          "gameplay_period_over": 0
+        }
+      },
+      "visible_patches_gameplay": {
+        "mean": 62.75,
+        "median": 62.0,
+        "p95": 98.0,
+        "p99": 112.40999999999985,
+        "max": 123.0
+      },
+      "visible_patches_warm_lap1": {
+        "mean": 62.75,
+        "median": 62.0,
+        "p95": 98.0,
+        "p99": 112.21000000000004,
+        "max": 123.0
+      },
+      "maximum_visible_patches": {
+        "count": 123,
+        "row": {
+          "sim_frame": "978",
+          "segment": "0",
+          "lap": "0",
+          "step": "978",
+          "x": "-112.185",
+          "y": "326.476",
+          "z": "92.789",
+          "sim_ms": "32600.000"
+        },
+        "lod": [
+          29,
+          18,
+          20,
+          14,
+          11,
+          16,
+          15
+        ]
+      },
+      "maximum_triangles_gameplay": 14400,
+      "maximum_buffer_bytes_gameplay": 1646000,
+      "maximum_used_ram_gameplay": 22287336,
+      "counters_warm_lap1": {
+        "rebuilt": {
+          "mean": 42.17037037037037,
+          "median": 40.5,
+          "p95": 78.0,
+          "p99": 98.0,
+          "max": 108.0,
+          "sum": 45544.0
+        },
+        "cache_misses": {
+          "mean": 1.6574074074074074,
+          "median": 1.0,
+          "p95": 7.0,
+          "p99": 10.210000000000036,
+          "max": 22.0,
+          "sum": 1790.0
+        },
+        "native_prepared": {
+          "mean": 1.6574074074074074,
+          "median": 1.0,
+          "p95": 7.0,
+          "p99": 10.210000000000036,
+          "max": 22.0,
+          "sum": 1790.0
+        },
+        "morph_updates": {
+          "mean": 44.071296296296296,
+          "median": 43.0,
+          "p95": 81.0,
+          "p99": 107.0,
+          "max": 121.0,
+          "sum": 47597.0
+        },
+        "pack_writes": {
+          "mean": 42.17037037037037,
+          "median": 40.5,
+          "p95": 78.0,
+          "p99": 98.0,
+          "max": 108.0,
+          "sum": 45544.0
+        },
+        "surface_repacks": {
+          "mean": 40.58796296296296,
+          "median": 38.0,
+          "p95": 74.0,
+          "p99": 87.21000000000004,
+          "max": 98.0,
+          "sum": 43835.0
+        },
+        "tile_recycles": {
+          "mean": 1.6574074074074074,
+          "median": 1.0,
+          "p95": 7.0,
+          "p99": 10.210000000000036,
+          "max": 22.0,
+          "sum": 1790.0
+        },
+        "buffer_recycles": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        },
+        "pool_fences": {
+          "mean": 0.8601851851851852,
+          "median": 1.0,
+          "p95": 1.0,
+          "p99": 1.0,
+          "max": 1.0,
+          "sum": 929.0
+        },
+        "pool_fence_ticks": {
+          "mean": 159.13425925925927,
+          "median": 185.0,
+          "p95": 185.0,
+          "p99": 185.0,
+          "max": 185.0,
+          "sum": 171865.0
+        },
+        "deferred_submits": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "p99": 1.0,
+          "max": 1.0,
+          "sum": 1080.0
+        }
+      }
+    },
+    "cfix320-60hz": {
+      "hz": 60,
+      "rows": 4560,
+      "row_integrity": {
+        "expected_total_rows": 4560,
+        "gameplay_sim_frame_contiguous": true,
+        "lap0_rows": 2160,
+        "lap1_rows": 2160,
+        "prewarm_all_static": true
+      },
+      "first_gameplay_frame": {
+        "frame_ms": 1.1107584635416667,
+        "period_ms": 1.1443074544270833,
+        "terrain_ms": 0.4597744411892361,
+        "update_ms": 0.3342725965711806,
+        "submit_ms": 0.1250881618923611,
+        "end_frame_ms": 0.6236029730902778,
+        "align_ms": 0.009877522786458334,
+        "triangles": 5248,
+        "lod": [
+          2,
+          3,
+          3,
+          3,
+          3,
+          7,
+          23
+        ],
+        "buffer_bytes": 272320,
+        "cache_misses": 0,
+        "native_prepared": 0,
+        "morph_updates": 0,
+        "pack_writes": 0
+      },
+      "prewarm_rows": 240,
+      "static_stand": {
+        "rows": 240,
+        "frame_ms": {
+          "mean": 1.1724352801287616,
+          "median": 1.1006503634982638,
+          "p95": 1.1251576741536458,
+          "p99": 1.129903869628906,
+          "max": 14.822113037109375
+        },
+        "period_ms": {
+          "mean": 1.208414077758789,
+          "median": 1.1325242784288194,
+          "p95": 1.1573321872287328,
+          "p99": 1.1617715793185763,
+          "max": 15.75576443142361
+        },
+        "visible_patches": {
+          "mean": 44.0,
+          "median": 44.0,
+          "p95": 44.0,
+          "p99": 44.0,
+          "max": 44.0
+        },
+        "maximum_buffer_bytes": 272320
+      },
+      "gameplay_rows": 4320,
+      "warm_rows_lap1": 2160,
+      "laps": [
+        "0",
+        "1"
+      ],
+      "trajectory": {
+        "first": {
+          "sim_frame": "1956",
+          "segment": "0",
+          "lap": "0",
+          "step": "1956",
+          "x": "-112.185",
+          "y": "326.476",
+          "z": "92.789",
+          "sim_ms": "32600.000"
+        },
+        "last": {
+          "sim_frame": "4319",
+          "segment": "0",
+          "lap": "1",
+          "step": "2159",
+          "x": "-299.992",
+          "y": "723.449",
+          "z": "-79.992",
+          "sim_ms": "71983.336"
+        }
+      },
+      "frame_ms_warm_lap1": {
+        "mean": 3.531569580580472,
+        "median": 3.5319383409288196,
+        "p95": 6.041464402940537,
+        "p99": 7.70388488769531,
+        "max": 9.25094943576389
+      },
+      "period_ms_warm_lap1": {
+        "mean": 3.574582970387651,
+        "median": 3.5756157769097223,
+        "p95": 6.081260342068142,
+        "p99": 7.743999938964841,
+        "max": 9.289615207248264
+      },
+      "period_ms_gameplay_all": {
+        "mean": 3.5673645184363845,
+        "median": 3.5653889973958335,
+        "p95": 6.05826382107205,
+        "p99": 7.794187486436644,
+        "max": 10.103719075520834
+      },
+      "budgets": {
+        "30fps": {
+          "budget_ms": 33.333333333333336,
+          "warm_period_over": 0,
+          "warm_frame_over": 0,
+          "gameplay_period_over": 0
+        },
+        "60fps": {
+          "budget_ms": 16.666666666666668,
+          "warm_period_over": 0,
+          "warm_frame_over": 0,
+          "gameplay_period_over": 0
+        }
+      },
+      "visible_patches_gameplay": {
+        "mean": 62.77546296296296,
+        "median": 62.0,
+        "p95": 98.0,
+        "p99": 112.8100000000004,
+        "max": 123.0
+      },
+      "visible_patches_warm_lap1": {
+        "mean": 62.77546296296296,
+        "median": 62.0,
+        "p95": 98.0,
+        "p99": 112.40999999999985,
+        "max": 123.0
+      },
+      "maximum_visible_patches": {
+        "count": 123,
+        "row": {
+          "sim_frame": "1956",
+          "segment": "0",
+          "lap": "0",
+          "step": "1956",
+          "x": "-112.185",
+          "y": "326.476",
+          "z": "92.789",
+          "sim_ms": "32600.000"
+        },
+        "lod": [
+          29,
+          18,
+          20,
+          14,
+          11,
+          16,
+          15
+        ]
+      },
+      "maximum_triangles_gameplay": 14400,
+      "maximum_buffer_bytes_gameplay": 1325680,
+      "maximum_used_ram_gameplay": 21742824,
+      "counters_warm_lap1": {
+        "rebuilt": {
+          "mean": 41.05324074074074,
+          "median": 40.0,
+          "p95": 77.0,
+          "p99": 96.40999999999985,
+          "max": 108.0,
+          "sum": 88675.0
+        },
+        "cache_misses": {
+          "mean": 0.8439814814814814,
+          "median": 0.0,
+          "p95": 4.0,
+          "p99": 6.0,
+          "max": 11.0,
+          "sum": 1823.0
+        },
+        "native_prepared": {
+          "mean": 0.8439814814814814,
+          "median": 0.0,
+          "p95": 4.0,
+          "p99": 6.0,
+          "max": 11.0,
+          "sum": 1823.0
+        },
+        "morph_updates": {
+          "mean": 42.9537037037037,
+          "median": 42.0,
+          "p95": 80.0,
+          "p99": 107.0,
+          "max": 121.0,
+          "sum": 92780.0
+        },
+        "pack_writes": {
+          "mean": 41.05324074074074,
+          "median": 40.0,
+          "p95": 77.0,
+          "p99": 96.40999999999985,
+          "max": 108.0,
+          "sum": 88675.0
+        },
+        "surface_repacks": {
+          "mean": 40.24768518518518,
+          "median": 38.0,
+          "p95": 75.04999999999973,
+          "p99": 91.40999999999985,
+          "max": 103.0,
+          "sum": 86935.0
+        },
+        "tile_recycles": {
+          "mean": 0.8439814814814814,
+          "median": 0.0,
+          "p95": 4.0,
+          "p99": 6.0,
+          "max": 11.0,
+          "sum": 1823.0
+        },
+        "buffer_recycles": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "max": 0.0,
+          "sum": 0.0
+        },
+        "pool_fences": {
+          "mean": 0.8592592592592593,
+          "median": 1.0,
+          "p95": 1.0,
+          "p99": 1.0,
+          "max": 1.0,
+          "sum": 1856.0
+        },
+        "pool_fence_ticks": {
+          "mean": 160.7476851851852,
+          "median": 185.0,
+          "p95": 185.0,
+          "p99": 185.0,
+          "max": 3475.0,
+          "sum": 347215.0
+        },
+        "deferred_submits": {
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "p99": 1.0,
+          "max": 1.0,
+          "sum": 2160.0
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "128-vs-256-30hz": {
+      "same_row_count": true,
+      "rows": 2280,
+      "same_pose_and_route_fields": true,
+      "pose_mismatch_indices_first10": [],
+      "same_lod_counts": true,
+      "lod_mismatch_indices_first10": [],
+      "same_geometry_each_frame": true,
+      "geometry_fields": [
+        "triangles",
+        "signature",
+        "far_submitted_xz_m",
+        "geometry_bytes",
+        "field_bytes",
+        "strip_vertices",
+        "lod0",
+        "lod1",
+        "lod2",
+        "lod3",
+        "lod4",
+        "lod5",
+        "lod6"
+      ],
+      "geometry_mismatch_indices_first10": [],
+      "same_route_sha256": "96fee383a6f78a022d2842f4c91cd49a493d857f8a0d1e4ccce48542ef8acf7e"
+    },
+    "128-vs-320-30hz": {
+      "same_row_count": true,
+      "rows": 2280,
+      "same_pose_and_route_fields": true,
+      "pose_mismatch_indices_first10": [],
+      "same_lod_counts": true,
+      "lod_mismatch_indices_first10": [],
+      "same_geometry_each_frame": true,
+      "geometry_fields": [
+        "triangles",
+        "signature",
+        "far_submitted_xz_m",
+        "geometry_bytes",
+        "field_bytes",
+        "strip_vertices",
+        "lod0",
+        "lod1",
+        "lod2",
+        "lod3",
+        "lod4",
+        "lod5",
+        "lod6"
+      ],
+      "geometry_mismatch_indices_first10": [],
+      "same_route_sha256": "96fee383a6f78a022d2842f4c91cd49a493d857f8a0d1e4ccce48542ef8acf7e"
+    },
+    "geometry-30hz": {
+      "arms": [
+        "128",
+        "256",
+        "320"
+      ],
+      "geometry_fields": [
+        "phase",
+        "sim_frame",
+        "segment",
+        "lap",
+        "step",
+        "triangles",
+        "signature",
+        "far_submitted_xz_m",
+        "geometry_bytes",
+        "field_bytes",
+        "strip_vertices",
+        "lod0",
+        "lod1",
+        "lod2",
+        "lod3",
+        "lod4",
+        "lod5",
+        "lod6"
+      ],
+      "same_geometry_all_frames": true,
+      "mismatch_samples": []
+    },
+    "bank320-vs-cfix320-30hz": {
+      "same_row_count": true,
+      "rows": 2280,
+      "same_pose_and_route_fields": true,
+      "pose_mismatch_indices_first10": [],
+      "same_lod_counts": true,
+      "lod_mismatch_indices_first10": [],
+      "same_geometry_each_frame": true,
+      "geometry_fields": [
+        "triangles",
+        "signature",
+        "far_submitted_xz_m",
+        "geometry_bytes",
+        "field_bytes",
+        "strip_vertices",
+        "lod0",
+        "lod1",
+        "lod2",
+        "lod3",
+        "lod4",
+        "lod5",
+        "lod6"
+      ],
+      "geometry_mismatch_indices_first10": [],
+      "same_route_sha256": "96fee383a6f78a022d2842f4c91cd49a493d857f8a0d1e4ccce48542ef8acf7e"
+    },
+    "128-vs-256-60hz": {
+      "same_row_count": true,
+      "rows": 4560,
+      "same_pose_and_route_fields": true,
+      "pose_mismatch_indices_first10": [],
+      "same_lod_counts": true,
+      "lod_mismatch_indices_first10": [],
+      "same_geometry_each_frame": true,
+      "geometry_fields": [
+        "triangles",
+        "signature",
+        "far_submitted_xz_m",
+        "geometry_bytes",
+        "field_bytes",
+        "strip_vertices",
+        "lod0",
+        "lod1",
+        "lod2",
+        "lod3",
+        "lod4",
+        "lod5",
+        "lod6"
+      ],
+      "geometry_mismatch_indices_first10": [],
+      "same_route_sha256": "6e5aa0d29f5a96592dd44e2fcf1ecf51d0b8c52e8e5420e62cacdfe25bf00470"
+    },
+    "128-vs-320-60hz": {
+      "same_row_count": true,
+      "rows": 4560,
+      "same_pose_and_route_fields": true,
+      "pose_mismatch_indices_first10": [],
+      "same_lod_counts": true,
+      "lod_mismatch_indices_first10": [],
+      "same_geometry_each_frame": true,
+      "geometry_fields": [
+        "triangles",
+        "signature",
+        "far_submitted_xz_m",
+        "geometry_bytes",
+        "field_bytes",
+        "strip_vertices",
+        "lod0",
+        "lod1",
+        "lod2",
+        "lod3",
+        "lod4",
+        "lod5",
+        "lod6"
+      ],
+      "geometry_mismatch_indices_first10": [],
+      "same_route_sha256": "6e5aa0d29f5a96592dd44e2fcf1ecf51d0b8c52e8e5420e62cacdfe25bf00470"
+    },
+    "geometry-60hz": {
+      "arms": [
+        "128",
+        "256",
+        "320"
+      ],
+      "geometry_fields": [
+        "phase",
+        "sim_frame",
+        "segment",
+        "lap",
+        "step",
+        "triangles",
+        "signature",
+        "far_submitted_xz_m",
+        "geometry_bytes",
+        "field_bytes",
+        "strip_vertices",
+        "lod0",
+        "lod1",
+        "lod2",
+        "lod3",
+        "lod4",
+        "lod5",
+        "lod6"
+      ],
+      "same_geometry_all_frames": true,
+      "mismatch_samples": []
+    },
+    "bank320-vs-cfix320-60hz": {
+      "same_row_count": true,
+      "rows": 4560,
+      "same_pose_and_route_fields": true,
+      "pose_mismatch_indices_first10": [],
+      "same_lod_counts": true,
+      "lod_mismatch_indices_first10": [],
+      "same_geometry_each_frame": true,
+      "geometry_fields": [
+        "triangles",
+        "signature",
+        "far_submitted_xz_m",
+        "geometry_bytes",
+        "field_bytes",
+        "strip_vertices",
+        "lod0",
+        "lod1",
+        "lod2",
+        "lod3",
+        "lod4",
+        "lod5",
+        "lod6"
+      ],
+      "geometry_mismatch_indices_first10": [],
+      "same_route_sha256": "6e5aa0d29f5a96592dd44e2fcf1ecf51d0b8c52e8e5420e62cacdfe25bf00470"
+    },
+    "cross_rate_128": {
+      "30hz_gameplay_rows": 2160,
+      "60hz_even_sample_rows": 2160,
+      "same_pose_at_matching_simulation_times": true,
+      "mismatch_indices_first10": []
+    },
+    "cross_rate_256": {
+      "30hz_gameplay_rows": 2160,
+      "60hz_even_sample_rows": 2160,
+      "same_pose_at_matching_simulation_times": true,
+      "mismatch_indices_first10": []
+    },
+    "cross_rate_320": {
+      "30hz_gameplay_rows": 2160,
+      "60hz_even_sample_rows": 2160,
+      "same_pose_at_matching_simulation_times": true,
+      "mismatch_indices_first10": []
+    },
+    "cross_rate_cfix320": {
+      "30hz_gameplay_rows": 2160,
+      "60hz_even_sample_rows": 2160,
+      "same_pose_at_matching_simulation_times": true,
+      "mismatch_indices_first10": []
+    }
+  }
+}

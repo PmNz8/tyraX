@@ -1,0 +1,30 @@
+{
+  "game": "flight",
+  "reuse": false,
+  "mixed": true,
+  "engine": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\engine-final",
+  "libtyra_sha256": "d41587884eca97b3b5fbc628adfc6afd2b45d52476187ffda5474ba22f4f79c1",
+  "elf_sha256": "79885656b044847f654007d07987414e75fdf47b7864da382b86caddbad6d3e5",
+  "image": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\mixed-current-20261202\\controls\\current\\flight-mixed.png",
+  "image_sha256": "eae5dd1984c8b4345c3a903bcb485d15ea54cd25b0c19bfb214dfd569c39f185",
+  "log": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\mixed-current-20261202\\controls\\current\\flight-mixed.log",
+  "pcsx2_log": "F:\\CD\\PS2_TEST\\.tyrax-tools\\reg-routes\\mixed-current-20261202\\controls\\current\\flight-mixed.pcsx2.log",
+  "flight_source": {
+    "root": "F:\\CD\\PS2_TEST\\.tyrax-tools\\worktrees\\pr4\\examples\\heightfield-flight",
+    "files": {
+      "src/height_flight.cpp": "d081e1f9c19905e184523723fb0c90c9903360597cac0c3e97496f58c361b7bc",
+      "src/height_flight_vu.cpp": "0b2faee693259240a4b4582677f221d8c79d21f44c103f46e24bff3d7beabad7",
+      "inc/height_flight.hpp": "dc58a099a3d3ac1d588e941abe24bccb228d043b0c6d7cd1cc2ab5e52b9973ff",
+      "inc/height_flight_vu.hpp": "1b1bb326993b7bededf5ffbbda0551bb65a1a4b8c6f7a523f899d67cfc9f922d",
+      "inc/height_morph.hpp": "85c14643d904afcb11a3d6341cf7db3ac6093e5b2b4fcde78c378b7000e977e8",
+      "res/heightflight/field.bin": "ae33894c5c5fb7a3a1e77aeb3855fb1af6edebc841a71444735a7ec105808b25",
+      "res/heightflight/bounds.bin": "b338db3076520a49b88d70d462dba2065fba87efbf1ca2010b0e674b976c4cea"
+    }
+  },
+  "diagnostic_lines": [
+    "LOG: MIXED_OBJECT index=1 type=box pos=-24,217.1,-14 before terrain",
+    "LOG: FLIGHT_LOD RANGE 1.00X  LODS 7/7 tris=11008 drawn=16,12,14,13,12,13,13",
+    "LOG: FLIGHT_POOL cache_miss=121 native=121 morph=77 pack=93 repack=0 tile_recycle=0 buffer_recycle=0 fence=0 fence_ticks=0 deferred_submit=1",
+    "LOG: Frame capture: 448x448 psm 0 at frame 89, waited 0 ms, readback 38 ms, written to frame.tga"
+  ]
+}

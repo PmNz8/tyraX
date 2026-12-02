@@ -231,8 +231,8 @@ class StaPipBag {
    * the full field-by-field facts, always correct. */
   u8 revisionClass = 0;
 
-  /** Set before the first draw. Mutable terrain strips can skip whole-bag
-   * VIF capture and replay while still sharing the package caches. */
+  /** Set before submission. Deferred command construction reads this hint;
+   * stream versions and pending-reader fences still govern data lifetime. */
   bool cacheWholeBody = true;
 
   /** Modified by TyraX: renderer-owned. The frame recorder's list

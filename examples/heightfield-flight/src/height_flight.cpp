@@ -192,6 +192,8 @@ struct Runtime {
   }
   Vec4 previousEye;
   bool selectionChanged=true;
+  static constexpr unsigned ReplayDelay = 8;
+  unsigned unchangedDraws=0;
   std::unordered_map<u32,std::unique_ptr<Geometry>> cache;
   Geometry* oldest=nullptr;
   Geometry* newest=nullptr;
@@ -454,7 +456,6 @@ void Runtime::pack(Geometry& tile,int l,int ix,int iz,u8 mask,bool fresh,
     auto& bag=tile.bag;bag.info=&info;bag.color=&tile.color;bag.vertices=bank.xyz.data();
     bag.count=strip.count;bag.packageSize=75;bag.stripped=true;
     bag.contentVersion=&tile.version;bag.immutableStreams=false;
-    bag.cacheWholeBody=false;
   }
   for (int i=0;i<strip.count;++i) {
     const auto& src=gridData[strip.ids[i]];
@@ -515,6 +516,7 @@ void Runtime::renderTree(int l,int ix,int iz,Geometry* parent,const Vec4& eye,co
   renderChildren(&tile);
   if (mask!=AllQuadrants) {
     pack(tile,l,ix,iz,mask,fresh,pipe,info);
+    tile.bag.cacheWholeBody=unchangedDraws==ReplayDelay;
     tile.pinnedBatch=batchId;draws.push_back(&tile);++last.drawn[l];
     last.triangles+=2*(Cells*Cells-QuadrantCells*QuadrantCells*__builtin_popcount(static_cast<unsigned>(mask)));
   }
@@ -577,10 +579,15 @@ void draw(StaticPipeline& pipe,StaPipInfoBag& info,const Vec4& eye,const Plane* 
   // The GS must interpolate the same vertex colors as the parent triangle.
   s.terrainInfo=info;
   s.terrainInfo.shadingType=TyraShadingGouraud;
+  const bool reusedStreams=s.last.packWrites==0;
   auto& m=s.last;m={};m.assetBytes=s.f.bytes;
   ++s.frame;s.draws.clear();
   s.selectionChanged=s.lodChanged || eye.x!=s.previousEye.x || eye.y!=s.previousEye.y || eye.z!=s.previousEye.z;
   const int rootsPerAxis=s.enabledLevels?grid(RootLevel):0;
+  // Replaying a complete VIF packet pays off when the same strips survive.
+  // Motion or a recent stream rewrite keeps the existing package-only path.
+  s.unchangedDraws=(!s.selectionChanged && reusedStreams)
+      ? std::min(s.unchangedDraws+1U,Runtime::ReplayDelay) : 0U;
   if (s.selectionChanged) {
     s.selected.fill(0);
     for (int z=0;z<rootsPerAxis;++z) for (int x=0;x<rootsPerAxis;++x)

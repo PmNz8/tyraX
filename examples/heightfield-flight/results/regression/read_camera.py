@@ -34,7 +34,11 @@ TARGET=(0x40de377d,0x4374a1a6,0xc3a3bc97)
 
 def verify_pose(sock, sym):
     """Find the generated TerrainGame on the EE stack and match six float words."""
-    vtable=next(value for name,value in sym.items() if name.startswith("vtable for "))
+    vtables=[value for name,value in sym.items()
+             if name.startswith("vtable for ") and name.endswith("::TerrainGame")]
+    if len(vtables)!=1:
+        raise ValueError("Expected one generated TerrainGame vtable in the supplied symbols")
+    vtable=vtables[0]
     for base in range(0x1ff0000,0x2000000,0x1000):
         for i,value in enumerate(words(sock,range(base,base+0x1000,4))):
             if value!=vtable+8:
@@ -101,16 +105,27 @@ if __name__=="__main__":
         parts=line.split(maxsplit=2)
         if len(parts)==3:
             sym[parts[2]]=int(parts[0],16)
-    with socket.create_connection(("127.0.0.1",args.port),timeout=10) as sock:
-        deadline=time.monotonic()+300
+    deadline=time.monotonic()+300
+    while True:
+        try:
+            sock=socket.create_connection(("127.0.0.1",args.port),timeout=10)
+            break
+        except ConnectionRefusedError:
+            if time.monotonic()>=deadline:
+                raise TimeoutError("PCSX2 PINE did not start listening")
+            time.sleep(.2)
+    with sock:
         while time.monotonic()<deadline:
-            scene,stamp=words(sock,[sym["heightflight::(anonymous namespace)::scene"],sym["g_frameStamp"]])
-            if 0x100000<scene<0x1f00000 and stamp>3:
-                break
+            try:
+                scene,stamp=words(sock,[sym["heightflight::(anonymous namespace)::scene"],sym["g_frameStamp"]])
+                if 0x100000<scene<0x1f00000 and stamp>3:
+                    verify_pose(sock,sym)
+                    break
+            except ValueError:
+                pass  # The PINE server can start before EE memory and the camera are ready.
             time.sleep(.2)
         else:
-            raise TimeoutError("The camera scene did not start")
-        verify_pose(sock,sym)
+            raise TimeoutError("The expected live camera was not found")
         if "cameraRowsReady" in sym:
             while words(sock,[sym["cameraRowsReady"]])!=(64,):
                 if time.monotonic()>deadline:

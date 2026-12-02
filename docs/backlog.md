@@ -17,7 +17,7 @@ relevant guide or developer skill.
   and separate preparation/repack/recycling counters. See
   [heightfield-flight](../examples/heightfield-flight/README.md). The
   follow-up measured the complete VIF bodies owned by these mutable strips.
-  The playable example now skips that cache for its heightfield bags.
+  The playable example uses package caching during movement and allows whole-packet replay after eight stable draws. The [regression report](../examples/heightfield-flight/results/regression/README.md) records the CPU and RAM trade-off.
 
 ## devlink: what is left (2026-11-08)
 
