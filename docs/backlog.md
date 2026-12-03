@@ -6,6 +6,11 @@ relevant guide or developer skill.
 
 ## Recent completion
 
+- The [streaming-flight benchmark](../examples/streaming-flight) records the
+  4096 m glider configuration and its two cold-boot measurements per route.
+  Future terrain experiments can start from the same world, camera path and
+  packet layout.
+
 - **Immediate presentation and VU1 completion.** Fixed the race between the
   final PATH1 primitive and the PATH3 draw-target switch. The runnable
   [heightfield coverage test](../examples/heightfield-flight/results/post-benchmark.md)

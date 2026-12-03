@@ -1,0 +1,61 @@
+{
+  "purpose": "historical benchmark input for the streaming-flight reference and combined arms",
+  "source_commit": "f5d22996",
+  "reference_source": {
+    "planner_aabb_commit": "c306cec81c83",
+    "horizon_patch": "baseline-h4096.patch",
+    "packet_vertices": 75,
+    "packer": "scalar EE loop"
+  },
+  "combined_source": {
+    "planner_aabb_commit": "c306cec81c83",
+    "horizon_patch": "baseline-h4096.patch",
+    "packer_patch": "fast.patch",
+    "packet_patch": "fast-to-99.patch",
+    "packet_vertices": 99,
+    "packer": "VU0 gather loop"
+  },
+  "world": {
+    "name": "Hesiod",
+    "world_metres": [8192, 8192],
+    "terrain_horizon_vertices": 129,
+    "assets": {
+      "location": "external final-assets pack",
+      "required_files": ["pages.bin", "root.bin", "route.bin"],
+      "historical_note": "The measured discs used the Hesiod final-assets pack; it is not stored in this evidence directory."
+    }
+  },
+  "recorder": {
+    "mode": 1,
+    "rate_hz": 60,
+    "seconds": 96,
+    "runs_per_arm": 2,
+    "reserve_bytes": 8388608,
+    "outer_m": 1024,
+    "horizon_m": 4096,
+    "delay": 0,
+    "fail": 0,
+    "route_start": 0,
+    "route_scale": 1,
+    "no_prefetch": false,
+    "reproduction_pine_port": 28968,
+    "route_definition": "../../authoring/route.json"
+  },
+  "emulator": {
+    "version": "PCSX2 2.8.2",
+    "renderer": "Vulkan",
+    "host_gpu": "Intel UHD 730",
+    "ee_clock": "stock",
+    "cycle_skip": 0,
+    "mtvu": false,
+    "instant_vu1": false,
+    "fast_cdvd": false,
+    "vsync": false
+  },
+  "historical_disc": {
+    "reference_iso_sha256": "178c4dc40182d41970a0061311ee4572c1349bba03f9631f5849625d81a638ca",
+    "combined_iso_sha256": "3fd21623abfdac468be94af0857d6d150548cddd3233fd2e243936a0cf06b575",
+    "iso_bytes": 943718400,
+    "boot_file": "TYRA_553.75"
+  }
+}

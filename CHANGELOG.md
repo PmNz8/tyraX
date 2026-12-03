@@ -8,6 +8,10 @@ history.
 A heading names the version only: the release workflow publishes the section
 under it as that release's notes, and the release's own page carries the date.
 
+## 2.18.0
+
+- Added the [streaming-flight benchmark](examples/streaming-flight). Its glider flies over an 8 km heightfield using optical streaming, local height bounds for frustum culling, 99-vertex packets and VU0 geometry packing. The example includes the measured route and reference timings.
+
 ## 2.16.4
 
 - The flight example can retain up to 320 visible terrain strips. Wide views that exceeded the old 128-bank pool keep their original detail without rebuilding their draw data every frame. A stationary camera can reuse complete terrain packets after eight stable draws.

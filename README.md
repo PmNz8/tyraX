@@ -558,6 +558,7 @@ wait for their polish pass.
 | [script-cookbook](examples/script-cookbook) | Everything about C++ scripts as a walkable level: easing, raycasts, physics, spawning, input, sound, saves, HUD, World Facts, events to and from graphs, callbacks, and script extensions (the **Essentials** library, and **Checkpoints**, written in the project as a how-to) - one station per topic, each configured through public fields, with [the cookbook](docs/script-cookbook.md) beside it |
 | [layer-streaming](examples/layer-streaming) | Two buildings, one corridor — and the building behind you quietly stops existing, GTA3-style; its ambience and a corridor sound bank stream with it |
 | [heightfield-flight](examples/heightfield-flight) | Fly over a 2 km heightfield with FP32/VU0 geomorphing, a clear horizon and seven adjustable LOD bands |
+| [streaming-flight](examples/streaming-flight) | Rebuild and replay the terrain benchmark on an 8 km DVD-streamed world with a 4096 m horizon, tight frustum bounds and 99-vertex terrain packets |
 | [large-terrain](examples/large-terrain) | A 2048×2048 world that could never fit in 32 MB of RAM. It doesn't have to |
 | [deep-forest](examples/deep-forest) | A 2048×2048 daylight map with 7,000 instanced broadleaf trees and Blender rocks, cheap far models and a reproducible physical-PS2 density/LOD sweep |
 | [night-walk](examples/night-walk) | A dark backlot and a torch that projects, lands on real walls, and carves shadows — every flashlight feature in one yard |

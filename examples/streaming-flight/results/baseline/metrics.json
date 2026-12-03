@@ -1,0 +1,103 @@
+{
+  "source": {
+    "measurements": "archival packet-packing measurement; summarized here and not required for reproduction",
+    "source_commit": "f5d22996",
+    "intervals_per_run": 5760,
+    "ticks_per_ms": 294912,
+    "deadline_ms": 16.6666667
+  },
+  "mixed": {
+    "reference-1": {
+      "trace": "baseline-mixed",
+      "mean_work_ms": 16.27647,
+      "p99_work_ms": 35.2509,
+      "max_work_ms": 51.3177,
+      "deadline_misses": 2888,
+      "mean_pack_ms": 0.49182,
+      "mean_present_ms": 3.19024,
+      "mean_patches": 80.98906,
+      "mean_triangles": 9560.15556,
+      "net_ee_peak_mib": 14.625
+    },
+    "reference-2": {
+      "trace": "baseline-r2-mixed",
+      "mean_work_ms": 16.32909,
+      "p99_work_ms": 35.3214,
+      "max_work_ms": 50.7289,
+      "deadline_misses": 2881,
+      "mean_pack_ms": 0.49056,
+      "mean_present_ms": 3.21032,
+      "mean_patches": 80.99566,
+      "mean_triangles": 9560.85556,
+      "net_ee_peak_mib": 14.6953
+    },
+    "combined-1": {
+      "trace": "combined-mixed",
+      "mean_work_ms": 15.62795,
+      "p99_work_ms": 34.5334,
+      "max_work_ms": 47.5741,
+      "deadline_misses": 2761,
+      "mean_pack_ms": 0.27332,
+      "mean_present_ms": 2.72346,
+      "mean_patches": 80.99219,
+      "mean_triangles": 9560.50556,
+      "net_ee_peak_mib": 14.625
+    },
+    "combined-2": {
+      "trace": "combined-r2-mixed",
+      "mean_work_ms": 15.58386,
+      "p99_work_ms": 34.2251,
+      "max_work_ms": 50.3364,
+      "deadline_misses": 2751,
+      "mean_pack_ms": 0.27221,
+      "mean_present_ms": 2.71122,
+      "mean_patches": 80.97934,
+      "mean_triangles": 9559.17222,
+      "net_ee_peak_mib": 14.6523
+    }
+  },
+  "high": {
+    "reference-first-160ms": {
+      "trace": "baseline-high-h4096",
+      "window": "fast-first",
+      "mean_work_ms": 7.55804,
+      "p99_work_ms": 10.6232,
+      "max_work_ms": 11.5623,
+      "deadline_misses": 0
+    },
+    "combined-first-160ms": {
+      "trace": "combined-high",
+      "window": "fast-first",
+      "mean_work_ms": 7.24806,
+      "p99_work_ms": 10.2673,
+      "max_work_ms": 11.2941,
+      "deadline_misses": 0
+    },
+    "reference-stationary-hillside": {
+      "trace": "baseline-high-h4096",
+      "window": "hill-idle",
+      "mean_work_ms": 5.1938,
+      "p99_work_ms": 5.4757,
+      "max_work_ms": 6.0389,
+      "deadline_misses": 0
+    },
+    "combined-stationary-hillside": {
+      "trace": "combined-high",
+      "window": "hill-idle",
+      "mean_work_ms": 4.88048,
+      "p99_work_ms": 5.1609,
+      "max_work_ms": 5.7386,
+      "deadline_misses": 0
+    }
+  },
+  "images": {
+    "pixels_compared_per_view": 2082644,
+    "hud_masked": true,
+    "reference_high": "reference-high.webp",
+    "reference_low": "reference-low.webp",
+    "combined_high": "combined-high.webp",
+    "combined_low": "combined-low.webp",
+    "different_pixels": 0,
+    "max_channel_delta": 0
+  }
+}
