@@ -308,6 +308,8 @@ class StaPipCore {
   u32 getRetainedCommandBytes() const {
     return qbufferRenderer.getRetainedBytes();
   }
+  /** Current VIF cache payload, separate from retained commands. */
+  u32 getBakedPacketBytes() const { return qbufferRenderer.getBakedBytes(); }
 
   void allocateOnUse() { qbufferRenderer.allocateOnUse(); }
   void deallocateOnUse() { qbufferRenderer.deallocateOnUse(); }

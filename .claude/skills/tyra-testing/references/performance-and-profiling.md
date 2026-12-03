@@ -2,6 +2,8 @@
 
 Read when: you quote a frame time / FPS, measure a performance change in PCSX2 or on a console, use the frame profiler / FRAMETIME / render-cost / hardware timeline, or build an instrumented fixture.
 
+The [streaming-flight benchmark](../../../../examples/streaming-flight/README.md) includes the optical world, scripted cameras and a PINE frame recorder. Use the same horizon, reservation, recorder mode and guest sample count when comparing terrain renderers.
+
 ## Instruments
 
 - **PCSX2 FPS overlay**, software renderer, 3+ samples. Full PAL = 50 FPS (generated showcase scenes hold it).

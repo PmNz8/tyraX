@@ -1,0 +1,87 @@
+{
+  "config": {
+    "shape": [
+      512,
+      512
+    ],
+      "tiling": [
+      32,
+      32
+    ],
+    "overlap": 0.25
+  },
+  "graphs": [
+    {
+      "id": "graph",
+      "origin": [
+        0,
+        0
+      ],
+      "size": [
+        8192,
+        8192
+      ],
+      "nodes": [
+        {
+          "id": "relief",
+          "type": "CoherentNoise",
+          "params": {
+            "kw": [
+              4.1,
+              3.0
+            ],
+            "seed": 812341,
+            "octaves": 7,
+            "persistence": 0.58
+          }
+        },
+        {
+          "id": "thermal",
+          "type": "Thermal",
+          "params": {
+            "talus_global": 1.3,
+            "duration": 0.22
+          }
+        },
+        {
+          "id": "hydraulic",
+          "type": "HydraulicParticle",
+          "params": {
+            "seed": 812342,
+            "particle_density": 0.11,
+            "c_erosion": 0.08
+          }
+        }
+      ],
+      "links": [
+        [
+          "relief.output",
+          "thermal.input"
+        ],
+        [
+          "thermal.output",
+          "hydraulic.input"
+        ]
+      ]
+    }
+  ],
+  "export": {
+    "path": "bakes/v2/final-16384/terrain.png",
+    "ids": [
+      [
+        "graph",
+        "hydraulic",
+        "output"
+      ]
+    ],
+    "shape": [
+      16384,
+      16384
+    ],
+    "tiling": [
+      32,
+      32
+    ],
+    "overlap": 0.25
+  }
+}

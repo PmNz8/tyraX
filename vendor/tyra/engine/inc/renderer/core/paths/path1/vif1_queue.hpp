@@ -173,6 +173,9 @@ class Vif1Queue {
 
   // Experimental arena accounting after the normal end-of-frame DMA drain.
   static void arenaFrameEnd();
+  // Keep the arena counters active while a disc build collects its own
+  // telemetry without synchronous console output. Enabled by default.
+  static void setArenaReportEnabled(bool enabled);
   // Engine-owned immutable baked streams only. Unregister fences all readers
   // before the owner can poison, replace or release the storage.
   static bool registerImmutableSpan(const void* base, u32 qwords);

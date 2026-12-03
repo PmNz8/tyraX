@@ -1,0 +1,141 @@
+{
+  "format": "tyrax.streaming-heightmap",
+  "version": 1,
+  "world": {
+    "size_m": [8192.0, 8192.0],
+    "origin_m": [-4096.0, -4096.0],
+    "axes": {
+      "east": "+X",
+      "up": "+Y",
+      "south": "+Z",
+      "north": "-Z"
+    },
+    "vertical_reference": "local",
+    "height_m": {
+      "min": 120.0,
+      "max": 960.0,
+      "metres_per_count": 0.012817578393224995,
+      "formula": "Y = 120.0 + uint16 * (840.0 / 65535.0)"
+    }
+  },
+  "raster": {
+    "file": "bakes/v2/final-16384/terrain.png",
+    "width": 16384,
+    "height": 16384,
+    "cells": [16384, 16384],
+    "cell_size_m": [0.5, 0.5],
+    "type": "uint16",
+    "encoding": "PNG grayscale 16-bit; decode to host-endian uint16",
+    "registration": "pixel area",
+    "origin": "north-west",
+    "row_axis": "south (+row is +Z)",
+    "edge_rule": "vertex queries clamp the final endpoint to the last raster cell"
+  },
+  "vertex_grid": {
+    "size": [16385, 16385],
+    "coordinate_rule": "x=-4096+i*0.5; z=-4096+j*0.5; i/j are clamped to 0..16384 and sample 16384 aliases raster index 16383",
+    "shared_edges": "all pages use the same source count; no per-page rescale"
+  },
+  "pages": {
+    "cells": [64, 64],
+    "samples_with_halo": [67, 67],
+    "halo": 1,
+    "grid": [256, 256],
+    "byte_order": "little-endian uint16 after decode",
+    "compression": "selected by the runtime page packer; not applied by Hesiod bake",
+    "boundary_rule": "duplicate/clamp the outermost source sample; preserve identical decoded halo values"
+  },
+  "source": {
+    "graph": "source/terrain-source-v2.hsd",
+    "spec": "source/terrain-source-v2.spec.json",
+    "graph_sha256": "06127E92222E38D29B0EECEDF2528AAFC47A1F833AB85D685CDE2D3D5EB29958",
+    "spec_sha256": "0C59B96E7BD6544216EFF01D70CDB2B1EB98CF7732F761F97D36D4BC61C27BD6",
+    "nodes": ["CoherentNoise", "Thermal", "HydraulicParticle"],
+    "seeds": {
+      "coherent_noise": 812341,
+      "hydraulic_particle": 812342
+    },
+    "world_graph_size_m": [8192.0, 8192.0],
+    "notes": "The v2 graph is a staged revision of the existing heightfield-flight authoring graph; the benchmark source is never overwritten."
+  },
+  "flight_route": {
+    "file": "../route.json",
+    "coordinate_system": "X east, Y up, Z south; route AGL is relative to the sampled heightfield",
+    "vertical_datum": {
+      "offset_m": 120.0,
+      "scale_m_per_count": 0.012817578393224995
+    }
+  },
+  "canonical_inputs": {
+    "final_png": "tyrax-projects/streaming-flight-source/terrain.png",
+    "final_png_staged_copy": ".tyrax-tools/streaming/map/bakes/v2/final-16384/terrain.png",
+    "final_png_sha256": "B00A60A9C00421B2BFBB53B06DF23FEC9C0FC54E5CC79E26D72098BB3217C43F",
+    "final_png_timestamp_utc": "2026-12-03T00:30:14Z",
+    "final_raw": ".tyrax-tools/streaming/map/bakes/v2/final-16384/terrain.u16.raw",
+    "final_raw_sha256": "8DFB999B34E03D63289699FF7FB45C21118C845AC07B4E7680135912C721F8B0",
+    "runtime_route_bin": ".tyrax-tools/streaming/final-assets/route.bin",
+    "runtime_route_json": ".tyrax-tools/streaming/final-assets/route.json",
+    "route_length_m": 6560.6,
+    "official_hesiod_archive": ".tyrax-tools/streaming/hesiod_v0.6.0.zip",
+    "official_hesiod_root": ".tyrax-tools/streaming/hesiod_v0.6.0/hesiod_v0.6.0/"
+  },
+  "preview_repeatability": {
+    "sample_definition": "Decoded grayscale 16-bit PNG samples, converted to row-major little-endian uint16 before hashing",
+    "total_samples": 1048576,
+    "changed_samples": 1022880,
+    "max_abs_difference_u16": 3401,
+    "mean_abs_difference_u16": 19.79288959503174,
+    "conclusion": "The two fixed-seed GPU exports differ in raster samples; PNG timestamps are not the cause.",
+    "witness_a": {
+      "file": ".tyrax-tools/streaming/map/preview-repeat-witness.png",
+      "timestamp_utc": "2026-12-03T01:04:49Z",
+      "file_sha256": "135788590DA601BB3906DAA00CC19C9C0D9B097368E426F3005B8A2A562757A6",
+      "samples_little_endian_sha256": "D9E97E446086F5F517060E529C10B552B1D5BD69F4F92FA2CB7B0DA0D9E1A82A"
+    },
+    "witness_b": {
+      "file": ".tyrax-tools/streaming/map/bakes/v2/preview-1024/terrain.png",
+      "timestamp_utc": "2026-12-03T01:05:43Z",
+      "file_sha256": "C9ABC969B018D4208F253AE225BFA5CB0D3D4C6D818219D64F06BDEBAB503A04",
+      "samples_little_endian_sha256": "4ADE92012F883CCF264B083A2D6248953436F4D1203BFC27C2CBF3028FF27D95"
+    }
+  },
+  "bakes": [
+    {
+      "profile": "v2-preview-1024",
+      "revision": "v2",
+      "resolution": [1024, 1024],
+      "nominal_cell_size_m": 8.0,
+      "file": "bakes/v2/preview-1024/terrain.png",
+      "sha256": "E8DA2B5F4F09040E9C43E84ED9033DAD1927F7C8DFA1A00A685E8731540FAA76",
+      "elapsed_s": 3.701
+    },
+    {
+      "profile": "v2-trial-4096",
+      "revision": "v2",
+      "resolution": [4096, 4096],
+      "nominal_cell_size_m": 2.0,
+      "file": "bakes/v2/trial-4096/terrain.png",
+      "sha256": "53BD28646376CE82271D47E90202E0282696FBB667A1E8128256E6B51E407781",
+      "elapsed_s": 34.887
+    },
+    {
+      "profile": "v2-final-16384",
+      "revision": "v2",
+      "resolution": [16384, 16384],
+      "nominal_cell_size_m": 0.5,
+      "file": "bakes/v2/final-16384/terrain.png",
+      "sha256": "B00A60A9C00421B2BFBB53B06DF23FEC9C0FC54E5CC79E26D72098BB3217C43F",
+      "elapsed_s": 567.637,
+      "peak_working_set_mib": 16942.0,
+      "raw_file": "bakes/v2/final-16384/terrain.u16.raw",
+      "raw_sha256": "8DFB999B34E03D63289699FF7FB45C21118C845AC07B4E7680135912C721F8B0",
+      "cross_scale_report": "bakes/v2/cross-scale-report.json",
+      "route_ground_check": "bakes/v2/route-ground-check.json"
+    }
+  ],
+  "provenance": {
+    "hesiod_version": "0.6.0",
+    "package_sha256": "A4AC17972AEBEF560DB0C3D451BAA18BDF61D874DD715E1299EF2CCDFEFDB33D",
+    "package_url": "https://github.com/ottolink-dev/Hesiod/releases/download/v0.6.0/hesiod_v0.6.0.zip"
+  }
+}
