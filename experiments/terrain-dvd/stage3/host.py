@@ -4,9 +4,9 @@ from pathlib import Path
 from trace_overlay import once,put
 HERE=Path(__file__).parent
 
-def run(a):
-    a.out.mkdir(exist_ok=True,parents=True)
-    s=(a.overlay/'regular_store.hpp').read_text();s=s.replace('#include <tyra>','').replace('#include <zlib.h>','').replace('#include "qdvd_pages.hpp"','')
+def write_host_store(overlay, out):
+    out.mkdir(exist_ok=True,parents=True)
+    s=(overlay/'regular_store.hpp').read_text();s=s.replace('#include <tyra>','').replace('#include <zlib.h>','').replace('#include "qdvd_pages.hpp"','')
     s=once(s,'using namespace Tyra;',"""using Word=unsigned;
 struct Vec4 { float v[4]; }; using Color=Vec4;
 struct StaPipBag{};struct StaPipColorBag{};
@@ -24,7 +24,10 @@ inline struct {unsigned cancels=0,denied=0,blockedRam=0,node=0,generation=0,requ
     s.state=State::Ready;return Pages::Hit;
   }
 public:"""+s[end+len('private:'):]
-    put(a.out/'host_store.hpp',s)
+    put(out/'host_store.hpp',s)
+
+def run(a):
+    write_host_store(a.overlay, a.out)
     snaps=json.loads(a.witness.read_text());row=next(r for r in snaps if r['frame']==a.frame)
     view=row['viewWords'];lines=[f"{row['frameState'][0][0]} {len(view)} {len(row['slots'])}",' '.join(map(str,view))]
     handles={x[0]:x[1:] for x in row['handles']}

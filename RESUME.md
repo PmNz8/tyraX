@@ -28,3 +28,21 @@ py -3.14 -B experiments/terrain-dvd/stage3/materialize3.py "$work/overlay-S3b" -
 ```
 
 Keep the external `TyraX_quadtree_odzyskane_zrodla_etap3.zip` beside the checkout. Its SHA-256 is `446582a7ec3978cca1b0c29c238589601426f0b968a77b93d4d9c2d91a2d9f6a`. The extracted copy is `../inputs/recovered`, including `recovery/R16`, `recovery/libtyra.a`, and the frozen input map. Archive and local build evidence must be identified separately.
+
+## Independent host controls
+
+The scale fixture starts at its own root and can generate its original host store adapter directly. Omit `--host` for this path. A full fixed-checkpoint replay with `host.py` still takes the Q2 witness from the Stage 3 measurements. The lease, fence, publication and scale checks below exercise the recovered overlays.
+
+```powershell
+$stage3 = 'experiments/terrain-dvd/stage3'
+$cxx = Join-Path $env:TYRAX_MSYS2_ROOT 'ucrt64/bin/g++.exe'
+$index = (Resolve-Path '../inputs/recovered/recovery/R16/QINDEX.BIN').Path
+foreach ($variant in 'S2b','S3b') {
+    $overlay = "$work/overlay-$variant"
+    $scale = "$work/scale/$variant"
+    py -3.14 -B "$stage3/scale.py" --overlay $overlay --cxx $cxx --out $scale
+    if ($LASTEXITCODE) { throw "Scale build failed for $variant" }
+    py -3.14 -B "$stage3/check_more.py" --host "$scale/host" --overlay $overlay --index $index --cxx $cxx --scale $scale --out "$work/checks/$variant"
+    if ($LASTEXITCODE) { throw "Lease or corner check failed for $variant" }
+}
+```

@@ -3,6 +3,7 @@ import argparse,csv,gzip,hashlib,json,math,os,shutil,subprocess
 from pathlib import Path
 from PIL import Image,ImageDraw
 from trace_overlay import put,once
+from host import write_host_store
 HERE=Path(__file__).parent
 
 def adapters(a):
@@ -89,6 +90,9 @@ inline void event(unsigned kind,unsigned id,unsigned,unsigned,unsigned detail=0)
     return d
 
 def main(a):
+    if a.host is None:
+        a.host = a.out / 'host'
+        write_host_store(a.overlay, a.host)
     a.out.mkdir(exist_ok=True,parents=True);d=adapters(a);exe=a.out/'scale.exe'
     env=dict(os.environ);env['PATH']=str(a.cxx.parent)+os.pathsep+env['PATH']
     subprocess.run([str(a.cxx),'-std=c++20','-O2','-DSTAGE3_HOST',*(['-DSTAGE3_SERVICE'] if 'selectWork(' in (a.overlay/'transaction.inc').read_text() else []),'-I'+str(d),str(HERE/'scale_fixture.cpp'),'-o',str(exe)],check=True,env=env)
@@ -125,5 +129,6 @@ def main(a):
     (a.out/'scaling.json').write_text(json.dumps(results,indent=2));print(json.dumps([(r['case'],r.get('finalHoldSignatures'),r.get('restartPublications'),r.get('error')) for r in results]))
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    for k in ('overlay','host','cxx','out'):p.add_argument('--'+k,type=Path,required=True)
+    for k in ('overlay','cxx','out'):p.add_argument('--'+k,type=Path,required=True)
+    p.add_argument('--host',type=Path,help='Reuse the store adapter from a host checkpoint run.')
     main(p.parse_args())
