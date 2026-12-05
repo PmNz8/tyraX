@@ -4,6 +4,8 @@ The Windows base is PR2 at `fb2e42f44c20a0f924c35b371a28a1f65cff58d5`. The recov
 
 **ZABLOKOWANE at the fresh game build.** Path B recovered 66 of 77 files under `inc` and `src` for each of the measured and playable projects. The eleven missing paths per project and their uses are in [the comparison report](experiments/quadtree-resume/report.md). Originals of those eleven paths from each project's directory on the old PC can complete the source inputs. Nine of them are common to the two projects. The full Stage 1 input tarball is another way to supply them. The planner remains at the recovered baseline revision.
 
+The verified handoff is `F:\CD\PS2_TEST\TyraX-PR2-etap3-przekazanie.zip`, 121,762,486 bytes. Its SHA-256 is `092b0aef271ec1948bca13cf4b6a141bd7205b253a3501b34db0e3e616d78984`. It contains the recovery through commit `ab0e4c8c` and an inventory covering all 216 payloads. [Transfer receipt](experiments/quadtree-resume/transfer.json)
+
 ## Recovery checkpoint
 
 All 214 entries in the recovered ZIP inventory passed SHA-256 verification. The 151 restored files in `experiments/terrain-dvd` give the original Git tree `f1ed440a3123afc4d2ce7dc964d125b703a16865`. The VIF report switch is applied to the engine. A stock build retains the periodic report. A quiet build requires the define on the engine translation unit.
