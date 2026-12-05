@@ -1,0 +1,539 @@
+{
+  "baseCommit": "fb2e42f44c20a0f924c35b371a28a1f65cff58d5",
+  "recoveredExperimentTree": "f1ed440a3123afc4d2ce7dc964d125b703a16865",
+  "restoredHarnessCommit": "99084086b7ebb307671550154904a71fc733af59",
+  "caseDefinition": "Stage 3 archived ELF and ISO controls on the new PC. Fresh game timing baseline is blocked.",
+  "originalTools": {
+    "build_disc.py": "6e96454f7ca433001cacee3ec4d65d7e1c7802727d7467ff35cb55f6bdfb192d",
+    "run_disc.py": "b2cd4519f171005422817fa44cf75d7c9762603dcf138c427cbc8628b5df9048",
+    "analyze_block_v1.py": "e50cdfba6533008d61c1cf2561b50a9e5c657f2851c9032adc53d4d1699aeaba"
+  },
+  "assetsFromShippedISO": 41,
+  "arms": {
+    "S2b": {
+      "ELF": "45ecd8fec0a6df64b4f7d7b6db89729a00d82fb3f760a61c91268ff67ddc57ee",
+      "thinSymbols": "8009664a6e306c6fa25df9d72df3516b2df8bc05a3a108b59ab6c03ab1cfa71c",
+      "cases": {
+        "cold": {
+          "localDirectory": "work/archive-controls/S2b/cold",
+          "ISO": "280b7f90ba7d44d0e0e1eee736f0319b4c516184c0561f6d509e12fc794df9a7",
+          "PCSX2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+          "R16": {
+            "QGEOM.BIN": "78d81c8ed7d896835b63ea0234d6ac5f5c8c122a3bda4679d5e3e955eb076228",
+            "QINDEX.BIN": "229cb861d99abb27f596f03f4ec2db01a4fa421c26f43c4ead58396ad957cbd4"
+          },
+          "sidecars": {
+            "QTEST.CFG": "d46cf851e2c830ee0825b110906dc5bb5456c2711bc0e185bc7ca0c30cdde245",
+            "STAGE2.CFG": "eca6a06fd71e204744a0b8d89525fed86f94392b171d6525079e26097b136740"
+          },
+          "PINE": {
+            "address": 1052280,
+            "bytes": "255080005d00093c",
+            "matches_elf": true
+          },
+          "mailboxAddress": 4548616,
+          "payloadSHA256": "65bfce418bf046d3283ba6db44f2f1d1bb16a45801559b5f5cc656e531d0013d",
+          "archive": {
+            "error": 0,
+            "reads": 1,
+            "readBytes": 65536,
+            "crcFailures": 0,
+            "submits": 32,
+            "publications": 1,
+            "frames": 8,
+            "nodes": 1365,
+            "packBytes": 1595392,
+            "arenaBytes": 3145728,
+            "slots": 64,
+            "retries": 0,
+            "bootTicks": 264307069,
+            "loopP50msAfterStartup": 1.6457553439670138,
+            "lostRows": 0,
+            "lostMemory": 0,
+            "verifiedCuts": 1,
+            "allCover": true,
+            "balanced": true,
+            "allSubmittedCostsMatch": true
+          },
+          "onThisPC": {
+            "error": 0,
+            "reads": 1,
+            "readBytes": 65536,
+            "crcFailures": 0,
+            "submits": 32,
+            "publications": 1,
+            "frames": 8,
+            "nodes": 1365,
+            "packBytes": 1595392,
+            "arenaBytes": 3145728,
+            "slots": 64,
+            "retries": 0,
+            "bootTicks": 263467167,
+            "loopP50msAfterStartup": 1.6677788628472223,
+            "lostRows": 0,
+            "lostMemory": 0,
+            "verifiedCuts": 1,
+            "allCover": true,
+            "balanced": true,
+            "allSubmittedCostsMatch": true
+          }
+        },
+        "ready": {
+          "localDirectory": "work/archive-controls/S2b/ready",
+          "ISO": "8566aaeed02321370b2f864f77883ced415fab9642bea6ce54cf67caeaf68c56",
+          "PCSX2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+          "R16": {
+            "QGEOM.BIN": "78d81c8ed7d896835b63ea0234d6ac5f5c8c122a3bda4679d5e3e955eb076228",
+            "QINDEX.BIN": "229cb861d99abb27f596f03f4ec2db01a4fa421c26f43c4ead58396ad957cbd4"
+          },
+          "sidecars": {
+            "QREADY.CFG": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+            "QTEST.CFG": "d46cf851e2c830ee0825b110906dc5bb5456c2711bc0e185bc7ca0c30cdde245",
+            "STAGE2.CFG": "eca6a06fd71e204744a0b8d89525fed86f94392b171d6525079e26097b136740"
+          },
+          "PINE": {
+            "address": 1052280,
+            "bytes": "255080005d00093c",
+            "matches_elf": true
+          },
+          "mailboxAddress": 4548616,
+          "payloadSHA256": "06540266e1e80f31b6f9b83365d4d6747ea8d2c02d723b60720c213261433fac",
+          "archive": {
+            "error": 0,
+            "reads": 1,
+            "readBytes": 65536,
+            "crcFailures": 0,
+            "submits": 40,
+            "publications": 2,
+            "frames": 8,
+            "nodes": 1365,
+            "packBytes": 1595392,
+            "arenaBytes": 3145728,
+            "slots": 64,
+            "retries": 0,
+            "bootTicks": 272895312,
+            "loopP50msAfterStartup": 2.3208380805121527,
+            "lostRows": 0,
+            "lostMemory": 0,
+            "verifiedCuts": 1,
+            "allCover": true,
+            "balanced": true,
+            "allSubmittedCostsMatch": true
+          },
+          "onThisPC": {
+            "error": 0,
+            "reads": 1,
+            "readBytes": 65536,
+            "crcFailures": 0,
+            "submits": 40,
+            "publications": 2,
+            "frames": 8,
+            "nodes": 1365,
+            "packBytes": 1595392,
+            "arenaBytes": 3145728,
+            "slots": 64,
+            "retries": 0,
+            "bootTicks": 272895312,
+            "loopP50msAfterStartup": 2.3208380805121527,
+            "lostRows": 0,
+            "lostMemory": 0,
+            "verifiedCuts": 1,
+            "allCover": true,
+            "balanced": true,
+            "allSubmittedCostsMatch": true
+          }
+        },
+        "fault": {
+          "localDirectory": "work/archive-controls/S2b/fault",
+          "ISO": "e85845de00f7c72197041fb30755394e692f113cf91f4447b2b647e390582207",
+          "PCSX2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+          "R16": {
+            "QGEOM.BIN": "78d81c8ed7d896835b63ea0234d6ac5f5c8c122a3bda4679d5e3e955eb076228",
+            "QINDEX.BIN": "229cb861d99abb27f596f03f4ec2db01a4fa421c26f43c4ead58396ad957cbd4"
+          },
+          "sidecars": {
+            "QTEST.CFG": "dfdf876e8471c93b657b4720ff8460043701363c4eb175f45a9ce958d4bca875",
+            "STAGE2.CFG": "0e956a2743c0c8f451791865206c70ce8969a57de1e82b33c74cbcdb622dd503"
+          },
+          "PINE": {
+            "address": 1052280,
+            "bytes": "255080005d00093c",
+            "matches_elf": true
+          },
+          "mailboxAddress": 4548616,
+          "payloadSHA256": "c6a5403c62a436710ad6c9d3c5a9f0a86edeae35d2d8e3cc29f53e263d3c1468",
+          "archive": {
+            "error": 0,
+            "reads": 17,
+            "readBytes": 1114112,
+            "crcFailures": 1,
+            "submits": 6640,
+            "publications": 23,
+            "frames": 720,
+            "nodes": 1365,
+            "packBytes": 1595392,
+            "arenaBytes": 3145728,
+            "slots": 64,
+            "retries": 3,
+            "bootTicks": 264082372,
+            "loopP50msAfterStartup": 6.190399169921875,
+            "lostRows": 0,
+            "lostMemory": 0,
+            "verifiedCuts": 23,
+            "allCover": true,
+            "balanced": true,
+            "allSubmittedCostsMatch": true,
+            "failedOpticalCompletions": 2,
+            "crcRecovery": [
+              {
+                "node": 5,
+                "failure": 0,
+                "ready": 61,
+                "publication": 72,
+                "firstDraw": null
+              }
+            ]
+          },
+          "onThisPC": {
+            "error": 0,
+            "reads": 17,
+            "readBytes": 1114112,
+            "crcFailures": 1,
+            "submits": 6656,
+            "publications": 23,
+            "frames": 720,
+            "nodes": 1365,
+            "packBytes": 1595392,
+            "arenaBytes": 3145728,
+            "slots": 64,
+            "retries": 3,
+            "bootTicks": 264085985,
+            "loopP50msAfterStartup": 6.172882080078125,
+            "lostRows": 0,
+            "lostMemory": 0,
+            "verifiedCuts": 23,
+            "allCover": true,
+            "balanced": true,
+            "allSubmittedCostsMatch": true,
+            "failedOpticalCompletions": 2,
+            "crcRecovery": [
+              {
+                "node": 5,
+                "failure": 0,
+                "ready": 61,
+                "publication": 72,
+                "firstDraw": null
+              }
+            ]
+          }
+        }
+      },
+      "host": {
+        "case-0.csv": {
+          "uncompressedSHA256": "d2e1f6b4802e697184cfbaa71779d9b16a8d48ea45812cc0613415fbc69b67e1",
+          "needsSHA256": "64e9562b56db49b76d1c11cbe93e107af186b7f6969ccfcf86ec79d7527501da",
+          "rows": 780
+        },
+        "case-1.csv": {
+          "uncompressedSHA256": "a70624e4e72b93bc9aafcaa4cc55cf7024b9ed0b85fd819f8ebf6a07ebf5df71",
+          "needsSHA256": "9a6c49588f2fd1012089efb6c16036e690c9e8b4bf8bb7cb86b2ca37c4d1f60a",
+          "rows": 780
+        },
+        "case-2.csv": {
+          "uncompressedSHA256": "a49166f1ae4511ae86c776322caac71b68ae567f133806c14ba96c91a8be25eb",
+          "needsSHA256": "f9f2f78d3489fad3d2d197fa424abbcf9bd681f23862bd6bee54da5d9dfc75f2",
+          "rows": 780
+        },
+        "case-3.csv": {
+          "uncompressedSHA256": "cd0189f91d77c6afc644b0e1781b8bc2e183b991e743f159cf1e80a4b3a50e1a",
+          "needsSHA256": "d1ed5a1c5b79187c8e790120837144492f7395d7b706d455ffea3d05815f63c8",
+          "rows": 780
+        },
+        "case-4.csv": {
+          "uncompressedSHA256": "990dec9911b17913beb0d05e827afb603a9be1b132238d052d974f8612788db2",
+          "needsSHA256": "29c013e4032517db077a56439ac1129b9e2bd2af0ce6d54d745507a7b9287fc0",
+          "rows": 780
+        },
+        "case-5.csv": {
+          "uncompressedSHA256": "04b8c40a7849a38b658a88b42ce43711d0b1ec152c1a4ab1c752ccaf8012e561",
+          "needsSHA256": "7c9f29262c7a65c1af19ba7402f9bb0b0d28b96fcaa8a1ea67de97e1d271b8a0",
+          "rows": 780
+        }
+      }
+    },
+    "S3b": {
+      "ELF": "2530f3828ee519ef654ed0e4b49d42f94bd53da61a071bed4e77302f60679ab1",
+      "thinSymbols": "b77162420fa7cb82262f9bab8363db3a5c02153fcdf8e38a1659748dc8e80c69",
+      "cases": {
+        "cold": {
+          "localDirectory": "work/archive-cold",
+          "ISO": "5c789cd31f1e7fe1b1e5cda279d26d7029a38745d4a60b9ab00464ca41543224",
+          "PCSX2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+          "R16": {
+            "QGEOM.BIN": "78d81c8ed7d896835b63ea0234d6ac5f5c8c122a3bda4679d5e3e955eb076228",
+            "QINDEX.BIN": "229cb861d99abb27f596f03f4ec2db01a4fa421c26f43c4ead58396ad957cbd4"
+          },
+          "sidecars": {
+            "QTEST.CFG": "d46cf851e2c830ee0825b110906dc5bb5456c2711bc0e185bc7ca0c30cdde245",
+            "STAGE2.CFG": "eca6a06fd71e204744a0b8d89525fed86f94392b171d6525079e26097b136740"
+          },
+          "PINE": {
+            "address": 1052280,
+            "bytes": "255080005d00093c",
+            "matches_elf": true
+          },
+          "mailboxAddress": 4549512,
+          "payloadSHA256": "772ea8f606aaf10526285f1b992a74179e85f2e895d50db8e7fbdbdd259741a4",
+          "archive": {
+            "error": 0,
+            "reads": 1,
+            "readBytes": 65536,
+            "crcFailures": 0,
+            "submits": 32,
+            "publications": 1,
+            "frames": 8,
+            "nodes": 1365,
+            "packBytes": 1595392,
+            "arenaBytes": 3145728,
+            "slots": 96,
+            "retries": 0,
+            "bootTicks": 263921495,
+            "loopP50msAfterStartup": 1.6944512261284723,
+            "lostRows": 0,
+            "lostMemory": 0,
+            "verifiedCuts": 1,
+            "allCover": true,
+            "balanced": true,
+            "allSubmittedCostsMatch": true
+          },
+          "onThisPC": {
+            "error": 0,
+            "reads": 1,
+            "readBytes": 65536,
+            "crcFailures": 0,
+            "submits": 32,
+            "publications": 1,
+            "frames": 8,
+            "nodes": 1365,
+            "packBytes": 1595392,
+            "arenaBytes": 3145728,
+            "slots": 96,
+            "retries": 0,
+            "bootTicks": 264174759,
+            "loopP50msAfterStartup": 1.69439697265625,
+            "lostRows": 0,
+            "lostMemory": 0,
+            "verifiedCuts": 1,
+            "allCover": true,
+            "balanced": true,
+            "allSubmittedCostsMatch": true
+          }
+        },
+        "ready": {
+          "localDirectory": "work/archive-controls/S3b/ready",
+          "ISO": "e0c5c527136c87289da364fb91856ec1970adf56ce24cd750b0dc3f0aac5b299",
+          "PCSX2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+          "R16": {
+            "QGEOM.BIN": "78d81c8ed7d896835b63ea0234d6ac5f5c8c122a3bda4679d5e3e955eb076228",
+            "QINDEX.BIN": "229cb861d99abb27f596f03f4ec2db01a4fa421c26f43c4ead58396ad957cbd4"
+          },
+          "sidecars": {
+            "QREADY.CFG": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+            "QTEST.CFG": "d46cf851e2c830ee0825b110906dc5bb5456c2711bc0e185bc7ca0c30cdde245",
+            "STAGE2.CFG": "eca6a06fd71e204744a0b8d89525fed86f94392b171d6525079e26097b136740"
+          },
+          "PINE": {
+            "address": 1052280,
+            "bytes": "255080005d00093c",
+            "matches_elf": true
+          },
+          "mailboxAddress": 4549512,
+          "payloadSHA256": "2a48f7cfa01b30881adc69a2dead36da82e3c0d4b966279d61ea093da8326c28",
+          "archive": {
+            "error": 0,
+            "reads": 1,
+            "readBytes": 65536,
+            "crcFailures": 0,
+            "submits": 40,
+            "publications": 2,
+            "frames": 8,
+            "nodes": 1365,
+            "packBytes": 1595392,
+            "arenaBytes": 3145728,
+            "slots": 96,
+            "retries": 0,
+            "bootTicks": 272474972,
+            "loopP50msAfterStartup": 2.4002821180555554,
+            "lostRows": 0,
+            "lostMemory": 0,
+            "verifiedCuts": 1,
+            "allCover": true,
+            "balanced": true,
+            "allSubmittedCostsMatch": true
+          },
+          "onThisPC": {
+            "error": 0,
+            "reads": 1,
+            "readBytes": 65536,
+            "crcFailures": 0,
+            "submits": 40,
+            "publications": 2,
+            "frames": 8,
+            "nodes": 1365,
+            "packBytes": 1595392,
+            "arenaBytes": 3145728,
+            "slots": 96,
+            "retries": 0,
+            "bootTicks": 272910245,
+            "loopP50msAfterStartup": 2.402645534939236,
+            "lostRows": 0,
+            "lostMemory": 0,
+            "verifiedCuts": 1,
+            "allCover": true,
+            "balanced": true,
+            "allSubmittedCostsMatch": true
+          }
+        },
+        "fault": {
+          "localDirectory": "work/archive-controls/S3b/fault",
+          "ISO": "d9ce4dcea9cbf0774830283c2e8741a6bd6b6514e7cb1f7f1396b18c3adef2b6",
+          "PCSX2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+          "R16": {
+            "QGEOM.BIN": "78d81c8ed7d896835b63ea0234d6ac5f5c8c122a3bda4679d5e3e955eb076228",
+            "QINDEX.BIN": "229cb861d99abb27f596f03f4ec2db01a4fa421c26f43c4ead58396ad957cbd4"
+          },
+          "sidecars": {
+            "QTEST.CFG": "dfdf876e8471c93b657b4720ff8460043701363c4eb175f45a9ce958d4bca875",
+            "STAGE2.CFG": "0e956a2743c0c8f451791865206c70ce8969a57de1e82b33c74cbcdb622dd503"
+          },
+          "PINE": {
+            "address": 1052280,
+            "bytes": "255080005d00093c",
+            "matches_elf": true
+          },
+          "mailboxAddress": 4549512,
+          "payloadSHA256": "97b4e38b3a9f29f18e8310f3bd095b5a0d5b53c35a0105da22624c3d54e959cb",
+          "archive": {
+            "error": 0,
+            "reads": 17,
+            "readBytes": 1114112,
+            "crcFailures": 1,
+            "submits": 6926,
+            "publications": 22,
+            "frames": 720,
+            "nodes": 1365,
+            "packBytes": 1595392,
+            "arenaBytes": 3145728,
+            "slots": 96,
+            "retries": 3,
+            "bootTicks": 263910091,
+            "loopP50msAfterStartup": 7.758036295572917,
+            "lostRows": 0,
+            "lostMemory": 0,
+            "verifiedCuts": 22,
+            "allCover": true,
+            "balanced": true,
+            "allSubmittedCostsMatch": true,
+            "failedOpticalCompletions": 2,
+            "crcRecovery": [
+              {
+                "node": 5,
+                "failure": 0,
+                "ready": 58,
+                "publication": 69,
+                "firstDraw": null
+              }
+            ]
+          },
+          "onThisPC": {
+            "error": 0,
+            "reads": 17,
+            "readBytes": 1114112,
+            "crcFailures": 1,
+            "submits": 6874,
+            "publications": 22,
+            "frames": 720,
+            "nodes": 1365,
+            "packBytes": 1595392,
+            "arenaBytes": 3145728,
+            "slots": 96,
+            "retries": 3,
+            "bootTicks": 263910091,
+            "loopP50msAfterStartup": 7.7303466796875,
+            "lostRows": 0,
+            "lostMemory": 0,
+            "verifiedCuts": 22,
+            "allCover": true,
+            "balanced": true,
+            "allSubmittedCostsMatch": true,
+            "failedOpticalCompletions": 2,
+            "crcRecovery": [
+              {
+                "node": 5,
+                "failure": 0,
+                "ready": 59,
+                "publication": 70,
+                "firstDraw": null
+              }
+            ]
+          }
+        }
+      },
+      "host": {
+        "case-0.csv": {
+          "uncompressedSHA256": "9cbcc648579a30f80bae58671a745492ad24ca8419033ca4f57dcc4634f9f4a1",
+          "needsSHA256": "69de30651a2470bc972c4934385c99c346dbe9333ac18995001ca5803fff5845",
+          "rows": 780
+        },
+        "case-1.csv": {
+          "uncompressedSHA256": "99aa75d23f4fcde7150a797dab9a16195227e213d18665211223ece38a10bfc0",
+          "needsSHA256": "095207f42ff957f30ffd0438f74965c7e82482be920037e54cd6c17c2c015ced",
+          "rows": 780
+        },
+        "case-2.csv": {
+          "uncompressedSHA256": "9e0938321276a749f59826621f622caa7b31b21a0d83a79594d3bfe4f54b554b",
+          "needsSHA256": "8e9af8716b2827340e628087009e6ac855ba7092b2390028b1de789c42bcaa7e",
+          "rows": 780
+        },
+        "case-3.csv": {
+          "uncompressedSHA256": "9c65101985a517fd7dcaf9cf3ccd91110e628069b8dde4873568201650f2dca8",
+          "needsSHA256": "50cb4f3fd57b6b5a1b72b3c45819d66fd563f538598539ddb25c3ebe7caf924a",
+          "rows": 780
+        },
+        "case-4.csv": {
+          "uncompressedSHA256": "1b1491ebf32a05003d2a70710e8e0e8d1324ae174dcee946bb668db33fe6671f",
+          "needsSHA256": "c9813f9ce57c16294c9fbaf8caf8f2bc64ee1ccebeadbe5efe915c144472cbdc",
+          "rows": 780
+        },
+        "case-5.csv": {
+          "uncompressedSHA256": "9cbcc648579a30f80bae58671a745492ad24ca8419033ca4f57dcc4634f9f4a1",
+          "needsSHA256": "3070c6511ac2626954cbf67cfc76c2b4f1e97dadf2b092c666d422322a2b431e",
+          "rows": 780
+        }
+      }
+    }
+  },
+  "archivedPlayable": {
+    "ISO": "e8c48f74ef01bee49e126d91d770af40f0ddf24b786a0be7441658bd1aa5fb6a",
+    "ELF": "dc99789d0bf0c93851e8009435a67c7ea9d54baf0b206196aa054d8a88d486d4",
+    "thinSymbols": "67ba391666f3d12f9edef4ad7cb9e91d6271e4df50192ed5ffc93cc795cc7fe4",
+    "hostfs": false,
+    "executionMarker": "ELF cdrom0:\\SLUS_999.99;1 with entry point at 0x00100E78 is executing",
+    "elapsedObservationSeconds": 10,
+    "mailbox": {
+      "error": 0,
+      "reads": 3,
+      "readBytes": 196608,
+      "crcFailures": 0,
+      "submits": 1702,
+      "publications": 9,
+      "frames": 209,
+      "nodes": 1365,
+      "packBytes": 1595392,
+      "arenaBytes": 3145728,
+      "slots": 96,
+      "retries": 0
+    },
+    "localDirectory": "work/archive-playable/guest"
+  }
+}

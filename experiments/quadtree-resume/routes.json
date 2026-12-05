@@ -1,0 +1,36 @@
+{
+  "height_header_sha256": "254fe4135c53d19fca597c7ffd828331d426fb5a46a687ab6fd78c112f38ea83",
+  "host_grid_sha256": "c9b14a6d2c9bc8118d680c4951e4e558fe4f0b942c18518dc64c32598169e3ff",
+  "samples": 263169,
+  "ELFs": {
+    "S2b": {
+      "elf_sha256": "45ecd8fec0a6df64b4f7d7b6db89729a00d82fb3f760a61c91268ff67ddc57ee",
+      "symbols_sha256": "8009664a6e306c6fa25df9d72df3516b2df8bc05a3a108b59ab6c03ab1cfa71c",
+      "symbol_address": 4637368,
+      "elf_file_offset": 3588920
+    },
+    "S3b": {
+      "elf_sha256": "2530f3828ee519ef654ed0e4b49d42f94bd53da61a071bed4e77302f60679ab1",
+      "symbols_sha256": "b77162420fa7cb82262f9bab8363db3a5c02153fcdf8e38a1659748dc8e80c69",
+      "symbol_address": 4638264,
+      "elf_file_offset": 3589816
+    },
+    "PR2 source donor": {
+      "elf_sha256": "9999ed6f1baf048a90ebae3a8aa12d9b1a0e35cb71762d3f41f625391bdab5f3",
+      "symbols_sha256": "58c928b72a29c0e62503d3e48cbb0cdb6995f838e8f53a23024de04d2b5d5502",
+      "symbol_address": 4525656,
+      "elf_file_offset": 3477208
+    }
+  },
+  "ee_grid_sha256": "a9be79abf6fcb7caeb2aa654824abc349b80de1e55d2587ba7a6a6a2865a1975",
+  "host_to_ee_different_samples": 130590,
+  "host_to_ee_max_delta_metres": 3.0517578125e-05,
+  "archive_csv_sha256": "ff92bca3c9003f29e34b7d2b625bfb63725ac68d53226a9d04a1e42a31fad372",
+  "generated_csv_sha256": "ff92bca3c9003f29e34b7d2b625bfb63725ac68d53226a9d04a1e42a31fad372",
+  "poses_per_route": {
+    "0": 8220,
+    "1": 9780,
+    "2": 2760,
+    "3": 2403
+  }
+}

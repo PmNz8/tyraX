@@ -179,7 +179,7 @@
       "PINESlot": "28011"
     }
   },
-  "campaignProfileStatus": "Historical profile pending comparison with original input receipts.",
+  "campaignProfileStatus": "Archived settings compared with all six optical controls on this PC. PCSX2 2.8.2, D3D11 1x, matching EE/VU and sync settings. Local Intel UHD 730 and isolated folder/PINE bindings.",
   "editorBuild": {
     "generator": "Ninja",
     "configuration": "Release",
@@ -210,5 +210,100 @@
     "reportedGuestEntryPoint": "0x00100e78",
     "bootMedia": "Host ELF for generator smoke",
     "smokeDataRootNote": "A portable.ini next to the executable took precedence over -datapath; the emulator used its bundled local profile. No historical timing was taken."
+  },
+  "opticalProfile": {
+    "archivedAdapter": "NVIDIA GeForce GTX 660M",
+    "newAdapterFromEmulatorLog": "Intel(R) UHD Graphics 730",
+    "copiedFrom": "inputs/stage3/runtime/cold/legacy-1/guest/settings.ini",
+    "settingsSHA256": "f9e982fcc849617e04bc3e15db8c36c4220db555539d2f39703967c1b68a8b6d",
+    "differences": [
+      [
+        "Folders",
+        "Bios"
+      ],
+      [
+        "Folders",
+        "Snapshots"
+      ],
+      [
+        "Folders",
+        "MemoryCards"
+      ],
+      [
+        "Folders",
+        "Logs"
+      ],
+      [
+        "Folders",
+        "Cheats"
+      ],
+      [
+        "Folders",
+        "Patches"
+      ],
+      [
+        "Folders",
+        "UserResources"
+      ],
+      [
+        "Folders",
+        "Cache"
+      ],
+      [
+        "Folders",
+        "Textures"
+      ],
+      [
+        "Folders",
+        "InputProfiles"
+      ],
+      [
+        "Folders",
+        "Videos"
+      ],
+      [
+        "Folders",
+        "SaveStates"
+      ],
+      [
+        "Folders",
+        "Covers"
+      ],
+      [
+        "EmuCore",
+        "PINESlot"
+      ],
+      [
+        "EmuCore/GS",
+        "Adapter"
+      ]
+    ],
+    "PCSX2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+    "perCaseDifferences": {
+      "S2b/cold": [
+        "EmuCore/PINESlot",
+        "EmuCore/GS/Adapter"
+      ],
+      "S2b/ready": [
+        "EmuCore/PINESlot",
+        "EmuCore/GS/Adapter"
+      ],
+      "S2b/fault": [
+        "EmuCore/PINESlot",
+        "EmuCore/GS/Adapter"
+      ],
+      "S3b/cold": [
+        "EmuCore/PINESlot",
+        "EmuCore/GS/Adapter"
+      ],
+      "S3b/ready": [
+        "EmuCore/PINESlot",
+        "EmuCore/GS/Adapter"
+      ],
+      "S3b/fault": [
+        "EmuCore/PINESlot",
+        "EmuCore/GS/Adapter"
+      ]
+    }
   }
 }
