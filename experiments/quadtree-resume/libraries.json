@@ -1,0 +1,134 @@
+{
+  "memberCount": 198,
+  "identicalMemberOrder": true,
+  "freshStockVsFreshQuietOnlyChangedMember": [
+    "vif1_queue.o"
+  ],
+  "freshQuietVsHistoricalQuietDifferentMembers": {
+    "dynpip_renderer.o": [
+      ".rodata.str1.8"
+    ],
+    "dynpip_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "dynpip_c_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "dynpip_d_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "dynpip_tc_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "dynpip_td_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "mcpip_clip.o": [
+      ".rodata.str1.8"
+    ],
+    "mcpip_cull.o": [
+      ".rodata.str1.8"
+    ],
+    "mcpip_programs_manager.o": [
+      ".rodata.str1.8"
+    ],
+    "stapip_as_is_c_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "stapip_as_is_d_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "stapip_as_is_tc_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "stapip_as_is_tce_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "stapip_as_is_td_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "stapip_billboard_c_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "stapip_billboard_t_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "stapip_clip_c_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "stapip_clip_d_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "stapip_clip_tc_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "stapip_clip_tce_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "stapip_clip_td_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "stapip_cull_c_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "stapip_cull_d_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "stapip_cull_tc_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "stapip_cull_tce_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "stapip_cull_td_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "stapip_qbuffer_renderer.o": [
+      ".rodata.str1.8"
+    ],
+    "stapip_vu1_program.o": [
+      ".rodata.str1.8"
+    ],
+    "renderer_3d_utility.o": [
+      ".rodata.str1.8"
+    ],
+    "path1.o": [
+      ".rodata.str1.8"
+    ],
+    "path3.o": [
+      ".rodata.str1.8"
+    ],
+    "renderer_core_splitview.o": [
+      ".rodata.str1.8"
+    ]
+  },
+  "membersIdentical": 166,
+  "membersWithDifferentText": 0,
+  "stringSectionsWithMoreThanSDKPathDifferences": [],
+  "archiveHeaderMetadataDiffer": true,
+  "archivalLibrarySHA256": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+  "fresh": {
+    "stockSHA256": "16cd2a1b28e7f64110c6870af1b6acdd3b46c966b8ec1013b65c07d6005a87f1",
+    "quietSHA256": "edb0adb8deca23125ec80bb6fbd1fddfee5139f6304556af21f3728750192658",
+    "stockObjectSHA256": "7eaf9e0795237cdb36b7b284bea23cc25f649465646f2945621f5335815da635",
+    "quietObjectSHA256": "ac566bcf66073b4a31f48e5d7472cfd381e28da8dfa9f1922129a590400fdd9e",
+    "source": "src/renderer/core/paths/path1/vif1_queue.cpp",
+    "sourceSHA256": "a4c3d60e938ee485b807a7864dd05fed66f1cdc435f50bb2b6e680e53e6ff915",
+    "compilerSHA256": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+    "compiler": "C:\\Users\\cichy\\AppData\\Local\\tyra-editor\\toolchain\\ps2dev\\ee\\bin\\mips64r5900el-ps2-elf-g++.exe",
+    "compileDirectory": "F:\\CD\\PS2_TEST\\tyraX\\vendor\\tyra\\engine",
+    "quietFlags": [
+      "-D_EE",
+      "-G0",
+      "-Wall",
+      "-O3",
+      "-Iinc",
+      "-IC:/Users/cichy/AppData/Local/tyra-editor/toolchain/ps2dev/ps2sdk/ee/include",
+      "-IC:/Users/cichy/AppData/Local/tyra-editor/toolchain/ps2dev/ps2sdk/common/include",
+      "-IC:/Users/cichy/AppData/Local/tyra-editor/toolchain/ps2dev/ps2sdk/ports/include",
+      "-DTYRA_DISABLE_VIF_ARENA_REPORT=1"
+    ],
+    "archiver": "C:\\Users\\cichy\\AppData\\Local\\tyra-editor\\toolchain\\ps2dev\\ee\\bin\\mips64r5900el-ps2-elf-ar.exe",
+    "archiveMembers": 198
+  }
+}

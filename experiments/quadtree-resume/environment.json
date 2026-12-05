@@ -15,7 +15,8 @@
     "python": "3.14.4",
     "numpy": "2.5.5",
     "pillow": "12.3.0",
-    "pcsx2": "2.8.2.0"
+    "pcsx2": "2.8.2.0",
+    "editor": "2.17.0"
   },
   "ps2devIdentity": "setup-0887f6c849e277e72530169fd2ed58692c8ff3293ab2eb9b6bfb44162be56f37 ps2dev-v2.0.0-bab98ee210c62aa3bd98d9bdda2af3f92a628e6e3d63e4b52f243ae56e3eb4ce openvcl-89efa51e354abea6bb2b790848e78147b6a994a1-228ff8cad079552f3f07c90a046309b2dfecebb856eb7f94a791655c3b48a687 vclpp-00e44ecf78e34e16325b173ba39b5fdacdd01666-88f0b985d0de45b8c284e2f05a09dce71d02eff6428d7e6fd5c6742cdc812df5 bin2s-e4e0964ec93e8d0b49853548710f97182f46ad2f2a6029f5b3f6b6bbd5a03831 audsrv-6354e512e3f4857ea97c53aa436d31630a80825ce8f6f6fae6618ad2901cc565-f13aeec25c7734c9",
   "openvclRevision": "89efa51e354abea6bb2b790848e78147b6a994a1",
@@ -74,6 +75,46 @@
       "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\PCSX2\\inis\\PCSX2.ini",
       "bytes": 14724,
       "sha256": "b98002b3505896af447620bc65893b70746e5a81913a15130a2bdd550e782ac4"
+    },
+    "editor": {
+      "path": "F:\\CD\\PS2_TEST\\tyraX\\build\\tyrax-editor.exe",
+      "sha256": "f5302ad2b5702d4be7bfeadea56e63deeda081f8804e995fff1156018aace015",
+      "bytes": 34106544
+    },
+    "stockLibrary": {
+      "path": "F:\\CD\\PS2_TEST\\work\\libraries\\stock\\libtyra.a",
+      "bytes": 3686360,
+      "sha256": "16cd2a1b28e7f64110c6870af1b6acdd3b46c966b8ec1013b65c07d6005a87f1"
+    },
+    "freshQuietLibrary": {
+      "path": "F:\\CD\\PS2_TEST\\work\\libraries\\quiet\\libtyra.a",
+      "bytes": 3684680,
+      "sha256": "edb0adb8deca23125ec80bb6fbd1fddfee5139f6304556af21f3728750192658"
+    },
+    "stockSmokeELF": {
+      "path": "F:\\CD\\PS2_TEST\\work\\txsmoke\\bin\\txsmoke.elf",
+      "bytes": 4085172,
+      "sha256": "be98eec685eaee05fcfff03e612e9f77c5bfb22a89b331d0c77e57174a65e5e3"
+    },
+    "stockSmokeSymbols": {
+      "path": "F:\\CD\\PS2_TEST\\work\\txsmoke\\bin\\txsmoke.elf.sym",
+      "bytes": 26299940,
+      "sha256": "c08b62c5ea47ba70eee720186caf5811390adb31001fa9c73f8b95a90c986413"
+    },
+    "localQuietSmokeELF": {
+      "path": "F:\\CD\\PS2_TEST\\work\\quiet-smoke\\txsmoke.elf",
+      "bytes": 4084276,
+      "sha256": "ce4cf0a29c240acd631f57e3a6464a6bfb01e63a629a34815b458875b49f6ee6"
+    },
+    "localQuietSmokeSymbols": {
+      "path": "F:\\CD\\PS2_TEST\\work\\quiet-smoke\\txsmoke.elf.sym",
+      "bytes": 26298984,
+      "sha256": "4f345f2a2aba7893336f4e341c7d3cab611ea7ac841f4c2b3e4f289b7230c6e7"
+    },
+    "localQuietLinkMap": {
+      "path": "F:\\CD\\PS2_TEST\\work\\quiet-smoke\\txsmoke.map",
+      "bytes": 6113150,
+      "sha256": "0d3d59f45ecde874e3a11f4db052360e29edda6cd9ac15496665811f0836a05c"
     }
   },
   "smokeProfileSettings": {
@@ -138,5 +179,36 @@
       "PINESlot": "28011"
     }
   },
-  "campaignProfileStatus": "Historical profile pending comparison with original input receipts."
+  "campaignProfileStatus": "Historical profile pending comparison with original input receipts.",
+  "editorBuild": {
+    "generator": "Ninja",
+    "configuration": "Release",
+    "flags": {
+      "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG",
+      "CMAKE_C_FLAGS_RELEASE": "-O3 -DNDEBUG",
+      "CMAKE_EXE_LINKER_FLAGS_RELEASE": ""
+    },
+    "command": "build.ps1",
+    "parallelLevel": 6
+  },
+  "localControlGame": {
+    "generatorCommand": "build/tyrax-editor.exe --new txsmoke ../work 16 16 fpp 1",
+    "buildCommand": "build/tyrax-editor.exe --build <absolute path to ../work/txsmoke>",
+    "type": "fpp",
+    "profile": "debug (game -g -O3, engine -O3)",
+    "stockVifCompile": "mips64r5900el-ps2-elf-g++ -D_EE -G0 -Wall -O3 -Iinc -I/c/Users/cichy/AppData/Local/tyra-editor/toolchain/ps2dev/ps2sdk/ee/include -I/c/Users/cichy/AppData/Local/tyra-editor/toolchain/ps2dev/ps2sdk/common/include -I/c/Users/cichy/AppData/Local/tyra-editor/toolchain/ps2dev/ps2sdk/ports/include -MMD -MP -MF obj/renderer/core/paths/path1/vif1_queue.d -c -o obj/renderer/core/paths/path1/vif1_queue.o src/renderer/core/paths/path1/vif1_queue.cpp",
+    "stockLink": "mips64r5900el-ps2-elf-g++ -T/c/Users/cichy/AppData/Local/tyra-editor/toolchain/ps2dev/ps2sdk/ee/startup/linkfile -o bin/txsmoke.elf obj/gen/credits.gen.o obj/gen/flow_graph.gen.o obj/gen/game_collision.gen.o obj/gen/game_lighting.gen.o obj/gen/game_physics.gen.o obj/gen/game_scene.gen.o obj/gen/game_vehicles.gen.o obj/gen/input_map.gen.o obj/gen/input_replay.gen.o obj/gen/live_debug.gen.o obj/gen/live_link.gen.o obj/gen/live_logic.gen.o obj/gen/live_pad.gen.o obj/gen/live_tex.gen.o obj/gen/live_time.gen.o obj/gen/navigation.gen.o obj/gen/object_scripts.gen.o obj/gen/procedural.gen.o obj/gen/scene_objects.gen.o obj/gen/screen_fx.gen.o obj/gen/scroller.gen.o obj/gen/sequences.gen.o obj/gen/vu_programs.gen.o obj/main.o obj/save_system.gen.o obj/scripts/example_interaction.o obj/terrain_game.o -L/c/Users/cichy/AppData/Local/tyra-editor/toolchain/ps2dev/ps2sdk/ee/lib -L/c/Users/cichy/AppData/Local/tyra-editor/toolchain/ps2dev/ps2sdk/ports/lib -O3 -Wl,-zmax-page-size=128 -L/c/Users/cichy/AppData/Local/tyra-editor/native-build/tyra-engine-40d45676/tyra/engine/bin -ltyra -leedebug -lstdc++ -ldma -lpacket2 -lgraph -ldraw -lmath3d -lpng -ldebug -lz -lpad -lkbd -lmouse -laudsrv -lps2snd -lpatches -lcdvd -lmc",
+    "quietLink": "mips64r5900el-ps2-elf-g++ -T/c/Users/cichy/AppData/Local/tyra-editor/toolchain/ps2dev/ps2sdk/ee/startup/linkfile -o /f/CD/PS2_TEST/work/quiet-smoke/txsmoke.elf obj/gen/credits.gen.o obj/gen/flow_graph.gen.o obj/gen/game_collision.gen.o obj/gen/game_lighting.gen.o obj/gen/game_physics.gen.o obj/gen/game_scene.gen.o obj/gen/game_vehicles.gen.o obj/gen/input_map.gen.o obj/gen/input_replay.gen.o obj/gen/live_debug.gen.o obj/gen/live_link.gen.o obj/gen/live_logic.gen.o obj/gen/live_pad.gen.o obj/gen/live_tex.gen.o obj/gen/live_time.gen.o obj/gen/navigation.gen.o obj/gen/object_scripts.gen.o obj/gen/procedural.gen.o obj/gen/scene_objects.gen.o obj/gen/screen_fx.gen.o obj/gen/scroller.gen.o obj/gen/sequences.gen.o obj/gen/vu_programs.gen.o obj/main.o obj/save_system.gen.o obj/scripts/example_interaction.o obj/terrain_game.o -L/c/Users/cichy/AppData/Local/tyra-editor/toolchain/ps2dev/ps2sdk/ee/lib -L/c/Users/cichy/AppData/Local/tyra-editor/toolchain/ps2dev/ps2sdk/ports/lib -O3 -Wl,-zmax-page-size=128 -L/f/CD/PS2_TEST/work/libraries/quiet -Wl,-Map,/f/CD/PS2_TEST/work/quiet-smoke/txsmoke.map -ltyra -leedebug -lstdc++ -ldma -lpacket2 -lgraph -ldraw -lmath3d -lpng -ldebug -lz -lpad -lkbd -lmouse -laudsrv -lps2snd -lpatches -lcdvd -lmc",
+    "linkMapVifMember": "F:/CD/PS2_TEST/work/libraries/quiet\\libtyra.a(vif1_queue.o)",
+    "stockPeriodicReportStringInELF": true,
+    "quietPeriodicReportStringInELF": false,
+    "emulatorDataRoot": "[    0,0178] DataRoot Directory: F:\\CD\\PS2_TEST\\.tyrax-tools\\PCSX2",
+    "emulatorExecution": "[    2,1855] ELF host:txsmoke.elf with entry point at 0x00100E78 is executing.",
+    "guestTerrain": "LOG: TERRAINSTRIP scene 0 chunk 0,0 strips 0 vertices 1536 packages 21 triangles 512",
+    "guestScript": "LOG: Hello from TyraX! Edit src/scripts/example_interaction.cpp.",
+    "guestFrameLoop": "LOG: INTERLEAVE settled on=833us off=893us -> interleaved wins=3/4 heavy=0 drawn=1 blendAt=-1",
+    "reportedGuestEntryPoint": "0x00100e78",
+    "bootMedia": "Host ELF for generator smoke",
+    "smokeDataRootNote": "A portable.ini next to the executable took precedence over -datapath; the emulator used its bundled local profile. No historical timing was taken."
+  }
 }

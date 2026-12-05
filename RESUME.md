@@ -8,7 +8,9 @@ All 214 entries in the recovered ZIP inventory passed SHA-256 verification. The 
 
 The S2 and S3 generator arguments reproduced the final S2b and S3b overlays. All 15 source files in each matched byte for byte and both generated JSON manifests matched as dictionaries. The recovery inventory, overlay digests and Windows toolchain/profile are in [the checkpoint manifests](experiments/quadtree-resume/).
 
-At this checkpoint the native toolchain check passed and the Release editor build is in progress. The stock and quiet library builds, PCSX2 smoke test and DVD campaigns are pending. The archive report, reproduction guide and control inventory are available in the recovery ZIP. The original Stage 1 project inputs and Stage 3 diagnostic archive are being located. The planner is at the recovered revision.
+The Release editor, stock PS2 engine and generated smoke game built on Windows. The game booted in PCSX2. A second link verified the rebuilt quiet library and its VIF object in the map. All three DVD archives (compact Stage 1 and Stages 2 and 3) passed their supplied inventory checks. Path B uses their recoverable inputs with the PR2 generator. The full Stage 1 link kit is on the other PC.
+
+Both planner configurations passed the host scale and lease controls. The 12 checkpoint replays matched the archived host summaries. The playable Stage 3 disc supplied 41 mapped game assets. Repacking the archived S3b diagnostic with those assets produced the original cold control ISO byte for byte. It booted from `cdrom0:` on this PC. Its eight frames included one 64 KiB read, 32 submissions, one publication and zero CRC errors. The playable archive also booted with three reads and nine publications by frame 209. See [the comparison](experiments/quadtree-resume/report.md) for the boundary between the archive control and a fresh PS2 benchmark.
 
 ## Reproduce from a fresh clone
 
