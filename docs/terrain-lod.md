@@ -255,3 +255,5 @@ That is -0.40 ms of a day frame and -0.91 ms of a night one. The street vantage
 is the WEAK case for the LOD by construction - the garage poses cut 40% of the
 frame's triangles against this one's 18.5% - so read it as a floor.
 
+The [quadtree DVD experiment](../experiments/terrain-dvd/README.md) runs the frozen Skalna Dolina flight fixture on offline triangle meshes with bounded optical streaming. It includes a host converter and a separate EE runtime overlay.
+

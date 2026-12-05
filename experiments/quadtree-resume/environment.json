@@ -1,0 +1,142 @@
+{
+  "pr2": "fb2e42f44c20a0f924c35b371a28a1f65cff58d5",
+  "recoveredExperimentTree": "f1ed440a3123afc4d2ce7dc964d125b703a16865",
+  "windows": "Windows-10-10.0.19045-SP0",
+  "cpu": "Intel Core i5-11400T (6 cores / 12 threads)",
+  "gpu": "Intel UHD Graphics 730",
+  "physicalMemoryVisibleKiB": 32870872,
+  "msys2": "F:\\CC\\TYRAX\\tyraX\\.tyrax-tools\\msys64",
+  "versions": {
+    "hostGcc": "g++.exe (Rev7, Built by MSYS2 project) 16.2.0",
+    "cmake": "cmake version 4.5.1",
+    "ninja": "1.13.2",
+    "eeCxx": "mips64r5900el-ps2-elf-g++.exe (GCC) 15.2.0",
+    "eeLinker": "GNU ld (GNU Binutils) 2.45.1",
+    "python": "3.14.4",
+    "numpy": "2.5.5",
+    "pillow": "12.3.0",
+    "pcsx2": "2.8.2.0"
+  },
+  "ps2devIdentity": "setup-0887f6c849e277e72530169fd2ed58692c8ff3293ab2eb9b6bfb44162be56f37 ps2dev-v2.0.0-bab98ee210c62aa3bd98d9bdda2af3f92a628e6e3d63e4b52f243ae56e3eb4ce openvcl-89efa51e354abea6bb2b790848e78147b6a994a1-228ff8cad079552f3f07c90a046309b2dfecebb856eb7f94a791655c3b48a687 vclpp-00e44ecf78e34e16325b173ba39b5fdacdd01666-88f0b985d0de45b8c284e2f05a09dce71d02eff6428d7e6fd5c6742cdc812df5 bin2s-e4e0964ec93e8d0b49853548710f97182f46ad2f2a6029f5b3f6b6bbd5a03831 audsrv-6354e512e3f4857ea97c53aa436d31630a80825ce8f6f6fae6618ad2901cc565-f13aeec25c7734c9",
+  "openvclRevision": "89efa51e354abea6bb2b790848e78147b6a994a1",
+  "files": {
+    "eeCxx": {
+      "path": "C:\\Users\\cichy\\AppData\\Local\\tyra-editor\\toolchain\\ps2dev\\ee\\bin\\mips64r5900el-ps2-elf-g++.exe",
+      "bytes": 2168846,
+      "sha256": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd"
+    },
+    "eeCc": {
+      "path": "C:\\Users\\cichy\\AppData\\Local\\tyra-editor\\toolchain\\ps2dev\\ee\\bin\\mips64r5900el-ps2-elf-gcc.exe",
+      "bytes": 2164750,
+      "sha256": "495142df6f141e8084dbd438a6c314d5116d0a8e2bf1faf99c40c7aa282e3108"
+    },
+    "eeLinker": {
+      "path": "C:\\Users\\cichy\\AppData\\Local\\tyra-editor\\toolchain\\ps2dev\\ee\\bin\\mips64r5900el-ps2-elf-ld.exe",
+      "bytes": 2528782,
+      "sha256": "29b1a8f3a4d175a854577a69e48d1dbafc8cc6e92135c2e83f538e22d2d1b76b"
+    },
+    "eeAr": {
+      "path": "C:\\Users\\cichy\\AppData\\Local\\tyra-editor\\toolchain\\ps2dev\\ee\\bin\\mips64r5900el-ps2-elf-ar.exe",
+      "bytes": 1324046,
+      "sha256": "8770b06017b24e644408426e8bf7792c5348960024850445529171a2021a537d"
+    },
+    "openvcl": {
+      "path": "C:\\Users\\cichy\\AppData\\Local\\tyra-editor\\toolchain\\ps2dev\\bin\\openvcl.exe",
+      "bytes": 3336216,
+      "sha256": "ff3c1dd64d18fdd5d854be14383c1c661eb8a64ec311fbe8710c68c7389b65cb"
+    },
+    "vclpp": {
+      "path": "C:\\Users\\cichy\\AppData\\Local\\tyra-editor\\toolchain\\ps2dev\\bin\\vclpp.exe",
+      "bytes": 112509,
+      "sha256": "d3a31776142adf9576cde666aefccfeda1e51d0ed0e8a6f6a837a5c28dee6be2"
+    },
+    "vclDriver": {
+      "path": "C:\\Users\\cichy\\AppData\\Local\\tyra-editor\\toolchain\\ps2dev\\bin\\vcl",
+      "bytes": 520,
+      "sha256": "c327d01abf7ab172bd6023c01e848342497e3a91ff12b4a2fe2f4c57c603addd"
+    },
+    "sdkArchive": {
+      "path": "C:\\Users\\cichy\\AppData\\Local\\tyra-editor\\toolchain\\ps2dev\\.sources\\ps2dev-v2.0.0-windows-x86.tar.gz",
+      "bytes": 272189050,
+      "sha256": "bab98ee210c62aa3bd98d9bdda2af3f92a628e6e3d63e4b52f243ae56e3eb4ce"
+    },
+    "identity": {
+      "path": "C:\\Users\\cichy\\AppData\\Local\\tyra-editor\\toolchain\\ps2dev\\.tyrax-toolchain",
+      "bytes": 536,
+      "sha256": "3460d1e46b33f22db067a5920f45713d7e851641b7b8a6e4b983cf4826d43af0"
+    },
+    "pcsx2": {
+      "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\PCSX2\\pcsx2-qt.exe",
+      "bytes": 15257088,
+      "sha256": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3"
+    },
+    "smokeProfileInput": {
+      "path": "F:\\CD\\PS2_TEST\\.tyrax-tools\\PCSX2\\inis\\PCSX2.ini",
+      "bytes": 14724,
+      "sha256": "b98002b3505896af447620bc65893b70746e5a81913a15130a2bdd550e782ac4"
+    }
+  },
+  "smokeProfileSettings": {
+    "EmuCore/CPU": {
+      "FPU.DenormalsAreZero": "true",
+      "FPU.Roundmode": "3",
+      "FPUDiv.DenormalsAreZero": "true",
+      "FPUDiv.Roundmode": "0",
+      "VU0.DenormalsAreZero": "true",
+      "VU0.Roundmode": "3",
+      "VU1.DenormalsAreZero": "true",
+      "VU1.Roundmode": "3",
+      "ExtraMemory": "false"
+    },
+    "EmuCore/CPU/Recompiler": {
+      "EnableEE": "true",
+      "EnableIOP": "true",
+      "EnableEECache": "false",
+      "EnableVU0": "true",
+      "EnableVU1": "true",
+      "EnableFastmem": "true",
+      "PauseOnTLBMiss": "false",
+      "vu0Overflow": "true",
+      "vu0ExtraOverflow": "false",
+      "vu0SignOverflow": "false",
+      "vu0Underflow": "false",
+      "vu1Overflow": "true",
+      "vu1ExtraOverflow": "false",
+      "vu1SignOverflow": "false",
+      "vu1Underflow": "false",
+      "fpuOverflow": "true",
+      "fpuExtraOverflow": "false",
+      "fpuFullMode": "false"
+    },
+    "EmuCore/Speedhacks": {
+      "EECycleRate": "0",
+      "EECycleSkip": "0",
+      "fastCDVD": "false",
+      "IntcStat": "true",
+      "WaitLoop": "true",
+      "vuFlagHack": "true",
+      "vuThread": "false",
+      "vu1Instant": "true"
+    },
+    "Framerate": {
+      "NominalScalar": "1",
+      "TurboScalar": "2",
+      "SlomoScalar": "0.5"
+    },
+    "EmuCore/GS": {
+      "Renderer": "13",
+      "VsyncEnable": "false",
+      "SyncToHostRefreshRate": "false",
+      "UseVSyncForTiming": "false",
+      "FrameLimitEnable": null,
+      "ThreadedPresentation": null,
+      "upscale_multiplier": "1"
+    },
+    "EmuCore": {
+      "HostFs": "true",
+      "EnablePINE": "false",
+      "PINESlot": "28011"
+    }
+  },
+  "campaignProfileStatus": "Historical profile pending comparison with original input receipts."
+}

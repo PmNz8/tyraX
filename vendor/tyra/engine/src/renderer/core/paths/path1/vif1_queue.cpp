@@ -1157,11 +1157,15 @@ bool Vif1Queue::collectRetiredImmutableSpan(const void* base) {
 void Vif1Queue::arenaFrameEnd() {
 #if TYRA_FRAME_CHAIN_ARENA || TYRA_FRAME_PIPELINE_SUPPORT
   if (!TYRA_FRAME_CHAIN_ARENA && !runtimePipeline) return;
+#if !defined(TYRA_DISABLE_VIF_ARENA_REPORT) || !TYRA_DISABLE_VIF_ARENA_REPORT
   static u32 frames = 0;
+#endif
   if (arenaFrameBytes > arenaMaxFrameBytes) arenaMaxFrameBytes = arenaFrameBytes;
   if (arenaFrameBorrowed > arenaMaxBorrowed) arenaMaxBorrowed = arenaFrameBorrowed;
   arenaFrameBytes = 0;
   arenaFrameBorrowed = 0;
+#if !defined(TYRA_DISABLE_VIF_ARENA_REPORT) || !TYRA_DISABLE_VIF_ARENA_REPORT
+  // Modified by TyraX: quiet timing builds omit the periodic diagnostic only.
   if (++frames % 120 == 0) {
     Info memoryInfo;
     printf("FRAMEARENA frames=%lu peak=%lu resets=%lu fallbacks=%lu "
@@ -1191,6 +1195,7 @@ void Vif1Queue::arenaFrameEnd() {
 #endif
 #endif
   }
+#endif  // TYRA_DISABLE_VIF_ARENA_REPORT
 #endif
 }
 

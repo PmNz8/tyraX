@@ -1,0 +1,30 @@
+# Stage 3 DVD quadtree recovery
+
+The Windows base is PR2 at `fb2e42f44c20a0f924c35b371a28a1f65cff58d5`. The recovery branch is `codex/quadtree-resume-stage3` on `PmNz8/tyraX`.
+
+## Recovery checkpoint
+
+All 214 entries in the recovered ZIP inventory passed SHA-256 verification. The 151 restored files in `experiments/terrain-dvd` give the original Git tree `f1ed440a3123afc4d2ce7dc964d125b703a16865`. The VIF report switch is applied to the engine. A stock build retains the periodic report. A quiet build requires the define on the engine translation unit.
+
+The S2 and S3 generator arguments reproduced the final S2b and S3b overlays. All 15 source files in each matched byte for byte and both generated JSON manifests matched as dictionaries. The recovery inventory, overlay digests and Windows toolchain/profile are in [the checkpoint manifests](experiments/quadtree-resume/).
+
+At this checkpoint the native toolchain check passed and the Release editor build is in progress. The stock and quiet library builds, PCSX2 smoke test and DVD campaigns are pending. The archive report, reproduction guide and control inventory are available in the recovery ZIP. The original Stage 1 project inputs and Stage 3 diagnostic archive are being located. The planner is at the recovered revision.
+
+## Reproduce from a fresh clone
+
+Use separate, previously unused checkout and work directories. This machine uses `F:\CD\PS2_TEST` as the workspace. Its existing MSYS2 supplies UCRT64 GCC, CMake and Ninja. PS2DEV is under the current user's local application data.
+
+```powershell
+git clone --branch codex/quadtree-resume-stage3 --config core.autocrlf=false https://github.com/PmNz8/tyraX.git tyraX
+Set-Location tyraX
+$env:TYRAX_MSYS2_ROOT = 'F:\CC\TYRAX\tyraX\.tyrax-tools\msys64'
+& .\tools\toolchain\prepare-host.ps1
+& .\tools\toolchain\setup.ps1
+$env:CMAKE_BUILD_PARALLEL_LEVEL = '6'
+& .\build.ps1
+$work = Join-Path (Split-Path (Get-Location)) 'work'
+py -3.14 -B experiments/terrain-dvd/stage3/materialize3.py "$work/overlay-S2b" --variant S2
+py -3.14 -B experiments/terrain-dvd/stage3/materialize3.py "$work/overlay-S3b" --variant S3
+```
+
+Keep the external `TyraX_quadtree_odzyskane_zrodla_etap3.zip` beside the checkout. Its SHA-256 is `446582a7ec3978cca1b0c29c238589601426f0b968a77b93d4d9c2d91a2d9f6a`. The extracted copy is `../inputs/recovered`, including `recovery/R16`, `recovery/libtyra.a`, and the frozen input map. Archive and local build evidence must be identified separately.

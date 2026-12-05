@@ -1,0 +1,15 @@
+# Quiet VIF timing control
+
+`package.py --kit STAGE1 --work STAGE2_WORK --stage1 PREVIOUS_SCRATCH --out OUTPUT` collects the verified ten quiet runs, the original A/Q4 log-on controls, library and symbol hashes, per-frame traces and an English timing report. Reversal surfaces are counted from actual emitted lists or the native stride counters.
+
+The original measured and playable A and Q4 binaries, including all four full symbol files, are preserved separately in the work directory's `reference/stage1-binaries.tar.xz`. The compact release carries only its fingerprint and the individual member hashes in `reference/stage1-binaries-receipt.json` and `reference/elf-symbols-sha256.json`.
+
+The unmodified Stage 1 reference is archived alongside the compact bundle. Run `freeze.py TYRAX_DIRECTORY REFERENCE_OUTPUT` first. The tool extracts and verifies the compact ZIP, independently verifies the full Stage 1 bundle, extracts the original packed terrain and records input hashes.
+
+Rebuild the VIF queue against the archived engine headers with `build_library.py --source STAGE2_WORKTREE --repo CONFIGURED_TYRAX --library STAGE1/reference_native/library/libtyra.a --out QUIET_LIB`. The control compilation without the switch must reproduce the archived member byte for byte. Enabling `TYRA_DISABLE_VIF_ARENA_REPORT=1` omits the counter for the 120-frame report, its RAM query, four formatted output calls and their flushes. Ordinary arena accounting and errors remain enabled. The archive replacement preserves all other members.
+
+`build_fixture.py --kit STAGE1 --project s2 --repo CONFIGURED_TYRAX --src Q4_OVERLAY --library QUIET_LIB/libtyra.a --out NEW_BUILD` uses the frozen fixture compiler, inputs and link order. Add `--native` for A. This arm restores the exact original generated native terrain unit while keeping the same optical debugger guard, clock transport and counter capacity. Both images run from CD/DVD using the original Stage 1 ISO writer, PCSX2 profile and PINE readback. The A image carries QINDEX and QGEOM to preserve identical resource placement. Native A draws its original terrain.
+
+Run `bench.py --arm A-quiet --kit STAGE1 --repo CONFIGURED_TYRAX --pack EXTRACTED_Q4 --elf NEW_BUILD/bin/t2m.elf --out RESULTS --cache PCSX2_CACHE`. Repeat with the Q4-quiet arm. Each arm boots five times, with the short legacy pilot first, three full legacy repetitions and one central repetition. `summarize.py RESULTS/runs RESULTS/summary.json` reads decoded guest samples, identifies both turn frames, the largest post-start costs, the distribution at the periodic boundary and the actual submitted geometry. The compact header reports native draw counts in clock fields and Q geometry in the Q fields. Guest COP0 is divided by 294,912 ticks per millisecond. Raw files retain frame zero.
+
+The four source-level stdout calls and free-memory query are distinct from the renderer's VIF work. Stage 1's separate `diagnostics/printf` control suppressed only the known output and retained the query. A changed disc completion history may change the geometry across timing runs.
