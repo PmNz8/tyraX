@@ -2,9 +2,9 @@
 
 The Windows base is PR2 at `fb2e42f44c20a0f924c35b371a28a1f65cff58d5`. The recovery branch is `codex/quadtree-resume-stage3` on `PmNz8/tyraX`.
 
-**ZABLOKOWANE at the fresh game build.** Path B recovered 66 of 77 files under `inc` and `src` for each of the measured and playable projects. The eleven missing paths per project and their uses are in [the comparison report](experiments/quadtree-resume/report.md). Originals of those eleven paths from each project's directory on the old PC can complete the source inputs. Nine of them are common to the two projects. The full Stage 1 input tarball is another way to supply them. The planner remains at the recovered baseline revision.
+**ZABLOKOWANE at the fresh DVD baseline.** The single trial with the original native scene restored the `startFrame();` hook and produced a stock native ELF. The historical packager omitted `objects/bf34ba04ffb03ab4.json`. PR2 generated a scene with zero objects. The verified source inventory now covers **74/77** paths for measured `s2`, **75/77** for playable `s2final`, and **105/105** selected native archive paths. Recovery stopped at the manifest comparison pending originals from the old PC. [Trial and remaining paths](experiments/quadtree-resume/report.md)
 
-The verified handoff is `F:\CD\PS2_TEST\TyraX-PR2-etap3-przekazanie.zip`, 121,762,486 bytes. Its SHA-256 is `092b0aef271ec1948bca13cf4b6a141bd7205b253a3501b34db0e3e616d78984`. It contains the recovery through commit `ab0e4c8c` and an inventory covering all 216 payloads. [Transfer receipt](experiments/quadtree-resume/transfer.json)
+The handoff for this checkpoint is `F:\CD\PS2_TEST\TyraX-PR2-etap3-przekazanie-native.zip`. Its internal `TRANSFER-SHA256.json` identifies every payload. The branch carries the sealed ZIP's byte count and SHA-256. [Current transfer receipt](https://github.com/PmNz8/tyraX/blob/codex/quadtree-resume-stage3/experiments/quadtree-resume/transfer.json)
 
 ## Recovery checkpoint
 
@@ -16,7 +16,7 @@ The Release editor, stock PS2 engine and generated smoke game built on Windows. 
 
 Both planner configurations passed the host scale and lease controls. The 12 checkpoint replays matched the archived host summaries. The playable Stage 3 disc supplied 41 mapped game assets. Repacking the archived S3b diagnostic with those assets produced the original cold control ISO byte for byte. It booted from `cdrom0:` on this PC. Its eight frames included one 64 KiB read, 32 submissions, one publication and zero CRC errors. The playable archive also booted with three reads and nine publications by frame 209. See [the comparison](experiments/quadtree-resume/report.md) for the boundary between the archive control and a fresh PS2 benchmark.
 
-The latest controls completed both fault-injection runs through frame 719 and decoded every published cut. All six control ISO hashes matched. The full fresh timing, stability, seven-camera, deadline and RAM campaigns, the optimized candidate and its playable build remain pending. The playable control is `inputs/stage3/game/Skalna-Dolina-etap3.iso`. Its ELF is alongside it and the matching thin symbol file is `game-S3b/t2m.elf.sym` in the Stage 3 diagnostic tarball.
+The earlier optical controls completed both fault-injection runs through frame 719 and decoded every published cut. All six control ISO hashes matched. The full fresh timing, stability, seven-camera, deadline and RAM campaigns, the optimized candidate and its playable build remain pending. The playable control is `inputs/stage3/game/Skalna-Dolina-etap3.iso`. Its ELF is alongside it and the matching thin symbol file is `game-S3b/t2m.elf.sym` in the Stage 3 diagnostic tarball.
 
 ## Reproduce from a fresh clone
 
@@ -37,7 +37,7 @@ py -3.14 -B experiments/terrain-dvd/stage3/materialize3.py "$work/overlay-S3b" -
 
 Keep the external `TyraX_quadtree_odzyskane_zrodla_etap3.zip` beside the checkout. Its SHA-256 is `446582a7ec3978cca1b0c29c238589601426f0b968a77b93d4d9c2d91a2d9f6a`. The extracted copy is `../inputs/recovered`, including `recovery/R16`, `recovery/libtyra.a`, and the frozen input map. Archive and local build evidence must be identified separately.
 
-On another PC, unpack the handoff ZIP in a fresh directory. It contains the four original ZIPs, the verified partial projects, a Git bundle based on PR2, the stock and quiet libraries, and the raw new results. Run the following in the checkout to restore the workspace layout. The workspace root here is the parent of the checkout.
+On another PC, unpack the handoff ZIP in a fresh directory. It contains the five input ZIPs, the verified partial projects, a Git bundle based on PR2, the stock and quiet libraries, and the results of the native and optical checks. Run the following in the checkout to restore the workspace layout. The workspace root here is the parent of the checkout.
 
 ```powershell
 $ws = Split-Path (Get-Location)
@@ -51,6 +51,7 @@ $srcZips = @{
     stage2 = 'TyraX-quadtree-DVD-etap2.zip'
     stage3 = 'TyraX-quadtree-DVD-etap3.zip'
     recovered = 'TyraX_quadtree_odzyskane_zrodla_etap3.zip'
+    'native-stage3' = 'build-terrain-stage3.zip'
 }
 foreach ($key in $srcZips.Keys) {
     py -3.14 -m zipfile -e (Join-Path $ws $srcZips[$key]) "$inputs/$key"
@@ -61,22 +62,23 @@ py -3.14 -m tarfile -e "$work/path-b-sources.tar.xz" "$work/rebuilt"
 py -3.14 -B "$lab/restore_disc_assets.py" "$inputs/stage3/game" "$work/disc-assets"
 ```
 
-For a full independent regeneration of the partial projects, the following commands recreate the two donor projects with the pinned editor. The first uses the original heightfield. The second also uses native V256/D96, progressive NTSC, the recovered material, the disc’s texture and the title ID derived from its executable. Only a file matching the historical digest can enter the reconstructed project. The first donor's ELF also contains the exact native embedded collision grid. Neither donor supplies a gameplay measurement.
+The two earlier PR2 donors supplied files matching the frozen manifest. The first used the original heightfield. The second also used native V256/D96, progressive NTSC, the material, the disc’s texture and the game's title ID. The later instrumented project used the exact archived descriptor and the native test tools. The commands below document how the three sources contributed to the checkpoint. The transfer includes the assembled partial projects ready to accept the old PC's remaining files. [Native trial recipe](experiments/quadtree-resume/native-attempt.md)
 
 ```powershell
 $editor = (Resolve-Path 'build/tyrax-editor.exe').Path
 py -3.14 -B "$lab/make_source_donor.py" --editor $editor --inputs $inputs --parent "$work/generator-template"
 py -3.14 -B "$lab/make_source_donor.py" --editor $editor --inputs $inputs --parent "$work/generator-reference" --assets "$work/disc-assets"
-py -3.14 -B "$lab/recover_project.py" --inputs $inputs --repo . --assets "$work/disc-assets" --generated "$work/generator-template/t2m" --extra "$work/generator-reference/t2m" --out "$work/rebuilt"
+# The native trial recipe supplies the third project in a fresh reproduction.
+py -3.14 -B "$lab/recover_project.py" --inputs $inputs --repo . --assets "$work/disc-assets" --generated "$work/generator-template/t2m" --extra "$work/generator-reference/t2m" --extra "$inputs/native-stage3" --extra "$work/native-scene-attempt/t2m" --out "$work/rebuilt"
 py -3.14 -B "$lab/check_routes.py" --inputs $inputs --header "$work/rebuilt/s2/inc/terrain_heights.gen.hpp" --fixtures "$work/archival-fixtures" --donor-elf "$work/generator-template/t2m/bin/t2m.elf" --cxx $cxx --out "$work/routes"
 ```
 
 ## Resume with the old PC's source files
 
-The old packer read `%TEMP%\tyra-editor-test\s2` and `%TEMP%\tyra-editor-test\s2final`. Copy the directories to `$ws/from-old-pc/s2` and `$ws/from-old-pc/s2final`, or supply the eleven listed paths from each directory. This source route can recompile all 27 link units. The archived source building flags and link order come from `stage1/buildkit/inputs.json`. So far its preflight has been exercised on both real partial projects. Compilation/linking of the complete benchmark can be verified once the files arrive.
+The old packer read `%TEMP%\tyra-editor-test\s2` and `%TEMP%\tyra-editor-test\s2final`. Copy these directories to `$ws/from-old-pc/s2` and `$ws/from-old-pc/s2final`, or supply the four distinct file contents listed in the report. Both versions of `inc/scene_data.hpp`, either copy of `src/gen/scene_objects.gen.cpp`, and the measured `s2/src/terrain_game.cpp` complete the generated source inventory. For editor-level recovery also keep the original `objects/bf34ba04ffb03ab4.json`. The source builder takes the 27 build units, compile flags and link order from `stage1/buildkit/inputs.json`. The complete benchmark still requires a successful build and paired optical test.
 
 ```powershell
-py -3.14 -B "$lab/recover_project.py" --inputs $inputs --repo . --assets "$work/disc-assets" --generated "$work/rebuilt/s2" --extra "$work/rebuilt/s2final" --extra "$ws/from-old-pc/s2" --extra "$ws/from-old-pc/s2final" --out "$work/rebuilt"
+py -3.14 -B "$lab/recover_project.py" --inputs $inputs --repo . --assets "$work/disc-assets" --generated "$work/rebuilt/s2" --extra "$work/rebuilt/s2final" --extra "$inputs/native-stage3" --extra "$ws/from-old-pc/s2" --extra "$ws/from-old-pc/s2final" --out "$work/rebuilt"
 if ($LASTEXITCODE) { throw 'Source recovery failed' }
 $quiet = "$work/libraries/quiet/libtyra.a"
 foreach ($arm in 'S2b','S3b') {

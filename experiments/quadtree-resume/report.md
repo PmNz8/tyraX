@@ -6,26 +6,30 @@ The recovered inputs reproduce the published large-world and captured-checkpoint
 
 | Question | Status | Evidence |
 |---|---|---|
-| Has Stage 3 been reproduced? | **ZABLOKOWANE** for a fresh PS2/DVD baseline. | Host replays, route generation and six optical controls succeeded. Eleven original files in each game’s `inc` and `src` directories are still missing. |
+| Has Stage 3 been reproduced? | **ZABLOKOWANE** for a fresh PS2/DVD baseline. | The original native instrumenter and stock build succeeded. The generated scene has zero objects. Three source paths in `s2` and two in `s2final` still lack a matching original. |
 | Did a new planner improve performance? | No optimization run. | The instruction requires a confirmed fresh same-slot baseline before profiling or changing the planner. |
 | Does the complete system qualify? | Historical S3b **FAIL**. New build unassessed. | The archive exceeded the work and RAM limits and missed the image and detail targets. No fresh EE build reached the qualification campaign. |
 
 ## What blocks the source build
 
-The PR2 editor regenerated both the height header and the camera inputs. With the game files extracted from the disc, 66 of 77 paths under `inc/` and `src/` in each frozen project match their published digests. Both projects also have 27 historical object entries. The source builder recompiles these objects. Of 105 selected paths from the original native scene and its camera and instrumentation tools, 90 were recovered. This includes the material definition, the shipped indexed texture, the heightfield and all six camera files. The original source PNG has a different published digest from its shipped texture. [File-by-file recovery](reconstruction.json)
+The supplied native `build-terrain-stage3.zip` matches its historical SHA-256. It supplied all 15 previously missing native paths, including the original `t2m.tyra`, material texture, instrumenter and `stage2.hpp`. All 105 selected native paths now match the inventory. The PR2 editor generated the project from an isolated copy of that scene. The original instrumenter added the unique `startFrame();` call with `--default-material 1`. Its settings file matched the archived one byte for byte. The original `build_game.sh` compiled and linked the instrumented native A project with the stock engine. [Recipe, file hashes and ELF identity](native-attempt.json)
 
-The compact packer's source explicitly copied only the heightfield from the scene directory. Its two Stage 1 visual overlays and the Stage 2/3 diagnostic tarballs contain later overlays or finished executables. The Stage 2 and Stage 3 Git bundles are incremental quadtree experiment commits. The original scene descriptor, build-settings file and instrumented game loop are recorded by digest. The ordinary PR2 donor lacks the measured `startFrame()` hook at the insertion site. Applying the unmodified S3b overlay to it stops with `Expected one frozen source anchor:     startFrame();`. The stage requires the original row, memory, route and clock data used by `qdvd_stats.hpp`. A successful stock game build does not supply these.
+| Source inventory | Before native archive | Direct matches after instrumenting the scene | Verified files including earlier recovery |
+|---|---:|---:|---:|
+| Measured `s2` | 66/77 | 72/77 | **74/77** |
+| Playable `s2final` | 66/77 | 73/77 | **75/77** |
 
-The fastest recovery from the old PC is the two source trees under `%TEMP%\tyra-editor-test\s2` and `s2final`. The following eleven relative paths are sufficient additions to the partial reconstruction. Only `inc/scene_data.hpp` and `src/terrain_game.cpp` have different digests between the two projects. This makes thirteen distinct file contents.
+The original scene lists one object, ID `bf34ba04ffb03ab4`. Its body `objects/bf34ba04ffb03ab4.json` is absent from the source archive. The native packager's `obj*` exclusion also matches the `objects` directory. PR2 skips a referenced file it cannot open. In the actual generated game, `SCENE_OBJECT_COUNTS` is zero and the output has no `Player1` name. The previously recovered, hash-matched name table identifies it as `player-1`. The fresh native ELF therefore cannot establish a comparable game baseline.
 
-| Files still needed from each project | Use |
-|---|---|
-| `inc/stage2.hpp`, `src/terrain_game.cpp` | Native diagnostic clock, row and memory types, route and fixed-pose sampling, frame/drain ordering, and the measured or playable main loop. |
-| `src/gen/game_physics.gen.cpp`, `inc/terrain_game.hpp`, `inc/game_runtime.gen.hpp` | Terrain lifecycle and render hooks, generated game declarations and native physics integration. |
-| `inc/scene_data.hpp`, `inc/terrain_config.hpp`, `src/gen/scene_objects.gen.cpp`, `src/gen/flow_graph.gen.cpp` | Measured/playable scene settings, terrain configuration, player/object initialization and scene behaviour. |
-| `inc/live_pad.gen.hpp`, `src/gen/live_debug.gen.cpp` | Original input interface and the source on which the recovered optical fallback guard operates. |
+The direct differences also include the missing empty `src/gen/vu_scripts.boot` and the altered `inc/tyrax/names.gen.hpp`. Both files were already recovered exactly. The instrumented `src/terrain_game.cpp` matches the entire playable source file. The difference from the measured loop remains unexplained. All 27 compile units built, and none of their object files matched the frozen object hashes. The local ELF differed from both archived A executable hashes. [Direct source differences](native-attempt.json) · [Complete recovery inventory](reconstruction.json)
 
-The same files can be extracted from `buildkit/inputs.tar.xz` (SHA-256 `74a06de9b9757f6fb70e8a9a23fbca82c7aa4001ccedce93add3705d07f0b505`) inside the full quadtree Stage 1 kit. For an editor-level reconstruction, the earlier **native** `build-terrain-stage3.zip` contains `reference/scene/t2m.tyra`, `reference/scene/stage2-build-settings.json`, the editable material texture and `repro/stage2-tools/`, including `stage2.hpp`, `instrument.py` and `build_game.sh`. The missing paths have SHA-256 entries in the linked inventory. The finished diagnostic ELF and its thin symbol file suffice for the published optical control. Their contents do not include the C++ bodies or these editable scene files.
+| Remaining source path on the old PC | Project to copy from | Use |
+|---|---|---|
+| `inc/scene_data.hpp` | Both `s2` and `s2final` | Scene configuration and generated tables. The frozen versions have distinct hashes. |
+| `src/gen/scene_objects.gen.cpp` | Either project | Player/object data, IDs and counts. Both projects require the same bytes. |
+| `src/terrain_game.cpp` | `s2` | The measured frame loop and hook ordering. The playable version is already verified. |
+
+These are four distinct original file contents under `%TEMP%\tyra-editor-test`. For an editable scene also retrieve `objects/bf34ba04ffb03ab4.json` from the original project. The full quadtree Stage 1 kit’s `buildkit/inputs.tar.xz` also contains the four generated files. The single native trial ended at the manifest comparison. The optical controls below are from the earlier checkpoint. [Exact reproduction commands](native-attempt.md)
 
 ## Archived optical controls on this PC
 

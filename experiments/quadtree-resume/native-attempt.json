@@ -1,0 +1,155 @@
+{
+  "status": "ZABLOKOWANE",
+  "scope": "One native A source generation, instrumentation and stock link. Compared the same archived recipe directly to the s2 and s2final frozen inventories.",
+  "generator": {
+    "base": "fb2e42f44c20a0f924c35b371a28a1f65cff58d5",
+    "editorSHA256": "f5302ad2b5702d4be7bfeadea56e63deeda081f8804e995fff1156018aace015",
+    "version": "2.17.0",
+    "sceneSHA256": "25bf89fb9661e6813734ddad5f7caf9aa676b58b483d7dc2bebf4943ff46a68b",
+    "heightfieldSHA256": "6b0489b10870a6a94896e1145855378f572c4a595ba1a704ca892ec6e0db83c7",
+    "workSceneSHA256AfterBuild": "25bf89fb9661e6813734ddad5f7caf9aa676b58b483d7dc2bebf4943ff46a68b",
+    "missingSceneObjectFiles": [
+      "objects/bf34ba04ffb03ab4.json"
+    ],
+    "sceneObjectCounts": [
+      0
+    ],
+    "manifestedObjectName": "player-1",
+    "objectOmissionInPackager": "repro/package_stage3.py:154 (obj* also matches objects)",
+    "unavailableObjectInLoader": "PR2 src/project.cpp:6386-6387 skips a missing object file"
+  },
+  "archive": {
+    "archive": "build-terrain-stage3.zip",
+    "sha256": "625399d3b08a16060708665bcd156062108ff3eb7a968499d6bb67d14c6d4638",
+    "bytes": 18104563,
+    "publishedArchiveSHA256Matches": true,
+    "zipEntriesReadWithCRC": 2427,
+    "nativeManifestSHA256": "275c47e033d4c5bd38dad5c3fc49efc4d3fa7a523de4af63a86a34bbb0ebb5fd",
+    "previouslyMissingPathsMatched": 15,
+    "selectedNativePathsMatched": 105
+  },
+  "nativeRecoveredThisCheckpoint": {
+    "reference/scene/res/materials/skalna-albedo-128.png": "02b4e2f6c327d502711e1f2ceb9c6edf639cd6ce5c58edd88e4d93997cd179f4",
+    "reference/scene/stage2-build-settings.json": "fe767918d58dcf66d5a753e9ca05069effc15f05c05b36e3126e03fc3d413aa9",
+    "reference/scene/t2m.tyra": "25bf89fb9661e6813734ddad5f7caf9aa676b58b483d7dc2bebf4943ff46a68b",
+    "repro/stage2-tools/analyze_stage2.py": "5e70c49198c583dd5da26af972f6ed5a6f029574969dbdf568b196a35fabb340",
+    "repro/stage2-tools/build_game.sh": "3b220aeeca248539a8d23f628ec129570a98ec9be086c9f6fe7f60a455658072",
+    "repro/stage2-tools/instrument.py": "c430a8f4fcc78b0ce2156008439357fb0151ef489a2e9126e44000a52d331ac1",
+    "repro/stage2-tools/scheduler/README.md": "156bbdb5fc940fafe5cd713c4b60c90fce4bf79e256fbbede972b478e0d3b582",
+    "repro/stage2-tools/scheduler/build-provenance.json": "93f3a2b0748f1ce9e023e789dc180232c73941f425d6512fb38c2461f3a22b65",
+    "repro/stage2-tools/scheduler/install.py": "6e9742a1452e728e1d04f35e3d0f10d20f11918f0aa50cd0ea6147ce645fa057",
+    "repro/stage2-tools/scheduler/scout.json": "273d3bbc5dc2ee497d5edf197b16aab9d6e16eeaf5fb20ec411b70f1ece55b1a",
+    "repro/stage2-tools/scheduler/stop-candidate.json": "7720890bc7cb5b787d26745ca6010610964b64828e6578389160d6293f21da08",
+    "repro/stage2-tools/scheduler/terrain_rect_audit.hpp": "fc3346eaadf5d2780a573d8136a558eb1dc5e64562c5cc9cf527b837d57cce04",
+    "repro/stage2-tools/scheduler/terrain_scheduler.hpp": "0d0007750591223011b7106dbcf7db74a0ca7645cb2664a5a9d8e71dd921d6a3",
+    "repro/stage2-tools/stage2.hpp": "c55e57b15662efc13abd3c50aea75a0df59b40b9574d89ca5127e58ff2d5396d",
+    "repro/stage2-tools/visual.inc": "3d9e966d7353a5c8c3d19d38752e2ab64c02de0ad56538634f64cb6ede387d61"
+  },
+  "originalRecipe": {
+    "repro/README.md": "ae173e120d89c8786ce9ebeb124ed692b523549d8df4ff55d6e7fa67340380f6",
+    "repro/stage2-tools/instrument.py": "c430a8f4fcc78b0ce2156008439357fb0151ef489a2e9126e44000a52d331ac1",
+    "repro/stage2-tools/stage2.hpp": "c55e57b15662efc13abd3c50aea75a0df59b40b9574d89ca5127e58ff2d5396d",
+    "repro/stage2-tools/visual.inc": "3d9e966d7353a5c8c3d19d38752e2ab64c02de0ad56538634f64cb6ede387d61",
+    "repro/camera/terrain_benchmark_route.hpp": "7fa93882adb12016be3614176470ab8155c548c9060e7f60ef427a102fb4db50",
+    "repro/stage2-tools/build_game.sh": "3b220aeeca248539a8d23f628ec129570a98ec9be086c9f6fe7f60a455658072"
+  },
+  "instrumentation": {
+    "exitCode": 0,
+    "buildSettings": {
+      "default_view": 256.0,
+      "default_detail": 96.0,
+      "default_material": 1
+    },
+    "buildSettingsFileMatchesArchive": true,
+    "before": {
+      "    startFrame();": 0,
+      "cfg.fixedPose) : frame;": 0,
+      "    const auto pose = terrain_benchmark::sample(": 0,
+      "if (frame < capacity) samples[frame] = row;": 0
+    },
+    "after": {
+      "    startFrame();": 1,
+      "cfg.fixedPose) : frame;": 1,
+      "    const auto pose = terrain_benchmark::sample(": 1,
+      "if (frame < capacity) samples[frame] = row;": 1
+    },
+    "stage2HeaderSHA256": "c55e57b15662efc13abd3c50aea75a0df59b40b9574d89ca5127e58ff2d5396d"
+  },
+  "stockBuild": {
+    "exitCode": 0,
+    "compilerSHA256": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+    "librarySHA256": "16cd2a1b28e7f64110c6870af1b6acdd3b46c966b8ec1013b65c07d6005a87f1",
+    "elfSHA256": "27e041de47fec4a4f4dbc00a614a12173dd8afb9002d92913badb66a9368c22d",
+    "fullSymbolsSHA256": "7b1d167503b7e7185ac45f81fb20189875a240b9b8bdccb59205c293df949a06",
+    "emulatorBoots": 0
+  },
+  "measurementsRun": false,
+  "rawDirectory": "work/native-scene-attempt",
+  "arms": {
+    "s2": {
+      "inventory": 77,
+      "directMatches": 72,
+      "directDifferences": {
+        "inc/scene_data.hpp": {
+          "expected": "f5f6367dd02f8c4cb5f71c9b2b4b2e639217105ba143691851167c07e43074d9",
+          "generated": "a728e8e9479f05bf598d8154f7576cb4150a216558c2fe000d7aa7a36c051e93"
+        },
+        "inc/tyrax/names.gen.hpp": {
+          "expected": "2dccc812574c22a573a00aa0b709357bd3f67ae88f4b4aeb17c9c8bf17d8406f",
+          "generated": "0f23c5b34cc9fa984c8f7c5331394a6f4f1cfe06abac7e3f54896c72b56692a2"
+        },
+        "src/gen/scene_objects.gen.cpp": {
+          "expected": "0168466d517acaaaceebbbecbc529fe1bfb1ae6537a7b1c970aeba01b48deb94",
+          "generated": "d7b7280e238eb9f01a558c5302b19f39aead6b14322fdc43668c618fdc316cbe"
+        },
+        "src/gen/vu_scripts.boot": {
+          "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "generated": null
+        },
+        "src/terrain_game.cpp": {
+          "expected": "a97a766c774d814641b8025938a0d2a35e9a5559dadfcaf541c12b75061c9d34",
+          "generated": "41ae30695161d8b4128212c588a300ebadefe096641736926caecb1b2e5ad500"
+        }
+      },
+      "originalSourceElfSHA256": "8211dbaf8e657d86e9a71c429c43ecaab288f675118e20cee60a11d23f05ff33",
+      "objectCount": 27,
+      "compiledObjectMatches": 0,
+      "cumulativeExactFiles": 74,
+      "missingForSourceBuild": {
+        "inc/scene_data.hpp": "f5f6367dd02f8c4cb5f71c9b2b4b2e639217105ba143691851167c07e43074d9",
+        "src/terrain_game.cpp": "a97a766c774d814641b8025938a0d2a35e9a5559dadfcaf541c12b75061c9d34",
+        "src/gen/scene_objects.gen.cpp": "0168466d517acaaaceebbbecbc529fe1bfb1ae6537a7b1c970aeba01b48deb94"
+      }
+    },
+    "s2final": {
+      "inventory": 77,
+      "directMatches": 73,
+      "directDifferences": {
+        "inc/scene_data.hpp": {
+          "expected": "13fe7691a0459f858b272508c83accd5d55084756b91853856e40dba045be09b",
+          "generated": "a728e8e9479f05bf598d8154f7576cb4150a216558c2fe000d7aa7a36c051e93"
+        },
+        "inc/tyrax/names.gen.hpp": {
+          "expected": "2dccc812574c22a573a00aa0b709357bd3f67ae88f4b4aeb17c9c8bf17d8406f",
+          "generated": "0f23c5b34cc9fa984c8f7c5331394a6f4f1cfe06abac7e3f54896c72b56692a2"
+        },
+        "src/gen/scene_objects.gen.cpp": {
+          "expected": "0168466d517acaaaceebbbecbc529fe1bfb1ae6537a7b1c970aeba01b48deb94",
+          "generated": "d7b7280e238eb9f01a558c5302b19f39aead6b14322fdc43668c618fdc316cbe"
+        },
+        "src/gen/vu_scripts.boot": {
+          "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "generated": null
+        }
+      },
+      "originalSourceElfSHA256": "7de0c7180b81cd38ca8cdc8075fc4caca8becc2bbf69927cfb667e958049bf4a",
+      "objectCount": 27,
+      "compiledObjectMatches": 0,
+      "cumulativeExactFiles": 75,
+      "missingForSourceBuild": {
+        "inc/scene_data.hpp": "13fe7691a0459f858b272508c83accd5d55084756b91853856e40dba045be09b",
+        "src/gen/scene_objects.gen.cpp": "0168466d517acaaaceebbbecbc529fe1bfb1ae6537a7b1c970aeba01b48deb94"
+      }
+    }
+  }
+}

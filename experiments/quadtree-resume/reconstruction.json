@@ -3,7 +3,7 @@
     "recovered": {
       "inc/ao_data.gen.hpp": {
         "sha256": "d8c74cac7a5a7ab5420ddd06adb7179d2c195a40359b077e08d8dd696130b45e",
-        "source": "checkout/examples/blocks-terrain/inc/ao_data.gen.hpp"
+        "source": "additional-2/inc/ao_data.gen.hpp"
       },
       "inc/bag_array.gen.hpp": {
         "sha256": "9c1264a168526258dfe3b40bb6e15ef13bdec62480d244bc48a36f3d0993a960",
@@ -33,6 +33,10 @@
         "sha256": "2e860caae11e44d460723e905db7b55405fae035cc7e0637d6d8ad6552f7d0ae",
         "source": "PR2-generated/inc/font_data.gen.hpp"
       },
+      "inc/game_runtime.gen.hpp": {
+        "sha256": "301f65a308a7465df6f727852be0f1737d6678d7f7e620d3fb3acbe4f1327a35",
+        "source": "additional-2/inc/game_runtime.gen.hpp"
+      },
       "inc/hud_data.gen.hpp": {
         "sha256": "719b4d680600cbb685c4e76adc91e1409406edb26c637e6202c3556d551fad7a",
         "source": "PR2-generated/inc/hud_data.gen.hpp"
@@ -48,6 +52,10 @@
       "inc/input_replay.gen.hpp": {
         "sha256": "314b9d8bade2ba2f1380fab24b1f9c2abc5d898b4966f1cf4d3cf22d65a7466d",
         "source": "PR2-generated/inc/input_replay.gen.hpp"
+      },
+      "inc/live_pad.gen.hpp": {
+        "sha256": "452552a25dcbea682f6492befd3ae1183fb8eb48a86fa1d8f12823f681dd18bd",
+        "source": "additional-2/inc/live_pad.gen.hpp"
       },
       "inc/loading_data.gen.hpp": {
         "sha256": "849f9d3e27e4637eb447bb996df8f0d6002d5cb59add6938574e4910492cd5ec",
@@ -141,9 +149,21 @@
         "sha256": "fb551ce77da54b7509a3733b62235ecc58d00b358a3de4ee53df69e5d2e8f8f3",
         "source": "PR2-generated/inc/sound_bank.gen.hpp"
       },
+      "inc/stage2.hpp": {
+        "sha256": "c55e57b15662efc13abd3c50aea75a0df59b40b9574d89ca5127e58ff2d5396d",
+        "source": "additional-1/repro/stage2-tools/stage2.hpp"
+      },
       "inc/terrain_benchmark_route.hpp": {
         "sha256": "7fa93882adb12016be3614176470ab8155c548c9060e7f60ef427a102fb4db50",
         "source": "stage1/reference_native/repro/camera/terrain_benchmark_route.hpp"
+      },
+      "inc/terrain_config.hpp": {
+        "sha256": "84c052637066f7a9e2cd21fe3d4f43d945c2687a82b6c7259b023bdcca23fb03",
+        "source": "additional-2/inc/terrain_config.hpp"
+      },
+      "inc/terrain_game.hpp": {
+        "sha256": "012fa1bfb5bd49436f7152d6cf77c8354af7c2c0855bd3d44a2634e17a94593a",
+        "source": "additional-2/inc/terrain_game.hpp"
       },
       "inc/terrain_heights.gen.hpp": {
         "sha256": "254fe4135c53d19fca597c7ffd828331d426fb5a46a687ab6fd78c112f38ea83",
@@ -169,6 +189,10 @@
         "sha256": "b84bc237748fe39ade00f67199e239d4f618b349d6e3007c13047fbe03e7f563",
         "source": "PR2-generated/src/gen/credits.gen.cpp"
       },
+      "src/gen/flow_graph.gen.cpp": {
+        "sha256": "59eb28ed29b339f3e00d7ade3ce4b7165813e295e45944ff96f24f7412a7112f",
+        "source": "additional-2/src/gen/flow_graph.gen.cpp"
+      },
       "src/gen/game_collision.gen.cpp": {
         "sha256": "2809a4a220c590ce6b9dc94e5dfefe11ca4cc234cf9d71382c515df49ac5fa36",
         "source": "PR2-generated/src/gen/game_collision.gen.cpp"
@@ -176,6 +200,10 @@
       "src/gen/game_lighting.gen.cpp": {
         "sha256": "e653b208ae672013bae83652b3c85425b59789d0c65c7ced06085716a8952879",
         "source": "PR2-generated/src/gen/game_lighting.gen.cpp"
+      },
+      "src/gen/game_physics.gen.cpp": {
+        "sha256": "7eecffe71e2ff007abddbadfc945b36464283903799ec3dd1ef0adf7a2900c04",
+        "source": "additional-2/src/gen/game_physics.gen.cpp"
       },
       "src/gen/game_scene.gen.cpp": {
         "sha256": "a39fbd66eeae1efa64f74720f204fb3b7ed7579351d531365fc99ce624e9f692",
@@ -193,25 +221,29 @@
         "sha256": "c41787877b2adf8fa6da894eafe1dfef019631dae0de6d6ffa95fc63548c0c9e",
         "source": "PR2-generated/src/gen/input_replay.gen.cpp"
       },
+      "src/gen/live_debug.gen.cpp": {
+        "sha256": "26b8c73b4792989a8b92f516cdd3d716b101290c6c31ecc16ad2d6c88d6dbe9a",
+        "source": "additional-2/src/gen/live_debug.gen.cpp"
+      },
       "src/gen/live_link.gen.cpp": {
         "sha256": "24f808946415c4dc9fca0b586a689279fb76138df1e7f29d5a056070d81317a0",
-        "source": "checkout/examples/custom-nodes/src/gen/live_link.gen.cpp"
+        "source": "additional-2/src/gen/live_link.gen.cpp"
       },
       "src/gen/live_logic.gen.cpp": {
         "sha256": "7915e90a5ed8b75854f952283e0cb0bb71437c9fb4e072dd12087f7cfecfb152",
-        "source": "checkout/examples/deep-forest/src/gen/live_logic.gen.cpp"
+        "source": "additional-2/src/gen/live_logic.gen.cpp"
       },
       "src/gen/live_pad.gen.cpp": {
         "sha256": "6a5d0762cc724c31a745e7deb692b48b2defd59612af352a37610ed434a06360",
-        "source": "checkout/examples/deep-forest/src/gen/live_pad.gen.cpp"
+        "source": "additional-2/src/gen/live_pad.gen.cpp"
       },
       "src/gen/live_tex.gen.cpp": {
         "sha256": "7c799c350d8bb6d46ef821062d567964dda46795a53b3422548f92bdae8f4d51",
-        "source": "checkout/examples/custom-nodes/src/gen/live_tex.gen.cpp"
+        "source": "additional-2/src/gen/live_tex.gen.cpp"
       },
       "src/gen/live_time.gen.cpp": {
         "sha256": "80d239a176c6b96a6eb69bee5181bc9528974aa6a586c52b5b1ef22be269c2b6",
-        "source": "checkout/examples/deep-forest/src/gen/live_time.gen.cpp"
+        "source": "additional-2/src/gen/live_time.gen.cpp"
       },
       "src/gen/livedbg.sym": {
         "sha256": "9790894bd8c49db116b1027204004ea94ad1bc98e7b259b1a552036521652cc5",
@@ -267,12 +299,7 @@
       }
     },
     "missing": {
-      "inc/game_runtime.gen.hpp": "301f65a308a7465df6f727852be0f1737d6678d7f7e620d3fb3acbe4f1327a35",
-      "inc/live_pad.gen.hpp": "452552a25dcbea682f6492befd3ae1183fb8eb48a86fa1d8f12823f681dd18bd",
       "inc/scene_data.hpp": "f5f6367dd02f8c4cb5f71c9b2b4b2e639217105ba143691851167c07e43074d9",
-      "inc/stage2.hpp": "c55e57b15662efc13abd3c50aea75a0df59b40b9574d89ca5127e58ff2d5396d",
-      "inc/terrain_config.hpp": "84c052637066f7a9e2cd21fe3d4f43d945c2687a82b6c7259b023bdcca23fb03",
-      "inc/terrain_game.hpp": "012fa1bfb5bd49436f7152d6cf77c8354af7c2c0855bd3d44a2634e17a94593a",
       "obj-stage2/gen/credits.gen.o": "52d254b7f1c29f786c23d27f3961816071a902fda82244b8ad9e5068e14bdd75",
       "obj-stage2/gen/flow_graph.gen.o": "becde799059abf802baa905bbd8a64bb48f1a2c7e4698f9d41a47a93984ada8b",
       "obj-stage2/gen/game_collision.gen.o": "b5f0b3e4299acbe82ce0b794050927fb72039bdd89b87a85fad44b248311369e",
@@ -300,9 +327,6 @@
       "obj-stage2/save_system.gen.o": "748ac3cd888d41f738aa0ce0d76f83b9b272516b64703f9de96af04f5384baf9",
       "obj-stage2/scripts/example_interaction.o": "2781a1024af19c35d38dd4feb162baebeca322df748589ae288b1d717e6cddf2",
       "obj-stage2/terrain_game.o": "497fd18fe749d53819224d4cb92958b6ca6fa986d7d340b59991363228c1a405",
-      "src/gen/flow_graph.gen.cpp": "59eb28ed29b339f3e00d7ade3ce4b7165813e295e45944ff96f24f7412a7112f",
-      "src/gen/game_physics.gen.cpp": "7eecffe71e2ff007abddbadfc945b36464283903799ec3dd1ef0adf7a2900c04",
-      "src/gen/live_debug.gen.cpp": "26b8c73b4792989a8b92f516cdd3d716b101290c6c31ecc16ad2d6c88d6dbe9a",
       "src/gen/scene_objects.gen.cpp": "0168466d517acaaaceebbbecbc529fe1bfb1ae6537a7b1c970aeba01b48deb94",
       "src/terrain_game.cpp": "a97a766c774d814641b8025938a0d2a35e9a5559dadfcaf541c12b75061c9d34"
     }
@@ -311,7 +335,7 @@
     "recovered": {
       "inc/ao_data.gen.hpp": {
         "sha256": "d8c74cac7a5a7ab5420ddd06adb7179d2c195a40359b077e08d8dd696130b45e",
-        "source": "checkout/examples/blocks-terrain/inc/ao_data.gen.hpp"
+        "source": "additional-2/inc/ao_data.gen.hpp"
       },
       "inc/bag_array.gen.hpp": {
         "sha256": "9c1264a168526258dfe3b40bb6e15ef13bdec62480d244bc48a36f3d0993a960",
@@ -341,6 +365,10 @@
         "sha256": "2e860caae11e44d460723e905db7b55405fae035cc7e0637d6d8ad6552f7d0ae",
         "source": "PR2-generated/inc/font_data.gen.hpp"
       },
+      "inc/game_runtime.gen.hpp": {
+        "sha256": "301f65a308a7465df6f727852be0f1737d6678d7f7e620d3fb3acbe4f1327a35",
+        "source": "additional-2/inc/game_runtime.gen.hpp"
+      },
       "inc/hud_data.gen.hpp": {
         "sha256": "719b4d680600cbb685c4e76adc91e1409406edb26c637e6202c3556d551fad7a",
         "source": "PR2-generated/inc/hud_data.gen.hpp"
@@ -356,6 +384,10 @@
       "inc/input_replay.gen.hpp": {
         "sha256": "314b9d8bade2ba2f1380fab24b1f9c2abc5d898b4966f1cf4d3cf22d65a7466d",
         "source": "PR2-generated/inc/input_replay.gen.hpp"
+      },
+      "inc/live_pad.gen.hpp": {
+        "sha256": "452552a25dcbea682f6492befd3ae1183fb8eb48a86fa1d8f12823f681dd18bd",
+        "source": "additional-2/inc/live_pad.gen.hpp"
       },
       "inc/loading_data.gen.hpp": {
         "sha256": "849f9d3e27e4637eb447bb996df8f0d6002d5cb59add6938574e4910492cd5ec",
@@ -449,9 +481,21 @@
         "sha256": "fb551ce77da54b7509a3733b62235ecc58d00b358a3de4ee53df69e5d2e8f8f3",
         "source": "PR2-generated/inc/sound_bank.gen.hpp"
       },
+      "inc/stage2.hpp": {
+        "sha256": "c55e57b15662efc13abd3c50aea75a0df59b40b9574d89ca5127e58ff2d5396d",
+        "source": "additional-1/repro/stage2-tools/stage2.hpp"
+      },
       "inc/terrain_benchmark_route.hpp": {
         "sha256": "7fa93882adb12016be3614176470ab8155c548c9060e7f60ef427a102fb4db50",
         "source": "stage1/reference_native/repro/camera/terrain_benchmark_route.hpp"
+      },
+      "inc/terrain_config.hpp": {
+        "sha256": "84c052637066f7a9e2cd21fe3d4f43d945c2687a82b6c7259b023bdcca23fb03",
+        "source": "additional-2/inc/terrain_config.hpp"
+      },
+      "inc/terrain_game.hpp": {
+        "sha256": "012fa1bfb5bd49436f7152d6cf77c8354af7c2c0855bd3d44a2634e17a94593a",
+        "source": "additional-2/inc/terrain_game.hpp"
       },
       "inc/terrain_heights.gen.hpp": {
         "sha256": "254fe4135c53d19fca597c7ffd828331d426fb5a46a687ab6fd78c112f38ea83",
@@ -477,6 +521,10 @@
         "sha256": "b84bc237748fe39ade00f67199e239d4f618b349d6e3007c13047fbe03e7f563",
         "source": "PR2-generated/src/gen/credits.gen.cpp"
       },
+      "src/gen/flow_graph.gen.cpp": {
+        "sha256": "59eb28ed29b339f3e00d7ade3ce4b7165813e295e45944ff96f24f7412a7112f",
+        "source": "additional-2/src/gen/flow_graph.gen.cpp"
+      },
       "src/gen/game_collision.gen.cpp": {
         "sha256": "2809a4a220c590ce6b9dc94e5dfefe11ca4cc234cf9d71382c515df49ac5fa36",
         "source": "PR2-generated/src/gen/game_collision.gen.cpp"
@@ -484,6 +532,10 @@
       "src/gen/game_lighting.gen.cpp": {
         "sha256": "e653b208ae672013bae83652b3c85425b59789d0c65c7ced06085716a8952879",
         "source": "PR2-generated/src/gen/game_lighting.gen.cpp"
+      },
+      "src/gen/game_physics.gen.cpp": {
+        "sha256": "7eecffe71e2ff007abddbadfc945b36464283903799ec3dd1ef0adf7a2900c04",
+        "source": "additional-2/src/gen/game_physics.gen.cpp"
       },
       "src/gen/game_scene.gen.cpp": {
         "sha256": "a39fbd66eeae1efa64f74720f204fb3b7ed7579351d531365fc99ce624e9f692",
@@ -501,25 +553,29 @@
         "sha256": "c41787877b2adf8fa6da894eafe1dfef019631dae0de6d6ffa95fc63548c0c9e",
         "source": "PR2-generated/src/gen/input_replay.gen.cpp"
       },
+      "src/gen/live_debug.gen.cpp": {
+        "sha256": "26b8c73b4792989a8b92f516cdd3d716b101290c6c31ecc16ad2d6c88d6dbe9a",
+        "source": "additional-2/src/gen/live_debug.gen.cpp"
+      },
       "src/gen/live_link.gen.cpp": {
         "sha256": "24f808946415c4dc9fca0b586a689279fb76138df1e7f29d5a056070d81317a0",
-        "source": "checkout/examples/custom-nodes/src/gen/live_link.gen.cpp"
+        "source": "additional-2/src/gen/live_link.gen.cpp"
       },
       "src/gen/live_logic.gen.cpp": {
         "sha256": "7915e90a5ed8b75854f952283e0cb0bb71437c9fb4e072dd12087f7cfecfb152",
-        "source": "checkout/examples/deep-forest/src/gen/live_logic.gen.cpp"
+        "source": "additional-2/src/gen/live_logic.gen.cpp"
       },
       "src/gen/live_pad.gen.cpp": {
         "sha256": "6a5d0762cc724c31a745e7deb692b48b2defd59612af352a37610ed434a06360",
-        "source": "checkout/examples/deep-forest/src/gen/live_pad.gen.cpp"
+        "source": "additional-2/src/gen/live_pad.gen.cpp"
       },
       "src/gen/live_tex.gen.cpp": {
         "sha256": "7c799c350d8bb6d46ef821062d567964dda46795a53b3422548f92bdae8f4d51",
-        "source": "checkout/examples/custom-nodes/src/gen/live_tex.gen.cpp"
+        "source": "additional-2/src/gen/live_tex.gen.cpp"
       },
       "src/gen/live_time.gen.cpp": {
         "sha256": "80d239a176c6b96a6eb69bee5181bc9528974aa6a586c52b5b1ef22be269c2b6",
-        "source": "checkout/examples/deep-forest/src/gen/live_time.gen.cpp"
+        "source": "additional-2/src/gen/live_time.gen.cpp"
       },
       "src/gen/livedbg.sym": {
         "sha256": "9790894bd8c49db116b1027204004ea94ad1bc98e7b259b1a552036521652cc5",
@@ -572,15 +628,14 @@
       "src/scripts/example_interaction.cpp": {
         "sha256": "46808abd7766854bbb1a88d9663991bd75ea2291b6918f92262bb1a13c99f1a9",
         "source": "PR2-generated/src/scripts/example_interaction.cpp"
+      },
+      "src/terrain_game.cpp": {
+        "sha256": "41ae30695161d8b4128212c588a300ebadefe096641736926caecb1b2e5ad500",
+        "source": "additional-2/src/terrain_game.cpp"
       }
     },
     "missing": {
-      "inc/game_runtime.gen.hpp": "301f65a308a7465df6f727852be0f1737d6678d7f7e620d3fb3acbe4f1327a35",
-      "inc/live_pad.gen.hpp": "452552a25dcbea682f6492befd3ae1183fb8eb48a86fa1d8f12823f681dd18bd",
       "inc/scene_data.hpp": "13fe7691a0459f858b272508c83accd5d55084756b91853856e40dba045be09b",
-      "inc/stage2.hpp": "c55e57b15662efc13abd3c50aea75a0df59b40b9574d89ca5127e58ff2d5396d",
-      "inc/terrain_config.hpp": "84c052637066f7a9e2cd21fe3d4f43d945c2687a82b6c7259b023bdcca23fb03",
-      "inc/terrain_game.hpp": "012fa1bfb5bd49436f7152d6cf77c8354af7c2c0855bd3d44a2634e17a94593a",
       "obj-stage2/gen/credits.gen.o": "329ac9410c6c8cc419d5750b832fc28f749a6517d3c9090f0a675984091a1e91",
       "obj-stage2/gen/flow_graph.gen.o": "f934cc7608144041e38433b404b4c565abd19f6e771640f9f4e86d17dba41f0f",
       "obj-stage2/gen/game_collision.gen.o": "c636328e551db22d47b369b94d48804e1c7a4c234b1f67936264e1600d3110e3",
@@ -608,11 +663,7 @@
       "obj-stage2/save_system.gen.o": "5a0881a8b7ee3f600d87ed8442c1fbb0ea05e906e0e3d533feb2a9ab34ea2734",
       "obj-stage2/scripts/example_interaction.o": "7c03ac8ea48a1370e3d45cdcda5e1cc3129f974dc7312d3380fcc9c491a11999",
       "obj-stage2/terrain_game.o": "5bec42eff0d111de78d566d44a557991e106121f9ab3de3ef09d5a63f6284c88",
-      "src/gen/flow_graph.gen.cpp": "59eb28ed29b339f3e00d7ade3ce4b7165813e295e45944ff96f24f7412a7112f",
-      "src/gen/game_physics.gen.cpp": "7eecffe71e2ff007abddbadfc945b36464283903799ec3dd1ef0adf7a2900c04",
-      "src/gen/live_debug.gen.cpp": "26b8c73b4792989a8b92f516cdd3d716b101290c6c31ecc16ad2d6c88d6dbe9a",
-      "src/gen/scene_objects.gen.cpp": "0168466d517acaaaceebbbecbc529fe1bfb1ae6537a7b1c970aeba01b48deb94",
-      "src/terrain_game.cpp": "41ae30695161d8b4128212c588a300ebadefe096641736926caecb1b2e5ad500"
+      "src/gen/scene_objects.gen.cpp": "0168466d517acaaaceebbbecbc529fe1bfb1ae6537a7b1c970aeba01b48deb94"
     }
   },
   "native": {
@@ -925,6 +976,10 @@
         "sha256": "ea6670f8379bf26577b65be4c41bb1bec437a249e42c04056e7421418ae7108f",
         "source": "disc-assets/HUD/USE.PNG"
       },
+      "reference/scene/res/materials/skalna-albedo-128.png": {
+        "sha256": "02b4e2f6c327d502711e1f2ceb9c6edf639cd6ce5c58edd88e4d93997cd179f4",
+        "source": "additional-1/reference/scene/res/materials/skalna-albedo-128.png"
+      },
       "reference/scene/res/materials/skalna-base.mtl": {
         "sha256": "57ae6f4556aa85dbb88fad5e61b9b4bf06048cbd18d571803091d4f7bb684380",
         "source": "disc-assets/MATERIALS/SKALNA-BASE.MTL"
@@ -944,6 +999,14 @@
       "reference/scene/src/scripts/example_interaction.cpp": {
         "sha256": "46808abd7766854bbb1a88d9663991bd75ea2291b6918f92262bb1a13c99f1a9",
         "source": "PR2-generated/src/scripts/example_interaction.cpp"
+      },
+      "reference/scene/stage2-build-settings.json": {
+        "sha256": "fe767918d58dcf66d5a753e9ca05069effc15f05c05b36e3126e03fc3d413aa9",
+        "source": "additional-1/reference/scene/stage2-build-settings.json"
+      },
+      "reference/scene/t2m.tyra": {
+        "sha256": "25bf89fb9661e6813734ddad5f7caf9aa676b58b483d7dc2bebf4943ff46a68b",
+        "source": "additional-1/reference/scene/t2m.tyra"
       },
       "reference/scene/terrain-main.heights": {
         "sha256": "6b0489b10870a6a94896e1145855378f572c4a595ba1a704ca892ec6e0db83c7",
@@ -973,27 +1036,59 @@
         "sha256": "b4faba286b9396209419cd0d7083cb43878095d4e36194ebf6c5e4dd74da9962",
         "source": "stage1/reference_native/repro/camera/visual_suite.py"
       },
+      "repro/stage2-tools/analyze_stage2.py": {
+        "sha256": "5e70c49198c583dd5da26af972f6ed5a6f029574969dbdf568b196a35fabb340",
+        "source": "additional-1/repro/stage2-tools/analyze_stage2.py"
+      },
+      "repro/stage2-tools/build_game.sh": {
+        "sha256": "3b220aeeca248539a8d23f628ec129570a98ec9be086c9f6fe7f60a455658072",
+        "source": "additional-1/repro/stage2-tools/build_game.sh"
+      },
       "repro/stage2-tools/hardware_trace_analysis.py": {
         "sha256": "7270b8779fd12e016b8a9d579a6aa3dcd956029f2f7d9c9490c392786ab3eb66",
-        "source": "checkout/tools/hardware_trace_analysis.py [CRLF]"
+        "source": "additional-1/repro/stage2-tools/hardware_trace_analysis.py"
+      },
+      "repro/stage2-tools/instrument.py": {
+        "sha256": "c430a8f4fcc78b0ce2156008439357fb0151ef489a2e9126e44000a52d331ac1",
+        "source": "additional-1/repro/stage2-tools/instrument.py"
+      },
+      "repro/stage2-tools/scheduler/README.md": {
+        "sha256": "156bbdb5fc940fafe5cd713c4b60c90fce4bf79e256fbbede972b478e0d3b582",
+        "source": "additional-1/repro/stage2-tools/scheduler/README.md"
+      },
+      "repro/stage2-tools/scheduler/build-provenance.json": {
+        "sha256": "93f3a2b0748f1ce9e023e789dc180232c73941f425d6512fb38c2461f3a22b65",
+        "source": "additional-1/repro/stage2-tools/scheduler/build-provenance.json"
+      },
+      "repro/stage2-tools/scheduler/install.py": {
+        "sha256": "6e9742a1452e728e1d04f35e3d0f10d20f11918f0aa50cd0ea6147ce645fa057",
+        "source": "additional-1/repro/stage2-tools/scheduler/install.py"
+      },
+      "repro/stage2-tools/scheduler/scout.json": {
+        "sha256": "273d3bbc5dc2ee497d5edf197b16aab9d6e16eeaf5fb20ec411b70f1ece55b1a",
+        "source": "additional-1/repro/stage2-tools/scheduler/scout.json"
+      },
+      "repro/stage2-tools/scheduler/stop-candidate.json": {
+        "sha256": "7720890bc7cb5b787d26745ca6010610964b64828e6578389160d6293f21da08",
+        "source": "additional-1/repro/stage2-tools/scheduler/stop-candidate.json"
+      },
+      "repro/stage2-tools/scheduler/terrain_rect_audit.hpp": {
+        "sha256": "fc3346eaadf5d2780a573d8136a558eb1dc5e64562c5cc9cf527b837d57cce04",
+        "source": "additional-1/repro/stage2-tools/scheduler/terrain_rect_audit.hpp"
+      },
+      "repro/stage2-tools/scheduler/terrain_scheduler.hpp": {
+        "sha256": "0d0007750591223011b7106dbcf7db74a0ca7645cb2664a5a9d8e71dd921d6a3",
+        "source": "additional-1/repro/stage2-tools/scheduler/terrain_scheduler.hpp"
+      },
+      "repro/stage2-tools/stage2.hpp": {
+        "sha256": "c55e57b15662efc13abd3c50aea75a0df59b40b9574d89ca5127e58ff2d5396d",
+        "source": "additional-1/repro/stage2-tools/stage2.hpp"
+      },
+      "repro/stage2-tools/visual.inc": {
+        "sha256": "3d9e966d7353a5c8c3d19d38752e2ab64c02de0ad56538634f64cb6ede387d61",
+        "source": "additional-1/repro/stage2-tools/visual.inc"
       }
     },
-    "missing": {
-      "reference/scene/res/materials/skalna-albedo-128.png": "02b4e2f6c327d502711e1f2ceb9c6edf639cd6ce5c58edd88e4d93997cd179f4",
-      "reference/scene/stage2-build-settings.json": "fe767918d58dcf66d5a753e9ca05069effc15f05c05b36e3126e03fc3d413aa9",
-      "reference/scene/t2m.tyra": "25bf89fb9661e6813734ddad5f7caf9aa676b58b483d7dc2bebf4943ff46a68b",
-      "repro/stage2-tools/analyze_stage2.py": "5e70c49198c583dd5da26af972f6ed5a6f029574969dbdf568b196a35fabb340",
-      "repro/stage2-tools/build_game.sh": "3b220aeeca248539a8d23f628ec129570a98ec9be086c9f6fe7f60a455658072",
-      "repro/stage2-tools/instrument.py": "c430a8f4fcc78b0ce2156008439357fb0151ef489a2e9126e44000a52d331ac1",
-      "repro/stage2-tools/scheduler/README.md": "156bbdb5fc940fafe5cd713c4b60c90fce4bf79e256fbbede972b478e0d3b582",
-      "repro/stage2-tools/scheduler/build-provenance.json": "93f3a2b0748f1ce9e023e789dc180232c73941f425d6512fb38c2461f3a22b65",
-      "repro/stage2-tools/scheduler/install.py": "6e9742a1452e728e1d04f35e3d0f10d20f11918f0aa50cd0ea6147ce645fa057",
-      "repro/stage2-tools/scheduler/scout.json": "273d3bbc5dc2ee497d5edf197b16aab9d6e16eeaf5fb20ec411b70f1ece55b1a",
-      "repro/stage2-tools/scheduler/stop-candidate.json": "7720890bc7cb5b787d26745ca6010610964b64828e6578389160d6293f21da08",
-      "repro/stage2-tools/scheduler/terrain_rect_audit.hpp": "fc3346eaadf5d2780a573d8136a558eb1dc5e64562c5cc9cf527b837d57cce04",
-      "repro/stage2-tools/scheduler/terrain_scheduler.hpp": "0d0007750591223011b7106dbcf7db74a0ca7645cb2664a5a9d8e71dd921d6a3",
-      "repro/stage2-tools/stage2.hpp": "c55e57b15662efc13abd3c50aea75a0df59b40b9574d89ca5127e58ff2d5396d",
-      "repro/stage2-tools/visual.inc": "3d9e966d7353a5c8c3d19d38752e2ab64c02de0ad56538634f64cb6ede387d61"
-    }
+    "missing": {}
   }
 }
