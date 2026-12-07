@@ -104,7 +104,7 @@ def run(out):
     reproduction = read(out / "reproduction/clean-checkout.json")
     audit = read(out / "host/cold-equivalence.json")
     assert game["passed"] and reproduction["ordinaryIsoMatchesOriginal"]
-    guide = FORK.replace("codex/quadtree-stage4-repro", reproduction["implementationCommit"])
+    guide = FORK.replace("codex/quadtree-stage4-repro", read(out / "source/lineage.json")["portable"]["head"])
 
     geometry_rows, quality_rows, worse, worse_rich, passes = [], [], [], [], []
     def near_ok(view):
@@ -195,7 +195,7 @@ def run(out):
                f"The linked image has a further {allowance:,} bytes of unattributed allocated sections and alignment gaps. "
                f"The last stationary sample was {r['last']['charged']:,} bytes. Residency and descriptor high-water marks update on allocation. General heap and renderer caches are sampled at the recorded anchors. [Cycle ends and allocation breakdown](details.md)", "",
                "## Reproduce the experiment", "",
-               f"The ordinary free-flight ISO booted through the optical API with HostFS disabled. The booted ELF, map payloads and on-disc layout are verified. A clean clone on the same Windows PC rebuilt matching executables and reproduced the ordinary image byte for byte. It ran the full campaign again. Its 24 additional cold boots, independent GS captures, RAM pair, host checkpoint and 180-frame smoke have separate results. [Clean checkout receipt](reproduction/clean-checkout.json) · [Offline replay guide](source/PORTABLE.md) · [Guide in the fork]({guide})", "",
+               f"The ordinary free-flight ISO booted through the optical API with HostFS disabled. The booted ELF, map payloads and on-disc layout are verified. A clean clone on the same Windows PC rebuilt matching executables and reproduced the ordinary image byte for byte. Its comparison with S2b found quality regressions in {len(reproduction['regressedGsCameras'])}/7 GS views. Its 24 additional cold boots, independent GS captures, RAM pair, host checkpoint and 180-frame smoke have separate results. [Clean checkout receipt](reproduction/clean-checkout.json) · [Offline replay guide](source/PORTABLE.md) · [Guide in the fork]({guide})", "",
                f"- Ordinary ISO SHA-256 `{game['copiedDiscSHA256']}`",
                f"- Embedded ordinary ELF SHA-256 `{game['copiedElfSHA256']}`",
                f"- Stage 3 implementation base `{BASE}`", "",
@@ -209,6 +209,14 @@ def run(out):
         replicated.append((route,ff["frames"],fmt(s2["plannerMs"]),fmt(ff["plannerMs"]),f"{ff['workMs']['max']:.3f}"))
     details += table("## Independent clean-checkout campaign", ["Route","Post-start frames per arm","S2b planner P50 / P95 / P99 / max, ms","Final planner P50 / P95 / P99 / max, ms","Final worst work, ms"], replicated)
     details += ["Each of the 24 fresh discs reproduced its original ISO, embedded ELF and packed terrain hashes. The captures use their own timing observations and draw lists. [Independent observations and comparisons](reproduction/clean-checkout.json) · [Independent integer timing](reproduction/timing/) · [Independent GS views](reproduction/quality/)", ""]
+
+    fresh_images = []
+    for control_camera, final_camera in zip(reproduction["cameras"]["S2b"], reproduction["cameras"]["final"], strict=True):
+        camera = f"{final_camera['route']} f{final_camera['frame']}"
+        fresh_images.append((camera,cell(control_camera),cell(final_camera)))
+    details += table("### Independently captured views", ["Camera","Second S2b near P95 (m) / missing pixels",
+                                                           "Second final near P95 (m) / missing pixels"],fresh_images)
+    details += ["Each RGB capture and its draw list share one optical history. The primary seven-view table and this repeat retain their own reversals and coverage counts.", ""]
 
     keys = ("planner","work","select","prepare","service","submit","endFrame","presentWait","fullLoop","period","singleExact","decodeAtom")
     details += table("## Clock distributions",["Interval","S2b post-start P50 / P95 / P99 / max, ms","Final post-start P50 / P95 / P99 / max, ms","S2b / final startup max, ms"],

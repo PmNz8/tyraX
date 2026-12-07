@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 
+from archive4 import verify_camera_capture
 from aggregate4 import ROUTES, read, save, sha
 
 
@@ -60,7 +61,7 @@ def compare(reference, fresh, checkout, out, save_series=False):
     reads=sum(int(r["q_realReads"]) for r in rows)
     data["smoke"]={"frames":len(rows),"guestDvdReadRequests":reads,"receipt":optical(smoke/"run.json")}
     require(len(rows) == 180 and reads > 0, "Invalid optical smoke")
-    data["clocks"],data["cameras"] = {},{}
+    data["clocks"],data["cameras"],data["progress"] = {},{},{}
     for arm in ("S2b","final"):
         raw = results/"timing"/arm
         for route,n in ROUTES.items():
@@ -80,16 +81,38 @@ def compare(reference, fresh, checkout, out, save_series=False):
         for tag in ("central","legacy"):
             f = optical(fresh/"film"/arm/("strip-GS-"+tag)/"guest/run.json")
             same_disc(f,read(reference/"quality"/arm/"GS-cuts"/tag/"receipt.json"),arm+" GS "+tag)
-            samples = read(results/"quality"/arm/"GS-cuts"/tag/"guest-depth.json")
-            require(samples["elf"] == f["embedded_elf"]["sha256"] and samples["sourceTrace"] == sha(fresh/"film"/arm/("strip-GS-"+tag)/"guest/payload.bin"),"GS trace")
+            f["payload_sha256"] = sha(fresh/"film"/arm/("strip-GS-"+tag)/"guest/payload.bin")
+            camera_root = results/"quality"/arm
+            verify_camera_capture(lambda name: (camera_root/name).read_bytes(), tag, f, cams)
+            if save_series:
+                save(out/"quality"/arm/"GS-cuts"/tag/"receipt.json", f)
         require(len(cams) == 7, "Missing optical cameras")
-        data["cameras"][arm]=[{k:v[k] for k in ("route","frame","nearP95","nearMissing","drawn","triangles")} for v in cams]
+        data["cameras"][arm]=[{k:v[k] for k in ("route","frame","nearP95","nearMissing","nativeOnlyBeyondBothEdges2px","drawn","triangles")} for v in cams]
+        data["progress"][arm] = {"hold":read(results/"stability"/arm/"hold.json"), "paced":{}}
+        for speed in ("20","40"):
+            folder = results/"deadlines"/arm/speed
+            deadlines = read(folder/"deadlines.json")
+            elapsed = read(folder/"elapsed.json")
+            data["progress"][arm]["paced"][speed] = {"onTime":deadlines["within30"],"persistent":deadlines["held30"],
+                                                     "windowMs":elapsed["windowMs"]}
         for tag in ("stop-resume","rich-legacy","rich-central","rich-pace20","rich-pace40"):
             same_disc(optical(fresh/"runs"/arm/tag/"guest/run.json"),read(reference/"runtime"/arm/tag/"receipt.json"),arm+" "+tag)
         if save_series:
             for name in ("GS","GS-cuts","GS-captures"):
                 shutil.copytree(results/"quality"/arm/name,out/"quality"/arm/name,dirs_exist_ok=True)
 
+    pairs = zip(data["cameras"]["S2b"], data["cameras"]["final"], strict=True)
+    data["regressedGsCameras"] = []
+    data["absoluteGsCamerasPassing"] = []
+    for control, candidate in pairs:
+        camera = (candidate["route"], candidate["frame"])
+        require(camera == (control["route"],control["frame"]), "Mismatched control and final camera")
+        key = f"{camera[0]} f{camera[1]}"
+        if (candidate["nearP95"] > control["nearP95"] + 1e-6 or
+                candidate["nearMissing"] > control["nearMissing"]):
+            data["regressedGsCameras"].append(key)
+        if candidate["nearP95"] <= 0.1 and candidate["nearMissing"] == candidate["nativeOnlyBeyondBothEdges2px"] == 0:
+            data["absoluteGsCamerasPassing"].append(key)
     for name in ("long-strip","long-zero"):
         same_disc(optical(fresh/"ram/final/runs"/name/"guest/run.json"),read(reference/"ram/final"/(name+"-receipt.json")),name)
     ram=read(fresh/"ram/final/ledger/high-water.json")

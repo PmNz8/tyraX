@@ -75,7 +75,7 @@ py -3 -B $runner post --phase film --arm both --work $work
 py -3 -B $runner post --phase ram --arm final --work $work
 ```
 
-After a fresh `all` run, compare the authored discs, embedded guests, terrain hashes, workload lengths and measured outcomes with the reference archive. Optical timing and cuts have separate values for each boot. The comparison records both measurement populations.
+After a fresh `all` run, compare the authored discs, embedded guests, terrain hashes, workload lengths and measured outcomes with the reference archive. Optical timing and cuts have separate values for each boot. The comparison records both measurement populations, verifies the RGB pixels against the corresponding draw-list receipt for every repeated camera, and compares held cuts and spatial deadlines. The supplementary tables in the reference report show the independent clocks and seven camera observations side by side for S2b and final.
 
 ```powershell
 py -3 -B .\experiments\terrain-dvd\stage4\compare4.py --reference $observed --work $work --out "$work\comparison"

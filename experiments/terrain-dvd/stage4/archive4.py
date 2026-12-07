@@ -36,6 +36,24 @@ def select(root, portable_bundle):
         members["source/portable.bundle"] = portable_bundle
     return members
 
+def verify_camera_capture(read_bytes, route, proof, seven):
+    def read(name):
+        return json.loads(read_bytes(name))
+    shots = f"GS-captures/strip-GS-{route}"
+    frames = read(shots+".json")
+    cut = read(f"GS-cuts/{route}/guest-depth.json")
+    assert proof["passed"] and not proof["hostfs"] and proof["pine_entry"]["matches_elf"]
+    assert proof["payload_sha256"] == cut["sourceTrace"] and proof["image_sha256"] == cut["iso"]
+    assert proof["embedded_elf"]["sha256"] == cut["elf"]
+    assert len(frames) == len(cut["samples"]) == (5 if route == "central" else 2)
+    for capture, draw in zip(frames, cut["samples"]):
+        frame = draw["frame"]
+        assert frame == capture["frame"] and draw["cut"] == capture["cut"] and draw["drawn"] == capture["draw"]
+        assert capture["pose"] == draw["pose"] and capture["rgbSHA256"] == draw["rgbSHA256"]
+        with Image.open(io.BytesIO(read_bytes(f"{shots}-{frame}.png"))) as rgb:
+            assert rgb.size == (448,448) and digest(rgb.convert("RGB").tobytes()) == draw["rgbSHA256"]
+        assert any(v["route"] == route and v["frame"] == frame and v["drawn"] == len(draw["drawn"]) for v in seven)
+
 def validate_receipts(z):
     def read(name):
         return json.loads(z.read(name))
@@ -51,23 +69,13 @@ def validate_receipts(z):
                 assert receipt["passed"] and not receipt["hostfs"] and receipt["pine_entry"]["matches_elf"]
                 assert receipt["frames"] == n and read(base+"/summary.json")["postFrames"] == n-1
                 assert z.getinfo(base+"/frames.csv.gz").file_size > 0
-        seven = read(f"quality/{arm}/GS/seven.json")
-        assert len(seven)==7
-        for route in ("central", "legacy"):
-            shots = f"quality/{arm}/GS-captures/strip-GS-{route}"
-            frames = read(shots+".json")
-            case = f"quality/{arm}/GS-cuts/{route}"
-            proof, cut = read(case+"/receipt.json"), read(case+"/guest-depth.json")
-            assert proof["payload_sha256"] == cut["sourceTrace"] and proof["image_sha256"] == cut["iso"]
-            assert proof["embedded_elf"]["sha256"] == cut["elf"]
-            assert len(frames) == len(cut["samples"]) == (5 if route == "central" else 2)
-            for image, draw in zip(frames, cut["samples"]):
-                frame = draw["frame"]
-                assert frame == image["frame"] and draw["cut"] == image["cut"] and draw["drawn"] == image["draw"]
-                assert image["pose"] == draw["pose"] and image["rgbSHA256"] == draw["rgbSHA256"]
-                with Image.open(io.BytesIO(z.read(f"{shots}-{frame}.png"))) as rgb:
-                    assert rgb.size == (448,448) and digest(rgb.convert("RGB").tobytes()) == draw["rgbSHA256"]
-                assert any(v["route"] == route and v["frame"] == frame and v["drawn"] == len(draw["drawn"]) for v in seven)
+        for prefix in ("quality", "reproduction/quality"):
+            camera_root = f"{prefix}/{arm}/"
+            seven = read(camera_root+"GS/seven.json")
+            assert len(seven)==7
+            for route in ("central", "legacy"):
+                proof = read(camera_root+f"GS-cuts/{route}/receipt.json")
+                verify_camera_capture(lambda name: z.read(camera_root+name), route, proof, seven)
     game = read("game/verification.json")
     iso = z.read("game/Skalna-Dolina-etap4.iso")
     elf = z.read("game/Skalna-Dolina-etap4.elf")
