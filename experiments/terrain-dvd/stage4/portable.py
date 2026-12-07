@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import shutil
+import struct
 import subprocess
 import sys
 import tarfile
@@ -79,6 +80,32 @@ def verify_inputs(tree, expected):
             raise ValueError(f"Incorrect fixture: {path}")
 
 
+def ee_runtime_files(directory):
+    """The release's cc1plus is a 32-bit Windows executable."""
+    for name in ("libisl-23.dll", "libmpc-3.dll"):
+        path = directory / name
+        if not path.is_file():
+            return False
+        with path.open("rb") as f:
+            if f.read(2) != b"MZ":
+                return False
+            f.seek(60)
+            header = f.read(4)
+            if len(header) != 4:
+                return False
+            f.seek(struct.unpack("<I", header)[0])
+            if f.read(6) != struct.pack("<4sH", b"PE", 0x014c):
+                return False
+    return True
+
+
+def preserve_partial(build):
+    if build.is_dir() and not (build / "manifest.json").is_file():
+        saved = Path(tempfile.mkdtemp(dir=build.parent, prefix=build.name + "-interrupted-"))
+        build.rename(saved / "partial")
+        print(f"Preserved the incomplete build under {saved}", flush=True)
+
+
 class Experiment:
     def __init__(self, a):
         self.w = a.work.resolve()
@@ -90,6 +117,7 @@ class Experiment:
         self.controls = self.inputs / "controls"
         self.library = self.inputs / "quiet/libtyra.a"
         self.results = self.w / "results"
+        self.ee_runtime = a.ee_runtime
         self.manifest = read(FIXTURES / "inputs.json")
         self.cxx = Path(shutil.which(str(a.cxx)) or a.cxx).expanduser().resolve() if a.cxx else None
         self.sdk = a.ps2dev.expanduser().resolve() if a.ps2dev else None
@@ -144,6 +172,18 @@ class Experiment:
         gcc = self.sdk / "ee/bin/mips64r5900el-ps2-elf-g++.exe"
         if not gcc.is_file() or sha(gcc) != self.manifest["compiler"]:
             raise ValueError(f"Reference EE compiler checksum mismatch: {gcc}")
+        if self.ee_runtime:
+            candidates = [Path(self.ee_runtime)]
+        else:
+            candidates = [gcc.parent, REPO / ".tyrax-tools/msys64/mingw32/bin"]
+            if self.cxx:
+                candidates.append(self.cxx.parent.parent.parent / "mingw32/bin")
+            candidates.extend(Path(d) for d in os.get_exec_path() if d)
+        runtime = next((p for p in candidates if ee_runtime_files(p)), None)
+        if runtime is None:
+            raise ValueError("Set --ee-runtime or TYRAX_EE_RUNTIME to MinGW32/bin with i686 libisl-23.dll and libmpc-3.dll.")
+        os.environ["TYRAX_EE_RUNTIME"] = str(runtime.resolve())
+
 
     def emulator(self):
         self.compiler()
@@ -156,6 +196,7 @@ class Experiment:
     def build(self, label, overlay, expected=None):
         self.toolchain()
         build = self.w / ("build-" + label)
+        preserve_partial(build)
         elf = build / "bin/t2m.elf"
         if not (build / "manifest.json").is_file():
             call("quiet/build_fixture.py", "--repo", REPO, "--kit", self.kit, "--library", self.library,
@@ -232,6 +273,7 @@ class Experiment:
     def film(self, arm):
         self.toolchain()
         build = self.w / ("build-film-" + arm)
+        preserve_partial(build)
         if not (build / "manifest.json").is_file():
             self.fixtures("film-build", arm)
         self.cases(build / "bin/t2m.elf", self.s3 / "plans/film3.json", self.w / "film" / arm)
@@ -253,6 +295,13 @@ class Experiment:
         call("stage2runtime/audit_stream.py", fault, EXPERIMENT / "regular/regular_patterns.hpp")
         call("stage4/validation4.py", "fault", EXPERIMENT, fault, self.results / "pilot/fault.json")
         if not remaining:
+            followup = self.w / "fault-recovery-plan.json"
+            write(followup, [{"name":"fault-recovery", "frames":1200, "route":1, "rich":1,
+                              "delay":5, "fail":4, "crc":6}])
+            self.cases(elf, followup, runs)
+            call("stage2runtime/audit_stream.py", runs/"fault-recovery", EXPERIMENT / "regular/regular_patterns.hpp")
+            call("stage4/validation4.py", "fault", EXPERIMENT, runs/"fault-recovery", self.results/"pilot/fault-recovery.json")
+        if not remaining:
             call("stage4/validation4.py", "progress", EXPERIMENT, runs / "stop-resume", self.pack / "QINDEX.BIN",
                  self.results / "pilot/restart-120.json")
         hold = self.w / "stop-light-plan.json"
@@ -273,6 +322,12 @@ class Experiment:
              self.results / "pilot/restart-480.json")
 
     def q2(self):
+        host = self.w / "host/Q2"
+        call("stage3/host.py", "--overlay", self.controls / "Q2", "--index", self.pack / "QINDEX.BIN",
+             "--witness", self.s3 / "stability/Q2/witness.json", "--cxx", self.cxx, "--out", host)
+        old = read(host / "host.json")["0"]
+        if old["last120Distinct"] != 2 or old["last120Changes"] != 119:
+            raise ValueError("The fixed-camera historical Q2 cycle did not reproduce")
         guest = self.build("Q2", self.controls / "Q2")
         self.cases(guest, self.s3 / "plans/q2.json", self.w / "q2")
         case = self.w / "q2/q2-pace40/guest"
@@ -285,6 +340,7 @@ class Experiment:
     def ram(self, arm):
         self.toolchain()
         self.emulator()
+        preserve_partial(self.w / ("build-ram-" + arm))
         if not (self.w / ("build-ram-" + arm) / "manifest.json").is_file():
             self.fixtures("ram-build", arm)
         self.fixtures("ram-run", arm)
@@ -341,7 +397,7 @@ def main():
     parser.add_argument("--phase", choices=("cold", "profile", "rich", "film", "ram"), help="raw data to postprocess")
     parser.add_argument("--cxx", default=os.environ.get("CXX") or shutil.which("g++"))
     for name, env in (("ps2dev", "PS2DEV"), ("pcsx2", "TYRAX_PCSX2"), ("ini", "TYRAX_PCSX2_INI"),
-                      ("nm", "NM"), ("zstd", "ZSTD_DLL")):
+                      ("nm", "NM"), ("zstd", "ZSTD_DLL"), ("ee-runtime", "TYRAX_EE_RUNTIME")):
         parser.add_argument("--" + name, type=Path, default=os.environ.get(env))
     a = parser.parse_args()
     if a.work.resolve().is_relative_to(REPO):

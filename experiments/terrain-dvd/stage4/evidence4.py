@@ -142,6 +142,8 @@ def captures(work, out, arm):
         copy_rich(work / "runs" / arm / tag, out / "runtime" / arm / tag)
     if arm == "final":
         copy_rich(work / "runs/final/delayed-fault", out / "runtime/final/delayed-fault")
+        copy_rich(work / "runs/fault-long-final/fault-recovery", out / "runtime/final/fault-recovery")
+        copy_rich(work / "runs/extra-final/restart-extra", out / "runtime/final/restart-extra")
     for route in ("central", "legacy"):
         evidence = receipt(work / "film" / arm / ("strip-GS-" + route))
         d = read(out / "quality" / arm / "GS-cuts" / route / "guest-depth.json")

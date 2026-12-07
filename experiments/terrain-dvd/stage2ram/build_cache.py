@@ -16,6 +16,9 @@ def change(text,old,new):
     return text.replace(old,new)
 
 def main(a):
+    ee_runtime = os.environ.get("TYRAX_EE_RUNTIME")
+    if ee_runtime:
+        os.environ["PATH"] = ee_runtime + os.pathsep + os.environ.get("PATH", "")
     spec=importlib.util.spec_from_file_location("frozen",a.kit/"buildkit/build_q.py")
     mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
     quiet="174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3"
