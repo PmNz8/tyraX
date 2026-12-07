@@ -6,7 +6,7 @@ The branch contains the experiment sources, a frozen map and guest build kit, an
 
 Use Windows x64, Python 3.11 or later with NumPy and Pillow, a MinGW-w64 C++20 compiler and the Windows PS2DEV v2.0.0 SDK with GCC 15.2.0. The archive digest for that SDK is `bab98ee210c62aa3bd98d9bdda2af3f92a628e6e3d63e4b52f243ae56e3eb4ce`. The extracted kit records the compiler digest, the SDK release URL and the original toolchain inventory at `inputs/kit/reference_native/toolchain/versions.json`. Use the version-matched SDK from the [PS2DEV release](https://github.com/ps2dev/ps2dev/releases/tag/v2.0.0).
 
-The Windows SDK uses a 32-bit EE compiler backend. It loads `libisl-23.dll` and `libmpc-3.dll` from the MSYS2 **MINGW32** profile. The reference machine has packages `mingw-w64-i686-isl` 0.28-1 and `mingw-w64-i686-mpc` 1.4.1-1. Install those two packages in MSYS2 when setting up a new machine (`pacman -S --needed mingw-w64-i686-isl mingw-w64-i686-mpc`). The runner detects MINGW32 next to a UCRT64 host compiler. For a separate installation, set `TYRAX_EE_RUNTIME` to its `mingw32/bin` directory. Only EE compiler subprocesses use the 32-bit DLLs.
+The Windows SDK uses a 32-bit EE compiler backend. It loads `libisl-23.dll` and `libmpc-3.dll` from the MSYS2 **MINGW32** profile. The reference machine has packages `mingw-w64-i686-isl` 0.28-1 and `mingw-w64-i686-mpc` 1.4.1-1. Install those two packages in MSYS2 when setting up a new machine (`pacman -S --needed mingw-w64-i686-isl mingw-w64-i686-mpc`). The runner detects MINGW32 next to a UCRT64 host compiler. For a separate installation, set `TYRAX_EE_RUNTIME` to its `mingw32/bin` directory. Only EE compiler subprocesses use the 32-bit DLLs. [MSYS2 ISL package](https://packages.msys2.org/packages/mingw-w64-i686-isl) · [MSYS2 MPC package](https://packages.msys2.org/packages/mingw-w64-i686-mpc)
 
 For optical tests, install the reference Windows x64 PCSX2 2.8.2 build, complete its setup and select a BIOS from your own console. The executable digest for the measurements is `982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3`. The runner reads the BIOS selection from that installation's INI and applies the archived benchmark profile to a fresh temporary data directory per boot. The PINE port is allocated on loopback per boot. All disc tests run with HostFS disabled. The ordinary DVD input and IOP inventory test uses a local x64 `libzstd.dll`. [PCSX2 release](https://github.com/PCSX2/pcsx2/releases/tag/v2.8.2)
 
@@ -73,6 +73,13 @@ py -3 -B $runner post --phase profile --work $work
 py -3 -B $runner post --phase rich --arm both --work $work
 py -3 -B $runner post --phase film --arm both --work $work
 py -3 -B $runner post --phase ram --arm final --work $work
+```
+
+After a fresh `all` run, compare the authored discs, embedded guests, terrain hashes, workload lengths and measured outcomes with the reference archive. Optical timing and cuts have separate values for each boot. The comparison records both measurement populations.
+
+```powershell
+py -3 -B .\experiments\terrain-dvd\stage4\compare4.py --reference $observed --work $work --out "$work\comparison"
+py -3 -B .\experiments\terrain-dvd\stage4\archive4.py verify .\experiments\terrain-dvd\stage4\reference\measurements.zip
 ```
 
 Each command accepts `--cxx`, `--ps2dev`, `--pcsx2`, `--ini`, `--nm`, `--ee-runtime` and `--zstd` instead of environment variables. The default `nm` is under `PS2DEV/ee/bin`; an explicit `NM` overrides it. The default Zstandard DLL is adjacent to `CXX`. Each command verifies frozen inputs. Successful builds and optical captures are reusable. To measure a new independent campaign, pick a fresh scratch directory. After an interrupted capture or build, preserve its partial directory for diagnosis, move that directory aside, and rerun the same command.

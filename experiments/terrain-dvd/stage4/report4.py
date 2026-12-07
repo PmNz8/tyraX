@@ -104,6 +104,7 @@ def run(out):
     reproduction = read(out / "reproduction/clean-checkout.json")
     audit = read(out / "host/cold-equivalence.json")
     assert game["passed"] and reproduction["ordinaryIsoMatchesOriginal"]
+    guide = FORK.replace("codex/quadtree-stage4-repro", reproduction["implementationCommit"])
 
     geometry_rows, quality_rows, worse, worse_rich, passes = [], [], [], [], []
     def near_ok(view):
@@ -156,8 +157,8 @@ def run(out):
         ("95% of persistent demand within 30 frames", ", ".join(f"{r['speed']} m/s {r['deadlines']['within30']}/{r['deadlines']['held30']}" for r in deadlines if r["arm"]=="final") + ".")])
     report += ["## Why planning took time", "",
         "At the historical S3b maximum, legacy-2 f9595, selection alone took 103.018 ms. In a fresh S3b replay the sampled camera-demand walk took 0.37 ms at central f3656. The 253 physical acquisitions at that frame spent 32.71 ms rebuilding free intervals and 17.59 ms in the allocator itself. At legacy f9595 there were 89 acquisitions, with 12.90 ms spent rebuilding intervals. Full boot histories are retained for the bounded hooks. DVD completion times can shift the worst frame between runs. [Selector regions, repeat counts and instrumentation overhead](details.md)", "",
-        "The candidate keeps exact structural certificates in a fixed 64-entry cache, re-prices their stitch changes against the live view and checks leases again at publication. It prepares the free intervals once per resource revision. A single resumable calculation checks the next balancing split or recovery quartet. A ready in-flight transaction can continue before another sort. The DVD reader may start the next page already admitted to that transaction using the existing two buffers. [Keys, invalidation and memory limits](https://github.com/PmNz8/tyraX/blob/codex/quadtree-stage4-repro/experiments/terrain-dvd/stage4/CACHE.md)", "",
-        "Both timing arms use 64 slots, a 3 MiB arena and the same quiet renderer on the 1,024 m terrain sampled every 2 m. Q2 supplies the historical speed and oscillation controls. S3b uses 96 slots only for profiling. The source geometry, player collision, R16/G0 strips, 448 × 448 camera, 60° FOV, admission limit of 15,000 visible triangles and geometry preparation budget are shared. [Frozen inputs and configuration](inputs/)", ""]
+        "The candidate keeps exact structural certificates in a fixed 64-entry cache, re-prices their stitch changes against the live view and checks leases again at publication. It prepares the free intervals once per resource revision. A single resumable calculation checks the next balancing split or recovery quartet. A ready in-flight transaction can continue before another sort. The DVD reader may start the next page already admitted to that transaction using the existing two buffers. [Keys, invalidation and memory limits](inputs/CACHE.md)", "",
+        "The guest boots from ISO9660 in PCSX2 2.8.2 with HostFS disabled. Both timing arms use 64 slots, a 3 MiB arena and the same quiet renderer on the 1,024 m terrain sampled every 2 m. Q2 supplies the historical speed and oscillation controls. S3b uses 96 slots only for profiling. The source geometry, player collision, R16/G0 strips, 448 × 448 camera, 60° FOV, admission limit of 15,000 visible triangles and geometry preparation budget are shared. [Frozen inputs and configuration](inputs/)", ""]
     time_rows=[]
     for route in (*ROUTES, "all"):
         s, f = (timing[a][route] for a in ARMS)
@@ -179,7 +180,7 @@ def run(out):
     report += table("## Seven matched cameras", ["Camera","S2b GS cut","Final GS cut","S2b rich cut","Final rich cut"],quality_rows)
     report += ["Each cell gives near-depth P95 in metres and the number of missing native near pixels. Each GS measurement uses the pose and draw list decoded from the same capture as its 448 × 448 RGB image. Rich and GS runs have separate optical histories. Timing comes from the light builds. [Original frames, draw lists, reference comparisons and hashes](quality/)", ""]
     report += ["## Stability, progress and memory", "",
-        f"The restored Q2 checkpoint alternated 52 and 55 leaves, with {history['changesFinal120']} changes in its last 120 stationary frames. "
+        f"The historical Q2 window maxima were 15.485 ms for the 2,010-frame legacy prefix, 4.886 ms at 20 m/s and 11.763 ms at 40 m/s. The restored Q2 checkpoint alternated 52 and 55 leaves, with {history['changesFinal120']} changes in its last 120 stationary frames. "
         f"S2b and final each held one canonical surface. The final light hold recorded {terminal['last120']['plannerCounters']['atoms']} exact atoms, "
         f"{terminal['last120']['streamCounters']['q_realReads']} reads and a peak queue of {terminal['last120']['queuePeak']}. In the original 120 moving frames S2b published {holds['S2b']['resumedChanges']} changes and final {holds['final']['resumedChanges']}. "
         + resume_text + f" The extended capture recorded {len(resumed)} publications during 480 moving frames. [Surface signatures, publications and light counters](stability/)", "",
@@ -194,12 +195,21 @@ def run(out):
                f"The linked image has a further {allowance:,} bytes of unattributed allocated sections and alignment gaps. "
                f"The last stationary sample was {r['last']['charged']:,} bytes. Residency and descriptor high-water marks update on allocation. General heap and renderer caches are sampled at the recorded anchors. [Cycle ends and allocation breakdown](details.md)", "",
                "## Reproduce the experiment", "",
-               f"The ordinary free-flight ISO booted through the optical API with HostFS disabled. The booted ELF, map payloads and on-disc layout are verified. A separate clone on the same Windows PC rebuilt matching executables and reproduced the ordinary image byte for byte. It also reran the host checkpoint, the Q2 control and an independent 180-frame optical smoke test. [Clean checkout receipt](reproduction/clean-checkout.json) · [Second-machine setup and commands]({FORK})", "",
+               f"The ordinary free-flight ISO booted through the optical API with HostFS disabled. The booted ELF, map payloads and on-disc layout are verified. A clean clone on the same Windows PC rebuilt matching executables and reproduced the ordinary image byte for byte. It ran the full campaign again. Its 24 additional cold boots, independent GS captures, RAM pair, host checkpoint and 180-frame smoke have separate results. [Clean checkout receipt](reproduction/clean-checkout.json) · [Second-machine setup and commands]({guide})", "",
                f"- Ordinary ISO SHA-256 `{game['copiedDiscSHA256']}`",
                f"- Embedded ordinary ELF SHA-256 `{game['copiedElfSHA256']}`",
                f"- Stage 3 implementation base `{BASE}`", "",
                "The ordinary build, flight proof and per-file disc hashes are in the game directory. Each measured arm has its own ELF and ISO receipts. [Playable DVD and ELF](game/) · [Raw integer timing and hottest-frame windows](timing/)", ""]
     details = ["# Stage 4 supplementary measurements",""] + profile_report(out)
+    details += ["The historical S3b maximum was whole work 103.837 ms, selection 103.018 ms, preparation 0.155 ms and endFrame 0.473 ms at legacy-2 f9595. The fresh S3b boot reached central f3642 with 99.254 ms of full-loop work. The bounded selector windows in the profile retain their own execution histories. [Historical S3b timing](profile/historical-S3b.json) · [Fresh S3b captures](profile/S3b/)", ""]
+    replicated = []
+    for route in (*ROUTES, "all"):
+        s2 = reproduction["clocks"]["S2b"][route]
+        ff = reproduction["clocks"]["final"][route]
+        replicated.append((route,ff["frames"],fmt(s2["plannerMs"]),fmt(ff["plannerMs"]),f"{ff['workMs']['max']:.3f}"))
+    details += table("## Independent clean-checkout campaign", ["Route","Post-start frames per arm","S2b planner P50 / P95 / P99 / max, ms","Final planner P50 / P95 / P99 / max, ms","Final worst work, ms"], replicated)
+    details += ["Each of the 24 fresh discs reproduced its original ISO, embedded ELF and packed terrain hashes. The captures use their own timing observations and draw lists. [Independent observations and comparisons](reproduction/clean-checkout.json) · [Independent integer timing](reproduction/timing/) · [Independent GS views](reproduction/quality/)", ""]
+
     keys = ("planner","work","select","prepare","service","submit","endFrame","presentWait","fullLoop","period","singleExact","decodeAtom")
     details += table("## Clock distributions",["Interval","S2b post-start P50 / P95 / P99 / max, ms","Final post-start P50 / P95 / P99 / max, ms","S2b / final startup max, ms"],
         [(k,fmt(control["ms"][k]),fmt(final["ms"][k]),f"{control['startMs'][k]['max']:.3f} / {final['startMs'][k]['max']:.3f}") for k in keys])

@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import re
 import tempfile
 import zipfile
 
@@ -110,7 +111,7 @@ def build(root, dest, portable):
             for name, source in sorted(members.items()):
                 data=source.read_bytes()
                 if name.endswith((".md",".json",".csv",".txt",".ini")):
-                    normalized=data.lower().replace(b"\\",b"/")
+                    normalized=re.sub(rb"[/\\]+",b"/",data.lower())
                     if b"c:/users/" in normalized or b"/appdata/local/temp/" in normalized:
                         raise ValueError(f"Machine-local path in public evidence: {name}")
                 index[name]={"bytes":len(data),"sha256":digest(data)}
