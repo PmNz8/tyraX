@@ -1,0 +1,12 @@
+# Physical feasibility certificates
+
+Stage 4 retains the Stage 3 split, merge, stitch and recovery tests. Each published leaf owns a live descriptor, so the 64-slot experiment and the separately supported 96-slot diagnostic each fit the 96 candidate ranking entries. A stable depth-first ordinal breaks equal priorities. The ranking inspects demand every planning pass. A current beneficiary is checked before exact alternatives.
+
+A certificate is indexed by the operation, target, optional donor and resource revision. Each of its six price steps stores the old and proposed stitch masks, including retired and changed neighbors. The four-way, 16-set array overwrites stale entries first and then the least recently used entry in the set. Structural refusals and approvals use the same key. The 128-entry view cache expires on each new selection view. Camera-dependent admission re-prices each step from the actual visible cost. The final hand-off proposes fresh masks and the active transaction rechecks the live view, revision, lease generation and readiness before publication.
+
+The immutable DVD catalogue and geometry belong to one boot. An allocation changes the store sequence. A publication changes the cut revision. A permanent source failure changes the fault revision. The resource key also tracks held slots, protected draws, the ordering and ties of eviction ages, resident limit, stream representation and protected frontier. Slots drawn in consecutive frames advance together. The frame number alone does not expire structural certificates. The arena and descriptor count belong to the fixed build. No certificate owns a geometry slot.
+
+The physical simulator retains an address-ordered interval list as it adds or evicts leases. An exact cache hit is pinned before a missing variant can choose it as a victim. A recovery quartet is immediately feasible when its maximum new descriptor count fits after retirement and one existing free extent covers the sum of its geometry blocks. Other quartets use the exact allocator. The previous surface remains valid during each simulated and real transition.
+
+The checkpoint harness tests the candidate against a cold feasibility calculation before mutation. The sparse-world adapter independently checks complete coverage, two-to-one balance and edge masks. The opt-in light logger times the geometry-service portion of preparation. Its combined planning clock includes the selector, physical reservation, final validation and publication. [Experiment overview](README.md)
+

@@ -1,0 +1,1 @@
+FIELDS="activeBytes pinnedBytes incomingBytes cachedBytes protectedBytes biggestFree totalFree freeSpans slotUse arenaHigh heldBytes waitingBytes evictions refusals arenaOverhead reservedRecords".split()

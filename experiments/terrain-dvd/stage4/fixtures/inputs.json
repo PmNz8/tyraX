@@ -1,0 +1,563 @@
+{
+  "archive": "stage4-inputs.tar.xz",
+  "archiveSHA256": "4777f08ca44f754c63529e7a5ff8a20bb64d2beafb427e79ba4b2db6dde5dc68",
+  "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+  "files": {
+    "R16/QGEOM.BIN": {
+      "bytes": 1595392,
+      "sha256": "78d81c8ed7d896835b63ea0234d6ac5f5c8c122a3bda4679d5e3e955eb076228"
+    },
+    "R16/QINDEX.BIN": {
+      "bytes": 109232,
+      "sha256": "229cb861d99abb27f596f03f4ec2db01a4fa421c26f43c4ead58396ad957cbd4"
+    },
+    "controls/Q2/bootstrap.inc": {
+      "bytes": 4780,
+      "sha256": "a6796dee7e878e3533d0acba59a7df0180da60faa57149e0d39d0630e48dcd61"
+    },
+    "controls/Q2/disc_guard.py": {
+      "bytes": 1350,
+      "sha256": "01d327df42e5b98fef6490d4b9ec2fcb855c5ed482f5b520fcfc5336ca786778"
+    },
+    "controls/Q2/flight_controls.py": {
+      "bytes": 3365,
+      "sha256": "653a9f76ee7dad0b7664b8b601428a381be2599d554dca17ff1560cec963b61c"
+    },
+    "controls/Q2/overlay.py": {
+      "bytes": 3406,
+      "sha256": "4a3c8e003115c09b67df436dd6919b54221723bd017f4911d8e07a2f127dcde5"
+    },
+    "controls/Q2/qcut.hpp": {
+      "bytes": 15971,
+      "sha256": "6d342f03796c04830cd53d6868a4bbde290a46571c790e267549d63b894bd719"
+    },
+    "controls/Q2/qdvd_pages.hpp": {
+      "bytes": 2530,
+      "sha256": "5faef148fe53c194c0cc9996b9881e8341af9130f65bfdf59c163554d906fe6b"
+    },
+    "controls/Q2/qdvd_runtime.hpp": {
+      "bytes": 7011,
+      "sha256": "a1afd8a3d91019e62543ec16c1c75986595e1954daee395f97a79cebfde69b1c"
+    },
+    "controls/Q2/qdvd_stats.hpp": {
+      "bytes": 5992,
+      "sha256": "07b41cc44044d1c2d7bd9275ee1ec67ddae774535f3e8381cc67fcdfcce59c6e"
+    },
+    "controls/Q2/regular_patterns.hpp": {
+      "bytes": 167711,
+      "sha256": "e053c1b9047e5b0c097ee72ca0b06be13948b5e4bed9b2f157a0bbd8c5e93912"
+    },
+    "controls/Q2/regular_store.hpp": {
+      "bytes": 6872,
+      "sha256": "80423011152a1ee8ca4f013892b0e4350e173e5dcbdc2f8d961d0851755240c0"
+    },
+    "controls/Q2/survey.hpp": {
+      "bytes": 1187,
+      "sha256": "c101f7e8e0ac14f11dede0f548f19541fa1c827738a3642cf40bd556775ccb40"
+    },
+    "controls/Q2/topology.hpp": {
+      "bytes": 3174,
+      "sha256": "5de2ff40eceb5572db06d07541d701bbad3dc65982e3183da6971a2daa975f43"
+    },
+    "controls/Q2/transaction.inc": {
+      "bytes": 4659,
+      "sha256": "c0539aeff53741df2c4aec31ea073848831d48803c693ade2ddbfa32609bc216"
+    },
+    "controls/S2b/admission.inc": {
+      "bytes": 7321,
+      "sha256": "a29d8a7a545c0ea5dcd3d266513af9a85d5f781790836ff2f0722dfbd1094e26"
+    },
+    "controls/S2b/bootstrap.inc": {
+      "bytes": 5580,
+      "sha256": "c30988f5656f84bcd4c587838069646fed384d248c480fbbdefe4032138f1e8c"
+    },
+    "controls/S2b/capacity.hpp": {
+      "bytes": 4951,
+      "sha256": "d278758c9d6b579466edee05ab2f3154b34b886740879c9d3ff02a8e7da04aee"
+    },
+    "controls/S2b/disc_guard.py": {
+      "bytes": 1324,
+      "sha256": "4cb77caf49fd645055083c470ef0621dbcd8e53f626c963b808f76ef6b76fb85"
+    },
+    "controls/S2b/flight_controls.py": {
+      "bytes": 3365,
+      "sha256": "653a9f76ee7dad0b7664b8b601428a381be2599d554dca17ff1560cec963b61c"
+    },
+    "controls/S2b/overlay.py": {
+      "bytes": 3406,
+      "sha256": "4a3c8e003115c09b67df436dd6919b54221723bd017f4911d8e07a2f127dcde5"
+    },
+    "controls/S2b/qcut.hpp": {
+      "bytes": 17037,
+      "sha256": "4b4c1f38650028f4e33be268ba36e02467aa34149f66ca4e719b3f7ecb76cda7"
+    },
+    "controls/S2b/qdvd_pages.hpp": {
+      "bytes": 2530,
+      "sha256": "5faef148fe53c194c0cc9996b9881e8341af9130f65bfdf59c163554d906fe6b"
+    },
+    "controls/S2b/qdvd_runtime.hpp": {
+      "bytes": 7047,
+      "sha256": "4c71cf6750c9d1853c3c53e75d68eca949c2349c7367f8388268adf6c4d2f966"
+    },
+    "controls/S2b/qdvd_stats.hpp": {
+      "bytes": 6204,
+      "sha256": "04706119bc36df22b0132e01b5c4b750c68d76eab00cd662ee1f4bfa0957688e"
+    },
+    "controls/S2b/regular_patterns.hpp": {
+      "bytes": 167711,
+      "sha256": "e053c1b9047e5b0c097ee72ca0b06be13948b5e4bed9b2f157a0bbd8c5e93912"
+    },
+    "controls/S2b/regular_store.hpp": {
+      "bytes": 6896,
+      "sha256": "fc03734ae58f7ad4a4d68aab401a8a590be9f350d6a1662995557a30d9c16a82"
+    },
+    "controls/S2b/survey.hpp": {
+      "bytes": 1187,
+      "sha256": "c101f7e8e0ac14f11dede0f548f19541fa1c827738a3642cf40bd556775ccb40"
+    },
+    "controls/S2b/topology.hpp": {
+      "bytes": 3174,
+      "sha256": "5de2ff40eceb5572db06d07541d701bbad3dc65982e3183da6971a2daa975f43"
+    },
+    "controls/S2b/transaction.inc": {
+      "bytes": 6124,
+      "sha256": "39ed14f4d46f258462278cae02c7a14919ac3b6fa16dca5a8d9466b9f08560a3"
+    },
+    "controls/S3b-changes/regular_store.hpp": {
+      "bytes": 6896,
+      "sha256": "fa345ded659e85e534a0c14aa3de15c8e8f7716bc20217edd11ef928338f4c50"
+    },
+    "kit/buildkit/build_q.py": {
+      "bytes": 7636,
+      "sha256": "6d79c106d0025185fea67f401510f1ee5c8fb968724c6b2ac6366e32ad5e88c6"
+    },
+    "kit/buildkit/inputs.json": {
+      "bytes": 33009,
+      "sha256": "b6e075e9af18e3faa949f6fce974df35ca9a460c7117245abab63c6b09fbcfa1"
+    },
+    "kit/buildkit/inputs.tar.xz": {
+      "bytes": 13846824,
+      "sha256": "74a06de9b9757f6fb70e8a9a23fbca82c7aa4001ccedce93add3705d07f0b505"
+    },
+    "kit/controls/iop_inventory.py": {
+      "bytes": 4366,
+      "sha256": "4e0ba0d81846a1da8022b31ff383ed7534a9d5a970f36427334ccd66be80c999"
+    },
+    "kit/controls/named_disc.py": {
+      "bytes": 5721,
+      "sha256": "53d0fcc16a1cb6a2713a8bb7ad86bca321ab9f8e071884733819c39c1be2f4ca"
+    },
+    "kit/controls/window_pad.py": {
+      "bytes": 6933,
+      "sha256": "213082e2ffcdbe3ff559d4a90bebcda4a017649c3451aa8fc8d0c4bee1defacd"
+    },
+    "kit/disc/analyze_block_v1.py": {
+      "bytes": 3791,
+      "sha256": "e50cdfba6533008d61c1cf2561b50a9e5c657f2851c9032adc53d4d1699aeaba"
+    },
+    "kit/disc/build_disc.py": {
+      "bytes": 5704,
+      "sha256": "6e96454f7ca433001cacee3ec4d65d7e1c7802727d7467ff35cb55f6bdfb192d"
+    },
+    "kit/disc/disc_pine.py": {
+      "bytes": 3000,
+      "sha256": "9500ddda03afe700b5c7434cc78b57eeeea2b3c1253a34640f31764bd641bb5a"
+    },
+    "kit/disc/disc_writer.cpp": {
+      "bytes": 656,
+      "sha256": "bd5d870ccdd0781d53bb288b2d956124c562d4b08472c3f67802b079b77ee884"
+    },
+    "kit/disc/run_disc.py": {
+      "bytes": 10583,
+      "sha256": "63bb0f5fb233c4f11eff1a55ba41a182f0435b9c3d392e455ba9940a0ff87c3f"
+    },
+    "kit/offline/inputs/Q4-legacy-diag-frames.csv.gz": {
+      "bytes": 56049,
+      "sha256": "5d78aedf443a19890be70b35f9597f9cf7d91bb4fe0b9f1f411a92cde053ed0d"
+    },
+    "kit/offline/inputs/Q4-legacy-diag-turn-nodes.json": {
+      "bytes": 14426,
+      "sha256": "8fcdc8cd0c6feb3d31c036dbf317a1e32e4578c7ca84103a58fb52eaa471c0aa"
+    },
+    "kit/offline/inputs/central/raw/runs/L96-seam-held/guest/s2-geometry.csv.gz": {
+      "bytes": 29015,
+      "sha256": "965af2fbeeb7d14162d1d953f12ac3adfa33bdd06e74159e2e735fa093b9d1a0"
+    },
+    "kit/offline/inputs/central/raw/runs/L96-seam-held/guest/s2-poses.csv.gz": {
+      "bytes": 174,
+      "sha256": "1fd0e439c9287d93f15a1452179fe8ff49c1b671cf527098528f9ae3794ee852"
+    },
+    "kit/offline/inputs/central/raw/runs/L96-seam-held/guest/s2-visual-pool.csv.gz": {
+      "bytes": 6358,
+      "sha256": "71ca0978c27d16e02c871bf6ea5ed9b29e0081074c8869a4c559eb01e074d095"
+    },
+    "kit/offline/inputs/central/raw/runs/L96-seam-moving/guest/s2-geometry.csv.gz": {
+      "bytes": 28703,
+      "sha256": "1076c4c7a0028aadde1c1408a2d142ed644e5f3babd4477c8ff8bd86f632f9f2"
+    },
+    "kit/offline/inputs/central/raw/runs/L96-seam-moving/guest/s2-poses.csv.gz": {
+      "bytes": 813,
+      "sha256": "8fc0e750babfaf47c929997a5e33a2e9aa698285f0f853bcf3aedaeeeb961a8f"
+    },
+    "kit/offline/inputs/central/raw/runs/L96-seam-moving/guest/s2-visual-pool.csv.gz": {
+      "bytes": 15634,
+      "sha256": "31c1799128adf7e1ab0675102e1800531a6bf58691437b9da372173831092bc0"
+    },
+    "kit/offline/inputs/host-published-legacy.csv.gz": {
+      "bytes": 82258,
+      "sha256": "c386958ac3267689486b88749d2efc5ec1f6ecae3949bd6bb81f01ae2ec8dcbf"
+    },
+    "kit/offline/inputs/turns/A-signature-1188/guest/s2-geometry.csv.gz": {
+      "bytes": 15224,
+      "sha256": "d2f788893ef6c30f3a36da5ce89df86e4bc2063bb0695f45c9f8b0fcdaef46e4"
+    },
+    "kit/offline/inputs/turns/A-signature-1188/guest/s2-poses.csv.gz": {
+      "bytes": 165,
+      "sha256": "d4290cda2b03cc77486100de2be1bd67c4af323472654d4558a27fa016a72378"
+    },
+    "kit/offline/inputs/turns/A-signature-1188/guest/s2-visual-pool.csv.gz": {
+      "bytes": 1202,
+      "sha256": "a3567dc5eff20c640170663d95166f61c07394a219d2d5986086a110a4a55d4d"
+    },
+    "kit/offline/inputs/turns/A-signature-1980/guest/s2-geometry.csv.gz": {
+      "bytes": 15760,
+      "sha256": "008b4b3bab317ea4febf19193377b761a17169c64d0242bd9d08a3f4df52c784"
+    },
+    "kit/offline/inputs/turns/A-signature-1980/guest/s2-poses.csv.gz": {
+      "bytes": 164,
+      "sha256": "2239ff2a24635b2783ca8ca645465a6d0fb54de54c84bc3fb34773fcbdd263f0"
+    },
+    "kit/offline/inputs/turns/A-signature-1980/guest/s2-visual-pool.csv.gz": {
+      "bytes": 1220,
+      "sha256": "c8696936e5098778ad9759d2aede2a7fd87be75088486118e43387cda9274d55"
+    },
+    "kit/offline/scripts/audit_surface.py": {
+      "bytes": 3736,
+      "sha256": "6bd87539a4b7cd53e97f33bc58e00b4fe392a69b0fa548ed4b5f98149755f2cf"
+    },
+    "kit/offline/scripts/build_helpers.py": {
+      "bytes": 756,
+      "sha256": "3afa7a3493216170e97f576e0ccf1a4c102e6b4065bb13bc92b19b89b3e9f909"
+    },
+    "kit/offline/scripts/compare_cameras.py": {
+      "bytes": 8115,
+      "sha256": "8bbd73919288c95c9947e96a90a9e6c03aa18fa524f42c15dd047b98064ba9d0"
+    },
+    "kit/offline/scripts/compare_native.py": {
+      "bytes": 4430,
+      "sha256": "140993b2643a16ce49cc5a2a4fc736f3b39d601090f3a9574823b995f31c6b71"
+    },
+    "kit/offline/scripts/matched_turns.py": {
+      "bytes": 7591,
+      "sha256": "a5ed6118d076e61a5ece5d6b9d7c369a6d56615a13fbde05dc9e44d2bcdc77bd"
+    },
+    "kit/offline/scripts/route_pose.cpp": {
+      "bytes": 858,
+      "sha256": "1ba71ce3b23db7168be0ffcb2f4144f70b30d8b1563a8bb65e5a7e21a80e9d0b"
+    },
+    "kit/offline/scripts/software_depth.cpp": {
+      "bytes": 2278,
+      "sha256": "b25a81efbbdd2795b9c7cc335af8ff7c24d95a26b121e74a1d929e5911a845ba"
+    },
+    "kit/ram/inputs/A-memory-cycle-anchors.csv": {
+      "bytes": 3425,
+      "sha256": "4a7691c860aa221d4daae2f23cd95997464b389c7f4e79971fbb5d8fa5b64aad"
+    },
+    "kit/ram/repro/analyze_cache.py": {
+      "bytes": 3226,
+      "sha256": "dc1f53c065c0a87b98a74b0c269e8c5360ddd84c12861bad238a14b43d1a08df"
+    },
+    "kit/ram/repro/qcache.hpp": {
+      "bytes": 8603,
+      "sha256": "a078be1243a3228234b1ecec335a0ea4ff2dd4d06bd7eed8cb18fa8fba5bdc2f"
+    },
+    "kit/reference_native/comparison/route-windows.csv.gz": {
+      "bytes": 500973,
+      "sha256": "730ef49ef8c10870bbfffcf76b1847267f15ce5c918c396d9f928e386aadf272"
+    },
+    "kit/reference_native/game/measured/aomap/scene0.png": {
+      "bytes": 111758,
+      "sha256": "bd702aa907e0301a1d312cfc515288973d933c11ab7ad622a6fab45688eb236f"
+    },
+    "kit/reference_native/game/measured/fonts/atlas-default.png": {
+      "bytes": 3378,
+      "sha256": "448b3765d24c7b4a9b3582c518f251a9e919880b02ceb0bc197c2859d6b23c9a"
+    },
+    "kit/reference_native/game/measured/hud/debugfont.png": {
+      "bytes": 1208,
+      "sha256": "a02cd1c73e8997e3a0370204405156b68ed8583a88680b0125b4a0e9ae5416c8"
+    },
+    "kit/reference_native/game/measured/hud/icon-circle.png": {
+      "bytes": 1172,
+      "sha256": "8029e6a08c06e9a7426aba04efe74aa03dc46935d11f9ee4fbfade992907fb68"
+    },
+    "kit/reference_native/game/measured/hud/icon-cross.png": {
+      "bytes": 1092,
+      "sha256": "63adb1520656bb8bbb7e787c6ac66ca445e86a668790886493e7a11bcd77a7c8"
+    },
+    "kit/reference_native/game/measured/hud/icon-dpaddown.png": {
+      "bytes": 1029,
+      "sha256": "82051f011f1ca1d20e5b47415a883b04958e1576e6e84388c211e043836272ae"
+    },
+    "kit/reference_native/game/measured/hud/icon-dpadleft.png": {
+      "bytes": 1050,
+      "sha256": "0f0f0c797484a583df206c56249930ba1dfe9807665c079c25b820bc0c009b7f"
+    },
+    "kit/reference_native/game/measured/hud/icon-dpadright.png": {
+      "bytes": 1010,
+      "sha256": "36c1318aacde72b88892d1841fb3b1df99fe18efaba7ff1e83989eb2c44c1f42"
+    },
+    "kit/reference_native/game/measured/hud/icon-dpadup.png": {
+      "bytes": 1021,
+      "sha256": "8d32ded1121e5f833ac40b6c273a2448c5b5bb936c63ceeae37c24379fa78352"
+    },
+    "kit/reference_native/game/measured/hud/icon-l1.png": {
+      "bytes": 405,
+      "sha256": "5f3b2633eaf09430feb7d3b622a6271bc1ae579873657826fb8736d9fc8aa428"
+    },
+    "kit/reference_native/game/measured/hud/icon-l2.png": {
+      "bytes": 710,
+      "sha256": "70df2cfe3b38abe9bddd821cc84c4c082cb16203665115657e8661b67f99f2a5"
+    },
+    "kit/reference_native/game/measured/hud/icon-l3.png": {
+      "bytes": 880,
+      "sha256": "b114d8a4ef69c840c2a933e096926169e3c21dc344049f65e75fd1d49a8c31b2"
+    },
+    "kit/reference_native/game/measured/hud/icon-r1.png": {
+      "bytes": 776,
+      "sha256": "f51e91b1dda88a8b2a91c85798c50fa9edb8ba697be78109d5f380db4d41f969"
+    },
+    "kit/reference_native/game/measured/hud/icon-r2.png": {
+      "bytes": 1061,
+      "sha256": "83fb5537629e579ac5926d19e1985dba9a01dc0919c8f0cfa98b37eb5e4d2b1b"
+    },
+    "kit/reference_native/game/measured/hud/icon-r3.png": {
+      "bytes": 1177,
+      "sha256": "2607f2895657b419e28bf9283fbe8bf2395429bc8d44f6690a7fd014c5d2f724"
+    },
+    "kit/reference_native/game/measured/hud/icon-select.png": {
+      "bytes": 835,
+      "sha256": "06db0483ccb08aed1e9472c6ea53e0fcdc2cced09bceb7ec60178d0732c99e4d"
+    },
+    "kit/reference_native/game/measured/hud/icon-square.png": {
+      "bytes": 994,
+      "sha256": "18f574e19af44db9c8bd89ef5fabe9a0ee86125019bbb827a4d30ec72b98823e"
+    },
+    "kit/reference_native/game/measured/hud/icon-start.png": {
+      "bytes": 1035,
+      "sha256": "b4390e22c55b9bab5babdaca1eba0ba3990e698e36f36930d188b9d2f54e6011"
+    },
+    "kit/reference_native/game/measured/hud/icon-triangle.png": {
+      "bytes": 1174,
+      "sha256": "7523322cee76826027beafc0ede643a29cc11ae4e719f0f1835548fa8f7cf543"
+    },
+    "kit/reference_native/game/measured/hud/icons.png": {
+      "bytes": 10274,
+      "sha256": "979be60380b49f7eb4e844790cf1ffd0a609c6899131fc5d5cd527abdba5f829"
+    },
+    "kit/reference_native/game/measured/hud/loading-white.png": {
+      "bytes": 124,
+      "sha256": "695da32f539757ed88bbe9724d21ef5522658cc008ae30ad6fb9bfe7cf2b35c7"
+    },
+    "kit/reference_native/game/measured/hud/loading.png": {
+      "bytes": 2597,
+      "sha256": "e4e37f5395e7b930d610d49149294e886b91a8163b3062555c854275522f92b4"
+    },
+    "kit/reference_native/game/measured/hud/menu-dim.png": {
+      "bytes": 78,
+      "sha256": "09a2f918ad4a4beffdfa5b0bfe7da63ffbb1eb6f8e1be85339d8a6a28497b9ac"
+    },
+    "kit/reference_native/game/measured/hud/pick-text.png": {
+      "bytes": 1484,
+      "sha256": "446603e78d673e70118c41b5ab59c1d37f4bb782062d043765ec71c628f47a43"
+    },
+    "kit/reference_native/game/measured/hud/pickup.png": {
+      "bytes": 2026,
+      "sha256": "fe867af8fcef4163e0934261c8ada74ca88c77289decebcd35b28cc3507c3712"
+    },
+    "kit/reference_native/game/measured/hud/save-busy.png": {
+      "bytes": 13539,
+      "sha256": "6f1921cfc5885f605d239f3e2d880dc4e848ad9c423f28719e0658994d76e527"
+    },
+    "kit/reference_native/game/measured/hud/save-cursor.png": {
+      "bytes": 146,
+      "sha256": "ab2105fef732e5c4da8e8e88582c028a69dd3d3e0b8a3eb536dbac1e572f8359"
+    },
+    "kit/reference_native/game/measured/hud/save-error.png": {
+      "bytes": 726,
+      "sha256": "d1fffbf26052414eea1f7d52a1bf78d905c19faa6e8bb22b892d8227a0aabf2a"
+    },
+    "kit/reference_native/game/measured/hud/save-loaded.png": {
+      "bytes": 1307,
+      "sha256": "29ff58c1fd3e282492a31a2b3503288c260511293a2a402337aa59481c0376e7"
+    },
+    "kit/reference_native/game/measured/hud/save-menu.png": {
+      "bytes": 5026,
+      "sha256": "0e5c14aa477c67fc2715161398a686627522dcf21695e0681b82d64a665a7cff"
+    },
+    "kit/reference_native/game/measured/hud/save-saved.png": {
+      "bytes": 1431,
+      "sha256": "5aee947be802a7bfea9a399af3a2f67ffc8579ef686b859edc2ea55e9a37f857"
+    },
+    "kit/reference_native/game/measured/hud/save-spinner.png": {
+      "bytes": 4600,
+      "sha256": "e9c49f1004d404c813e5153ed43786b6ddbd0219089533cab970e5604110e8a4"
+    },
+    "kit/reference_native/game/measured/hud/save-used.png": {
+      "bytes": 438,
+      "sha256": "92dbe9fecb7761c10ee7239558a648c5f88749fceaadb53d1dec65015bbc4649"
+    },
+    "kit/reference_native/game/measured/hud/seq-black.png": {
+      "bytes": 148,
+      "sha256": "1b90017cbe62be2e7f6e6776826267705e928fb0b7cc3661484274a791b0753e"
+    },
+    "kit/reference_native/game/measured/hud/use-text.png": {
+      "bytes": 996,
+      "sha256": "19e008d429a151ca957aaaf047355477ef076a66b258e6aa93649b5f48170d27"
+    },
+    "kit/reference_native/game/measured/hud/use.png": {
+      "bytes": 781,
+      "sha256": "ea6670f8379bf26577b65be4c41bb1bec437a249e42c04056e7421418ae7108f"
+    },
+    "kit/reference_native/game/measured/materials/skalna-albedo-128.png": {
+      "bytes": 6823,
+      "sha256": "868f33d4f0b245ff2b6652de0909175f18a3553a86cf6d9a817ce366ebc9a4d4"
+    },
+    "kit/reference_native/game/measured/materials/skalna-base.mtl": {
+      "bytes": 89,
+      "sha256": "57ae6f4556aa85dbb88fad5e61b9b4bf06048cbd18d571803091d4f7bb684380"
+    },
+    "kit/reference_native/game/measured/menus/save.png": {
+      "bytes": 5713,
+      "sha256": "da4a7b3b18ffa0d87d4b32e7ffe5f6f8bfb3c539c6e51795db4198d7d1fd1d35"
+    },
+    "kit/reference_native/game/measured/save/icon.sys": {
+      "bytes": 964,
+      "sha256": "af769a3a3af9e76783d0e6d68e2e68cf5d2031a56059649346385f47b74d0331"
+    },
+    "kit/reference_native/game/measured/save/list.icn": {
+      "bytes": 33776,
+      "sha256": "1e82fd6d9580142738568172b9be5f9355a17ad93bc090f1f217431dbb4e3c15"
+    },
+    "kit/reference_native/game/measured/t2m.elf": {
+      "bytes": 5132004,
+      "sha256": "8211dbaf8e657d86e9a71c429c43ecaab288f675118e20cee60a11d23f05ff33"
+    },
+    "kit/reference_native/reference/scene/terrain-main.heights": {
+      "bytes": 2821838,
+      "sha256": "6b0489b10870a6a94896e1145855378f572c4a595ba1a704ca892ec6e0db83c7"
+    },
+    "kit/reference_native/repro/benchmark-profile.ini": {
+      "bytes": 10462,
+      "sha256": "d455f95feac7ff4697818131401b1aa748e7f6a639f7550d88f1e77f1cd2873b"
+    },
+    "kit/reference_native/repro/camera/terrain_benchmark_route.hpp": {
+      "bytes": 11708,
+      "sha256": "7fa93882adb12016be3614176470ab8155c548c9060e7f60ef427a102fb4db50"
+    },
+    "kit/reference_native/repro/pcsx2_host.py": {
+      "bytes": 16666,
+      "sha256": "75529d53f5468f839470cb323eda97d8de353f796273b9ce78a706f24078a27d"
+    },
+    "kit/reference_native/toolchain/versions.json": {
+      "bytes": 2537,
+      "sha256": "7ba6a7030b478c5927edc1c99b25dd43787149f9133a24d03f0d5aa5736cc473"
+    },
+    "kit/visual/cases/CORNER/ON/geometry.json": {
+      "bytes": 360,
+      "sha256": "c6942344a2b21787fd898c9e1112fbd649508ce9767ab25a6673602dad759a9d"
+    },
+    "kit/visual/cases/EDGE/ON/geometry.json": {
+      "bytes": 359,
+      "sha256": "e4de6a326b83df63f7a9964a06592e53a27a86a268728deba95cea6ab35518b3"
+    },
+    "kit/visual/cases/INSIDE/ON/geometry.json": {
+      "bytes": 359,
+      "sha256": "39708e6bd63febef820e652bf2a6c595da19bcb1b06b2ac4ab2dd7ab5a50b775"
+    },
+    "kit/visual/cases/NEAR_CLIP/ON/geometry.json": {
+      "bytes": 359,
+      "sha256": "a1a9690693bba69c766c4a52806236eb28832f6b7dbd05f9efce265f74986a34"
+    },
+    "kit/visual/cases/NEAR_SURFACE/ON/geometry.json": {
+      "bytes": 359,
+      "sha256": "9bb72b4f24f5984df08011b939a0159d08fa38355489705ddbe4ecf419fe6e54"
+    },
+    "kit/visual/cases/OUT/ON/geometry.json": {
+      "bytes": 336,
+      "sha256": "4bd9719e3c66e1d407974229c1933edc9a1f10fca6ea86bd4a796c5de39747c5"
+    },
+    "kit/visual/cases/RIDGE/ON/geometry.json": {
+      "bytes": 366,
+      "sha256": "aef2395842dc68e2c25f791d1359346589cfa44420066330bd6162c783bfdcf3"
+    },
+    "kit/visual/coverage.py": {
+      "bytes": 5870,
+      "sha256": "a1443f4e21c12fb63524790df7948897ebdd94c1d0fb4fdd7d968656d70b4630"
+    },
+    "kit/visual/horizon.py": {
+      "bytes": 9203,
+      "sha256": "ee597f0b82fca423e0ff9d9bdfb1367de2b2e0703239cf7bb16b68a39dba994d"
+    },
+    "kit/visual/qvisual.hpp": {
+      "bytes": 2814,
+      "sha256": "f61a3d1437c491fde00cd99234e562157a93e66535eff7ea093dda0bac93e3fe"
+    },
+    "plans/final-pilot.json": {
+      "bytes": 767,
+      "sha256": "ca57b3b7254ec38852779362cd112a254ff36734efa17bb962a56636d78d4a17"
+    },
+    "plans/hot.json": {
+      "bytes": 144,
+      "sha256": "318650ffb194b030f30ff88af6f3562481cb28256f30781156448a6dd44190bb"
+    },
+    "plans/pilot.json": {
+      "bytes": 635,
+      "sha256": "269c0e6c64ad7631653c318a192610972a383b48733d15db21953169a1d96afd"
+    },
+    "plans/rich.json": {
+      "bytes": 494,
+      "sha256": "b1ef34192057f696e84e7bf396f0039b7ed160c5fc0b5377ef247e43b98c7494"
+    },
+    "quiet/libtyra.a": {
+      "bytes": 3684680,
+      "sha256": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3"
+    },
+    "stage3/deadlines/targets-20.csv.gz": {
+      "bytes": 5330,
+      "sha256": "ae173e93dd70d37e8e0c66d5a4892d11ec1ffe8c49105a83005c4320481c3174"
+    },
+    "stage3/deadlines/targets-40.csv.gz": {
+      "bytes": 6289,
+      "sha256": "54df30ec4f7103e4eb032e672d08ef7c9c639616217e7f7d05ed2d70dd2a369f"
+    },
+    "stage3/plans/film3.json": {
+      "bytes": 128,
+      "sha256": "21cd957f4a0ae7719f6bca17250c9c70c8609a03dc86c2f2f85705f205f6002c"
+    },
+    "stage3/plans/q2.json": {
+      "bytes": 60,
+      "sha256": "84174c1d28b1a81024f038dc41a89c3bd17fbaec3233c92bc19db75624d7cd9e"
+    },
+    "stage3/plans/ram.json": {
+      "bytes": 164,
+      "sha256": "2d4b39fffa97f1447597e7959e0bf7adfa4ffe3ddd8868af89f43d7a1a536012"
+    },
+    "stage3/stability/Q2/witness.json": {
+      "bytes": 122673,
+      "sha256": "ef2479a0ee5f775ea9b75eb14d7f2edd07de5bffcdeee83d61397e0bb16278bc"
+    },
+    "stage3/stability/checkpoint.txt": {
+      "bytes": 2324,
+      "sha256": "204129e6dc231b20bb5887124d165a04cef437107986fe6a1e5951122913bd0e"
+    }
+  },
+  "format": 1,
+  "pcsx2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+  "protectedBuilds": {
+    "S2b": "45ecd8fec0a6df64b4f7d7b6db89729a00d82fb3f760a61c91268ff67ddc57ee",
+    "S3b": "2530f3828ee519ef654ed0e4b49d42f94bd53da61a071bed4e77302f60679ab1"
+  },
+  "sourceMetresPerSample": 2,
+  "sourceWorldMetres": 1024
+}
