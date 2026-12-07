@@ -254,7 +254,7 @@ class Experiment:
         self.cases(base, plan, self.w / "baseline-hot")
         self.cases(probe, plan, self.w / "profile-runs")
         host = self.w / "host/profile-base"
-        call("stage3/host.py", "--overlay", self.w / "overlay-S3b", "--index", self.pack / "QINDEX.BIN",
+        call("stage3/host.py", "--overlay", self.w / "overlay-S2b", "--index", self.pack / "QINDEX.BIN",
              "--witness", self.s3 / "stability/Q2/witness.json", "--cxx", self.cxx, "--out", host)
         call("stage4/host_profile.py", "--work", self.w, "--overlay", self.w / "profile-S3b", "--host", host,
              "--index", self.pack / "QINDEX.BIN", "--fixture", EXPERIMENT / "stage3/host_fixture.cpp", "--cxx", self.cxx)

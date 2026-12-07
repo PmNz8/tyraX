@@ -51,7 +51,7 @@ Run each command serially on the emulator. With the setup above, the end-to-end 
 | Command after `py -3 -B $runner` | Output relative to the scratch directory |
 | --- | --- |
 | `build --arm both --work $work` | `build-S2b` and `build-final` contain the independently linked timing ELF, symbols and build manifest. |
-| `profile --work $work` | `baseline-hot` and `profile-runs` replay the two hot windows from boot. `results/profile` includes the bounded COP0 regions, paired overhead and a separately timed host checkpoint. |
+| `profile --work $work` | `baseline-hot` and `profile-runs` replay the two hot windows from boot. `results/profile` includes the bounded COP0 regions, paired overhead and a separately timed checkpoint restored into the 64-slot host store. The bounded optical probe uses 96 slots. |
 | `q2 --work $work` | `q2/q2-pace40` reruns the historical 1,500-frame paced control. `host/Q2` restores the checkpoint and checks that the old 52/55-leaf cycle repeats. `inputs/stage3/stability/Q2` contains the independently captured full checkpoint. |
 | `cold --arm both --work $work` | `matched/{S2b,final}` hold three separate cold boots each for legacy (9,780 frames), central (8,220), paced 20 and paced 40 (1,500 each). `results/timing` contains all joined integer rows, per-boot quantiles and pooled distributions after startup. |
 | `rich --arm both --work $work` | `runs/{S2b,final}` records stop/resume, both routes and both paced tests. `results/{stability,deadlines,quality}` contains the surface signatures, outstanding spatial needs and reconstructed depth checks. |
