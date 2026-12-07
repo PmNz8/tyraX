@@ -700,6 +700,7 @@ to take ownership** of a file, and the editor stops regenerating it.
   is embedded into the exe at build time, so a page written for a human teaches
   the assistant too.
 - `ai-support/` — the assistant guides installed into generated projects.
+- The [terrain DVD planner experiment](experiments/terrain-dvd/stage4/README.md) includes the map, optical replay kit and measurements.
 - `examples/` — the example projects listed above.
 - `vendor/openvcl`, `vendor/vclpp` — reviewed, licensed host-tool forks compiled
   by both native and from-source Docker builds. Other editor dependencies are
