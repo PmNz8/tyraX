@@ -29,7 +29,7 @@ def select(root, portable_bundle):
         paths.extend(p for p in directory.rglob("*") if p.is_file())
     paths.extend(root / "deadlines" / f"targets-{speed}.csv.gz" for speed in (20, 40))
     paths.append(root / "stability/checkpoint.txt")
-    for name in ("README.md", "lineage.json", "stage4.bundle"):
+    for name in ("README.md", "PORTABLE.md", "lineage.json", "stage4.bundle"):
         paths.append(root / "source" / name)
     members = {p.relative_to(root).as_posix():p for p in paths}
     if portable_bundle:

@@ -144,7 +144,7 @@ def run(out):
     decision = ("Reject this revision as a replacement for S2b." if not relative_ok or not resumed else
                 "Accept the planner optimization with the remaining system limits recorded below.")
     report = ["# Stage 4 terrain planner results", "", "**" + decision + "**", "",
-        f"On 12 cold boots per arm, planner P99 fell from {cp['p99']:.3f} to {fp['p99']:.3f} ms and the worst post-start frame from {cp['max']:.3f} to {fp['max']:.3f} ms. "
+        f"On 12 cold boots per arm, planner P99 fell from {cp['p99']:.3f} to {fp['p99']:.3f} ms and maximum post-start planner time from {cp['max']:.3f} to {fp['max']:.3f} ms. "
         f"The seven independent GS captures showed higher near-depth error or more missing near pixels than the 64-slot control in {len(worse)} views. "
         + resume_text, ""]
     report += table("## Qualification", ["Measure","Result"], [
@@ -195,7 +195,7 @@ def run(out):
                f"The linked image has a further {allowance:,} bytes of unattributed allocated sections and alignment gaps. "
                f"The last stationary sample was {r['last']['charged']:,} bytes. Residency and descriptor high-water marks update on allocation. General heap and renderer caches are sampled at the recorded anchors. [Cycle ends and allocation breakdown](details.md)", "",
                "## Reproduce the experiment", "",
-               f"The ordinary free-flight ISO booted through the optical API with HostFS disabled. The booted ELF, map payloads and on-disc layout are verified. A clean clone on the same Windows PC rebuilt matching executables and reproduced the ordinary image byte for byte. It ran the full campaign again. Its 24 additional cold boots, independent GS captures, RAM pair, host checkpoint and 180-frame smoke have separate results. [Clean checkout receipt](reproduction/clean-checkout.json) · [Second-machine setup and commands]({guide})", "",
+               f"The ordinary free-flight ISO booted through the optical API with HostFS disabled. The booted ELF, map payloads and on-disc layout are verified. A clean clone on the same Windows PC rebuilt matching executables and reproduced the ordinary image byte for byte. It ran the full campaign again. Its 24 additional cold boots, independent GS captures, RAM pair, host checkpoint and 180-frame smoke have separate results. [Clean checkout receipt](reproduction/clean-checkout.json) · [Offline replay guide](source/PORTABLE.md) · [Guide in the fork]({guide})", "",
                f"- Ordinary ISO SHA-256 `{game['copiedDiscSHA256']}`",
                f"- Embedded ordinary ELF SHA-256 `{game['copiedElfSHA256']}`",
                f"- Stage 3 implementation base `{BASE}`", "",
