@@ -701,6 +701,7 @@ to take ownership** of a file, and the editor stops regenerating it.
   the assistant too.
 - `ai-support/` — the assistant guides installed into generated projects.
 - The [terrain DVD planner experiment](experiments/terrain-dvd/stage4/README.md) includes the map, optical replay kit and measurements.
+- The [Stage 5 planner pilot](experiments/terrain-dvd-stage5/README.md) measures terrain delivery after flight resumes and captures the legacy reversal from disc boot.
 - `examples/` — the example projects listed above.
 - `vendor/openvcl`, `vendor/vclpp` — reviewed, licensed host-tool forks compiled
   by both native and from-source Docker builds. Other editor dependencies are
