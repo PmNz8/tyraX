@@ -32,4 +32,21 @@ P1 stores up to 64 cut-specific slot bounds and tests at most four further still
 & $python -B campaign.py $work P1-T2-light-1-1 P2-T2-light-1-1 P3-T2-light-1-1 P13-T2-light-1-1 P123-T2-light-1-1
 ```
 
+## Integrated validation
+
+The frozen design in [all7.py](all7.py) has 84 primary boots. It includes the P123 interaction, the P3 follow-up and a separate long hold for the two renderer lifetimes. An X suffix selects the dwell adapter, with returns after 120 and 960 camera positions. Only its pose schedule differs. The main 183 s circuit remains unchanged. The short verification uses a separate work directory.
+
+```powershell
+& $python -B all7.py $work
+& $python -B all7.py $work --resume
+& $python -B all7.py $work --offline
+& $python -B all7.py $fresh --replay
+```
+
+The first invocation builds and boots any missing cases, checks existing receipts, then reduces all of the data. Resume also keeps finished offline output. Use it with unchanged inputs and scripts. Offline redoes the analyses without starting PCSX2. All three commands are alternatives. The last command builds and runs one 1,210-pose R123 trace in a separate directory.
+
+The host scaling adapter in [scale7.py](scale7.py) retains the decision functions and checks every change using an independent ownership grid. Isolate a single pair with `python -B scale7.py $work B R123`. The table provider uses a constant rough patch. Only in this fixture, data completion is immediate or delayed six frames and hardware ticks are disabled. The additional 3,200-position hold checks whether a recurring split and merge is just a late convergence.
+
+[quality.py](quality.py) compares the actual seven submissions with Stage 6 targets and two diagnostic ceilings. [memory7.py](memory7.py) pairs controls by frame and checks exact camera bits and binaries. [audit7.py](audit7.py) follows physical generations, world-space cuts, long holds, fault recovery and cross-build command semantics.
+
 See [status](status.md) for checkpoints.

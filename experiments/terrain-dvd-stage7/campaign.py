@@ -13,7 +13,7 @@ import run as s6
 BASE = "a4d4b8598298a5d17ee71ec88640c18172d9ee13"
 ROUTES = dict(T1=(9780,0), T2=(2400,40), T320=(1500,20), T340=(1500,40), circuit=(10980,77),
               T9=(2400,40), central=(1700,0), legacy=(1984,0), cold=(1210,0), freeze=(1196,0),
-              quick=(240,0), turns=(1080,77))
+              quick=(240,0), dwell=(2160,78))
 
 
 def build(run, arm, probes):
@@ -63,7 +63,8 @@ def config(route, mode, fields):
 def boot(run, elf, identity, route, mode, fields, number):
     case = config(route, mode, fields)
     if "P" in identity["arm"]:
-        case["long"]=sum(1<<(int(x)-1) for x in identity["arm"].split("P")[1])
+        case["long"]=sum(1<<(int(x)-1) for x in identity["arm"].removesuffix("X").split("P")[1])
+    assert (route=="dwell")==identity["arm"].endswith("X")
     label = f"{identity['arm']}-{route}-{mode}-{fields}-{number}"
     dest = run.w / "runs" / label
     receipt = dest / "identity.json"

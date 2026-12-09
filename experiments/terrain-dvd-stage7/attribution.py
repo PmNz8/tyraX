@@ -98,6 +98,8 @@ def analyze(case):
             info["frozen"]=True
     if case.name=="circuit":
         info["returns"]={f:amounts([f]) for f in [120,210,300,600,660,3660+210,3660+600]}
+    if case.name=="dwell":
+        info["returns"]={f:amounts([f]) for f in [360,480,720,1680,1860,2040]}
     portable.write(out/"attribution.json",info)
     print(case.parent.name,info.get("turn",{}).get("rawMs"),info["all"]["counters"],flush=True)
 

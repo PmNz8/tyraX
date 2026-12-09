@@ -9,26 +9,29 @@ from restart import coverage, deadlines3
 
 WAIT=("other transaction","donor","disc outstanding","preparing grid","ready or validating","assessing","slot limit",
       "arena limit","protected or recovery","visible budget","shape or data","rank or not selected","over budget",
-      "drawing or culling","stitch or neighbor","unresolved").__iter__()
-WAIT=tuple(WAIT)
+      "drawing or culling","stitch or neighbor","unresolved")
 
 
 def evidence(case,h,rows,events):
-    ioreq={}; transfers={}; jobs=[]; job=None; variants=defaultdict(list); by=defaultdict(list)
+    transfers={}; jobs=[]; job=None; variants=defaultdict(list); by=defaultdict(list)
+    published={}; group=None
     for e in events:by[e["frame"]].append(e)
     for f,r in enumerate(rows):
         for e in by[f]:
             k,n,g,b,d=[e[x] for x in ("kind","id","gen","birth","detail")]
             t=e["time"]
+            if k==52:group=(n,g)
+            if k==53 and group and group[0]==n:group=None
             if k==60:
                 job=dict(tx=len(jobs)+1,parent=n,kind=g,revision=b,accepted=f,tick=t,variants=d,
                          end=None,exit="pending",beneficiary=(r["funding"]&65535)-1,donor=(r["funding"]>>16)-1,
-                         gridBytes=0,firstRequest=None,lastReady=None,io=[],ids=[],gain=[])
+                         retainedGridBytes=0,firstRequest=None,lastReady=None,io=[],ids=[],gain=[],firstDraw=None)
+                if group:job.update(beneficiary=group[0],donor=group[1])
                 jobs.append(job)
             if k==8:
                 transfers[n]=dict(sequence=n,lba=b,bytes=d*2048,issue=f,start=t,done=None,finish=None,ok=None)
             if k==11:
-                ioreq[g]=d
+                assert job and d in transfers
                 transfers[d].update(node=n,gen=g,tx=job["tx"])
                 job["io"].append(d)
                 if job["firstRequest"] is None:job["firstRequest"]=f
@@ -36,9 +39,12 @@ def evidence(case,h,rows,events):
                 transfers[n].update(done=f,finish=t,ok=bool(d))
             if k==61:
                 assert job
-                job["ids"].append([n,g,b,d]);job["gridBytes"]+=b
+                job["ids"].append([n,g,b,d]);job["retainedGridBytes"]+=b
+            if k==4:published[g]=job
+            if k==5 and g in published and published[g]["firstDraw"] is None:published[g]["firstDraw"]=f
             if k in (1,2,3,4,5,6,64):
-                variants[n].append((f,k,g,t,job["tx"] if job else 0))
+                origin=published.get(g) if k==5 else job
+                variants[n].append((f,k,g,t,origin["tx"] if origin else 0))
             if k==3:job["lastReady"]=f
             if k in (4,6):job.update(end=f,exit="published" if k==4 else "cancelled",endTick=t)
         if job and job["end"]==f and job["exit"]=="published":
@@ -96,7 +102,7 @@ def analyze(work,case):
         for f,d in enumerate(details):
             for ix in range(min(8,d["attempts"])):
                 key=d["eval"+str(ix)]
-                if key:query[f][(key&2047)-1]=key>>24
+                if key and (key>>22)&3==0:query[f][(key&2047)-1]=key>>24
     target=solve(work,rows)
     wanted=load_targets(target)
     assert len(rows)==len(wanted)
@@ -115,13 +121,24 @@ def analyze(work,case):
             key=(node,mask)
             if key not in active:
                 active[key]=dict(node=node,mask=mask,birth=f,first=None,exact=None,firstSelection=None,
-                                 firstEvaluation=None,firstPublished=None,wait=Counter())
+                                 firstEvaluation=None,firstPublished=None,firstTx=None,firstContributor=None,
+                                 firstGen=None,accepted=None,request=None,completion=None,wait=Counter())
             a=active[key]
             if a["exact"] is None and draw.get(node)==mask:a["exact"]=f
             if a["first"] is not None:continue
             if node in available and a["firstPublished"] is None:a["firstPublished"]=f
             if node in actual:
                 a["first"]=f
+                # Trace a concrete submitted node and generation, including a finer descendant.
+                hit=next(i for i in draw if i==node or node in deadlines3.ancestors(i))
+                a["firstContributor"]=hit
+                record=next((x for x in reversed(stages[hit]) if x[0]<=f and x[1]==4),None)
+                if record:
+                    _,_,gen,_,tx=record
+                    j=jobs[tx-1]
+                    io=[transfers[s] for s in j["io"] if transfers[s]["gen"]==gen]
+                    a.update(firstTx=tx,firstGen=gen,accepted=j["accepted"],
+                             request=io[0]["issue"] if io else None,completion=io[-1]["done"] if io else None)
                 continue
             parent=next((x for x in deadlines3.ancestors(node) if x in cut),None)
             if parent is not None:
@@ -136,6 +153,8 @@ def analyze(work,case):
         b,e,f=a["birth"],a["end"],a["first"]
         a.update(held30=e-b>=30,frames=None if f is None else f-b,ms=None if f is None else (rows[f]["endTick"]-rows[b]["set"])/MS)
         a["inTime"]=f is not None and a["ms"]<=30*FIELD/MS
+        a.update(birthTick=rows[b]["set"],firstEndTick=None if f is None else rows[f]["endTick"],
+                 slipMs=None if f is None else rows[f]["late"]/MS)
         a["dominant"]=w.most_common(1)[0][0] if w else "already drawn"
         if a["held30"]:total.update(w)
         a.update({k:w[k]/MS for k in WAIT})
@@ -157,7 +176,8 @@ def analyze(work,case):
                     if q["parent"]==j["beneficiary"] and q["kind"]==1 and q["exit"]=="published":
                         j["linked"]=q["tx"];break
                     if q["beneficiary"]!=j["beneficiary"]:break
-        result.update(donors=sum(j["kind"]==2 and j["beneficiary"]>=0 for j in jobs),
+        result.update(usefulLinks=sum(bool(j["linked"] and jobs[j["linked"]-1]["gain"]) for j in jobs),
+                      donors=sum(j["kind"]==2 and j["beneficiary"]>=0 for j in jobs),
                       linked=sum(bool(j["linked"]) for j in jobs),gains=sum(bool(j["gain"]) for j in jobs))
         portable.write(out/"transactions.json",dict(jobs=jobs,reads=list(transfers.values())))
     if done:write_csv(out/"episodes.csv.gz",done)

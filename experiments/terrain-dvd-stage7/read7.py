@@ -152,7 +152,8 @@ def time_report(rows,step):
     data=rows[1:]
     times={k:quant([r[k]/MS for r in data]) for k in
            "work planner period terrain prepare select service submit stream poll decode operation end stall wait late warm".split()}
-    times["allWithEnd"]=quant([(r["terrain"]+r["end"])/MS for r in data])
+    times["terrainUpdate"]=quant([(r["terrain"]+r["warm"])/MS for r in data])
+    times["allWithEnd"]=quant([(r["terrain"]+r["warm"]+r["end"])/MS for r in data])
     flags={name:sum(bool(r["flags"]&1<<i) for r in data) for i,name in enumerate(
         "deferred abandoned continued invalidated reused overGeom cancels cacheHit read hits misses".split())}
     groups={name:quant([r["planner"]/MS for r in data if r["flags"]&1<<i]) for i,name in enumerate(flags)}
