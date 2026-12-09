@@ -778,3 +778,5 @@ regenerated, so your own credits added to it survive every build.
   <sub>If TyraX made you want to write a PS2 game, a ⭐ helps the next person find it.</sub><br><br>
   <a href="https://github.com/doctorspider42/tyraX/stargazers"><img src="https://img.shields.io/github/stars/doctorspider42/tyraX?style=social" alt="Star TyraX on GitHub"></a>
 </p>
+
+[Resident heightfield experiment (2 m)](experiments/heightmap-2m/README.md)
