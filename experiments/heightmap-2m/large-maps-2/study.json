@@ -1,0 +1,70 @@
+{
+  "ladder": {
+    "full": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "sparse": [
+      2,
+      4,
+      16,
+      64,
+      256
+    ],
+    "mixed": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      256
+    ]
+  },
+  "limits": [
+    [
+      7168,
+      4499327
+    ],
+    [
+      12288,
+      6291456
+    ],
+    [
+      20480,
+      8388608
+    ]
+  ],
+  "preparationSamples": [
+    324,
+    972,
+    1944
+  ],
+  "screens": [
+    40,
+    100,
+    144
+  ],
+  "durations": [
+    8,
+    16
+  ],
+  "guard": 0.125,
+  "epsilon": {
+    "height": 0.0001,
+    "contact": 0.001,
+    "area": 0.000001,
+    "temporalNotice": 2,
+    "skyNotice": 1
+  },
+  "detail": 144,
+  "heldOut": "valley",
+  "baseline": "../large-maps-1/contract.json",
+  "seed": 42193
+}

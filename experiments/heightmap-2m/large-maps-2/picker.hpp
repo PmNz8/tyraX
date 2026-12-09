@@ -1,0 +1,119 @@
+// Standalone dyadic selection and bounded, overlapping publication.
+// The caller owns page service. No height oracle or filesystem is used here.
+#pragma once
+#include "surface.hpp"
+#include <functional>
+#include <utility>
+namespace study {
+inline I level(U id){return id>>24;}
+inline I ix(U id){return (id>>12)&4095;}
+inline I iz(U id){return id&4095;}
+inline U bank(U k){return code(level(k)-2,ix(k)/8,iz(k)/8);}
+struct Footprint {I u,v,n,r,limit,units,work,duration,bias,belt;};
+struct Mark {U k;I q;};
+struct Bucket {
+    // At most 480 occupied entries. Index and key data are kept separate.
+    std::int16_t cells[1024];
+    void clear(){std::fill(cells,cells+1024,-1);}
+    I locate(U k,const Mark* list)const{
+        I i=I((k*2654435761u)>>22);
+        while(cells[i]>=0&&list[cells[i]].k!=k)i=(i+1)&1023;
+        return i;
+    }
+    I get(U k,const Mark* list)const {
+        I i=cells[locate(k,list)];
+        return i<0?0:list[i].q;
+    }
+    void add(I i,const Mark* list){cells[locate(list[i].k,list)]=std::int16_t(i);}
+};
+struct Planner {
+    Footprint f{};
+    Mark plan[Max],active[Max],next[Max];
+    Bucket chosen,updated,present;
+    I count=0,n=0,x=-1,z=-1,h=-1,dir=-1,cap=0;
+    I tests=0,support=0,probes=0,prepared=0;
+    using Entry=std::pair<std::int64_t,U>;
+    Entry heap[81+4*Max];I size=0;
+    void reset(Footprint spec){f=spec;count=n=0;x=z=h=dir=-1;assert(f.units<=Max);}
+    I deps(U k,U* out)const{
+        I e=level(k)+1;
+        if(e>8)return 0;
+        I a=ix(k)/2,b=iz(k)/2,s=4<<e;
+        I i=a+(ix(k)%2?1:-1),j=b+(iz(k)%2?1:-1);
+        I m=0;out[m++]=code(e,a,b);
+        if(i*s>=f.u&&i*s<f.u+f.n)out[m++]=code(e,i,b);
+        if(j*s>=f.v&&j*s<f.v+f.n)out[m++]=code(e,a,j);
+        return m;
+    }
+    void push(I e,I i,I j){
+        constexpr I X[]={1,1,0,-1,-1,-1,0,1},Z[]={0,1,1,1,0,-1,-1,-1};
+        ++tests;
+        I s=4<<e,dx=s*i+s/2-x,dz=s*j+s/2-z;
+        I a=std::max(0,std::abs(dx)-s/2),b=std::max(0,std::abs(dz)-s/2);
+        if(a*a+b*b>f.r*f.r)return;
+        I dot=X[dir]*dx+Z[dir]*dz,cross=std::abs(X[dir]*dz-Z[dir]*dx);
+        I bias=f.belt?(std::abs(dot)>=cross?1:f.bias):
+                     (dot>=cross?1:dot>0?std::max(1,f.bias/2):f.bias);
+        std::int64_t score=((std::int64_t(dx*dx+dz*dz)*bias+h*h/4+1)<<12)/(s*s);
+        assert(size<I(std::size(heap)));
+        heap[size++]={score,code(e,i,j)};
+        std::push_heap(heap,heap+size,std::greater<Entry>());
+    }
+    bool accept(U k){
+        if(chosen.get(k,plan))return true;
+        if(count>=cap)return false;
+        U p[3];I m=deps(k,p);
+        for(I i=0;i<m;i++){++support;if(!accept(p[i]))return false;}
+        if(count>=cap)return false;
+        plan[count]={k,1};chosen.add(count++,plan);
+        if(level(k)>2)for(I a=0;a<2;a++)for(I b=0;b<2;b++)push(level(k)-1,ix(k)*2+a,iz(k)*2+b);
+        return true;
+    }
+    void choose(double X,double Z,double H,double yaw){
+        tests=support=0;
+        if(x-.125<=X&&X<x)X=x;
+        if(z-.125<=Z&&Z<z)Z=z;
+        I a=std::clamp(I(X),f.u,f.u+f.n-1),b=std::clamp(I(Z),f.v,f.v+f.n-1);
+        I d=I(std::floor((yaw+22.5)/45.))&7;
+        if(dir>=0&&std::abs(std::remainder(yaw-dir*45.,360.))<=24.5)d=dir;
+        if(a==x&&b==z&&d==dir&&h==I(H))return;
+        x=a;z=b;dir=d;h=I(H);count=size=0;
+        chosen.clear();
+        I margin=std::min({x-f.u,z-f.v,f.u+f.n-1-x,f.v+f.n-1-z});
+        I width=2*(f.r/1024)+1,safe=(f.limit-32*width*width)/112;
+        cap=std::min(f.units,safe+std::max(0,margin-96)*std::max(0,f.units-safe)/384);
+        for(I i=std::max(f.u/1024,(x-f.r)/1024);i<std::min((f.u+f.n)/1024,(x+f.r)/1024+1);i++)
+            for(I j=std::max(f.v/1024,(z-f.r)/1024);j<std::min((f.v+f.n)/1024,(z+f.r)/1024+1);j++)push(8,i,j);
+        while(size&&count<cap){
+            std::pop_heap(heap,heap+size,std::greater<Entry>());
+            accept(heap[--size].second);
+        }
+    }
+    void advance(const Mark* pages,I np){
+        present.clear();updated.clear();prepared=probes=0;
+        for(I i=0;i<np;i++)present.add(i,pages);
+        I left=f.work,used=0;
+        auto put=[&](U k,I q){assert(used<f.units);next[used]={k,q};updated.add(used++,next);};
+        for(I e=8;e>=2;e--)for(I i=0;i<n;i++){
+            const auto [k,q]=active[i];
+            if(level(k)!=e)continue;
+            I step=(e<=6?2:1);
+            I phase=chosen.get(k,plan)?std::min(f.duration,q+step):std::max(0,q-step);
+            if(!phase)continue;
+            U p[3];I m=deps(k,p);probes+=m;
+            for(I j=0;j<m;j++)phase=std::min(phase,updated.get(p[j],next));
+            if(phase)put(k,phase);
+        }
+        for(I i=0;i<count;i++){
+            U k=plan[i].k;
+            if(updated.get(k,next)||!present.get(bank(k),pages)||used>=f.units||left<81)continue;
+            U p[3];I m=deps(k,p);probes+=m;
+            bool ok=true;
+            for(I j=0;j<m;j++)if(!updated.get(p[j],next))ok=false;
+            if(!ok)continue;
+            put(k,1);++prepared;left-=81;
+        }
+        n=used;std::copy(next,next+used,active);
+    }
+};
+}
