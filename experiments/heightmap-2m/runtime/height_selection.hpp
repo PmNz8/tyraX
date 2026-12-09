@@ -357,9 +357,19 @@ inline void rebuildCoarseCorners(Plan& plan, Audit* audit = nullptr,
     }
     if (corners) {
       const int strideValue = stride(fine.level);
-      const auto key = nodeKey(fine.level, fine.x / strideValue,
-                               fine.z / strideValue);
-      plan.coarseCorners[key] |= corners;
+      // A fully refined neighbour has no leaf of its own, but its surface
+      // still feeds the next morph. Pin every incident parent at this same
+      // lattice point so both sides interpolate from the same coarse edge.
+      for (int k=0;k<4;++k) if (corners & (1u<<k)) {
+        const int px=fine.x+(k&1)*fine.size, pz=fine.z+(k>>1)*fine.size;
+        for(int j=0;j<4;++j){
+          const int x=px/strideValue-(j&1), z=pz/strideValue-(j>>1);
+          if(x<0 || z<0 || x>=grid(fine.level) || z>=grid(fine.level))continue;
+          const auto key=nodeKey(fine.level,x,z);
+          if((x==fine.x/strideValue && z==fine.z/strideValue) || plan.masks.count(key))
+            plan.coarseCorners[key]|=static_cast<std::uint8_t>(1u<<j);
+        }
+      }
     }
   }
   if (audit && tick)

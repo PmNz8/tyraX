@@ -1,5 +1,6 @@
 #include "height_flight.hpp"
 #include "flight_cull_audit.hpp"
+#include "capture.hpp"
 #include "height_selection.hpp"
 #include "height_liveness.hpp"
 #include "height_flight_vu.hpp"
@@ -107,7 +108,7 @@ struct Geometry {
   // The frame in which this tile was actually submitted. A prepared cache
   // entry can outlive the published plan, so shadow receivers must reject a
   // stale surface even when its native data is still resident.
-  u32 lastDrawFrame=0;
+  u32 lastDrawFrame=0, preparedAt=0;
   DrawBank* bank=nullptr;
   u32 bankGeneration=0;
   const SurfaceGrid& surface() const { return full ? native : blended; }
@@ -276,7 +277,7 @@ struct Runtime {
   void submit(StaticPipeline& pipe) {
     if (draws.empty()) return;
     const u32 start=ticks();
-    pipe.core.beginSubmissionBatch();
+    // The frozen scene already owns the terrain submission batch.
     for (auto* tile:draws) {
       TYRA_ASSERT(tile->bank && owns(*tile,*tile->bank),
                   "Heightfield draw bank ownership");
@@ -286,7 +287,7 @@ struct Runtime {
       }
       pipe.core.render(&tile->bag);
     }
-    pipe.core.endSubmissionBatch();
+
     last.drawTicks+=ticks()-start;
     ++last.deferredSubmits;
     draws.clear();
@@ -325,6 +326,7 @@ struct Runtime {
     const unsigned count=static_cast<unsigned>(banks.size());
     auto& candidate=*banks[nextBank];
     nextBank=(nextBank+1)%count;
+    const u32 recycleStart=ticks();
     auto* old=candidate.owner;
     if (old && old->pinnedBatch==batchId) submit(pipe);
     if (candidate.pendingEpoch==fenceEpoch) fence(pipe);
@@ -335,6 +337,7 @@ struct Runtime {
     tile.bankGeneration=result->generation;
     tile.packedMask=-1;
     tile.packedSurface=0;
+    last.recycleTicks+=ticks()-recycleStart;
     ++last.bufferRecycles;
     return *result;
   }
@@ -351,6 +354,7 @@ struct Runtime {
         recyclable=recyclable->newer;
       if (recyclable && (frame-recyclable->lastSeen>12 ||
                          cache.size()>=config.logicalTileSlots)) {
+        const u32 recycleStart=ticks();
         if (recyclable->pinnedBatch==batchId) submit(pipe);
         if (recyclable->bank && recyclable->bank->pendingEpoch==fenceEpoch) fence(pipe);
         slot=recyclable;
@@ -369,6 +373,7 @@ struct Runtime {
         slot->full=true;
         slot->weights={};
         slot->packedMask=-1;
+        last.recycleTicks+=ticks()-recycleStart;
         ++last.tileRecycles;
       } else {
         if (cache.size()>=config.logicalTileSlots) {
@@ -567,6 +572,8 @@ bool Runtime::prepareTile(int l,int ix,int iz,StaticPipeline& pipe) {
     const u32 elapsed=ticks()-nativeStart;
     nativeFrameTicks+=elapsed;
     last.nativeTicks+=elapsed;
+    tile.preparedAt=frame;
+    if(l==RootLevel)last.rootTicks+=elapsed;
     ++last.nativePrepared;
   }
   return tile.nativeReady;
@@ -873,7 +880,12 @@ bool Runtime::renderTree(int l,int ix,int iz,Geometry* parent,const Vec4& eye,co
       ++cullaudit::fields[visibility==OUTSIDE_FRUSTUM ? cullaudit::Outside :
           visibility==IN_FRUSTUM ? cullaudit::Inside : cullaudit::Intersect];
     }
-    if (visibility==OUTSIDE_FRUSTUM) return false;
+    // A culled child is still available. Keep its parent quadrant masked:
+    // replacing it with coarse geometry would bypass the planned edge stitch.
+    if (visibility==OUTSIDE_FRUSTUM) {
+      if(h2trace::base)h2trace::culled(l,ix,iz,localBounds.lo,localBounds.hi);
+      return true;
+    }
     if (visibility==IN_FRUSTUM) planes=nullptr;
   }
   u8 effectiveMask=mask;
@@ -971,10 +983,24 @@ bool Runtime::renderTree(int l,int ix,int iz,Geometry* parent,const Vec4& eye,co
   if (effectiveMask!=AllQuadrants) {
     cullaudit::submit(tile,effectiveMask);
     pack(tile,l,ix,iz,effectiveMask,surfaceFresh,pipe,info);
+    if(h2trace::base){
+      auto b=f.range(l,ix,iz);
+      h2trace::capture(l,ix,iz,effectiveMask,tile,strips[effectiveMask],b.lo,b.hi);
+    }
+    if(!tile.lastDrawFrame){
+      ++last.firstDraws;
+      last.maxReadyAge=std::max(last.maxReadyAge,uint32_t(frame-tile.preparedAt));
+    }else if(tile.lastDrawFrame+1<frame){
+      ++last.returnHits;
+      last.maxReturn=std::max(last.maxReturn,uint32_t(frame-tile.lastDrawFrame));
+    }
+    if(tile.full)last.fullTris+=32*(4-__builtin_popcount(unsigned(effectiveMask)));
+    if(h2trace::details)h2trace::publish(l,ix,iz,effectiveMask,tile);
     tile.lastDrawFrame=frame;
     tile.bag.cacheWholeBody=unchangedDraws==ReplayDelay;
     tile.pinnedBatch=batchId;draws.push_back(&tile);++last.drawn[l];
-    const unsigned missing=4-__builtin_popcount(static_cast<unsigned>(effectiveMask));
+    const unsigned missing =
+        4u - __builtin_popcount(static_cast<unsigned>(effectiveMask));
     const unsigned edge=QuadrantCells*stride(l);
     last.coverage[l]+=l ? missing*edge*edge : Cells*Cells;
     last.records+=tile.bag.count;
@@ -1201,6 +1227,7 @@ void draw(StaticPipeline& pipe,StaPipInfoBag& info,const Vec4& eye,const Plane* 
        eye.x!=s.pendingEye.x || eye.y!=s.pendingEye.y || eye.z!=s.pendingEye.z);
   uint32_t planTicks=0;
   if ((requestChanged && !s.pendingSelection) || pendingKeyChanged) {
+    m.cancelled=pendingKeyChanged;
     if (pendingKeyChanged) s.clearProtection(Runtime::PendingProtection);
     const int rootCount=rootsPerAxis*rootsPerAxis;
     if (retrySelection && !s.pendingSelection && rootCount>0)
@@ -1268,10 +1295,12 @@ void draw(StaticPipeline& pipe,StaPipInfoBag& info,const Vec4& eye,const Plane* 
   else
     std::copy(s.idealSelected.begin(),s.idealSelected.end(),m.desired);
   cullaudit::plan(s.selectionPlan);
+  const u32 visitStart=ticks();
   s.forEachRoot(rootsPerAxis,[&](int x,int z) {
     s.renderTree(RootLevel,x,z,nullptr,eye,s.f.range(RootLevel,x,z),planes,
                  pipe,s.terrainInfo);
   });
+  m.visitTicks=ticks()-visitStart;
   s.morphEpochs.collect(s.frame);
   std::copy(m.drawn,m.drawn+LevelCount,m.actual);
   m.activeNodes=static_cast<uint32_t>(s.selectionPlan.masks.size());

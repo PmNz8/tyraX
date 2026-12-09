@@ -9,6 +9,7 @@ inline constexpr int WorldSamples=WorldCells+1;
 inline constexpr float WorldOrigin=selection::Origin, SampleSpacing=selection::Spacing;
 static_assert(WorldCells==(8<<(LevelCount-1)));
 struct Stats {
+  uint32_t firstDraws,maxReadyAge,returnHits,maxReturn,cancelled,rootTicks,fullTris,visitTicks,recycleTicks;
   uint32_t records, written, packets, lodTris[LevelCount], bankCount;
   uint32_t rebuilt, selected[LevelCount], drawn[LevelCount], triangles;
   uint32_t bufferBytes, assetBytes, updateTicks, drawTicks;
