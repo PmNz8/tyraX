@@ -88,8 +88,7 @@ def layout(src):
     return result
 
 def controls(src,work,obs):
-    from simulation import Media
-    # Native plane in a tiny window of the real input, with all native vertices and one missing token.
+    # Native mesh in a tiny window of the real input, with all native vertices and one missing token.
     u,v=19456,13312;size=64
     draw=np.ones(((size//8)**2,54),'<f4')
     for k,row in enumerate(draw):

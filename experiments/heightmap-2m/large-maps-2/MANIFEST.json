@@ -1,0 +1,2615 @@
+{
+  "base": "207bdeb68d378b1d77a05dff8a10d8646f3a7eef",
+  "branch": "codex/h2-large-maps-geometry",
+  "stage1": "https://github.com/PmNz8/tyraX/pull/9",
+  "release": "https://github.com/PmNz8/tyraX/releases/tag/untagged-0b3eec90c123d42a8773",
+  "masterAsset": "https://api.github.com/repos/PmNz8/tyraX/releases/assets/856443757",
+  "tag": "h2-large-maps-master-1",
+  "recovery": "See RESUME.md for asset retrieval, the exact encoder and replay commands.",
+  "omitted": {
+    "gen/H2-32768.f32": {
+      "bytes": 1073872900,
+      "sha256": "f97cef5719a653f206956fadfe1631c2507497cd18fd4f5c7c96a8cd8ff74a30"
+    },
+    "base.f32": {
+      "bytes": 66564,
+      "sha256": "a8ddff322b2bdc91a3b8dc9af7d2e8adfd6e25092b4388c36fda26975c220855"
+    },
+    "pages64.bin": {
+      "bytes": 1481896960,
+      "sha256": "71c601cc6003f5c6039c0eeb359004c668495a75e0507ba258714783b32d6c23"
+    },
+    "pages32.bin": {
+      "bytes": 1543409664,
+      "sha256": "f4ca926a44e6db5a5c4f9a180521f5ed6d36aeac8f814ae6ee836857560ff8ed"
+    }
+  },
+  "previousZip": {
+    "filename": "TyraX_H2_duze_mapy_etap1.zip",
+    "bytes": 1084594213,
+    "sha256": "6c68ec002fd6793f575e7620eaa544caf9e4c1cde36731044bfa5f5f31398bad"
+  },
+  "versions": {
+    "host": "Windows-10-10.0.19045-SP0",
+    "cpu": "Intel64 Family 6 Model 167 Stepping 1, GenuineIntel",
+    "gcc": "g++ (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 16.2.0",
+    "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.5",
+    "pillow": "12.3.0",
+    "psutil": "7.2.2"
+  },
+  "files": {
+    "inputs/HEIGHT.BIN": {
+      "bytes": 1052676,
+      "sha256": "a9be79abf6fcb7caeb2aa654824abc349b80de1e55d2587ba7a6a6a2865a1975"
+    },
+    "inputs/map.json": {
+      "bytes": 826,
+      "sha256": "75ac513ca597af8401fa4c100f1a16050dd8cf73e9873da8fd0a0f701d08db2f"
+    },
+    "large-maps-1/bench.py": {
+      "bytes": 6446,
+      "sha256": "7d7e2a4faacd74792f6789dcb0e589fc1a1394a4225642761a373c3379803b20"
+    },
+    "large-maps-1/checks.py": {
+      "bytes": 5727,
+      "sha256": "775a71d13222d4b9de7493730ca475314ba5bcdf76743fdfc8457384bd34710e"
+    },
+    "large-maps-1/contract.json": {
+      "bytes": 1347,
+      "sha256": "666220cf1ee0be137aed11671090122aa6790e9886c497a21c0e55429b93e2fc"
+    },
+    "large-maps-1/data/lod_error.json": {
+      "bytes": 1799,
+      "sha256": "86366eabf11b37c3008ce1819cbb4b40f8116a0c637491b2808fec1223decb56"
+    },
+    "large-maps-1/data/master.json": {
+      "bytes": 2787,
+      "sha256": "9f582c4d1625b045f7401d9e477dd06a949e47a23f0880cc7e7e4c8fe3fb06c6"
+    },
+    "large-maps-1/data/pages.json": {
+      "bytes": 4318,
+      "sha256": "9d1a46647273201e6b399495e174247d46dc81ce1a870a84eded7f4fc38d8573"
+    },
+    "large-maps-1/drive.py": {
+      "bytes": 6201,
+      "sha256": "1eb35030d94fd62c897b08c187ff8dea070f5f81a6247927d913d55f836a3e6b"
+    },
+    "large-maps-1/GATE.md": {
+      "bytes": 3348,
+      "sha256": "05b43bceaf6554abfd6245ecd4f8fc3d975d0026f134a7459e7193254fb7cc5a"
+    },
+    "large-maps-1/layout.py": {
+      "bytes": 5341,
+      "sha256": "ad49827e5c826a9609dbdbf5229c029d088bc39f65f928e722b5ff7c1cea45aa"
+    },
+    "large-maps-1/METHOD.md": {
+      "bytes": 3660,
+      "sha256": "4058ec1ef2b1cb7fcba773d11d517016e06e17418d1f6cae95abf249b5984ddf"
+    },
+    "large-maps-1/MODEL.md": {
+      "bytes": 13728,
+      "sha256": "213496ee38c11505552b351780b072f9122dee7927c712da6de3d27f0b2aab89"
+    },
+    "large-maps-1/observe.py": {
+      "bytes": 4911,
+      "sha256": "157e5ee153d983006693c5eb8cf02bdd80c1747808907d02af11a894c2802f61"
+    },
+    "large-maps-1/oracle.cpp": {
+      "bytes": 5970,
+      "sha256": "692696c307502b1ecdbac466dcc94c69be6f6dbf846e95cf4287b5c4e6d32636"
+    },
+    "large-maps-1/pages.py": {
+      "bytes": 2850,
+      "sha256": "673f7aa4a1a45c35ea7e468e1752a375d6bf17c4ad216bb2ea981060cda6df43"
+    },
+    "large-maps-1/README.md": {
+      "bytes": 8397,
+      "sha256": "349176bebdfec689a4ac1f5316b0be9082274cdd4c547649d97a993f5eebab07"
+    },
+    "large-maps-1/REPORT.md": {
+      "bytes": 18349,
+      "sha256": "127da7811241502df81721a7902b8c91de69ad7eb90345edaaa54fe7a30d948e"
+    },
+    "large-maps-1/results/cameras/edge.json.gz": {
+      "bytes": 5181,
+      "sha256": "64b19374cc6c1c7a1d2b23e21b1e1bdb18d6301a99ec04f2329a51afc5b0a547"
+    },
+    "large-maps-1/results/cameras/exposure.json.gz": {
+      "bytes": 149,
+      "sha256": "a49b779202faaef934c0ad0171ddc615d858f6eb7225c542c81cf88cd39381ad"
+    },
+    "large-maps-1/results/cameras/flat.json.gz": {
+      "bytes": 127,
+      "sha256": "72bd037c30cfef06947e8604dc5c194d4c4b363279aea53f21b60b77689c143a"
+    },
+    "large-maps-1/results/cameras/high.json.gz": {
+      "bytes": 14717,
+      "sha256": "b9ae8517936222e28d702757c0f7cad57c62aaf139e6e1c9c412792315caf504"
+    },
+    "large-maps-1/results/cameras/jitter.json.gz": {
+      "bytes": 304,
+      "sha256": "6594ce90c3f732a7b750ecff7e9a0e31a7d1d883c5bed1ba0f61fedd5de4a37c"
+    },
+    "large-maps-1/results/cameras/lap.json.gz": {
+      "bytes": 21405,
+      "sha256": "40c454b408702cb69c3e33e81b8b30bde8f3df3a920f0171ed263814fee1e001"
+    },
+    "large-maps-1/results/cameras/long.json.gz": {
+      "bytes": 55212,
+      "sha256": "1fbdd81e0dc6c4fc54c8c6d400247ada40dc84689339208305c41d848734b920"
+    },
+    "large-maps-1/results/cameras/pressure.json.gz": {
+      "bytes": 188,
+      "sha256": "bba9856ac0aab2fbebe812764d6179b2f3206e7b1954c82c9d395177dc192c59"
+    },
+    "large-maps-1/results/cameras/ridge.json.gz": {
+      "bytes": 8808,
+      "sha256": "dd4365125d23dff3bbc849ae7d6b2c0e83feed2d3aabeb67229cb83a03d0fab1"
+    },
+    "large-maps-1/results/cameras/scale.json.gz": {
+      "bytes": 145,
+      "sha256": "49f9094dc03247266ba7134067d34be8cb2dcfbea9c8b9494a2d5041c480c794"
+    },
+    "large-maps-1/results/cameras/stress.json.gz": {
+      "bytes": 309,
+      "sha256": "c556db1522ee929bc3e112292d111ecf1eb4d0f67f605ab60402aa327f2adb8b"
+    },
+    "large-maps-1/results/cameras/turn.json.gz": {
+      "bytes": 2910,
+      "sha256": "2b465415c9db43b091fefdd4b7748a25c3de2c21a5b281bb97d2fba3611d9e71"
+    },
+    "large-maps-1/results/cameras/walk.json.gz": {
+      "bytes": 4379,
+      "sha256": "f1c8d9e4b8b45c8bed670fadf85fb956c1b187a0ed4605cb4184b866c5dce323"
+    },
+    "large-maps-1/routes.py": {
+      "bytes": 4219,
+      "sha256": "4d8250b2f0b90468f91d9a97e39f060084d57403ea82ece4221cfd43e0f435db"
+    },
+    "large-maps-1/simulation.py": {
+      "bytes": 5797,
+      "sha256": "828b7d7fffcce96e226e4de7428fe979f58ea14e8461e6e5701afeb30f0a5837"
+    },
+    "large-maps-2/build.py": {
+      "bytes": 1186,
+      "sha256": "27fcbdeb4843673f11b067942e785c0a211426ebed5d25408bbfc74c35949819"
+    },
+    "large-maps-2/channel.py": {
+      "bytes": 2426,
+      "sha256": "6dcdca34e5dbc0f1991059da1b1b3541c3cec53472af722a9278bdae53b67c14"
+    },
+    "large-maps-2/common.py": {
+      "bytes": 6002,
+      "sha256": "d63e3e7840ee0f4331bc95f9212dfff2dba9e77d381bd9fbaf8282b986202559"
+    },
+    "large-maps-2/COST.md": {
+      "bytes": 8250,
+      "sha256": "e805b3c2886297033a2bbe8b191296fdc9168d3f3a3d98328362494ea056cdd9"
+    },
+    "large-maps-2/dense.py": {
+      "bytes": 1362,
+      "sha256": "163e32d814fa357f94244638f0bb8229c499129e33bc1c32f3f2cfbac6f00b88"
+    },
+    "large-maps-2/diagnostics.py": {
+      "bytes": 7746,
+      "sha256": "510d120c3aa093591ee2c931216da5152ae294abd9f5e8c2591f2706bc478ba8"
+    },
+    "large-maps-2/engine.cpp": {
+      "bytes": 878,
+      "sha256": "e57e98816478f0b6ef77211b0b01834dfd2b23f94c01c7535c113f82f427c2ca"
+    },
+    "large-maps-2/frames.py": {
+      "bytes": 7261,
+      "sha256": "f63c92b2a4de113160467b7adc10abb88660707ff1dbde0413720075ceeda708"
+    },
+    "large-maps-2/grazing.py": {
+      "bytes": 2244,
+      "sha256": "45a05b9c9cf90528f18879fa4da78376b12a0c5f33d4d6ad0c2ce4e1c086c621"
+    },
+    "large-maps-2/handoff.py": {
+      "bytes": 4633,
+      "sha256": "30072530fe4580f61abb04276742c3fbfc11ad20cbf7f8d1d206216d5e6549c2"
+    },
+    "large-maps-2/MODEL.md": {
+      "bytes": 10605,
+      "sha256": "0be7c2ab9d397536ceaffdaf790c0a4ad6f18fa5acaa8696f556731c736fc4ab"
+    },
+    "large-maps-2/parity.py": {
+      "bytes": 5556,
+      "sha256": "442d95165d76316de8234155a6e028e7f6b9cb3bb76730dae92fac1cda1fe6ef"
+    },
+    "large-maps-2/picker.hpp": {
+      "bytes": 5031,
+      "sha256": "7196d2524bb6cf85280a7959db80d634c38225acfce0736cc77dc65a6d3cad05"
+    },
+    "large-maps-2/planner.cpp": {
+      "bytes": 922,
+      "sha256": "b9255f38f36816aa5177bea7ec4ad766c42c50263135e4fc580059d0417f9024"
+    },
+    "large-maps-2/plots.py": {
+      "bytes": 4609,
+      "sha256": "8b9f80c20d1d685b046ea9306237dedd64f0fc6f15cc4740b111445bd3afce40"
+    },
+    "large-maps-2/proof.py": {
+      "bytes": 8879,
+      "sha256": "c7769e07c9972d4cd00513b88d434c352e264e92c9ce771f34f2ec228ca9bd3b"
+    },
+    "large-maps-2/RAPORT_PL.md": {
+      "bytes": 6014,
+      "sha256": "3f1c786709f2a49a79f70ef11ad0c24bc6ab50e5d3bf5485c37f21184436466d"
+    },
+    "large-maps-2/README.md": {
+      "bytes": 8429,
+      "sha256": "a4f18ed44fa537c4d87dbebfefdd792234537ae053373cc4370278a138f03f08"
+    },
+    "large-maps-2/replay.py": {
+      "bytes": 1151,
+      "sha256": "57e112f6083f1353b6dbfd173e3f45a3f50a797f0c1b13a3b11ab03d1eb16a97"
+    },
+    "large-maps-2/results/cameras/descent.json.gz": {
+      "bytes": 51877,
+      "sha256": "b58497999094499cae35da175f8c5e48db2284395044f42a619aa17772fa24b4"
+    },
+    "large-maps-2/results/cameras/edge.json.gz": {
+      "bytes": 5181,
+      "sha256": "64b19374cc6c1c7a1d2b23e21b1e1bdb18d6301a99ec04f2329a51afc5b0a547"
+    },
+    "large-maps-2/results/cameras/exchange.json.gz": {
+      "bytes": 82981,
+      "sha256": "07a4173e014b90551134d79796874b408a60a3c2b0e890dcebc2ab0d7d8ee3ea"
+    },
+    "large-maps-2/results/cameras/exposure.json.gz": {
+      "bytes": 149,
+      "sha256": "a49b779202faaef934c0ad0171ddc615d858f6eb7225c542c81cf88cd39381ad"
+    },
+    "large-maps-2/results/cameras/flat.json.gz": {
+      "bytes": 127,
+      "sha256": "72bd037c30cfef06947e8604dc5c194d4c4b363279aea53f21b60b77689c143a"
+    },
+    "large-maps-2/results/cameras/high.json.gz": {
+      "bytes": 14717,
+      "sha256": "b9ae8517936222e28d702757c0f7cad57c62aaf139e6e1c9c412792315caf504"
+    },
+    "large-maps-2/results/cameras/jitter.json.gz": {
+      "bytes": 304,
+      "sha256": "6594ce90c3f732a7b750ecff7e9a0e31a7d1d883c5bed1ba0f61fedd5de4a37c"
+    },
+    "large-maps-2/results/cameras/lap.json.gz": {
+      "bytes": 21405,
+      "sha256": "40c454b408702cb69c3e33e81b8b30bde8f3df3a920f0171ed263814fee1e001"
+    },
+    "large-maps-2/results/cameras/long.json.gz": {
+      "bytes": 55212,
+      "sha256": "1fbdd81e0dc6c4fc54c8c6d400247ada40dc84689339208305c41d848734b920"
+    },
+    "large-maps-2/results/cameras/orient.json.gz": {
+      "bytes": 238,
+      "sha256": "b3ae037ed260bda74154c8a9be7529d561c8b294e70b871d80f9b1086617f561"
+    },
+    "large-maps-2/results/cameras/pressure.json.gz": {
+      "bytes": 188,
+      "sha256": "bba9856ac0aab2fbebe812764d6179b2f3206e7b1954c82c9d395177dc192c59"
+    },
+    "large-maps-2/results/cameras/ridge.json.gz": {
+      "bytes": 8808,
+      "sha256": "dd4365125d23dff3bbc849ae7d6b2c0e83feed2d3aabeb67229cb83a03d0fab1"
+    },
+    "large-maps-2/results/cameras/scale.json.gz": {
+      "bytes": 145,
+      "sha256": "49f9094dc03247266ba7134067d34be8cb2dcfbea9c8b9494a2d5041c480c794"
+    },
+    "large-maps-2/results/cameras/start.json.gz": {
+      "bytes": 116,
+      "sha256": "9ae22c3c09e0ed28c95f4a3905916eb455a39189fa645646ba5033806cba8bfb"
+    },
+    "large-maps-2/results/cameras/stress.json.gz": {
+      "bytes": 309,
+      "sha256": "c556db1522ee929bc3e112292d111ecf1eb4d0f67f605ab60402aa327f2adb8b"
+    },
+    "large-maps-2/results/cameras/turn.json.gz": {
+      "bytes": 2910,
+      "sha256": "2b465415c9db43b091fefdd4b7748a25c3de2c21a5b281bb97d2fba3611d9e71"
+    },
+    "large-maps-2/results/cameras/valley.json.gz": {
+      "bytes": 14915,
+      "sha256": "084cbf299b7065eeeffa10c0b20c8802f8f675412dbae82e33472c2548ef8c69"
+    },
+    "large-maps-2/results/cameras/walk.json.gz": {
+      "bytes": 4379,
+      "sha256": "f1c8d9e4b8b45c8bed670fadf85fb956c1b187a0ed4605cb4184b866c5dce323"
+    },
+    "large-maps-2/results/collision.json": {
+      "bytes": 4078,
+      "sha256": "d59460cb94f0944401688709dae2e7fd3fd5bd65a90088c7ccc25069768c36c4"
+    },
+    "large-maps-2/results/controls.json": {
+      "bytes": 11592,
+      "sha256": "8750578a330015c0c4b4b5009838dcbc855162745f2ad7b4d73263094ce2fe61"
+    },
+    "large-maps-2/results/dense/high-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 139960,
+      "sha256": "8f4b59e53a8400a6aa6ccea572097094e37e129feb1711ec23bc0dc2b8818a31"
+    },
+    "large-maps-2/results/dense/high-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 149839,
+      "sha256": "b51912fb7b1ecdc46814b472775a1b5907efd4e5ee6bcad8a34c9b5fdee60bd5"
+    },
+    "large-maps-2/results/dense/high-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 148988,
+      "sha256": "d0f3a987a0fd441f49f0b19accb0ee85831cb57bf30fba5c5b4920bd6727d917"
+    },
+    "large-maps-2/results/dense/high-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 139607,
+      "sha256": "d5493d4d0f90da4ea77da227372ffa9c0175e95b065d69c484e2e2a155f28bf6"
+    },
+    "large-maps-2/results/dense/lap-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 266313,
+      "sha256": "00c5693db2079f2c2cbd0c4ed56745a1727fe6208fd56dcfafc3107bec2466f7"
+    },
+    "large-maps-2/results/dense/lap-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 276758,
+      "sha256": "8649867e898903bff738ae5b439c81cd4a9196addac2b56818c18782f10c63db"
+    },
+    "large-maps-2/results/dense/lap-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 289739,
+      "sha256": "b616cf26f7237ea53697607016aa1f59b116729b93bb87fc7c5ad8fc208443bd"
+    },
+    "large-maps-2/results/dense/lap-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 275037,
+      "sha256": "33fc33756639e698e121ea82fbb61f96a1403701da7d16bdf1f62ad64f7762c6"
+    },
+    "large-maps-2/results/dense/long-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 977143,
+      "sha256": "a07e24e2e562e81bcee1176899e1fabe4d2d8d9949a06f3278edbd1698e64657"
+    },
+    "large-maps-2/results/dense/long-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 1011742,
+      "sha256": "d0b0279eb23ac7dc03d469094340fd6d64bee68b7ddacebf516beec5d9d67b32"
+    },
+    "large-maps-2/results/dense/long-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 1014148,
+      "sha256": "feff20a87a5bf06d4164e6c286c6ef3163d863b7848179ed3f1aa887c9da70ed"
+    },
+    "large-maps-2/results/dense/long-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 998196,
+      "sha256": "f0fa1fb40e13a456fbf1da5a411e62d94992ef119fe8425738a4dd8e69ccf5a0"
+    },
+    "large-maps-2/results/dense/pressure-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 8193,
+      "sha256": "d642049b6da919c94d0c3ab36f54cd8a8fa403d2b0060d732ab562fee8eff034"
+    },
+    "large-maps-2/results/dense/pressure-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 10389,
+      "sha256": "3bcc3f6f25020c7c43b22bdf6a9fa6f3a362e57d01328ac3f81d7819ed0b7306"
+    },
+    "large-maps-2/results/dense/pressure-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 10296,
+      "sha256": "e7e74db7a9f534310f60af5c9b6396ed0b3269c508b94791613a90989aaf4116"
+    },
+    "large-maps-2/results/dense/pressure-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 8668,
+      "sha256": "69f1bf1a09e384427bdf8f1e53d6af63c12ca31f96c4ab9c2aea2504ee3ad7be"
+    },
+    "large-maps-2/results/dense/ridge-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 89963,
+      "sha256": "8bd36d53741b4b8ca0095b01b215e7dfc116f3593640b05bee6c0486f9a38cb3"
+    },
+    "large-maps-2/results/dense/ridge-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 94729,
+      "sha256": "4b6d977131371674c92f4302e1d1567a88d0a8d83252476684789301a567071c"
+    },
+    "large-maps-2/results/dense/ridge-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 98078,
+      "sha256": "f562f9577e32cd3a1f1477099fd262508c9029d07af24eca5f43a1c05cd21582"
+    },
+    "large-maps-2/results/dense/ridge-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 91862,
+      "sha256": "b950d674cd09a4d942dedc2b8c8cabf1ee8ba130b18477060c360cc6b6eb67ed"
+    },
+    "large-maps-2/results/dense/start-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 6370,
+      "sha256": "3ef9239de5663f5f981c97dba2b0713d0208a093ab496512042c2ce8f67dbc31"
+    },
+    "large-maps-2/results/dense/start-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 6117,
+      "sha256": "89fa58873b9b5fee406cc7acf6bb9c437cdd95f1ba8b8cad8b5b90653360d4de"
+    },
+    "large-maps-2/results/dense/start-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 6512,
+      "sha256": "222a5b65450deafb71ea6b31b76daef25adf79ff0e51f7222d3b4e9b38a00f30"
+    },
+    "large-maps-2/results/dense/start-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 6501,
+      "sha256": "41d8a0d8ecf5242aa7d94bec7324adf375dd8162356abdbbd756fa99056da9a6"
+    },
+    "large-maps-2/results/dense/turn-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 35381,
+      "sha256": "d84667503f18833df765f709de088c3866faa712403f9cfbb1aac1160cb2eb19"
+    },
+    "large-maps-2/results/dense/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 38796,
+      "sha256": "542ea9bafeb55d64f00d9fc433405b34ae3625f024c86168829386be35f03759"
+    },
+    "large-maps-2/results/dense/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 43448,
+      "sha256": "771d1ba9ec51b0c3bce1c159d71a44a7c3889f190875e8b8e188d61e1fb56854"
+    },
+    "large-maps-2/results/dense/turn-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 37561,
+      "sha256": "cdb3b1c3e5e2364fcf2de93d556453b940a9aa17404a4df0f69f1be4ea372e38"
+    },
+    "large-maps-2/results/dense/valley-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 98655,
+      "sha256": "84349c2c4a638148e49ebe315759cca08b20aab1b1cca490400488f4383b9c20"
+    },
+    "large-maps-2/results/dense/valley-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 73368,
+      "sha256": "150652777ae6a8877f607d6e335f3f7375461d4d3d2c540a7ab6c884927b923c"
+    },
+    "large-maps-2/results/dense/valley-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 74217,
+      "sha256": "58d802a5d375f3403a331ecb90f7f467cf6f67befa08c4da44552f24b5e2f333"
+    },
+    "large-maps-2/results/dense/valley-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 100184,
+      "sha256": "712d706da5713bb01322bb063abc863f702459f043629c2f0febf86a11da2d0e"
+    },
+    "large-maps-2/results/dense/walk-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 44284,
+      "sha256": "52704b0d84fff3f42cb55fd0dfe9f1a93a2d58f631d8a0cb36cc7c1ac99404be"
+    },
+    "large-maps-2/results/dense/walk-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 50764,
+      "sha256": "3e65aea2fc176ae71874e3f8f4052a9507bade188a49ae3ea5dd642485eab51a"
+    },
+    "large-maps-2/results/dense/walk-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 50021,
+      "sha256": "5001627ca4222927e5851e0862da439254892591e1f12d2d75d10329a18229ae"
+    },
+    "large-maps-2/results/dense/walk-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 44104,
+      "sha256": "8adc919dbb2ab601b61a77207bd53e6dc13ca83f7d351aa244f6091fc29ffd43"
+    },
+    "large-maps-2/results/descent.json": {
+      "bytes": 940,
+      "sha256": "1e9303b8e28441e531fcb7a220634174198a35545f763bf2b19de8183606266c"
+    },
+    "large-maps-2/results/detail.json.gz": {
+      "bytes": 65218,
+      "sha256": "7b0df08e00902271ae3234917ab1b835e4e24ecacfa475ce9471da5ca4600747"
+    },
+    "large-maps-2/results/diagnosis.json": {
+      "bytes": 2680,
+      "sha256": "5718ca5d902872cdcf3146d4cd45dde91004818871e01940a10a52811945c210"
+    },
+    "large-maps-2/results/DIAGNOSTICS.md": {
+      "bytes": 18879,
+      "sha256": "18a859f935cc7c7e3dd6e8f489b330dd4b69aefcb107d5e4006a37e961e5a414"
+    },
+    "large-maps-2/results/EVENTS.md": {
+      "bytes": 36760,
+      "sha256": "decfbc116c2d4bc36df267ca13ed3412a55b54e2306e5399713aa1d1c31a3b96"
+    },
+    "large-maps-2/results/figures/peaks.png": {
+      "bytes": 54403,
+      "sha256": "76a2fd6bda079b1a0ccf1d7a76329adc33cd536d1668757a8bbca2ff19058dee"
+    },
+    "large-maps-2/results/figures/reaction.png": {
+      "bytes": 48876,
+      "sha256": "dcd0aa5ef2d9561cd7346e739ed0230f3250bd0cca082891d29f4b1c5fdbb3d5"
+    },
+    "large-maps-2/results/figures/recovery.png": {
+      "bytes": 40553,
+      "sha256": "cb5ffba8999c64946c3b2ce72c196c71a11f9acc0d8ccded2e47be00ea620cd5"
+    },
+    "large-maps-2/results/figures/ridge-strip.png": {
+      "bytes": 272155,
+      "sha256": "1ebdb3d5cc7d0c8fa312d835948fdba24ac36202ce41d4062b34c0b6550056b5"
+    },
+    "large-maps-2/results/figures/ridge.png": {
+      "bytes": 133638,
+      "sha256": "c194ba47f38ca92543e69738a4615c19bb9143fb5b41a5f302e6dfbb48341cc4"
+    },
+    "large-maps-2/results/figures/start-strip.png": {
+      "bytes": 132870,
+      "sha256": "77395a00247ab7325fa560c119bcc1b5e60ec9fca23d3e39fbc0f61bd97f5dfc"
+    },
+    "large-maps-2/results/figures/start.png": {
+      "bytes": 68837,
+      "sha256": "1619cafe3b67aa6727cf598e904de311c32f95ebc73e4aae9b8e02f5ff98f383"
+    },
+    "large-maps-2/results/figures/turn-strip.png": {
+      "bytes": 161881,
+      "sha256": "78a26066537e3728cc6fc9a556e9ff7f0fd7de3683e4c215e39d363ffa56bbe8"
+    },
+    "large-maps-2/results/figures/turn.png": {
+      "bytes": 57663,
+      "sha256": "7f492cb1b179f760f9e23d9cd3edf823fbb0302b0e101d0a59c83b010ef301f9"
+    },
+    "large-maps-2/results/focus.json": {
+      "bytes": 13142,
+      "sha256": "55a92a5bd48fcb8826cb63d0111ee531726f1176fdc98a397a70b6aed7ee718e"
+    },
+    "large-maps-2/results/grazing.json": {
+      "bytes": 414,
+      "sha256": "b2b1568cd64095160a8f930b04b1dba26558e3336db630fefd15c2f1768b5ba3"
+    },
+    "large-maps-2/results/guard.json": {
+      "bytes": 5308,
+      "sha256": "c05dc68488b8a6accd698ed02c7c789ec88fde9f916a9801ef445bcaabc75b30"
+    },
+    "large-maps-2/results/metrics.json.gz": {
+      "bytes": 829293,
+      "sha256": "9b8b2578a60b7a3d5766a13cfbe3f5f1f535834f677583a86510901322af3aef"
+    },
+    "large-maps-2/results/parity.json.gz": {
+      "bytes": 83134,
+      "sha256": "b34a6b7cac6c60923ea11fba0649d03c2efd2ef45372149d622aa2c5aa62a913"
+    },
+    "large-maps-2/results/pilot/edge-belt-disc-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 26876,
+      "sha256": "534d8dbb4df5c27ced5c00007079834c2d631ffae9806566c49490c9bfded31b"
+    },
+    "large-maps-2/results/pilot/edge-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 26869,
+      "sha256": "cb1c52788f40eb7259fd5fb48d5dd58d014e0bc5b8f245034391e634de7e2b4e"
+    },
+    "large-maps-2/results/pilot/edge-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3.json.gz": {
+      "bytes": 27746,
+      "sha256": "46412777284354916078ddb6c13c89a239615e0adc0fe4bac20f51c8a5bd69d2"
+    },
+    "large-maps-2/results/pilot/edge-belt-disc-r4096-w32768-t7168-b4499327-full-u208-m16-q972-d3.json.gz": {
+      "bytes": 26614,
+      "sha256": "28aef7481e734aeb9223c52be8f7b9be7a58d76cdb204a31ddd43fcaa1d37fbb"
+    },
+    "large-maps-2/results/pilot/edge-hull-disc-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 25784,
+      "sha256": "01dab6c327767329437da57fc559052cc2d8c07f7574df59947fba6052215a73"
+    },
+    "large-maps-2/results/pilot/edge-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 25711,
+      "sha256": "e66bda1d0deef02e6e9a41479de0e7eac197dbfdfe358fe08b0d33057e78edac"
+    },
+    "large-maps-2/results/pilot/edge-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3.json.gz": {
+      "bytes": 25938,
+      "sha256": "4c2224e603cbe9d770e99e451a3a3b713423982e424c777338424ef84cc75066"
+    },
+    "large-maps-2/results/pilot/edge-hull-disc-r4096-w32768-t7168-b4499327-full-u208-m16-q972-d3.json.gz": {
+      "bytes": 26162,
+      "sha256": "a0e51a5a3b1c9263257edd5eaf828f18d20eef693aa31f2df9468063509d22fc"
+    },
+    "large-maps-2/results/pilot/exchange-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 801801,
+      "sha256": "c1a7abb384cdf88d37fdf7854cf8e795b574d839a30a5bf2cb694ad41bd11555"
+    },
+    "large-maps-2/results/pilot/exchange-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 834655,
+      "sha256": "2b15aede7ae2c7f73ef40ee6a223790260c1378294aaed0608ee055a8e4d949c"
+    },
+    "large-maps-2/results/pilot/exposure-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 15486,
+      "sha256": "20f64553d1f959e04187f3647e220145da6c8e3b08dd4bc38b31980b6b0cbe84"
+    },
+    "large-maps-2/results/pilot/exposure-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m32-q972-d3-group-yaw.json.gz": {
+      "bytes": 14919,
+      "sha256": "bdf790877d4f7a091e173b4776f528e6f9b0c2daf463cd077bfb1e6eba4636a3"
+    },
+    "large-maps-2/results/pilot/exposure-cone-disc-r4096-w32768-t7168-b4499327-full-u144-m8-q972-d3.json.gz": {
+      "bytes": 17081,
+      "sha256": "3c1ed6abca3b585deafe2fa7e5e2e625179e8b7d0518c668c933d9f092936211"
+    },
+    "large-maps-2/results/pilot/exposure-cone-disc-r4096-w32768-t7168-b4499327-mixed-u144-m8-q972-d3.json.gz": {
+      "bytes": 16347,
+      "sha256": "a0bdb390cf4bd332a169d24f8ad404c6936ed63748e97b63ff165fa3aa24921b"
+    },
+    "large-maps-2/results/pilot/exposure-cone-disc-r4096-w32768-t7168-b4499327-sparse-u144-m8-q972-d3.json.gz": {
+      "bytes": 14178,
+      "sha256": "ef7a3536aa05cbfa0a16b5565b70888011247901d00b9baff6d89216df3aae26"
+    },
+    "large-maps-2/results/pilot/exposure-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 17655,
+      "sha256": "bc789b44db46fde572204e72db5582b45ae94aa80d298000fa608574536ee05d"
+    },
+    "large-maps-2/results/pilot/exposure-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m32-q972-d3-group-yaw.json.gz": {
+      "bytes": 18477,
+      "sha256": "feb00c3ec910a8ce3ca1480fc76cf762e8f4ae098007698c96eb1950d14c6f99"
+    },
+    "large-maps-2/results/pilot/flat-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 16718,
+      "sha256": "954cf08c79c20733c423adfefafa577df9f995a6f951d32e905f70eac874a202"
+    },
+    "large-maps-2/results/pilot/flat-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 19229,
+      "sha256": "e6fc5afb8ce31f0916e5525fcc3ef6cd59c174fbca41a7f847fcae08ef77b323"
+    },
+    "large-maps-2/results/pilot/high-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 80799,
+      "sha256": "849422391a5d1efe2c8f6765969e89c4a77d134bed80a082f16283d49d77fc5c"
+    },
+    "large-maps-2/results/pilot/high-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 79104,
+      "sha256": "452ef63153b16040e2328b82d04542809b8ce1ebba0032eaae8774e670781acd"
+    },
+    "large-maps-2/results/pilot/jitter-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 20063,
+      "sha256": "2ab9e181f1bda93bdbb4dc38fecbea9231c17c3b615c7a6a207342aabfa690eb"
+    },
+    "large-maps-2/results/pilot/jitter-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 20125,
+      "sha256": "72e6bbfd3acb4066f4b61281d24026f0f67bfbed5a16cd5434da290a68ead4a6"
+    },
+    "large-maps-2/results/pilot/lap-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 182989,
+      "sha256": "efa467c6806887dea6dc250fbb00d0c7610240652b17ecdec1a2dd78a15741b1"
+    },
+    "large-maps-2/results/pilot/lap-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 201054,
+      "sha256": "faee94a798f4947bdee10ced010c2d7ce69ec537d6b76881cd6add79c9b8f255"
+    },
+    "large-maps-2/results/pilot/long-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 566085,
+      "sha256": "b7f1f69e4d419dde92aff9410d33a7ebe54b013d10aeb186bc71daea6ed4ddba"
+    },
+    "large-maps-2/results/pilot/long-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 604710,
+      "sha256": "d189305dab2070c67cae31adda4b8823f397eb32709d51cbaec9a4b55f97129f"
+    },
+    "large-maps-2/results/pilot/orient-belt-disc-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 50387,
+      "sha256": "e34a6121cc0f9b0f2deb4bb1d5c6f7c0d90880dc0af1e5a19f3d4082c1a74057"
+    },
+    "large-maps-2/results/pilot/orient-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 40093,
+      "sha256": "69b2b9be702b4b26c60adadbdf40ab7d574e6b231d247106dbd62563c484cd24"
+    },
+    "large-maps-2/results/pilot/orient-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group.json.gz": {
+      "bytes": 56047,
+      "sha256": "63cc9b0c0e2a1b79e87449d21bf3c6efd8d3c4de49cc76eac19e3ff3b7b5d6fd"
+    },
+    "large-maps-2/results/pilot/orient-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3.json.gz": {
+      "bytes": 57143,
+      "sha256": "5fd3f0768519e7f05da6644b3e6e5acb8f269e73fd7be5730844b7b98869024f"
+    },
+    "large-maps-2/results/pilot/orient-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m32-q972-d3-group-yaw.json.gz": {
+      "bytes": 43405,
+      "sha256": "18698018154739fdaa5b9ed09e8291ae3b72cb3c8290e04507a2e7d195744e12"
+    },
+    "large-maps-2/results/pilot/orient-belt-disc-r4096-w32768-t7168-b4499327-full-u208-m16-q972-d3.json.gz": {
+      "bytes": 58592,
+      "sha256": "a6663098f053606b841e58c4a4e635e90f3019fd760965a7fc74b1d291914c3d"
+    },
+    "large-maps-2/results/pilot/orient-hull-disc-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 40157,
+      "sha256": "0fc7853d8be44328daa42e564d48cec04b83eecadb724e4b37ba68158978954c"
+    },
+    "large-maps-2/results/pilot/orient-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 36026,
+      "sha256": "4c6ba90bcb228904090ff9f8b9102dfd1d317667a3d14c4a81bcdbc0470fb2d1"
+    },
+    "large-maps-2/results/pilot/orient-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group.json.gz": {
+      "bytes": 44446,
+      "sha256": "def71beed517efeb866e492b3e07a4476df598e4b3d2f78a37eac293e3a52b75"
+    },
+    "large-maps-2/results/pilot/orient-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3.json.gz": {
+      "bytes": 44263,
+      "sha256": "8c2fbaaaedffbb18c22dec728c0bda14b4354b9174de16280fcb0f8fa52caf7c"
+    },
+    "large-maps-2/results/pilot/orient-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m32-q972-d3-group-yaw.json.gz": {
+      "bytes": 37817,
+      "sha256": "9ed9e9360723c40cf8afb3846de954574facc189cce4ba7ad9359a46fb7cc509"
+    },
+    "large-maps-2/results/pilot/orient-hull-disc-r4096-w32768-t7168-b4499327-full-u208-m16-q972-d3.json.gz": {
+      "bytes": 46124,
+      "sha256": "b61b52bf62d2e84207c467ab2b0595335981274a6b82b5283e4e12b305c8a030"
+    },
+    "large-maps-2/results/pilot/pressure-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 21641,
+      "sha256": "df3c63775915a516aac3d752e4ada16c9997a5cbc153fd939dbf97dcb48e4726"
+    },
+    "large-maps-2/results/pilot/pressure-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 22140,
+      "sha256": "a8d421d992020b591364744cdbdc03c554f194498702590c726ad148caf13a5c"
+    },
+    "large-maps-2/results/pilot/ridge-belt-disc-r4096-w32768-t12288-b6291456-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 63721,
+      "sha256": "764edd6842fbd5f4f3e679c47c975e3aab041e6825dbf38e0d900156f091849a"
+    },
+    "large-maps-2/results/pilot/ridge-belt-disc-r4096-w32768-t12288-b6291456-full-u288-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 70569,
+      "sha256": "1d5b6fff90b07c4fc8e4d05aa7785e5a54a20f43a5f5a5223fd555c381cfdc12"
+    },
+    "large-maps-2/results/pilot/ridge-belt-disc-r4096-w32768-t12288-b8388608-full-u288-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 70543,
+      "sha256": "329ca5386ce3b8367f30295194d3f492864374ca455c704db053ca9e7a111485"
+    },
+    "large-maps-2/results/pilot/ridge-belt-disc-r4096-w32768-t20480-b8388608-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 63627,
+      "sha256": "9a32a0ff3cda236e6403c5cf85b98d2d706ed9a4b86fa98ee0109507d6850750"
+    },
+    "large-maps-2/results/pilot/ridge-belt-disc-r4096-w32768-t20480-b8388608-full-u384-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 71605,
+      "sha256": "2ee32f079afef1a5aacd8145cc57ac16ead8cd2e37f73bfe4c31b08915944e54"
+    },
+    "large-maps-2/results/pilot/ridge-belt-disc-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 61938,
+      "sha256": "336cf6eaeb5197c5795bad1fe23d0f47f2bc9f58403ce4cdceb2562f8ad4523a"
+    },
+    "large-maps-2/results/pilot/ridge-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 63288,
+      "sha256": "e5a7fc68fc60229cce32e90a85e7bf5eff208e93bb3b3dd4588e76306fdb9628"
+    },
+    "large-maps-2/results/pilot/ridge-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3.json.gz": {
+      "bytes": 63552,
+      "sha256": "ff60b5f9ec6820a4ac3e04a8aabe23cce542244f8ab9f2f8e92304bd141c4b9f"
+    },
+    "large-maps-2/results/pilot/ridge-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m32-q972-d3-group-yaw.json.gz": {
+      "bytes": 64431,
+      "sha256": "e795f392338924898b5f40043dd582a446e81d9ffa7c2a17421c877ea5e866e3"
+    },
+    "large-maps-2/results/pilot/ridge-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m8-q972-d3.json.gz": {
+      "bytes": 63584,
+      "sha256": "fc2bb9a3ca4ffdb5003e8ef0e7e9a1f21f4714c6a2c4e30cfe7aafe882e49616"
+    },
+    "large-maps-2/results/pilot/ridge-belt-disc-r4096-w32768-t7168-b4499327-full-u208-m16-q972-d3.json.gz": {
+      "bytes": 64887,
+      "sha256": "38754d62d21d92e3e8caf0f7868800fec731045918bc5cd70df21bea273461a1"
+    },
+    "large-maps-2/results/pilot/ridge-belt-disc-r4096-w32768-t7168-b4499327-mixed-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 64237,
+      "sha256": "371381b352e8142486994cf4ec6842268dd13d394b21569b371e3dd3d68476cc"
+    },
+    "large-maps-2/results/pilot/ridge-belt-disc-r4096-w32768-t7168-b4499327-mixed-u192-m16-q972-d3.json.gz": {
+      "bytes": 63734,
+      "sha256": "74c51bd7245ff86f6bee1028517cd2c02017294542e0b675d9ee8a7b07c972f8"
+    },
+    "large-maps-2/results/pilot/ridge-belt-disc-r4096-w32768-t7168-b4499327-mixed-u192-m8-q972-d3.json.gz": {
+      "bytes": 64711,
+      "sha256": "c90615bc66cd152d1ad1208b4247d0702cf692dff0b9bed537eecc8d906b346d"
+    },
+    "large-maps-2/results/pilot/ridge-belt-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 58832,
+      "sha256": "af99c6459295af00aed28ba4856d1433e243229e0e0bec25376e625372ce5d5f"
+    },
+    "large-maps-2/results/pilot/ridge-belt-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3.json.gz": {
+      "bytes": 58621,
+      "sha256": "efd94f09550d87507d33c42dd21b3349433d6b10e7a6174c1d8fecb85ab8a033"
+    },
+    "large-maps-2/results/pilot/ridge-belt-disc-r4096-w32768-t7168-b4499327-sparse-u192-m8-q972-d3.json.gz": {
+      "bytes": 58559,
+      "sha256": "6f31ebeed1a61d3bdd3180583e03a6a64682679e63b017bf337a783e1cb819a5"
+    },
+    "large-maps-2/results/pilot/ridge-belt-disc-r4096-w32768-t7168-b6291456-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 63826,
+      "sha256": "6659291eba83c0afcbc4124501d96926af7c36554830f918906326f3cd032c42"
+    },
+    "large-maps-2/results/pilot/ridge-belt-disc-r4096-w32768-t7168-b8388608-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 63767,
+      "sha256": "9576ee37c24deea43d205eff3735fc2555e529e35ce4ec9f73ed6fcb8fa411ad"
+    },
+    "large-maps-2/results/pilot/ridge-hull-disc-r4096-w32768-t12288-b6291456-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 68714,
+      "sha256": "40c5c00d1405af6ca143bf2c744bbc6471121466d1465318eb35cdaf3ac8f729"
+    },
+    "large-maps-2/results/pilot/ridge-hull-disc-r4096-w32768-t12288-b6291456-full-u288-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 74615,
+      "sha256": "c80760eb0ffc399d4a5f9fb2105f7c9bd0ffcdff6c3ca64764c76ea1fce0487b"
+    },
+    "large-maps-2/results/pilot/ridge-hull-disc-r4096-w32768-t12288-b8388608-full-u288-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 74748,
+      "sha256": "a97d2f8efd8af6aa90053ba9254c2d3b64daea66ee049e2cdb56b3f82e40d8cc"
+    },
+    "large-maps-2/results/pilot/ridge-hull-disc-r4096-w32768-t20480-b8388608-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 68613,
+      "sha256": "4d0ca3d656348bff09995087e5336415a73b761565df6c37216f7e48dc362d14"
+    },
+    "large-maps-2/results/pilot/ridge-hull-disc-r4096-w32768-t20480-b8388608-full-u384-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 78776,
+      "sha256": "6c67e3c37433cdf619cc6b1d75cf31633ee1014efc440d5e9a3217e85b9e154f"
+    },
+    "large-maps-2/results/pilot/ridge-hull-disc-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 67172,
+      "sha256": "471df65b60517c8aedaf5aa75715cc8b574dc6eab243fa9dfbf0f6be6141beea"
+    },
+    "large-maps-2/results/pilot/ridge-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 68174,
+      "sha256": "86edd0e038c28d991a991394bc19a4dd210eca2643078343dd504194d7fab06a"
+    },
+    "large-maps-2/results/pilot/ridge-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3.json.gz": {
+      "bytes": 68093,
+      "sha256": "e244182e59efa5da63297c5078ee8df4e78ed332c96014d54a94ea4a0e77c9ae"
+    },
+    "large-maps-2/results/pilot/ridge-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m32-q972-d3-group-yaw.json.gz": {
+      "bytes": 68494,
+      "sha256": "c5616a03f5d48a8cf08423f31e876fdef79ce9682f67046322a26f6b43058cf8"
+    },
+    "large-maps-2/results/pilot/ridge-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m8-q972-d3.json.gz": {
+      "bytes": 67740,
+      "sha256": "ef3066f145b017cb89983d7339da84fbb39a5e45eae22b84459834f3a1a615fe"
+    },
+    "large-maps-2/results/pilot/ridge-hull-disc-r4096-w32768-t7168-b4499327-full-u208-m16-q972-d3.json.gz": {
+      "bytes": 69842,
+      "sha256": "81b4d9d708b8e2a4264a80a57a9cca82a51aa4e051d4d49911cab85e18eb8baf"
+    },
+    "large-maps-2/results/pilot/ridge-hull-disc-r4096-w32768-t7168-b4499327-mixed-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 67387,
+      "sha256": "0b4f936d0d67f600738d9be7bb3aa52602375a4ee53fb5d6a6b671fa794e6fcd"
+    },
+    "large-maps-2/results/pilot/ridge-hull-disc-r4096-w32768-t7168-b4499327-mixed-u192-m16-q972-d3.json.gz": {
+      "bytes": 67039,
+      "sha256": "a461961174a7728f4eea54507e79b050f63d0746b04ed3fa67256dd383999dca"
+    },
+    "large-maps-2/results/pilot/ridge-hull-disc-r4096-w32768-t7168-b4499327-mixed-u192-m8-q972-d3.json.gz": {
+      "bytes": 66087,
+      "sha256": "dbc17b71439c9802572e85a2f8d4a02fce04e38b3195270a7c6cf6e790111740"
+    },
+    "large-maps-2/results/pilot/ridge-hull-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 62220,
+      "sha256": "3715432cee1bb473f4bafe6fad6d32d9b9944c3aa9107731a0372bb57ba1ae1b"
+    },
+    "large-maps-2/results/pilot/ridge-hull-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3.json.gz": {
+      "bytes": 61974,
+      "sha256": "c141c96390c250ef56edea1792d4e09294e08514aed89c4aeb95aa2243430284"
+    },
+    "large-maps-2/results/pilot/ridge-hull-disc-r4096-w32768-t7168-b4499327-sparse-u192-m8-q972-d3.json.gz": {
+      "bytes": 61148,
+      "sha256": "790bb53ab2f40867cd9275f41008d3bd85b099d8ccd15d624d9eb69870c3de1d"
+    },
+    "large-maps-2/results/pilot/ridge-hull-disc-r4096-w32768-t7168-b6291456-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 68852,
+      "sha256": "d0bdb695a52dd58726661dd78b1287dad0e59b9f394ba70ec7f2af1dacdbf31a"
+    },
+    "large-maps-2/results/pilot/ridge-hull-disc-r4096-w32768-t7168-b8388608-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 68880,
+      "sha256": "06b753bdb68f19695e3064ed51fe7d1f98c3977a70c4aeba069ca71039ff9cfd"
+    },
+    "large-maps-2/results/pilot/scale-belt-disc-r512-w1024-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 14791,
+      "sha256": "0f68d5803ada2ff610857530daee1eaafe99bae54a69f7db0655987ef1964f96"
+    },
+    "large-maps-2/results/pilot/scale-belt-disc-r512-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 15568,
+      "sha256": "7ce39e7beeb7993c0ae6bd58cd53bc08cbe518939ee73903c750fecc2cecc8c9"
+    },
+    "large-maps-2/results/pilot/scale-belt-disc-r512-w4096-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 15448,
+      "sha256": "c84ff8bbd3503381891cbad300f244667855e5f08aa0b88e5a3f6e22caae47d8"
+    },
+    "large-maps-2/results/pilot/scale-belt-disc-r512-w8192-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 15294,
+      "sha256": "68212b930442cca22f031355798868cf5428bbbcd626964eceec7ad1c2b9ae1f"
+    },
+    "large-maps-2/results/pilot/scale-hull-disc-r512-w1024-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 17656,
+      "sha256": "01e8d14e5927fe279fa3bc25c516ff987c951e4f3921061d4c9b7807ea4653ab"
+    },
+    "large-maps-2/results/pilot/scale-hull-disc-r512-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 18409,
+      "sha256": "0a9c0918364c5b810d2c03a1a1445f458de28cb5e65e7936a31b28444ce152ad"
+    },
+    "large-maps-2/results/pilot/scale-hull-disc-r512-w4096-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 18254,
+      "sha256": "daa5d205e2b3f8261411e36ff38c7ab1947f50396774c5a4b96a01fd06013968"
+    },
+    "large-maps-2/results/pilot/scale-hull-disc-r512-w8192-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 18197,
+      "sha256": "076abe1c90f063eeb310d1f0364347d64538d814b502c3306386e4ec2107a165"
+    },
+    "large-maps-2/results/pilot/start-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 10615,
+      "sha256": "10817116823ef982f53b1b40496ff39b06c011ea1020380cbe1dad691e996465"
+    },
+    "large-maps-2/results/pilot/start-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m32-q972-d3-group-yaw.json.gz": {
+      "bytes": 10730,
+      "sha256": "482c4da0eee21dd1bbf40b94a54ed5dbc3652f8ade4389e5749110cc01502db0"
+    },
+    "large-maps-2/results/pilot/start-belt-disc-r4096-w32768-t7168-b4499327-mixed-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 9977,
+      "sha256": "4cc618f1a14ada4b6fde7e353f10629b8142d0c66a9a06c98f24150e4b3360ba"
+    },
+    "large-maps-2/results/pilot/start-belt-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 9073,
+      "sha256": "28f09b402e7d7b5c6d164076eaafcaeaca74b42d45ceeed165e425a75e928b3a"
+    },
+    "large-maps-2/results/pilot/start-cone-ideal-r4096-w32768-t7168-b4499327-full-u144-m1-q972-d3.json.gz": {
+      "bytes": 8086,
+      "sha256": "529073ef85c1c0273ccdd1776117e2d29955d6d95caab2daff27be10980aeb4f"
+    },
+    "large-maps-2/results/pilot/start-cone-ideal-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 9084,
+      "sha256": "84730d1735fe9777bd05d2be0aa6a5e3f3c2256e283c976a11fe4b6b10a1e8f4"
+    },
+    "large-maps-2/results/pilot/start-cone-ideal-r4096-w32768-t7168-b4499327-full-u144-m8-q972-d3.json.gz": {
+      "bytes": 8829,
+      "sha256": "f715b80f8264a033beeaeb93a882ab360f01d54396195393959c8ed8b8894281"
+    },
+    "large-maps-2/results/pilot/start-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 11669,
+      "sha256": "4b21a789f864a7d2779f8ff79ef87771d1459297c49f355eb90a0d78922e1fd7"
+    },
+    "large-maps-2/results/pilot/start-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m32-q972-d3-group-yaw.json.gz": {
+      "bytes": 11729,
+      "sha256": "0ecfdff84bfb5a1c34fba41ffa526613fd44cb1e9d146db5a2b6e85af3120439"
+    },
+    "large-maps-2/results/pilot/start-hull-disc-r4096-w32768-t7168-b4499327-mixed-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 10829,
+      "sha256": "64efa56782d16450119d0b71926a2508e0425f13aacf81351c5718a783b71b1a"
+    },
+    "large-maps-2/results/pilot/start-hull-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 9370,
+      "sha256": "c87a769677a4bcaf108ac776a352c04e80b15e22e1ba9f66680c01e77536822f"
+    },
+    "large-maps-2/results/pilot/stress-belt-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 45938,
+      "sha256": "da985c3547a551f72e70b6148d509b76ae5226b31ed6ef7fe3cb81545c5792ba"
+    },
+    "large-maps-2/results/pilot/stress-hull-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 46355,
+      "sha256": "9307dd0813d0495565a457d09b36b922bb293aa996a7ecec135d94c10364543c"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r1024-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 31996,
+      "sha256": "4a491127bb44644ba4eb28a217028d739c24b1e9d4fe64cf618513aa430e491a"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r2048-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 32539,
+      "sha256": "5a5e73d6dee0d1ffac4d65304358f0d2aa2b117d0406d0ad04efa0387efb7757"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t12288-b6291456-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 32704,
+      "sha256": "974d631f9d2607f53482e60c8aa538c9b5197be12dff4a449bdfedc36028bacd"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t12288-b6291456-full-u288-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 34848,
+      "sha256": "8dda64dbd28843a01122cb1c3e91bdd9bf61a9cdbf8f2549da61da2d99983e08"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t12288-b8388608-full-u288-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 34828,
+      "sha256": "b80307455bad9d002e7a3ca907f679cb414238b15948b8873594c01968fa99e8"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t20480-b8388608-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 32711,
+      "sha256": "2f07a8ff99f4b0d244a45a7133f59ff30a4b23dadaa0a35b50ca4a9d18ae5ac9"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t20480-b8388608-full-u384-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 37446,
+      "sha256": "dce49fc681e79bf368b2f439a3b6b57cd932c1076bf4fca3821f738af04ac53f"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 32186,
+      "sha256": "d8a6b63f7e23dc890d5021b818da00e04afea9c13702c2e93a42be2533a5a443"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q1944-d3-group-yaw.json.gz": {
+      "bytes": 32483,
+      "sha256": "91822879debcd5d08ebde41d9be75d22584f4ada022b4c57c4030ac160a62768"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q324-d3-group-yaw.json.gz": {
+      "bytes": 33540,
+      "sha256": "c9534d8c75bb4a67beb634084ff03bbef93959ab65ecd0797abb6b09fc9d335a"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 32663,
+      "sha256": "cdb04057d346b9bff3acb8f9762bc9139dd53632ba5ffed7ac763d3381670912"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group.json.gz": {
+      "bytes": 32612,
+      "sha256": "04b36b1eefa692413da50865c7586ea86b4693df24845d000b8b0cbef1a82d10"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-pre1-group.json.gz": {
+      "bytes": 32862,
+      "sha256": "a71a7a02383d9673308a57d81a72a2ff0d3c6d3a5983ff8920b62827f0a67510"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-pre1.json.gz": {
+      "bytes": 33002,
+      "sha256": "599254c11d421350def58b1c1aa80f82b263a5516a8b9bed96de0fae5bce5dcf"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3.json.gz": {
+      "bytes": 32868,
+      "sha256": "703a86b6259290569a58734639c360b26186a9231e5b493c4ac35c5f19b17c9a"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m32-q972-d3-group-yaw.json.gz": {
+      "bytes": 32757,
+      "sha256": "0c0c8d804b633ef142fefbc42214cff3e5954bebad34bfa956e4d8b8ba8b50bb"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m8-q972-d3.json.gz": {
+      "bytes": 32727,
+      "sha256": "893acba5d583dc50cbb31eaf169b247be5d555edbc75dcfc2e2066224894f389"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u208-m16-q972-d3.json.gz": {
+      "bytes": 33599,
+      "sha256": "db78cae78768d8bf2535d367283dfc034fe4d7841bd53da040aa7461f1a80687"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t7168-b4499327-mixed-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 32235,
+      "sha256": "f56a97bb6a3fdd47bdd5c7b7d0f3749bf3566d18d4a8d017fd0a6511b9a17e9c"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t7168-b4499327-mixed-u192-m16-q972-d3.json.gz": {
+      "bytes": 32121,
+      "sha256": "70c894fa41e59f475e61b0b013ed5940de6c56c999520bb2224547e092424750"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t7168-b4499327-mixed-u192-m8-q972-d3.json.gz": {
+      "bytes": 32088,
+      "sha256": "b0c29b0c7088c81ea02b45081eab8a2d96645601a06c7c464a492d905a404bba"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 29394,
+      "sha256": "d7cebcc028561f4209560f4e58d5f2cb30698c306ab4fdd0e089b47600c3dd8d"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3.json.gz": {
+      "bytes": 29389,
+      "sha256": "96d1f6adc63aa4e66a4c26a8d82b8891a9dc6b945b50b0a323c594c85c9ef740"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t7168-b4499327-sparse-u192-m8-q972-d3.json.gz": {
+      "bytes": 29421,
+      "sha256": "dfe703277432bb2afcc1f525f2907dedcad13bc3e676da5948ae12149f9d1535"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t7168-b6291456-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 32663,
+      "sha256": "a7f11625b32a88ecb18a1896344a8779182461d9dce4aa4b1df4d5701aa50847"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r4096-w32768-t7168-b8388608-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 32700,
+      "sha256": "a0d71dc91b1fa59c4f676fcb1b35a4ebaca254856698e8688e515a7758473f70"
+    },
+    "large-maps-2/results/pilot/turn-belt-disc-r512-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 32497,
+      "sha256": "7badbf99171bd454043ea2992586b9088357217951d272ac521c5489ac5f8937"
+    },
+    "large-maps-2/results/pilot/turn-belt-fast-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 32116,
+      "sha256": "d71e68003ed6c8320459064fb663cc78b0fd8e7f4ddd9c5060cf83f42c62c1a4"
+    },
+    "large-maps-2/results/pilot/turn-belt-ideal-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 31563,
+      "sha256": "bb1d954c98ad0e2cea5866b1ee801daa91efe3aed2667c95140043842feac2f2"
+    },
+    "large-maps-2/results/pilot/turn-belt-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 32161,
+      "sha256": "6fada87b7dc2989390547c10b3c744bd8827aa841a959f0018b37dd22b168033"
+    },
+    "large-maps-2/results/pilot/turn-belt-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group.json.gz": {
+      "bytes": 32275,
+      "sha256": "27f44724273c7bf57f165c27f231d086d09d37da638fc45dc5f69039ca614121"
+    },
+    "large-maps-2/results/pilot/turn-belt-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-pre1-group.json.gz": {
+      "bytes": 32672,
+      "sha256": "1cbe630f43ec33e074fd323041d23edf54250adc9db566131503db87cd48673e"
+    },
+    "large-maps-2/results/pilot/turn-belt-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-pre1.json.gz": {
+      "bytes": 32819,
+      "sha256": "d754d85935eb4d629e5779d7681957936c477de9d1d61f73146959a19ecfb695"
+    },
+    "large-maps-2/results/pilot/turn-belt-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3.json.gz": {
+      "bytes": 32550,
+      "sha256": "dbfd3cc591a309e34ff820eefd73561a8483f260e5d66cc9b2c3d99d8502ba65"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-full-u100-m8-q972-d3.json.gz": {
+      "bytes": 32636,
+      "sha256": "c764de7bae31380390cab4fe04b863d7ddb1bfc50ede9ce9a4fa261720c9d8bd"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 35521,
+      "sha256": "7efb8b640230c428df9e15c3fbe379379ebf5dec6bc239cad9fb1eacf3d66f3b"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-full-u144-m8-q1944-d3.json.gz": {
+      "bytes": 33832,
+      "sha256": "cb6bca6b7b1bda1ab30cb69f6811b6fcd91108b00b26be6f021230625b044aa4"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-full-u144-m8-q324-d3.json.gz": {
+      "bytes": 37123,
+      "sha256": "4b9292af12ec19dfa82f5a61ba6a4f1717b354211a896f5d5dfdde6af961c3fc"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-full-u144-m8-q972-d3-serial.json.gz": {
+      "bytes": 34030,
+      "sha256": "34eddf1e36dca5313da459040880c8a9286dae0fe10def62eccc1cc639a3be5e"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-full-u144-m8-q972-d3.json.gz": {
+      "bytes": 34238,
+      "sha256": "c62d791e3edd0a457fa18d7d20e7c2fde63d1141ffbc4dddd514a63eae5971e2"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-full-u40-m8-q324-d6-serial.json.gz": {
+      "bytes": 26080,
+      "sha256": "b1c6a1f3fa1d9f0a67dc051c5c024d00804fa5d329dbd626a321da9f8d575b2f"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-full-u40-m8-q324-d6.json.gz": {
+      "bytes": 26111,
+      "sha256": "4d2890bc8044dc2c2eca7d5eb56f69f99be03b4e76dbbe0a0403d879a98c37ff"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-full-u40-m8-q972-d3.json.gz": {
+      "bytes": 26477,
+      "sha256": "f8a08656c8f67b25ab049e730be0ed59f96c8de9dfe479bcda1f39cfc9837135"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-mixed-u100-m8-q972-d3.json.gz": {
+      "bytes": 30410,
+      "sha256": "f46e6b5a5ea64bdc9e089b2c208dcc56f6343dcd9354de0232d88bbaa034b6f2"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-mixed-u144-m16-q972-d3.json.gz": {
+      "bytes": 33417,
+      "sha256": "96427b06f1616603dc755940d7d7c2f8a02ecd267b3c9fbecfd7984cf20738fd"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-mixed-u144-m8-q972-d3-serial.json.gz": {
+      "bytes": 34706,
+      "sha256": "1a210141776617e43a1047f72e8c90b69883a07f36402b60cdb1367c19ca55b0"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-mixed-u144-m8-q972-d3.json.gz": {
+      "bytes": 33270,
+      "sha256": "ea9ff47bcfe82b5fe9620f6dc79746dd879f26d6f6f746735db71a6a33efadf4"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-mixed-u40-m8-q972-d3.json.gz": {
+      "bytes": 23895,
+      "sha256": "48ce19b8d73441ffd925ad4e1d5cd3106c01a06b350bc78d13a7b82bc07730ed"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-sparse-u100-m8-q972-d3.json.gz": {
+      "bytes": 27411,
+      "sha256": "3432269a0b02c50bd9f206cc12def6b7ac8700d210a8657cd9fb27c6a530b518"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-sparse-u144-m16-q972-d3.json.gz": {
+      "bytes": 30102,
+      "sha256": "45109f8c7b03eaad771672ff3c4ddd0d205a9aaabbaf6618ecfbf89cb6e97330"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-sparse-u144-m8-q1944-d3.json.gz": {
+      "bytes": 29989,
+      "sha256": "ea9eb7947cb38b44a3e8404a513c8ea33ffb87c84350c7215250f360b019d02d"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-sparse-u144-m8-q324-d3.json.gz": {
+      "bytes": 32656,
+      "sha256": "9bf41e22e4194f5e370d5b099534376c316ce551c02b19c1e50943b3a95c15e8"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-sparse-u144-m8-q972-d3-serial.json.gz": {
+      "bytes": 30131,
+      "sha256": "e908bd471091c1f7749bf1c446c412fdbe44cef3d5ed44f9c45d2fae53e89aea"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-sparse-u144-m8-q972-d3.json.gz": {
+      "bytes": 30111,
+      "sha256": "8823d1c91f3af1a76a4f9a137066807d18ebbf708e4f7ddeb1b6d86e20685b46"
+    },
+    "large-maps-2/results/pilot/turn-cone-disc-r4096-w32768-t7168-b4499327-sparse-u40-m8-q972-d3.json.gz": {
+      "bytes": 20281,
+      "sha256": "07de556ff9201fb28fd6e782bcc85ad3fc85113e28026f3aeba9d6074009edbc"
+    },
+    "large-maps-2/results/pilot/turn-cone-ideal-r4096-w32768-t7168-b4499327-full-u144-m1-q972-d3.json.gz": {
+      "bytes": 28290,
+      "sha256": "7eb413c41c3fdeefbfa31a7028ace3590f6da5f5cd7495a940b82c0ef6c8f356"
+    },
+    "large-maps-2/results/pilot/turn-cone-ideal-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 34063,
+      "sha256": "efbc53c3adee1d276b9fa6b7e53a46f3bc1de2bd1dfab2161523645fe76910b9"
+    },
+    "large-maps-2/results/pilot/turn-cone-ideal-r4096-w32768-t7168-b4499327-full-u144-m8-q972-d3-serial.json.gz": {
+      "bytes": 32726,
+      "sha256": "e4275bd1af6838646d5076f28c6b31b384029a7643ec1e81c503ecafb9f3a36c"
+    },
+    "large-maps-2/results/pilot/turn-cone-ideal-r4096-w32768-t7168-b4499327-full-u144-m8-q972-d3.json.gz": {
+      "bytes": 32794,
+      "sha256": "c9c663cfa48a960d58defff5884d1a643f212be623e1e18c39b4cfcb3c59ea16"
+    },
+    "large-maps-2/results/pilot/turn-cone-ideal-r4096-w32768-t7168-b4499327-mixed-u144-m8-q972-d3-serial.json.gz": {
+      "bytes": 33764,
+      "sha256": "e0f1e7ae343889799ff7cd5b3872c3712873069957730fd39764b63cf0ebff65"
+    },
+    "large-maps-2/results/pilot/turn-cone-ideal-r4096-w32768-t7168-b4499327-mixed-u144-m8-q972-d3.json.gz": {
+      "bytes": 32059,
+      "sha256": "3d11ae71ad52d112e34cf441a36b0098e36399d2b0109983deaf3a42ef14fb69"
+    },
+    "large-maps-2/results/pilot/turn-cone-ideal-r4096-w32768-t7168-b4499327-sparse-u144-m8-q972-d3-serial.json.gz": {
+      "bytes": 29205,
+      "sha256": "3585203bfd52383f68fe2231a6d418f0bb18197380f3834d228b43aed70fbea4"
+    },
+    "large-maps-2/results/pilot/turn-cone-ideal-r4096-w32768-t7168-b4499327-sparse-u144-m8-q972-d3.json.gz": {
+      "bytes": 29368,
+      "sha256": "7ebad92d071d5fc82881bce31dfa6e6a72eefa26d754db29bc00e086c878f8e2"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r1024-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 36641,
+      "sha256": "17716209993f5958020f093659cc1743d508554c55f9d4dd49b9ef0176ce8765"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r2048-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 36809,
+      "sha256": "22b2ed562239c4228ef1c954eedf5afcc4d2d83fb8358f8026479205fbb3ee4c"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t12288-b6291456-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 37347,
+      "sha256": "fd24d75052be085283afd982373a6e89b3b441e9b21823a4817403c6565462b6"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t12288-b6291456-full-u288-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 40410,
+      "sha256": "08dc6d29c2972efb10cac8f2a21a6399f26c1c92098847d7b3a0ff98e64d1f1e"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t12288-b8388608-full-u288-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 40338,
+      "sha256": "ca7d15ea9e9f942064ccf95213f1ba99b235cef969fa79ccf05efe8a04a68d6f"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t20480-b8388608-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 37500,
+      "sha256": "8f1bd3f9aca9a1e57e4ab5378e2723b479ae7256900958fb24011a44c3afcc89"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t20480-b8388608-full-u384-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 43604,
+      "sha256": "714c49b469a88c7d425a3c9cc9028efc0e37b1c3d690da5881aad04bea41bf13"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 34980,
+      "sha256": "eb3c26794fb8269b19a2925347538abf461ae684b867908650c4a892aa568066"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q1944-d3-group-yaw.json.gz": {
+      "bytes": 36387,
+      "sha256": "cfce43ed682d2ba12f497628aeffbed45a54852ad96ae0ffe3594c88ff39d59a"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q324-d3-group-yaw.json.gz": {
+      "bytes": 40797,
+      "sha256": "6dd5319a2a8058b83dc52f5288a989185b8511d3b211c29f037768aa4250ae19"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 37137,
+      "sha256": "2912a9ff5f9c4e52d28e1570d23abfafb53a599de5ed51725d188a67cd5bd8be"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group.json.gz": {
+      "bytes": 37509,
+      "sha256": "c68cc07784e62bceb266de71442688df0caea32bd22c085b1e2ae1677d46c43c"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-pre1-group.json.gz": {
+      "bytes": 37701,
+      "sha256": "bd4b95fb37c437fbef5f385b60bd02a48123b5a9aaaac13376135ccadc2d921e"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-pre1.json.gz": {
+      "bytes": 37974,
+      "sha256": "892af65b372f54f4fdab89ccee57d31d94ac817ba20a2be67a086389f4f7cb2e"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3.json.gz": {
+      "bytes": 37526,
+      "sha256": "2a3fbf39b47908878fbb3dc2d908bd1c9ad2c38051d69413e706e7b3515e25fd"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m32-q972-d3-group-yaw.json.gz": {
+      "bytes": 38151,
+      "sha256": "19149227ad7a14b3dc86298cc5c49c8fa1d901971f80a7618a3a981aaec3190b"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m8-q972-d3.json.gz": {
+      "bytes": 36994,
+      "sha256": "c9200d832e71b0384ff82e604ead406c07c586798d4138742ea7476e0d5e73a8"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u208-m16-q972-d3.json.gz": {
+      "bytes": 37699,
+      "sha256": "c90e804f3bd84792a614d5019dea2a7643e820f3bd43fd260169cef7a80ffd3d"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t7168-b4499327-mixed-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 35518,
+      "sha256": "38f753cdfc87260f711503eba00d90ceeeeb861761d8556eec27c59d35510c70"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t7168-b4499327-mixed-u192-m16-q972-d3.json.gz": {
+      "bytes": 35236,
+      "sha256": "1d3f6385af85ea3bab59b39499cee6721d24618b9ae8ed6453e2ec8456a0a4f7"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t7168-b4499327-mixed-u192-m8-q972-d3.json.gz": {
+      "bytes": 34897,
+      "sha256": "9b09336d1cdc5ac50a1c3d1b90ef4f60168abbe17003192f82c6da225c18537d"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 32923,
+      "sha256": "bb1a8f59f30ed6c5d16f72bec45f01947103ddd5ad343221307dcf77b051be8d"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3.json.gz": {
+      "bytes": 32958,
+      "sha256": "f6cd73522deb0746782f9fdcc27d06b8fcb2e62364aed325675e6a39368f6307"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t7168-b4499327-sparse-u192-m8-q972-d3.json.gz": {
+      "bytes": 32731,
+      "sha256": "8b3f1307befd3b241d44fdd379602e3f29660a336a8787a23b3bb946e509bc6f"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t7168-b6291456-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 37331,
+      "sha256": "2598964a4d0439075e0dcf1fd671866b3e9b404f470de8a044c1557d4cccf54c"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r4096-w32768-t7168-b8388608-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 37397,
+      "sha256": "154d51481081e7c88d552db3beba8a2e78e81696e033e2b51a85d18f750c8073"
+    },
+    "large-maps-2/results/pilot/turn-hull-disc-r512-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 35843,
+      "sha256": "c649fbe3beb5b400ed26601f359a9139450d7da3a9753cda76e250c86702a852"
+    },
+    "large-maps-2/results/pilot/turn-hull-fast-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 37268,
+      "sha256": "13b215fad780f9e94665f78e56e5e812c6b423928b312ddd9ebbfa49e7d842fa"
+    },
+    "large-maps-2/results/pilot/turn-hull-ideal-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 36388,
+      "sha256": "668b7ec52f8363db38d22b38a12a58591ddd6382bdf97ba01e622bfd9122e5f0"
+    },
+    "large-maps-2/results/pilot/turn-hull-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 36745,
+      "sha256": "5c6be4a768f7ded5285536eabb4358ddcfef81f4aba60fc96d8b443de38df869"
+    },
+    "large-maps-2/results/pilot/turn-hull-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group.json.gz": {
+      "bytes": 36706,
+      "sha256": "b0a2724ca81715b07997060472c1f99e7f0b2657cdfdb0f7d0e1b48630dc1bf6"
+    },
+    "large-maps-2/results/pilot/turn-hull-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-pre1-group.json.gz": {
+      "bytes": 36991,
+      "sha256": "39c9c0152343b93ddf3367377a75b4a88aba2e8bd8eb007d5a8f9e2bc1be2efc"
+    },
+    "large-maps-2/results/pilot/turn-hull-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-pre1.json.gz": {
+      "bytes": 37127,
+      "sha256": "2735706936a863b86ddfe4b4392e28b996c6b3f67137c10cb2c6981d0c942311"
+    },
+    "large-maps-2/results/pilot/turn-hull-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3.json.gz": {
+      "bytes": 36899,
+      "sha256": "827ae139568c7566730fb0f6dca5fb7651905ed912dc3058e4c93c98802c8200"
+    },
+    "large-maps-2/results/pilot/turn-whole-disc-r4096-w32768-t7168-b4499327-full-u40-m8-q324-d6-serial.json.gz": {
+      "bytes": 23658,
+      "sha256": "4652367ce9c31493c6d0bb481dcd20f0d3e6e2da8c885359b351439f06bf4f93"
+    },
+    "large-maps-2/results/pilot/turn-whole-disc-r4096-w32768-t7168-b4499327-full-u40-m8-q324-d6.json.gz": {
+      "bytes": 23141,
+      "sha256": "de2ab91d618e16dbff5d79cbe72580a322116cf7fd33ecfe0901e8580d5f03c8"
+    },
+    "large-maps-2/results/pilot/valley-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 64273,
+      "sha256": "5cbb38e715b11dd0bd16faf63856c0c401e45683c4c4594fdfe2c61464c629d4"
+    },
+    "large-maps-2/results/pilot/valley-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 66293,
+      "sha256": "98f04d3908aa22a7ab1679ea1500ca00aa3432d3144bea011bdf0d78aa6142a9"
+    },
+    "large-maps-2/results/pilot/walk-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 27048,
+      "sha256": "f1f61c4a4e818ce4763e60342c4e9cba49537526f0f89aa27c97e10894343bb7"
+    },
+    "large-maps-2/results/pilot/walk-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 26247,
+      "sha256": "6849815bdd24f9e0af628ec76b1fd291dccf9a5c2b557f0c3d1315e534246e05"
+    },
+    "large-maps-2/results/proof.json.gz": {
+      "bytes": 6256,
+      "sha256": "58d9ba62a9793fe84e0948af97f3f0c6ace4d217285da9fc4ad7c6585de05ed4"
+    },
+    "large-maps-2/results/qualification.json": {
+      "bytes": 12570,
+      "sha256": "0bd4f39936cccf2a2347c46c0c72f1f3b4a725b0a830625e5398166d650e7ab2"
+    },
+    "large-maps-2/results/raw/descent-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 129326,
+      "sha256": "d8de87fa0fd863e824ef76a708ce508d49ef32887a7f4ad16028647f6c621573"
+    },
+    "large-maps-2/results/raw/descent-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-foot.json.gz": {
+      "bytes": 235527,
+      "sha256": "b8121e076a41dcccf9f820a63a5f568ebb2b9656a5769e64445c8b03e254a9d4"
+    },
+    "large-maps-2/results/raw/descent-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-track.json.gz": {
+      "bytes": 234775,
+      "sha256": "81e7d738d93cb03daf66b942dbe7a82a701697efe9875bfa3faf7017f05bc1d3"
+    },
+    "large-maps-2/results/raw/descent-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 238627,
+      "sha256": "f5b433309dbffbf64267939894b44c8498e3545c167be831831cad1bdc5fd0ff"
+    },
+    "large-maps-2/results/raw/descent-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-foot.json.gz": {
+      "bytes": 231474,
+      "sha256": "96a547a7505974b11aeede629ec2bc6ab241a04c8af5ce93439415b5372358c1"
+    },
+    "large-maps-2/results/raw/descent-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-track.json.gz": {
+      "bytes": 231229,
+      "sha256": "8c3a12f8c6b2c7871d360a42809c8eec6684b7585ddc10965be16190b6fa49ea"
+    },
+    "large-maps-2/results/raw/descent-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 234571,
+      "sha256": "7eecf368ea43d24d3bafaa06e94dbcaeb5b6ea44fb6fb0cd52638ba73077c3ef"
+    },
+    "large-maps-2/results/raw/descent-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 130990,
+      "sha256": "2b92254d024ec8154d12ea22eebd987dbfa42b3453e1debc721118d213e6c040"
+    },
+    "large-maps-2/results/raw/edge-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 24429,
+      "sha256": "b2e079213a563aa891171cf9c404e0b43ce6d6d538850100bcbb00c99a9bf591"
+    },
+    "large-maps-2/results/raw/edge-belt-disc-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 28317,
+      "sha256": "3965a801059bb31f307cfd09c3955d9b4722b044a2e2682330a9ce77897280be"
+    },
+    "large-maps-2/results/raw/edge-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 28544,
+      "sha256": "c760d31427cbf91a8e294db4e236a9185a12ce50d6d698c7543a0b1072878fb6"
+    },
+    "large-maps-2/results/raw/edge-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3.json.gz": {
+      "bytes": 28402,
+      "sha256": "b7d7c8948a71d727a58f48789be1f7946a655a0c1193ac9089f98615f6cb7bbe"
+    },
+    "large-maps-2/results/raw/edge-belt-disc-r4096-w32768-t7168-b4499327-full-u208-m16-q972-d3.json.gz": {
+      "bytes": 28085,
+      "sha256": "99b6de4b62cbecad1a91d99b595ffe6f44df198332aa1cd8d5ccfe5889a07b2f"
+    },
+    "large-maps-2/results/raw/edge-hull-disc-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 26932,
+      "sha256": "2fe0e7931158985089ba0897d41c8aa755cdcc2dd99fe1e6d26b26c6c3baa959"
+    },
+    "large-maps-2/results/raw/edge-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 26846,
+      "sha256": "e46d36ef93473cc3a795896290bc09499c2d66d16f0fee3f1ab2336fdf8b7120"
+    },
+    "large-maps-2/results/raw/edge-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3.json.gz": {
+      "bytes": 27891,
+      "sha256": "b3c2983aa51dcffd148e0b63b703fbf7abcb085cdcc9657eaab69952f3e8e7b4"
+    },
+    "large-maps-2/results/raw/edge-hull-disc-r4096-w32768-t7168-b4499327-full-u208-m16-q972-d3.json.gz": {
+      "bytes": 27298,
+      "sha256": "8ff2e6cfbbdf77d6a8bd4c5ca344e047dd20ff4f869cb12d816100be73a6c427"
+    },
+    "large-maps-2/results/raw/edge-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 24240,
+      "sha256": "b8824f89fbcae0737a1ccadd99a3a3cd339bac05d704fd695af1088d5e3aaa87"
+    },
+    "large-maps-2/results/raw/exchange-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 856013,
+      "sha256": "2f48b088ac3669a06131656f61fcf62bd8e55e7d99ddc7e6c3e2406400e82f46"
+    },
+    "large-maps-2/results/raw/exchange-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 886199,
+      "sha256": "add3f3d52ac1188fd867826499fa46e9df57e518651477662e078a81c71ce1dd"
+    },
+    "large-maps-2/results/raw/exchange-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 419011,
+      "sha256": "1d77ba9a3e3701ec9e4dafe0a99e834eaf713c8738ae32b196795b6cdd093fe8"
+    },
+    "large-maps-2/results/raw/exposure-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 12652,
+      "sha256": "98264126b9e75137ac570221a2fb11b7dbf710ffd44031bf990036cd81f5507d"
+    },
+    "large-maps-2/results/raw/exposure-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 15484,
+      "sha256": "5617eaa529f9bba71595261978761914e125d6375c59ab7f06b953fee7745464"
+    },
+    "large-maps-2/results/raw/exposure-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m32-q972-d3-group-yaw.json.gz": {
+      "bytes": 15613,
+      "sha256": "0bf8a73f562ca0599fcdc856587b39c236cc521facb0755a4006ac7c53da777e"
+    },
+    "large-maps-2/results/raw/exposure-cone-disc-r4096-w32768-t7168-b4499327-full-u144-m8-q972-d3.json.gz": {
+      "bytes": 17377,
+      "sha256": "bf83a38eda42779aff8429af65d4556c36b5ecc0ce5db71ed47bf09a425bded1"
+    },
+    "large-maps-2/results/raw/exposure-cone-disc-r4096-w32768-t7168-b4499327-mixed-u144-m8-q972-d3.json.gz": {
+      "bytes": 16598,
+      "sha256": "b9647ee742131e22fb5263d16d007860e4858aee4f65392f3daa1098e524f561"
+    },
+    "large-maps-2/results/raw/exposure-cone-disc-r4096-w32768-t7168-b4499327-sparse-u144-m8-q972-d3.json.gz": {
+      "bytes": 14358,
+      "sha256": "af75c396fffac04722b6304a2be217edbf732ad08c5d1e15a2301a1ec644af93"
+    },
+    "large-maps-2/results/raw/exposure-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 18779,
+      "sha256": "5c6883d567af2f5a5a4e9ed68daede102f86510fe265b20991e04406c471077c"
+    },
+    "large-maps-2/results/raw/exposure-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m32-q972-d3-group-yaw.json.gz": {
+      "bytes": 18926,
+      "sha256": "0cd320941e60dac0ead59f1b13ada5dc98b89eedaceb548d55985721d39ecbf1"
+    },
+    "large-maps-2/results/raw/exposure-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 13351,
+      "sha256": "0258637c4a5ea491f791baa4282e1abe6a4fdfe266316b82323246ce6950a1b0"
+    },
+    "large-maps-2/results/raw/flat-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 12642,
+      "sha256": "2e2491833d4b7e0259ef59403da83162c1193ecd8df824fd34c77a5e0ab33982"
+    },
+    "large-maps-2/results/raw/flat-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 17114,
+      "sha256": "6afc656b64fcf17428de3db76bcf85797e3c26ea4d5102f61433e00bd32a4824"
+    },
+    "large-maps-2/results/raw/flat-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 19978,
+      "sha256": "eae2f3fd1cecef65a3e194d9471e4b48178321953cfb5619bfe9a99a21dd56a4"
+    },
+    "large-maps-2/results/raw/flat-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 14271,
+      "sha256": "fd9b29015ff527dcff2343023d1fbf19f0ae56b246c05fe57f2ce4e010ad3f2f"
+    },
+    "large-maps-2/results/raw/high-axis-disc-r4096-w32768-t20480-b8388608.json.gz": {
+      "bytes": 60152,
+      "sha256": "a398eb804c0baa022bf2f942391de8e1305a90af214bddd0066c9369f3628923"
+    },
+    "large-maps-2/results/raw/high-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 45843,
+      "sha256": "baf46707b069d9a71e542c0d232a5be534baee3412904394599db54d88d04e3c"
+    },
+    "large-maps-2/results/raw/high-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-foot.json.gz": {
+      "bytes": 84710,
+      "sha256": "d075713f39b5c38df62e73b2cc5406fea402d3830c69db5174d5889ffa5e97d9"
+    },
+    "large-maps-2/results/raw/high-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-track.json.gz": {
+      "bytes": 84715,
+      "sha256": "bb47672c7cdabc768dca80b361ee0d295f4845d4f4a77292113cd507e86b9bc2"
+    },
+    "large-maps-2/results/raw/high-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 85456,
+      "sha256": "60165cd9ed707381beaf7d827f9989f85528dffbefb895d737d71c94585e6a98"
+    },
+    "large-maps-2/results/raw/high-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-foot.json.gz": {
+      "bytes": 82863,
+      "sha256": "d6c6a62622b4d5fdb800f809e84594030398f8b7a933945780b4d9bd6bec16b9"
+    },
+    "large-maps-2/results/raw/high-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-track.json.gz": {
+      "bytes": 82910,
+      "sha256": "fa10cf382da2c1bbf5b1b7aacddc2963de33624000974f67d24babe69c4d1200"
+    },
+    "large-maps-2/results/raw/high-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 83560,
+      "sha256": "c5b97b82c72b0b91ff3716802236f04f9d7fe0a5ecffb8ac8a41a163369ab6a9"
+    },
+    "large-maps-2/results/raw/high-view-disc-r4096-w32768-t20480-b8388608.json.gz": {
+      "bytes": 60281,
+      "sha256": "536abf93a47d624cc750c1be6be32a34903ed00d653b1ae37427afe60c8e7509"
+    },
+    "large-maps-2/results/raw/high-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 47131,
+      "sha256": "f9b98d4b1f0fff7e541b6330887043cc702ccfb2c4d76e6163b3b2edd8682524"
+    },
+    "large-maps-2/results/raw/jitter-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 16052,
+      "sha256": "6fe5f994e3a332bb972d6edf648fdc6babfa051f465a1b777ce61cf29b42b7ed"
+    },
+    "large-maps-2/results/raw/jitter-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-foot.json.gz": {
+      "bytes": 20397,
+      "sha256": "021a3978876c158921ee7630b580d6cbf2438b21e715e84871dd5cbdaa9566ea"
+    },
+    "large-maps-2/results/raw/jitter-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-track.json.gz": {
+      "bytes": 20837,
+      "sha256": "1894aa8aedd7aa293f938b7225cc7623b459338e7e39f926c4d31e07293c0605"
+    },
+    "large-maps-2/results/raw/jitter-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 20835,
+      "sha256": "dbea056bf5eec5108f3a601596e4a2ec41c748f674b91232940a036b91b6ff6f"
+    },
+    "large-maps-2/results/raw/jitter-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-foot.json.gz": {
+      "bytes": 20696,
+      "sha256": "e720c81500e3c0f33567c3f4b49c6cd8a211bd0b7045b05a4c0ff24584b5dce3"
+    },
+    "large-maps-2/results/raw/jitter-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-track.json.gz": {
+      "bytes": 21078,
+      "sha256": "5918bf0c7e81ba8a23005f722cbc6547da518acdf2bb018b1156b10b190a1412"
+    },
+    "large-maps-2/results/raw/jitter-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 21306,
+      "sha256": "43da1bf3e7997e987afe6d1ffdb02ec6fd97c76f77f09200ecd8e3bb6b17a7a2"
+    },
+    "large-maps-2/results/raw/jitter-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 17392,
+      "sha256": "69622f9eb37866c79ad48c6d47869fce9b95e8e2dff2cd8f21a1fbe97880a348"
+    },
+    "large-maps-2/results/raw/lap-axis-disc-r4096-w32768-t20480-b8388608.json.gz": {
+      "bytes": 137407,
+      "sha256": "30a135c1c2667e7889249c1eb0b1094f521638386cc9b0cd0a323cdb2e29790e"
+    },
+    "large-maps-2/results/raw/lap-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 109118,
+      "sha256": "23b410f233d2b000d9fe26598de70cf9cdfbe2cbf9cd95d678a70633392bf106"
+    },
+    "large-maps-2/results/raw/lap-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 192603,
+      "sha256": "f79086e3ba9db6689de9d2b1bd91bac14a5b13f6940ee80bd7d0cba62d4b47ed"
+    },
+    "large-maps-2/results/raw/lap-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 211793,
+      "sha256": "d8605ae58e0a272b258cf221975b603cb5dc96662c9b3d079075f746b555fa9e"
+    },
+    "large-maps-2/results/raw/lap-view-disc-r4096-w32768-t20480-b8388608.json.gz": {
+      "bytes": 155580,
+      "sha256": "4bab460422b4cd9af1f959c03905e5e78c87a1bd6b33122cf80808684e9f8f27"
+    },
+    "large-maps-2/results/raw/lap-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 112971,
+      "sha256": "b52ad6620ca5a3df4fbc5e87c3d5dd3794ae472b57bfdceec1344f2dffd50c00"
+    },
+    "large-maps-2/results/raw/long-axis-disc-r4096-w32768-t20480-b8388608.json.gz": {
+      "bytes": 401991,
+      "sha256": "b40781884f466ab6aa755c80cd0f092580278d36c0c0b2a7ce0454239eb334fc"
+    },
+    "large-maps-2/results/raw/long-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 308449,
+      "sha256": "f5e04928a84afebc47333e416ff3b8f7bac377864b34669365aa1b7d9b1c7c7d"
+    },
+    "large-maps-2/results/raw/long-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 601799,
+      "sha256": "1cea40001bb07c802d18ec6ec99a9449a49cbdd03e686510dd6dc8e160f205a4"
+    },
+    "large-maps-2/results/raw/long-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 641190,
+      "sha256": "b2d6e68d0d258fe6a8a7eacad7905635b5835817b86d3f7f17146a3a732b78aa"
+    },
+    "large-maps-2/results/raw/long-view-disc-r4096-w32768-t20480-b8388608.json.gz": {
+      "bytes": 415706,
+      "sha256": "f890971a864a8b89694b31292c1a7924ebbce9cb77722a7562de066db4995778"
+    },
+    "large-maps-2/results/raw/long-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 302254,
+      "sha256": "f8ee54ed7cd3cf013f515569b7bd2e9a730607685d9aba4bb81d72dea22dade6"
+    },
+    "large-maps-2/results/raw/orient-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 26903,
+      "sha256": "d553a6484787155e5b5167ab132f041cd6a0b37fc7220aca338a5d2b3d3eac56"
+    },
+    "large-maps-2/results/raw/orient-belt-disc-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 51303,
+      "sha256": "14b29469b034825a00b9193a78faeb0fb3b19ca4c17601f1f40710ec512260d0"
+    },
+    "large-maps-2/results/raw/orient-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 41131,
+      "sha256": "efa4e5a5f838afa9f7a8ac46d5f09902594b8f2f1132184c579f7ef1b9006e64"
+    },
+    "large-maps-2/results/raw/orient-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group.json.gz": {
+      "bytes": 57175,
+      "sha256": "ce4ddf78272a272321fddb518f673649f1883d308e050f2450b0b5cca2930bfb"
+    },
+    "large-maps-2/results/raw/orient-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3.json.gz": {
+      "bytes": 58155,
+      "sha256": "ebb5fcba02e4b0f3bbfd22ed5433d4b542935471cc82d3ff9dd8fca6442aa9bd"
+    },
+    "large-maps-2/results/raw/orient-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m32-q972-d3-group-yaw.json.gz": {
+      "bytes": 44109,
+      "sha256": "bff264c70b5c738cf492931c5919fac4f85d46d2c8f83b0ee3f3f6786f21c820"
+    },
+    "large-maps-2/results/raw/orient-belt-disc-r4096-w32768-t7168-b4499327-full-u208-m16-q972-d3.json.gz": {
+      "bytes": 59745,
+      "sha256": "1c26049bd944ebf54ba558fe4e76b18cf220d8d8969e3521af3a761c29e04fe8"
+    },
+    "large-maps-2/results/raw/orient-hull-disc-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 40466,
+      "sha256": "900d6fa7956aa58a90860c1793bca6bc78eca9ac25b56950315e5b47c9d127a6"
+    },
+    "large-maps-2/results/raw/orient-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 37064,
+      "sha256": "10fb390f0ec86e175c855dfb10c884ba8dfe92fe1291b55f5552cf789df03a5e"
+    },
+    "large-maps-2/results/raw/orient-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group.json.gz": {
+      "bytes": 45326,
+      "sha256": "06fb6bb6049615451fead3c98c03608b023ba8512863a4eda1b081a20243836c"
+    },
+    "large-maps-2/results/raw/orient-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3.json.gz": {
+      "bytes": 45593,
+      "sha256": "5dad8136c19677459841a10f67c33ed0fd4f9b3a35bee0142c0a5be748226e7b"
+    },
+    "large-maps-2/results/raw/orient-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m32-q972-d3-group-yaw.json.gz": {
+      "bytes": 39353,
+      "sha256": "34f3a1b2683c3a9ad4d5f829f9150dd242711629c09906b0bcf95a0ef2bbbf97"
+    },
+    "large-maps-2/results/raw/orient-hull-disc-r4096-w32768-t7168-b4499327-full-u208-m16-q972-d3.json.gz": {
+      "bytes": 47063,
+      "sha256": "a18a4743966cde3556a84d978b4506d704ef3aec4178a5b68bab57d3f92f788e"
+    },
+    "large-maps-2/results/raw/orient-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 26827,
+      "sha256": "500ab3b5939cdb2cf134c70c3f40e45b3b0eb98d4df5f1350e9c3a1dcd64b701"
+    },
+    "large-maps-2/results/raw/pressure-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 18540,
+      "sha256": "7fb3d99ce7e1a61c08903730424b51686ac140f020ba7a19b04762a102553f0d"
+    },
+    "large-maps-2/results/raw/pressure-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-foot.json.gz": {
+      "bytes": 22545,
+      "sha256": "a64d781b21ecdec62e0f8148980cda2b063625745281c3a4b1d74667290ba343"
+    },
+    "large-maps-2/results/raw/pressure-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-track.json.gz": {
+      "bytes": 22109,
+      "sha256": "f9ec1f51ab6a299222a55974d67cbef1cf1108954503da6e399357e6b1327e05"
+    },
+    "large-maps-2/results/raw/pressure-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 22819,
+      "sha256": "dfcddbead8de05591395d0ccb72409e690b91dd2a2b71858ca1a04ef16ad3135"
+    },
+    "large-maps-2/results/raw/pressure-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-foot.json.gz": {
+      "bytes": 22653,
+      "sha256": "2f19c750c351c97c7d802c7af6e871c395c55f85df6639bec728eb3378c1f714"
+    },
+    "large-maps-2/results/raw/pressure-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-track.json.gz": {
+      "bytes": 22774,
+      "sha256": "a9b1eae826e5e6d4323cc120783e6906b87023ad64c21a52df2245f55b7b46c7"
+    },
+    "large-maps-2/results/raw/pressure-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 23730,
+      "sha256": "6a0d701de669faee9f98866254ecaa77184c494e1d60f7095529770eef3651d0"
+    },
+    "large-maps-2/results/raw/pressure-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 18833,
+      "sha256": "063bdd31d50a6245c9683825fba6545534e19b2ba78807851136dc7af109e530"
+    },
+    "large-maps-2/results/raw/ridge-axis-disc-r4096-w32768-t20480-b8388608.json.gz": {
+      "bytes": 47328,
+      "sha256": "9edf3dc8121fd66d7597e61d4733f873eb91a22e13dccad15bb9663944361f14"
+    },
+    "large-maps-2/results/raw/ridge-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 38344,
+      "sha256": "f781c51562948c168d130c3016b02aec7242e43b230a99d3669c10c0f199983a"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t12288-b6291456-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 67071,
+      "sha256": "14bd008af153da08df04edc6ced3906897539a0a6d525d0a1ade273d87ba0c9c"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t12288-b6291456-full-u288-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 73635,
+      "sha256": "97156acc81dbe64f68489e0a9e544b8df9533e6229231b3b2a39ee0663f3bb61"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t12288-b8388608-full-u288-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 73718,
+      "sha256": "9a2213220e860211cf7a6a4aaa6ee528ce3122663950243121e17d53f2f4553c"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t20480-b8388608-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 67050,
+      "sha256": "06a506d95e8eaad2b04b3eab36d718b04d0464f7346377322a32b41701f263e4"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t20480-b8388608-full-u384-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 74892,
+      "sha256": "8bff5a8b3bd104434dde77026fe870cc27e77e6c256fc142ffc2b5dad80683c2"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 64889,
+      "sha256": "5a565542ce6e70353e5d05bb44ea9ac6c2a3c9da0549ff0a6e1e6d2dcb7a49ad"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-foot.json.gz": {
+      "bytes": 66443,
+      "sha256": "ef3cfcf7215f58cbf444f0b7c5a0e2838f567f1f1ab8c5761cb1eb79ce2a7569"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-track.json.gz": {
+      "bytes": 66337,
+      "sha256": "f10463a10eebadca23a501f3ccd1a04f003f57e8c5e9f37367e35683888a6f0a"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 66724,
+      "sha256": "96a15510a68104041140d302400f76977f90b7f24c83963896ebbc01b75eab8e"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3.json.gz": {
+      "bytes": 66931,
+      "sha256": "7158b36a6422c82a09213e321f57c641b34d495633dae8ddb45cca64d85c96cb"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m32-q972-d3-group-yaw.json.gz": {
+      "bytes": 67566,
+      "sha256": "adf488bbb3643a92b29980013a8b0025eecdbdfb6f54cd9c193cec59dd09fad0"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m8-q972-d3.json.gz": {
+      "bytes": 67090,
+      "sha256": "34c927e551e5351f2de225b5cc7cae9276a0325d7a7447810804cb8af583c910"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t7168-b4499327-full-u208-m16-q972-d3.json.gz": {
+      "bytes": 67606,
+      "sha256": "fa3a5c65e4657a90b581fc38ffce74e8a53c20d33a1d487f09402c1573129e0b"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t7168-b4499327-mixed-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 67386,
+      "sha256": "17ac5e1d7f038392f02b14f84263f5a6e305085ade45da7696af115654737bc3"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t7168-b4499327-mixed-u192-m16-q972-d3.json.gz": {
+      "bytes": 67129,
+      "sha256": "0e86fca4c31b54b5af6a1648cdcb0cb38a2edf6b23abd549c78bfbc27fd7289e"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t7168-b4499327-mixed-u192-m8-q972-d3.json.gz": {
+      "bytes": 67838,
+      "sha256": "39b3e02bd6cb46d1da0434e8afc579871ab47a214eeb1fd7b3705dbb7b8e0fb5"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 61443,
+      "sha256": "89c35680ac91d8ff62bb9f7b8b82076356f68be9b02004f69a3b5ecc66961ed2"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3.json.gz": {
+      "bytes": 62020,
+      "sha256": "3174a7df76e755244b9bb8de740cb902bdf4024d5ad8aadf9aebc76df9be9a2a"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t7168-b4499327-sparse-u192-m8-q972-d3.json.gz": {
+      "bytes": 61747,
+      "sha256": "996271e7c0f03b75f7ae7835ed8cc914794eee6277b05779c9e6214af639b06c"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t7168-b6291456-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 66903,
+      "sha256": "4063ee83f224395721534c4fa1fb591b3791194735268039cf56d4e33d5f7e9b"
+    },
+    "large-maps-2/results/raw/ridge-belt-disc-r4096-w32768-t7168-b8388608-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 66843,
+      "sha256": "194f17acb39e426fbcb57dd5e4ad5b841bfb779e6610631a91002cb49175a699"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t12288-b6291456-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 72493,
+      "sha256": "d7da955823389e0e3da57159c9fa583736e9ae91b4f1c86328b019044e5ae875"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t12288-b6291456-full-u288-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 78995,
+      "sha256": "5ddb85fce18773ad19c43690051544b1cd0d62beb7ca00825512741be859518c"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t12288-b8388608-full-u288-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 79047,
+      "sha256": "84043cc91bff0a05aab3ca5cff5f001f5b6b67e9390ad9ec0586ebe726f0f581"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t20480-b8388608-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 72430,
+      "sha256": "6c0e36f7cd8ce17eb96e227c0340a065136430ce2546e058c2b3130a882d619f"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t20480-b8388608-full-u384-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 82816,
+      "sha256": "a0a3f409186db1bf94b61cc828c551cfeef8fbfffb3433d07a3e2eff5fc52d90"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 70036,
+      "sha256": "25827a947d370361e64a359b64000519ff5489284640eb92a5098a2b359c286f"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-foot.json.gz": {
+      "bytes": 71539,
+      "sha256": "34facaa0726c9538efade1cae99797f6fb3f3fd1488f0deb1139b3b17c063409"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-track.json.gz": {
+      "bytes": 71677,
+      "sha256": "b20986ccee8519c72b7c233d0e0ec9702b300d9c5ec5b083244508a30cc8b64c"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 72015,
+      "sha256": "66d19f2fad6ac23f118385c5069fd44c9dbac798a58fa2ecd797a4ce46c416cc"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3.json.gz": {
+      "bytes": 71844,
+      "sha256": "6f0cd3d7b3df2f10f129e707283d4a808154af7b21afaa78f71733a0befdce43"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m32-q972-d3-group-yaw.json.gz": {
+      "bytes": 72557,
+      "sha256": "b17f696f592a746d65955de8c818af9ec5ef97374df7b8047f814d95e572e80c"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m8-q972-d3.json.gz": {
+      "bytes": 71039,
+      "sha256": "79f434d748e95f663900ce875b45a70af5130e4ccae45b06c3ca69d2b35c9fce"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t7168-b4499327-full-u208-m16-q972-d3.json.gz": {
+      "bytes": 73616,
+      "sha256": "fade2b56f930965c47bce728ae3be1a82e3ec33d64518c25424dd8b9e405e3ec"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t7168-b4499327-mixed-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 70435,
+      "sha256": "9bbcbc0c83ff50247bdefb27eb1e809d7e007dee23f63aba59040c9f0efcc59a"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t7168-b4499327-mixed-u192-m16-q972-d3.json.gz": {
+      "bytes": 70614,
+      "sha256": "644dc69134f6b8ee36d06306273f961ad9ae813f67ab3b41229f9f3f3ce31e52"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t7168-b4499327-mixed-u192-m8-q972-d3.json.gz": {
+      "bytes": 69582,
+      "sha256": "6b18cff784df931c2b90bc7aaa16a2fc614f90facc5b35d83dd53ba107d52c51"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 65747,
+      "sha256": "b830ed0f1bd80d670bf80d09213236163852a179535db495b9ec1b8bdd1b48e6"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3.json.gz": {
+      "bytes": 65124,
+      "sha256": "5b023693ff447c78a256e2491dbbaedae8978c51b0a1ac0ee636b2d2c55c5f90"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t7168-b4499327-sparse-u192-m8-q972-d3.json.gz": {
+      "bytes": 64364,
+      "sha256": "e875dc9f0e4f9a81ab107884f24ccb68f9187936858f0a4aec35f0dde02ebcce"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t7168-b6291456-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 72196,
+      "sha256": "317a15313a0e0c24c75a4165de6dd0e932a1d77dfbd29ea81908e2133d50c67c"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t7168-b8388608-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 72362,
+      "sha256": "fc42774269bf9bd214fc137116fbba59d3496fca93a5bbbaf543a5abfad4e4fb"
+    },
+    "large-maps-2/results/raw/ridge-view-disc-r4096-w32768-t20480-b8388608.json.gz": {
+      "bytes": 54583,
+      "sha256": "7478f7090315de1d1c52b07e91b7b931f43a0e8fe257ece86afe44b1c07dd4f4"
+    },
+    "large-maps-2/results/raw/ridge-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 38303,
+      "sha256": "3a94415c9a9cbc88c4f526fe5c62f448213ab0b8c557c3b40e814234a4fd7894"
+    },
+    "large-maps-2/results/raw/scale-belt-disc-r512-w1024-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 15901,
+      "sha256": "4f60eb0143b5b87c0c06ae09582aa02734c742c938f91fafe7907f2f9401b637"
+    },
+    "large-maps-2/results/raw/scale-belt-disc-r512-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 16354,
+      "sha256": "107e4a9d69e6c63b135d0a089a1548cdadd4e3e6d9da3bf65bc6687ddbda9473"
+    },
+    "large-maps-2/results/raw/scale-belt-disc-r512-w4096-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 16498,
+      "sha256": "8857b0577caca70cc8a3671a8413f7b1dcd470214c90aa9235c260e63ac0538e"
+    },
+    "large-maps-2/results/raw/scale-belt-disc-r512-w8192-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 16508,
+      "sha256": "0d0c2e10d9f536bb22b5eba6d7737e3e3634fc1e41aac1ae40b9eb63c957b049"
+    },
+    "large-maps-2/results/raw/scale-hull-disc-r512-w1024-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 18349,
+      "sha256": "8e6c99524451ddd061ecbd6d34b5c3be2bd8471fbfdf8eecb04b2c2f00906007"
+    },
+    "large-maps-2/results/raw/scale-hull-disc-r512-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 19190,
+      "sha256": "fd0c970ba5aaa4414387efac7fddbf5b2cf2878e6d12d9b550e4dfebd32c4098"
+    },
+    "large-maps-2/results/raw/scale-hull-disc-r512-w4096-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 19241,
+      "sha256": "b77a8d900b9a99c638cdcac39e87b4f212389355b9a069a463f01b89d4d568e5"
+    },
+    "large-maps-2/results/raw/scale-hull-disc-r512-w8192-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 19296,
+      "sha256": "196245c6f62dd496e04dbdfbdfd50d0b18570975c107fa3d80edb5b84f9d6d63"
+    },
+    "large-maps-2/results/raw/scale-view-disc-r512-w1024-t7168-b4499327.json.gz": {
+      "bytes": 15309,
+      "sha256": "5583086987e53642911c18b16f94cc7de987f931d162dece67845065e4511ed5"
+    },
+    "large-maps-2/results/raw/scale-view-disc-r512-w32768-t7168-b4499327.json.gz": {
+      "bytes": 15987,
+      "sha256": "e18937f0b4c7a1667c8c5e89faebc17bd362df0872280f409c7f3caccce69915"
+    },
+    "large-maps-2/results/raw/scale-view-disc-r512-w4096-t7168-b4499327.json.gz": {
+      "bytes": 16135,
+      "sha256": "f23f6f05a89ce56da93f619013829bd10a62d3429bea973a6c569b83f407f142"
+    },
+    "large-maps-2/results/raw/scale-view-disc-r512-w8192-t7168-b4499327.json.gz": {
+      "bytes": 16006,
+      "sha256": "eceaa76f4587e3d2580e46f77a4f7abbed4a9e8826188bd18a57dfc7a7d141da"
+    },
+    "large-maps-2/results/raw/start-axis-disc-r4096-w32768-t20480-b8388608.json.gz": {
+      "bytes": 11466,
+      "sha256": "00363cc94db45d1b2e23c7f2ef5abe31411e3f0d293b014d40a52c5d05f24381"
+    },
+    "large-maps-2/results/raw/start-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 8222,
+      "sha256": "b7a6a0692de858bc64456761fa66cac13adc69e49e8878b426fba4960bac2db9"
+    },
+    "large-maps-2/results/raw/start-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 11430,
+      "sha256": "18c0814f4bd09d76e67f32f4d1d32ec63f18d590db1785e1b02d95eb416a8a97"
+    },
+    "large-maps-2/results/raw/start-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m32-q972-d3-group-yaw.json.gz": {
+      "bytes": 11070,
+      "sha256": "789fc1de42dfb0490e443ea85065418e1314e49524184a68772667543944b0fc"
+    },
+    "large-maps-2/results/raw/start-belt-disc-r4096-w32768-t7168-b4499327-mixed-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 10216,
+      "sha256": "6517d3aae7aeb31513f6f94f56ddbd121c43c486187de5460b6e97116cf3fa14"
+    },
+    "large-maps-2/results/raw/start-belt-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 9350,
+      "sha256": "05e601754b27ef687ee21fc12c044327a86238f6135259ebc6d4bc8264a4f3c2"
+    },
+    "large-maps-2/results/raw/start-cone-ideal-r4096-w32768-t7168-b4499327-full-u144-m1-q972-d3.json.gz": {
+      "bytes": 8219,
+      "sha256": "2c2eb8eeb0dcc914e467938fd2c093d40183ccdc582649da8971e164d23c4b89"
+    },
+    "large-maps-2/results/raw/start-cone-ideal-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 9335,
+      "sha256": "56a0516fb66522447a58b65a13e9ab30dabc9e64b262f77a1c7b0bce2264d6af"
+    },
+    "large-maps-2/results/raw/start-cone-ideal-r4096-w32768-t7168-b4499327-full-u144-m8-q972-d3.json.gz": {
+      "bytes": 8902,
+      "sha256": "9c0e5f7e9f0a9a5be5f1ccd560e5479b4a13d74d998c53d26cc719778ffaf4d7"
+    },
+    "large-maps-2/results/raw/start-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 12362,
+      "sha256": "17f059bceb66869fae0212d430ce8ce2df89412bcc2cfafae7ea82d13912012c"
+    },
+    "large-maps-2/results/raw/start-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m32-q972-d3-group-yaw.json.gz": {
+      "bytes": 12310,
+      "sha256": "ebe96572fa8517cf87d7cdebec6c88a9203a9593d470ec0fee47148f098effc0"
+    },
+    "large-maps-2/results/raw/start-hull-disc-r4096-w32768-t7168-b4499327-mixed-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 11373,
+      "sha256": "57172d352ea8ac65ac5221f800c4f9f6d8b7bfef743e147a939e0220c3203b6c"
+    },
+    "large-maps-2/results/raw/start-hull-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 10126,
+      "sha256": "55177c20a1d6ffe030580011bbf69f369615b4f31a18f3d5990d23577b177513"
+    },
+    "large-maps-2/results/raw/start-view-disc-r4096-w32768-t20480-b8388608.json.gz": {
+      "bytes": 11740,
+      "sha256": "cf02643884750f0bf3345d35b5a14464e5daf35fecceec7cf3663a86f0ea6180"
+    },
+    "large-maps-2/results/raw/start-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 8340,
+      "sha256": "5da7f3c04627af13b0dc7032fc900e6ae31889a12b26d288d7704fa55441af58"
+    },
+    "large-maps-2/results/raw/stress-axis-slow-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 35302,
+      "sha256": "d320dcfc647d4128ac2ed91496b1d7f4b2c1854d03531503fbe4c465565b3158"
+    },
+    "large-maps-2/results/raw/stress-belt-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-foot.json.gz": {
+      "bytes": 46948,
+      "sha256": "71777bb85fc5a5a72b414ef30df055380954a3623357a8e99a0b6961aa516340"
+    },
+    "large-maps-2/results/raw/stress-belt-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-track.json.gz": {
+      "bytes": 47564,
+      "sha256": "ae5d14631250bde9999143237f640a0346ea5fbc721687f33326e7ca44d02ccf"
+    },
+    "large-maps-2/results/raw/stress-belt-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 47821,
+      "sha256": "47c1ad095fb7492157f941c229dfb39cbc1bf1cad48b5e85f72b569689f59722"
+    },
+    "large-maps-2/results/raw/stress-hull-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-foot.json.gz": {
+      "bytes": 46798,
+      "sha256": "55d076a695394a91e16416e7a42b6add7b1fb85f108065373b4daeb2211ee8e6"
+    },
+    "large-maps-2/results/raw/stress-hull-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-track.json.gz": {
+      "bytes": 48407,
+      "sha256": "ed27887c1bc07555270672f03e8ebcf3a7093c22ce6307a676e4e48298d11989"
+    },
+    "large-maps-2/results/raw/stress-hull-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 48476,
+      "sha256": "2186a686789dd5882c1bcc932d310544e9736ca011c0d2d28d9274c7a68ecf20"
+    },
+    "large-maps-2/results/raw/stress-view-slow-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 36393,
+      "sha256": "15cd090f309f67ef084ebcdac6fbc74b936c523d55e22ce5ae7489c363c2e7b5"
+    },
+    "large-maps-2/results/raw/turn-axis-disc-r4096-w32768-t20480-b8388608.json.gz": {
+      "bytes": 25950,
+      "sha256": "932e53ba641397eb42edb52510aa3e9f0a3bdaa326612e0e95e4c38ad9615b1a"
+    },
+    "large-maps-2/results/raw/turn-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 21404,
+      "sha256": "39395c683614eec04ad8651d72a059e0f3acbc43449330df8427b9773b8a9e84"
+    },
+    "large-maps-2/results/raw/turn-axis-ideal-r4096-w32768-t20480-b8388608.json.gz": {
+      "bytes": 24508,
+      "sha256": "9c8c002e165234d42d94bcc6aee9549d12bf5a808e03670718f65baf7d41a07b"
+    },
+    "large-maps-2/results/raw/turn-axis-ideal-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 20374,
+      "sha256": "da954afc82eab8df8ab7cdccdc007a5bea9eb7643a92976536f53ea046edab2c"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r1024-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 33634,
+      "sha256": "f5019d9338a6a261793cbc8d2689f0f093c583455801df5715ef3372b54ff00a"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r2048-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 34010,
+      "sha256": "c387bfb11e408958da1ae534542b481041b121436b10821462d39774db498960"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t12288-b6291456-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 34028,
+      "sha256": "05fda54a0e9518e0cceda0759aa2fa1583f8877d101c1c8eb3f25816794b1087"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t12288-b6291456-full-u288-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 36403,
+      "sha256": "5a5826d67f6c3847c08d6fc37a9e0a46e27769547ba40ff9973970014c676414"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t12288-b8388608-full-u288-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 36457,
+      "sha256": "f0ea0d7534d59f63f6bbcd8015448166569d72ace2824ca2417d8b43832d8867"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t20480-b8388608-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 34415,
+      "sha256": "1804785db4849ead470c20280748ca349fec230f75b33998c0f321307e072d74"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t20480-b8388608-full-u384-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 39082,
+      "sha256": "c3a3166408004028f6dd0c7a58024196d263d8ae59604e2652167c1398c121b5"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 33626,
+      "sha256": "25bafa2298f8162943e4c2c1852cb4bd21829852cdda6c82f46bdb36ef3cca60"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q1944-d3-group-yaw.json.gz": {
+      "bytes": 33971,
+      "sha256": "7f1ed7a0ae097fef87cecd500a10f920152319b3a9809500c5389f2fee67b12b"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q324-d3-group-yaw.json.gz": {
+      "bytes": 34780,
+      "sha256": "7c3629034bf7eb813c2858a13441087e179674667f4f2e87ddda9c7970297eb9"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-foot.json.gz": {
+      "bytes": 33805,
+      "sha256": "9c16af3e7fc5f4e22f131e4bb7864b7269fca65a9dd678df37dd849aca198cd8"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-track.json.gz": {
+      "bytes": 33715,
+      "sha256": "ccbbb9655f4dca256b3376752beb7af8ddc6d80ccf131b6aabd0e02e08edb638"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 34030,
+      "sha256": "9621021d6c05208963b6ddbb1d87a619818a1840d4894e4d7b93b9a2d14f605a"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group.json.gz": {
+      "bytes": 33894,
+      "sha256": "c6a77e7cc19333df812d9d8662bd80766aca3fdc2d951f24d46e13b73de3c544"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-pre1-group.json.gz": {
+      "bytes": 34132,
+      "sha256": "5542e09a980bed6a563f0763e56561016ad1f2133a4bcb5a7061b0db77627bbb"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-pre1.json.gz": {
+      "bytes": 34485,
+      "sha256": "86c3ef9be8a062d6e46d6246cf98ab2e5aca2a68e7b2dbdfbbee6073cf87996a"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3.json.gz": {
+      "bytes": 34199,
+      "sha256": "f6df8c4c9387f1ad4f90957f3ad450a9e2abb03b594a50113717a7c96cc35473"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m32-q972-d3-group-yaw.json.gz": {
+      "bytes": 33974,
+      "sha256": "0b88e2a89dfad674ee56136cfd287e966aa708a21a3b1f24166e980a463f998f"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m8-q972-d3.json.gz": {
+      "bytes": 34245,
+      "sha256": "12e7b1660d4eb03b3c992a5deb787ec0f3d3fb5ecead01a3b2494eb7879ea87e"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u208-m16-q972-d3.json.gz": {
+      "bytes": 34574,
+      "sha256": "f3c87813c752318505ac118901d7e981f015672a1cd34968f1461de7bce255b3"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-mixed-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 33397,
+      "sha256": "89932e06e75e87236f29bdfe26c1c26e17d86e97b81f5cc9b24ddda9bc20bbbb"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-mixed-u192-m16-q972-d3.json.gz": {
+      "bytes": 33630,
+      "sha256": "da0588f9d7d6db4e9367af64d2f755654b5131b621d6bc6d7239aa4ab2cb8c0b"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-mixed-u192-m8-q972-d3.json.gz": {
+      "bytes": 33532,
+      "sha256": "1468cb03b411a9e1213aeea0ae4aa8e1da3167b8b562a5f9ae243139e14c2712"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 30697,
+      "sha256": "30d075407b3515177be4aa10d07efaa0c454d1c1313a774234186eb092e2314c"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3.json.gz": {
+      "bytes": 30773,
+      "sha256": "e9c4e826d00cdf02d5e71719068201d7bc83e60b9a4a999cb75a6d4b33c9ce0e"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-sparse-u192-m8-q972-d3.json.gz": {
+      "bytes": 30914,
+      "sha256": "2ea373d6a663c3b96e10186ea2d43c8f71d0388ec318ff90031312133498cb04"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b6291456-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 34161,
+      "sha256": "330decdb9059042f6b6659b5a4e24a122f65008d367e4c74077412c579cf9bff"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b8388608-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 34078,
+      "sha256": "708f6259d5ff329e75ed64d6993208b02f0f901c105e143f377aa304480dd691"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r512-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 34273,
+      "sha256": "e1d6cb39cbca1a97f2a5aa71b7eda0389c9fcb7e7d980ec486d5c7cefeac4991"
+    },
+    "large-maps-2/results/raw/turn-belt-fast-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 33625,
+      "sha256": "6e7f0d990346cf439ff17f58b6409fac3d676a56cb2640f16ecf6b465f6d4355"
+    },
+    "large-maps-2/results/raw/turn-belt-ideal-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 33072,
+      "sha256": "28953b232178a11d04559f40f00fa3a81178fb4dcd2a583b526dd4ba91a3e448"
+    },
+    "large-maps-2/results/raw/turn-belt-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 33874,
+      "sha256": "6a44ce9583027d92c52251920039d71a99fca56bc46e7caea2dcc0479a8dd2af"
+    },
+    "large-maps-2/results/raw/turn-belt-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group.json.gz": {
+      "bytes": 33554,
+      "sha256": "4768117dc9a150d4330e7160634027258bf104bedaad0e76e059a690175e0777"
+    },
+    "large-maps-2/results/raw/turn-belt-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-pre1-group.json.gz": {
+      "bytes": 33897,
+      "sha256": "524204d72e3eccb7256204639048d70a6cf36aede0dce9b936dc6b659578a55b"
+    },
+    "large-maps-2/results/raw/turn-belt-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-pre1.json.gz": {
+      "bytes": 34174,
+      "sha256": "5418fbb5bb4adea30b2d28d0a392c069b4c1f8a7616ff62c558699562978b2b8"
+    },
+    "large-maps-2/results/raw/turn-belt-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3.json.gz": {
+      "bytes": 34043,
+      "sha256": "642bd24303c977d8ea1eacdafc2b2e370ce08f75971869157afa9c142fc012f6"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-full-u100-m8-q972-d3.json.gz": {
+      "bytes": 33989,
+      "sha256": "46edb901af7a28bf0f1dcbb13e28c7632a614e49f6adc5be31f73986638b6a84"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 36817,
+      "sha256": "a3d7c1de015c851dce8617d69c3ccc618e921174667381de8630e2abded15c24"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-full-u144-m8-q1944-d3.json.gz": {
+      "bytes": 34810,
+      "sha256": "431d88d1a3c490cabddee02573b051edf7aab81011a009dca9028eb5f6e78eb4"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-full-u144-m8-q324-d3.json.gz": {
+      "bytes": 38389,
+      "sha256": "b846f4001c54c042556995114de4859e239cceb55c13f1eca9fea1fb0ae1ce93"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-full-u144-m8-q972-d3-serial.json.gz": {
+      "bytes": 35305,
+      "sha256": "19f2c9f7eb1d121889bc0080b402d16e757df93473169c16f9c28a7535d53e45"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-full-u144-m8-q972-d3.json.gz": {
+      "bytes": 35732,
+      "sha256": "f96f6f98111bbe0651bd0a46f1749a8212bf050fa9b3fc399c722f64e6c931c8"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-full-u40-m8-q324-d6-serial.json.gz": {
+      "bytes": 27059,
+      "sha256": "8c8edc13731e17e09e47fd26265374f04ec3da4441da4845ebd6e11e54deb7f9"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-full-u40-m8-q324-d6.json.gz": {
+      "bytes": 27258,
+      "sha256": "1e27066018c0a577ccf3f214b070ebe8046451e97cfd2e01236cf67829d661c8"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-full-u40-m8-q972-d3.json.gz": {
+      "bytes": 27511,
+      "sha256": "2d1ae24bb1aa92275bca2a9a6223d71defaf4d0d87123ad87b594500417499aa"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-mixed-u100-m8-q972-d3.json.gz": {
+      "bytes": 31800,
+      "sha256": "b1cb8714ed2c76d23e48e0786e604ebde46a2d88bb0e2b0568544fe5787430d8"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-mixed-u144-m16-q972-d3.json.gz": {
+      "bytes": 34799,
+      "sha256": "2641895cb9c3f2aece36804e37fccf0efe08c121453e2afb1ad069a44a257f67"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-mixed-u144-m8-q972-d3-serial.json.gz": {
+      "bytes": 35882,
+      "sha256": "55e76daf8907823f5536798170fa0fda0613d6c84c841664eab3f95e01a9fdda"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-mixed-u144-m8-q972-d3.json.gz": {
+      "bytes": 34561,
+      "sha256": "8979ba180ef1debd27ca8d4e8a71613bd1981e0a705435ef28520b2beba3705d"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-mixed-u40-m8-q972-d3.json.gz": {
+      "bytes": 25217,
+      "sha256": "8be9f2eabe2c364c06f6b7a8da723eae66687789e5027b770ddd0dd2e1599003"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-sparse-u100-m8-q972-d3.json.gz": {
+      "bytes": 28888,
+      "sha256": "0d3d7b6a622b42483f5a2382ab43305c145242190be0b501e27807f5655afc28"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-sparse-u144-m16-q972-d3.json.gz": {
+      "bytes": 31257,
+      "sha256": "b3c0d46985c0355f8f7f427c9dc1179598f2cb911da647e72ea9d61c95d9105a"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-sparse-u144-m8-q1944-d3.json.gz": {
+      "bytes": 30567,
+      "sha256": "4767746e9a9a9da59e7d1f0b3ef1318b7f90dd2d3fca72d0bc7e1c8b2d02bf41"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-sparse-u144-m8-q324-d3.json.gz": {
+      "bytes": 33745,
+      "sha256": "1e695cfd6ec09d58c95229cf4be17520dddb3837dd0a3158aa6d98d8de8bd6c0"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-sparse-u144-m8-q972-d3-serial.json.gz": {
+      "bytes": 31051,
+      "sha256": "79d2ebd7f8eb9c56bbb176d8b40ef674b6650d7a8bc22ad9d4b326f1de1a30f9"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-sparse-u144-m8-q972-d3.json.gz": {
+      "bytes": 31277,
+      "sha256": "2bfd880393a7e0ff8c404247768e956f79e62988a78f5fc236f06d98999a3015"
+    },
+    "large-maps-2/results/raw/turn-cone-disc-r4096-w32768-t7168-b4499327-sparse-u40-m8-q972-d3.json.gz": {
+      "bytes": 21239,
+      "sha256": "d400249939c20de1f7ce2af29c0d02593c5ff58822f6544f6e01f09c3d269f83"
+    },
+    "large-maps-2/results/raw/turn-cone-ideal-r4096-w32768-t7168-b4499327-full-u144-m1-q972-d3.json.gz": {
+      "bytes": 29055,
+      "sha256": "ff7468bdcc9e4a1c90af7f3b0493112064336ed7596a6ee2ef6e636cd928ef5a"
+    },
+    "large-maps-2/results/raw/turn-cone-ideal-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 35150,
+      "sha256": "e6c502e11dccb041e38e7056eacb8d1c82f9ad0806837f5deb08d950002b0b11"
+    },
+    "large-maps-2/results/raw/turn-cone-ideal-r4096-w32768-t7168-b4499327-full-u144-m8-q972-d3-serial.json.gz": {
+      "bytes": 34090,
+      "sha256": "2368cc7f691ff1dffddfc60be454fc7a73abe33cc1a0900b92cf72bb42884bec"
+    },
+    "large-maps-2/results/raw/turn-cone-ideal-r4096-w32768-t7168-b4499327-full-u144-m8-q972-d3.json.gz": {
+      "bytes": 33912,
+      "sha256": "3952b99d4b6af75525bc78f6e8adfa8dae04ba4f8d5b6b41d4eac24750e7eeb4"
+    },
+    "large-maps-2/results/raw/turn-cone-ideal-r4096-w32768-t7168-b4499327-mixed-u144-m8-q972-d3-serial.json.gz": {
+      "bytes": 34986,
+      "sha256": "95adb39a3ebaec1ec89dc76d42733d20473a97648cc1c7a066016fc2222505f4"
+    },
+    "large-maps-2/results/raw/turn-cone-ideal-r4096-w32768-t7168-b4499327-mixed-u144-m8-q972-d3.json.gz": {
+      "bytes": 33233,
+      "sha256": "fa6232f88afbe4b1df7b94a03891d2ce6f4de52cceb3e2d425c525e4e1c4a066"
+    },
+    "large-maps-2/results/raw/turn-cone-ideal-r4096-w32768-t7168-b4499327-sparse-u144-m8-q972-d3-serial.json.gz": {
+      "bytes": 30134,
+      "sha256": "d6cb2aebcc60e153e68c96b1b29a2919f1b8b804a5ad5ff42cc7182f6bfe410c"
+    },
+    "large-maps-2/results/raw/turn-cone-ideal-r4096-w32768-t7168-b4499327-sparse-u144-m8-q972-d3.json.gz": {
+      "bytes": 30513,
+      "sha256": "a3c02d7ae9e69f54cdbe8d968b95f1be4e9865aba5f05af8d01c095dce1a5a97"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r1024-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 38495,
+      "sha256": "296095eaf1efce20933aec21fc6482d593222fa12d68214a3b47250a2d13f7f6"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r2048-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 38797,
+      "sha256": "d9b2bc8c1fd1297afa17e929e3064575d80c592f32a75c9059e4612564be8d0f"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t12288-b6291456-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 39550,
+      "sha256": "6445d0c142db7b62a47c445595f18b6ef054d9fef34ad8c9415dab03387c29b1"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t12288-b6291456-full-u288-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 42512,
+      "sha256": "044537cd73733f98554861e6ff0edf2d59f83667190a104e34b6737e5de389f4"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t12288-b8388608-full-u288-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 42592,
+      "sha256": "e114a76bc51b43f62a2c6d28ae9ac1d8736962cff6c0f5616d4e85763342f128"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t20480-b8388608-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 39557,
+      "sha256": "3e267806dac4ffa80fb7ee89efe5869981267be1b97a6696fb02ecf719ff5d7e"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t20480-b8388608-full-u384-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 45850,
+      "sha256": "0338bb36b9bbca5b5d4b7e732855ced77411e6b3122ffc6791090711cf014090"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u144-m16-q972-d3.json.gz": {
+      "bytes": 36318,
+      "sha256": "557c0cf65db2b1a94919495e3a34629834adcb48a21a66624c54dec9a23f7cc2"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q1944-d3-group-yaw.json.gz": {
+      "bytes": 37985,
+      "sha256": "417c6bbc998e9424bf1eb10a728bb2154e30b8ded92ee66753c8b7a7ed003563"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q324-d3-group-yaw.json.gz": {
+      "bytes": 42851,
+      "sha256": "55c98aecaa83a11c5684e8da71f126a4c6fbeb5961a4e981760bc3e07c239468"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-foot.json.gz": {
+      "bytes": 38845,
+      "sha256": "c5db3ed18ea2cb5c3784bd2370fbf4f82d925fbad208adf669b9ddd805217c46"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-track.json.gz": {
+      "bytes": 39066,
+      "sha256": "ca90f9bf3177c1dad4234476bc6b31c4c95bcd544de75ef29099f2ba93f8f28c"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 39223,
+      "sha256": "4828708f50aceac8996663fd8662e17cac91a7f06237683136accffa58150b96"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group.json.gz": {
+      "bytes": 39204,
+      "sha256": "bf31af7150b400abade5b4cca07ebc4054525a76553fcdd60ad14ba15a7805ae"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-pre1-group.json.gz": {
+      "bytes": 39314,
+      "sha256": "67faa4340d4fc2e96ab0beea22dd94eb63682949848aadc22494978bbc63230e"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-pre1.json.gz": {
+      "bytes": 39717,
+      "sha256": "b8c26b0d0a8f5e64824fafa3e0e9844c25cabab1392381d08057004eaf53c5a2"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3.json.gz": {
+      "bytes": 39401,
+      "sha256": "e972a62649e7aba3aab524a1cebf31fd7ba22db9bc27a75bbe899ae3b26ba7d7"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m32-q972-d3-group-yaw.json.gz": {
+      "bytes": 40132,
+      "sha256": "257695298d1b5014f7884c12226b0f9a6e4bf82ea277c694db2ead1492e49b49"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m8-q972-d3.json.gz": {
+      "bytes": 38809,
+      "sha256": "f5fbf8d837a9c26510cbfc7bfd40d265a05ab1bb0ac7438cfbb3aba1aea713cc"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b4499327-full-u208-m16-q972-d3.json.gz": {
+      "bytes": 39591,
+      "sha256": "2c4333ef34bc8bb9348cb204a7bffe77d863781e35f60a84f13af872c8bc7451"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b4499327-mixed-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 37287,
+      "sha256": "78fba30816304190843498edf44e9cae890474871baac7f8bb0046a959e764ee"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b4499327-mixed-u192-m16-q972-d3.json.gz": {
+      "bytes": 37174,
+      "sha256": "ac75229b1b657e3105b45473cac1f4de42cd10dedebd16acf7ce51a393500f3d"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b4499327-mixed-u192-m8-q972-d3.json.gz": {
+      "bytes": 36749,
+      "sha256": "ed1b8a6c8a6573e2b731830bbd67cac2a9893908f8581e2eb7487c05099d2c92"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 34500,
+      "sha256": "df4cfcbd13611b41a8c1ea3dbf89b3da27951cbab3c502c065aad0ddbc799da5"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3.json.gz": {
+      "bytes": 34525,
+      "sha256": "df975547da9d0b82816a26c3334bc7705eb2e3643bffe29085c9f2cc41a382bc"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b4499327-sparse-u192-m8-q972-d3.json.gz": {
+      "bytes": 34388,
+      "sha256": "3303a3a9cd8ca7e7de78ee1409be41bb964f5f2e59771e518ae8cc92f1e95e67"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b6291456-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 39510,
+      "sha256": "182c2326944a6fbe40d37bce4d7da1c46b3854a471a7e2fd79a3807f34b4a2bc"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r4096-w32768-t7168-b8388608-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 39700,
+      "sha256": "f02d73d789dc434dac9ee4f739a927c2cce12a32a792c98a20d545267e11baca"
+    },
+    "large-maps-2/results/raw/turn-hull-disc-r512-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 37882,
+      "sha256": "5f8e424a41d4e3d0281064cba667b0d31bb3cadb20cc9f116a7abe1e24e7a087"
+    },
+    "large-maps-2/results/raw/turn-hull-fast-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 39009,
+      "sha256": "d655cdb060a66285aad1ea047e20820e4e880098d5879d795366b863060a9a07"
+    },
+    "large-maps-2/results/raw/turn-hull-ideal-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 38269,
+      "sha256": "5ec13f4bc2c840387f4eafd30fdb57888bdf880143a71e73e96e9fd2ca8b831c"
+    },
+    "large-maps-2/results/raw/turn-hull-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 38715,
+      "sha256": "73b383a1496aca970626fe304cbe2536b248cd56a3290c125b6fff5c0ba2d5c1"
+    },
+    "large-maps-2/results/raw/turn-hull-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group.json.gz": {
+      "bytes": 38516,
+      "sha256": "45b9c4b1dd03e257b358a00a228074bf4fb1efa2bb54459ee23858cd02e46287"
+    },
+    "large-maps-2/results/raw/turn-hull-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-pre1-group.json.gz": {
+      "bytes": 38730,
+      "sha256": "d118f229124fb58f9243a75ea51d5476570347322a6a31a10fd3c899aa8973f0"
+    },
+    "large-maps-2/results/raw/turn-hull-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-pre1.json.gz": {
+      "bytes": 38920,
+      "sha256": "fad5284511daf3934c0ebd234be4f926c66dd26e27058c8de62ca51bb123dc8c"
+    },
+    "large-maps-2/results/raw/turn-hull-slow-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3.json.gz": {
+      "bytes": 38404,
+      "sha256": "a9fad338d7540d1e448b6a61b9cdcfc091ac693176cb911a000870874cac5143"
+    },
+    "large-maps-2/results/raw/turn-view-disc-r1024-w32768-t7168-b4499327.json.gz": {
+      "bytes": 27917,
+      "sha256": "94baa5f3921d586da5ba28cb4573212ee9feb1343eee00d16ecc6cf2680f8380"
+    },
+    "large-maps-2/results/raw/turn-view-disc-r2048-w32768-t7168-b4499327.json.gz": {
+      "bytes": 27003,
+      "sha256": "913bf9b7826d2785bb4dc5a2d55960117d681415ee93c0b329c19dc28451f6ef"
+    },
+    "large-maps-2/results/raw/turn-view-disc-r4096-w32768-t12288-b6291456.json.gz": {
+      "bytes": 29276,
+      "sha256": "1cf283207cdb97488f3a1cdc78ad27a4ab7f02bd526d51700ee4eecc80378e6b"
+    },
+    "large-maps-2/results/raw/turn-view-disc-r4096-w32768-t20480-b8388608.json.gz": {
+      "bytes": 31527,
+      "sha256": "20958527c704cb257d12429e26ebb3fc25a1d850c37621de77373da7534ae802"
+    },
+    "large-maps-2/results/raw/turn-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 21336,
+      "sha256": "b7f0b7d0ba9d8b75d5ad756bc50f6194a38e15c2c386fdd1a7edb634df548eb1"
+    },
+    "large-maps-2/results/raw/turn-view-disc-r512-w32768-t7168-b4499327.json.gz": {
+      "bytes": 27516,
+      "sha256": "f4ad84786ec9ea33d77739ece47d8ccceb949efe5e846b790bafa5e8dd34cb4d"
+    },
+    "large-maps-2/results/raw/turn-view-fast-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 20823,
+      "sha256": "df131b1de1f8a50bcc58c7f0078753a8a3971d9f4e01beef86f25636c746c807"
+    },
+    "large-maps-2/results/raw/turn-view-ideal-r4096-w32768-t20480-b8388608.json.gz": {
+      "bytes": 30031,
+      "sha256": "e8d65c96485fa3be09942c1b206f518e9ee11759ec1d08fa181ddbf320dbfb01"
+    },
+    "large-maps-2/results/raw/turn-view-ideal-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 20217,
+      "sha256": "33a5f8ce06dcdf67995b832251c71c3d71ed3ffb01747afc62c2e762dff1191a"
+    },
+    "large-maps-2/results/raw/turn-view-slow-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 22676,
+      "sha256": "4a050c1381f3332d0db842e47361af7d3963b58cba589452893c21ca69fa3705"
+    },
+    "large-maps-2/results/raw/turn-whole-disc-r4096-w32768-t7168-b4499327-full-u40-m8-q324-d6-serial.json.gz": {
+      "bytes": 23185,
+      "sha256": "e5adf0d77b3fa4f7da12705bfc9ee578a2c2fd8b69ceb337e2288c6aac0e209f"
+    },
+    "large-maps-2/results/raw/turn-whole-disc-r4096-w32768-t7168-b4499327-full-u40-m8-q324-d6.json.gz": {
+      "bytes": 23264,
+      "sha256": "f4302dc0344f8c1d7479ac81f32f3b647230ffe5526d511c78daf4f94924c69f"
+    },
+    "large-maps-2/results/raw/valley-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 38235,
+      "sha256": "bf7853552de013349415438b37dd3bd9b8ff8558faf2858e4bcd2a0c9d59460c"
+    },
+    "large-maps-2/results/raw/valley-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-foot.json.gz": {
+      "bytes": 67851,
+      "sha256": "17e056590b3f2df5051cef05495e1e3426dcbaef2ff9a46fef24d5549a9d0d21"
+    },
+    "large-maps-2/results/raw/valley-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-track.json.gz": {
+      "bytes": 67682,
+      "sha256": "50a39c610a6d283e95aa53acbb8460bfadec113b575420e863ad39b1fcc5e6bc"
+    },
+    "large-maps-2/results/raw/valley-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 68305,
+      "sha256": "3260c1db1a44f7eb93e6616f21f95ef584dbd73cba121e3d5c08fda573dd0510"
+    },
+    "large-maps-2/results/raw/valley-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-foot.json.gz": {
+      "bytes": 69844,
+      "sha256": "584f581ee01a71b6f6d6947fb250f4eebf4813575c1078e33e979bba14df1d42"
+    },
+    "large-maps-2/results/raw/valley-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-track.json.gz": {
+      "bytes": 69347,
+      "sha256": "84965745a35b33b11301305cfcb0d615aaaed43df7158d3da33901eb32b4e5db"
+    },
+    "large-maps-2/results/raw/valley-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 69938,
+      "sha256": "78df86b5e1bf4fdefb1c0b9eb886c3c2fc46ce1ec85c04a8932424112d3f9e5a"
+    },
+    "large-maps-2/results/raw/valley-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 37483,
+      "sha256": "922f76fe9584d7b5e6199c76c51232c08ba0faae2dc3a99e298b814c80cd8ef0"
+    },
+    "large-maps-2/results/raw/walk-axis-disc-r4096-w32768-t20480-b8388608.json.gz": {
+      "bytes": 23771,
+      "sha256": "e51c8a64315ec48be6cc3d1eaf3d3959fb01f699f11c336a9e90f77ca142618c"
+    },
+    "large-maps-2/results/raw/walk-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 18733,
+      "sha256": "82ed9ad6f24c07ebe48cfef4181675776af560ef07d17a8c270e25016097765e"
+    },
+    "large-maps-2/results/raw/walk-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 28353,
+      "sha256": "8640b0f6773b831b7c5463aff7365f78a9fda7e2d08928b5b9426b344bdba763"
+    },
+    "large-maps-2/results/raw/walk-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 27846,
+      "sha256": "216911e088da9199c259954a7c6befbb80e80f35098b0c8147178ac04db2059f"
+    },
+    "large-maps-2/results/raw/walk-view-disc-r4096-w32768-t20480-b8388608.json.gz": {
+      "bytes": 24112,
+      "sha256": "1b1e4113430308e0205c3abee7eecc831060c992fe9e378e86fd8d06dc22bcb4"
+    },
+    "large-maps-2/results/raw/walk-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 20322,
+      "sha256": "284fbfd3bc5bbccd6d91ba0625d31db7d5657ae42eb74dbce3a72550e20a2f08"
+    },
+    "large-maps-2/results/screen.json": {
+      "bytes": 8375,
+      "sha256": "6a80b5f9ce0d1cdfed8c25ccf048d2575ba2d7e13cd5970ac6da4408669e4b43"
+    },
+    "large-maps-2/results/TABLES.md": {
+      "bytes": 33619,
+      "sha256": "c70c64e66baf06b86c28ef1a71502770ed2959fad6b7a7df9f266736d2554113"
+    },
+    "large-maps-2/results/track.json": {
+      "bytes": 4126,
+      "sha256": "7029906c8cc7baea5ed9779a4910f2c7e3a3a2c20b0c294faf52675fbc9f6ad7"
+    },
+    "large-maps-2/results/trade.json": {
+      "bytes": 10668,
+      "sha256": "0191ed1b646919c67aa4bd2010b0e0e1e201a5646b3da42ac161f02a7848c65f"
+    },
+    "large-maps-2/RESUME.md": {
+      "bytes": 6962,
+      "sha256": "4f4ebdc37b41e11e35b4cff62c47aa2341eae2809134ad358d78e9d5fc1b107c"
+    },
+    "large-maps-2/run.py": {
+      "bytes": 7768,
+      "sha256": "4bc16d5aa04daaef7afbb4872cb9ca5ad9b8d0ec5bfa649839fa77a8cc6decf4"
+    },
+    "large-maps-2/schedule.py": {
+      "bytes": 4111,
+      "sha256": "3559d40a024777e77aeabd0e601475148134900d4bfb84d8171909e44caa17de"
+    },
+    "large-maps-2/smoke.cpp": {
+      "bytes": 1545,
+      "sha256": "4f1dc53ac648147621f0ad9dbb045e8a58cfe4af7572cd28c0f17746fd85f941"
+    },
+    "large-maps-2/study.json": {
+      "bytes": 808,
+      "sha256": "38b6338d32df3419e9655c39a2b4dd0941fc83194934e2c9a47d01942ba2586d"
+    },
+    "large-maps-2/surface.hpp": {
+      "bytes": 12079,
+      "sha256": "fbfbb0a382565f192ee9cbb9c815d9dbb17ae4051ffd3ff0caf244cb89bff613"
+    },
+    "large-maps-2/surface.py": {
+      "bytes": 12764,
+      "sha256": "44c81733acbdaa77a7d7c337cc8fe987498e994f7bbe42c8a65b45b8abffe577"
+    },
+    "large-maps-2/tables.py": {
+      "bytes": 11849,
+      "sha256": "b38e2c8fe9af70f8537abe63a45db775c7f0019d919ac0f5d59b9dd7f14d6adc"
+    },
+    "large-maps-2/verify.cpp": {
+      "bytes": 2563,
+      "sha256": "688a6aac2b86249ab37835265d23194faa2dfc0e31d65defb13003f20a5bde47"
+    }
+  }
+}

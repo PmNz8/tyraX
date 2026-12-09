@@ -204,6 +204,12 @@ class Cut:
         c=self.cfg;t=Counter();begin=tick();m=self.media
         self.wanted=want=self.lad.choose(x,z,h,yaw,t)
         keys=[native(x,z,64),*(self.bank(k) for k in want)]
+        if c.get('foot'):
+            # At speed, request only the next collision page, without building a speculative cut.
+            if vx or vz:keys.insert(1,native(max(0,x+.4*vx),max(0,z+.4*vz),64))
+            elif c['foot']!='track' or (frame and 0<max(abs(x-self.lastX),abs(z-self.lastZ))<=.125):
+                keys[1:1]=[native(x+a,z+b,64) for a in (-.125,.125) for b in (-.125,.125)]
+            self.lastX,self.lastZ=x,z
         if c['pre'] and (vx or vz):
             a=max(0,min(32768,x+vx*c['pre']));b=max(0,min(32768,z+vz*c['pre']))
             forecast=self.lad.choose(a,b,h,yaw,t,'forecast')

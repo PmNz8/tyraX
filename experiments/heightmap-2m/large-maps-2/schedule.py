@@ -3,6 +3,11 @@ def finalist(s,route='turn',**kw):
     return dict(case(s,route,steps=16,units=kw.pop('units',192),group=True,**kw),yawGuard=True)
 
 def matrix(label):
+    if label in ('collision','track'):
+        for rt in ('high','descent','jitter','turn','ridge','pressure','stress','valley'):
+            for s in ('hull','belt'):
+                yield dict(finalist(s,rt,io='slow' if rt=='stress' else 'disc'),foot=True if label=='collision' else 'track')
+        return
     if label=='descent':
         for s in ('view','axis'):yield case(s,'descent')
         for s in ('hull','belt'):yield finalist(s,'descent')

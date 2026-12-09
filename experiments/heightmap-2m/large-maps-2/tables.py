@@ -3,7 +3,7 @@ from common import *
 from schedule import finalist
 from run import group
 import collections
-LABELS='diagnosis controls screen focus guard qualification trade descent'.split()
+LABELS='diagnosis controls screen focus guard qualification trade descent collision track'.split()
 SUITE='turn ridge lap long walk high'.split()
 MODES='view axis hull belt'.split()
 EXTRA='start valley flat exposure orient jitter pressure exchange descent edge stress'.split()
@@ -136,7 +136,7 @@ def report(out,allcases):
                 row+=[' / '.join('%.3f'%r['errors'][k][tag]for tag in ('p95','p99','max')) if r['errors'][k]['n'] else '—']
             rows.append(row+[round(r['edgeMax']*1000,4)])
     outmd+=['## Independent diagnostics','','Counts can overlap. Triplets give P95 / P99 / maximum for each error. The raw and reduced logs include worst update, pixel and reference XZ for height and depth.','']+table(rows,'Route Cut Missing Extra Coarse DataMissing Unfinished BadY Y_m Depth_m Sky_px Edge_mm'.split())
-    (out/'TABLES.md').write_text('\n'.join(outmd)+'\n',encoding='utf8',newline='\n')
+    (out/'TABLES.md').write_text('\n'.join(outmd).rstrip()+'\n',encoding='utf8',newline='\n')
     events=['# Local reaction windows','','Times are offsets in updates. Empty means the threshold was not observed. All first hits and sustained times are exact at the update level on dense rows. Remaining rows use the frozen sampling schedule. A missing +30 may also indicate a shorter event or no reference hits. Lag is first passing minus first data, each at 95%. The last eight columns count split-updates from +0 through +30 inclusive or cancellation.','']
     for rt in SUITE+EXTRA:
         rows=[]
@@ -146,7 +146,7 @@ def report(out,allcases):
             for e in r['events']:
                 rows.append([s,'all' if r['dense'] else 'sample',e['label'],e['start'],*[num(e[k])for k in ('collision','data','built','settled','credit','through','lag')],pct(e['at30']),pct(e['last']),*e['waits'].values()])
         events+=['## '+rt,'']+table(rows,'Cut Rate Event Start Col Data Built Ready First Held Lag At30 Last IO Queue Fence Slot Old Support Work Morph'.split())
-    (out/'EVENTS.md').write_text('\n'.join(events)+'\n',encoding='utf8',newline='\n')
+    (out/'EVENTS.md').write_text('\n'.join(events).rstrip()+'\n',encoding='utf8',newline='\n')
     print('\n'.join(outmd[:12]))
 def reduce(out):
     configs={}

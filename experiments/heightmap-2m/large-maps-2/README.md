@@ -1,6 +1,27 @@
 # Large maps 2 · geometry and publication on PC
 
-[Backup and input verification](RESUME.md) · [Frozen choices](study.json) · [Stage 1 contract](../large-maps-1/METHOD.md)
+[Polish decision](RAPORT_PL.md) · [Method](MODEL.md) · [Cost model](COST.md) · [Results](results/TABLES.md) · [Events](results/EVENTS.md) · [Diagnostics](results/DIAGNOSTICS.md) · [Replay](RESUME.md) · [Manifest](MANIFEST.json)
+
+**Keep the full dyadic belt cut as a PC research baseline. Hold integration.** It passed 17 of 32 historical deadlines in the preferred envelope. The ordinary subset passed 14 of 28 and held 13 of 28 from the deadline. The 4× arm saved reads but missed more deadlines. Pitch-aware selection, reliable collision admission and a guaranteed stream cap remain open. No engine build changed.
+
+The [frozen protocol](study.json) and [Stage 1 contract](../large-maps-1/METHOD.md) precede ranking. Later groups and trial identifiers are explicit in [schedule.py](schedule.py) and the JSON inventories in results. The 298 distinct cases cover 222,953 service updates and 21,721 historical observations. Separate per-update logs contain 46,484 observations. A 12 m/s descent with stationary nadir and 65° views supplements the aggressive historical ascent. The two collision follow-ups are kept separate from qualification.
+
+|Reproduction task|Entry points|
+|---|---|
+|Selection, publication, output|[Python model](surface.py), [C++ picker](picker.hpp), [C++ surface](surface.hpp), [native smoke](smoke.cpp)|
+|I/O and scoring|[Channel](channel.py), [observer](common.py), [runner](run.py), [per-update sampling](dense.py)|
+|Validation|[Geometry and cache](proof.py), [decision and vertex parity](parity.py), [ray test](verify.cpp), [grazing case](grazing.py), [six replays](replay.py)|
+|Analysis|[Metrics](results/metrics.json.gz), [historical samples](results/raw), [dense samples](results/dense), [cameras](results/cameras), [high resolution](results/detail.json.gz)|
+
+[Latency](results/figures/reaction.png) · [Work peaks](results/figures/peaks.png) · [Recovery](results/figures/recovery.png)
+
+|View|Relief, step and error|Sequence|
+|---|---|---|
+|Spawn|[+30](results/figures/start.png)|[0–150](results/figures/start-strip.png)|
+|Turn|[120](results/figures/turn.png)|[119–239](results/figures/turn-strip.png)|
+|Ridge|[248](results/figures/ridge.png)|[239–330](results/figures/ridge-strip.png)|
+
+The images use the actual first intersections, identical illumination and haze. The detailed spawn observation at +30 gives 93.8% on belt compared with 94.91% at the official density. Motion at startup includes a camera below the fallback. During the first 100 updates the top line moved up to 40 rows per update at 144² on belt. After safe admission the largest consecutive shift was one row. On the fixed ridge reversal the top line stayed still for belt although individual ray depths changed by as much as 21.27 m. A stable skyline alone would miss this change.
 
 ## Before candidate rankings
 
