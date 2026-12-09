@@ -13,3 +13,9 @@ Use the parent projection, rasterizer, sky rule and two-pixel erosion on both si
 ## Checkpoint
 
 Baseline controls completed. Run from this directory in the parent README environment. The external work directory is shared with the verified Stage 1 fixture. Existing baseline code and results are immutable. Generated overlays and new receipts use separate names.
+
+## Qualification lock
+
+The compact overlay at the frozen 16-step settings won both screens with matching camera, per-LOD geometry, preparation, blend and pack counts. Its short flight and turn maxima were 7.881 and 7.217 ms. Rebuild P99 was 0.766 and 0.910 ms. The EE executable selected before full testing has SHA-256 ebf8ba8e6577d47dc5ad376765b98fc795e14e38cac49895a3963ba0f90fd45d. check.cpp compared 6000 deterministic selections and 1479 further trims against the frozen selector, plus 5461 aggregate bounds.
+
+Use py -3.14 -B lab.py $work compact build screen for the short test and py -3.14 -B lab.py $work compact all for qualification or resume. The pressure control uses 64 banks with 384 logical slots. The held-out 31 m/s trajectory is reserved for validation.
