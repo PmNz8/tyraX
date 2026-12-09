@@ -1,6 +1,8 @@
 # Resident heightfield experiment
 
-The [Stage 3 report](stage3/REPORT.md) compares the selected renderer and VU0 changes with the [frozen Compact backup](stage2/RESUME.md). See [verify and play](stage3/README.md#verify-and-play) for the latest qualified image.
+The [Stage 4 decision](stage4/REPORT.md) selects the renderer with pointer command reuse and direct bounds refresh. See [verify and play](stage4/README.md#verify-and-play) for the latest qualified image and the [large-map handoff](stage4/NEXT_LARGE_MAPS.md) for the next investigation.
+
+The [Stage 3 report](stage3/REPORT.md) compares the earlier renderer and VU0 changes with the [frozen Compact backup](stage2/RESUME.md).
 
 The [Stage 2 optimization and playable image](stage2/README.md) use this experiment as a frozen control. The original Stage 1 results below remain unchanged.
 
