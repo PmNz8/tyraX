@@ -17,7 +17,8 @@ def budget(radius,tris,limit,p,slots):
     stitches=4*cap
     records=46*leaves+50*min(leaves,stitches)+12*stitches
     geom=align(32*records)*2+align(128*leaves)*2+align(384*cap)*2
-    parts=dict(renderer=1710558,geometry=max(1521840,geom),coarse=align(129*129*4),
+    # Stage 4 circuit-1, logical peak 473280, bank peak 1048480 including the pointer array.
+    parts=dict(renderer=1710638,geometry=max(1521760,geom),coarse=align(129*129*4),
         codeStack=65536,constants=4096,cut=align((roots+4*cap+16)*48),
         queues=align((cap*2+8)*64),staging=max(slots,1)*align(stride(p)+4094),
         retired=2*cap*384)

@@ -4,8 +4,45 @@ from observe import mesh
 from routes import bake
 from pages import sha
 
+def brute(obs):
+    """Cross-check the DDA against direct, unordered ray/triangle intersections."""
+    heights=np.random.default_rng(42193).uniform(-4,8,(17,17)).astype('<f4')
+    z,x=np.indices(heights.shape)
+    xyz=np.stack([x*2,heights,z*2],axis=2)
+    faces=[]
+    for z in range(16):
+        for x in range(16):
+            (a,b),(c,d)=xyz[z:z+2,x:x+2]
+            faces.extend(((a,b,c),(b,d,c)))
+    a,b,c=np.array(faces).transpose(1,0,2);e=b-a;f=c-a
+    hits=rays=0;worst=0.
+    for yaw in [.1,1.52,3.8,5.25]:
+        pose=(15.25,18.55,9.,yaw,.46,15.,0,0,32)
+        n=14
+        depth=obs.trace(heights,pose,n)[0][:,:,1]
+        start=np.array([pose[0],pose[2],pose[1]])
+        forward=np.array([math.cos(yaw),0,math.sin(yaw)])
+        right=np.array([-math.sin(yaw),0,math.cos(yaw)])
+        up=np.array([0,1,0])
+        center=forward*math.cos(pose[4])-up*math.sin(pose[4])
+        vertical=np.cross(right,center)
+        rel=start-a;q=np.cross(rel,e)
+        for j in range(n):
+            for i in range(n):
+                ray=center+math.tan(math.pi/6)*(((2*i+1)/n-1)*right+(1-(2*j+1)/n)*vertical)
+                ray/=np.linalg.norm(ray)
+                pv=np.cross(ray,f);inv=1/np.sum(e*pv,axis=1)
+                u=np.sum(rel*pv,axis=1)*inv;v=(q@ray)*inv;t=np.sum(f*q,axis=1)*inv
+                valid=(u>=0)&(v>=0)&(u+v<=1)&(t>=.1)&(t*math.hypot(ray[0],ray[2])<=15)
+                rays+=1
+                assert valid.any()==(depth[j,i]>=0)
+                if valid.any():
+                    hits+=1;worst=max(worst,abs(float(depth[j,i]-t[valid].min())))
+    assert 0<hits<rays and worst<.0001
+    return dict(rays=rays,hits=hits,maxDepthError=worst,triangles=len(faces))
+
 def checks(root,obs):
-    out={'H2':obs.check()}
+    out={'H2':obs.check(),'brute':brute(obs)}
     # A reset while the very same page remains requested must discard the first request.
     A=(0,12,17);B=(0,14,21);C=(0,15,20)
     m=Media(root,32,'slow',{'pages':2})

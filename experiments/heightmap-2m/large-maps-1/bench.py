@@ -11,7 +11,7 @@ TRI=CFG['triangles'];RAM=CFG['chargedBytes']
 def case(s='view',p=32,io='disc',r=4096,t=0,b=0,route='turn',w=32768):
     return dict(strategy=s,p=p,io=io,radius=r,tri=TRI[t],ram=RAM[b],route=route,world=w)
 def ident(c):
-    return '{route}-{strategy}{p}-{io}-w{world}-r{radius}-t{tri}-b{ram}'.format(**c)
+    return '{route}-{strategy}{p}-{io}-w{world}-r{radius}-t{tri}-b{ram}'.format(**c)+('-guard' if c.get('guard') else '')
 def group(name):
     if name=='screen':
         for s in CFG['screen']:
@@ -108,17 +108,12 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('work',type=Path);parser.add_argument('group');parser.add_argument('out',type=Path)
     parser.add_argument('--force',action='store_true');parser.add_argument('--match',default='')
-    parser.add_argument('--cpp',action='store_true')
     a=parser.parse_args();root=a.work;out=a.out
     if a.group=='verify':verify(root);print('Input digests OK');return
     obs=Observer(root)
     if a.group=='check':
         from checks import checks
         dump(out/'checks.json',checks(root,obs));return
-    cpp=None
-    if a.cpp:
-        from compare import Core
-        cpp=Core(root)
     cases=list({ident(c):c for c in group(a.group)}.values())
     dump(out/(a.group+'.json'),cases)
     for c in cases:
@@ -130,5 +125,5 @@ def main():
             continue
         poses=bake(obs.src,c['route'])
         dump(out/'cameras'/(c['route']+'.json.gz'),poses)
-        run(root,out,c,obs,poses,cpp)
+        run(root,out,c,obs,poses)
 if __name__=='__main__':main()

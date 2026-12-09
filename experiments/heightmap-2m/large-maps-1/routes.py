@@ -36,6 +36,13 @@ def track(name):
             yield from hold(60,x+2*q,z+2*q,12,225,19,'reverse')
             yield from fly(240,x+2*q,z+2*q,12,225,19,40,'back')
             yield from hold(91,x,z,12,45,19,'home')
+    elif name=='long':
+        x,z=3072,-3072
+        yield from hold(120,x,z,12,0,20,'warm')
+        yield from fly(2880,x,z,12,0,20,40,'depart')
+        yield from hold(60,x+2880*DT*40,z,12,180,20,'reverse')
+        yield from fly(2880,x+2880*DT*40,z,12,180,20,40,'return')
+        yield from hold(181,x,z,12,0,20,'home')
     elif name=='walk':
         x,z=-4500,5100
         yield from fly(300,x,z,1.8,90,8,1.6,'walk')

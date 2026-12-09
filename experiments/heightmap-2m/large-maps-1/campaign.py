@@ -28,4 +28,14 @@ def matrix(name):
             yield case(s,32,t=2,b=1,route='stress')
             yield case(s,64,t=2,b=2,route='pressure',r=512)
         return
+    if name=='distance':
+        for s in ('view','axis'):
+            for i in (0,2):yield case(s,64,t=i,b=i,route='long')
+        return
+    if name=='guard':
+        for s in ('view','axis'):
+            for i in (0,2):
+                for route in ('jitter','turn','ridge','lap'):
+                    yield dict(case(s,64,t=i,b=i,route=route),guard=True)
+        return
     raise ValueError(name)

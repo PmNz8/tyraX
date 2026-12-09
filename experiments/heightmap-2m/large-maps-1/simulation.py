@@ -36,6 +36,10 @@ class Simulation:
     def select(self,name,x,z,h,y,stats):
         r=self.radius;dom=self.domain
         i,j,n=dom
+        if self.cfg.get('guard') and name in self.last:
+            a,b=self.last[name][0][:2]
+            if a-.125<=x<a:x=a
+            if b-.125<=z<b:z=b
         key=(min(i+n-1,max(i,int(x))),min(j+n-1,max(j,int(z))),int(h),int((y+22.5)//45)%8)
         if name in self.last and self.last[name][0]==key:
             stats['reused']+=1
