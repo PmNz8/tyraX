@@ -13,3 +13,7 @@ Validate the two-bank lifetime with delayed completion and the emergency coarse 
 ## Causal screen
 
 [Screening code](screen.py) records the camera reference key and source ID with each of the [85 small runs](results/screen). Rows are frame, credit fraction, unavailable, too coarse, incomplete, credited near, all near and maximum seam error. +60 samples may already be in the next event. Qualify against the original windows. Model 1 changes pitch, 2 adds a 3/4 price on the finest split, 3 uses 1/2 there and 3/4 one level up, 4 extends the cross-axis allocation. The latter two can lose turn 270 despite improving long 3030. The guarded collision arm keeps pressure restoration intact but a slow teleport adds eight locked frames. Pure float fails the old 0.1 mm threshold. Q24 preserves it on all probes so far. The quadrant mask reduces refreshes slightly. Qualification must retest the aggregate, including the strictly held-out track.
+
+## Refinement
+
+[Combination pilots](refine.py) compare three marginal split priorities with more detail at steep pitch, bounded speculation, Q24 and dirty quadrants. They expose why testing a single camera angle is insufficient. At 500 m the more aggressive 162-split nadir allocation forces the emergency cover on 118 frames in the 420-frame prefix. The mechanism protects the stream cap but discards fine geometry. The next design caps steep views more tightly and holds the ordinary schedule across temporary page throttling.

@@ -47,7 +47,8 @@ class Run(Cut):
         if c['foot']:
             if vx or vz:keys.insert(1,native(max(0,x+.4*vx),max(0,z+.4*vz),64))
             elif c['foot'] is True or (i and 0<max(abs(x-self.lastX),abs(z-self.lastZ))<=.125) or (
-                    c['foot']=='guard' and self.mem['pages']>=12 and (not i or getattr(self,'guard',False))):
+                    (c['foot']=='guard' or (c['foot']=='bounded' and m.epoch==1 and label!='jump'))
+                    and self.mem['pages']>=12 and (not i or getattr(self,'guard',False))):
                 keys[1:1]=[native(max(0,x+a),max(0,z+b),64) for a in (-.125,.125) for b in (-.125,.125)]
             if not i:self.guard=self.mem['pages']>=12
             self.lastX,self.lastZ=x,z
