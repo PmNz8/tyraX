@@ -16,4 +16,12 @@ The runner uses the Stage 6 wrapping Count clock and cadence. T1 is the full 9,7
 
 The compact series stores 64-bit deadlines, actual pose time, slot masks and timing deltas. Event 62 maps each new generation to slot, node, start and mask. The decoder checks all transitions and the submitted cost using those exact leases. Full detail adds timed admissions, grid acquisition, build, publication, donor, cancellation and disc events. Probe builds also count all query attempts, preserving the first eight detailed outcomes per frame and representative evaluation IDs. A sample is not a census of later denials. Cache events and per-scope self ticks cover the measured route. Arrays report overflow. RAM samples run after the loop clock and remain visible in actual periods.
 
+## Renderer switches
+
+R1 reserves the exact BBox part count and constructs those same parts in place. It reserves two stream runs per package and copies aligned quadwords in groups of four, with a tail and an unaligned fallback. The output arena and all original immutable span checks remain. R2 retains Baked streams for 720 renderer frames with a 131,072-qword active limit, choosing the oldest untouched entry with the existing eviction limit. The original two graveyard queues and bank-reader test still own pending storage. R12 combines them. R123 adds a trial with at most one recently unseen published bag per update, selected behind the current heading within 256 m. The 0.6 ms check is before each indivisible part, and the complete elapsed time remains in loop work.
+
+```powershell
+& $python -B campaign.py $work B-freeze-probe-1-1 R1-freeze-probe-1-1 R2-freeze-probe-1-1 R12-freeze-probe-1-1
+```
+
 See [status](status.md) for checkpoints.
