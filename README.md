@@ -703,6 +703,7 @@ to take ownership** of a file, and the editor stops regenerating it.
 - The [terrain DVD planner experiment](experiments/terrain-dvd/stage4/README.md) includes the map, optical replay kit and measurements.
 - The [Stage 5 planner pilot](experiments/terrain-dvd-stage5/README.md) measures terrain delivery after flight resumes and captures the legacy reversal from disc boot.
 - The [Stage 6 timing and renderer pilot](experiments/terrain-dvd-stage6/README.md) compares terrain at common guest deadlines and measures cold and warm cache costs inside `endFrame`.
+- The [Stage 7 terrain experiment](experiments/terrain-dvd-stage7/README.md) tests renderer preparation, detail deadlines and memory across complete DVD routes.
 - `examples/` — the example projects listed above.
 - `vendor/openvcl`, `vendor/vclpp` — reviewed, licensed host-tool forks compiled
   by both native and from-source Docker builds. Other editor dependencies are
