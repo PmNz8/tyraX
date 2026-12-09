@@ -34,6 +34,10 @@ def reduce(w,tag):
             delta=np.array([v['work']-u['work'] for u,v in zip(a[1][1:],r[1:])])/MS
             dif.update(maxIncrease=float(delta.max()),where=int(1+delta.argmax()),slower50us=int((delta>.05).sum()),
                        faster50us=int((delta<-.05).sum()),faster=int((delta<0).sum()))
+            dif['exceptions']=[dict(Stage3=event(a[1],int(i)),Stage4=event(r,int(i)))
+                               for i in np.flatnonzero(delta>.05)+1]
+            dif['firstPlanElapsed']={k:x['planEnd']-x['firstEnd'] for k,x in
+                [('Stage3',old['boots'][case]['startup']),('Stage4',b['startup'])]}
             v=game['memory'][case]=paired(sum(sym.values()),data,zero)
             v['process']=process(load,data)
             # Charge both builds from the same pre-Stage-3 anchor. The baseline

@@ -53,11 +53,16 @@ def screen(w,options):
             x.append(item)
     for tag in ['ref1',*options]:
         path=w/'stage4/original/stage3'/WIN if tag=='ref1' else build_path(w,tag)
-        load=load_size(path/'build/H2.elf')
+        elf=path/'build/H2.elf'
+        if elf.exists():
+            load,digest=load_size(elf),sha(elf)
+        else:
+            receipt=read(path/'build/image.json')
+            load,digest=receipt['load'],receipt['elf']
         static=sum(stat(path/'build').values())
         # Use the same image anchor as Stage 3 even for the short baselines.
         image=max(0,load-compact['load']-(static-sum(compact['symbols'].values())))
-        entry=data['options'][tag]=dict(elf=sha(path/'build/H2.elf'),load=load,static=static,imageCharge=image,cases={},quality={})
+        entry=data['options'][tag]=dict(elf=digest,load=load,static=static,imageCharge=image,cases={},quality={})
         for case in SHORT:
             folder=runs(w,tag)
             d=decode(folder/case)
@@ -78,6 +83,26 @@ def screen(w,options):
             for case in ('central','legacy'):
                 q=entry['quality'][case]=pixels(source/case,runs(w,tag)/case)
                 print(tag,case,q['records'],len(q['changedRecords']),sum(q['pixels'].values()),q['output'])
+    if 'links_bounds_idle' in options:
+        for tag in ('ref1','links_bounds','links_bounds_idle'):
+            folder=runs(w,tag)
+            d,zero=[decode(folder/k) for k in ('lap','zero-lap')]
+            if tag=='ref1':original=d
+            assert np.array_equal(d[3],original[3])
+            rows=d[1]
+            e=data['options'][tag]
+            v=paired(e['static'],d,zero)
+            v.update(process=process(e['load'],d),empty=process(e['load'],zero))
+            entry=e['lap']=dict(memory=v,sections={},**compare(original[1],rows))
+            ref=data['options']['ref1']['lap']['memory']
+            v['common']=max(0,v['empty']['floor']-ref['empty']['floor'])
+            v['charged']=v['envelope']+e['imageCharge']+v['common']
+            v['limit']=ref['charged']*105//100
+            v['passed']=v['charged']<=v['limit']
+            for a,b in [(1,3660),(600,631),(631,840),(840,1320),(1320,3660)]:
+                delta=max(((rows[i]['work']-original[1][i]['work'])/MS,i) for i in range(a,b))
+                entry['sections'][f'{a}-{b}']=dict(peakDelta=delta,stats=metrics(rows[a:b]))
+            print(tag,'lap',v['charged'],v['limit'],entry['output'],entry['sections']['1-3660']['peakDelta'])
     save(w/'stage4/screen.json',data)
     return data
 if __name__=='__main__':screen(Path(sys.argv[1]).resolve(),sys.argv[2:])

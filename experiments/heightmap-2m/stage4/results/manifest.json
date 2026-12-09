@@ -1,0 +1,1322 @@
+{
+  "backup": "9589c38d45f99c633933e830b774d9a554da4180",
+  "pr": "https://github.com/PmNz8/tyraX/pull/7",
+  "fixture": "11db1fc65fd18f7ae529dd27fbc3a1230e95a95a",
+  "engineTree": "8a8232bd45399e578ab74e2fb4af8544a735a980",
+  "world": {
+    "metres": 1024,
+    "patchCells": 8,
+    "levels": 7,
+    "splitMetres": [
+      48,
+      80,
+      144,
+      288,
+      576,
+      1152
+    ],
+    "transition": [
+      0.65,
+      1
+    ],
+    "frames": 8,
+    "logical": 384,
+    "banks": 320
+  },
+  "height": "a9be79abf6fcb7caeb2aa654824abc349b80de1e55d2587ba7a6a6a2865a1975",
+  "profile": "91cfbbee234f44c817413e836e6641cdb8e3d9c6e998826a2721ecacf4831641",
+  "pcsx2": "2.8.2",
+  "pcsx2SHA": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+  "parent": "5607b6f5449634fc205ac3bb7bff429a6a56a2f8",
+  "parentFreeze": "25186bae0777dd6af4e7049fb2c7ca0814e038a6",
+  "parentElf": "f9ccd8150aac3deb42be894e9b94a969644aac19f4100e9af33bdd097e4db906",
+  "reference": {
+    "game.zip": "3a033e0af9841180f075d2abaefee086bab92ea6d20e9490a08c75587502cbd8",
+    "measurements.zip": "5ff29d4e76620859dae4b72e3deb8b00b9e351682adda756f695dbc9c5fdee20",
+    "visuals.zip": "3432de0009d11357e0272c878656a339fde428adfceaf7940f4a56be2d96a16c",
+    "primary.json": "c200eba43b8c7d7e0c328d333eadb2915ea9d512825ca1fe9d65c3c00e854aa6",
+    "visual.json": "093e3fa182a0631d75c740671b36780fa3dd5e8675a8b70ad10c259ba3793311",
+    "manifest.json": "053b79e5e05704489c33c4b9b3fc92ab35027e6a8a657383e5f82ef454df1f0e"
+  },
+  "freeze": "6c11fc80c3f810b11190abe79b0cf65a47b095ca",
+  "variant": "links_bounds",
+  "winner": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "pillow": "12.3.0",
+  "cases": {
+    "runs/s4-bounds/central": {
+      "build": "bounds",
+      "elf": "99dc3a1f7616725465f2830e4114f8d6a9003570740765486e9763c0d46566b6",
+      "iso": "5261f0d22ebaa4fe256c7679a09e05efde2cf4b5883331b9c4a5743532ab0eea",
+      "transfer": "73cace2c53e2ac217af44aa073d6e401cda08e73d6381206a6dc1cc04e282bc5"
+    },
+    "runs/s4-bounds/flight": {
+      "build": "bounds",
+      "elf": "99dc3a1f7616725465f2830e4114f8d6a9003570740765486e9763c0d46566b6",
+      "iso": "342f5e9144851d2fbe4a68be06cfb4d921a93494ad04ecdde886f40cb661e7f6",
+      "transfer": "8c5c61311dcb945171eb1f509a658696cd072d779ccab4eb74b708f8a12a8ab6"
+    },
+    "runs/s4-bounds/legacy": {
+      "build": "bounds",
+      "elf": "99dc3a1f7616725465f2830e4114f8d6a9003570740765486e9763c0d46566b6",
+      "iso": "0186a76b85916d5dc61a8ca97ce0fbbd77948d4a2e2e1c26a4662e458191ea7e",
+      "transfer": "7d9f8ab45706e56429efcfd8c0a8b0a3224fa75dec96e0a9e0192f25cf0eba2e"
+    },
+    "runs/s4-bounds/pivot": {
+      "build": "bounds",
+      "elf": "99dc3a1f7616725465f2830e4114f8d6a9003570740765486e9763c0d46566b6",
+      "iso": "1f51da493f5e9bd3f5504117f66ad4bb18c03e9ba364ce3ae0d372017bdd2f58",
+      "transfer": "a406e750d1fb4746ddc610200cd29011ac185abe31b6b280f6cebb3e9d568303"
+    },
+    "runs/s4-bounds/turn": {
+      "build": "bounds",
+      "elf": "99dc3a1f7616725465f2830e4114f8d6a9003570740765486e9763c0d46566b6",
+      "iso": "cf7844e487a9081ba955d6a55d964602d0e95472a58ebba6a629e0a1f444d5d4",
+      "transfer": "f6f73d33441311fdc7f692a8185053181d81853aa5534c767530f21c5599773a"
+    },
+    "runs/s4-bounds/zero-flight": {
+      "build": "bounds",
+      "elf": "99dc3a1f7616725465f2830e4114f8d6a9003570740765486e9763c0d46566b6",
+      "iso": "387f5a9fb89f977ba204ba3bb465e2bd3b879933c1417643301a627d937384a5",
+      "transfer": "dd4e2c41774f4f8fbb6d206ecb196d7df1fd949e53d608e8c97677691dd11b0f"
+    },
+    "runs/s4-bounds/zero-pivot": {
+      "build": "bounds",
+      "elf": "99dc3a1f7616725465f2830e4114f8d6a9003570740765486e9763c0d46566b6",
+      "iso": "9325e81e9f1689b5794edd728155ba3f6f8869cdc0d05e93469fe999068dbbf3",
+      "transfer": "7fb0bd6f159ac22330b885956d7020d85e4bab0a5084392d7e909bb1cefa345e"
+    },
+    "runs/s4-bounds/zero-turn": {
+      "build": "bounds",
+      "elf": "99dc3a1f7616725465f2830e4114f8d6a9003570740765486e9763c0d46566b6",
+      "iso": "acccf8e7629718da505f649543ef9a154e8fa2c7a161ad448db8f9c6bf2b99a9",
+      "transfer": "e109e82211979b58d53097a634756e75ba2423923e000885580940d6d95ad395"
+    },
+    "runs/s4-dwell/central": {
+      "build": "dwell",
+      "elf": "2b27154e336913052581575f777d64aa88c571488dbbd0ebf9b89544118d67ab",
+      "iso": "9e4a49e3e3ca0712ca9b9c7f2892acabe1f16bada2d1a79906c258ee313b0a66",
+      "transfer": "6632c5b9b33ab5fc6170af914800daae7d2865448f19d447a01c55e52ec2d9ad"
+    },
+    "runs/s4-dwell/flight": {
+      "build": "dwell",
+      "elf": "2b27154e336913052581575f777d64aa88c571488dbbd0ebf9b89544118d67ab",
+      "iso": "e15d8642a7dfa32f2d4362258589f6691f651d0b2dd05dc49618013ce3a935e2",
+      "transfer": "d0e03edd949ea833af5eae697918cdcb4fc8714f16ec9feb5a94f297e7a42f70"
+    },
+    "runs/s4-dwell/legacy": {
+      "build": "dwell",
+      "elf": "2b27154e336913052581575f777d64aa88c571488dbbd0ebf9b89544118d67ab",
+      "iso": "f7367dfbc4cc768a8a0aef278180546171f41783a22ac45db003bfc24b99a171",
+      "transfer": "73a4486ceba3efd75c9612ab265acc0c5667038975d7c0464d0c14c520951a3f"
+    },
+    "runs/s4-dwell/pivot": {
+      "build": "dwell",
+      "elf": "2b27154e336913052581575f777d64aa88c571488dbbd0ebf9b89544118d67ab",
+      "iso": "3781abb3c2830e6dd83ed4148d4e481d29ac631fc99f3ad7b1ce96cf11243e50",
+      "transfer": "08ea3adbb67f597b379a7dc93a226b297ec65a24ceb254392e49f1ec5f14562b"
+    },
+    "runs/s4-dwell/turn": {
+      "build": "dwell",
+      "elf": "2b27154e336913052581575f777d64aa88c571488dbbd0ebf9b89544118d67ab",
+      "iso": "e42abf44656bbbd624782a9db4e40df8d0341515d89f8e2473a8b88835849a13",
+      "transfer": "454b5cc4a25c76c0246170300478b85513b3e38fa326f89312a6b68a78688e0b"
+    },
+    "runs/s4-dwell/zero-flight": {
+      "build": "dwell",
+      "elf": "2b27154e336913052581575f777d64aa88c571488dbbd0ebf9b89544118d67ab",
+      "iso": "515bfb75d6ff1ef27b43f8d6dc65a0cdc9774bb21e256d9e1a1f01c270e1486b",
+      "transfer": "2a37d3f95761e173e360ecc1cba194e22379b0e9a2f8bffb980ab20f6434a439"
+    },
+    "runs/s4-dwell/zero-pivot": {
+      "build": "dwell",
+      "elf": "2b27154e336913052581575f777d64aa88c571488dbbd0ebf9b89544118d67ab",
+      "iso": "391db157d4dd0cdb65fd044e88519d0a7fe68c70aae42daef522b88eab8ccc11",
+      "transfer": "81ea3e8556ea967989f9a82966f2e4c327667c9d9001d5f8806d9720dbab6e10"
+    },
+    "runs/s4-dwell/zero-turn": {
+      "build": "dwell",
+      "elf": "2b27154e336913052581575f777d64aa88c571488dbbd0ebf9b89544118d67ab",
+      "iso": "2a47bab17384e719596226b3f1b228e65dd128e2d5a5e15b636a33ba5298c3e5",
+      "transfer": "633b65d52a889efa8696b1a139fcf3c80e1a5784d6344c036ade7895305ba1ba"
+    },
+    "runs/s4-idle/central": {
+      "build": "idle",
+      "elf": "3a6c6b90737199c525a3ccea57d8673e31950019a4877e7f262854435a7ada47",
+      "iso": "b36769404f3420660e11eea3dd84b1b2a4dd49ce7e326844298a882a428a07a3",
+      "transfer": "c988bbb9f06d7c64498d15d478c98f9e0e3e4d2240ddc615936ae17dd561925c"
+    },
+    "runs/s4-idle/flight": {
+      "build": "idle",
+      "elf": "3a6c6b90737199c525a3ccea57d8673e31950019a4877e7f262854435a7ada47",
+      "iso": "101474dae37eac5a91ad4f3ec615b199f5f442ef0226ddeec6086b7e53f3019c",
+      "transfer": "17a2e8b3ad6ff000babe6395afd15ab0b0f8c183cd056b86fde041b168ee800b"
+    },
+    "runs/s4-idle/legacy": {
+      "build": "idle",
+      "elf": "3a6c6b90737199c525a3ccea57d8673e31950019a4877e7f262854435a7ada47",
+      "iso": "477060c65704f5e56c05d6379b96f941e8d5c03ad9d4e12d89b4fca887ef711a",
+      "transfer": "cb812f640a35de1fea7a722bd5b8f6f515e762e5a3da9c615d29f88fec9ac7b3"
+    },
+    "runs/s4-idle/pivot": {
+      "build": "idle",
+      "elf": "3a6c6b90737199c525a3ccea57d8673e31950019a4877e7f262854435a7ada47",
+      "iso": "3ccc12c4029379d177130516800bfa17270932ec4214f39d29102b342dd7f37b",
+      "transfer": "35b369d7551e62442decc2f7345bc7363aad17f7e77e4f77a96d70ec45d034a8"
+    },
+    "runs/s4-idle/turn": {
+      "build": "idle",
+      "elf": "3a6c6b90737199c525a3ccea57d8673e31950019a4877e7f262854435a7ada47",
+      "iso": "5021ec79cc530f8ceba0265345815d8f2a458f6772fcb43a642b60e5127b47c1",
+      "transfer": "1f8fe8a6e920cdd7d105da34b4f5841b861bf5ff4d65a23a30873db3ca5ef1f2"
+    },
+    "runs/s4-idle/zero-flight": {
+      "build": "idle",
+      "elf": "3a6c6b90737199c525a3ccea57d8673e31950019a4877e7f262854435a7ada47",
+      "iso": "de64e65f7fe2aed3c4ad627f0ec6ae9210b8fa8caf91c068ac73c8e2412ef118",
+      "transfer": "767759a1f8e6a5282da112ea598c306c6bf92edeb7ac4c16f4c20a9abb87473e"
+    },
+    "runs/s4-idle/zero-pivot": {
+      "build": "idle",
+      "elf": "3a6c6b90737199c525a3ccea57d8673e31950019a4877e7f262854435a7ada47",
+      "iso": "72e0b47ac03d264cf33ca30c20081bc87ac77daf23b242ebbea31e9f69ef570d",
+      "transfer": "e45c1c9b7c5f8c40cc12bcc4c19ac349a468ce50e9af931d2a1d097e3eaaef18"
+    },
+    "runs/s4-idle/zero-turn": {
+      "build": "idle",
+      "elf": "3a6c6b90737199c525a3ccea57d8673e31950019a4877e7f262854435a7ada47",
+      "iso": "75163b77e29b9ebd1a32760d5b5129b6802f89d5be50bdf0c14732a06ec2c975",
+      "transfer": "8a2dece6469f467842f04125a0518e621ef41d47bd200136e37f8ff8fe824f0c"
+    },
+    "runs/s4-keep/central": {
+      "build": "keep",
+      "elf": "7f4b0fc297fb8c8659ac84382fbe83721d5514445149bf298ac63ed0b26f4bdd",
+      "iso": "e3bc28a846a0a3a2ec3062b07e65edb9230b37fb56f4823517f219b5e6fe788c",
+      "transfer": "bd038fec9f489fed899b476f1f7b693ac6dd35c7408bb7f0db92241421cf1acb"
+    },
+    "runs/s4-keep/flight": {
+      "build": "keep",
+      "elf": "7f4b0fc297fb8c8659ac84382fbe83721d5514445149bf298ac63ed0b26f4bdd",
+      "iso": "4c58126b789d7e6cb8e5a4e98a73d183de25ee6eb39a36dbf972609791bb4456",
+      "transfer": "b6c91793a8cc5802ba8096146418af33218f0a1cd8b60a3fea19509c98a3f7ad"
+    },
+    "runs/s4-keep/legacy": {
+      "build": "keep",
+      "elf": "7f4b0fc297fb8c8659ac84382fbe83721d5514445149bf298ac63ed0b26f4bdd",
+      "iso": "cf637be59ba6f5603ce4fb92325ff7380f76e7c0afc3bec83ef05d8e15f3a958",
+      "transfer": "cd138ab4d988f301e2c5a3c92e9b6431452e57100e7d0c07d52f76ade70fbd9c"
+    },
+    "runs/s4-keep/pivot": {
+      "build": "keep",
+      "elf": "7f4b0fc297fb8c8659ac84382fbe83721d5514445149bf298ac63ed0b26f4bdd",
+      "iso": "da5837a7f280d18aee13baf8d4a25fcf5ac1ceeee29ee431ad1cc6e4de05e1e8",
+      "transfer": "33a43bd235cd107db1b6e22a11cabd8d0eabdae74d02f7bfa48ce15e152a4fe3"
+    },
+    "runs/s4-keep/turn": {
+      "build": "keep",
+      "elf": "7f4b0fc297fb8c8659ac84382fbe83721d5514445149bf298ac63ed0b26f4bdd",
+      "iso": "36c37fc40379cc23197b647d682f241e918fd3aed34323b5c23f01a7c47cd889",
+      "transfer": "b73f7a0b989b62b65f2032aa043bb19ca908150c61426029a73955f571b2ef28"
+    },
+    "runs/s4-keep/zero-flight": {
+      "build": "keep",
+      "elf": "7f4b0fc297fb8c8659ac84382fbe83721d5514445149bf298ac63ed0b26f4bdd",
+      "iso": "02fab6f06ed4e3b4effe55b66661e855ee7a2b44ec4be735bbaa0c16519856bc",
+      "transfer": "eae486ce81d12ba22b72725c31c4e5333da959fc4e3ac51723ef6dbfcef5eb2f"
+    },
+    "runs/s4-keep/zero-pivot": {
+      "build": "keep",
+      "elf": "7f4b0fc297fb8c8659ac84382fbe83721d5514445149bf298ac63ed0b26f4bdd",
+      "iso": "20badfbe33c58ce0231c78f3d83d50aacb518f05738a3904abb023ce9eb8162b",
+      "transfer": "02a1379cd3113a5d72f0cb68a316152e08e481f54187283067d91656bb645e83"
+    },
+    "runs/s4-keep/zero-turn": {
+      "build": "keep",
+      "elf": "7f4b0fc297fb8c8659ac84382fbe83721d5514445149bf298ac63ed0b26f4bdd",
+      "iso": "7a931faa5c810d3ede8095ed198bc8144bb851128d5546784308d7739773d74e",
+      "transfer": "206b9e0d80abe9106eb735194891b3ff122566b59dcbcf36ff014c92fcd9aa02"
+    },
+    "runs/s4-links/central": {
+      "build": "links",
+      "elf": "24164f1b8add51add1dd0ad6c7e3d5ff4d8a91d233775793b50e400404228367",
+      "iso": "a7c610ff447fbe6cb6579d2e054c265921da783dbf3ced8e67c21b7e44489e62",
+      "transfer": "4d25d0625708336910c0b226ceb0a04db85888fd0e806e77f03184d94ee8b0c3"
+    },
+    "runs/s4-links/flight": {
+      "build": "links",
+      "elf": "24164f1b8add51add1dd0ad6c7e3d5ff4d8a91d233775793b50e400404228367",
+      "iso": "aa60b0dc279c5c9a8ea410176e118d53ac3eddabed24d309820cdae0c386aaa1",
+      "transfer": "b38cd9f08ac6b2537751f8df9d6a4b8b651842135e9925d3a85408034c1794db"
+    },
+    "runs/s4-links/legacy": {
+      "build": "links",
+      "elf": "24164f1b8add51add1dd0ad6c7e3d5ff4d8a91d233775793b50e400404228367",
+      "iso": "5d80c31a3689fe6044b64df24e406136a1197ef995e83787d6643a71f1b31191",
+      "transfer": "72430e6d41cfedadb656c87700bc1bb2180d35b95600f973a3c516ed520b8968"
+    },
+    "runs/s4-links/pivot": {
+      "build": "links",
+      "elf": "24164f1b8add51add1dd0ad6c7e3d5ff4d8a91d233775793b50e400404228367",
+      "iso": "d972ad8a0e945d1ebd676b60a4ee14fbdb52fc43855d29ffaeac04f136ba60bc",
+      "transfer": "0a827acb243323d86c813a90b12fa33b58eb366ebc550a7b18ae8ba59c1c4554"
+    },
+    "runs/s4-links/turn": {
+      "build": "links",
+      "elf": "24164f1b8add51add1dd0ad6c7e3d5ff4d8a91d233775793b50e400404228367",
+      "iso": "a06a4eee90cc6b50e5fdbc9f01bcdf0a63e991583b732decf326d69ee0fa1c75",
+      "transfer": "45e0f0659582435b2348bccff227b0ba97957d86e5a03f22fe0d381b61032267"
+    },
+    "runs/s4-links/zero-flight": {
+      "build": "links",
+      "elf": "24164f1b8add51add1dd0ad6c7e3d5ff4d8a91d233775793b50e400404228367",
+      "iso": "07ce3ab522db12bb38d85be75f150b798218b8ab50251fe2207f79bc9bbe9aa0",
+      "transfer": "c7df5b77034db16633b996b7f7c052643cdb73b715b2f1f195ab55d9d36baa06"
+    },
+    "runs/s4-links/zero-pivot": {
+      "build": "links",
+      "elf": "24164f1b8add51add1dd0ad6c7e3d5ff4d8a91d233775793b50e400404228367",
+      "iso": "39d6e5e79104cdb42288da7b2e7872bbd1463539f2f322f7c354f827762d05fa",
+      "transfer": "f59065436ae924ef3d1979bdb37d47d8f2e46504d82077ada46aa1df51b3227c"
+    },
+    "runs/s4-links/zero-turn": {
+      "build": "links",
+      "elf": "24164f1b8add51add1dd0ad6c7e3d5ff4d8a91d233775793b50e400404228367",
+      "iso": "114714f41b5c1533b1c9ef13fd2c22d7e42c514ebbd68e7416acba3b09e00132",
+      "transfer": "f90f4a539c97c6cbbbcd3fdb5bc497330fb11dc138eaa769f572c19f5d74c8bf"
+    },
+    "runs/s4-links_bounds/bad": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "172bc1b93df8170b8ebc9e37f49d6a81926be856a4e87e9e6f9a3fa8e8e1bb1b",
+      "transfer": null
+    },
+    "runs/s4-links_bounds/central": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "ea600befb9c077d2cfe4c17700398f6a9161696a8daec33e8c1c10942774f456",
+      "transfer": "d7cac38ef619358f4cdcb5b8a7d0f1663d0490b92bf7a8a13edf7e51a2678776"
+    },
+    "runs/s4-links_bounds/circuit-1": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "9ffc282232df580650dda63fc3d969c3898c6b794f53cd56b4cec5889f407620",
+      "transfer": "86de823e379a5ba8ba45b42bbfb59fd36fe10def43c9a49670466c417cb7200f"
+    },
+    "runs/s4-links_bounds/circuit-2": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "9ffc282232df580650dda63fc3d969c3898c6b794f53cd56b4cec5889f407620",
+      "transfer": "9691046c710f2d45fccf637c58e93b66eacd7ab844890a8a3cd3079359eb0f8e"
+    },
+    "runs/s4-links_bounds/cross": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "55385fe6eec00decf6bd5fe879395553a0e24b2b3b417fcc6cdd3962b237e5ad",
+      "transfer": "e49877ee583cf2718ca4f389acaf8aca92b30bd1b0a19eb2fdedb8d6f8152f38"
+    },
+    "runs/s4-links_bounds/flight": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "b5b91a8f58fe3ad9ddf37fc253082221329c274014bf265ec96e84310c8a372b",
+      "transfer": "37708f056212d5de722a27c21988089f669a48f2f61bea798eb1c083692c6bb8"
+    },
+    "runs/s4-links_bounds/lap": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "6c1b7451a9fb2398dee8210d8fbc9d2ea764b2e79e577700595764e043bb4fe0",
+      "transfer": "de1374b39128f288d211949e2afe438283ae2b2e43f55b1d22e6d942efdf9afa"
+    },
+    "runs/s4-links_bounds/legacy": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "c5481f5e17afe6f09852475a8db53c66c4a781b32f754ba076f042afa1bc19d5",
+      "transfer": "1ac39ca97f077ef038d1e27944fa02b34037bacf73014685d65aba4e45d21653"
+    },
+    "runs/s4-links_bounds/m0-flight": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "716028e55e6ffda66428cf560a53ac33d2a1b3c6b0204e4c1c836c3dc655dbf4",
+      "transfer": "1384427a7db9c941fca0b75ccac55af927123b7ceb22b5e4cd7bdc4cbbb34551"
+    },
+    "runs/s4-links_bounds/m0-trace-flight": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "18b8ee36e49b824fe52a9018e86eb032419109ef7de7070b979d5e2880e491d8",
+      "transfer": "3cd781d6f883c161a0becb6143b3a21f06a689b2abcdcf01cad3f7da494b0e92"
+    },
+    "runs/s4-links_bounds/m0-trace-turn": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "a1d0d7bf97003fe39b72ca4bf1d189fb1c120d0e326e6065e312f0e9f8076a50",
+      "transfer": "755f62a2ceb39049b972361247681a92be5aa118551b83f06b865f7aafa898c0"
+    },
+    "runs/s4-links_bounds/m0-turn": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "57d3e861c341a2cc483f5093547a23a5b92d6a3158e539819e55dac25dd2c0d0",
+      "transfer": "59c64b2785e7460a88c724c615af78240e1f02368091a4e24144f005f40be29e"
+    },
+    "runs/s4-links_bounds/pivot": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "65a3e90de65971e9e91609a4eff8ddd8cf855a1dc1439a78692c187426ee8b96",
+      "transfer": "c045c7e7667b09266b40c87ef8f57240ac429b77437b6378921e4a7068f4db95"
+    },
+    "runs/s4-links_bounds/play": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "88ec714efdb7f926b2dc6f6ef492ce236c62002228ff27ac2ff6b0961493abad",
+      "transfer": null
+    },
+    "runs/s4-links_bounds/pressure-turn": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "c45184958044b35a1e17c1e1f2227bbf6c647fab0dfee5f9aa0b2780403b8be7",
+      "transfer": "7fdc98f37fed52de2ae9d3e44f751b940e07a7b63a0483027a1ab9d143d37653"
+    },
+    "runs/s4-links_bounds/T1-1": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "749792a09b5527ffbb31a5ce43fed36b4dfca08fbbede93666d0a02f00a0127a",
+      "transfer": "ca4523be76a0e622d3eaf746f233256fbbbba0289a00e0f385bee235c3b5db1f"
+    },
+    "runs/s4-links_bounds/T1-2": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "749792a09b5527ffbb31a5ce43fed36b4dfca08fbbede93666d0a02f00a0127a",
+      "transfer": "ea70edfda9e2d88b972cd05c4c15b51ca2f032667a6c1f97a789fa9d57734233"
+    },
+    "runs/s4-links_bounds/T1-3": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "749792a09b5527ffbb31a5ce43fed36b4dfca08fbbede93666d0a02f00a0127a",
+      "transfer": "68929a0b88302834ee1edabc55683a90207bdb56cf18484b24ccac887811a4a3"
+    },
+    "runs/s4-links_bounds/T2-1": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "a46c73e096c09ae2bbb434ffbd3ff512e0ed73d7b5dcab344c811c76198b9357",
+      "transfer": "5f41b59d13a53178d539c96f31a22a941695e1a9741e19069cab96ee42206481"
+    },
+    "runs/s4-links_bounds/T2-2": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "a46c73e096c09ae2bbb434ffbd3ff512e0ed73d7b5dcab344c811c76198b9357",
+      "transfer": "c76f0f08461169c507955cb5107fa76d397ef116177ddda8eb75b0f2b210ce2e"
+    },
+    "runs/s4-links_bounds/T2-3": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "a46c73e096c09ae2bbb434ffbd3ff512e0ed73d7b5dcab344c811c76198b9357",
+      "transfer": "70024f58701689633709d077b155d0df870ab2fb6df4bd9587233194b0305257"
+    },
+    "runs/s4-links_bounds/T320-1": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "c8ea1283bd96a83b1fdb7da73c17550a6befb898bb509140c434bef10c36fa27",
+      "transfer": "6988ad22755ec9256a5d8f0be52bb09333d68e2949e0e97b55d6e8eae171c704"
+    },
+    "runs/s4-links_bounds/T320-2": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "c8ea1283bd96a83b1fdb7da73c17550a6befb898bb509140c434bef10c36fa27",
+      "transfer": "6988ad22755ec9256a5d8f0be52bb09333d68e2949e0e97b55d6e8eae171c704"
+    },
+    "runs/s4-links_bounds/T340-1": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "8ecf55e86acc33a0ece3d00fc4e0ab3e23a2f9ff2a60c099811c67f057b88fdf",
+      "transfer": "b410fdc9b1704c89b7e18387fe20cc09c036264e73e6b6a50fba9e35c1dff921"
+    },
+    "runs/s4-links_bounds/T340-2": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "8ecf55e86acc33a0ece3d00fc4e0ab3e23a2f9ff2a60c099811c67f057b88fdf",
+      "transfer": "aad0863b1c1ca1d031539564e0c77ca1234f98a310d5c5ea06f4d3dc7cacd31e"
+    },
+    "runs/s4-links_bounds/trace-flight": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "9935ca0e50d6262a5df714f6bb7c9ddd5df423e144dbd235fe4cb23a7b96befe",
+      "transfer": "4797a0f7224c24e012f4285ed2d21f66a581fef499d7947229510573ac4f6476"
+    },
+    "runs/s4-links_bounds/trace-lap": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "a7f47664856c74a50c190c5dfbe5561dffc59eb6d6277ab7ca19f318f876c7a7",
+      "transfer": "5b0dd291fc30ec38254795fc515616cd9638e114e3629435b76007943b4ffcaf"
+    },
+    "runs/s4-links_bounds/trace-turn": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "5eda021066ef9e1b31dbe68f0a79e40d8a6632bba74e2bae92fcaf6d75183c97",
+      "transfer": "8e8efe2bba16ded2766ffe64436fd792f35e7e56e18a103f3d56a95b9ad6c94b"
+    },
+    "runs/s4-links_bounds/turn": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "d4b64c045ee7a320d085791b361d5bb8e513ce4e940a61b7b611009f2af6e720",
+      "transfer": "6d9cf5c1bb20f46d268b629032d9070acd343129f37e0ae625b849c468465453"
+    },
+    "runs/s4-links_bounds/zero-circuit": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "700744e56a6baffbe488f773fb6182b2c35b2cc92d7cb83c2be7a9633d76e670",
+      "transfer": "f9858e7cec26e994ca42ee6e31800a05d905a7a6ea6fb0de5a0494d758fe57a9"
+    },
+    "runs/s4-links_bounds/zero-flight": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "e9ba1388855a4ab92c95b4c3d332e7c34ce3003ed3def800a60ca33659a13003",
+      "transfer": "b8560b8e4ec7a9ade6ea96340500702ede2be7c8fb72f66348c8eba546a6800e"
+    },
+    "runs/s4-links_bounds/zero-lap": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "b3cba1a05b7918c5c9586d40f1c2220e9df45f3644e5a78d1e7f94dcdb35153f",
+      "transfer": "8ab33d09e61cc2d55059d336f6ca9c4cfc0ed43073e6c30fdea692f63f2b5c72"
+    },
+    "runs/s4-links_bounds/zero-pivot": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "3f4faa2b64d1cc3c9ea81ca503f580caaedec8bc1652627caf0eb0a9ba4f5b0c",
+      "transfer": "ad46fde0fc0afd4d740ff0116669c0e72ee0c64783e6810b1887c2335ebd5b32"
+    },
+    "runs/s4-links_bounds/zero-T1": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "49f71f994daf76e166238679a74adf0875444a1525be6debbf753c2fe3eae8b0",
+      "transfer": "6aecc89db63ceaece1b07a91424b1613456b3092c6ffbcebc6dfbecfd006a74e"
+    },
+    "runs/s4-links_bounds/zero-T2": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "303d29ddb3ace51a9cfe3a45c6cc02f8261cd4c57c01a61e74a77bafac313737",
+      "transfer": "e21bf8b40d6add1c00350827647ca354dea6dd1742746bc27847d010e1935786"
+    },
+    "runs/s4-links_bounds/zero-T320": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "1b40d6384cd612c3a0260dcaec471ed3f7d47dcce617ffebbb96f1ea2db47272",
+      "transfer": "dceb2ef693e5f0ac49cedbdc0748e662a339d45ff0cfa59a0268fb79f5be2623"
+    },
+    "runs/s4-links_bounds/zero-T340": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "0884fe35a31e53c1f3a74c8bc0383e23baa56865801389af8961539a69c35719",
+      "transfer": "666181d0c5cde05b7ad7239774beb11b2295959b1810f044998f54bbd3ea8f5a"
+    },
+    "runs/s4-links_bounds/zero-turn": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "bf03de7e941a270b07a1845aea4597d4e0c55c8f10cf44cf41ea47c8814f2925",
+      "transfer": "aba0b23bc11da189d9e52a543d328c91babab1a7ae93e844d80e6d97fb4be2ab"
+    },
+    "runs/s4-links_bounds-audit/flight": {
+      "build": "links_bounds-audit",
+      "elf": "04dcf616d6169920d985b7eb99cdad122e0908559625ee20a874fe4a74f45eb4",
+      "iso": "a9d17386838d95b6e117989936fb53887078e0c4ec84a18b39e442afa2874bda",
+      "transfer": "0c1dea4fe32afee0a1b1c8719fccfe3f1088510ebd15a753dfe50f44ffefb08d"
+    },
+    "runs/s4-links_bounds-audit/pivot": {
+      "build": "links_bounds-audit",
+      "elf": "04dcf616d6169920d985b7eb99cdad122e0908559625ee20a874fe4a74f45eb4",
+      "iso": "8cb28657c86975101fe9617cd5d8bdbb7f6a0f8c4508df56460247edd7e9cc5b",
+      "transfer": "04151139c802afe01ceaba47aa770da432b687d1a91f8463e3e2655498015368"
+    },
+    "runs/s4-links_bounds-audit/turn": {
+      "build": "links_bounds-audit",
+      "elf": "04dcf616d6169920d985b7eb99cdad122e0908559625ee20a874fe4a74f45eb4",
+      "iso": "c2f9297f16b9c62905a391a7f97cba2226b02e61bb26bbe6874245ceade977bb",
+      "transfer": "25fbcac98d042acfc998696a4dcd29a02882bf78500255329203aa37035f2d9b"
+    },
+    "runs/s4-links_bounds-fast/T2-1": {
+      "build": "links_bounds-fast",
+      "elf": "88630eb54cf93136efc038e8109d6d378737fc6855ac97caa289c1afc7eaa839",
+      "iso": "d0bfc106abd809c7521720b6bf9f9355276eb8a55ef155c5ade7ce65f1fda0a9",
+      "transfer": "51e8c814e18dd37047e75112a1a7b61ad82bb5028e00202d7c90ee411e2d9ef8"
+    },
+    "runs/s4-links_bounds-fast/T340-1": {
+      "build": "links_bounds-fast",
+      "elf": "88630eb54cf93136efc038e8109d6d378737fc6855ac97caa289c1afc7eaa839",
+      "iso": "49951dee9e32bd5640b22854a810637d3960d6c65fcce4cf453712becd490d9c",
+      "transfer": "a72078518d5550c52c787fcb29eb406199d2286e95576113a226e174af845a58"
+    },
+    "runs/s4-links_bounds-film/cross": {
+      "build": "links_bounds-film",
+      "elf": "4a7830006a2545f4f335a73298f74aec5604205a1acff2e7587465192ed7f2a5",
+      "iso": "aba07aa6ba5f09a4362b2639bc5cc6d00594ee94a80b413dd6e0ac6b0373e5d6",
+      "transfer": "a985b924149b915c51852a956dec2a41d0db3cc0a47784630e675fac3d234044"
+    },
+    "runs/s4-links_bounds-film/flight": {
+      "build": "links_bounds-film",
+      "elf": "4a7830006a2545f4f335a73298f74aec5604205a1acff2e7587465192ed7f2a5",
+      "iso": "776808ca32e24f39f4fd4badcb6978c7f7716f73a0417e9d8c259af6c37c44d3",
+      "transfer": "5dc0424a774d17b73a0024452356585b05669341c7cf0580ee24771d11f60c85"
+    },
+    "runs/s4-links_bounds-film/lap": {
+      "build": "links_bounds-film",
+      "elf": "4a7830006a2545f4f335a73298f74aec5604205a1acff2e7587465192ed7f2a5",
+      "iso": "a93b61cf6d02187a9375ed8b03d8d55c6fc351fa18127e7862b26da94cebe3b3",
+      "transfer": "a1ec7a714fd869fb0c71fa5b1bbbdd42094e6784e0d97be21f214ad8f147ea51"
+    },
+    "runs/s4-links_bounds-film/pressure-turn": {
+      "build": "links_bounds-film",
+      "elf": "4a7830006a2545f4f335a73298f74aec5604205a1acff2e7587465192ed7f2a5",
+      "iso": "82959f181fdebdd71b584b5e0e13801a8e6a173f1b7e67e8dba53b5ed2b36b01",
+      "transfer": "1549ff8ae44e69a5d5f0bcfed915ec5a07a0dbd77fd248b706b0be571c830408"
+    },
+    "runs/s4-links_bounds-film/recovery-cross": {
+      "build": "links_bounds-film",
+      "elf": "4a7830006a2545f4f335a73298f74aec5604205a1acff2e7587465192ed7f2a5",
+      "iso": "393fdc6367ebc020cad6b8ce65b66dc15359809be09102c9175fb3fc80e891b3",
+      "transfer": "3831588008a95b8f8fc3a39bb6333d62752d3d69166ee7839543e841b9d8b5bc"
+    },
+    "runs/s4-links_bounds-film/turn": {
+      "build": "links_bounds-film",
+      "elf": "4a7830006a2545f4f335a73298f74aec5604205a1acff2e7587465192ed7f2a5",
+      "iso": "37b5fbdcfa1772bea9239aa58dd4b45966309475c6d6417176000eb658cddabc",
+      "transfer": "2fe18b6946b96fb9a725851ef3e84a107d744685fb493de263730fc6e3e5c254"
+    },
+    "runs/s4-links_bounds-live/central": {
+      "build": "links_bounds-live",
+      "elf": "cb82ef1e53455d37b29e100d20fddedc41ceb6db29a8f5c11296b3a86f0f5e81",
+      "iso": "8adfd49f95911bf295663c1e1528691db78f6303455f43451a520e5907643a93",
+      "transfer": "bc5c15bbd460dd249cb87a9f3a79eb060867a1896d32bdf8161a9f83f432f54f"
+    },
+    "runs/s4-links_bounds-object/central": {
+      "build": "links_bounds-object",
+      "elf": "78647ee25a61b2ba9e7531f17a0858e7d469d2cf59e70da40a793c6f0f1928bc",
+      "iso": "2da1805545d05f930721c4f26dcc93f0985c0d4ffa5db8d970275404f89eec86",
+      "transfer": "1733022756235e3f4c5f4f665caf5da87d52a2bc3b4b11510470dd0e8a88f357"
+    },
+    "runs/s4-links_bounds-probe/flight": {
+      "build": "links_bounds-probe",
+      "elf": "5674fa1c065f32dbebc9baff55b94504181ca8b996a070e6162d985734a71edc",
+      "iso": "f7d6e12b5e119bd9c06dda0096c802640b356c6feccfd01d3a0c8a544fb0dd3e",
+      "transfer": "51567094700c2e74aa44ceb9389e095b88ef4cae40659dcddf3f5e77aa186e38"
+    },
+    "runs/s4-links_bounds-probe/pivot": {
+      "build": "links_bounds-probe",
+      "elf": "5674fa1c065f32dbebc9baff55b94504181ca8b996a070e6162d985734a71edc",
+      "iso": "bef1e2fce1ff18614ced09011c044047b73dce434d5c83993a7c4934e89a56e6",
+      "transfer": "403d3785e88587081dc6d4c49a8eff0ed79645559200cd5d66802863f78a19d7"
+    },
+    "runs/s4-links_bounds-probe/turn": {
+      "build": "links_bounds-probe",
+      "elf": "5674fa1c065f32dbebc9baff55b94504181ca8b996a070e6162d985734a71edc",
+      "iso": "1c556d4e99bb7cd78e9433d00552c3980c99a026a0a037dc39465f47c4ec37e5",
+      "transfer": "7fda08f6a18193a2bb41e05a3f2db0b145149663b7f76a4fbfb8abef2a74e50c"
+    },
+    "runs/s4-links_bounds-repeat/flight": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "b5b91a8f58fe3ad9ddf37fc253082221329c274014bf265ec96e84310c8a372b",
+      "transfer": "641b351a74f0f7f5811e7671358dab3ceaf610a16ee613e6ccbe6b9ec47983bf"
+    },
+    "runs/s4-links_bounds-repeat/pivot": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "65a3e90de65971e9e91609a4eff8ddd8cf855a1dc1439a78692c187426ee8b96",
+      "transfer": "ae592b9d64dcf59aa6f719779c6609dd7804bd192e49855f94c198ceede9e124"
+    },
+    "runs/s4-links_bounds-repeat/turn": {
+      "build": "links_bounds",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "iso": "d4b64c045ee7a320d085791b361d5bb8e513ce4e940a61b7b611009f2af6e720",
+      "transfer": "f2e3b0ad2408ff342c0349c864ed649a73fb2d758350cd2a70c3864736c544aa"
+    },
+    "runs/s4-links_bounds-reveal/pivot": {
+      "build": "links_bounds-reveal",
+      "elf": "5dfb0ee48f94e91a1faf10f050862e4a7fa3dc5b4c68cf6f90ad623eac0a8efb",
+      "iso": "f3716308bc065825dfaf224e4e421cacdccab02244a916010749c69c3e42c38c",
+      "transfer": "1b1b0bf522db52605f64c55ecd5185d070f2f731617e9f7de1403713ea67574c"
+    },
+    "runs/s4-links_bounds-reveal/release-pivot": {
+      "build": "links_bounds-reveal",
+      "elf": "5dfb0ee48f94e91a1faf10f050862e4a7fa3dc5b4c68cf6f90ad623eac0a8efb",
+      "iso": "ebc4aa7f23950406fa7bb9e75a54c7fe1f0676649eb55b1a18bddc7892605a0a",
+      "transfer": "20cf318379f31b054f16abeb1bcc5150003239bd02900d9f30c36c724c03aa88"
+    },
+    "runs/s4-links_bounds_idle/central": {
+      "build": "links_bounds_idle",
+      "elf": "4957e53ba9b6b246c6bda5010add63b23076404fc34f371634e3d70da1d86e59",
+      "iso": "7f089dab985e954be87e87e763e4bf612c270739aa3237189755443ff2dccabf",
+      "transfer": "d24d06c8d58eadf8dfe2f77a8a8dcec2872af30b0515cece44c6d9f886f5780b"
+    },
+    "runs/s4-links_bounds_idle/flight": {
+      "build": "links_bounds_idle",
+      "elf": "4957e53ba9b6b246c6bda5010add63b23076404fc34f371634e3d70da1d86e59",
+      "iso": "a4a728f0f8ae45832097836a006a67ea771420ab0181294b4b3620491b45402f",
+      "transfer": "bad9713c9e839df4327713a4050ccb2df19da18365cc6444a74d6d6abfca5a17"
+    },
+    "runs/s4-links_bounds_idle/lap": {
+      "build": "links_bounds_idle",
+      "elf": "4957e53ba9b6b246c6bda5010add63b23076404fc34f371634e3d70da1d86e59",
+      "iso": "5723a1034f3270c8636f3a7c14b6d6eed4dcb0e4dda40ec6ea69de6a55eacbec",
+      "transfer": "c923cf175bf24ce403deefe819157f788e5385553454093500642d80fadfcd13"
+    },
+    "runs/s4-links_bounds_idle/legacy": {
+      "build": "links_bounds_idle",
+      "elf": "4957e53ba9b6b246c6bda5010add63b23076404fc34f371634e3d70da1d86e59",
+      "iso": "d8860245cafac87ad29005346fdaa482bf7df4db6a95243f8936a3ef120806b3",
+      "transfer": "d8236b2af35e9d85ac2ec97f19a9f66c3c44facff5a494f6eae02e2a5852646c"
+    },
+    "runs/s4-links_bounds_idle/pivot": {
+      "build": "links_bounds_idle",
+      "elf": "4957e53ba9b6b246c6bda5010add63b23076404fc34f371634e3d70da1d86e59",
+      "iso": "e8d578d9d0997da388cbeba5d93ee7c7c471973f3a7d24338169e724ed4f79b7",
+      "transfer": "d9b7e2a83d22e62c53f6afca37dcf2e14492d65932edb5952df38806cc5283fd"
+    },
+    "runs/s4-links_bounds_idle/turn": {
+      "build": "links_bounds_idle",
+      "elf": "4957e53ba9b6b246c6bda5010add63b23076404fc34f371634e3d70da1d86e59",
+      "iso": "046d23d1d64b0b6f99f34773725862e5c706a2d6725e181ae4a2b655848d00fb",
+      "transfer": "d735ad7eab45ac82bb680e9c3899da8018faf2510d15383edddece4b601fb856"
+    },
+    "runs/s4-links_bounds_idle/zero-flight": {
+      "build": "links_bounds_idle",
+      "elf": "4957e53ba9b6b246c6bda5010add63b23076404fc34f371634e3d70da1d86e59",
+      "iso": "9451a77741deceb7d457f9e4af1a2d342d1bdcfc36fed63870ffb378b01e54b4",
+      "transfer": "bb467b3e4b8a9c09bc794a11ac2fe4f17eede12819ad69bc8ee24837d7c85753"
+    },
+    "runs/s4-links_bounds_idle/zero-lap": {
+      "build": "links_bounds_idle",
+      "elf": "4957e53ba9b6b246c6bda5010add63b23076404fc34f371634e3d70da1d86e59",
+      "iso": "d90e3c5aa7f4884b0acabc95c48208465f7838a18461b28b79964c0433703fca",
+      "transfer": "1575385353c127867ec66d2db2bf69c101871bf7900f61d5367b11c26f19517c"
+    },
+    "runs/s4-links_bounds_idle/zero-pivot": {
+      "build": "links_bounds_idle",
+      "elf": "4957e53ba9b6b246c6bda5010add63b23076404fc34f371634e3d70da1d86e59",
+      "iso": "21a90d1f14cae38e27a679cecb4bfa2fd7d90a6f3a09870f576641fd1f456482",
+      "transfer": "78ec9688108146082b124e40ea9868872d230ddab1619fe823f807f7ba3860b5"
+    },
+    "runs/s4-links_bounds_idle/zero-turn": {
+      "build": "links_bounds_idle",
+      "elf": "4957e53ba9b6b246c6bda5010add63b23076404fc34f371634e3d70da1d86e59",
+      "iso": "7963a81cfea27291dff606c189a803cabf5de82ac967e673243083cc03f5a08d",
+      "transfer": "34a4ebf9a8005e64eeb7c396c7615805886f04876fad9fb67b7edf6cfc3f5b3f"
+    },
+    "runs/s4-ref1/flight": {
+      "build": "stage3",
+      "elf": "f9ccd8150aac3deb42be894e9b94a969644aac19f4100e9af33bdd097e4db906",
+      "iso": "300f93377d9736ff3c8a8b4f1da4a7c78eb36c8c111cdaf00bc5dccd05b578eb",
+      "transfer": "223fcd8bf888270c40f6056b562fc38c2c5583ed26b6f3318700fe4882168187"
+    },
+    "runs/s4-ref1/lap": {
+      "build": "stage3",
+      "elf": "f9ccd8150aac3deb42be894e9b94a969644aac19f4100e9af33bdd097e4db906",
+      "iso": "2e3a250ebc17c21045b61b6c46fb694af61d414b3504935b900d854228924394",
+      "transfer": "23e4ef6799f9ef077f1c5c93994309f6a49c9b038c93c67a503f7ae56516ecb4"
+    },
+    "runs/s4-ref1/pivot": {
+      "build": "stage3",
+      "elf": "f9ccd8150aac3deb42be894e9b94a969644aac19f4100e9af33bdd097e4db906",
+      "iso": "b7eae8de66ca1b28ef70fb48add10f03d4b8215817a5b5f18699281654b9ec15",
+      "transfer": "1616a50f6dde906ad7242ad298cf437b49268cb031cf78d557c1e15e604432db"
+    },
+    "runs/s4-ref1/turn": {
+      "build": "stage3",
+      "elf": "f9ccd8150aac3deb42be894e9b94a969644aac19f4100e9af33bdd097e4db906",
+      "iso": "41104ff44a0e92a0773eddbe0d275f550fec88cd3791dc7c2b02b1ac2e36bfa1",
+      "transfer": "5caaf736681ac0c496d8a937d8f56b2639394052bf00fb2b00072884456c27cc"
+    },
+    "runs/s4-ref1/zero-flight": {
+      "build": "stage3",
+      "elf": "f9ccd8150aac3deb42be894e9b94a969644aac19f4100e9af33bdd097e4db906",
+      "iso": "4315cbe81f917e50910905de95d8b3bfcc4ed0fb5d6ab4aab29c40586677b745",
+      "transfer": "2960e61838c37d20c0987872601e4e5b990bf6406091c1271fb4ee23e3cc612c"
+    },
+    "runs/s4-ref1/zero-lap": {
+      "build": "stage3",
+      "elf": "f9ccd8150aac3deb42be894e9b94a969644aac19f4100e9af33bdd097e4db906",
+      "iso": "0556ff4f55055dd107256bed486d6eb0129c72123f275f912ea89ac6ffb5ac4c",
+      "transfer": "f4200d5b35348ca6d960fac23d435989405540695e2d3ca19baa62143c343897"
+    },
+    "runs/s4-ref1/zero-pivot": {
+      "build": "stage3",
+      "elf": "f9ccd8150aac3deb42be894e9b94a969644aac19f4100e9af33bdd097e4db906",
+      "iso": "c80620be27869c9db089b17765e4942d653ed9129c9e325399b3a9fbdffdf1cd",
+      "transfer": "72cb54840f2bf9f7b8643ed11e1527741b3a121e8ff65b1f08dab2ff5674a3a9"
+    },
+    "runs/s4-ref1/zero-turn": {
+      "build": "stage3",
+      "elf": "f9ccd8150aac3deb42be894e9b94a969644aac19f4100e9af33bdd097e4db906",
+      "iso": "5edcb18af7fd45535f35469071d5139b30bfaa9b2f85a309f03aec59d3106b23",
+      "transfer": "d569c3b8be9eecf84d56cd7d0452be28c3f3b6590e1b78ec2f4a17846e8983ba"
+    },
+    "runs/s4-ref2/flight": {
+      "build": "stage3",
+      "elf": "f9ccd8150aac3deb42be894e9b94a969644aac19f4100e9af33bdd097e4db906",
+      "iso": "300f93377d9736ff3c8a8b4f1da4a7c78eb36c8c111cdaf00bc5dccd05b578eb",
+      "transfer": "430738a80ee316f82e66e00bd7707267f079611204da0ca7b84d35c04443714a"
+    },
+    "runs/s4-ref2/pivot": {
+      "build": "stage3",
+      "elf": "f9ccd8150aac3deb42be894e9b94a969644aac19f4100e9af33bdd097e4db906",
+      "iso": "b7eae8de66ca1b28ef70fb48add10f03d4b8215817a5b5f18699281654b9ec15",
+      "transfer": "b727a94546fc4c7b01706818e6b70faf4fd6ae1da3ab5d95b520be91983bf175"
+    },
+    "runs/s4-ref2/turn": {
+      "build": "stage3",
+      "elf": "f9ccd8150aac3deb42be894e9b94a969644aac19f4100e9af33bdd097e4db906",
+      "iso": "41104ff44a0e92a0773eddbe0d275f550fec88cd3791dc7c2b02b1ac2e36bfa1",
+      "transfer": "ae9d353016177dbaa525ccf35e78a2221531053a59d53f10588b1bb868ee87b7"
+    },
+    "runs/s4-ref3/flight": {
+      "build": "stage3",
+      "elf": "f9ccd8150aac3deb42be894e9b94a969644aac19f4100e9af33bdd097e4db906",
+      "iso": "300f93377d9736ff3c8a8b4f1da4a7c78eb36c8c111cdaf00bc5dccd05b578eb",
+      "transfer": "430738a80ee316f82e66e00bd7707267f079611204da0ca7b84d35c04443714a"
+    },
+    "runs/s4-ref3/pivot": {
+      "build": "stage3",
+      "elf": "f9ccd8150aac3deb42be894e9b94a969644aac19f4100e9af33bdd097e4db906",
+      "iso": "b7eae8de66ca1b28ef70fb48add10f03d4b8215817a5b5f18699281654b9ec15",
+      "transfer": "425ad4f268269da6abd9cd0619265ef0e7d4103bfd09161055c8e75d141df7e3"
+    },
+    "runs/s4-ref3/turn": {
+      "build": "stage3",
+      "elf": "f9ccd8150aac3deb42be894e9b94a969644aac19f4100e9af33bdd097e4db906",
+      "iso": "41104ff44a0e92a0773eddbe0d275f550fec88cd3791dc7c2b02b1ac2e36bfa1",
+      "transfer": "ae9d353016177dbaa525ccf35e78a2221531053a59d53f10588b1bb868ee87b7"
+    }
+  },
+  "builds": {
+    "stage3": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "version": "mips64r5900el-ps2-elf-g++.exe (GCC) 15.2.0",
+      "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+      "library": "c9436ecc11a47e8c0d4bfbce3c53ef22de5687ba36235b169438b6f63026833b",
+      "elf": "f9ccd8150aac3deb42be894e9b94a969644aac19f4100e9af33bdd097e4db906",
+      "symbols": "171f53c47d84b13ebdcd6718df17ecd58bdc04955b74ac943966a446f5194fd3",
+      "headers": "77acebda2a6699b0bd264162b65e1bd170a9e0420112a70e4aabaed744991e6d",
+      "sources": {
+        "stapip_qbuffer_renderer.cpp": "b5f6f54a5743c010cef2dcb899bbd5d9690af40edd788ac836f3202a1b4cadd4",
+        "stapip_bag_packages_bbox.cpp": "4a11c9da2f02188b77d04f3c71b77cc8342644339e52c35fba90407609c8f81d",
+        "height_flight.cpp": "f646a9ac4d562ee42c98e288045e9f06522d59c95cf3e1f87eaf5ab37abd788b",
+        "height_flight_vu.cpp": "999397b9e76dd5a791cd93e0ad9f9f3866006e34bca9afaf17df9b3413d7efff",
+        "terrain_game.cpp": "2e381b14485524f3b0f1e7eca3f3fba8957980c2e8b05eb62b782a997f48233a",
+        "game_physics.gen.cpp": "20eac2aecce2d1fd331b0dde5667653d95675c41c5b7e94b1a0f0ad4bc686f56",
+        "live_debug.gen.cpp": "a8193d01f70d6743d0bfd3f4103717b50d4ed8578ccbd0e04b23aaa2b45e900b"
+      },
+      "objects": {
+        "stapip_qbuffer_renderer.cpp": "8db7c995b661017159deb6187480a7d715155a5bf9a3c3669194113cecc5d868",
+        "stapip_bag_packages_bbox.cpp": "8cc356e420ef9e3088194c7a655dc9fbc8e07739609c6f8547af463d35471f49",
+        "height_flight.cpp": "767f3edb92593974bd9811dfc4324f5a12c37b756f422742cfd8f4e55f3e08f4",
+        "height_flight_vu.cpp": "c166b6b8ba36af6a449a2b16fe240b0bf21d61c25ec9f5f07945d89e7752e898",
+        "terrain_game.cpp": "4d14a6399393470cb082e08b41a27c337df43464d855175b46ed7543a8071c15",
+        "game_physics.gen.cpp": "b77145fd244ecc7e4d89d70a96543d1728440a55c451161388e7c8a714eaec2c",
+        "live_debug.gen.cpp": "57753646c07d7f4a3a68e6166d807be39006452d2cf8a1a92c6128017f89663c"
+      }
+    },
+    "bounds": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "version": "mips64r5900el-ps2-elf-g++.exe (GCC) 15.2.0",
+      "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+      "library": "d621951e61a97b51232faf1fc67aa00b02335ef1f49d7f06f89d8aff6683f12d",
+      "elf": "99dc3a1f7616725465f2830e4114f8d6a9003570740765486e9763c0d46566b6",
+      "symbols": "a20bcb63ff0feecdb2a6316e9b35f3446ca363a7fd9f8408df3bb626504cc1fc",
+      "headers": "76f6b50da3a8ec4dba2807b8a616cbd49f8e63ea43a4498acc4a1062cc2acb5f",
+      "sources": {
+        "stapip_qbuffer_renderer.cpp": "b5f6f54a5743c010cef2dcb899bbd5d9690af40edd788ac836f3202a1b4cadd4",
+        "stapip_bag_packages_bbox.cpp": "f5d6d764b004710508430d4411fdf45f8abacfb3957a1bec878052c279ed40cc",
+        "height_flight.cpp": "f646a9ac4d562ee42c98e288045e9f06522d59c95cf3e1f87eaf5ab37abd788b",
+        "height_flight_vu.cpp": "999397b9e76dd5a791cd93e0ad9f9f3866006e34bca9afaf17df9b3413d7efff",
+        "terrain_game.cpp": "2e381b14485524f3b0f1e7eca3f3fba8957980c2e8b05eb62b782a997f48233a",
+        "game_physics.gen.cpp": "20eac2aecce2d1fd331b0dde5667653d95675c41c5b7e94b1a0f0ad4bc686f56",
+        "live_debug.gen.cpp": "a8193d01f70d6743d0bfd3f4103717b50d4ed8578ccbd0e04b23aaa2b45e900b"
+      },
+      "objects": {
+        "stapip_qbuffer_renderer.cpp": "ec1e409506d61a106d99fe5938a46169a486682f6c5f995622987506f0cb4881",
+        "stapip_bag_packages_bbox.cpp": "42e35716dd76198e8130e5de75041aac0f6a85efb94f66964e19d5185e013b47",
+        "height_flight.cpp": "4b23c0b1ee73478fd0e672694fbe22143e63168329a3ca1db18978a181c61a0c",
+        "height_flight_vu.cpp": "47eec73f8fcd2ec34d1fac6050ab3439eaf2f039ff25c0e30c901c2cd9c192d4",
+        "terrain_game.cpp": "68328c129aeda92fcd7405028a0b8e2e67f1bc4a09d9495502b2410febea8cad",
+        "game_physics.gen.cpp": "0d10adb27a4074884982911d179891468e4a0f7a570127c9f800016692d9c8d7",
+        "live_debug.gen.cpp": "f5d98bf8f0b9be2082e6e099ba3d52f803ed7487b8de480df827b05698bf9d0d"
+      }
+    },
+    "dwell": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "version": "mips64r5900el-ps2-elf-g++.exe (GCC) 15.2.0",
+      "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+      "library": "e279126140e0710e0818336977b08c5fe9a5a0dcfddb037cc94714614e4c7f4d",
+      "elf": "2b27154e336913052581575f777d64aa88c571488dbbd0ebf9b89544118d67ab",
+      "symbols": "499522f5dc57decbce1b12f72164ae2e6a2d8b15f0898b365e42407d258321ff",
+      "headers": "16db7d989b719c439c914b5d8bd3cbd2c55cdf93790f37acac7aa6700b919fc5",
+      "sources": {
+        "stapip_qbuffer_renderer.cpp": "98c15f8a92864b1cc03c8831ab268bbc046f7d762e1117380735aedbc3e6ecd8",
+        "stapip_bag_packages_bbox.cpp": "4a11c9da2f02188b77d04f3c71b77cc8342644339e52c35fba90407609c8f81d",
+        "height_flight.cpp": "f646a9ac4d562ee42c98e288045e9f06522d59c95cf3e1f87eaf5ab37abd788b",
+        "height_flight_vu.cpp": "999397b9e76dd5a791cd93e0ad9f9f3866006e34bca9afaf17df9b3413d7efff",
+        "terrain_game.cpp": "2e381b14485524f3b0f1e7eca3f3fba8957980c2e8b05eb62b782a997f48233a",
+        "game_physics.gen.cpp": "20eac2aecce2d1fd331b0dde5667653d95675c41c5b7e94b1a0f0ad4bc686f56",
+        "live_debug.gen.cpp": "a8193d01f70d6743d0bfd3f4103717b50d4ed8578ccbd0e04b23aaa2b45e900b"
+      },
+      "objects": {
+        "stapip_qbuffer_renderer.cpp": "047fc7d1a76dcc97bd75541ae9871aa095d0ad0fe776a1548cabe52a1bdcedef",
+        "stapip_bag_packages_bbox.cpp": "3252a3cc57be73e825ce02f88276ddb4a999e776c36ea4c025ec2cee53f8b4d7",
+        "height_flight.cpp": "f4fe4e4a50736d89749a2fd7b27b62cb0e3d95fd6963dd3e3079224867ac9476",
+        "height_flight_vu.cpp": "76fee9e5472e7ef953e7f61c366a178e343b954babfa084aaf0c9b6bd45eac9e",
+        "terrain_game.cpp": "dee6477f91e09a225ff6cd595aafb3d61dff3b1ce01278894964e79156c225d1",
+        "game_physics.gen.cpp": "4d3213f4f506f7b77243d3fed6f3ad241ec10ee662ad7772a4f8d8db2fd6e404",
+        "live_debug.gen.cpp": "7cd9d676de59e149e5a294e315bc81ba0fa5e91044f5d0e8f899519cf969a5d0"
+      }
+    },
+    "idle": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "version": "mips64r5900el-ps2-elf-g++.exe (GCC) 15.2.0",
+      "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+      "library": "f8a7f28ca45d53f287eefa39563073f9118802efcf5105ff35b40d9665607b1e",
+      "elf": "3a6c6b90737199c525a3ccea57d8673e31950019a4877e7f262854435a7ada47",
+      "symbols": "1b9c38016fdf844e5ec6ea797d297e1e0649ed920ab025a27492e4e560727f53",
+      "headers": "6c977b7973979b47f88ffb0091cb6ef0e74422f77bb75f6b6d0fb4721481753e",
+      "sources": {
+        "stapip_qbuffer_renderer.cpp": "9218214d7002fbbb7f50de7a720b8b69a1bb2407e9183332024d514884002f66",
+        "stapip_bag_packages_bbox.cpp": "4a11c9da2f02188b77d04f3c71b77cc8342644339e52c35fba90407609c8f81d",
+        "height_flight.cpp": "f646a9ac4d562ee42c98e288045e9f06522d59c95cf3e1f87eaf5ab37abd788b",
+        "height_flight_vu.cpp": "999397b9e76dd5a791cd93e0ad9f9f3866006e34bca9afaf17df9b3413d7efff",
+        "terrain_game.cpp": "2e381b14485524f3b0f1e7eca3f3fba8957980c2e8b05eb62b782a997f48233a",
+        "game_physics.gen.cpp": "20eac2aecce2d1fd331b0dde5667653d95675c41c5b7e94b1a0f0ad4bc686f56",
+        "live_debug.gen.cpp": "a8193d01f70d6743d0bfd3f4103717b50d4ed8578ccbd0e04b23aaa2b45e900b"
+      },
+      "objects": {
+        "stapip_qbuffer_renderer.cpp": "da39812e0b2c3bcfe6a9bc9098d0a66d6d0152cdb9472b16c0f58b596d7d4949",
+        "stapip_bag_packages_bbox.cpp": "07392aa80ec1b4fed59ac73aec17afd0e92d9dbeda60b92f12946001fd5307f3",
+        "height_flight.cpp": "67099516d7b935350700d4d53a2b76d4e449e4ad56aa235278c260c5c5ba5158",
+        "height_flight_vu.cpp": "1424e832ccbafc8bbb846af6aadec8d60538a2cee800f2b1d9452444b2261634",
+        "terrain_game.cpp": "82e2644467e6ff6fea090f6efdb1496e00c0be94e7dda0b0378cef6164a82017",
+        "game_physics.gen.cpp": "0b58964e8046d30fe023789baf2ccac70a085e156bab5963558d2aeadb40f4f9",
+        "live_debug.gen.cpp": "96857312dd19dcb9d8ac2c3b97dcaae40fd2479578983f936518a090bd1d1f4b"
+      }
+    },
+    "keep": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "version": "mips64r5900el-ps2-elf-g++.exe (GCC) 15.2.0",
+      "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+      "library": "c5de0a11715af5081d8f846bf4f15792bbfb7ee0698129228bb7a6f654a4c282",
+      "elf": "7f4b0fc297fb8c8659ac84382fbe83721d5514445149bf298ac63ed0b26f4bdd",
+      "symbols": "1857c8dd675f996934e36cdbb27d99bace20a78224b8e53c0748908008860000",
+      "headers": "ca662a9cb10732cc2a87c99f01db5b8d02c2ff24e12a4d80d090864b3234423d",
+      "sources": {
+        "stapip_qbuffer_renderer.cpp": "26624263f9859c27ba1a36a95a916132fa8436b0bb0bc4d943198bef324ce3ae",
+        "stapip_bag_packages_bbox.cpp": "4a11c9da2f02188b77d04f3c71b77cc8342644339e52c35fba90407609c8f81d",
+        "height_flight.cpp": "f646a9ac4d562ee42c98e288045e9f06522d59c95cf3e1f87eaf5ab37abd788b",
+        "height_flight_vu.cpp": "999397b9e76dd5a791cd93e0ad9f9f3866006e34bca9afaf17df9b3413d7efff",
+        "terrain_game.cpp": "2e381b14485524f3b0f1e7eca3f3fba8957980c2e8b05eb62b782a997f48233a",
+        "game_physics.gen.cpp": "20eac2aecce2d1fd331b0dde5667653d95675c41c5b7e94b1a0f0ad4bc686f56",
+        "live_debug.gen.cpp": "a8193d01f70d6743d0bfd3f4103717b50d4ed8578ccbd0e04b23aaa2b45e900b"
+      },
+      "objects": {
+        "stapip_qbuffer_renderer.cpp": "857dc7d617f141b86396bce5156b523a634d6986aa38bcef0168eb6e45900182",
+        "stapip_bag_packages_bbox.cpp": "aac5011d60d622f9462b204584f62020c005e1aea217b3f8b5b33051a492a9e2",
+        "height_flight.cpp": "c3b78f428ba73fca96bb0fc46b32b43ed04051e60fdd8f34845a512083c9bc7e",
+        "height_flight_vu.cpp": "d4c0da85816cad8e7252ee1ae55f79a0cc565edb02ce389b7f2aa0a7e314389d",
+        "terrain_game.cpp": "d2823bb98c939715516e6b2aea90d5750f4e2685e1f0b0743c853ff3d6d49e67",
+        "game_physics.gen.cpp": "36a581c369fab3b40fa435df1dd954df56b1504f46c66b88b01fc479cd3c1e41",
+        "live_debug.gen.cpp": "c8f125873143933969c4de9720f220c0acdac34aff5190b361d2e0cd22e452fc"
+      }
+    },
+    "links": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "version": "mips64r5900el-ps2-elf-g++.exe (GCC) 15.2.0",
+      "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+      "library": "bbbb02e2ec2b67d8239cc6a68785696c78d78c2e2d6f69d2a394091affdebdce",
+      "elf": "24164f1b8add51add1dd0ad6c7e3d5ff4d8a91d233775793b50e400404228367",
+      "symbols": "0e58c9d3df92e8d52bf6e370dcf22db508965ec9ed6f724468c3e52a4e72e59b",
+      "headers": "fd1e40addac1b6f155a1f495596e5bed13e62da730fdc1b4900382083c88a2ee",
+      "sources": {
+        "stapip_qbuffer_renderer.cpp": "171f4c0bf3e1ae6afc72019121efe19024989a06647a8862b39c34bbfce5b310",
+        "stapip_bag_packages_bbox.cpp": "4a11c9da2f02188b77d04f3c71b77cc8342644339e52c35fba90407609c8f81d",
+        "height_flight.cpp": "f646a9ac4d562ee42c98e288045e9f06522d59c95cf3e1f87eaf5ab37abd788b",
+        "height_flight_vu.cpp": "999397b9e76dd5a791cd93e0ad9f9f3866006e34bca9afaf17df9b3413d7efff",
+        "terrain_game.cpp": "2e381b14485524f3b0f1e7eca3f3fba8957980c2e8b05eb62b782a997f48233a",
+        "game_physics.gen.cpp": "20eac2aecce2d1fd331b0dde5667653d95675c41c5b7e94b1a0f0ad4bc686f56",
+        "live_debug.gen.cpp": "a8193d01f70d6743d0bfd3f4103717b50d4ed8578ccbd0e04b23aaa2b45e900b"
+      },
+      "objects": {
+        "stapip_qbuffer_renderer.cpp": "f1248d3589771a076f6e404268204e81cfe2fa7b6fd3c7a3d5613d759274874b",
+        "stapip_bag_packages_bbox.cpp": "5a86933eb3f455570ac494ad4df001cd8fc513a224b250d67da9384d7d450f63",
+        "height_flight.cpp": "bbfb703ef563fb813f1b3fed9925368d26fffab0c7af2d287bda7f4a72cf5a91",
+        "height_flight_vu.cpp": "72fadeb3495ac0efd6a9fc9e9f53d3cd0b08290e873704a4e031b13039df6037",
+        "terrain_game.cpp": "62319c493a852a2b28ed1aa34556b5fac90c49b76e9dbdbd7d9ead20841a74fd",
+        "game_physics.gen.cpp": "f7f776a20fb68a2b2d4777335a6d1b1dbf4c50701e8aa24d8e7b792d04abcea9",
+        "live_debug.gen.cpp": "7e15a28dd79f901fe0dcee893127573bc3c7947c7b8d41b58096dc406806e59a"
+      }
+    },
+    "links_bounds": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "version": "mips64r5900el-ps2-elf-g++.exe (GCC) 15.2.0",
+      "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+      "library": "2b192160d8d4a708aa30915cba29da0641a8f9edb935a644a28708de762f8bc0",
+      "elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+      "symbols": "243f94bd450c1bdb42c614a719259bb9da411c19a8645ea61086216db271aacc",
+      "headers": "5cc09014d2781b3ffb287656d6a66f9bb004e6cbc69d182ff52349a86656b50a",
+      "sources": {
+        "stapip_qbuffer_renderer.cpp": "171f4c0bf3e1ae6afc72019121efe19024989a06647a8862b39c34bbfce5b310",
+        "stapip_bag_packages_bbox.cpp": "f5d6d764b004710508430d4411fdf45f8abacfb3957a1bec878052c279ed40cc",
+        "height_flight.cpp": "f646a9ac4d562ee42c98e288045e9f06522d59c95cf3e1f87eaf5ab37abd788b",
+        "height_flight_vu.cpp": "999397b9e76dd5a791cd93e0ad9f9f3866006e34bca9afaf17df9b3413d7efff",
+        "terrain_game.cpp": "2e381b14485524f3b0f1e7eca3f3fba8957980c2e8b05eb62b782a997f48233a",
+        "game_physics.gen.cpp": "20eac2aecce2d1fd331b0dde5667653d95675c41c5b7e94b1a0f0ad4bc686f56",
+        "live_debug.gen.cpp": "a8193d01f70d6743d0bfd3f4103717b50d4ed8578ccbd0e04b23aaa2b45e900b"
+      },
+      "objects": {
+        "stapip_qbuffer_renderer.cpp": "eb226a40543f385792f0e4ae6679e5d941335444ffb4d86fe0f08d294093b046",
+        "stapip_bag_packages_bbox.cpp": "3ec46b97406585a1d1aab846f99f4235e96ea8ad4250e3616575081196268ab8",
+        "height_flight.cpp": "dd9b94fb2adf0ad31b5a8ea4f74b452050375e618dff3556ff680d19dca4a818",
+        "height_flight_vu.cpp": "c528b13626c9b4803fb45ef6c6647bb57ce9130d1ecdc48265e3a7e013181d37",
+        "terrain_game.cpp": "6043b01aa76ec59973e2143f85a05a536c6cd5cf4d4e8b163b32767a3ba94f21",
+        "game_physics.gen.cpp": "c175f78f079e89609b91408cf0be48383bece43c2d2731a6c8e8fc2c720d4fd4",
+        "live_debug.gen.cpp": "49f2f77db098d0ad7a87be9d29a71ad9163e77c72aa410055231728d9853019b"
+      }
+    },
+    "links_bounds-audit": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "version": "mips64r5900el-ps2-elf-g++.exe (GCC) 15.2.0",
+      "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+      "library": "088dd3ce035d5eca8a8ab31ad9de4c3b9ddaad164cca5143b95e0c70c5e56c33",
+      "elf": "04dcf616d6169920d985b7eb99cdad122e0908559625ee20a874fe4a74f45eb4",
+      "symbols": "1fd249e1ed193c22c6766bd0050e27cd14ee9a435c3cf4323a1b9d2a11076144",
+      "headers": "a37b9fc27bfba013c867f9da4d1371dbcdd27968fcddb0ae0a1ee8c71ce5a2ac",
+      "sources": {
+        "stapip_qbuffer_renderer.cpp": "efd67be934793b539e9ea723bb67069a0dee0a1e7173c28a7fdc010ade3b3ec1",
+        "stapip_bag_packages_bbox.cpp": "dc70648abb35e95078394847903a852d875cc8966c7b7b881bc1b97898405981",
+        "height_flight.cpp": "f646a9ac4d562ee42c98e288045e9f06522d59c95cf3e1f87eaf5ab37abd788b",
+        "height_flight_vu.cpp": "999397b9e76dd5a791cd93e0ad9f9f3866006e34bca9afaf17df9b3413d7efff",
+        "terrain_game.cpp": "2e381b14485524f3b0f1e7eca3f3fba8957980c2e8b05eb62b782a997f48233a",
+        "game_physics.gen.cpp": "20eac2aecce2d1fd331b0dde5667653d95675c41c5b7e94b1a0f0ad4bc686f56",
+        "live_debug.gen.cpp": "a8193d01f70d6743d0bfd3f4103717b50d4ed8578ccbd0e04b23aaa2b45e900b"
+      },
+      "objects": {
+        "stapip_qbuffer_renderer.cpp": "aa86820b54cecae333d546198b5b6469ad65110e4f85c3e439b4db857e2c07a6",
+        "stapip_bag_packages_bbox.cpp": "5b0a9c9435927413d42070049832fc2ea1aab141d350e1e68347f7e353636411",
+        "height_flight.cpp": "f77f4a3d272e50fd50f6ed19096a39d5c66dfa5a0afbdd7e31702df63e6fca35",
+        "height_flight_vu.cpp": "a996794f25d1e7c25ab34ca656a8222fd6ce1084723cbd1e9b10b9be4fa9d3b4",
+        "terrain_game.cpp": "467824c08c9e083ff11f0cc8e523455caa8cc906d351e45fe9c83f8155d5845e",
+        "game_physics.gen.cpp": "5b57d10797a3b8c7017f839644b70a74a3d08aefc1d6a042d18c216fb976038d",
+        "live_debug.gen.cpp": "274edd3671c6baf4d1424c0404b7a3bccf4fa2eefd0ec270a3e26a193c7a2352"
+      }
+    },
+    "links_bounds-fast": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "version": "mips64r5900el-ps2-elf-g++.exe (GCC) 15.2.0",
+      "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+      "library": "42ca9e516778f2ec8e18c44cb6fa60326853d867ec3f387b0cc065c3eec27031",
+      "elf": "88630eb54cf93136efc038e8109d6d378737fc6855ac97caa289c1afc7eaa839",
+      "symbols": "b74c794dcfab75f302d2f362b80750cf2de61832405d3a00174ed793bcade10e",
+      "headers": "b78f9d4f9126c02a95f5bb3ad8d6623411bf09304b74c6474b6c6c9f97b57a61",
+      "sources": {
+        "stapip_qbuffer_renderer.cpp": "171f4c0bf3e1ae6afc72019121efe19024989a06647a8862b39c34bbfce5b310",
+        "stapip_bag_packages_bbox.cpp": "f5d6d764b004710508430d4411fdf45f8abacfb3957a1bec878052c279ed40cc",
+        "height_flight.cpp": "2f7532d482c07c78df5fa567ef4d1d87fe2ce69a3f2c8d2b72c664b94e234b9d",
+        "height_flight_vu.cpp": "999397b9e76dd5a791cd93e0ad9f9f3866006e34bca9afaf17df9b3413d7efff",
+        "terrain_game.cpp": "2e381b14485524f3b0f1e7eca3f3fba8957980c2e8b05eb62b782a997f48233a",
+        "game_physics.gen.cpp": "20eac2aecce2d1fd331b0dde5667653d95675c41c5b7e94b1a0f0ad4bc686f56",
+        "live_debug.gen.cpp": "a8193d01f70d6743d0bfd3f4103717b50d4ed8578ccbd0e04b23aaa2b45e900b"
+      },
+      "objects": {
+        "stapip_qbuffer_renderer.cpp": "c0f59ac65c414af06c63ca2ec14f0055bf5d0d64156a95851c53af86197d4bbf",
+        "stapip_bag_packages_bbox.cpp": "fd8e9121cf079b6595459317926be90881f13850371837a4d343939f0f535534",
+        "height_flight.cpp": "356c6a52d42464ced36410abfe0610d1a89f37e932d41b2a5a0d6c5041fad77a",
+        "height_flight_vu.cpp": "c766fc282e24f2c3cdf669e9abcf6eb7d9ea74d433175e4b0a91d4675a26bed7",
+        "terrain_game.cpp": "3bcfe9070eed2686c3f790062b5924a02774c7a3d7b11bd4419a33ecfb36cbaf",
+        "game_physics.gen.cpp": "19fe605d819caa9dc520563890b64bb85bf4a3cf32d4b0d194e8e96f3acc5bc2",
+        "live_debug.gen.cpp": "ab2e89a46cf8d7d5a2a3d611fa190fc93681db7df0d0a4724e155387bd6bb81e"
+      }
+    },
+    "links_bounds-film": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "version": "mips64r5900el-ps2-elf-g++.exe (GCC) 15.2.0",
+      "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+      "library": "807a88075f85947131d69928d68432f03448f181a3e18a5a98005615748f485b",
+      "elf": "4a7830006a2545f4f335a73298f74aec5604205a1acff2e7587465192ed7f2a5",
+      "symbols": "366d68a1487752251af8570c70c0029c13e119705336003e2d3b57c49c354a00",
+      "headers": "b78bd3c30ef24c0c2aa2f96da0e31b321bb128798bec6b15c48dbd8d89cf2ae5",
+      "sources": {
+        "stapip_qbuffer_renderer.cpp": "171f4c0bf3e1ae6afc72019121efe19024989a06647a8862b39c34bbfce5b310",
+        "stapip_bag_packages_bbox.cpp": "f5d6d764b004710508430d4411fdf45f8abacfb3957a1bec878052c279ed40cc",
+        "height_flight.cpp": "2f7532d482c07c78df5fa567ef4d1d87fe2ce69a3f2c8d2b72c664b94e234b9d",
+        "height_flight_vu.cpp": "999397b9e76dd5a791cd93e0ad9f9f3866006e34bca9afaf17df9b3413d7efff",
+        "terrain_game.cpp": "2e381b14485524f3b0f1e7eca3f3fba8957980c2e8b05eb62b782a997f48233a",
+        "game_physics.gen.cpp": "20eac2aecce2d1fd331b0dde5667653d95675c41c5b7e94b1a0f0ad4bc686f56",
+        "live_debug.gen.cpp": "a8193d01f70d6743d0bfd3f4103717b50d4ed8578ccbd0e04b23aaa2b45e900b"
+      },
+      "objects": {
+        "stapip_qbuffer_renderer.cpp": "633c6a4c610141717471e0642ec93f3cb11b0a0ea0bb1fde21474d37d1f24cc3",
+        "stapip_bag_packages_bbox.cpp": "29f216ef199c3ac36e399064bd3d4abc51d811743cb10f72e4e05088f47dea30",
+        "height_flight.cpp": "1b04a18c90f59f98e81610236e3dd39a58570e21b394912d60129a73a93e319a",
+        "height_flight_vu.cpp": "acd7aca810e2af70b9bd82d879d860fd4ec657858aae2978fa2a31f62028a858",
+        "terrain_game.cpp": "fa8453c15ce6567811d6e83160f8eea9eb9a97312f094a83f77721f41a77f3b2",
+        "game_physics.gen.cpp": "115aa984e9e6492e86603c4b11e4de4917db514c019f1b219e4b5649b4bf46b6",
+        "live_debug.gen.cpp": "f7af80de2e24e89138db4724394814220c15a2bf2f7d47e8959c87b01cf95e39"
+      }
+    },
+    "links_bounds-live": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "version": "mips64r5900el-ps2-elf-g++.exe (GCC) 15.2.0",
+      "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+      "library": "f8054cebd96c5203dcf591ba8ac33ef64e4549f3f735396685beb41c6363f63b",
+      "elf": "cb82ef1e53455d37b29e100d20fddedc41ceb6db29a8f5c11296b3a86f0f5e81",
+      "symbols": "882e2b410ae35d746e7b67efd9924cb29eb05c755b7a1fec3103ab013c31215f",
+      "headers": "6da41cb96c06d69ba5607b86d1bf15e4f9af561ac26a623c62e654e88138522d",
+      "sources": {
+        "stapip_qbuffer_renderer.cpp": "171f4c0bf3e1ae6afc72019121efe19024989a06647a8862b39c34bbfce5b310",
+        "stapip_bag_packages_bbox.cpp": "f5d6d764b004710508430d4411fdf45f8abacfb3957a1bec878052c279ed40cc",
+        "height_flight.cpp": "f646a9ac4d562ee42c98e288045e9f06522d59c95cf3e1f87eaf5ab37abd788b",
+        "height_flight_vu.cpp": "999397b9e76dd5a791cd93e0ad9f9f3866006e34bca9afaf17df9b3413d7efff",
+        "terrain_game.cpp": "2e381b14485524f3b0f1e7eca3f3fba8957980c2e8b05eb62b782a997f48233a",
+        "game_physics.gen.cpp": "3c4f4e46d67da7135b404567e2942cef2c57da83e486921508dcec3cdfd787fd",
+        "live_debug.gen.cpp": "a8193d01f70d6743d0bfd3f4103717b50d4ed8578ccbd0e04b23aaa2b45e900b"
+      },
+      "objects": {
+        "stapip_qbuffer_renderer.cpp": "7c9e0d482bd63096e6669f1856f5668dd35b733f565f48e4326dd18b54dcf3d9",
+        "stapip_bag_packages_bbox.cpp": "715dac8d405e3193b4a711d85af0c2a90e1cf7a4523fa79ac4481c732bb13fb1",
+        "height_flight.cpp": "281993caf6a9a01da82a29a89d24d8c107669c9862753a8a08b2f7ce8affac42",
+        "height_flight_vu.cpp": "b073cbbf765a2325f6e1b908facea4916ebc5f5594bc2d5d1d359ee7d9297554",
+        "terrain_game.cpp": "100a54a6ea849fbd816ab5929599d5454585a234077341814ed0ca28bb3c4f4a",
+        "game_physics.gen.cpp": "fd4edd0b965eacd3e175cf024aaea7e9e35f7bdc703045f12c31bc6e8afed72a",
+        "live_debug.gen.cpp": "669b6f53a1460f0dc20599fdbebef3139b1e36850f9215851df53d4c28abe703"
+      }
+    },
+    "links_bounds-object": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "version": "mips64r5900el-ps2-elf-g++.exe (GCC) 15.2.0",
+      "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+      "library": "71d5d18bc064724794ad19848f9cbd24258235bfcfb77f44ac647abaf6234653",
+      "elf": "78647ee25a61b2ba9e7531f17a0858e7d469d2cf59e70da40a793c6f0f1928bc",
+      "symbols": "a8cd2cd179884e3d259ee34a1ac7b7f5efb0079e1af195e34632105dddfe0d38",
+      "headers": "d09ce129477062f8234e672710b1c4c47107e2e36aab41574d7c71429df34f6c",
+      "sources": {
+        "stapip_qbuffer_renderer.cpp": "171f4c0bf3e1ae6afc72019121efe19024989a06647a8862b39c34bbfce5b310",
+        "stapip_bag_packages_bbox.cpp": "f5d6d764b004710508430d4411fdf45f8abacfb3957a1bec878052c279ed40cc",
+        "height_flight.cpp": "f646a9ac4d562ee42c98e288045e9f06522d59c95cf3e1f87eaf5ab37abd788b",
+        "height_flight_vu.cpp": "999397b9e76dd5a791cd93e0ad9f9f3866006e34bca9afaf17df9b3413d7efff",
+        "terrain_game.cpp": "2e381b14485524f3b0f1e7eca3f3fba8957980c2e8b05eb62b782a997f48233a",
+        "game_physics.gen.cpp": "a35c838ab7ca238637386f931b8aae9f6d5faf727fb27ed3af86192a52b78f9b",
+        "live_debug.gen.cpp": "a8193d01f70d6743d0bfd3f4103717b50d4ed8578ccbd0e04b23aaa2b45e900b"
+      },
+      "objects": {
+        "stapip_qbuffer_renderer.cpp": "cbd6904f1df548ccd684c5ea3bf16ed3c34ca3ce8e9383b6e203fd48acb2500c",
+        "stapip_bag_packages_bbox.cpp": "905906c963f900bfb1389030c1f920df4fe92cb3d26bdcb6f7976f62d10ac914",
+        "height_flight.cpp": "dec1075f7c90f8f9a3e56cde77ae3019189f2a4ba19e7d448bd45c467f285630",
+        "height_flight_vu.cpp": "868ca9faa9c8d33b3fbf63ced4911e7a4814618361d43633713dba2b778e88bc",
+        "terrain_game.cpp": "f558f7e3e009e174e42ec9c49d7d53535e84ca9df1a68c930b0a0bfa19615fc4",
+        "game_physics.gen.cpp": "c9f8e47f8144660d3ad6f4c87db2092669dcd8751407967e735e70a87f39f9c1",
+        "live_debug.gen.cpp": "6ac8b952f123511f66bcccad0dffb149287fe879de1c97b3672f73d6bfff3a14"
+      }
+    },
+    "links_bounds-probe": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "version": "mips64r5900el-ps2-elf-g++.exe (GCC) 15.2.0",
+      "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+      "library": "8576f4c6b5b6b94ad949c3ea2e55f7a6cfe3c64f6a2f1510f6c253d86b736c39",
+      "elf": "5674fa1c065f32dbebc9baff55b94504181ca8b996a070e6162d985734a71edc",
+      "symbols": "14a8dd8055abdf97f16d2861e7963a793aa3f1c931aca37b2ad4fd5a114ccd0d",
+      "headers": "e7d8f155009d6128b2e1c33c55c533ae7a3c4d87f444ee49e0eb80a39b321feb",
+      "sources": {
+        "renderer_core.cpp": "20167244e68de4998524e2143df7f5b9583f0dc50a11176d761623f61d8355ff",
+        "renderer_core_sync.cpp": "a96985a311e45104a2319da8341af27e87829eee356f09ced6724fe22251c66b",
+        "vif1_queue.cpp": "4854433ac7e6bc980c9c8b3eaefc53b4763e293950b4a97248e9516f3f5ed439",
+        "stapip_core.cpp": "98ec7e16c718b7a87b2a2407ca0dcbba6a3b852a586f28f717b84bab842a21fd",
+        "stapip_bag_bboxes_cacher.cpp": "bf8119ff8cd61d26d1bffea41294f8d2757683ee1852d80665dcba5c231130d1",
+        "stapip_qbuffer_renderer.cpp": "c2f8188974e42c6a7891bf9b01ded8e569d7558a78dabd20a7d4fe877f8aef36",
+        "stapip_bag_packages_bbox.cpp": "9d81396e47a0aa0e5f587c6e1921488552fcbae0fd7f37c29c74e704a7975f2c",
+        "height_flight.cpp": "f646a9ac4d562ee42c98e288045e9f06522d59c95cf3e1f87eaf5ab37abd788b",
+        "height_flight_vu.cpp": "999397b9e76dd5a791cd93e0ad9f9f3866006e34bca9afaf17df9b3413d7efff",
+        "terrain_game.cpp": "2e381b14485524f3b0f1e7eca3f3fba8957980c2e8b05eb62b782a997f48233a",
+        "game_physics.gen.cpp": "20eac2aecce2d1fd331b0dde5667653d95675c41c5b7e94b1a0f0ad4bc686f56",
+        "live_debug.gen.cpp": "a8193d01f70d6743d0bfd3f4103717b50d4ed8578ccbd0e04b23aaa2b45e900b"
+      },
+      "objects": {
+        "renderer_core.cpp": "22ffa39f4244dca2fb873e60eae143472e3216907fc60da6b0d1a4133d9bed3c",
+        "renderer_core_sync.cpp": "acad73dd50a4e0428d053cf4fb8b26fae06aa77a4b21562ad8b76641a39a1a3f",
+        "vif1_queue.cpp": "a44b6841b54961860602d2f4f8385b16aa0f5ed8d54668654fc6c55b05dd034e",
+        "stapip_core.cpp": "80798a218d065568833f97e2562fe6b7630b68e83a6fa104c0b0b5d7f0036b99",
+        "stapip_bag_bboxes_cacher.cpp": "3574912894f7a63b417abbac5b2fef78ba9f6ac64e4a5fb5c6e747f901c9296f",
+        "stapip_qbuffer_renderer.cpp": "ce818b74762a334c54752a0671ec37fbbfd71164961e921be121004cbc5dcde6",
+        "stapip_bag_packages_bbox.cpp": "d6d307831a5ca1e7457e37fb2227c36df14943f59253874d6c568480f7b578dd",
+        "height_flight.cpp": "f9f94ebcaf500dc6c4847078d70b83ab2d6cc4625a3831b97bd9f36a3af30cc1",
+        "height_flight_vu.cpp": "4234a9e01936e1212ec1696d3ca50a31cb570f9a93c2b4decc23c1aedd0da66d",
+        "terrain_game.cpp": "7e01fc9143cacbc2170881a57121c4fcb50b314b22a680237f0530943b69937e",
+        "game_physics.gen.cpp": "11a882ff9efa5bfcc6455a64125743c97145f324b62b49ab67eb2301434d18de",
+        "live_debug.gen.cpp": "3a39b2060e9c82ebecd10f5dc380653851d560d2bddacfb7c35b748dbb187389"
+      }
+    },
+    "links_bounds-reveal": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "version": "mips64r5900el-ps2-elf-g++.exe (GCC) 15.2.0",
+      "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+      "library": "a16098e0dc9538523554c4f0ec5c61b1745bcc4b8e8137f4c1ec42b502af97b2",
+      "elf": "5dfb0ee48f94e91a1faf10f050862e4a7fa3dc5b4c68cf6f90ad623eac0a8efb",
+      "symbols": "3c0f016e97328db9d5bf39bf5cdc4a0950b87f8b3242c1df05a496e3e3579464",
+      "headers": "0147d57356790b9f22cf0b14bc5a15b0d084f5ecaa8d6656354b55cd83781758",
+      "sources": {
+        "stapip_qbuffer_renderer.cpp": "171f4c0bf3e1ae6afc72019121efe19024989a06647a8862b39c34bbfce5b310",
+        "stapip_bag_packages_bbox.cpp": "f5d6d764b004710508430d4411fdf45f8abacfb3957a1bec878052c279ed40cc",
+        "height_flight.cpp": "8c7ac3271647c971547d8fbf148c920cf9331eb7970c19c51520383c5b2f9418",
+        "height_flight_vu.cpp": "999397b9e76dd5a791cd93e0ad9f9f3866006e34bca9afaf17df9b3413d7efff",
+        "terrain_game.cpp": "2e381b14485524f3b0f1e7eca3f3fba8957980c2e8b05eb62b782a997f48233a",
+        "game_physics.gen.cpp": "20eac2aecce2d1fd331b0dde5667653d95675c41c5b7e94b1a0f0ad4bc686f56",
+        "live_debug.gen.cpp": "a8193d01f70d6743d0bfd3f4103717b50d4ed8578ccbd0e04b23aaa2b45e900b"
+      },
+      "objects": {
+        "stapip_qbuffer_renderer.cpp": "45dc0717cd2ba83b2d3c9d0ca228c69f6812d7db7764c0c3fbb9ffeb6f749812",
+        "stapip_bag_packages_bbox.cpp": "7ab2e30dc3ab52b47b5ce89739d6b7f4eab44ca0a68beeb91a17b67dcb696169",
+        "height_flight.cpp": "e82a3b4e340761d079479dc9ac33a980746b1f9477bf6783dc44cff910702039",
+        "height_flight_vu.cpp": "fffd22cc80c1c0cab49595bdf5267014b754785fde1d9a4486e417d680cec5dd",
+        "terrain_game.cpp": "87816a8395743236d8cd4c0a810071fc666640720dd53894f3c3a9038bb833ee",
+        "game_physics.gen.cpp": "894c8483bbe8e5daf5b464c3d320417e8bc157e4a9cfb0c671b3b93b8e8e5caa",
+        "live_debug.gen.cpp": "f3cefca95a4739955e816b1951b7fcf45e0450f44b9711330c7e8a30c0c69e05"
+      }
+    },
+    "links_bounds_idle": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "version": "mips64r5900el-ps2-elf-g++.exe (GCC) 15.2.0",
+      "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+      "library": "395e49ec85450691dc0925b61e9d88bcf08fdb8030305ac860f9af0d6ad4564f",
+      "elf": "4957e53ba9b6b246c6bda5010add63b23076404fc34f371634e3d70da1d86e59",
+      "symbols": "db2a271724a8cfd95ef041e6f0eb410431125fd0e02fc6c06859df5efcb69a8c",
+      "headers": "bfcf3de1d68c354f879811c197f4949adf8988b45d836fa349fcc271f9ed8339",
+      "sources": {
+        "stapip_qbuffer_renderer.cpp": "6a411f56964ad6770ab6d104d6378c1f7983d08282ead6966eb20bab2effba1d",
+        "stapip_bag_packages_bbox.cpp": "f5d6d764b004710508430d4411fdf45f8abacfb3957a1bec878052c279ed40cc",
+        "height_flight.cpp": "f646a9ac4d562ee42c98e288045e9f06522d59c95cf3e1f87eaf5ab37abd788b",
+        "height_flight_vu.cpp": "999397b9e76dd5a791cd93e0ad9f9f3866006e34bca9afaf17df9b3413d7efff",
+        "terrain_game.cpp": "2e381b14485524f3b0f1e7eca3f3fba8957980c2e8b05eb62b782a997f48233a",
+        "game_physics.gen.cpp": "20eac2aecce2d1fd331b0dde5667653d95675c41c5b7e94b1a0f0ad4bc686f56",
+        "live_debug.gen.cpp": "a8193d01f70d6743d0bfd3f4103717b50d4ed8578ccbd0e04b23aaa2b45e900b"
+      },
+      "objects": {
+        "stapip_qbuffer_renderer.cpp": "1cb344a0dfc3a74f091dffe2cccbfb9f750bec6dc2260dc7a5b61ceda740f310",
+        "stapip_bag_packages_bbox.cpp": "33408b033ec6bc01822f1e2607fc56a0a1b336b00f6c5e15051585996e33df0d",
+        "height_flight.cpp": "7f5515e7d140898e7f786ec114051f49d9137491c7f61e453de78a02f6ad5167",
+        "height_flight_vu.cpp": "26c04f2ee5e5731850e45f805dd1ea85a0889bf1a914e1b496862c9640a6e551",
+        "terrain_game.cpp": "f560952847efc8b42a88861f545090017d90ac48b5ad36fa09fbb122da842177",
+        "game_physics.gen.cpp": "bd7722336885f1c46fecd790e03dd5ece25d92a827d5dd121d22f018d963f266",
+        "live_debug.gen.cpp": "edcc3b8b35a441f1b608b4aa7fa9a5df0bc0ad3daf4ae7dcb556362471cc0b94"
+      }
+    }
+  },
+  "game": {
+    "stage4/links_bounds/game/inc/ao_data.gen.hpp": "d8c74cac7a5a7ab5420ddd06adb7179d2c195a40359b077e08d8dd696130b45e",
+    "stage4/links_bounds/game/inc/bag_array.gen.hpp": "9c1264a168526258dfe3b40bb6e15ef13bdec62480d244bc48a36f3d0993a960",
+    "stage4/links_bounds/game/inc/controls.hpp": "3da172cd6b9cc72ed80e8037b5c2f7250105820fda7c71c68933139ae6e6a298",
+    "stage4/links_bounds/game/inc/credits_data.gen.hpp": "a4f2f0d546616291202ad524ce959745d16bb09cf062e76fd6b7ce23a1b9a324",
+    "stage4/links_bounds/game/inc/daynight.gen.hpp": "605ddb5ffa34c7062d123dfced41ff77e833838fdfb39dd74b8a5688f0f0973a",
+    "stage4/links_bounds/game/inc/decal_data.gen.hpp": "90e9f89625f890fe45264a5ee908b3f616621a05230caa79918047b2d984bd57",
+    "stage4/links_bounds/game/inc/facts.gen.hpp": "cb9a34f9654aa780c5b4bdee661ba0c85e0a71390dc5528c61223c37228e082d",
+    "stage4/links_bounds/game/inc/font_data.gen.hpp": "2e860caae11e44d460723e905db7b55405fae035cc7e0637d6d8ad6552f7d0ae",
+    "stage4/links_bounds/game/inc/game_runtime.gen.hpp": "301f65a308a7465df6f727852be0f1737d6678d7f7e620d3fb3acbe4f1327a35",
+    "stage4/links_bounds/game/inc/hud_data.gen.hpp": "719b4d680600cbb685c4e76adc91e1409406edb26c637e6202c3556d551fad7a",
+    "stage4/links_bounds/game/inc/icon_data.gen.hpp": "45ed4ca231df87771b04e7841ebeae487a0394900af96870fea35fb45a1913ee",
+    "stage4/links_bounds/game/inc/input_map.gen.hpp": "006db1554b1b489eb25f7b027fb75aa4a688eec917ea4b43b6e0772bc886920d",
+    "stage4/links_bounds/game/inc/input_replay.gen.hpp": "314b9d8bade2ba2f1380fab24b1f9c2abc5d898b4966f1cf4d3cf22d65a7466d",
+    "stage4/links_bounds/game/inc/live_pad.gen.hpp": "452552a25dcbea682f6492befd3ae1183fb8eb48a86fa1d8f12823f681dd18bd",
+    "stage4/links_bounds/game/inc/loading_data.gen.hpp": "849f9d3e27e4637eb447bb996df8f0d6002d5cb59add6938574e4910492cd5ec",
+    "stage4/links_bounds/game/inc/menu_data.gen.hpp": "49fa311c73fd6e73ee46f01b971795497017bd999d5db9bae4bab2a90cb6105f",
+    "stage4/links_bounds/game/inc/model_data.gen.hpp": "9431505dac71963de66ed502483d0a88f64c7f54d174465d2cbcdad1e3ab905d",
+    "stage4/links_bounds/game/inc/nav_data.gen.hpp": "23ea4890b6fa1ad3d527c5019b315687c78968527161156babfb8662ca6d61c1",
+    "stage4/links_bounds/game/inc/occlusion_data.gen.hpp": "e4088c99bae70eeac70c94345db55c803fe49e98200d2f53c3d2ee411fed7cb9",
+    "stage4/links_bounds/game/inc/prefab_data.gen.hpp": "26b42010dcd9c46721f0f638bfb23d94483f4c57ade8ea1d0c2a8682c3959663",
+    "stage4/links_bounds/game/inc/probe_data.gen.hpp": "204a60fb832f00ace204cbab488cfc122afddac875201cb7beda75bc991ec053",
+    "stage4/links_bounds/game/inc/procedural.gen.hpp": "91226a3391d928519b54d8750c593619fa2926c159803f42e6d5ad120ccbb0de",
+    "stage4/links_bounds/game/inc/qdvd_stats.hpp": "251b83d92016e57c74cd43cb9469cb42c9944547598698f8d7b4172dbdceb37a",
+    "stage4/links_bounds/game/inc/sample.hpp": "6572f3c9963367671ed0e92da1e56a9321582238f722963c1641e8327938d3a6",
+    "stage4/links_bounds/game/inc/save_system.gen.hpp": "e3383eae697190c1816fd02047c6b7a883628c3985e4376c665ab213105cd879",
+    "stage4/links_bounds/game/inc/scene_data.hpp": "f5f6367dd02f8c4cb5f71c9b2b4b2e639217105ba143691851167c07e43074d9",
+    "stage4/links_bounds/game/inc/scripts/credits.gen.hpp": "f0bd40462eaeaf2101f28c2d26637bb89b0a1c044e18956a84f7a5dfcb61b9b7",
+    "stage4/links_bounds/game/inc/scripts/flow_nodes.hpp": "adb8495c581c1cd302ab3f0db8ff818a3829a773de23c4966787b83c9809720d",
+    "stage4/links_bounds/game/inc/scripts/live_debug.gen.hpp": "95835747f854c64444e9ea9f729710038d58a08a077453a43246f4251f9016db",
+    "stage4/links_bounds/game/inc/scripts/live_logic.gen.hpp": "b6c4942ee35e3efbe1ea73d07166bb944979b01202a26bfb6d1eaab003a01f1c",
+    "stage4/links_bounds/game/inc/scripts/navigation.gen.hpp": "7558460c9443b62554394b013214389fe35d851bf2acb5e6dfdb45643bb46a94",
+    "stage4/links_bounds/game/inc/scripts/screen_fx.gen.hpp": "f5e06dc1d7e7b9707a81594b3c4d141d7f178175b12c5c8281e65b057a3c96c6",
+    "stage4/links_bounds/game/inc/scripts/script.hpp": "c661d07ae8b0281e0e2cf06fab2482af4225d5283b757fe9ec9de6f36cfcb738",
+    "stage4/links_bounds/game/inc/scripts/scroller.gen.hpp": "aed42cf99aae8835da9269e064e5e4f2336309578161fd978cc760bb1d05b6d5",
+    "stage4/links_bounds/game/inc/scripts/sequences.gen.hpp": "f8baddc89f1bd285a1d7bfaded1d6999e5dca6844ba49a704806e758386ae096",
+    "stage4/links_bounds/game/inc/scripts/vu0_kernels.gen.hpp": "cbb95d8e9d1f23ad80c760b510d650a3fa4d0981be082b2b8cf137ba8523cfc2",
+    "stage4/links_bounds/game/inc/scripts/vu_programs.gen.hpp": "d61e0a47ea258ff618db9dbe45688ccfa51f9ad7689a48cd152dce2574b73a3a",
+    "stage4/links_bounds/game/inc/scripts/vu_scripts.gen.hpp": "2664d01d56abf3129d5b89a865eeae66f839f57d825fb264a990c227371c39f0",
+    "stage4/links_bounds/game/inc/shadow_data.gen.hpp": "4837c0cd04135120c346f0e61efcf7f53ca3cbaf9df66660ea92b9958108fd37",
+    "stage4/links_bounds/game/inc/sound_bank.gen.hpp": "fb551ce77da54b7509a3733b62235ecc58d00b358a3de4ee53df69e5d2e8f8f3",
+    "stage4/links_bounds/game/inc/stage2.hpp": "afc8cf8bd3a3d1530d622e409869a3f0213264f1964b8659b47a5a34596f48d2",
+    "stage4/links_bounds/game/inc/survey.hpp": "c101f7e8e0ac14f11dede0f548f19541fa1c827738a3642cf40bd556775ccb40",
+    "stage4/links_bounds/game/inc/terrain_benchmark_route.hpp": "7fa93882adb12016be3614176470ab8155c548c9060e7f60ef427a102fb4db50",
+    "stage4/links_bounds/game/inc/terrain_config.hpp": "84c052637066f7a9e2cd21fe3d4f43d945c2687a82b6c7259b023bdcca23fb03",
+    "stage4/links_bounds/game/inc/terrain_game.hpp": "012fa1bfb5bd49436f7152d6cf77c8354af7c2c0855bd3d44a2634e17a94593a",
+    "stage4/links_bounds/game/inc/terrain_heights.gen.hpp": "4d817d71461c9e08552a477e0f8e8d08e3f9c76579b7dccbafff382d5f4a066e",
+    "stage4/links_bounds/game/inc/texture_data.gen.hpp": "79e92783ff2a734a32faf22eca68ea73045b9433e0b9e8ec0b254d91f7afff8b",
+    "stage4/links_bounds/game/inc/timeline.hpp": "02b5e70439b89cd9c4531bec246675afb399b52bac193653b0c43692cb9e3535",
+    "stage4/links_bounds/game/inc/tyrax/names.gen.hpp": "2dccc812574c22a573a00aa0b709357bd3f67ae88f4b4aeb17c9c8bf17d8406f",
+    "stage4/links_bounds/game/inc/tyrax/script_props.gen.hpp": "8b889d2a970f67d93aa576f5fccd2d109af3a45417a04a88570d2f0f46fa3e17",
+    "stage4/links_bounds/game/inc/tyrax/tyrax.hpp": "62a882eca93147f5887920c9c9f5aa327ee28b15802d9dc6bb1a381cce5a4449",
+    "stage4/links_bounds/game/src/gen/credits.gen.cpp": "b84bc237748fe39ade00f67199e239d4f618b349d6e3007c13047fbe03e7f563",
+    "stage4/links_bounds/game/src/gen/flow_graph.gen.cpp": "59eb28ed29b339f3e00d7ade3ce4b7165813e295e45944ff96f24f7412a7112f",
+    "stage4/links_bounds/game/src/gen/game_collision.gen.cpp": "2809a4a220c590ce6b9dc94e5dfefe11ca4cc234cf9d71382c515df49ac5fa36",
+    "stage4/links_bounds/game/src/gen/game_lighting.gen.cpp": "e653b208ae672013bae83652b3c85425b59789d0c65c7ced06085716a8952879",
+    "stage4/links_bounds/game/src/gen/game_physics.gen.cpp": "20eac2aecce2d1fd331b0dde5667653d95675c41c5b7e94b1a0f0ad4bc686f56",
+    "stage4/links_bounds/game/src/gen/game_scene.gen.cpp": "a39fbd66eeae1efa64f74720f204fb3b7ed7579351d531365fc99ce624e9f692",
+    "stage4/links_bounds/game/src/gen/game_vehicles.gen.cpp": "c530f1f0200ea1a9f1c0420f4af1ef42c518cf23781592dabfdbfd49a2438294",
+    "stage4/links_bounds/game/src/gen/input_map.gen.cpp": "d89bd7e51a764ad41f39ad4679a81d076d594a86ff62dabc632310436b57e948",
+    "stage4/links_bounds/game/src/gen/input_replay.gen.cpp": "c41787877b2adf8fa6da894eafe1dfef019631dae0de6d6ffa95fc63548c0c9e",
+    "stage4/links_bounds/game/src/gen/live_debug.gen.cpp": "a8193d01f70d6743d0bfd3f4103717b50d4ed8578ccbd0e04b23aaa2b45e900b",
+    "stage4/links_bounds/game/src/gen/live_link.gen.cpp": "24f808946415c4dc9fca0b586a689279fb76138df1e7f29d5a056070d81317a0",
+    "stage4/links_bounds/game/src/gen/live_logic.gen.cpp": "7915e90a5ed8b75854f952283e0cb0bb71437c9fb4e072dd12087f7cfecfb152",
+    "stage4/links_bounds/game/src/gen/live_pad.gen.cpp": "6a5d0762cc724c31a745e7deb692b48b2defd59612af352a37610ed434a06360",
+    "stage4/links_bounds/game/src/gen/live_tex.gen.cpp": "7c799c350d8bb6d46ef821062d567964dda46795a53b3422548f92bdae8f4d51",
+    "stage4/links_bounds/game/src/gen/live_time.gen.cpp": "80d239a176c6b96a6eb69bee5181bc9528974aa6a586c52b5b1ef22be269c2b6",
+    "stage4/links_bounds/game/src/gen/livedbg.sym": "9790894bd8c49db116b1027204004ea94ad1bc98e7b259b1a552036521652cc5",
+    "stage4/links_bounds/game/src/gen/livelogic.built": "7c20e53c5dfc6dbdfed19d3b6ca56d1950e9476630d50de94f1198172f3e993c",
+    "stage4/links_bounds/game/src/gen/navigation.gen.cpp": "0f4ce0734795e4fc0c13e5cf12b801ce72eb55ef70e4c69a8ca5b026a950ac0f",
+    "stage4/links_bounds/game/src/gen/object_scripts.gen.cpp": "8fddc3d13e5c3c3232559ea44bdcadecd6fea3e201ce1452c625dfc862730ce9",
+    "stage4/links_bounds/game/src/gen/procedural.gen.cpp": "e07475cb7190eaf723bbb475cce459f2f7b676020cb72721c3d98a03ebde6aac",
+    "stage4/links_bounds/game/src/gen/scene_objects.gen.cpp": "0168466d517acaaaceebbbecbc529fe1bfb1ae6537a7b1c970aeba01b48deb94",
+    "stage4/links_bounds/game/src/gen/screen_fx.gen.cpp": "1f29ba35d1321acfc46b308d21787591b03d878fdbbaecfbd1903e0aecb651d7",
+    "stage4/links_bounds/game/src/gen/scroller.gen.cpp": "799bd3aab0d2f5bd36b256d0ecf791df64b34230994808cc11d0d20e5a9bf31b",
+    "stage4/links_bounds/game/src/gen/sequences.gen.cpp": "c4dfecd1c6a55c3fd82f0e837d41b346b2db8cfdc943b51838cd9ed8c4db29af",
+    "stage4/links_bounds/game/src/gen/vu_programs.gen.cpp": "60ef74bdab9c293ca2fca415aeb38daa287c5bae3abc8e97d6d7db61eef0c1d1",
+    "stage4/links_bounds/game/src/gen/vu_scripts.boot": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stage4/links_bounds/game/src/main.cpp": "83f4981e337f9012dfeca42ce292d4feb5379768dbdb46dea054da979eb3fd52",
+    "stage4/links_bounds/game/src/save_system.gen.cpp": "c2e91833a6bf51febd37ece5742d3ce34cbd03b80b8927c04a1aa97247a09192",
+    "stage4/links_bounds/game/src/scripts/example_interaction.cpp": "46808abd7766854bbb1a88d9663991bd75ea2291b6918f92262bb1a13c99f1a9",
+    "stage4/links_bounds/game/src/terrain_game.cpp": "2e381b14485524f3b0f1e7eca3f3fba8957980c2e8b05eb62b782a997f48233a",
+    "stage4/links_bounds/runtime/capture.hpp": "fd7816273ca6ebae186a583963e71617211f73d8e94aa17ac13b15ae86976204",
+    "stage4/links_bounds/runtime/flight_cull_audit.hpp": "bc41d41240f34814f668d7b98007bfa0411f168f2d2a7abf402bd63fdf441278",
+    "stage4/links_bounds/runtime/guest.hpp": "6bae6b65f42b58d5685da2cf6103e6376d0a765bb61084dd8cabb577233d0e86",
+    "stage4/links_bounds/runtime/height_flight.cpp": "f646a9ac4d562ee42c98e288045e9f06522d59c95cf3e1f87eaf5ab37abd788b",
+    "stage4/links_bounds/runtime/height_flight.hpp": "08bbfc6aec7aab8a3bf2c8d67e7112f25c0b6ac5fcb6d51408f3dde49f39c190",
+    "stage4/links_bounds/runtime/height_flight_vu.cpp": "999397b9e76dd5a791cd93e0ad9f9f3866006e34bca9afaf17df9b3413d7efff",
+    "stage4/links_bounds/runtime/height_flight_vu.hpp": "348615e889a0a13159fcf8171d494187920dd5aa7c06be0445bee95ffb3e2851",
+    "stage4/links_bounds/runtime/height_liveness.hpp": "d6367d05486621d433afb27762d3ef6ae149adee98bd9077742d8e2aab87e833",
+    "stage4/links_bounds/runtime/height_morph.hpp": "85c14643d904afcb11a3d6341cf7db3ac6093e5b2b4fcde78c378b7000e977e8",
+    "stage4/links_bounds/runtime/height_morph_epochs.hpp": "fff1e9140e5ce77ee040a9589ef5365e4a906ca26df0f99e2f1fde20a9adb9c4",
+    "stage4/links_bounds/runtime/height_selection.hpp": "e697f2f1897ea0ae8bfa0df0fe145ea115f562197ce76be3085e793bf0d9a905",
+    "stage4/links_bounds/runtime/resident.hpp": "6987f4c2495602694fe1f9363b76546330d416bd946408a613c35458c4f44fcc",
+    "stage4/links_bounds/build/stapip_bag_packages_bbox.cpp": "f5d6d764b004710508430d4411fdf45f8abacfb3957a1bec878052c279ed40cc",
+    "stage4/links_bounds/build/stapip_qbuffer_renderer.cpp": "171f4c0bf3e1ae6afc72019121efe19024989a06647a8862b39c34bbfce5b310",
+    "stage4/links_bounds/build/build.json": "1a4082acf10ad0444bc3ba97cb3cd23989eb27ccaa7cf493de6d28607a4ff80d",
+    "stage4/links_bounds/build/static.json": "11b270c9892595770dd52c9c04fefeedfdb43d9d54eb5b2c25a7e6a1d76e94ff",
+    "stage4/links_bounds/build/libtyra.a": "2b192160d8d4a708aa30915cba29da0641a8f9edb935a644a28708de762f8bc0",
+    "stage4/links_bounds/build/H2.elf": "da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4",
+    "runs/s4-links_bounds/T1-1/H2.iso": "749792a09b5527ffbb31a5ce43fed36b4dfca08fbbede93666d0a02f00a0127a"
+  },
+  "code": {
+    "bounds.inc": "7b7af4a7b0d336d02b0375d9b6c14bac54d28bf421fafcaf2e9974dbf367ef9a",
+    "campaign.py": "d0bf86c248225211287d6c2d4c2e666cb8a2d23ac17712fc0f550718f9818b71",
+    "changes.py": "8501ed4a6aace06f2a7fd0553ca84fc4721fe397fae23c0efd73fbf6e4bca559",
+    "check_packet.inc": "71bb5681052e275fad343670604aaf2263147de98601a3dfc17e2e7aa2c69687",
+    "diagnose.py": "bd30a8f3c893b7722735df3bd51cffae565fde1bcca4776e332b7c47f565d614",
+    "main_series.py": "0290c5135992a1c9f3f48d5c0d5c3ce2b2668aa91d9857656e304baafba46198",
+    "publish4.py": "29bfd1bd8017e34070b793bf77aaaf5675b22e013fd270cb9a6c889e34e9cb4e",
+    "replay4.py": "fd6e0bb7014d063554f58365c654d3946cff66553bb17ad07fac1947e72c751a",
+    "s4lab.py": "2546c52ce10c31328283e28a699eb8065d0fbdad55b385ee75f1768cb456eb4f",
+    "screen.py": "672faad9f08f146608e172c701609f2fe94fd0031b9c16335f049824ec1929ea",
+    "tables4.py": "75a6f83f62bbbcafa2368ee0bfc999d5879752b77cfc4c11a10f9dfa9f8df0d4",
+    "trials.py": "f509201ecb972f36fc0b91bbf6f7ff66baa796b73b6812637b5f4bd3a29c984a",
+    "verify4.py": "b7a50955982503636f4a1aa6a199c4cca44013d550568861edee876879817409",
+    "views4.py": "57e3003ace8b9a51edb4d261261ee25962068ceacf6b18187621f80378f02674"
+  }
+}
