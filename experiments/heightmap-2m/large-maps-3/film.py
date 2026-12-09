@@ -74,7 +74,8 @@ def thresholds(src,work,out):
         for arm in ARMS:
             c=variant(arm,rt);sim=Run(src,work,c);rows={}
             for i,p in enumerate(poses[:max(due)+1]):
-                t=sim.update(i,p,audit=i in due)
+                # Endpoint delivery is stateful even between sparse high-resolution observations.
+                t=sim.update(i,p)
                 if i not in due:continue
                 q,img=Inspection(work).see(obs,sim,p,t,144)
                 rows[i]={k:t[k]for k in ('hits','credit','ratio','tooCoarse','incomplete','missingData','native','near',
