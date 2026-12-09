@@ -1,0 +1,3802 @@
+{
+  "publication": "051d16f961f5b26baf110a2e38e22cdb8da02413",
+  "runner": "4193b1cb5667c16c3be14383fb7dc5c02d0b1c1d",
+  "inputs": "4777f08ca44f754c63529e7a5ff8a20bb64d2beafb427e79ba4b2db6dde5dc68",
+  "inputCount": 137,
+  "controls": {
+    "S2b64": "905c9fe573e5f328a96d9935312604def5dd58fcac568743e9d260de68d958d0",
+    "S4": "95a02003180f830334e8ab6b4529d48ccaf64575163fff8ebe1acb2c3b41abd3",
+    "S5": "b40aa056cf4431660e44db036924616ca7032709aa49fc69d3dbbf035c177a82"
+  },
+  "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+  "A1": {
+    "2": {
+      "maxPoseErrorMs": 7.640831841362847,
+      "maxTriggerErrorMs": 0.00012546115451428363,
+      "completionSpreadMs": 1.0172526039298191e-05,
+      "strict": false
+    },
+    "3": {
+      "maxPoseErrorMs": 0.0213623046875,
+      "maxTriggerErrorMs": 0.000152587890625,
+      "completionSpreadMs": 3.729926215356727e-05,
+      "strict": true
+    }
+  },
+  "history": {
+    "A1-3-S2b64-legacy-quiet-1 / A1-3-S5-legacy-quiet-1": {
+      "publications": [
+        53,
+        33
+      ],
+      "firstDifferentOperation": [
+        16,
+        [
+          430,
+          7
+        ],
+        [
+          465,
+          14
+        ]
+      ],
+      "sameOperationOrder": false,
+      "different": {
+        "q_generation": {
+          "frames": 1113,
+          "first": 10
+        },
+        "q_drawHash": {
+          "frames": 444,
+          "first": 14
+        },
+        "q_cutHash": {
+          "frames": 86,
+          "first": 14
+        },
+        "pageSequence": {
+          "frames": 893,
+          "first": 87
+        },
+        "job": {
+          "frames": 690,
+          "first": 14
+        },
+        "beneficiary": {
+          "frames": 641,
+          "first": 14
+        },
+        "donor": {
+          "frames": 466,
+          "first": 436
+        }
+      }
+    },
+    "A1-3-S4-legacy-quiet-1 / A1-3-S5-legacy-quiet-1": {
+      "publications": [
+        34,
+        33
+      ],
+      "firstDifferentOperation": [
+        20,
+        [
+          655,
+          2147483658
+        ],
+        [
+          625,
+          2147483668
+        ]
+      ],
+      "sameOperationOrder": false,
+      "different": {
+        "q_generation": {
+          "frames": 480,
+          "first": 103
+        },
+        "q_drawHash": {
+          "frames": 162,
+          "first": 242
+        },
+        "q_cutHash": {
+          "frames": 47,
+          "first": 242
+        },
+        "pageSequence": {
+          "frames": 675,
+          "first": 260
+        },
+        "job": {
+          "frames": 226,
+          "first": 242
+        },
+        "beneficiary": {
+          "frames": 126,
+          "first": 242
+        },
+        "donor": {
+          "frames": 123,
+          "first": 438
+        }
+      }
+    },
+    "B1-3-S5-legacy-light-1 / B1-3-S5-legacy-probe-1": {
+      "publications": [
+        32,
+        32
+      ],
+      "firstDifferentOperation": null,
+      "sameOperationOrder": true,
+      "different": {
+        "q_generation": {
+          "frames": 59,
+          "first": 73
+        },
+        "q_drawHash": {
+          "frames": 7,
+          "first": 242
+        },
+        "q_cutHash": {
+          "frames": 16,
+          "first": 242
+        },
+        "pageSequence": {
+          "frames": 12,
+          "first": 277
+        },
+        "job": {
+          "frames": 16,
+          "first": 242
+        },
+        "beneficiary": {
+          "frames": 14,
+          "first": 242
+        },
+        "donor": {
+          "frames": 2,
+          "first": 712
+        }
+      }
+    },
+    "B1-3-S5-legacy-quiet-1 / B1-3-S5-legacy-probe-1": {
+      "publications": [
+        32,
+        32
+      ],
+      "firstDifferentOperation": null,
+      "sameOperationOrder": true,
+      "different": {
+        "q_generation": {
+          "frames": 57,
+          "first": 73
+        },
+        "q_drawHash": {
+          "frames": 7,
+          "first": 242
+        },
+        "q_cutHash": {
+          "frames": 16,
+          "first": 242
+        },
+        "pageSequence": {
+          "frames": 13,
+          "first": 259
+        },
+        "job": {
+          "frames": 16,
+          "first": 242
+        },
+        "beneficiary": {
+          "frames": 14,
+          "first": 242
+        },
+        "donor": {
+          "frames": 2,
+          "first": 712
+        }
+      }
+    },
+    "B1-3-S5-restart-quiet-1 / B1-3-S5-restart-probe-1": {
+      "publications": [
+        31,
+        32
+      ],
+      "firstDifferentOperation": null,
+      "sameOperationOrder": false,
+      "different": {
+        "q_generation": {
+          "frames": 122,
+          "first": 26
+        },
+        "q_drawHash": {
+          "frames": 11,
+          "first": 241
+        },
+        "q_cutHash": {
+          "frames": 33,
+          "first": 181
+        },
+        "pageSequence": {
+          "frames": 13,
+          "first": 244
+        },
+        "job": {
+          "frames": 38,
+          "first": 181
+        },
+        "beneficiary": {
+          "frames": 12,
+          "first": 326
+        },
+        "donor": {
+          "frames": 14,
+          "first": 184
+        }
+      }
+    }
+  },
+  "cleanReproduction": {
+    "elf": true,
+    "library": true,
+    "iso": true,
+    "turnDraw": true,
+    "builds": true
+  },
+  "boots": {
+    "A1-2-S2b64-legacy-quiet-1": {
+      "identity": {
+        "baseOverlay": "0ac1961106c4f800b1f8a20578292d1920cefe327ebdcbf91a2c0ff3ccabbc4b",
+        "controlELF": "905c9fe573e5f328a96d9935312604def5dd58fcac568743e9d260de68d958d0",
+        "overlay": "ca71d8b2705a5157e71c6fff7498bb70ae774f015a9f32a2953f4027d4c2c063",
+        "arm": "S2b64",
+        "build": "s6-build-S2b64-ca71d8b2705a5157-174ad1161ec8",
+        "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "linked": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "elf": "248490476ac83f100742819250d619d7fd03a91222b6d7c3b7f76799d84bf37e",
+        "kit": "4777f08ca44f754c63529e7a5ff8a20bb64d2beafb427e79ba4b2db6dde5dc68",
+        "pcsx2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "protocol": "c903e8977f2d032cbd409a7da164bc556a6df49343aaa03feef0da25a7e9e384",
+        "case": {
+          "name": "legacy",
+          "frames": 1210,
+          "route": 1,
+          "film": true,
+          "rich": 2,
+          "speed": 0
+        },
+        "boot": 1,
+        "label": "A1-2-S2b64-legacy-quiet-1"
+      },
+      "iso": "80cfa2aeafc906ddcf0ba43a11732029d89cccc22c0d64ebf5d2c9c6f9b4817e",
+      "payload": "7e96fb025d4cb5cf98d0ef88caf2cf43ddd49af770ed55e766e56ebdb974cc52",
+      "mailbox": [
+        827147345,
+        1,
+        2638704,
+        13509088,
+        0,
+        263712041,
+        51,
+        3342336,
+        0,
+        10502,
+        47,
+        1210,
+        0,
+        2968,
+        0,
+        5,
+        1365,
+        1595392,
+        3145728,
+        64,
+        1,
+        0
+      ],
+      "timings": {
+        "poses": 1210,
+        "cameraSHA256": "315b508cd3f468bc0c845475926902ce628decbcbb33434b3ff6d0bd3e554320",
+        "ticksPerField": 4920119.833333333,
+        "fieldMs": 16.683349044234664,
+        "stepMs": 33.366665310329864,
+        "wraps": 3,
+        "maxGapMs": 580.2838711208767,
+        "startMs": 1108.5766262478298,
+        "elapsedMs": 40347.93884277344,
+        "origin": 2751801857,
+        "finalSlipMs": 7.640794542100695,
+        "speedFraction": 0.9998106351203117,
+        "lateCount": 6,
+        "firstLate": 1204,
+        "longPeriods": [
+          1204
+        ],
+        "overBudget": 393,
+        "timeMs": {
+          "work": {
+            "median": 7.70111083984375,
+            "p95": 17.414947509765625,
+            "p99": 28.680433078342023,
+            "max": 40.98445298936632
+          },
+          "planner": {
+            "median": 6.57682630750868,
+            "p95": 16.575206163194444,
+            "p99": 27.251775309244792,
+            "max": 39.70549180772569
+          },
+          "period": {
+            "median": 33.366665310329864,
+            "p95": 33.366729736328125,
+            "p99": 33.369571940104166,
+            "max": 41.007178412543404
+          },
+          "clock_end": {
+            "median": 0.3799404568142361,
+            "p95": 0.9980116102430553,
+            "p99": 2.0505430772569455,
+            "max": 10.82089572482639
+          },
+          "stall": {
+            "median": 0.007876925998263888,
+            "p95": 0.007876925998263888,
+            "p99": 0.007876925998263888,
+            "max": 0.030337863498263888
+          },
+          "late": {
+            "median": 0.00013224283854166666,
+            "p95": 0.00017293294270833334,
+            "p99": 0.009352620442708355,
+            "max": 7.640831841362847
+          },
+          "paceWait": {
+            "median": 25.642842610677082,
+            "p95": 31.070924207899306,
+            "p99": 31.554715847439244,
+            "max": 31.773142496744793
+          },
+          "endPeriodLessPacing": {
+            "median": 7.723480224609375,
+            "p95": 17.43732706705729,
+            "p99": 28.702812635633688,
+            "max": 41.00889756944444
+          }
+        },
+        "turn": {
+          "late": 0.0001220703125,
+          "planner": 10.375369601779514,
+          "work": 22.029320610894096,
+          "period": 33.36662462022569,
+          "clock_end": 10.82089572482639,
+          "stall": 0.007876925998263888
+        },
+        "turnTriangles": 14568,
+        "turnPackages": 277,
+        "turnRecording": 1309,
+        "turnSequence": 9758,
+        "turnAgeMs": 39639.59851074219,
+        "traceEvents": 1899,
+        "capture": {
+          "readStart": 27.000125461154514,
+          "readEnd": 27.35326470269097,
+          "flipOut": 22.276784261067707,
+          "withinNext": true,
+          "pose": 1188
+        }
+      },
+      "sceneMs": 895.9912855360243,
+      "terrainInitMs": 894.2058681911892,
+      "loopWorkMs": 10195.838548448352,
+      "overAdmission": 0,
+      "reads": 51,
+      "ledgerBytes": 464040,
+      "qdrBytes": 1371832,
+      "turnDraw": 3167041429,
+      "depth": {
+        "frame": 1188,
+        "reference": "A-signature-1188-1188",
+        "pose": [
+          -211.19998168945312,
+          285.611572265625,
+          -158.3999786376953,
+          -204.1363983154297,
+          280.9168701171875,
+          -153.102294921875
+        ],
+        "published": 52,
+        "drawn": 29,
+        "records": 19725,
+        "triangles": 14568,
+        "admissionLimit": 15000,
+        "nearP95": 0.838181412766884,
+        "nearReference": 128321,
+        "nearShared": 126962,
+        "nearMissing": 1359,
+        "nativeOnly": 1359,
+        "nativeOnlyBeyondBothEdges2px": 483,
+        "extra": 8156,
+        "rgbSHA256": "479940913070b6707f3000314d5c9631f724e0eb2e5d79b1424d82b93f530c66",
+        "disc": "80cfa2aeafc906ddcf0ba43a11732029d89cccc22c0d64ebf5d2c9c6f9b4817e",
+        "payload": "7e96fb025d4cb5cf98d0ef88caf2cf43ddd49af770ed55e766e56ebdb974cc52",
+        "elf": "248490476ac83f100742819250d619d7fd03a91222b6d7c3b7f76799d84bf37e"
+      },
+      "progress": {
+        "targetSHA256": "9a46fbdebd6674012f1530664daef5ac7fbeb26052c843535c048b5dd71607c9",
+        "held": {
+          "total": 123,
+          "served": 43,
+          "within30": 32,
+          "byGameTime": 29,
+          "pending": 3,
+          "expired": 77,
+          "servedP95ms": 12339.893027072478
+        },
+        "all": {
+          "total": 226,
+          "served": 92,
+          "within30": 81,
+          "byGameTime": 77,
+          "pending": 12,
+          "expired": 122,
+          "servedP95ms": 8090.854182095003
+        },
+        "after1128": {
+          "previous": 7,
+          "newOrPending": {
+            "total": 21,
+            "served": 0,
+            "within30": 0,
+            "byGameTime": 0,
+            "pending": 3,
+            "expired": 18,
+            "servedP95ms": null
+          },
+          "firstPublication": 1138,
+          "firstGain": null,
+          "firstLinkedDonor": null
+        },
+        "linked": [
+          [
+            491,
+            513
+          ],
+          [
+            582,
+            604
+          ],
+          [
+            741,
+            797
+          ],
+          [
+            1058,
+            1086
+          ]
+        ]
+      }
+    },
+    "A1-2-S4-legacy-quiet-1": {
+      "identity": {
+        "baseOverlay": "be903065418c8537ffd4868ff2b312a6f950c708e0c0bf7cb8f766a61c3d3207",
+        "controlELF": "95a02003180f830334e8ab6b4529d48ccaf64575163fff8ebe1acb2c3b41abd3",
+        "overlay": "fd93b94f2caadd3de976442673a527b21b76af0b590714fe2673f0fef9a22e7f",
+        "arm": "S4",
+        "build": "s6-build-S4-fd93b94f2caadd3d-174ad1161ec8",
+        "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "linked": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "elf": "c83b2c5f777e217de035497875f32a811381e07114d927b3725648bc68092c19",
+        "kit": "4777f08ca44f754c63529e7a5ff8a20bb64d2beafb427e79ba4b2db6dde5dc68",
+        "pcsx2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "protocol": "c903e8977f2d032cbd409a7da164bc556a6df49343aaa03feef0da25a7e9e384",
+        "case": {
+          "name": "legacy",
+          "frames": 1210,
+          "route": 1,
+          "film": true,
+          "rich": 2,
+          "speed": 0
+        },
+        "boot": 1,
+        "label": "A1-2-S4-legacy-quiet-1"
+      },
+      "iso": "ba174ca05fbe3ec5f5b6ca2a98b2e37b41408ab27b3eb408a85dcc689c66cfbc",
+      "payload": "f994a247cb0359cfa0a6130d5b777f3204bd8c0e33c5469523c8c61b622808ef",
+      "mailbox": [
+        827147345,
+        1,
+        2637424,
+        13628384,
+        0,
+        263620658,
+        31,
+        2031616,
+        0,
+        10091,
+        35,
+        1210,
+        0,
+        2828,
+        0,
+        5,
+        1365,
+        1595392,
+        3145728,
+        64,
+        1,
+        0
+      ],
+      "timings": {
+        "poses": 1210,
+        "cameraSHA256": "315b508cd3f468bc0c845475926902ce628decbcbb33434b3ff6d0bd3e554320",
+        "ticksPerField": 4920119.833333333,
+        "fieldMs": 16.683349044234664,
+        "stepMs": 33.366665310329864,
+        "wraps": 3,
+        "maxGapMs": 580.693593343099,
+        "startMs": 1107.9962327745225,
+        "elapsedMs": 40340.29822794596,
+        "origin": 2756883305,
+        "finalSlipMs": 0.00017293294270833334,
+        "speedFraction": 1.000000003278182,
+        "lateCount": 0,
+        "firstLate": null,
+        "longPeriods": [],
+        "overBudget": 1,
+        "timeMs": {
+          "work": {
+            "median": 1.4148017035590277,
+            "p95": 2.0213494194878465,
+            "p99": 2.760038384331598,
+            "max": 17.788133409288193
+          },
+          "planner": {
+            "median": 0.3566724989149306,
+            "p95": 0.8431728786892361,
+            "p99": 0.9023673502604168,
+            "max": 1.0370652940538194
+          },
+          "period": {
+            "median": 33.366665310329864,
+            "p95": 33.366729736328125,
+            "p99": 33.370782877604164,
+            "max": 33.386193169487846
+          },
+          "clock_end": {
+            "median": 0.3773125542534722,
+            "p95": 0.8681260850694399,
+            "p99": 2.026948649088544,
+            "max": 16.395192464192707
+          },
+          "stall": {
+            "median": 0.007876925998263888,
+            "p95": 0.007876925998263888,
+            "p99": 0.007876925998263888,
+            "max": 0.030337863498263888
+          },
+          "late": {
+            "median": 0.00012885199652777778,
+            "p95": 0.00016954210069444444,
+            "p99": 0.004250217013888903,
+            "max": 0.019646538628472224
+          },
+          "paceWait": {
+            "median": 31.92831759982639,
+            "p95": 32.13897230360243,
+            "p99": 32.4410923936632,
+            "max": 32.594814724392364
+          },
+          "endPeriodLessPacing": {
+            "median": 1.4392971462673612,
+            "p95": 2.043773057725694,
+            "p99": 2.8220879448784757,
+            "max": 17.810557047526043
+          }
+        },
+        "turn": {
+          "late": 8.816189236111111e-05,
+          "planner": 0.4625922309027778,
+          "work": 17.788133409288193,
+          "period": 33.36662801106771,
+          "clock_end": 16.395192464192707,
+          "stall": 0.007876925998263888
+        },
+        "turnTriangles": 19104,
+        "turnPackages": 370,
+        "turnRecording": 1309,
+        "turnSequence": 9676,
+        "turnAgeMs": 39639.598476833766,
+        "traceEvents": 1039,
+        "capture": {
+          "readStart": 27.000111897786457,
+          "readEnd": 27.353254530164932,
+          "flipOut": 18.12641059027778,
+          "withinNext": true,
+          "pose": 1188
+        }
+      },
+      "sceneMs": 895.6589931911892,
+      "terrainInitMs": 893.8960028754341,
+      "loopWorkMs": 1804.012234157986,
+      "overAdmission": 22,
+      "reads": 31,
+      "ledgerBytes": 483400,
+      "qdrBytes": 1351192,
+      "turnDraw": 2552614829,
+      "depth": {
+        "frame": 1188,
+        "reference": "A-signature-1188-1188",
+        "pose": [
+          -211.19998168945312,
+          285.611572265625,
+          -158.3999786376953,
+          -204.1363983154297,
+          280.9168701171875,
+          -153.102294921875
+        ],
+        "published": 58,
+        "drawn": 38,
+        "records": 26310,
+        "triangles": 19104,
+        "admissionLimit": 15000,
+        "nearP95": 0.838181412766884,
+        "nearReference": 128321,
+        "nearShared": 126962,
+        "nearMissing": 1359,
+        "nativeOnly": 1359,
+        "nativeOnlyBeyondBothEdges2px": 483,
+        "extra": 8157,
+        "rgbSHA256": "bf2570b500624e89ea716b720b6bee9e62bf23661b8ac655d25095301950e729",
+        "disc": "ba174ca05fbe3ec5f5b6ca2a98b2e37b41408ab27b3eb408a85dcc689c66cfbc",
+        "payload": "f994a247cb0359cfa0a6130d5b777f3204bd8c0e33c5469523c8c61b622808ef",
+        "elf": "c83b2c5f777e217de035497875f32a811381e07114d927b3725648bc68092c19"
+      },
+      "progress": {
+        "targetSHA256": "9a46fbdebd6674012f1530664daef5ac7fbeb26052c843535c048b5dd71607c9",
+        "held": {
+          "total": 123,
+          "served": 34,
+          "within30": 27,
+          "byGameTime": 26,
+          "pending": 4,
+          "expired": 85,
+          "servedP95ms": 13545.856173027883
+        },
+        "all": {
+          "total": 226,
+          "served": 76,
+          "within30": 69,
+          "byGameTime": 68,
+          "pending": 12,
+          "expired": 138,
+          "servedP95ms": 1771.3136723836265
+        },
+        "after1128": {
+          "previous": 2,
+          "newOrPending": {
+            "total": 26,
+            "served": 0,
+            "within30": 0,
+            "byGameTime": 0,
+            "pending": 4,
+            "expired": 22,
+            "servedP95ms": null
+          },
+          "firstPublication": 1197,
+          "firstGain": null,
+          "firstLinkedDonor": null
+        },
+        "linked": [
+          [
+            600,
+            625
+          ]
+        ]
+      }
+    },
+    "A1-2-S5-legacy-quiet-1": {
+      "identity": {
+        "baseOverlay": "1c1dcca2b6ca11d474d59ab5d81db3c04078761c94d93934ce815a48c9b25036",
+        "controlELF": "b40aa056cf4431660e44db036924616ca7032709aa49fc69d3dbbf035c177a82",
+        "overlay": "a143f00e36970adbad8088baec7fe5baa0ddbddcddf18898481ae0a9fa187e60",
+        "arm": "S5",
+        "build": "s6-build-S5-a143f00e36970adb-174ad1161ec8",
+        "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "linked": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "elf": "1906ba0d12a230919e56a385aae4e73562778d7f37dd90f778f4e488f2f0eea8",
+        "kit": "4777f08ca44f754c63529e7a5ff8a20bb64d2beafb427e79ba4b2db6dde5dc68",
+        "pcsx2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "protocol": "c903e8977f2d032cbd409a7da164bc556a6df49343aaa03feef0da25a7e9e384",
+        "case": {
+          "name": "legacy",
+          "frames": 1210,
+          "route": 1,
+          "film": true,
+          "rich": 2,
+          "speed": 0
+        },
+        "boot": 1,
+        "label": "A1-2-S5-legacy-quiet-1"
+      },
+      "iso": "d0055245da71c67c784773ec78dde04ed5e725d4f2accee04daf1d5e2b13ff27",
+      "payload": "b7364cd0d7b145c1c990491734e05fac6e1945a5492c9ebabcebd6c4dd0e631a",
+      "mailbox": [
+        827147345,
+        1,
+        2638888,
+        13631456,
+        0,
+        264280810,
+        32,
+        2097152,
+        0,
+        10201,
+        34,
+        1210,
+        0,
+        2702,
+        0,
+        5,
+        1365,
+        1595392,
+        3145728,
+        64,
+        1,
+        0
+      ],
+      "timings": {
+        "poses": 1210,
+        "cameraSHA256": "315b508cd3f468bc0c845475926902ce628decbcbb33434b3ff6d0bd3e554320",
+        "ticksPerField": 4920120.0,
+        "fieldMs": 16.683349609375,
+        "stepMs": 33.366665310329864,
+        "wraps": 3,
+        "maxGapMs": 580.692847357856,
+        "startMs": 1107.995581732856,
+        "elapsedMs": 40340.29819403755,
+        "origin": 2756883497,
+        "finalSlipMs": 0.00013902452256944444,
+        "speedFraction": 1.0000000041187416,
+        "lateCount": 0,
+        "firstLate": null,
+        "longPeriods": [],
+        "overBudget": 1,
+        "timeMs": {
+          "work": {
+            "median": 1.4186164008246527,
+            "p95": 2.0028889973958335,
+            "p99": 2.7883075629340297,
+            "max": 18.321170383029514
+          },
+          "planner": {
+            "median": 0.3374701605902778,
+            "p95": 0.9611260308159721,
+            "p99": 1.024151340060764,
+            "max": 1.1199408637152777
+          },
+          "period": {
+            "median": 33.366665310329864,
+            "p95": 33.366729736328125,
+            "p99": 33.3706829155816,
+            "max": 33.38732571072049
+          },
+          "clock_end": {
+            "median": 0.3788960774739583,
+            "p95": 0.8381205240885417,
+            "p99": 1.9850891113281321,
+            "max": 16.952711317274307
+          },
+          "stall": {
+            "median": 0.007876925998263888,
+            "p95": 0.007876925998263888,
+            "p99": 0.007876925998263888,
+            "max": 0.030337863498263888
+          },
+          "late": {
+            "median": 0.00012885199652777778,
+            "p95": 0.00016954210069444444,
+            "p99": 0.004168429904513907,
+            "max": 0.020768907335069444
+          },
+          "paceWait": {
+            "median": 31.925401475694443,
+            "p95": 32.165054660373265,
+            "p99": 32.43236029730903,
+            "max": 32.530246310763886
+          },
+          "endPeriodLessPacing": {
+            "median": 1.4429965549045138,
+            "p95": 2.0253092447916665,
+            "p99": 2.8151671006944445,
+            "max": 18.345638699001736
+          }
+        },
+        "turn": {
+          "late": 9.833441840277778e-05,
+          "planner": 0.4717848036024306,
+          "work": 18.321170383029514,
+          "period": 33.366658528645836,
+          "clock_end": 16.952711317274307,
+          "stall": 0.007876925998263888
+        },
+        "turnTriangles": 19136,
+        "turnPackages": 366,
+        "turnRecording": 1309,
+        "turnSequence": 9675,
+        "turnAgeMs": 39639.5984870063,
+        "traceEvents": 1100,
+        "capture": {
+          "readStart": 27.000118679470486,
+          "readEnd": 27.353257921006943,
+          "flipOut": 18.657118055555557,
+          "withinNext": true,
+          "pose": 1188
+        }
+      },
+      "sceneMs": 897.8880513509115,
+      "terrainInitMs": 896.1344740125868,
+      "loopWorkMs": 1826.393090142144,
+      "overAdmission": 22,
+      "reads": 32,
+      "ledgerBytes": 483400,
+      "qdrBytes": 1352656,
+      "turnDraw": 2584451370,
+      "depth": {
+        "frame": 1188,
+        "reference": "A-signature-1188-1188",
+        "pose": [
+          -211.19998168945312,
+          285.611572265625,
+          -158.3999786376953,
+          -204.1363983154297,
+          280.9168701171875,
+          -153.102294921875
+        ],
+        "published": 58,
+        "drawn": 38,
+        "records": 26202,
+        "triangles": 19136,
+        "admissionLimit": 15000,
+        "nearP95": 0.838181412766884,
+        "nearReference": 128321,
+        "nearShared": 126962,
+        "nearMissing": 1359,
+        "nativeOnly": 1359,
+        "nativeOnlyBeyondBothEdges2px": 483,
+        "extra": 8157,
+        "rgbSHA256": "bf2570b500624e89ea716b720b6bee9e62bf23661b8ac655d25095301950e729",
+        "disc": "d0055245da71c67c784773ec78dde04ed5e725d4f2accee04daf1d5e2b13ff27",
+        "payload": "b7364cd0d7b145c1c990491734e05fac6e1945a5492c9ebabcebd6c4dd0e631a",
+        "elf": "1906ba0d12a230919e56a385aae4e73562778d7f37dd90f778f4e488f2f0eea8"
+      },
+      "progress": {
+        "targetSHA256": "9a46fbdebd6674012f1530664daef5ac7fbeb26052c843535c048b5dd71607c9",
+        "held": {
+          "total": 123,
+          "served": 36,
+          "within30": 29,
+          "byGameTime": 27,
+          "pending": 3,
+          "expired": 84,
+          "servedP95ms": 13465.77505238851
+        },
+        "all": {
+          "total": 226,
+          "served": 86,
+          "within30": 79,
+          "byGameTime": 76,
+          "pending": 6,
+          "expired": 134,
+          "servedP95ms": 1971.2340511745876
+        },
+        "after1128": {
+          "previous": 3,
+          "newOrPending": {
+            "total": 25,
+            "served": 0,
+            "within30": 0,
+            "byGameTime": 0,
+            "pending": 3,
+            "expired": 22,
+            "servedP95ms": null
+          },
+          "firstPublication": 1209,
+          "firstGain": null,
+          "firstLinkedDonor": null
+        },
+        "linked": [
+          [
+            738,
+            799
+          ]
+        ]
+      }
+    },
+    "A1-3-S2b64-legacy-quiet-1": {
+      "identity": {
+        "baseOverlay": "0ac1961106c4f800b1f8a20578292d1920cefe327ebdcbf91a2c0ff3ccabbc4b",
+        "controlELF": "905c9fe573e5f328a96d9935312604def5dd58fcac568743e9d260de68d958d0",
+        "overlay": "ca71d8b2705a5157e71c6fff7498bb70ae774f015a9f32a2953f4027d4c2c063",
+        "arm": "S2b64",
+        "build": "s6-build-S2b64-ca71d8b2705a5157-174ad1161ec8",
+        "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "linked": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "elf": "248490476ac83f100742819250d619d7fd03a91222b6d7c3b7f76799d84bf37e",
+        "kit": "4777f08ca44f754c63529e7a5ff8a20bb64d2beafb427e79ba4b2db6dde5dc68",
+        "pcsx2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "protocol": "c903e8977f2d032cbd409a7da164bc556a6df49343aaa03feef0da25a7e9e384",
+        "case": {
+          "name": "legacy",
+          "frames": 1210,
+          "route": 1,
+          "film": true,
+          "rich": 3,
+          "speed": 0
+        },
+        "boot": 1,
+        "label": "A1-3-S2b64-legacy-quiet-1"
+      },
+      "iso": "d4d2decbc46dbefefdd3476f3ac56042705a85519397e96cea7a703a6c9803be",
+      "payload": "d386b56a4d000eb19a8b7786fe436de96010fec6e1b0c679b70059b553464d51",
+      "mailbox": [
+        827147345,
+        1,
+        2641056,
+        13509088,
+        0,
+        263885161,
+        51,
+        3342336,
+        0,
+        10342,
+        54,
+        1210,
+        0,
+        2968,
+        0,
+        5,
+        1365,
+        1595392,
+        3145728,
+        64,
+        1,
+        0
+      ],
+      "timings": {
+        "poses": 1210,
+        "cameraSHA256": "315b508cd3f468bc0c845475926902ce628decbcbb33434b3ff6d0bd3e554320",
+        "ticksPerField": 4920119.833333333,
+        "fieldMs": 16.683349044234664,
+        "stepMs": 50.04999796549479,
+        "wraps": 4,
+        "maxGapMs": 580.267832438151,
+        "startMs": 1108.5767584906685,
+        "elapsedMs": 60510.44737752279,
+        "origin": 2751801817,
+        "finalSlipMs": 0.00014919704861111112,
+        "speedFraction": 1.0000000026897904,
+        "lateCount": 0,
+        "firstLate": null,
+        "longPeriods": [],
+        "overBudget": 316,
+        "timeMs": {
+          "work": {
+            "median": 7.285241021050347,
+            "p95": 17.6953620062934,
+            "p99": 29.507514377170164,
+            "max": 32.01673041449653
+          },
+          "planner": {
+            "median": 6.133310953776042,
+            "p95": 16.577657063802082,
+            "p99": 28.191529812283058,
+            "max": 30.577212863498264
+          },
+          "period": {
+            "median": 50.04999796549479,
+            "p95": 50.05005900065104,
+            "p99": 50.050082465277775,
+            "max": 50.071261935763886
+          },
+          "clock_end": {
+            "median": 0.3840569390190972,
+            "p95": 1.0001729329427083,
+            "p99": 2.0315180121527803,
+            "max": 11.574686686197916
+          },
+          "stall": {
+            "median": 0.007876925998263888,
+            "p95": 0.007876925998263888,
+            "p99": 0.007876925998263888,
+            "max": 0.03711276584201389
+          },
+          "late": {
+            "median": 0.00012885199652777778,
+            "p95": 0.00016954210069444444,
+            "p99": 0.00017293294270833334,
+            "max": 0.0213623046875
+          },
+          "paceWait": {
+            "median": 42.741984049479164,
+            "p95": 47.75531616210938,
+            "p99": 48.24869696723091,
+            "max": 48.46265665690104
+          },
+          "endPeriodLessPacing": {
+            "median": 7.307620578342014,
+            "p95": 17.717737494574653,
+            "p99": 29.77889295789932,
+            "max": 48.76057264539931
+          }
+        },
+        "turn": {
+          "late": 0.00016615125868055556,
+          "planner": 10.403557671440971,
+          "work": 22.823008219401043,
+          "period": 50.05003187391493,
+          "clock_end": 11.574686686197916,
+          "stall": 0.007876925998263888
+        },
+        "turnTriangles": 14568,
+        "turnPackages": 277,
+        "turnRecording": 1309,
+        "turnSequence": 9700,
+        "turnAgeMs": 59459.39774915907,
+        "traceEvents": 1997,
+        "capture": {
+          "readStart": 42.00012885199653,
+          "readEnd": 42.35328165690104,
+          "flipOut": 23.07016330295139,
+          "withinNext": true,
+          "pose": 1188
+        }
+      },
+      "sceneMs": 896.5735744900173,
+      "terrainInitMs": 894.7928907606337,
+      "loopWorkMs": 9887.825961642795,
+      "overAdmission": 0,
+      "reads": 51,
+      "ledgerBytes": 464040,
+      "qdrBytes": 1374184,
+      "turnDraw": 3167041429,
+      "depth": {
+        "frame": 1188,
+        "reference": "A-signature-1188-1188",
+        "pose": [
+          -211.19998168945312,
+          285.611572265625,
+          -158.3999786376953,
+          -204.1363983154297,
+          280.9168701171875,
+          -153.102294921875
+        ],
+        "published": 52,
+        "drawn": 29,
+        "records": 19725,
+        "triangles": 14568,
+        "admissionLimit": 15000,
+        "nearP95": 0.838181412766884,
+        "nearReference": 128321,
+        "nearShared": 126962,
+        "nearMissing": 1359,
+        "nativeOnly": 1359,
+        "nativeOnlyBeyondBothEdges2px": 483,
+        "extra": 8156,
+        "rgbSHA256": "479940913070b6707f3000314d5c9631f724e0eb2e5d79b1424d82b93f530c66",
+        "disc": "d4d2decbc46dbefefdd3476f3ac56042705a85519397e96cea7a703a6c9803be",
+        "payload": "d386b56a4d000eb19a8b7786fe436de96010fec6e1b0c679b70059b553464d51",
+        "elf": "248490476ac83f100742819250d619d7fd03a91222b6d7c3b7f76799d84bf37e"
+      },
+      "progress": {
+        "targetSHA256": "9a46fbdebd6674012f1530664daef5ac7fbeb26052c843535c048b5dd71607c9",
+        "held": {
+          "total": 123,
+          "served": 42,
+          "within30": 32,
+          "byGameTime": 28,
+          "pending": 3,
+          "expired": 78,
+          "servedP95ms": 18430.579129367386
+        },
+        "all": {
+          "total": 226,
+          "served": 90,
+          "within30": 80,
+          "byGameTime": 73,
+          "pending": 12,
+          "expired": 124,
+          "servedP95ms": 13270.75224507649
+        },
+        "after1128": {
+          "previous": 3,
+          "newOrPending": {
+            "total": 25,
+            "served": 4,
+            "within30": 1,
+            "byGameTime": 0,
+            "pending": 3,
+            "expired": 18,
+            "servedP95ms": 14577.05717976888
+          },
+          "firstPublication": 1142,
+          "firstGain": 1142,
+          "firstLinkedDonor": null
+        },
+        "linked": [
+          [
+            490,
+            512
+          ],
+          [
+            581,
+            603
+          ],
+          [
+            736,
+            790
+          ],
+          [
+            1079,
+            1106
+          ]
+        ]
+      }
+    },
+    "A1-3-S4-legacy-quiet-1": {
+      "identity": {
+        "baseOverlay": "be903065418c8537ffd4868ff2b312a6f950c708e0c0bf7cb8f766a61c3d3207",
+        "controlELF": "95a02003180f830334e8ab6b4529d48ccaf64575163fff8ebe1acb2c3b41abd3",
+        "overlay": "fd93b94f2caadd3de976442673a527b21b76af0b590714fe2673f0fef9a22e7f",
+        "arm": "S4",
+        "build": "s6-build-S4-fd93b94f2caadd3d-174ad1161ec8",
+        "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "linked": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "elf": "c83b2c5f777e217de035497875f32a811381e07114d927b3725648bc68092c19",
+        "kit": "4777f08ca44f754c63529e7a5ff8a20bb64d2beafb427e79ba4b2db6dde5dc68",
+        "pcsx2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "protocol": "c903e8977f2d032cbd409a7da164bc556a6df49343aaa03feef0da25a7e9e384",
+        "case": {
+          "name": "legacy",
+          "frames": 1210,
+          "route": 1,
+          "film": true,
+          "rich": 3,
+          "speed": 0
+        },
+        "boot": 1,
+        "label": "A1-3-S4-legacy-quiet-1"
+      },
+      "iso": "61a46b1401e4332ecc43a9ad61d95e90e63aab4671d480595c327390fbc8dd26",
+      "payload": "ee22850672624b7c888736a13d523ced5868e6223ae7644058b170c76d74bcc4",
+      "mailbox": [
+        827147345,
+        1,
+        2637832,
+        13628384,
+        0,
+        264130378,
+        31,
+        2031616,
+        0,
+        10106,
+        35,
+        1210,
+        0,
+        2828,
+        0,
+        5,
+        1365,
+        1595392,
+        3145728,
+        64,
+        1,
+        0
+      ],
+      "timings": {
+        "poses": 1210,
+        "cameraSHA256": "315b508cd3f468bc0c845475926902ce628decbcbb33434b3ff6d0bd3e554320",
+        "ticksPerField": 4920120.0,
+        "fieldMs": 16.683349609375,
+        "stepMs": 50.04999796549479,
+        "wraps": 4,
+        "maxGapMs": 580.6195814344618,
+        "startMs": 1107.9539964463975,
+        "elapsedMs": 60510.447326660156,
+        "origin": 2756895761,
+        "finalSlipMs": 9.1552734375e-05,
+        "speedFraction": 1.0000000035303498,
+        "lateCount": 0,
+        "firstLate": null,
+        "longPeriods": [],
+        "overBudget": 1,
+        "timeMs": {
+          "work": {
+            "median": 1.4267849392361112,
+            "p95": 2.003297254774305,
+            "p99": 2.797835828993059,
+            "max": 17.816762288411457
+          },
+          "planner": {
+            "median": 0.3582933213975694,
+            "p95": 0.8409145779079861,
+            "p99": 0.9031019422743056,
+            "max": 1.0293341742621527
+          },
+          "period": {
+            "median": 50.04999796549479,
+            "p95": 50.05005900065104,
+            "p99": 50.055797526041665,
+            "max": 50.067599826388886
+          },
+          "clock_end": {
+            "median": 0.3767496744791667,
+            "p95": 0.8566134982638863,
+            "p99": 2.0599724663628485,
+            "max": 16.404937744140625
+          },
+          "stall": {
+            "median": 0.007876925998263888,
+            "p95": 0.007876925998263888,
+            "p99": 0.007876925998263888,
+            "max": 0.030348036024305556
+          },
+          "late": {
+            "median": 0.00013224283854166666,
+            "p95": 0.00016954210069444444,
+            "p99": 0.00596883138020841,
+            "max": 0.017696804470486112
+          },
+          "paceWait": {
+            "median": 48.601352267795136,
+            "p95": 48.805520968967016,
+            "p99": 48.960002712673614,
+            "max": 49.27833048502604
+          },
+          "endPeriodLessPacing": {
+            "median": 1.4492085774739583,
+            "p95": 2.0257107204861104,
+            "p99": 2.8649652777777805,
+            "max": 27.11160617404514
+          }
+        },
+        "turn": {
+          "late": 0.00012885199652777778,
+          "planner": 0.5032382541232638,
+          "work": 17.816762288411457,
+          "period": 50.049967447916664,
+          "clock_end": 16.404937744140625,
+          "stall": 0.007876925998263888
+        },
+        "turnTriangles": 19104,
+        "turnPackages": 370,
+        "turnRecording": 1309,
+        "turnSequence": 9677,
+        "turnAgeMs": 59459.39771185981,
+        "traceEvents": 1056,
+        "capture": {
+          "readStart": 42.00011528862847,
+          "readEnd": 42.35325453016493,
+          "flipOut": 18.155080159505207,
+          "withinNext": true,
+          "pose": 1188
+        }
+      },
+      "sceneMs": 897.5476820203993,
+      "terrainInitMs": 895.6243828667534,
+      "loopWorkMs": 1812.0905456542969,
+      "overAdmission": 22,
+      "reads": 31,
+      "ledgerBytes": 483400,
+      "qdrBytes": 1351600,
+      "turnDraw": 2552614829,
+      "depth": {
+        "frame": 1188,
+        "reference": "A-signature-1188-1188",
+        "pose": [
+          -211.19998168945312,
+          285.611572265625,
+          -158.3999786376953,
+          -204.1363983154297,
+          280.9168701171875,
+          -153.102294921875
+        ],
+        "published": 58,
+        "drawn": 38,
+        "records": 26310,
+        "triangles": 19104,
+        "admissionLimit": 15000,
+        "nearP95": 0.838181412766884,
+        "nearReference": 128321,
+        "nearShared": 126962,
+        "nearMissing": 1359,
+        "nativeOnly": 1359,
+        "nativeOnlyBeyondBothEdges2px": 483,
+        "extra": 8157,
+        "rgbSHA256": "bf2570b500624e89ea716b720b6bee9e62bf23661b8ac655d25095301950e729",
+        "disc": "61a46b1401e4332ecc43a9ad61d95e90e63aab4671d480595c327390fbc8dd26",
+        "payload": "ee22850672624b7c888736a13d523ced5868e6223ae7644058b170c76d74bcc4",
+        "elf": "c83b2c5f777e217de035497875f32a811381e07114d927b3725648bc68092c19"
+      },
+      "progress": {
+        "targetSHA256": "9a46fbdebd6674012f1530664daef5ac7fbeb26052c843535c048b5dd71607c9",
+        "held": {
+          "total": 123,
+          "served": 35,
+          "within30": 29,
+          "byGameTime": 27,
+          "pending": 4,
+          "expired": 84,
+          "servedP95ms": 20067.78716362847
+        },
+        "all": {
+          "total": 226,
+          "served": 78,
+          "within30": 72,
+          "byGameTime": 69,
+          "pending": 12,
+          "expired": 136,
+          "servedP95ms": 3028.3130094740113
+        },
+        "after1128": {
+          "previous": 2,
+          "newOrPending": {
+            "total": 26,
+            "served": 0,
+            "within30": 0,
+            "byGameTime": 0,
+            "pending": 4,
+            "expired": 22,
+            "servedP95ms": null
+          },
+          "firstPublication": 1195,
+          "firstGain": null,
+          "firstLinkedDonor": null
+        },
+        "linked": [
+          [
+            744,
+            803
+          ]
+        ]
+      }
+    },
+    "A1-3-S5-legacy-quiet-1": {
+      "identity": {
+        "baseOverlay": "1c1dcca2b6ca11d474d59ab5d81db3c04078761c94d93934ce815a48c9b25036",
+        "controlELF": "b40aa056cf4431660e44db036924616ca7032709aa49fc69d3dbbf035c177a82",
+        "overlay": "a143f00e36970adbad8088baec7fe5baa0ddbddcddf18898481ae0a9fa187e60",
+        "arm": "S5",
+        "build": "s6-build-S5-a143f00e36970adb-174ad1161ec8",
+        "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "linked": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "elf": "1906ba0d12a230919e56a385aae4e73562778d7f37dd90f778f4e488f2f0eea8",
+        "kit": "4777f08ca44f754c63529e7a5ff8a20bb64d2beafb427e79ba4b2db6dde5dc68",
+        "pcsx2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "protocol": "c903e8977f2d032cbd409a7da164bc556a6df49343aaa03feef0da25a7e9e384",
+        "case": {
+          "name": "legacy",
+          "frames": 1210,
+          "route": 1,
+          "film": true,
+          "rich": 3,
+          "speed": 0
+        },
+        "boot": 1,
+        "label": "A1-3-S5-legacy-quiet-1"
+      },
+      "iso": "d668d9fb19c5215cb98dac0c36909eb208b1f8a662076ba798b3675ca58a1a4e",
+      "payload": "15431b166a422ec33e237cb21adadb0b7ea248d18542c93ff18989c7c84db542",
+      "mailbox": [
+        827147345,
+        1,
+        2638936,
+        13631456,
+        0,
+        264282245,
+        32,
+        2097152,
+        0,
+        10204,
+        34,
+        1210,
+        0,
+        2702,
+        0,
+        5,
+        1365,
+        1595392,
+        3145728,
+        64,
+        1,
+        0
+      ],
+      "timings": {
+        "poses": 1210,
+        "cameraSHA256": "315b508cd3f468bc0c845475926902ce628decbcbb33434b3ff6d0bd3e554320",
+        "ticksPerField": 4920120.0,
+        "fieldMs": 16.683349609375,
+        "stepMs": 50.04999796549479,
+        "wraps": 4,
+        "maxGapMs": 580.6978759765625,
+        "startMs": 1108.0006103515625,
+        "elapsedMs": 60510.44734361437,
+        "origin": 2756882014,
+        "finalSlipMs": 0.00010850694444444444,
+        "speedFraction": 1.0000000032501632,
+        "lateCount": 0,
+        "firstLate": null,
+        "longPeriods": [],
+        "overBudget": 1,
+        "timeMs": {
+          "work": {
+            "median": 1.4207017686631944,
+            "p95": 2.008995225694444,
+            "p99": 2.800481228298612,
+            "max": 18.359212239583332
+          },
+          "planner": {
+            "median": 0.3432278103298611,
+            "p95": 0.956973605685764,
+            "p99": 1.030610080295139,
+            "max": 1.133697509765625
+          },
+          "period": {
+            "median": 50.04999457465278,
+            "p95": 50.05006239149306,
+            "p99": 50.05659274631076,
+            "max": 50.06714206271701
+          },
+          "clock_end": {
+            "median": 0.3788960774739583,
+            "p95": 0.8291015624999997,
+            "p99": 2.0421982150607674,
+            "max": 16.952389187282986
+          },
+          "stall": {
+            "median": 0.007876925998263888,
+            "p95": 0.007876925998263888,
+            "p99": 0.007876925998263888,
+            "max": 0.029283311631944444
+          },
+          "late": {
+            "median": 0.00013224283854166666,
+            "p95": 0.00017293294270833334,
+            "p99": 0.006727294921875071,
+            "max": 0.017300075954861112
+          },
+          "paceWait": {
+            "median": 48.606608072916664,
+            "p95": 48.81512247721354,
+            "p99": 48.97015231662326,
+            "max": 49.243387858072914
+          },
+          "endPeriodLessPacing": {
+            "median": 1.4431220160590277,
+            "p95": 2.0314093695746527,
+            "p99": 2.831144205729167,
+            "max": 26.63903130425347
+          }
+        },
+        "turn": {
+          "late": 0.0001220703125,
+          "planner": 0.4959445529513889,
+          "work": 18.359212239583332,
+          "period": 50.049957275390625,
+          "clock_end": 16.952389187282986,
+          "stall": 0.007876925998263888
+        },
+        "turnTriangles": 19136,
+        "turnPackages": 366,
+        "turnRecording": 1309,
+        "turnSequence": 9676,
+        "turnAgeMs": 59459.397705078125,
+        "traceEvents": 1102,
+        "capture": {
+          "readStart": 42.000152587890625,
+          "readEnd": 42.353291829427086,
+          "flipOut": 18.69518364800347,
+          "withinNext": true,
+          "pose": 1188
+        }
+      },
+      "sceneMs": 897.8900587293837,
+      "terrainInitMs": 896.1393398708767,
+      "loopWorkMs": 1833.9862433539497,
+      "overAdmission": 22,
+      "reads": 32,
+      "ledgerBytes": 483400,
+      "qdrBytes": 1352704,
+      "turnDraw": 2584451370,
+      "depth": {
+        "frame": 1188,
+        "reference": "A-signature-1188-1188",
+        "pose": [
+          -211.19998168945312,
+          285.611572265625,
+          -158.3999786376953,
+          -204.1363983154297,
+          280.9168701171875,
+          -153.102294921875
+        ],
+        "published": 58,
+        "drawn": 38,
+        "records": 26202,
+        "triangles": 19136,
+        "admissionLimit": 15000,
+        "nearP95": 0.838181412766884,
+        "nearReference": 128321,
+        "nearShared": 126962,
+        "nearMissing": 1359,
+        "nativeOnly": 1359,
+        "nativeOnlyBeyondBothEdges2px": 483,
+        "extra": 8157,
+        "rgbSHA256": "bf2570b500624e89ea716b720b6bee9e62bf23661b8ac655d25095301950e729",
+        "disc": "d668d9fb19c5215cb98dac0c36909eb208b1f8a662076ba798b3675ca58a1a4e",
+        "payload": "15431b166a422ec33e237cb21adadb0b7ea248d18542c93ff18989c7c84db542",
+        "elf": "1906ba0d12a230919e56a385aae4e73562778d7f37dd90f778f4e488f2f0eea8"
+      },
+      "progress": {
+        "targetSHA256": "9a46fbdebd6674012f1530664daef5ac7fbeb26052c843535c048b5dd71607c9",
+        "held": {
+          "total": 123,
+          "served": 36,
+          "within30": 29,
+          "byGameTime": 27,
+          "pending": 3,
+          "expired": 84,
+          "servedP95ms": 20035.058285183375
+        },
+        "all": {
+          "total": 226,
+          "served": 86,
+          "within30": 79,
+          "byGameTime": 76,
+          "pending": 6,
+          "expired": 134,
+          "servedP95ms": 2780.05460357666
+        },
+        "after1128": {
+          "previous": 3,
+          "newOrPending": {
+            "total": 25,
+            "served": 0,
+            "within30": 0,
+            "byGameTime": 0,
+            "pending": 3,
+            "expired": 22,
+            "servedP95ms": null
+          },
+          "firstPublication": 1209,
+          "firstGain": null,
+          "firstLinkedDonor": null
+        },
+        "linked": [
+          [
+            738,
+            796
+          ]
+        ]
+      }
+    },
+    "A2-1-S4-legacy-quiet-1": {
+      "identity": {
+        "baseOverlay": "be903065418c8537ffd4868ff2b312a6f950c708e0c0bf7cb8f766a61c3d3207",
+        "controlELF": "95a02003180f830334e8ab6b4529d48ccaf64575163fff8ebe1acb2c3b41abd3",
+        "overlay": "fd93b94f2caadd3de976442673a527b21b76af0b590714fe2673f0fef9a22e7f",
+        "arm": "S4",
+        "build": "s6-build-S4-fd93b94f2caadd3d-174ad1161ec8",
+        "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "linked": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "elf": "c83b2c5f777e217de035497875f32a811381e07114d927b3725648bc68092c19",
+        "kit": "4777f08ca44f754c63529e7a5ff8a20bb64d2beafb427e79ba4b2db6dde5dc68",
+        "pcsx2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "protocol": "c903e8977f2d032cbd409a7da164bc556a6df49343aaa03feef0da25a7e9e384",
+        "case": {
+          "name": "legacy",
+          "frames": 1210,
+          "route": 1,
+          "film": true,
+          "rich": 1,
+          "speed": 0
+        },
+        "boot": 1,
+        "label": "A2-1-S4-legacy-quiet-1"
+      },
+      "iso": "87e33e6cc744f9f077dcc5e1161fbceee6ae80474d88d914dbae6b1dd27c9d3b",
+      "payload": "0bffa8557f26214dd3667f6dd99122ac26f73f50c9abab95ca95d9310ccc6914",
+      "mailbox": [
+        827147345,
+        1,
+        2636056,
+        13628384,
+        0,
+        263832673,
+        28,
+        1835008,
+        0,
+        10063,
+        35,
+        1210,
+        0,
+        2700,
+        0,
+        5,
+        1365,
+        1595392,
+        3145728,
+        64,
+        1,
+        0
+      ],
+      "timings": {
+        "poses": 1210,
+        "cameraSHA256": "315b508cd3f468bc0c845475926902ce628decbcbb33434b3ff6d0bd3e554320",
+        "ticksPerField": 4920120.0,
+        "fieldMs": 16.683349609375,
+        "stepMs": 16.683332655164932,
+        "wraps": 2,
+        "maxGapMs": 580.6566331651476,
+        "startMs": 1107.9962327745225,
+        "elapsedMs": 20171.944963243273,
+        "origin": 2756883305,
+        "finalSlipMs": 1.7960883246527777,
+        "speedFraction": 0.9999109762022381,
+        "lateCount": 21,
+        "firstLate": 1189,
+        "longPeriods": [
+          1189
+        ],
+        "overBudget": 1,
+        "timeMs": {
+          "work": {
+            "median": 1.4084676106770833,
+            "p95": 1.9839626736111104,
+            "p99": 2.860480007595488,
+            "max": 17.73621283637153
+          },
+          "planner": {
+            "median": 0.3293117947048611,
+            "p95": 0.8388943142361112,
+            "p99": 0.8949683973524308,
+            "max": 1.0423685709635417
+          },
+          "period": {
+            "median": 16.683332655164932,
+            "p95": 16.683393690321182,
+            "p99": 16.68715589735243,
+            "max": 18.47915988498264
+          },
+          "clock_end": {
+            "median": 0.3787740071614583,
+            "p95": 0.8587666829427066,
+            "p99": 2.0750141059027793,
+            "max": 16.371443006727432
+          },
+          "stall": {
+            "median": 0.007876925998263888,
+            "p95": 0.007876925998263888,
+            "p99": 0.007876925998263888,
+            "max": 0.030337863498263888
+          },
+          "late": {
+            "median": 0.00013224283854166666,
+            "p95": 0.00017293294270833334,
+            "p99": 1.7960332573784723,
+            "max": 1.7960883246527777
+          },
+          "paceWait": {
+            "median": 15.25154283311632,
+            "p95": 15.531494140624998,
+            "p99": 15.812153591579861,
+            "max": 15.902418348524305
+          },
+          "endPeriodLessPacing": {
+            "median": 1.4315083821614583,
+            "p95": 2.006382242838541,
+            "p99": 2.9179833984375025,
+            "max": 17.758626302083332
+          }
+        },
+        "turn": {
+          "late": 9.494357638888889e-05,
+          "planner": 0.4625651041666667,
+          "work": 17.73621283637153,
+          "period": 16.683291965060764,
+          "clock_end": 16.371443006727432,
+          "stall": 0.007876925998263888
+        },
+        "turnTriangles": 19104,
+        "turnPackages": 370,
+        "turnRecording": 1309,
+        "turnSequence": 9668,
+        "turnAgeMs": 19819.799289279516,
+        "traceEvents": 982,
+        "capture": {
+          "readStart": 18.0849609375,
+          "readEnd": 18.438096788194443,
+          "flipOut": 18.074486626519096,
+          "withinNext": false,
+          "pose": 1188
+        }
+      },
+      "sceneMs": 896.298560248481,
+      "terrainInitMs": 894.6149122450087,
+      "loopWorkMs": 1778.3470391167534,
+      "overAdmission": 22,
+      "reads": 28,
+      "ledgerBytes": 483400,
+      "qdrBytes": 1349824,
+      "turnDraw": 2552614829,
+      "depth": {
+        "frame": 1188,
+        "reference": "A-signature-1188-1188",
+        "pose": [
+          -211.19998168945312,
+          285.611572265625,
+          -158.3999786376953,
+          -204.1363983154297,
+          280.9168701171875,
+          -153.102294921875
+        ],
+        "published": 58,
+        "drawn": 38,
+        "records": 26310,
+        "triangles": 19104,
+        "admissionLimit": 15000,
+        "nearP95": 0.838181412766884,
+        "nearReference": 128321,
+        "nearShared": 126962,
+        "nearMissing": 1359,
+        "nativeOnly": 1359,
+        "nativeOnlyBeyondBothEdges2px": 483,
+        "extra": 8157,
+        "rgbSHA256": "bf2570b500624e89ea716b720b6bee9e62bf23661b8ac655d25095301950e729",
+        "disc": "87e33e6cc744f9f077dcc5e1161fbceee6ae80474d88d914dbae6b1dd27c9d3b",
+        "payload": "0bffa8557f26214dd3667f6dd99122ac26f73f50c9abab95ca95d9310ccc6914",
+        "elf": "c83b2c5f777e217de035497875f32a811381e07114d927b3725648bc68092c19"
+      },
+      "progress": {
+        "targetSHA256": "9a46fbdebd6674012f1530664daef5ac7fbeb26052c843535c048b5dd71607c9",
+        "held": {
+          "total": 123,
+          "served": 33,
+          "within30": 26,
+          "byGameTime": 26,
+          "pending": 4,
+          "expired": 86,
+          "servedP95ms": 7059.369307454426
+        },
+        "all": {
+          "total": 226,
+          "served": 74,
+          "within30": 67,
+          "byGameTime": 67,
+          "pending": 12,
+          "expired": 140,
+          "servedP95ms": 964.1982277764199
+        },
+        "after1128": {
+          "previous": 2,
+          "newOrPending": {
+            "total": 26,
+            "served": 0,
+            "within30": 0,
+            "byGameTime": 0,
+            "pending": 4,
+            "expired": 22,
+            "servedP95ms": null
+          },
+          "firstPublication": 1196,
+          "firstGain": null,
+          "firstLinkedDonor": null
+        },
+        "linked": [
+          [
+            616,
+            642
+          ]
+        ]
+      }
+    },
+    "A2-1-S5-legacy-quiet-1": {
+      "identity": {
+        "baseOverlay": "1c1dcca2b6ca11d474d59ab5d81db3c04078761c94d93934ce815a48c9b25036",
+        "controlELF": "b40aa056cf4431660e44db036924616ca7032709aa49fc69d3dbbf035c177a82",
+        "overlay": "a143f00e36970adbad8088baec7fe5baa0ddbddcddf18898481ae0a9fa187e60",
+        "arm": "S5",
+        "build": "s6-build-S5-a143f00e36970adb-174ad1161ec8",
+        "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "linked": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "elf": "1906ba0d12a230919e56a385aae4e73562778d7f37dd90f778f4e488f2f0eea8",
+        "kit": "4777f08ca44f754c63529e7a5ff8a20bb64d2beafb427e79ba4b2db6dde5dc68",
+        "pcsx2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "protocol": "c903e8977f2d032cbd409a7da164bc556a6df49343aaa03feef0da25a7e9e384",
+        "case": {
+          "name": "legacy",
+          "frames": 1210,
+          "route": 1,
+          "film": true,
+          "rich": 1,
+          "speed": 0
+        },
+        "boot": 1,
+        "label": "A2-1-S5-legacy-quiet-1"
+      },
+      "iso": "f196869a0b9eccd7bda56c6ec3f82b0ef2ea9e7bcc8c66ab125528d5ebab177a",
+      "payload": "9e4eebc00fd5acf3035e62a81da34344a1d69971f9151b16bd6c3f5f86fa2d03",
+      "mailbox": [
+        827147345,
+        1,
+        2637712,
+        13631456,
+        0,
+        264282245,
+        28,
+        1835008,
+        0,
+        10198,
+        34,
+        1210,
+        0,
+        2702,
+        0,
+        5,
+        1365,
+        1595392,
+        3145728,
+        64,
+        1,
+        0
+      ],
+      "timings": {
+        "poses": 1210,
+        "cameraSHA256": "315b508cd3f468bc0c845475926902ce628decbcbb33434b3ff6d0bd3e554320",
+        "ticksPerField": 4920120.0,
+        "fieldMs": 16.683349609375,
+        "stepMs": 16.683332655164932,
+        "wraps": 2,
+        "maxGapMs": 580.6978759765625,
+        "startMs": 1108.0006103515625,
+        "elapsedMs": 20172.484208848742,
+        "origin": 2756882014,
+        "finalSlipMs": 2.3353339301215277,
+        "speedFraction": 0.999884246841878,
+        "lateCount": 21,
+        "firstLate": 1189,
+        "longPeriods": [
+          1189
+        ],
+        "overBudget": 1,
+        "timeMs": {
+          "work": {
+            "median": 1.4029812282986112,
+            "p95": 2.00738525390625,
+            "p99": 2.8231937662760425,
+            "max": 18.27511257595486
+          },
+          "planner": {
+            "median": 0.3262837727864583,
+            "p95": 0.9594326443142356,
+            "p99": 1.0276520453559035,
+            "max": 1.0992702907986112
+          },
+          "period": {
+            "median": 16.683332655164932,
+            "p95": 16.683393690321182,
+            "p99": 16.689721679687498,
+            "max": 19.018374972873264
+          },
+          "clock_end": {
+            "median": 0.3787604437934028,
+            "p95": 0.8385165744357618,
+            "p99": 2.04450344509549,
+            "max": 16.755126953125
+          },
+          "stall": {
+            "median": 0.007876925998263888,
+            "p95": 0.007876925998263888,
+            "p99": 0.007876925998263888,
+            "max": 0.020955403645833332
+          },
+          "late": {
+            "median": 0.00013224283854166666,
+            "p95": 0.00017293294270833334,
+            "p99": 2.335323215060764,
+            "max": 2.3353780110677085
+          },
+          "paceWait": {
+            "median": 15.25789048936632,
+            "p95": 15.585877143012151,
+            "p99": 15.814625379774306,
+            "max": 15.88124254014757
+          },
+          "endPeriodLessPacing": {
+            "median": 1.4262932671440973,
+            "p95": 2.0298014322916664,
+            "p99": 2.863470594618057,
+            "max": 18.297522650824654
+          }
+        },
+        "turn": {
+          "late": 0.00016276041666666666,
+          "planner": 0.487457275390625,
+          "work": 18.27511257595486,
+          "period": 16.68340386284722,
+          "clock_end": 16.755126953125,
+          "stall": 0.007876925998263888
+        },
+        "turnTriangles": 19136,
+        "turnPackages": 366,
+        "turnRecording": 1309,
+        "turnSequence": 9667,
+        "turnAgeMs": 19819.799357096355,
+        "traceEvents": 1051,
+        "capture": {
+          "readStart": 18.624243842230904,
+          "readEnd": 18.97738308376736,
+          "flipOut": 18.61376953125,
+          "withinNext": false,
+          "pose": 1188
+        }
+      },
+      "sceneMs": 897.8900587293837,
+      "terrainInitMs": 896.1393398708767,
+      "loopWorkMs": 1802.276370578342,
+      "overAdmission": 22,
+      "reads": 28,
+      "ledgerBytes": 483400,
+      "qdrBytes": 1351480,
+      "turnDraw": 2584451370,
+      "depth": {
+        "frame": 1188,
+        "reference": "A-signature-1188-1188",
+        "pose": [
+          -211.19998168945312,
+          285.611572265625,
+          -158.3999786376953,
+          -204.1363983154297,
+          280.9168701171875,
+          -153.102294921875
+        ],
+        "published": 58,
+        "drawn": 38,
+        "records": 26202,
+        "triangles": 19136,
+        "admissionLimit": 15000,
+        "nearP95": 0.838181412766884,
+        "nearReference": 128321,
+        "nearShared": 126962,
+        "nearMissing": 1359,
+        "nativeOnly": 1359,
+        "nativeOnlyBeyondBothEdges2px": 483,
+        "extra": 8157,
+        "rgbSHA256": "bf2570b500624e89ea716b720b6bee9e62bf23661b8ac655d25095301950e729",
+        "disc": "f196869a0b9eccd7bda56c6ec3f82b0ef2ea9e7bcc8c66ab125528d5ebab177a",
+        "payload": "9e4eebc00fd5acf3035e62a81da34344a1d69971f9151b16bd6c3f5f86fa2d03",
+        "elf": "1906ba0d12a230919e56a385aae4e73562778d7f37dd90f778f4e488f2f0eea8"
+      },
+      "progress": {
+        "targetSHA256": "9a46fbdebd6674012f1530664daef5ac7fbeb26052c843535c048b5dd71607c9",
+        "held": {
+          "total": 123,
+          "served": 36,
+          "within30": 29,
+          "byGameTime": 29,
+          "pending": 3,
+          "expired": 84,
+          "servedP95ms": 6959.284554375542
+        },
+        "all": {
+          "total": 226,
+          "served": 85,
+          "within30": 78,
+          "byGameTime": 78,
+          "pending": 6,
+          "expired": 135,
+          "servedP95ms": 1017.6737494574647
+        },
+        "after1128": {
+          "previous": 3,
+          "newOrPending": {
+            "total": 25,
+            "served": 0,
+            "within30": 0,
+            "byGameTime": 0,
+            "pending": 3,
+            "expired": 22,
+            "servedP95ms": null
+          },
+          "firstPublication": 1209,
+          "firstGain": null,
+          "firstLinkedDonor": null
+        },
+        "linked": []
+      }
+    },
+    "B1-3-S5-legacy-quiet-1": {
+      "identity": {
+        "baseOverlay": "1c1dcca2b6ca11d474d59ab5d81db3c04078761c94d93934ce815a48c9b25036",
+        "controlELF": "b40aa056cf4431660e44db036924616ca7032709aa49fc69d3dbbf035c177a82",
+        "overlay": "a143f00e36970adbad8088baec7fe5baa0ddbddcddf18898481ae0a9fa187e60",
+        "arm": "S5",
+        "build": "s6-build-S5-a143f00e36970adb-174ad1161ec8",
+        "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "linked": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "elf": "1906ba0d12a230919e56a385aae4e73562778d7f37dd90f778f4e488f2f0eea8",
+        "kit": "4777f08ca44f754c63529e7a5ff8a20bb64d2beafb427e79ba4b2db6dde5dc68",
+        "pcsx2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "protocol": "c903e8977f2d032cbd409a7da164bc556a6df49343aaa03feef0da25a7e9e384",
+        "case": {
+          "name": "legacy",
+          "frames": 1196,
+          "route": 1,
+          "film": true,
+          "rich": 13,
+          "speed": 0
+        },
+        "boot": 1,
+        "label": "B1-3-S5-legacy-quiet-1"
+      },
+      "iso": "7701239ab645eba04b9d07e07ccd8584f58293c2eff3bdfe723fa49ad50ce304",
+      "payload": "ff53bb4cf376d3017f2245e962de3ac39e49634fb3146fbea4e8823868297c38",
+      "mailbox": [
+        827147345,
+        1,
+        1820416,
+        13631456,
+        0,
+        263087133,
+        32,
+        2097152,
+        0,
+        9693,
+        33,
+        1196,
+        0,
+        2702,
+        0,
+        5,
+        1365,
+        1595392,
+        3145728,
+        64,
+        1,
+        0
+      ],
+      "timings": {
+        "poses": 1196,
+        "cameraSHA256": "9697c49ace51d505d83feb029344f1072b68d7fd0aba81ddedcf212a69a091e7",
+        "ticksPerField": 4920120.0,
+        "fieldMs": 16.683349609375,
+        "stepMs": 50.04999796549479,
+        "wraps": 4,
+        "maxGapMs": 577.0869581434462,
+        "startMs": 1108.0006069607205,
+        "elapsedMs": 59809.74742296007,
+        "origin": 2756882014,
+        "finalSlipMs": 0.00015936957465277778,
+        "speedFraction": 1.0000000024378335,
+        "lateCount": 0,
+        "firstLate": null,
+        "longPeriods": [],
+        "overBudget": 1,
+        "timeMs": {
+          "work": {
+            "median": 1.4182603624131944,
+            "p95": 1.992452663845486,
+            "p99": 2.7334409586588513,
+            "max": 18.38111029730903
+          },
+          "planner": {
+            "median": 0.3391147189670139,
+            "p95": 0.9580403645833333,
+            "p99": 1.0326846652560764,
+            "max": 1.1272684733072917
+          },
+          "period": {
+            "median": 50.04999796549479,
+            "p95": 50.05006239149306,
+            "p99": 50.056703830295135,
+            "max": 50.06714206271701
+          },
+          "clock_end": {
+            "median": 0.3788960774739583,
+            "p95": 0.8281568739149304,
+            "p99": 2.037875366210937,
+            "max": 16.974205864800346
+          },
+          "stall": {
+            "median": 0.007876925998263888,
+            "p95": 0.007876925998263888,
+            "p99": 0.007876925998263888,
+            "max": 0.027048746744791668
+          },
+          "late": {
+            "median": 0.00013224283854166666,
+            "p95": 0.00016954210069444444,
+            "p99": 0.0068050808376735805,
+            "max": 0.017303466796875
+          },
+          "paceWait": {
+            "median": 48.60929701063368,
+            "p95": 48.82705722384983,
+            "p99": 49.000461154513886,
+            "max": 49.243428548177086
+          },
+          "endPeriodLessPacing": {
+            "median": 1.441864013671875,
+            "p95": 2.0178856743706595,
+            "p99": 2.755836859809025,
+            "max": 18.40349663628472
+          }
+        },
+        "turn": {
+          "late": 0.00014580620659722222,
+          "planner": 0.4959920247395833,
+          "work": 18.38111029730903,
+          "period": 50.05003526475694,
+          "clock_end": 16.974205864800346,
+          "stall": 0.007876925998263888
+        },
+        "turnTriangles": 19136,
+        "turnPackages": 366,
+        "turnRecording": 1309,
+        "turnSequence": 9676,
+        "turnAgeMs": 59459.397728814016,
+        "traceEvents": 1087
+      },
+      "sceneMs": 893.8812628851997,
+      "terrainInitMs": 892.086903889974,
+      "loopWorkMs": 1805.5599873860676,
+      "overAdmission": 8,
+      "reads": 32,
+      "ledgerBytes": 483400,
+      "qdrBytes": 1337000,
+      "turnDraw": 2584451370
+    },
+    "B1-3-S5-legacy-probe-1": {
+      "identity": {
+        "baseOverlay": "1c1dcca2b6ca11d474d59ab5d81db3c04078761c94d93934ce815a48c9b25036",
+        "controlELF": "b40aa056cf4431660e44db036924616ca7032709aa49fc69d3dbbf035c177a82",
+        "overlay": "fe4d69892e4d1189d21d415eecf6ef12b51fbaec8faae4f381e45f526c8868b4",
+        "arm": "S5",
+        "build": "s6-build-S5-fe4d69892e4d1189-c60f677db6a0",
+        "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "linked": "c60f677db6a06b90747f96bf112695bd2ebd30e9aceb26d773c0c82206aa9e50",
+        "elf": "17d483bfbe4f20b8f16386ced087a97b914a9169129062ff3387135e7f5a8b4c",
+        "kit": "4777f08ca44f754c63529e7a5ff8a20bb64d2beafb427e79ba4b2db6dde5dc68",
+        "pcsx2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "protocol": "c903e8977f2d032cbd409a7da164bc556a6df49343aaa03feef0da25a7e9e384",
+        "case": {
+          "name": "legacy",
+          "frames": 1196,
+          "route": 1,
+          "film": true,
+          "rich": 13,
+          "speed": 0
+        },
+        "boot": 1,
+        "label": "B1-3-S5-legacy-probe-1"
+      },
+      "iso": "5655920941624e5261c6c782ee1b60cd4ea50fe30a515735aa57b04884d89304",
+      "payload": "cba501ecafbd26eca24bd94ae5b155de445e3c5479d0fbab525c244bf733a6a4",
+      "mailbox": [
+        827147345,
+        1,
+        2350640,
+        14172384,
+        0,
+        262562513,
+        32,
+        2097152,
+        0,
+        9694,
+        33,
+        1196,
+        0,
+        2707,
+        0,
+        5,
+        1365,
+        1595392,
+        3145728,
+        64,
+        1,
+        0
+      ],
+      "timings": {
+        "poses": 1196,
+        "cameraSHA256": "9697c49ace51d505d83feb029344f1072b68d7fd0aba81ddedcf212a69a091e7",
+        "ticksPerField": 4920119.5,
+        "fieldMs": 16.683347913953995,
+        "stepMs": 50.04999796549479,
+        "wraps": 4,
+        "maxGapMs": 576.9710693359375,
+        "startMs": 1107.8956264919705,
+        "elapsedMs": 59809.74739922417,
+        "origin": 2756912554,
+        "finalSlipMs": 0.00013563368055555556,
+        "speedFraction": 1.00000000283469,
+        "lateCount": 0,
+        "firstLate": null,
+        "longPeriods": [],
+        "overBudget": 1,
+        "timeMs": {
+          "work": {
+            "median": 1.4229058159722223,
+            "p95": 1.9985521104600694,
+            "p99": 2.7382387288411425,
+            "max": 18.579976399739582
+          },
+          "planner": {
+            "median": 0.3368259006076389,
+            "p95": 0.9567264133029514,
+            "p99": 1.032899644639757,
+            "max": 1.1234029134114583
+          },
+          "period": {
+            "median": 50.04999457465278,
+            "p95": 50.05006239149306,
+            "p99": 50.056608547634546,
+            "max": 50.06480238172743
+          },
+          "clock_end": {
+            "median": 0.3824700249565972,
+            "p95": 0.8441646999782985,
+            "p99": 2.0473335774739576,
+            "max": 17.18210177951389
+          },
+          "stall": {
+            "median": 0.007924397786458334,
+            "p95": 0.007924397786458334,
+            "p99": 0.008087158203125,
+            "max": 0.030385335286458332
+          },
+          "late": {
+            "median": 0.00013224283854166666,
+            "p95": 0.00016954210069444444,
+            "p99": 0.006756930881076381,
+            "max": 0.01495361328125
+          },
+          "paceWait": {
+            "median": 48.604756673177086,
+            "p95": 48.814759996202255,
+            "p99": 48.99035271538629,
+            "max": 49.22522650824653
+          },
+          "endPeriodLessPacing": {
+            "median": 1.4457227918836806,
+            "p95": 2.0223876953124997,
+            "p99": 2.7606216769748233,
+            "max": 18.602359347873264
+          }
+        },
+        "turn": {
+          "late": 0.0001220703125,
+          "planner": 0.4902072482638889,
+          "work": 18.579976399739582,
+          "period": 50.049967447916664,
+          "clock_end": 17.18210177951389,
+          "stall": 0.008087158203125
+        },
+        "turnTriangles": 19136,
+        "turnPackages": 366,
+        "turnRecording": 1309,
+        "turnSequence": 9676,
+        "turnAgeMs": 59459.397705078125,
+        "traceEvents": 1087
+      },
+      "sceneMs": 892.066674126519,
+      "terrainInitMs": 890.3080003526476,
+      "loopWorkMs": 1809.3672553168403,
+      "overAdmission": 8,
+      "reads": 32,
+      "ledgerBytes": 1013624,
+      "qdrBytes": 1337000,
+      "turnDraw": 2584451370,
+      "renderer": {
+        "storage": 530224,
+        "changes": 792,
+        "dropped": 0,
+        "overflow": 0,
+        "sameInput": false,
+        "turn": {
+          "iteration": 1188,
+          "bank": 1,
+          "sequence": 9676,
+          "recordSeq": 1190,
+          "commands": 43,
+          "bags": 39,
+          "commandHash": 2647129576,
+          "markers": 4,
+          "boxPackages": 332,
+          "bakedBuilds": 319,
+          "bakedHits": 5,
+          "retainedBuilds": 320,
+          "retainedHits": 0,
+          "refreshes": 0,
+          "stampHits": 0,
+          "packets": 11,
+          "vifQwords": 2482,
+          "nativeQwords": 1508,
+          "batches": 1,
+          "transfers": 1,
+          "launches": 354,
+          "lastWaited": 9660,
+          "gsSequence": 9660,
+          "begin": 3439471416,
+          "end": 3444538637,
+          "preReplay": 0,
+          "preSends": 0,
+          "recording": 1309,
+          "presented": 1308,
+          "context": 0,
+          "triangles": 19136,
+          "packages": 366,
+          "records": 26202
+        },
+        "cold": {
+          "iteration": 1188,
+          "ms": {
+            "boxes": 3.8786553276909723,
+            "bake": 8.566552056206596,
+            "lookup": 0.3340521918402778,
+            "packets": 3.4132080078125,
+            "replayOther": 0.9699571397569444,
+            "waits": 0.000946044921875,
+            "present": 0.007870144314236112,
+            "other": 0.009117974175347222,
+            "residual": 0.001742892795138889,
+            "raw": 17.18210177951389,
+            "replayInclusive": 17.155931260850693,
+            "stallInclusive": 0.008087158203125,
+            "work": 18.579976399739582,
+            "period": 50.049967447916664
+          },
+          "cache": {
+            "1": {
+              "hit": 2,
+              "new key at known address": 11,
+              "first address": 11,
+              "TTL": 11
+            },
+            "2": {
+              "new key at known address": 11,
+              "first address": 11,
+              "hit": 1,
+              "TTL": 11
+            },
+            "3": {
+              "hit": 1,
+              "first address": 24,
+              "new key at known address": 4,
+              "TTL": 5
+            }
+          },
+          "stamps": 0,
+          "signature": "7194144b513ac9ac989ba2a11de3254268cb3398edd6ef019b8b96f8021d126d"
+        },
+        "next": {
+          "iteration": 1189,
+          "ms": {
+            "boxes": 0.008283827039930556,
+            "bake": 0.002349853515625,
+            "lookup": 0.030446370442708332,
+            "packets": 0.3496195475260417,
+            "replayOther": 0.8896043565538194,
+            "waits": 0.000946044921875,
+            "present": 0.007870144314236112,
+            "other": 0.009117974175347222,
+            "residual": 0.001742892795138889,
+            "raw": 1.2999810112847223,
+            "replayInclusive": 1.2738104926215277,
+            "stallInclusive": 0.008087158203125,
+            "work": 2.6936170789930554,
+            "period": 50.05000135633681
+          },
+          "cache": {
+            "1": {
+              "hit": 34
+            },
+            "2": {
+              "hit": 33
+            },
+            "3": {
+              "hit": 1
+            }
+          },
+          "stamps": 1,
+          "signature": "d74f342ea56a410b4f1f00b359f8e503b598e43dc5d544782779487cf5ae62eb"
+        },
+        "warmMedian": {
+          "boxes": 0.00023735894097222222,
+          "bake": 0.0,
+          "lookup": 0.00201416015625,
+          "packets": 0.2430182562934028,
+          "replayOther": 0.4224107530381944,
+          "waits": 0.0004848904079861111,
+          "present": 0.007870144314236112,
+          "other": 0.009117974175347222,
+          "residual": 0.001739501953125,
+          "raw": 0.6869066026475694,
+          "replayInclusive": 0.6607191297743056,
+          "stallInclusive": 0.008087158203125,
+          "work": 2.078647189670139,
+          "period": 50.050011528862846
+        }
+      }
+    },
+    "B1-3-S5-restart-quiet-1": {
+      "identity": {
+        "baseOverlay": "1c1dcca2b6ca11d474d59ab5d81db3c04078761c94d93934ce815a48c9b25036",
+        "controlELF": "b40aa056cf4431660e44db036924616ca7032709aa49fc69d3dbbf035c177a82",
+        "overlay": "a143f00e36970adbad8088baec7fe5baa0ddbddcddf18898481ae0a9fa187e60",
+        "arm": "S5",
+        "build": "s6-build-S5-a143f00e36970adb-174ad1161ec8",
+        "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "linked": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "elf": "1906ba0d12a230919e56a385aae4e73562778d7f37dd90f778f4e488f2f0eea8",
+        "kit": "4777f08ca44f754c63529e7a5ff8a20bb64d2beafb427e79ba4b2db6dde5dc68",
+        "pcsx2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "protocol": "c903e8977f2d032cbd409a7da164bc556a6df49343aaa03feef0da25a7e9e384",
+        "case": {
+          "name": "restart",
+          "frames": 1088,
+          "route": 1,
+          "film": true,
+          "rich": 13,
+          "speed": 40
+        },
+        "boot": 1,
+        "label": "B1-3-S5-restart-quiet-1"
+      },
+      "iso": "fdc12b1410fb73ce028e9fe49b5de00826e35a77b72ec11d43ff61c03bbc615f",
+      "payload": "52ac1a8ac68f02830865d108d4edd169c498faa2381e60725f64822b4c966864",
+      "mailbox": [
+        827147345,
+        1,
+        1696648,
+        13631456,
+        0,
+        263945864,
+        20,
+        1310720,
+        0,
+        9122,
+        32,
+        1088,
+        0,
+        2798,
+        0,
+        5,
+        1365,
+        1595392,
+        3145728,
+        64,
+        1,
+        0
+      ],
+      "timings": {
+        "poses": 1088,
+        "cameraSHA256": "39a0da6fc2c23061fb0a6df748e078b627bc18218ce1d08e401272c2115e44aa",
+        "ticksPerField": 4920119.5,
+        "fieldMs": 16.683347913953995,
+        "stepMs": 50.04999796549479,
+        "wraps": 4,
+        "maxGapMs": 580.7082926432291,
+        "startMs": 1108.0361972384983,
+        "elapsedMs": 54404.347595214844,
+        "origin": 2756872643,
+        "finalSlipMs": 0.00011189778645833333,
+        "speedFraction": 1.0000000035526204,
+        "lateCount": 0,
+        "firstLate": null,
+        "longPeriods": [],
+        "overBudget": 1,
+        "timeMs": {
+          "work": {
+            "median": 1.4881320529513888,
+            "p95": 1.8687594943576393,
+            "p99": 3.0593954806857764,
+            "max": 11.526780870225695
+          },
+          "planner": {
+            "median": 0.416534423828125,
+            "p95": 1.0094665527343751,
+            "p99": 1.1017414008246529,
+            "max": 1.1406080457899306
+          },
+          "period": {
+            "median": 50.04999796549479,
+            "p95": 50.05006239149306,
+            "p99": 50.058686862521704,
+            "max": 50.06383938259549
+          },
+          "clock_end": {
+            "median": 0.3650071885850694,
+            "p95": 0.5250389946831608,
+            "p99": 2.047319268120668,
+            "max": 10.264950222439236
+          },
+          "stall": {
+            "median": 0.007876925998263888,
+            "p95": 0.007876925998263888,
+            "p99": 0.007876925998263888,
+            "max": 0.030344645182291668
+          },
+          "late": {
+            "median": 0.00013224283854166666,
+            "p95": 0.00017293294270833334,
+            "p99": 0.008850233289930568,
+            "max": 0.013963487413194444
+          },
+          "paceWait": {
+            "median": 48.53863186306424,
+            "p95": 48.77313808865017,
+            "p99": 48.886952039930556,
+            "max": 49.218848334418404
+          },
+          "endPeriodLessPacing": {
+            "median": 1.5109151204427083,
+            "p95": 1.8911458333333337,
+            "p99": 3.0817832438151163,
+            "max": 11.54916720920139
+          }
+        },
+        "turn": {
+          "late": 0.00010850694444444444,
+          "planner": 0.4370659722222222,
+          "work": 11.526780870225695,
+          "period": 50.049947102864586,
+          "clock_end": 10.264950222439236,
+          "stall": 0.007876925998263888
+        },
+        "turnTriangles": 12136,
+        "turnPackages": 241,
+        "turnRecording": 1201,
+        "turnSequence": 8794,
+        "turnAgeMs": 54053.99791124132,
+        "traceEvents": 862
+      },
+      "sceneMs": 896.7302313910591,
+      "terrainInitMs": 894.9987250434028,
+      "loopWorkMs": 1669.6920437282986,
+      "overAdmission": 0,
+      "reads": 20,
+      "ledgerBytes": 483400,
+      "qdrBytes": 1213232,
+      "turnDraw": 265937397
+    },
+    "B1-3-S5-restart-probe-1": {
+      "identity": {
+        "baseOverlay": "1c1dcca2b6ca11d474d59ab5d81db3c04078761c94d93934ce815a48c9b25036",
+        "controlELF": "b40aa056cf4431660e44db036924616ca7032709aa49fc69d3dbbf035c177a82",
+        "overlay": "fe4d69892e4d1189d21d415eecf6ef12b51fbaec8faae4f381e45f526c8868b4",
+        "arm": "S5",
+        "build": "s6-build-S5-fe4d69892e4d1189-c60f677db6a0",
+        "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "linked": "c60f677db6a06b90747f96bf112695bd2ebd30e9aceb26d773c0c82206aa9e50",
+        "elf": "17d483bfbe4f20b8f16386ced087a97b914a9169129062ff3387135e7f5a8b4c",
+        "kit": "4777f08ca44f754c63529e7a5ff8a20bb64d2beafb427e79ba4b2db6dde5dc68",
+        "pcsx2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "protocol": "c903e8977f2d032cbd409a7da164bc556a6df49343aaa03feef0da25a7e9e384",
+        "case": {
+          "name": "restart",
+          "frames": 1088,
+          "route": 1,
+          "film": true,
+          "rich": 13,
+          "speed": 40
+        },
+        "boot": 1,
+        "label": "B1-3-S5-restart-probe-1"
+      },
+      "iso": "b7778d53870ef854c31ec52f1bad7faa93e622280ffef6381ada6c02bc85cb50",
+      "payload": "3680e28c97b8cb20fe6963fb9daf2f83767c960ed4031c9b148853c228ec4870",
+      "mailbox": [
+        827147345,
+        1,
+        2227160,
+        14172384,
+        0,
+        264454521,
+        20,
+        1310720,
+        0,
+        9132,
+        33,
+        1088,
+        0,
+        2803,
+        0,
+        5,
+        1365,
+        1595392,
+        3145728,
+        64,
+        1,
+        0
+      ],
+      "timings": {
+        "poses": 1088,
+        "cameraSHA256": "39a0da6fc2c23061fb0a6df748e078b627bc18218ce1d08e401272c2115e44aa",
+        "ticksPerField": 4920119.416666667,
+        "fieldMs": 16.683347631383825,
+        "stepMs": 50.04999796549479,
+        "wraps": 4,
+        "maxGapMs": 581.1506618923611,
+        "startMs": 1107.8994479709202,
+        "elapsedMs": 54404.34764946831,
+        "origin": 2756912554,
+        "finalSlipMs": 0.00016615125868055556,
+        "speedFraction": 1.0000000025553937,
+        "lateCount": 0,
+        "firstLate": null,
+        "longPeriods": [],
+        "overBudget": 1,
+        "timeMs": {
+          "work": {
+            "median": 1.4906751844618056,
+            "p95": 1.865207248263889,
+            "p99": 3.196753065321192,
+            "max": 11.66094970703125
+          },
+          "planner": {
+            "median": 0.4166531032986111,
+            "p95": 1.0073696560329861,
+            "p99": 1.104984809027778,
+            "max": 1.1396620008680556
+          },
+          "period": {
+            "median": 50.04999796549479,
+            "p95": 50.05006239149306,
+            "p99": 50.05682427300347,
+            "max": 50.07092963324653
+          },
+          "clock_end": {
+            "median": 0.3678317599826389,
+            "p95": 0.511041259765625,
+            "p99": 2.347145657009555,
+            "max": 10.421271430121529
+          },
+          "stall": {
+            "median": 0.007924397786458334,
+            "p95": 0.007924397786458334,
+            "p99": 0.008087158203125,
+            "max": 0.030385335286458332
+          },
+          "late": {
+            "median": 0.00013224283854166666,
+            "p95": 0.00017293294270833334,
+            "p99": 0.006974555121527792,
+            "max": 0.021023220486111112
+          },
+          "paceWait": {
+            "median": 48.53660413953993,
+            "p95": 48.77286749945747,
+            "p99": 48.88803304036458,
+            "max": 49.21124267578125
+          },
+          "endPeriodLessPacing": {
+            "median": 1.514129638671875,
+            "p95": 1.8875932481553819,
+            "p99": 3.2191461859809145,
+            "max": 11.68333265516493
+          }
+        },
+        "turn": {
+          "late": 0.00015597873263888888,
+          "planner": 0.4370998806423611,
+          "work": 11.66094970703125,
+          "period": 50.050014919704864,
+          "clock_end": 10.421271430121529,
+          "stall": 0.008087158203125
+        },
+        "turnTriangles": 12136,
+        "turnPackages": 241,
+        "turnRecording": 1201,
+        "turnSequence": 8796,
+        "turnAgeMs": 54053.99795871311,
+        "traceEvents": 874
+      },
+      "sceneMs": 898.4473673502604,
+      "terrainInitMs": 896.7235005696615,
+      "loopWorkMs": 1675.6148410373264,
+      "overAdmission": 0,
+      "reads": 20,
+      "ledgerBytes": 1013624,
+      "qdrBytes": 1213520,
+      "turnDraw": 265937397,
+      "renderer": {
+        "storage": 530224,
+        "changes": 598,
+        "dropped": 0,
+        "overflow": 0,
+        "sameInput": false,
+        "turn": {
+          "iteration": 1080,
+          "bank": 1,
+          "sequence": 8796,
+          "recordSeq": 1082,
+          "commands": 29,
+          "bags": 25,
+          "commandHash": 3312790841,
+          "markers": 4,
+          "boxPackages": 233,
+          "bakedBuilds": 193,
+          "bakedHits": 6,
+          "retainedBuilds": 178,
+          "retainedHits": 0,
+          "refreshes": 0,
+          "stampHits": 0,
+          "packets": 7,
+          "vifQwords": 1462,
+          "nativeQwords": 882,
+          "batches": 1,
+          "transfers": 1,
+          "launches": 229,
+          "lastWaited": 8784,
+          "gsSequence": 8784,
+          "begin": 1845306645,
+          "end": 1848380016,
+          "preReplay": 0,
+          "preSends": 0,
+          "recording": 1201,
+          "presented": 1200,
+          "context": 0,
+          "triangles": 12136,
+          "packages": 241,
+          "records": 17337
+        },
+        "cold": {
+          "iteration": 1080,
+          "ms": {
+            "boxes": 2.2580329047309027,
+            "bake": 5.266198052300347,
+            "lookup": 0.1952887641059028,
+            "packets": 1.9547458224826388,
+            "replayOther": 0.7299669053819444,
+            "waits": 0.0007154676649305555,
+            "present": 0.007870144314236112,
+            "other": 0.006710476345486111,
+            "residual": 0.001742892795138889,
+            "raw": 10.421271430121529,
+            "replayInclusive": 10.375047471788195,
+            "stallInclusive": 0.008087158203125,
+            "work": 11.66094970703125,
+            "period": 50.050014919704864
+          },
+          "cache": {
+            "1": {
+              "hit": 5,
+              "new key at known address": 5,
+              "TTL": 3,
+              "first address": 11
+            },
+            "2": {
+              "new key at known address": 5,
+              "TTL": 4,
+              "first address": 11,
+              "hit": 5
+            },
+            "3": {
+              "hit": 1,
+              "first address": 15,
+              "new key at known address": 2,
+              "TTL": 1
+            }
+          },
+          "stamps": 0,
+          "signature": "93b43dc7e5cedf05b5d24e46437d9978706c989f242879a293d5d5b8127b3f2a"
+        },
+        "next": {
+          "iteration": 1081,
+          "ms": {
+            "boxes": 0.2603556315104167,
+            "bake": 0.5746324327256944,
+            "lookup": 0.038411458333333336,
+            "packets": 0.4801466200086806,
+            "replayOther": 0.6508687337239584,
+            "waits": 0.0007731119791666666,
+            "present": 0.007870144314236112,
+            "other": 0.006947835286458333,
+            "residual": 0.001742892795138889,
+            "raw": 2.0217488606770835,
+            "replayInclusive": 1.9977484809027777,
+            "stallInclusive": 0.008087158203125,
+            "work": 3.3000013563368054,
+            "period": 50.049947102864586
+          },
+          "cache": {
+            "1": {
+              "hit": 20,
+              "TTL": 2
+            },
+            "2": {
+              "hit": 20,
+              "TTL": 2
+            },
+            "3": {
+              "hit": 1,
+              "first address": 2
+            }
+          },
+          "stamps": 3,
+          "signature": "183abe9c029a9468f129a69e05368d3e7f0b1d5e83865fbfab4d002d4cd5c4a7"
+        },
+        "warmMedian": {
+          "boxes": 0.00047471788194444444,
+          "bake": 7.120768229166667e-05,
+          "lookup": 0.003879123263888889,
+          "packets": 0.1951022677951389,
+          "replayOther": 0.3516167534722222,
+          "waits": 0.0005425347222222222,
+          "present": 0.007870144314236112,
+          "other": 0.006947835286458333,
+          "residual": 0.001739501953125,
+          "raw": 0.5630933973524306,
+          "replayInclusive": 0.5390964084201388,
+          "stallInclusive": 0.008087158203125,
+          "work": 1.8843892415364583,
+          "period": 50.050014919704864
+        }
+      }
+    },
+    "B2-3-S5-legacy-probe-1": {
+      "identity": {
+        "baseOverlay": "1c1dcca2b6ca11d474d59ab5d81db3c04078761c94d93934ce815a48c9b25036",
+        "controlELF": "b40aa056cf4431660e44db036924616ca7032709aa49fc69d3dbbf035c177a82",
+        "overlay": "fe4d69892e4d1189d21d415eecf6ef12b51fbaec8faae4f381e45f526c8868b4",
+        "arm": "S5",
+        "build": "s6-build-S5-fe4d69892e4d1189-c60f677db6a0",
+        "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "linked": "c60f677db6a06b90747f96bf112695bd2ebd30e9aceb26d773c0c82206aa9e50",
+        "elf": "17d483bfbe4f20b8f16386ced087a97b914a9169129062ff3387135e7f5a8b4c",
+        "kit": "4777f08ca44f754c63529e7a5ff8a20bb64d2beafb427e79ba4b2db6dde5dc68",
+        "pcsx2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "protocol": "c903e8977f2d032cbd409a7da164bc556a6df49343aaa03feef0da25a7e9e384",
+        "case": {
+          "name": "legacy",
+          "frames": 1196,
+          "route": 1,
+          "film": true,
+          "rich": 23,
+          "speed": 0
+        },
+        "boot": 1,
+        "label": "B2-3-S5-legacy-probe-1"
+      },
+      "iso": "c396c560d2a7e723ab6deab3f050a2639ea673dc3162b56cb2af49b7086ef1f9",
+      "payload": "7c827f49b219c6802aa40c121ba010cf1839f20fda57984be2a15cbf18010487",
+      "mailbox": [
+        827147345,
+        1,
+        2350592,
+        14172384,
+        0,
+        262562513,
+        32,
+        2097152,
+        0,
+        9696,
+        33,
+        1196,
+        0,
+        2707,
+        0,
+        5,
+        1365,
+        1595392,
+        3145728,
+        64,
+        1,
+        0
+      ],
+      "timings": {
+        "poses": 1196,
+        "cameraSHA256": "a5ead4e15b92e002eb6e4e5d41a09a8d0412534e87e02a93a3c0309cec93b1d3",
+        "ticksPerField": 4920119.5,
+        "fieldMs": 16.683347913953995,
+        "stepMs": 50.04999796549479,
+        "wraps": 4,
+        "maxGapMs": 576.9710693359375,
+        "startMs": 1107.8956298828125,
+        "elapsedMs": 59809.74741956923,
+        "origin": 2756912554,
+        "finalSlipMs": 0.00015597873263888888,
+        "speedFraction": 1.0000000024945273,
+        "lateCount": 0,
+        "firstLate": null,
+        "longPeriods": [],
+        "overBudget": 1,
+        "timeMs": {
+          "work": {
+            "median": 1.4224209255642362,
+            "p95": 1.9140825059678819,
+            "p99": 2.7941869439019094,
+            "max": 18.583984375
+          },
+          "planner": {
+            "median": 0.3304172092013889,
+            "p95": 0.9567569308810764,
+            "p99": 1.0280898030598957,
+            "max": 1.1234334309895833
+          },
+          "period": {
+            "median": 50.04999796549479,
+            "p95": 50.05005900065104,
+            "p99": 50.05289577907986,
+            "max": 50.062649197048614
+          },
+          "clock_end": {
+            "median": 0.3824903700086806,
+            "p95": 0.8422400580512153,
+            "p99": 2.0469423421223953,
+            "max": 17.181677924262154
+          },
+          "stall": {
+            "median": 0.007924397786458334,
+            "p95": 0.007924397786458334,
+            "p99": 0.008087158203125,
+            "max": 0.030385335286458332
+          },
+          "late": {
+            "median": 0.00013224283854166666,
+            "p95": 0.00016954210069444444,
+            "p99": 0.0030683051215276485,
+            "max": 0.012800428602430556
+          },
+          "paceWait": {
+            "median": 48.60515340169271,
+            "p95": 48.830448404947916,
+            "p99": 48.99031880696615,
+            "max": 49.22520955403646
+          },
+          "endPeriodLessPacing": {
+            "median": 1.4448038736979167,
+            "p95": 1.9466878255208326,
+            "p99": 2.81656989203559,
+            "max": 18.606367323133682
+          }
+        },
+        "turn": {
+          "late": 0.00011867947048611111,
+          "planner": 0.4946322970920139,
+          "work": 18.583984375,
+          "period": 50.049967447916664,
+          "clock_end": 17.181677924262154,
+          "stall": 0.008087158203125
+        },
+        "turnTriangles": 19136,
+        "turnPackages": 366,
+        "turnRecording": 1309,
+        "turnSequence": 9676,
+        "turnAgeMs": 59459.39770168728,
+        "traceEvents": 1085
+      },
+      "sceneMs": 892.066674126519,
+      "terrainInitMs": 890.3080003526476,
+      "loopWorkMs": 1803.143815782335,
+      "overAdmission": 8,
+      "reads": 32,
+      "ledgerBytes": 1013624,
+      "qdrBytes": 1336952,
+      "turnDraw": 2584451370,
+      "renderer": {
+        "storage": 530224,
+        "changes": 792,
+        "dropped": 0,
+        "overflow": 0,
+        "sameInput": true,
+        "turn": {
+          "iteration": 1188,
+          "bank": 1,
+          "sequence": 9676,
+          "recordSeq": 1190,
+          "commands": 43,
+          "bags": 39,
+          "commandHash": 3021092160,
+          "markers": 4,
+          "boxPackages": 332,
+          "bakedBuilds": 319,
+          "bakedHits": 5,
+          "retainedBuilds": 320,
+          "retainedHits": 0,
+          "refreshes": 0,
+          "stampHits": 0,
+          "packets": 11,
+          "vifQwords": 2482,
+          "nativeQwords": 1508,
+          "batches": 1,
+          "transfers": 1,
+          "launches": 354,
+          "lastWaited": 9660,
+          "gsSequence": 9660,
+          "begin": 3439472722,
+          "end": 3444539818,
+          "preReplay": 0,
+          "preSends": 0,
+          "recording": 1309,
+          "presented": 1308,
+          "context": 0,
+          "triangles": 19136,
+          "packages": 366,
+          "records": 26202
+        },
+        "cold": {
+          "iteration": 1188,
+          "ms": {
+            "boxes": 3.8779737684461804,
+            "bake": 8.526048448350695,
+            "lookup": 0.3340521918402778,
+            "packets": 3.4132080078125,
+            "replayOther": 1.0107184516059027,
+            "waits": 0.000946044921875,
+            "present": 0.007870144314236112,
+            "other": 0.009117974175347222,
+            "residual": 0.001742892795138889,
+            "raw": 17.181677924262154,
+            "replayInclusive": 17.155507405598957,
+            "stallInclusive": 0.008087158203125,
+            "work": 18.583984375,
+            "period": 50.049967447916664
+          },
+          "cache": {
+            "1": {
+              "hit": 2,
+              "new key at known address": 11,
+              "first address": 11,
+              "TTL": 11
+            },
+            "2": {
+              "new key at known address": 11,
+              "first address": 11,
+              "hit": 1,
+              "TTL": 11
+            },
+            "3": {
+              "hit": 1,
+              "first address": 24,
+              "new key at known address": 4,
+              "TTL": 5
+            }
+          },
+          "stamps": 0,
+          "signature": "3418d4bdf0df7bd6e979b2ea4af93a898b868e90de0cdc59d67c0768409c61c5"
+        },
+        "next": {
+          "iteration": 1189,
+          "ms": {
+            "boxes": 0.008283827039930556,
+            "bake": 0.002349853515625,
+            "lookup": 0.030446370442708332,
+            "packets": 0.3521694607204861,
+            "replayOther": 0.8884039984809028,
+            "waits": 0.000946044921875,
+            "present": 0.007870144314236112,
+            "other": 0.009117974175347222,
+            "residual": 0.001742892795138889,
+            "raw": 1.30133056640625,
+            "replayInclusive": 1.2751600477430556,
+            "stallInclusive": 0.008087158203125,
+            "work": 2.222713894314236,
+            "period": 50.04998440212674
+          },
+          "cache": {
+            "1": {
+              "hit": 34
+            },
+            "2": {
+              "hit": 33
+            },
+            "3": {
+              "hit": 1
+            }
+          },
+          "stamps": 1,
+          "signature": "3418d4bdf0df7bd6e979b2ea4af93a898b868e90de0cdc59d67c0768409c61c5"
+        },
+        "warmMedian": {
+          "boxes": 0.00023735894097222222,
+          "bake": 0.0,
+          "lookup": 0.00201416015625,
+          "packets": 0.24585978190104166,
+          "replayOther": 0.3389723036024306,
+          "waits": 0.0004848904079861111,
+          "present": 0.007870144314236112,
+          "other": 0.009117974175347222,
+          "residual": 0.001739501953125,
+          "raw": 0.6212124294704862,
+          "replayInclusive": 0.5801289876302084,
+          "stallInclusive": 0.008087158203125,
+          "work": 1.0952690972222223,
+          "period": 50.04998440212674
+        }
+      }
+    },
+    "B2-3-S5-restart-probe-1": {
+      "identity": {
+        "baseOverlay": "1c1dcca2b6ca11d474d59ab5d81db3c04078761c94d93934ce815a48c9b25036",
+        "controlELF": "b40aa056cf4431660e44db036924616ca7032709aa49fc69d3dbbf035c177a82",
+        "overlay": "fe4d69892e4d1189d21d415eecf6ef12b51fbaec8faae4f381e45f526c8868b4",
+        "arm": "S5",
+        "build": "s6-build-S5-fe4d69892e4d1189-c60f677db6a0",
+        "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "linked": "c60f677db6a06b90747f96bf112695bd2ebd30e9aceb26d773c0c82206aa9e50",
+        "elf": "17d483bfbe4f20b8f16386ced087a97b914a9169129062ff3387135e7f5a8b4c",
+        "kit": "4777f08ca44f754c63529e7a5ff8a20bb64d2beafb427e79ba4b2db6dde5dc68",
+        "pcsx2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "protocol": "c903e8977f2d032cbd409a7da164bc556a6df49343aaa03feef0da25a7e9e384",
+        "case": {
+          "name": "restart",
+          "frames": 1088,
+          "route": 1,
+          "film": true,
+          "rich": 23,
+          "speed": 40
+        },
+        "boot": 1,
+        "label": "B2-3-S5-restart-probe-1"
+      },
+      "iso": "b0df10d5bb06b7940229829f01e819a707cdec538ab0172d65c7a8368f8ee380",
+      "payload": "b5ff5180dda3175fe8e8fb7669f80f98c6bc854627d58f36be0859166d0f1fe9",
+      "mailbox": [
+        827147345,
+        1,
+        2226800,
+        14172384,
+        0,
+        264454521,
+        20,
+        1310720,
+        0,
+        9044,
+        32,
+        1088,
+        0,
+        2803,
+        0,
+        5,
+        1365,
+        1595392,
+        3145728,
+        64,
+        1,
+        0
+      ],
+      "timings": {
+        "poses": 1088,
+        "cameraSHA256": "1f7df5791cf5a7f05f1a842d0bc5143ce9f0fb55524da67239b29dfe2da1b521",
+        "ticksPerField": 4920119.416666667,
+        "fieldMs": 16.683347631383825,
+        "stepMs": 50.04999796549479,
+        "wraps": 4,
+        "maxGapMs": 581.1506618923611,
+        "startMs": 1107.8994513617622,
+        "elapsedMs": 54404.34760538737,
+        "origin": 2756912554,
+        "finalSlipMs": 0.0001220703125,
+        "speedFraction": 1.0000000033656404,
+        "lateCount": 0,
+        "firstLate": null,
+        "longPeriods": [],
+        "overBudget": 1,
+        "timeMs": {
+          "work": {
+            "median": 1.4881829155815973,
+            "p95": 1.8324890136718752,
+            "p99": 3.0024936252170193,
+            "max": 11.66392347547743
+          },
+          "planner": {
+            "median": 0.4166836208767361,
+            "p95": 0.992044406467014,
+            "p99": 1.092017347547743,
+            "max": 1.1479763454861112
+          },
+          "period": {
+            "median": 50.04999796549479,
+            "p95": 50.05006239149306,
+            "p99": 50.05487135145399,
+            "max": 50.07240464952257
+          },
+          "clock_end": {
+            "median": 0.36749267578125,
+            "p95": 0.5053727891710071,
+            "p99": 2.0625200059678885,
+            "max": 10.4017333984375
+          },
+          "stall": {
+            "median": 0.007924397786458334,
+            "p95": 0.007924397786458334,
+            "p99": 0.008087158203125,
+            "max": 0.030385335286458332
+          },
+          "late": {
+            "median": 0.00013224283854166666,
+            "p95": 0.00017293294270833334,
+            "p99": 0.0049938964843750456,
+            "max": 0.022555881076388888
+          },
+          "paceWait": {
+            "median": 48.538838704427086,
+            "p95": 48.77314927842882,
+            "p99": 48.878778483072914,
+            "max": 49.20063612196181
+          },
+          "endPeriodLessPacing": {
+            "median": 1.5109490288628473,
+            "p95": 1.8548821343315975,
+            "p99": 3.0248765733506997,
+            "max": 11.68630642361111
+          }
+        },
+        "turn": {
+          "late": 0.00016954210069444444,
+          "planner": 0.4595947265625,
+          "work": 11.66392347547743,
+          "period": 50.04999796549479,
+          "clock_end": 10.4017333984375,
+          "stall": 0.008087158203125
+        },
+        "turnTriangles": 12136,
+        "turnPackages": 241,
+        "turnRecording": 1201,
+        "turnSequence": 8788,
+        "turnAgeMs": 54053.99797227648,
+        "traceEvents": 859
+      },
+      "sceneMs": 898.4473673502604,
+      "terrainInitMs": 896.7235005696615,
+      "loopWorkMs": 1662.6596340603298,
+      "overAdmission": 0,
+      "reads": 20,
+      "ledgerBytes": 1013624,
+      "qdrBytes": 1213160,
+      "turnDraw": 265937397,
+      "renderer": {
+        "storage": 530224,
+        "changes": 568,
+        "dropped": 0,
+        "overflow": 0,
+        "sameInput": true,
+        "turn": {
+          "iteration": 1080,
+          "bank": 1,
+          "sequence": 8788,
+          "recordSeq": 1082,
+          "commands": 29,
+          "bags": 25,
+          "commandHash": 4155451802,
+          "markers": 4,
+          "boxPackages": 233,
+          "bakedBuilds": 193,
+          "bakedHits": 6,
+          "retainedBuilds": 178,
+          "retainedHits": 0,
+          "refreshes": 0,
+          "stampHits": 0,
+          "packets": 7,
+          "vifQwords": 1462,
+          "nativeQwords": 882,
+          "batches": 1,
+          "transfers": 1,
+          "launches": 229,
+          "lastWaited": 8776,
+          "gsSequence": 8776,
+          "begin": 1845313288,
+          "end": 1848380897,
+          "preReplay": 0,
+          "preSends": 0,
+          "recording": 1201,
+          "presented": 1200,
+          "context": 0,
+          "triangles": 12136,
+          "packages": 241,
+          "records": 17337
+        },
+        "cold": {
+          "iteration": 1080,
+          "ms": {
+            "boxes": 2.25360107421875,
+            "bake": 5.238254123263889,
+            "lookup": 0.1930914984809028,
+            "packets": 1.9697808159722223,
+            "replayOther": 0.7299669053819444,
+            "waits": 0.0007154676649305555,
+            "present": 0.007870144314236112,
+            "other": 0.006710476345486111,
+            "residual": 0.001742892795138889,
+            "raw": 10.4017333984375,
+            "replayInclusive": 10.377970377604166,
+            "stallInclusive": 0.008087158203125,
+            "work": 11.66392347547743,
+            "period": 50.04999796549479
+          },
+          "cache": {
+            "1": {
+              "hit": 5,
+              "new key at known address": 5,
+              "TTL": 3,
+              "first address": 11
+            },
+            "2": {
+              "new key at known address": 5,
+              "TTL": 4,
+              "first address": 11,
+              "hit": 5
+            },
+            "3": {
+              "hit": 1,
+              "first address": 15,
+              "new key at known address": 2,
+              "TTL": 1
+            }
+          },
+          "stamps": 0,
+          "signature": "1523e92601c1c74f29e3250d33755359c555226fa215ec8c54aa29726fdec630"
+        },
+        "next": {
+          "iteration": 1081,
+          "ms": {
+            "boxes": 0.004747178819444444,
+            "bake": 0.0013529459635416667,
+            "lookup": 0.019321017795138888,
+            "packets": 0.23310343424479166,
+            "replayOther": 0.5904337565104166,
+            "waits": 0.0007154676649305555,
+            "present": 0.007870144314236112,
+            "other": 0.006710476345486111,
+            "residual": 0.001742892795138889,
+            "raw": 0.865997314453125,
+            "replayInclusive": 0.8422342936197916,
+            "stallInclusive": 0.008087158203125,
+            "work": 1.6936408148871527,
+            "period": 50.04994371202257
+          },
+          "cache": {
+            "1": {
+              "hit": 20
+            },
+            "2": {
+              "hit": 20
+            },
+            "3": {
+              "hit": 1
+            }
+          },
+          "stamps": 3,
+          "signature": "1523e92601c1c74f29e3250d33755359c555226fa215ec8c54aa29726fdec630"
+        },
+        "warmMedian": {
+          "boxes": 0.00047471788194444444,
+          "bake": 7.120768229166667e-05,
+          "lookup": 0.003879123263888889,
+          "packets": 0.1863335503472222,
+          "replayOther": 0.27288818359375,
+          "waits": 0.0005425347222222222,
+          "present": 0.007870144314236112,
+          "other": 0.006710476345486111,
+          "residual": 0.001739501953125,
+          "raw": 0.4952867296006944,
+          "replayInclusive": 0.471527099609375,
+          "stallInclusive": 0.008087158203125,
+          "work": 1.3034396701388888,
+          "period": 50.04999796549479
+        }
+      }
+    },
+    "B1-3-S5-legacy-light-1": {
+      "identity": {
+        "baseOverlay": "1c1dcca2b6ca11d474d59ab5d81db3c04078761c94d93934ce815a48c9b25036",
+        "controlELF": "b40aa056cf4431660e44db036924616ca7032709aa49fc69d3dbbf035c177a82",
+        "overlay": "2b74f3376942c49f1192849f43bf83c7c772a32fbc929f9250c6c4da9e743127",
+        "arm": "S5",
+        "build": "s6-build-S5-2b74f3376942c49f-174ad1161ec8",
+        "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "linked": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "elf": "28ed5ce57f1937cc48d76ce3d423f19ad7f3041b8951ae180f1d380a0a7a935b",
+        "kit": "4777f08ca44f754c63529e7a5ff8a20bb64d2beafb427e79ba4b2db6dde5dc68",
+        "pcsx2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "protocol": "c903e8977f2d032cbd409a7da164bc556a6df49343aaa03feef0da25a7e9e384",
+        "case": {
+          "name": "legacy",
+          "frames": 1196,
+          "route": 1,
+          "film": true,
+          "rich": 13,
+          "speed": 0
+        },
+        "boot": 1,
+        "label": "B1-3-S5-legacy-light-1"
+      },
+      "iso": "6425f491ad55de70384f5fb71773e88bcedbf6ecf8cb9ed0f06059bfdb365f55",
+      "payload": "e7ad69164e64067677ab34f8042364d296ad41db3d7c682cf180d974dd7c6e97",
+      "mailbox": [
+        827147345,
+        1,
+        856648,
+        13631584,
+        0,
+        263101266,
+        32,
+        2097152,
+        0,
+        9693,
+        33,
+        1196,
+        0,
+        2702,
+        0,
+        5,
+        1365,
+        1595392,
+        3145728,
+        64,
+        1,
+        0
+      ],
+      "timings": {
+        "poses": 1196,
+        "cameraSHA256": "9697c49ace51d505d83feb029344f1072b68d7fd0aba81ddedcf212a69a091e7",
+        "ticksPerField": 4920119.75,
+        "fieldMs": 16.683348761664497,
+        "stepMs": 50.04999796549479,
+        "wraps": 4,
+        "maxGapMs": 577.1338467068142,
+        "startMs": 1108.0589396158855,
+        "elapsedMs": 59809.74741278755,
+        "origin": 2756864809,
+        "finalSlipMs": 0.00014580620659722222,
+        "speedFraction": 1.000000002607915,
+        "lateCount": 0,
+        "firstLate": null,
+        "longPeriods": [],
+        "overBudget": 1,
+        "timeMs": {
+          "work": {
+            "median": 1.2881978352864583,
+            "p95": 1.8625935872395833,
+            "p99": 2.68682888454861,
+            "max": 18.226331922743057
+          },
+          "planner": {
+            "median": 0.3391554090711806,
+            "p95": 0.9593332926432292,
+            "p99": 1.0322815619574652,
+            "max": 1.1336534288194444
+          },
+          "period": {
+            "median": 50.04999796549479,
+            "p95": 50.05006239149306,
+            "p99": 50.050079345703125,
+            "max": 50.067097981770836
+          },
+          "clock_end": {
+            "median": 0.3791300455729167,
+            "p95": 0.8276224772135415,
+            "p99": 2.0381814914279506,
+            "max": 16.97054714626736
+          },
+          "stall": {
+            "median": 0.007876925998263888,
+            "p95": 0.007876925998263888,
+            "p99": 0.007876925998263888,
+            "max": 0.026940239800347224
+          },
+          "late": {
+            "median": 0.00013224283854166666,
+            "p95": 0.00017293294270833334,
+            "p99": 0.00017293294270833334,
+            "max": 0.017252604166666668
+          },
+          "paceWait": {
+            "median": 48.7391357421875,
+            "p95": 48.95190294053819,
+            "p99": 49.10531134711371,
+            "max": 49.36906941731771
+          },
+          "endPeriodLessPacing": {
+            "median": 1.3123745388454862,
+            "p95": 1.8852786593967013,
+            "p99": 2.7095074462890616,
+            "max": 18.249009874131943
+          }
+        },
+        "turn": {
+          "late": 0.00015597873263888888,
+          "planner": 0.5076836480034722,
+          "work": 18.226331922743057,
+          "period": 50.04999118381076,
+          "clock_end": 16.97054714626736,
+          "stall": 0.007876925998263888
+        },
+        "turnTriangles": 19136,
+        "turnPackages": 366,
+        "turnRecording": 1309,
+        "turnSequence": 9676,
+        "turnAgeMs": 59459.39773898655,
+        "traceEvents": 0
+      },
+      "sceneMs": 893.8460896809896,
+      "terrainInitMs": 892.1348266601562,
+      "loopWorkMs": 1652.379835340712,
+      "overAdmission": 8,
+      "reads": 32,
+      "ledgerBytes": 483400,
+      "qdrBytes": 373232,
+      "turnDraw": 2584451370
+    },
+    "fresh": {
+      "identity": {
+        "baseOverlay": "1c1dcca2b6ca11d474d59ab5d81db3c04078761c94d93934ce815a48c9b25036",
+        "controlELF": "b40aa056cf4431660e44db036924616ca7032709aa49fc69d3dbbf035c177a82",
+        "overlay": "fe4d69892e4d1189d21d415eecf6ef12b51fbaec8faae4f381e45f526c8868b4",
+        "arm": "S5",
+        "build": "s6-build-S5-fe4d69892e4d1189-c60f677db6a0",
+        "quiet": "174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3",
+        "linked": "c60f677db6a06b90747f96bf112695bd2ebd30e9aceb26d773c0c82206aa9e50",
+        "elf": "17d483bfbe4f20b8f16386ced087a97b914a9169129062ff3387135e7f5a8b4c",
+        "kit": "4777f08ca44f754c63529e7a5ff8a20bb64d2beafb427e79ba4b2db6dde5dc68",
+        "pcsx2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "protocol": "c903e8977f2d032cbd409a7da164bc556a6df49343aaa03feef0da25a7e9e384",
+        "case": {
+          "name": "legacy",
+          "frames": 1196,
+          "route": 1,
+          "film": true,
+          "rich": 13,
+          "speed": 0
+        },
+        "boot": 1,
+        "label": "B1-3-S5-legacy-probe-1"
+      },
+      "iso": "5655920941624e5261c6c782ee1b60cd4ea50fe30a515735aa57b04884d89304",
+      "payload": "4187019cb7c7bc02fcec4e12abc0d9ffa111bfcb26701ddd529fc7781101ae01",
+      "mailbox": [
+        827147345,
+        1,
+        2350640,
+        14172384,
+        0,
+        262562497,
+        32,
+        2097152,
+        0,
+        9694,
+        33,
+        1196,
+        0,
+        2707,
+        0,
+        5,
+        1365,
+        1595392,
+        3145728,
+        64,
+        1,
+        0
+      ],
+      "timings": {
+        "poses": 1196,
+        "cameraSHA256": "9697c49ace51d505d83feb029344f1072b68d7fd0aba81ddedcf212a69a091e7",
+        "ticksPerField": 4920119.5,
+        "fieldMs": 16.683347913953995,
+        "stepMs": 50.04999796549479,
+        "wraps": 4,
+        "maxGapMs": 576.9659016927084,
+        "startMs": 1107.8956264919705,
+        "elapsedMs": 59809.74739922417,
+        "origin": 2756912554,
+        "finalSlipMs": 0.00013563368055555556,
+        "speedFraction": 1.00000000283469,
+        "lateCount": 0,
+        "firstLate": null,
+        "longPeriods": [],
+        "overBudget": 1,
+        "timeMs": {
+          "work": {
+            "median": 1.4200914171006944,
+            "p95": 1.9748518202039926,
+            "p99": 2.764002346462672,
+            "max": 18.579976399739582
+          },
+          "planner": {
+            "median": 0.3386094835069444,
+            "p95": 0.9567264133029514,
+            "p99": 1.0308227539062498,
+            "max": 1.1234029134114583
+          },
+          "period": {
+            "median": 50.04999796549479,
+            "p95": 50.05006239149306,
+            "p99": 50.05115017361111,
+            "max": 50.06797620985243
+          },
+          "clock_end": {
+            "median": 0.3824903700086806,
+            "p95": 0.832127210828993,
+            "p99": 2.0547378879123257,
+            "max": 17.18210177951389
+          },
+          "stall": {
+            "median": 0.007924397786458334,
+            "p95": 0.007924397786458334,
+            "p99": 0.008087158203125,
+            "max": 0.030385335286458332
+          },
+          "late": {
+            "median": 0.00013224283854166666,
+            "p95": 0.00017293294270833334,
+            "p99": 0.0013047281901040163,
+            "max": 0.01812744140625
+          },
+          "paceWait": {
+            "median": 48.60614013671875,
+            "p95": 48.816504584418404,
+            "p99": 48.97529866536458,
+            "max": 49.240926106770836
+          },
+          "endPeriodLessPacing": {
+            "median": 1.4438612196180556,
+            "p95": 1.9986755371093747,
+            "p99": 2.786394856770832,
+            "max": 18.602359347873264
+          }
+        },
+        "turn": {
+          "late": 0.0001220703125,
+          "planner": 0.4902072482638889,
+          "work": 18.579976399739582,
+          "period": 50.049967447916664,
+          "clock_end": 17.18210177951389,
+          "stall": 0.008087158203125
+        },
+        "turnTriangles": 19136,
+        "turnPackages": 366,
+        "turnRecording": 1309,
+        "turnSequence": 9676,
+        "turnAgeMs": 59459.397705078125,
+        "traceEvents": 1087
+      },
+      "sceneMs": 892.066674126519,
+      "terrainInitMs": 890.3079460991753,
+      "loopWorkMs": 1809.828392876519,
+      "overAdmission": 8,
+      "reads": 32,
+      "ledgerBytes": 1013624,
+      "qdrBytes": 1337000,
+      "turnDraw": 2584451370,
+      "renderer": {
+        "storage": 530224,
+        "changes": 792,
+        "dropped": 0,
+        "overflow": 0,
+        "sameInput": false,
+        "turn": {
+          "iteration": 1188,
+          "bank": 1,
+          "sequence": 9676,
+          "recordSeq": 1190,
+          "commands": 43,
+          "bags": 39,
+          "commandHash": 2934655992,
+          "markers": 4,
+          "boxPackages": 332,
+          "bakedBuilds": 319,
+          "bakedHits": 5,
+          "retainedBuilds": 320,
+          "retainedHits": 0,
+          "refreshes": 0,
+          "stampHits": 0,
+          "packets": 11,
+          "vifQwords": 2482,
+          "nativeQwords": 1508,
+          "batches": 1,
+          "transfers": 1,
+          "launches": 354,
+          "lastWaited": 9660,
+          "gsSequence": 9660,
+          "begin": 3439471416,
+          "end": 3444538637,
+          "preReplay": 0,
+          "preSends": 0,
+          "recording": 1309,
+          "presented": 1308,
+          "context": 0,
+          "triangles": 19136,
+          "packages": 366,
+          "records": 26202
+        },
+        "cold": {
+          "iteration": 1188,
+          "ms": {
+            "boxes": 3.8786553276909723,
+            "bake": 8.566552056206596,
+            "lookup": 0.3340521918402778,
+            "packets": 3.4132080078125,
+            "replayOther": 0.9699571397569444,
+            "waits": 0.000946044921875,
+            "present": 0.007870144314236112,
+            "other": 0.009117974175347222,
+            "residual": 0.001742892795138889,
+            "raw": 17.18210177951389,
+            "replayInclusive": 17.155931260850693,
+            "stallInclusive": 0.008087158203125,
+            "work": 18.579976399739582,
+            "period": 50.049967447916664
+          },
+          "cache": {
+            "1": {
+              "hit": 2,
+              "new key at known address": 11,
+              "first address": 11,
+              "TTL": 11
+            },
+            "2": {
+              "new key at known address": 11,
+              "first address": 11,
+              "hit": 1,
+              "TTL": 11
+            },
+            "3": {
+              "hit": 1,
+              "first address": 24,
+              "new key at known address": 4,
+              "TTL": 5
+            }
+          },
+          "stamps": 0,
+          "signature": "0fc45ed056d5ed8bf5de1cbecdaeaa4ee73b6d4a0e7ac2882becb8b7a9b7776b"
+        },
+        "next": {
+          "iteration": 1189,
+          "ms": {
+            "boxes": 0.008283827039930556,
+            "bake": 0.002349853515625,
+            "lookup": 0.030446370442708332,
+            "packets": 0.3496195475260417,
+            "replayOther": 0.8896043565538194,
+            "waits": 0.000946044921875,
+            "present": 0.007870144314236112,
+            "other": 0.009117974175347222,
+            "residual": 0.001742892795138889,
+            "raw": 1.2999810112847223,
+            "replayInclusive": 1.2738104926215277,
+            "stallInclusive": 0.008087158203125,
+            "work": 2.6936170789930554,
+            "period": 50.05000135633681
+          },
+          "cache": {
+            "1": {
+              "hit": 34
+            },
+            "2": {
+              "hit": 33
+            },
+            "3": {
+              "hit": 1
+            }
+          },
+          "stamps": 1,
+          "signature": "c0eac9a65b1cfc3ed5ba1466163d7ed2d7df581432bc6d8b4f796f5fddf710cf"
+        },
+        "warmMedian": {
+          "boxes": 0.00023735894097222222,
+          "bake": 0.0,
+          "lookup": 0.00201416015625,
+          "packets": 0.2430182562934028,
+          "replayOther": 0.4224107530381944,
+          "waits": 0.0004848904079861111,
+          "present": 0.007870144314236112,
+          "other": 0.009117974175347222,
+          "residual": 0.001739501953125,
+          "raw": 0.6869066026475694,
+          "replayInclusive": 0.6607191297743056,
+          "stallInclusive": 0.008087158203125,
+          "work": 2.078647189670139,
+          "period": 50.050011528862846
+        }
+      }
+    }
+  }
+}
