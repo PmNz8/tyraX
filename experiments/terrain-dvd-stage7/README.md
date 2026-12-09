@@ -24,4 +24,12 @@ R1 reserves the exact BBox part count and constructs those same parts in place. 
 & $python -B campaign.py $work B-freeze-probe-1-1 R1-freeze-probe-1-1 R2-freeze-probe-1-1 R12-freeze-probe-1-1
 ```
 
+## Delivery switches
+
+P1 stores up to 64 cut-specific slot bounds and tests at most four further still-valid certificates during deferral. P2 keeps visible requests eligible through a cooldown, weighs age and demotes speculative work. P3 lets the existing builder start another atomic step until 486,605 ticks since preparation began, up from 126,812. None changes admission, ownership or final revalidation. A single runtime bit mask selects them. P123 selects the three flags and R123P123 also selects the renderer. The read service and payload layout are unchanged.
+
+```powershell
+& $python -B campaign.py $work P1-T2-light-1-1 P2-T2-light-1-1 P3-T2-light-1-1 P13-T2-light-1-1 P123-T2-light-1-1
+```
+
 See [status](status.md) for checkpoints.

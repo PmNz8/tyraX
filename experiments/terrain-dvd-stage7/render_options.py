@@ -20,6 +20,7 @@ static inline void streamCopy7(qword_t* to,const qword_t* from,u32 n){
 
 
 def change(arm,name,body,probes):
+    arm=arm.split("P")[0]
     build = arm in ("R1","R12","R123","R13")
     retain = arm in ("R2","R12","R123")
     if name=="stapip_bag_packages_bbox" and build:

@@ -62,6 +62,8 @@ def config(route, mode, fields):
 
 def boot(run, elf, identity, route, mode, fields, number):
     case = config(route, mode, fields)
+    if "P" in identity["arm"]:
+        case["long"]=sum(1<<(int(x)-1) for x in identity["arm"].split("P")[1])
     label = f"{identity['arm']}-{route}-{mode}-{fields}-{number}"
     dest = run.w / "runs" / label
     receipt = dest / "identity.json"
