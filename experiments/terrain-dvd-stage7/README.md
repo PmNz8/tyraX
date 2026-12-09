@@ -49,4 +49,13 @@ The host scaling adapter in [scale7.py](scale7.py) retains the decision function
 
 [quality.py](quality.py) compares the actual seven submissions with Stage 6 targets and two diagnostic ceilings. [memory7.py](memory7.py) pairs controls by frame and checks exact camera bits and binaries. [audit7.py](audit7.py) follows physical generations, world-space cuts, long holds, fault recovery and cross-build command semantics.
 
+## Memory follow-up
+
+With a 2 MiB active Baked cap, the live allocation samples fit but the paired allocator footprint exceeded 8 MiB. R123L changes only that cap to 98,304 qwords (1.5 MiB). L does not enlarge the terrain arena or lease table. Paired reserved bytes include allocator free space. The all-frame watermark difference is a separate measurement.
+
+```powershell
+& $python -B campaign.py $work R123L-T1-light-1-1 R123L-T1-zero-1-1 R123L-T2-light-1-1 R123L-central-film-1-1 R123L-legacy-film-1-1
+& $python -B memory7.py $work R123L
+```
+
 See [status](status.md) for checkpoints.

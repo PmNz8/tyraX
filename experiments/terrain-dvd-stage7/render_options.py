@@ -21,6 +21,8 @@ static inline void streamCopy7(qword_t* to,const qword_t* from,u32 n){
 
 def change(arm,name,body,probes):
     arm=arm.removesuffix("X").split("P")[0]
+    limit="98304u" if arm=="R123L" else "131072u"
+    arm=arm.removesuffix("L")
     build = arm in ("R1","R12","R123","R13")
     retain = arm in ("R2","R12","R123")
     if name=="stapip_bag_packages_bbox" and build:
@@ -46,7 +48,7 @@ def change(arm,name,body,probes):
             # eviction count, stamp invalidation and immutable-bank graveyard.
             lo=body.index("bool StaPipBakedStreams::evictFor")
             hi=body.index("void StaPipQBufferRenderer::",body.index("  countMiss(MissNewEntry);"))
-            branch=body[lo:hi].replace("kLifetimeFrames","720").replace("kMaxQwords","131072u")
+            branch=body[lo:hi].replace("kLifetimeFrames","720").replace("kMaxQwords",limit)
             body=body[:lo]+branch+body[hi:]
             body=body.replace("StaPipBakedStreams::kLifetimeFrames","720")
     return body

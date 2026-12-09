@@ -51,7 +51,9 @@ def measure(work,arm,route):
             samples.append(dict(**r,zeroHeap=z["heap"],zeroRAM=z["ram"],heapDelta=delta,
                                 headroomLoss=z["ram"]-r["ram"],cacheDelta=cache,residual=residual,
                                 terrain=stat+delta,withObservedStack=stat+delta+r["stack"],
-                                noncontiguous=r["freeArena"]-r["largest"],processReserved=r["heap"]+r["free"]))
+                                noncontiguous=r["freeArena"]-r["largest"],processReserved=r["heap"]+r["free"],
+                                zeroReserved=z["heap"]+z["free"],
+                                terrainReserved=stat+r["heap"]+r["free"]-z["heap"]-z["free"]+r["stack"]))
         write_csv(out/(path.name+".csv.gz"),samples)
         delta=[(r["work"]-z["work"])/MS for z,r in zip(zr[1:],rs[1:])]
         high=max(samples,key=lambda r:r["terrain"])
@@ -64,6 +66,8 @@ def measure(work,arm,route):
                       arena=ARENA,index=INDEX,observer=h["size"],samples=len(samples),peak=high,peaks=peaks,
                       end=end,highHeap=h["maxHeap"],zeroHighHeap=zh["maxHeap"],minZeroHeap=min(z["heap"] for z in zm),
                       conservativeFootprint=stat+h["maxHeap"]-min(z["heap"] for z in zm)+peaks["stack"],
+                      pairedWatermark=stat+max(r["heapHigh"]-z["heapHigh"] for r,z in zip(rs,zr))+peaks["stack"],
+                      reservedPeak=max(samples,key=lambda r:r["terrainReserved"]),
                       headroomError=max(abs(r["heapDelta"]-r["headroomLoss"]) for r in samples),
                       highestGeometryRetired=max(r["retired"] for r in rs),highestGeometryLive=max(r["live"] for r in rs),
                       releaseFrames=sum(r["retired"]>0 for r in rs),

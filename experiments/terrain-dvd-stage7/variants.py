@@ -20,7 +20,7 @@ def variant(d, group):
         if not group:return
     if group in ("R1","R2","R12"):
         return
-    if group in ("R123","R13"):
+    if group in ("R123","R13","R123L"):
         from prewarm import prepare
         prepare(d)
         return
