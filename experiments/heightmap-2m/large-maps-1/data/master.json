@@ -1,0 +1,147 @@
+{
+  "filename": "H2-32768.f32",
+  "sha256": "f97cef5719a653f206956fadfe1631c2507497cd18fd4f5c7c96a8cd8ff74a30",
+  "bytes": 1073872900,
+  "width": 16385,
+  "height": 16385,
+  "samples": 268468225,
+  "format": "FP32 little-endian metres, no header or padding",
+  "origin": [
+    -16384,
+    -16384
+  ],
+  "last": [
+    16384,
+    16384
+  ],
+  "step": [
+    2,
+    2
+  ],
+  "axes": [
+    "rows +Z",
+    "columns +X"
+  ],
+  "transform": "float32((Y - 0.235f) * 1100.0f)",
+  "finite": true,
+  "minimum": 0.0,
+  "maximum": 841.5,
+  "fractionFlat": 0.2027957126024877,
+  "probePlaneMaxError": 1.6253586632153372e-07,
+  "anchors": [
+    {
+      "i": 0,
+      "j": 0,
+      "X": -16384,
+      "Z": -16384,
+      "Y": 841.5
+    },
+    {
+      "i": 8192,
+      "j": 0,
+      "X": 0,
+      "Z": -16384,
+      "Y": 54.65568161010742
+    },
+    {
+      "i": 16384,
+      "j": 0,
+      "X": 16384,
+      "Z": -16384,
+      "Y": 718.9967041015625
+    },
+    {
+      "i": 0,
+      "j": 8192,
+      "X": -16384,
+      "Z": 0,
+      "Y": 53.52140426635742
+    },
+    {
+      "i": 8192,
+      "j": 8192,
+      "X": 0,
+      "Z": 0,
+      "Y": 0.0
+    },
+    {
+      "i": 16384,
+      "j": 8192,
+      "X": 16384,
+      "Z": 0,
+      "Y": 0.0
+    },
+    {
+      "i": 0,
+      "j": 16384,
+      "X": -16384,
+      "Z": 16384,
+      "Y": 390.5204772949219
+    },
+    {
+      "i": 8192,
+      "j": 16384,
+      "X": 0,
+      "Z": 16384,
+      "Y": 0.0
+    },
+    {
+      "i": 16384,
+      "j": 16384,
+      "X": 16384,
+      "Z": 16384,
+      "Y": 372.18505859375
+    },
+    {
+      "i": 8193,
+      "j": 8192,
+      "X": 2,
+      "Z": 0,
+      "Y": 0.0
+    },
+    {
+      "i": 8192,
+      "j": 8193,
+      "X": 0,
+      "Z": 2,
+      "Y": 0.0
+    }
+  ],
+  "borders": {
+    "top": {
+      "sha256": "31af2d86415c743fc8fc0ef52f5ffe2f6bb9cd6b4b8cb0cd226e6a92afefc76f",
+      "min": 0.0,
+      "max": 841.5,
+      "count": 16385
+    },
+    "bottom": {
+      "sha256": "e1f421b6b32896ab914f5489ca3c9e34a24cfc5409133990ce4dee43035448a4",
+      "min": 0.0,
+      "max": 711.2045288085938,
+      "count": 16385
+    },
+    "left": {
+      "sha256": "3f054077ed4a80aa6b24c1f8a91a33dfa59f5512a87d61fdf7bffa0438dc240c",
+      "min": 0.0,
+      "max": 841.5,
+      "count": 16385
+    },
+    "right": {
+      "sha256": "398265deb5f0a08c36d80fd7926ff4305f6689e0380b61b0eaecfc0938a2a7a5",
+      "min": 0.0,
+      "max": 765.6893920898438,
+      "count": 16385
+    }
+  },
+  "hesiod": "0.6.0 Windows",
+  "commit": "c9877dd2dbeadcf8999e9a13a194ea5fb3e8e9d6",
+  "highmap": "4fb63ae6ccd793b6e1e3bfa86a2c1a124c7a43dd",
+  "seed": 42193,
+  "tiling": [
+    1,
+    1
+  ],
+  "overlap": 0,
+  "backend": "CoherentNoise / Ridged CPU, Clamp CPU, native EXR Y. OpenCL initialized on Intel UHD 730.",
+  "hostVerificationPeakRSS": 2453504000
+}

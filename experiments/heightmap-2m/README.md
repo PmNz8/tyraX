@@ -1,5 +1,7 @@
 # Resident heightfield experiment
 
+The [large-world study](large-maps-1/README.md) compares bounded FP32 streaming and terrain cuts on PC. See the [decision](large-maps-1/REPORT.md), [replay instructions](large-maps-1/README.md#reproduce-the-study) and [frozen backup](large-maps-1/RESUME.md). The last qualified engine build remains Stage 4.
+
 The [Stage 4 decision](stage4/REPORT.md) selects the renderer with pointer command reuse and direct bounds refresh. See [verify and play](stage4/README.md#verify-and-play) for the latest qualified image and the [large-map handoff](stage4/NEXT_LARGE_MAPS.md) for the next investigation.
 
 The [Stage 3 report](stage3/REPORT.md) compares the earlier renderer and VU0 changes with the [frozen Compact backup](stage2/RESUME.md).

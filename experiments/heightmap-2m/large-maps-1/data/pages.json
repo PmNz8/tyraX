@@ -1,0 +1,194 @@
+{
+  "base": {
+    "level": 7,
+    "step": 256,
+    "bytes": 66564,
+    "sha256": "a8ddff322b2bdc91a3b8dc9af7d2e8adfd6e25092b4388c36fda26975c220855"
+  },
+  "32": {
+    "p": 32,
+    "levels": [
+      {
+        "level": 0,
+        "step": 2,
+        "pageCells": 32,
+        "dim": 512,
+        "offset": 0,
+        "pages": 262144,
+        "borderBytes": 68157440,
+        "headers": 4194304,
+        "paddedBytes": 1157627904,
+        "stride": 4416
+      },
+      {
+        "level": 1,
+        "step": 4,
+        "pageCells": 32,
+        "dim": 256,
+        "offset": 1157627904,
+        "pages": 65536,
+        "borderBytes": 17039360,
+        "headers": 1048576,
+        "paddedBytes": 289406976,
+        "stride": 4416
+      },
+      {
+        "level": 2,
+        "step": 8,
+        "pageCells": 32,
+        "dim": 128,
+        "offset": 1447034880,
+        "pages": 16384,
+        "borderBytes": 4259840,
+        "headers": 262144,
+        "paddedBytes": 72351744,
+        "stride": 4416
+      },
+      {
+        "level": 3,
+        "step": 16,
+        "pageCells": 32,
+        "dim": 64,
+        "offset": 1519386624,
+        "pages": 4096,
+        "borderBytes": 1064960,
+        "headers": 65536,
+        "paddedBytes": 18087936,
+        "stride": 4416
+      },
+      {
+        "level": 4,
+        "step": 32,
+        "pageCells": 32,
+        "dim": 32,
+        "offset": 1537474560,
+        "pages": 1024,
+        "borderBytes": 266240,
+        "headers": 16384,
+        "paddedBytes": 4521984,
+        "stride": 4416
+      },
+      {
+        "level": 5,
+        "step": 64,
+        "pageCells": 32,
+        "dim": 16,
+        "offset": 1541996544,
+        "pages": 256,
+        "borderBytes": 66560,
+        "headers": 4096,
+        "paddedBytes": 1130496,
+        "stride": 4416
+      },
+      {
+        "level": 6,
+        "step": 128,
+        "pageCells": 32,
+        "dim": 8,
+        "offset": 1543127040,
+        "pages": 64,
+        "borderBytes": 16640,
+        "headers": 1024,
+        "paddedBytes": 282624,
+        "stride": 4416
+      }
+    ],
+    "bytes": 1543409664,
+    "seconds": 14.317479899997124,
+    "sha256": "f4ca926a44e6db5a5c4f9a180521f5ed6d36aeac8f814ae6ee836857560ff8ed",
+    "peakRSS": 1120645120
+  },
+  "64": {
+    "p": 64,
+    "levels": [
+      {
+        "level": 0,
+        "step": 2,
+        "pageCells": 64,
+        "dim": 256,
+        "offset": 0,
+        "pages": 65536,
+        "borderBytes": 33816576,
+        "headers": 1048576,
+        "paddedBytes": 1111490560,
+        "stride": 16960
+      },
+      {
+        "level": 1,
+        "step": 4,
+        "pageCells": 64,
+        "dim": 128,
+        "offset": 1111490560,
+        "pages": 16384,
+        "borderBytes": 8454144,
+        "headers": 262144,
+        "paddedBytes": 277872640,
+        "stride": 16960
+      },
+      {
+        "level": 2,
+        "step": 8,
+        "pageCells": 64,
+        "dim": 64,
+        "offset": 1389363200,
+        "pages": 4096,
+        "borderBytes": 2113536,
+        "headers": 65536,
+        "paddedBytes": 69468160,
+        "stride": 16960
+      },
+      {
+        "level": 3,
+        "step": 16,
+        "pageCells": 64,
+        "dim": 32,
+        "offset": 1458831360,
+        "pages": 1024,
+        "borderBytes": 528384,
+        "headers": 16384,
+        "paddedBytes": 17367040,
+        "stride": 16960
+      },
+      {
+        "level": 4,
+        "step": 32,
+        "pageCells": 64,
+        "dim": 16,
+        "offset": 1476198400,
+        "pages": 256,
+        "borderBytes": 132096,
+        "headers": 4096,
+        "paddedBytes": 4341760,
+        "stride": 16960
+      },
+      {
+        "level": 5,
+        "step": 64,
+        "pageCells": 64,
+        "dim": 8,
+        "offset": 1480540160,
+        "pages": 64,
+        "borderBytes": 33024,
+        "headers": 1024,
+        "paddedBytes": 1085440,
+        "stride": 16960
+      },
+      {
+        "level": 6,
+        "step": 128,
+        "pageCells": 64,
+        "dim": 4,
+        "offset": 1481625600,
+        "pages": 16,
+        "borderBytes": 8256,
+        "headers": 256,
+        "paddedBytes": 271360,
+        "stride": 16960
+      }
+    ],
+    "bytes": 1481896960,
+    "seconds": 13.410291400003189,
+    "sha256": "71c601cc6003f5c6039c0eeb359004c668495a75e0507ba258714783b32d6c23",
+    "peakRSS": 1121488896
+  }
+}

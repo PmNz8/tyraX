@@ -1,0 +1,21 @@
+{
+  "stepSeconds": "1001/60000",
+  "worldMetres": [1024, 4096, 8192, 32768],
+  "radiiMetres": [512, 1024, 2048, 4096],
+  "view": "square 60 degree pinhole, near 0.1 m along ray, horizontal radial cutoff and physical world edge",
+  "samplesAcross": 48,
+  "numeric": {"sharedEdgeMetres": 0.001, "rayMetres": 0.0001, "heightMetres": 0.0001},
+  "visible": {"target": 0.95, "steps": 30, "maxStepByDistance": [[32,2],[96,4],[192,8],[384,16],[768,32],[1536,64],[3072,128],[5000,256]], "absoluteHeight":0.25, "relativeHeight":0.008},
+  "triangles": [7168, 12288, 20480],
+  "chargedBytes": [4499327, 6291456, 8388608, 12582912],
+  "io": {
+    "ideal": {"bytesPerSecond":0, "startMs":0, "seekMs":0, "finishMs":0, "slots":0},
+    "fast": {"bytesPerSecond":8000000, "startMs":1, "seekMs":2, "finishMs":1, "slots":4},
+    "disc": {"bytesPerSecond":3000000, "startMs":3, "seekMs":28, "finishMs":2, "slots":3},
+    "slow": {"bytesPerSecond":900000, "startMs":7, "seekMs":95, "finishMs":8, "slots":2}
+  },
+  "sectorBytes":2048, "nearbySectors":16, "pageCells":[32,64],
+  "morphSteps":8, "preparePerUpdate":4, "fenceSteps":2,
+  "screen":["square","view","ahead"],"short":"turn","holdout":"ridge",
+  "policies":"floor for view coordinates, 8 heading bins, deterministic order; rank on visible quality then misses, memory, I/O and work, no scalar PC timing score"
+}

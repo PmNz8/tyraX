@@ -1,0 +1,221 @@
+{
+  "Hesiod version": "v0.6.0",
+  "comment": "H2 regional terrain study",
+  "bake_config": {
+    "force_auto_export": true,
+    "force_distributed": false,
+    "nvariants": 0,
+    "rename_export_files": false,
+    "resolution": 16385
+  },
+  "graph_manager": {
+    "graph_nodes": {
+      "graph": {
+        "id": "graph",
+        "id_count": 4,
+        "links": [
+          {
+            "node_id_from": "1",
+            "node_id_to": "2",
+            "port_id_from": "output",
+            "port_id_to": "input"
+          },
+          {
+            "node_id_from": "2",
+            "node_id_to": "3",
+            "port_id_from": "output",
+            "port_id_to": "input"
+          }
+        ],
+        "nodes": [
+          {
+            "label": "NoiseRidged",
+            "kw": {
+              "label": "Spatial Frequency",
+              "type": 17,
+              "type_string": "Wavenumber",
+              "value": [
+                6.0,
+                9.0
+              ],
+              "link_xy": false
+            },
+            "seed": {
+              "label": "Seed",
+              "type": 12,
+              "type_string": "Random seed number",
+              "value": 42193
+            },
+            "octaves": {
+              "label": "Octaves",
+              "type": 10,
+              "type_string": "Integer",
+              "value": 10
+            },
+            "persistence": {
+              "label": "Persistence",
+              "type": 6,
+              "type_string": "Float",
+              "value": 0.46
+            },
+            "lacunarity": {
+              "label": "Lacunarity",
+              "type": 6,
+              "type_string": "Float",
+              "value": 2.08
+            },
+            "weight": {
+              "label": "Weight",
+              "type": 6,
+              "type_string": "Float",
+              "value": 0.65
+            },
+            "k_smoothing": {
+              "label": "k_smoothing",
+              "type": 6,
+              "type_string": "Float",
+              "value": 0.13
+            },
+            "post_remap": {
+              "label": "Range",
+              "type": 11,
+              "type_string": "Value range",
+              "value": [
+                0.0,
+                1.0
+              ],
+              "is_active": true
+            },
+            "id": "1"
+          },
+          {
+            "label": "Clamp",
+            "clamp": {
+              "label": "Range",
+              "type": 11,
+              "type_string": "Value range",
+              "value": [
+                0.235,
+                1.0
+              ],
+              "is_active": true
+            },
+            "id": "2"
+          },
+          {
+            "label": "ExportHeightmap",
+            "fname": {
+              "label": "Filename",
+              "type": 5,
+              "type_string": "Filename",
+              "value": "world.exr",
+              "filter": "*",
+              "for_saving": true
+            },
+            "format": {
+              "label": "File Format",
+              "type": 4,
+              "type_string": "Enumeration",
+              "value": 3,
+              "choice": "exr (32 bit), Preserve absolute values"
+            },
+            "auto_export": {
+              "label": "Auto Export",
+              "type": 0,
+              "type_string": "Bool",
+              "value": true
+            },
+            "id": "3"
+          }
+        ],
+        "origin": [
+          0.0,
+          0.0
+        ],
+        "rotation_angle": 0.0,
+        "size": [
+          1.0,
+          1.0
+        ],
+        "model_config": {
+          "shape.x": 16385,
+          "shape.y": 16385,
+          "tiling.x": 1,
+          "tiling.y": 1,
+          "overlap": 0.0,
+          "hmap_transform_mode_cpu": 0,
+          "hmap_transform_mode_gpu": 2
+        }
+      }
+    },
+    "graph_order": [
+      "graph"
+    ],
+    "id_count": 0,
+    "export_param": {
+      "shape.x": 16385,
+      "shape.y": 16385,
+      "tiling.x": 1,
+      "tiling.y": 1,
+      "overlap": 0.0,
+      "export_path": "",
+      "ids": []
+    }
+  },
+  "graph_manager_widget": {
+    "frames": {
+      "graph": {
+        "current_bg_tag": "NONE"
+      }
+    }
+  },
+  "graph_tabs_widget": {
+    "graph_node_widgets": {
+      "graph": {
+        "id": "graph",
+        "links": [
+          {
+            "node_out_id": "1",
+            "node_in_id": "2",
+            "port_out_id": "output",
+            "port_in_id": "input",
+            "link_type": 2
+          },
+          {
+            "node_out_id": "2",
+            "node_in_id": "3",
+            "port_out_id": "output",
+            "port_in_id": "input",
+            "link_type": 2
+          }
+        ],
+        "nodes": [
+          {
+            "id": "1",
+            "caption": "NoiseRidged",
+            "is_widget_visible": true,
+            "scene_position.x": 0.0,
+            "scene_position.y": 0.0
+          },
+          {
+            "id": "2",
+            "caption": "Clamp",
+            "is_widget_visible": true,
+            "scene_position.x": 390.0,
+            "scene_position.y": 0.0
+          },
+          {
+            "id": "3",
+            "caption": "ExportHeightmap",
+            "is_widget_visible": true,
+            "scene_position.x": 780.0,
+            "scene_position.y": 0.0
+          }
+        ],
+        "comments": [],
+        "groups": [],
+        "current_link_type": 2
+      }
+    }
+  }
+}
