@@ -40,11 +40,11 @@ class Run(Cut):
         self.mem['pages']=min(self.capacity,6) if c['route']=='pressure' and i<180 else self.capacity
         # Under page throttling keep the less concentrated baseline demand.
         # Avoid switching the entire demand at rest as soon as the throttle is lifted.
-        if c['model']==8:
+        if c['model']>=8:
             if i==0:self.constrained=False
             limited=self.mem['pages']<12 or (self.constrained and not (vx or vz))
             if limited!=self.constrained:
-                self.lib.setup(self.spec.ctypes.data,0 if limited else 8,int(c['local']),c['math'],c['ceiling'],c['test'])
+                self.lib.setup(self.spec.ctypes.data,0 if limited else c['model'],int(c['local']),c['math'],c['ceiling'],c['test'])
                 self.constrained=limited
         data=np.asarray(p[:6],'f8')
         self.lib.choose(data.ctypes.data,self.plan.ctypes.data,self.metrics.ctypes.data)

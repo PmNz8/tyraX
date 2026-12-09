@@ -21,3 +21,9 @@ Validate the two-bank lifetime with delayed completion and the emergency coarse 
 ## Limits of count-only control
 
 [The check arm](choice.py) shows that merely reducing the nadir split count to 117 still produces 7,931 attempted records in triangle units at descent 150. A larger area in the frustum can outweigh a smaller split count. Subsequent trials must change the spatial distribution. The unchanged admission predicate stays visible on every frame.
+
+## Locked qualification
+
+Freeze [model 9](choice.py) for all main and adverse runs. Its price is half at the finest level and 7/8 at the next. At steep pitch, reduce the altitude term less than model 8 and use the original steep-angle cap from model 1. In the stationary 500 m nadir pilot this sends 5,638 triangles and preserves 73.35% credit. Never change the horizontal score contract. The collision policy uses velocity lookahead and subcell seam guards. During a page throttle keep the original demand until movement resumes. All variants retain two output banks. The larger scratch used for observation cannot participate in runtime decisions.
+
+The [qualification runner](qualify.py) binds every trace to the implementation, dependency, contract, input, clock, camera and complete case. Each of six arms has 42 configurations. [Observation](measure.py) compares independent triangle intersections and measures height changes at the same world location between successive displayed frames. The [video runner](film.py) checks all deadlines separately at 144 squared and records every frame of the six frozen sequences at the original rate.
