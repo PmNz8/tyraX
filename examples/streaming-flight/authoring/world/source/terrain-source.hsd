@@ -1,0 +1,190 @@
+{
+    "Hesiod version": "v0.5.2",
+    "graph_manager": {
+        "export_param": {
+            "export_path": "teren.png",
+            "ids": [
+                [
+                    "graph",
+                    "3",
+                    "output"
+                ]
+            ],
+            "overlap": 0.25,
+            "shape.x": 4096,
+            "shape.y": 4096,
+            "tiling.x": 8,
+            "tiling.y": 8
+        },
+        "graph_nodes": {
+            "graph": {
+                "id": "graph",
+                "id_count": 4,
+                "links": [
+                    {
+                        "node_id_from": "1",
+                        "port_id_from": "output",
+                        "node_id_to": "2",
+                        "port_id_to": "input"
+                    },
+                    {
+                        "node_id_from": "2",
+                        "port_id_from": "output",
+                        "node_id_to": "3",
+                        "port_id_to": "input"
+                    }
+                ],
+                "model_config": {
+                    "hmap_transform_mode_cpu": 0,
+                    "hmap_transform_mode_gpu": 2,
+                    "overlap": 0.25,
+                    "shape.x": 512,
+                    "shape.y": 512,
+                    "tiling.x": 8,
+                    "tiling.y": 8
+                },
+                "nodes": [
+                    {
+                        "id": "1",
+                        "label": "CoherentNoise",
+                        "kw": {
+                            "label": "kw",
+                            "type": 17,
+                            "type_string": "Wavenumber",
+                            "value": [
+                                5.5,
+                                4.0
+                            ]
+                        },
+                        "seed": {
+                            "label": "seed",
+                            "type": 12,
+                            "type_string": "Random seed number",
+                            "value": 73129
+                        },
+                        "octaves": {
+                            "label": "octaves",
+                            "type": 10,
+                            "type_string": "Integer",
+                            "value": 8
+                        },
+                        "persistence": {
+                            "label": "persistence",
+                            "type": 6,
+                            "type_string": "Float",
+                            "value": 0.52
+                        }
+                    },
+                    {
+                        "id": "2",
+                        "label": "Thermal",
+                        "talus_global": {
+                            "label": "talus_global",
+                            "type": 6,
+                            "type_string": "Float",
+                            "value": 1.3
+                        },
+                        "duration": {
+                            "label": "duration",
+                            "type": 6,
+                            "type_string": "Float",
+                            "value": 0.18
+                        }
+                    },
+                    {
+                        "id": "3",
+                        "label": "HydraulicParticle",
+                        "seed": {
+                            "label": "seed",
+                            "type": 12,
+                            "type_string": "Random seed number",
+                            "value": 73130
+                        },
+                        "particle_density": {
+                            "label": "particle_density",
+                            "type": 6,
+                            "type_string": "Float",
+                            "value": 0.15
+                        },
+                        "c_erosion": {
+                            "label": "c_erosion",
+                            "type": 6,
+                            "type_string": "Float",
+                            "value": 0.065
+                        }
+                    }
+                ],
+                "origin": [
+                    0,
+                    0
+                ],
+                "rotation_angle": 0.0,
+                "size": [
+                    4096,
+                    4096
+                ]
+            }
+        },
+        "graph_order": [
+            "graph"
+        ],
+        "id_count": 0
+    },
+    "graph_manager_widget": {
+        "frames": {
+            "graph": {
+                "current_bg_tag": "NONE"
+            }
+        }
+    },
+    "graph_tabs_widget": {
+        "graph_node_widgets": {
+            "graph": {
+                "comments": [],
+                "current_link_type": 2,
+                "groups": [],
+                "id": "graph",
+                "links": [
+                    {
+                        "link_type": 2,
+                        "node_out_id": "1",
+                        "port_out_id": "output",
+                        "node_in_id": "2",
+                        "port_in_id": "input"
+                    },
+                    {
+                        "link_type": 2,
+                        "node_out_id": "2",
+                        "port_out_id": "output",
+                        "node_in_id": "3",
+                        "port_in_id": "input"
+                    }
+                ],
+                "nodes": [
+                    {
+                        "caption": "CoherentNoise",
+                        "id": "1",
+                        "is_widget_visible": true,
+                        "scene_position.x": 0.0,
+                        "scene_position.y": 0.0
+                    },
+                    {
+                        "caption": "Thermal",
+                        "id": "2",
+                        "is_widget_visible": true,
+                        "scene_position.x": 320.0,
+                        "scene_position.y": 0.0
+                    },
+                    {
+                        "caption": "HydraulicParticle",
+                        "id": "3",
+                        "is_widget_visible": true,
+                        "scene_position.x": 640.0,
+                        "scene_position.y": 0.0
+                    }
+                ]
+            }
+        }
+    },
+    "saved_at": "1970-01-01_00:00:00"
+}

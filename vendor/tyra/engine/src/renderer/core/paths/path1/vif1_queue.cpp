@@ -216,6 +216,7 @@ FrameChainArena* chainArena = nullptr;
 bool arenaAttempted[2] = {false, false};
 bool nativeAttempted[2] = {false, false};
 bool runtimePipeline = false;
+bool arenaReportEnabled = true;
 bool frameRecording = false;
 u32 arenaPeak = 0, arenaResets = 0, arenaFallbacks = 0;
 u32 arenaFrameBytes = 0, arenaMaxFrameBytes = 0;
@@ -1154,6 +1155,14 @@ bool Vif1Queue::collectRetiredImmutableSpan(const void* base) {
 #endif
 }
 
+void Vif1Queue::setArenaReportEnabled(bool enabled) {
+#if TYRA_FRAME_CHAIN_ARENA || TYRA_FRAME_PIPELINE_SUPPORT
+  arenaReportEnabled = enabled;
+#else
+  (void)enabled;
+#endif
+}
+
 void Vif1Queue::arenaFrameEnd() {
 #if TYRA_FRAME_CHAIN_ARENA || TYRA_FRAME_PIPELINE_SUPPORT
   if (!TYRA_FRAME_CHAIN_ARENA && !runtimePipeline) return;
@@ -1162,7 +1171,7 @@ void Vif1Queue::arenaFrameEnd() {
   if (arenaFrameBorrowed > arenaMaxBorrowed) arenaMaxBorrowed = arenaFrameBorrowed;
   arenaFrameBytes = 0;
   arenaFrameBorrowed = 0;
-  if (++frames % 120 == 0) {
+  if (++frames % 120 == 0 && arenaReportEnabled) {
     Info memoryInfo;
     printf("FRAMEARENA frames=%lu peak=%lu resets=%lu fallbacks=%lu "
            "maxFrameBytes=%lu maxBorrowed=%lu freeKiB=%lu\n",
