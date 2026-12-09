@@ -17,3 +17,7 @@ Validate the two-bank lifetime with delayed completion and the emergency coarse 
 ## Refinement
 
 [Combination pilots](refine.py) compare three marginal split priorities with more detail at steep pitch, bounded speculation, Q24 and dirty quadrants. They expose why testing a single camera angle is insufficient. At 500 m the more aggressive 162-split nadir allocation forces the emergency cover on 118 frames in the 420-frame prefix. The mechanism protects the stream cap but discards fine geometry. The next design caps steep views more tightly and holds the ordinary schedule across temporary page throttling.
+
+## Limits of count-only control
+
+[The check arm](choice.py) shows that merely reducing the nadir split count to 117 still produces 7,931 attempted records in triangle units at descent 150. A larger area in the frustum can outweigh a smaller split count. Subsequent trials must change the spatial distribution. The unchanged admission predicate stays visible on every frame.

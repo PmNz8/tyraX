@@ -61,7 +61,7 @@ struct Planner {
         if(model>=2){
             // Favour supported 2m bands along the two directions of travel.
             if(e==2)score=score*(model==2||model==5?3:2)/4;
-            if(e==3&&model>=3)score=score*(model==5||model==6?7:6)/8;
+            if(e==3&&model>=3)score=score*(model==5||model==6||model==8?7:6)/8;
             if(model==7&&tilt<6&&std::abs(dot)<cross&&e<=3)score=score*5/4;
             if(model==4&&std::abs(dot)<cross&&tilt<6)
                 score=score*3/4;
@@ -100,7 +100,7 @@ struct Planner {
         if(model&&tilt>=4){
             alt=h*(13-tilt)/10;
             if(model>=5&&tilt>=6)alt=h*(10-tilt)/10;
-            if(h>=80&&tilt>=5)cap=std::min(cap,192-(tilt-4)*(model>=5?6:12));
+            if(h>=80&&tilt>=5)cap=std::min(cap,192-(tilt-4)*(model==8?15:model>=5?6:12));
         }
         for(I i=std::max(f.u/1024,(x-f.r)/1024);i<std::min((f.u+f.n)/1024,(x+f.r)/1024+1);i++)
             for(I j=std::max(f.v/1024,(z-f.r)/1024);j<std::min((f.v+f.n)/1024,(z+f.r)/1024+1);j++)push(8,i,j);

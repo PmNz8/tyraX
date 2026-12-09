@@ -26,6 +26,7 @@ class Run(Cut):
         lib.choose.argtypes=[C.c_void_p]*3
         lib.counters.argtypes=[C.c_void_p];lib.under.restype=C.c_double
         spec=np.array([*self.domain,c['radius'],c['tri'],192,972,16,3,1],'i4')
+        self.spec=spec
         lib.setup(spec.ctypes.data,c['model'],int(c['local']),c['math'],c['ceiling'],c['test'])
     def update(self,i,p,audit=True):
         c=self.cfg;m=self.media;t=Counter()
@@ -36,18 +37,27 @@ class Run(Cut):
             assert zlib.crc32(self.builder.stream[b,:n])==crc
         t['stall']=max(0,self.release[b]-self.now)
         self.now+=t['stall'];assert self.now>=self.release[b]
+        self.mem['pages']=min(self.capacity,6) if c['route']=='pressure' and i<180 else self.capacity
+        # Under page throttling keep the less concentrated baseline demand.
+        # Avoid switching the entire demand at rest as soon as the throttle is lifted.
+        if c['model']==8:
+            if i==0:self.constrained=False
+            limited=self.mem['pages']<12 or (self.constrained and not (vx or vz))
+            if limited!=self.constrained:
+                self.lib.setup(self.spec.ctypes.data,0 if limited else 8,int(c['local']),c['math'],c['ceiling'],c['test'])
+                self.constrained=limited
         data=np.asarray(p[:6],'f8')
         self.lib.choose(data.ctypes.data,self.plan.ctypes.data,self.metrics.ctypes.data)
         count,t['nodeTests'],t['supportTests'],t['tilt']=self.metrics.tolist()
         if t['nodeTests']:self.wanted=[unpack(k) for k in self.plan[:count,0].tolist()]
         else:t['reused']=1
         want=self.wanted
-        self.mem['pages']=min(self.capacity,6) if c['route']=='pressure' and i<180 else self.capacity
         keys=[native(x,z,64),*(self.bank(k) for k in want)]
         if c['foot']:
             if vx or vz:keys.insert(1,native(max(0,x+.4*vx),max(0,z+.4*vz),64))
             elif c['foot'] is True or (i and 0<max(abs(x-self.lastX),abs(z-self.lastZ))<=.125) or (
-                    (c['foot']=='guard' or (c['foot']=='bounded' and m.epoch==1 and label!='jump'))
+                    (c['foot']=='guard' or (c['foot']=='bounded' and m.epoch==1 and label!='jump')
+                     or (c['foot']=='fringe' and (x!=int(x) or z!=int(z)) and m.epoch==1))
                     and self.mem['pages']>=12 and (not i or getattr(self,'guard',False))):
                 keys[1:1]=[native(max(0,x+a),max(0,z+b),64) for a in (-.125,.125) for b in (-.125,.125)]
             if not i:self.guard=self.mem['pages']>=12
