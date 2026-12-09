@@ -2,7 +2,7 @@
 import argparse
 from collections import defaultdict, Counter
 from pathlib import Path
-import numpy as np
+
 from read7 import portable, unpack, surfaces, write_csv, MS, FIELD, quant
 from targets7 import solve, load_targets
 from restart import coverage, deadlines3

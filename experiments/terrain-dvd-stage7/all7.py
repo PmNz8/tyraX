@@ -9,9 +9,10 @@ R="R123"
 P="P123"
 RP=R+P
 SAFE=R+"P3"
+LIMITED=R+"L"
 REPLAY="R123-cold-trace-1-1"
-SCALE=["B",RP,SAFE,"R123P13",R]
-FILMS=["B",R,SAFE]
+SCALE=["B",RP,SAFE,"R123P13",R,LIMITED]
+FILMS=["B",R,SAFE,LIMITED]
 
 
 def design():
@@ -48,7 +49,17 @@ def design():
     for arm in ("B",R):add(arm,"circuit T1 T2","zero")
     add(R,"T9","trace")
     add(R,"T1 T2 circuit","probe")
-    assert len(set(cases))==len(cases)
+    # The first R123 T1 paired footprint exceeds 8 MiB. Retest the
+    # reduced cap with S5 and with the surviving P3 preparation trial.
+    add(LIMITED,"T1 T2",numbers=(1,2,3))
+    add(LIMITED,"T320 T340 circuit",numbers=(1,2))
+    add(LIMITED,"T1 T2 circuit","zero")
+    add(LIMITED,"central legacy","film")
+    add(LIMITED,"T9","trace")
+    add(LIMITED+"X","dwell","probe")
+    add(LIMITED,"T1 T2 circuit","probe")
+    add(LIMITED+"P3","T1 T2",numbers=(1,2))
+    assert len(set(cases))==len(cases)==110
     return cases
 
 
@@ -85,7 +96,7 @@ if __name__=="__main__":
     if not args.replay:
         from audit7 import freeze
         freeze(work)
-        command("memory7.py",work,"B",R)
+        command("memory7.py",work,"B",R,LIMITED)
         missing=[a for a in SCALE if not args.resume or not (work/"scale"/a/"holds.json").exists()]
         if missing:command("scale7.py",work,*missing)
         if not args.resume or not (work/"quality/quality.json").exists() or set(portable.read(work/"quality/quality.json"))!=set(FILMS):

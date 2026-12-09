@@ -9,7 +9,7 @@ import sys
 import textwrap
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 from read7 import CAM, COST, portable, unpack
 from targets7 import solve, load_targets
 import depth
@@ -93,15 +93,34 @@ def compare(work,arms):
                     missing,extra=am&~qm,qm&~am
                     rgb=np.zeros((*am.shape,3),dtype="B")
                     rgb[am&qm],rgb[missing],rgb[extra]=(110,110,110),(238,54,94),(245,181,66)
-                    if name=="actual":panels.extend([view(qq),rgb])
+                    if name=="actual":
+                        from matched_turns import dist2D
+                        panels.extend([view(qq),rgb])
+                        near=am&(dist2D(cam,aa)<32)
+                        joint=near&qm
+                        err=np.zeros_like(rgb)
+                        err[am&~near]=(42,50,59)
+                        err[near&~qm]=(238,54,94)
+                        err[joint]=np.where((np.abs(1/aa[joint]-1/qq[joint])<=.1)[:,None],
+                                            [42,166,135],[245,181,66])
                     else:panels.append(view(qq))
                     sums=[sum(COST[m][j] for m in ids.values()) for j in range(3)]
                     if name=="actual":assert sums==[rows[f][k] for k in ("records","triangles","packages")]
                     data[name]=dict(draw=ids,metrics=metric,missingBeyond2=int((inner(am)&inner(~qm)).sum()),
                                     extraBeyond2=int((inner(~am)&inner(qm)).sum()),records=sums[0],triangles=sums[1],
                                     packages=sums[2],nearP95=metric["radial"]["0"].get("p95"),oracle=info)
-                panels.append(np.zeros_like(panels[0]))
-                Image.fromarray(np.vstack([np.hstack(panels[:4]),np.hstack(panels[4:])])).save(out/f"{arm}-{f}.png")
+                panels.append(err)
+                labels=[f"{arm}   /   GS   /   {route} {f}","Native depth","Submitted depth","Coverage   /   pink missing, amber extra",
+                        "Target   /   64 slots, 3 MiB","Target   /   triangles only","Finest grid   /   no budget","Near error   /   green within 0.10 m"]
+                board=Image.new("RGB",(4*448,2*482),(19,27,36))
+                caption=ImageDraw.Draw(board)
+                try:font=ImageFont.load_default(size=17)
+                except TypeError:font=ImageFont.load_default()
+                for i,(label,panel) in enumerate(zip(labels,panels,strict=True)):
+                    x,y=i%4*448,i//4*482
+                    caption.text((x+12,y+6),label,font=font,fill=(227,237,245))
+                    board.paste(Image.fromarray(panel),(x,y+34))
+                board.save(out/f"{arm}-{f}.png")
                 results[arm][str(f)]=data
                 print(arm,tag,[round(data[k]["nearP95"],5) for k in ("actual","target","triangleOnly","finest")],flush=True)
         assert len(results[arm])==7

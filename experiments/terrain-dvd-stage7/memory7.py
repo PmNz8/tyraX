@@ -1,5 +1,4 @@
 """Disjoint ELF ownership and same-executable, same-camera process deltas."""
-import csv
 import inspect
 import os
 from pathlib import Path
@@ -21,9 +20,12 @@ def symbols(work,identity,out):
     src=inspect.getsource(ledger.symbols)
     src=src.replace('"regular_dvd::"', '"regular_dvd::","terrain_scheduler::","planner_counts::","s6::warm(","streamCopy7(","prebakeBag("')
     src=src.replace('elif not code and ("qcache::"', 'elif not code and ("s6::" in base or "qcache::"')
+    src=src.replace("        else:continue", """        elif any(k in base for k in ("Tyra::StaPip","Tyra::Stapip","Tyra::CrossPass","Tyra::Vif1Queue")):
+            group="shared renderer text" if code else "shared renderer static"
+        else:continue""")
     ns=dict(ledger.__dict__);exec(src,ns)
     total=ns["symbols"](elf,out,nm)
-    stat=sum(x for k,x in total.items() if "observer" not in k and "benchmark" not in k)
+    stat=sum(x for k,x in total.items() if "observer" not in k and "benchmark" not in k and "shared" not in k)
     return total,stat,manifest["symbols_sha256"]
 
 
