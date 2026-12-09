@@ -4,14 +4,14 @@ from pathlib import Path
 from build import HERE,sha,write
 
 ROUTES=dict(T1=(9780,0),T2=(2400,40),T320=(1500,20),T340=(1500,40),circuit=(10980,77),
-            central=(1700,0),legacy=(1984,0),quick=(240,0),low=(420,77),turn=(1230,0),play=(0,0),bad=(8,0))
+            central=(1700,0),legacy=(1984,0),quick=(240,0),flight=(420,20),lap=(3660,77),low=(420,77),turn=(1230,0),play=(0,0),bad=(8,0))
 MAIN=[f"{name}-{i+1}" for name,n in zip(ROUTES,[3,3,2,2,2]) for i in range(n)]
 EXTRA=["zero-"+s for s in ["T1","T2","circuit"]]+["central","legacy","low","turn","m0-low","m0-turn","trace-low","trace-turn","bad","play"]
 def run(w,cases,steps,logical,banks,label,r1):
     kit=w/"inputs/kit"
     sys.path.insert(0,str(kit/"disc"))
     import build_disc as iso
-    root=w/("H2-R1" if r1 else "H2-final")
+    root=w/("object-build" if label=="object" else "probe-build" if label=="probe" else "H2-R1" if r1 else "H2-final")
     elf=root/"H2.elf"
     build=json.loads((root/"build.json").read_text())
     assert sha(elf)==build["elf"]

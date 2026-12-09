@@ -71,17 +71,29 @@ inline void probeInit(unsigned char* p,U){if(h.probe){h2trace::details=!h.captur
     write(p,s)
     return m
 
-def build(w,r1=False):
+def build(w,r1=False,probe=False,prop=False):
     sdk=Path(os.environ["PS2DEV"])
     os.environ["PATH"]=os.environ["TYRAX_EE_RUNTIME"]+os.pathsep+str(sdk/"ee/bin")+os.pathsep+os.environ["PATH"]
     prefix=str(sdk/"ee/bin/mips64r5900el-ps2-elf-")
     gcc=prefix+"g++.exe"
     engine=REPO/"vendor/tyra/engine"
     base=w/"qrun/s7-overlays/e08b39902a59e9e6"
-    fixture=w/"game"
+    fixture=w/("object-game" if prop else "probe-game" if probe else "game")
     m=generate(w,fixture,base)
-    dest=w/("H2-R1" if r1 else "H2-final")
+    dest=w/("object-build" if prop else "probe-build" if probe else "H2-R1" if r1 else "H2-final")
     dest.mkdir(exist_ok=True)
+    if prop:
+        p=fixture/"src/gen/game_physics.gen.cpp"
+        write(p,replace(p.read_text(),"    s6::markStack();", """    s6::markStack();
+    static Tyra::Vec4 vertices[]={{-2,71,-50},{-2,74,-48.5f},{-2,71,-47},
+                                  {-2,71,-47},{-2,74,-48.5f},{-2,71,-50}};
+    static Tyra::Color colors[6]={{255,255,255},{255,255,255},{255,255,255},
+                                  {255,255,255},{255,255,255},{255,255,255}};
+    static Tyra::StaPipColorBag paint;
+    static Tyra::StaPipBag prop;
+    paint.many=colors;prop.info=infoBag.get();prop.vertices=vertices;
+    prop.color=&paint;prop.count=6;prop.immutableStreams=true;
+    renderWorldBag(&prop);"""))
     lib=dest/"libtyra.a"
     quiet=w/"inputs/quiet/libtyra.a"
     assert sha(quiet)=="174ad1161ec8916a67acb0c53cf701702682f55198fb6e84f1268cc6fc7a78d3"
@@ -93,8 +105,20 @@ def build(w,r1=False):
     extra=list(RT.glob("*.cpp"))
     # Recompile the PR5 whole-body cache gate against the matching PR5 bag layout.
     members=[]
-    for name in ["stapip_qbuffer_renderer"]+(["stapip_bag_packages_bbox"] if r1 else []):
+    names=["stapip_qbuffer_renderer"]+(["stapip_bag_packages_bbox"] if r1 else [])
+    if probe:
+        sys.path.insert(0,str(w/"q/experiments/terrain-dvd-stage7"))
+        import renderer
+        names=[*renderer.old.UNITS,"stapip_bag_packages_bbox"]
+        write(dest/"probe.hpp",renderer.header().replace("1536+2*n","1536+92*n"))
+        timeline=fixture/"inc/timeline.hpp"
+        write(timeline,timeline.read_text().split("namespace s6 {\ninline U probeBytes")[0]+renderer.probe_header().replace("1536+2*n","1536+92*n"))
+    for name in names:
         src,=(engine/"src").rglob(name+".cpp")
+        if probe:
+            body=renderer.measured(name,src.read_text() if name=="stapip_qbuffer_renderer" else renderer.old.base(name)[1])
+            if name=="vif1_queue":body="#define TYRA_DISABLE_VIF_ARENA_REPORT 1\n"+body
+            src=dest/src.name;write(src,body)
         if r1:
             sys.path.insert(0,str(w/"q/experiments/terrain-dvd-stage7"))
             from render_options import change
@@ -130,4 +154,4 @@ def build(w,r1=False):
         sources={s.name:sha(s) for s in objs},objects={s.name:sha(o) for s,o in objs.items()})
     write(dest/"build.json",json.dumps(receipt,indent=2))
     print(elf,sha(elf))
-if __name__=="__main__":build(Path(sys.argv[1]).resolve(),"--r1" in sys.argv)
+if __name__=="__main__":build(Path(sys.argv[1]).resolve(),"--r1" in sys.argv,"--probe" in sys.argv,"--object" in sys.argv)
