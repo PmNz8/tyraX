@@ -1,5 +1,7 @@
 # H2 Stage 2
 
+The [frozen backup and clean rebuild check](RESUME.md) include all generated game files and both original disc configurations.
+
 [Decision and limitations](REPORT.md) | [Tables by route, boot and camera](TABLES.md) | [Motion samples](results/motion.png) | [Builds and transfers](results/manifest.json)
 
 ## Run the selected build
@@ -37,6 +39,7 @@ For a rebuild use the experiment branch with vendor/tyra/engine present. A stand
 $env:PATH="$env:TYRAX_EE_RUNTIME;$env:PS2DEV/ee/bin;$env:PATH"
 py -3.14 -B smoke.py "$work/stage2/checkpoint"
 py -3.14 -B prepare.py $work
+py -3.14 -B stage2/recovery/fixture.py $work
 py -3.14 -B build.py $work
 py -3.14 -B run.py $work --label verify2 flight turn
 Set-Location stage2
