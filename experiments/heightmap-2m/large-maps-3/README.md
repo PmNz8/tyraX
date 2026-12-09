@@ -1,0 +1,11 @@
+# H2 large maps 3 · PC campaign
+
+The [Stage 2 archival draft](https://github.com/PmNz8/tyraX/pull/10) was created after checking the remote branch, ZIP receipt and all 643 manifest members at e2dd961edb8332f6ad96bccfe68a52e39727b347. All original asset lengths and SHA-256 digests matched, including the unused 32-cell image. The original host smoke test and six deterministic replays, including three native comparisons, passed before changes. This study does not modify either earlier study or any runtime build.
+
+## Protocol established before candidate results
+
+Use the [frozen protocol](protocol.json) and the [original quality rules](../large-maps-2/MODEL.md). No endpoint or distance relaxation. Keep the 15 misses and 17 successes as individual events. The [first diagnosis](results/diagnosis.json) assigns misses in priority order to source, selection, unpublished work, motion, retirement, stable boundary, coverage and vertical error. Overlap counters are separate. A stable seam requires a completed owner, a missing equal-resolution neighbour outside demand and no moving or waiting contributor on the same triangle. At long 3030 all 119 unfinished hits are stable seams. This is the only entirely dormant miss. Several returns have both moving faces and stationary seam losses.
+
+M2 advances the same logical phases at 60000/1001 Hz. It holds retained heights on alternate ticks. Genuine topology changes are exceptions, counted together with the edge and inherited refresh they force. Always service I/O, collision, selection, clipping and output. Compare both offsets, paired costs, endpoint lags, local motion and a fixed input replay. Hypotheses include a smaller propagated dirty set for stationary subpatches, pitch-sensitive horizontal scoring, better near-band support and collision priority without filling a throttled cache with static neighbours. Trial alternatives have to beat a complete event vector. The crossing route and seed are held out until qualification. Reference ray computation alone is permitted there before selection. No runtime can consult the atlas or future camera samples.
+
+Validate the two-bank lifetime with delayed completion and the emergency coarse cover with a forced low stream cap. Compare double intermediates with FP32 and a dyadic alternative before deciding which may be promoted. No EE timing inference.
