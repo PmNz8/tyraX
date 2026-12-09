@@ -155,4 +155,4 @@ if __name__=='__main__':
             except OverflowError as error:
                 print('REJECT',name(c),error,flush=True)
                 dump(a.out/'rejected'/(name(c)+'.json'),dict(config=c,overrun=list(error.args[0])))
-                if label!='screen':raise
+                if label not in ('screen','focus','trade','qualification'):raise

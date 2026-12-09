@@ -52,6 +52,7 @@ def name(c):
         if c['pre']:s+='-pre'+str(c['pre'])
         if c['group']:s+='-group'
         if c['slots']:s+='-slots'+str(c['slots'])
+        if c.get('yawGuard'):s+='-yaw'
     return s
 class Judge(Observer):
     def __init__(self,src,work):

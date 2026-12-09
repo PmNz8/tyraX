@@ -13,6 +13,8 @@ def build(work):
     (work/'contacts.cpp').write_text(s,newline='\n')
     flags=['g++','-std=c++17','-O3','-Wall','-Wextra','-ffp-contract=off','-static']
     subprocess.run(flags+['-shared',str(work/'contacts.cpp'),'-o',str(work/'oracle.dll')],check=True)
-    if Path('engine.cpp').exists():
-        subprocess.run(flags+['-shared','engine.cpp','-o',str(work/'engine.dll')],check=True)
+    for lib in ('engine','planner','verify'):
+        subprocess.run(flags+['-shared',lib+'.cpp','-o',str(work/(lib+'.dll'))],check=True)
+    subprocess.run(flags+['smoke.cpp','-o',str(work/'smoke.exe')],check=True)
+    subprocess.run([str((work/'smoke.exe').resolve())],check=True)
 if __name__=='__main__':build(Path(sys.argv[1]))

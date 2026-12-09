@@ -14,7 +14,7 @@ constexpr I Max=480;
 constexpr U none=0xffffffff;
 constexpr U code(I e,I x,I z) {return (x<0||x>=4096||z<0||z>=4096)?none:U((e<<24)|(x<<12)|z);}
 struct Node {I e,i,j,f,q;};
-struct Camera {double x,z,yaw,pitch;I r,u,v,n,duration,cap,all,reset;};
+struct Camera {double x,z,yaw,pitch,eye;I r,u,v,n,duration,cap,all,reset;};
 struct Record {float x,y,z,w,r,g,b,a;};
 struct Point {float x,y,z;};
 struct Face {Point a,b,c;};
@@ -31,7 +31,7 @@ struct Grid {
     B ph[5]{};
     bool dirty=false;
     I stamp=0;
-    std::vector<float> h;
+    std::vector<float> h,lo,hi;
 };
 struct Index {
     I slot[1024];
@@ -61,6 +61,7 @@ struct Surface {
     Tile* output=nullptr;
     Record* stream=nullptr;
     double dx=0,dz=0,a0=0,b0=0,a1=0,b1=0;
+    double sn=0,cs=0;
     I perLevel[9]{};
     I find(U k){
         if(k==none)return -1;
@@ -79,7 +80,7 @@ struct Surface {
         std::fill(desc,desc+9,0);
         if(c.reset){
             table.clear();frame=0;
-            for(auto& g:grids){g.id=none;g.stamp=0;g.h.clear();}
+            for(auto& g:grids){g.id=none;g.stamp=0;g.h.clear();g.lo.clear();g.hi.clear();}
         }
         ++frame;
         I ids[Max];
@@ -102,12 +103,13 @@ struct Surface {
                 auto& g=grids[ids[k]];
                 g.id=id;g.stamp=frame;g.ph[0]=0;
                 g.h.resize((4*t.f+1)*(4*t.f+1));++m.newGrid;
+                if(c.all==2){g.lo.resize(g.h.size());g.hi.resize(g.h.size());}
             }
             remap[ids[k]]=k;
             table.slot[table.locate(id,grids,m.lookup)]=ids[k];
         }
         for(I k=0;k<n;k++)positions[k]=ids[k];
-        dx=std::cos(cam.yaw);dz=std::sin(cam.yaw);
+        dx=std::cos(cam.yaw);dz=std::sin(cam.yaw);sn=std::sin(cam.pitch);cs=std::cos(cam.pitch);
         double h=1/std::sqrt(3.),near=std::cos(cam.pitch)-h*std::abs(std::sin(cam.pitch));
         if(near<=0){a0=b0=a1=b1=0;}
         else{a0=h*dx-near*dz;b0=h*dz+near*dx;a1=h*dx+near*dz;b1=h*dz-near*dx;}
@@ -155,6 +157,23 @@ struct Surface {
         const I len=f*4,stride=len+1;
         float coarse[25];
         for(I z=0;z<=4;z++)for(I x=0;x<=4;x++)coarse[z*5+x]=raw[65*z*f+x*f];
+        if(fresh&&cam.all==2){
+            // For a fixed native revision, every possible coefficient is in [0,1].
+            // Nonnegative barycentrics preserve the enclosing interval recursively.
+            const float *lo=old,*hi=old;
+            if(e!=8){
+                I pf=1<<(asc[e]-e);
+                const auto& parentGrid=grids[at(asc[e],i/pf,j/pf)];
+                lo=parentGrid.lo.data()+(old-parentGrid.h.data());
+                hi=parentGrid.hi.data()+(old-parentGrid.h.data());
+            }
+            for(I z=0;z<=len;z++)for(I x=0;x<=len;x++){
+                float val=raw[z*65+x],res=val-prolong(coarse,5,x,z,f);
+                g.lo[z*stride+x]=std::min(val,prolong(lo,row,x,z,f)+std::min(res,0.f))-.0005f;
+                g.hi[z*stride+x]=std::max(val,prolong(hi,row,x,z,f)+std::max(res,0.f))+.0005f;
+            }
+            m.coarse+=stride*stride;
+        }
         m.sourceReads+=25+stride*stride;m.vertices+=stride*stride;
         for(I z=0;z<=len;z++)for(I x=0;x<=len;x++){
             const I w=weight(g,x,z,len);
@@ -172,18 +191,35 @@ struct Surface {
                 m.changedY+=out!=y;
             }
             out=y;
+            if(cam.all==2)assert(y>=g.lo[z*stride+x]&&y<=g.hi[z*stride+x]);
         }
     }
     void bake(const float* const* native){
         for(I e=8;e>=2;e--)for(I k=0;k<n;k++)if(nodes[k].e==e)update(k,native[k]);
     }
     bool visible(double x,double z,double s)const{
-        if(cam.all)return true;
+        if(cam.all==1)return true;
         double X=x+.5*s-cam.x,Z=z+.5*s-cam.z;
         double a=std::max(0.,std::abs(X)-s*.5),b=std::max(0.,std::abs(Z)-s*.5);
         if(a*a+b*b>cam.r*cam.r+1e-6)return false;
         return a0*X+b0*Z+(.5*s)*(std::abs(a0)+std::abs(b0))>=-1e-6&&
                a1*X+b1*Z+(.5*s)*(std::abs(a1)+std::abs(b1))>=-1e-6;
+    }
+    bool intersects(I x,I z,I s,const float* lo,const float* hi,I row)const{
+        // Full vertical envelope, including intermediate and reversed phases.
+        // Each bit denotes one plane that has at least one potentially inside vertex.
+        I flags=0;
+        constexpr double t=.5773502691896258;
+        for(I v=0;v<=1;v++)for(I u=0;u<=1;u++){
+            double X=x+u*s-cam.x,Z=z+v*s-cam.z;
+            double forward=X*dx+Z*dz,right=-X*dz+Z*dx;
+            for(double y:{double(lo[v*row+u])-cam.eye,double(hi[v*row+u])-cam.eye}){
+                double a=t*(cs*forward-sn*y)+.0001,b=sn*forward+cs*y;
+                flags|=(a>=right)|((a>=-right)<<1)|((a>=b)<<2)|((a>=-b)<<3);
+            }
+            if(flags==15)return true;
+        }
+        return false;
     }
     static Point mix(Point a,Point b,I i,I n){
         float t=float(i)/n;
@@ -222,6 +258,8 @@ struct Surface {
         m.changedTiles+=dirty;
         I f=e==8?1:1<<(asc[e]-e);
         const Grid* g=e==8?nullptr:&grids[at(asc[e],i/f,j/f)];
+        const float *lo=h,*hi=h;
+        if(g&&cam.all==2){lo=g->lo.data()+(h-g->h.data());hi=g->hi.data()+(h-g->h.data());}
         for(I z=0;z<5;z++)for(I x=0;x<5;x++){
             I px=4*(i%f)+x,pz=4*(j%f)+z;
             t.grid[z*5+x]=h[z*row+x];
@@ -235,6 +273,7 @@ struct Surface {
             ++m.cellTests;
             I a=X+x*s,b=Z+z*s;
             if(!visible(a,b,s)){++m.rejected;continue;}
+            if(cam.all==2&&!intersects(a,b,s,lo+z*row+x,hi+z*row+x,row)){++m.rejected;continue;}
             I top=z==0?north:1,left=x==0?w:1,right=x==3?east:1,bottom=z==3?south:1;
             const auto pt=[&](I u,I v){return Point{float(a+u*s),t.grid[(z+v)*5+x+u],float(b+v*s)};};
             face(pt(0,0),pt(1,0),pt(0,1),top,left);

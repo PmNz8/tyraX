@@ -4,6 +4,7 @@ from collections import Counter
 from time import perf_counter_ns as tick
 import numpy as np
 from common import CFG,STUDY,read
+from channel import Paired
 from simulation import native,align,DIR,Media,STEP,Simulation
 from functools import lru_cache
 
@@ -12,12 +13,13 @@ def memory(c):
     u=c['units'];r=c['radius'];tri=c['tri'];n=(r*2//1024+1)**2
     commands=(tri+31)//32
     io=CFG['io'][c['io']]
-    stg=align((16960*2 if c['group'] else 16960)+4094)
+    stg=align(16960+4094)
     parts=dict(residual=1710638,coarse=align(129*129*4),codeStack=98304,
         levels=4096,versions=align(u*384),gridIndex=align(1024*4+u*64),
         frontier=align((n+u*4+8)*24),history=align(u*48),request=align((2*u+8)*64),
         stage=max(1,io['slots'])*stg,records=2*align(3*tri*32),commands=2*align(commands*64),
         retire=align((u*2+8)*16),tileScratch=align(2048))
+    if c['strategy'] in ('hull','belt'):parts['bounds']=align(2*81*4*u)
     fixed=sum(parts.values());slot=16960+64
     room=min(256,(c['ram']-fixed)//slot)
     slots=min(c['slots'] or room,room)
@@ -56,11 +58,19 @@ class Ladder:
             if i-.125<=x<i:x=i
             if j-.125<=z<j:z=j
         key=min(u+n-1,max(u,int(x))),min(v+n-1,max(v,int(z))),int(h),int((yaw+22.5)//45)%8
+        if self.c.get('yawGuard') and which in self.last:
+            prev=self.last[which][0][3]
+            if abs((yaw-45*prev+180)%360-180)<=24.5:key=(*key[:3],prev)
         if which in self.last and self.last[which][0]==key:
             t['reused']+=1
             return self.last[which][1]
         x,z,h,d=key
         r=self.c['radius'];cap=self.c['units'];bias=self.c['bias'];vx,vz=DIR[d]
+        if self.c['strategy'] in ('hull','belt'):
+            margin=min(x-u,z-v,u+n-1-x,v+n-1-z)
+            # At a corner almost the entire local hierarchy can face the camera.
+            safe=(self.c['tri']-32*(2*(r//1024)+1)**2)//112
+            cap=min(cap,safe+(max(0,margin-96)*max(0,cap-safe))//384)
         heap=[];ordered={};left=cap
         def push(k):
             e,i,j=k;s=4<<e
@@ -69,6 +79,7 @@ class Ladder:
             if max(0,abs(dx)-s//2)**2+max(0,abs(dz)-s//2)**2>r*r:return
             dot=vx*dx+vz*dz;cross=abs(vx*dz-vz*dx)
             b=1 if dot>=cross else max(1,bias//2) if dot>0 else bias
+            if self.c['strategy']=='belt':b=1 if abs(dot)>=cross else bias
             score=(((dx*dx+dz*dz)*b+h*h//4+1)<<12)//(s*s)
             heapq.heappush(heap,(score,k))
         def accept(k):
@@ -101,7 +112,9 @@ class Ladder:
         new={};wait={}
         # Descending levels resolve dependencies in the same update. A reverse fade cannot outlive a support.
         for k,q in sorted(state.items(),key=lambda pair:-pair[0][0]):
-            f=min(q+1,duration) if k in need or k in locked else q-1
+            rate=2 if self.c['strategy'] in ('hull','belt') and k[0]<=6 and duration==16 else 1
+            if duration==32:rate=1 if k[0]==8 else 2 if k[0]==7 else 4
+            f=min(q+rate,duration) if k in need or k in locked else max(0,q-rate)
             if f:
                 deps=self.parents(k);t['dependencyTests']+=len(deps)
                 for p in deps:f=min(f,new.get(p,0))
@@ -118,7 +131,8 @@ class Ladder:
             if cost>work:
                 wait[k]='work';continue
             deps=self.parents(k);t['dependencyTests']+=len(deps)
-            if not all(state.get(p)==duration for p in deps) if serial else not all(p in new for p in deps):
+            readySupport=all(state.get(p)==duration for p in deps) if serial else all(p in new for p in deps)
+            if not readySupport:
                 wait[k]='support';continue
             work-=cost;left-=price
             new[k]=1;t['prepared']+=1
@@ -135,7 +149,7 @@ fields='grids retained surfaces edgeOnly newGrid blendVertices sourceReads phase
 class Metrics(C.Structure):
     _fields_=[(s,C.c_int32) for s in fields]+[('motion',C.c_double),('areaError',C.c_double)]
 class Cam(C.Structure):
-    _fields_=[(k,C.c_double) for k in 'x z yaw pitch'.split()]+[(k,C.c_int32)for k in 'r u v n duration cap all reset'.split()]
+    _fields_=[(k,C.c_double) for k in 'x z yaw pitch eye'.split()]+[(k,C.c_int32)for k in 'r u v n duration cap all reset'.split()]
 class Builder:
     def __init__(self,work,c,mem):
         self.lib=C.CDLL(str(work/'engine.dll'))
@@ -149,8 +163,9 @@ class Builder:
         self.m=Metrics()
     def build(self,sim,frame,pose,t):
         c=sim.cfg
-        cam=Cam(*pose[:2],math.radians(pose[4]),math.radians(pose[5]),c['radius'],*sim.domain,c['steps'],c['tri'],
-            int(c['strategy']=='whole'),int(frame==0))
+        mode={'cone':0,'whole':1,'hull':2,'belt':2}[c['strategy']]
+        cam=Cam(*pose[:2],math.radians(pose[4]),math.radians(pose[5]),pose[2],c['radius'],*sim.domain,c['steps'],c['tri'],
+            mode,int(frame==0))
         state=sim.state;p=sim.media;lad=sim.lad
         for idx,(k,q) in enumerate(state.items()):
             e,i,j=k;f=lad.f[e];self.nodes[idx]=(e,i,j,f,q)
@@ -167,6 +182,7 @@ class Builder:
         t.update({k:getattr(m,k) for k in fields})
         t['motion']=m.motion;t['bakeNs']=int(self.times[0]);t['packNs']=int(self.times[1])
         t['records']=m.triangles*3;t['packBytes']=m.triangles*96
+        t['boundBytes']=8*m.coarse;t['boundSamples']=m.coarse
         t['samples']=m.sourceReads+3*(sim.collision is not None)
         t['degenerates']=0
         assert m.newGrid==t['prepared'] and m.blendVertices<=81*c['units']
@@ -177,7 +193,7 @@ class Cut:
         self.cfg=c;self.domain=dom;self.mem=memory(c);self.lad=Ladder(c,dom)
         assert self.mem['valid'],self.mem
         self.bank=self.lad.bank;self.state={};self.address={};self.capacity=self.mem['pages']
-        self.media=Media(src,64,c['io'],self.mem)
+        self.media=(Paired if c['group'] else Media)(src,64,c['io'],self.mem)
         self.builder=Builder(work,c,self.mem);self.check=check
     def update(self,frame,pose):
         x,z,_,h,yaw,pitch,vx,vz,label=pose
