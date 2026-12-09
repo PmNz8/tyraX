@@ -1,0 +1,302 @@
+[hesiod] [18:21:41] [---I---] Welcome to Hesiod v0.6.0!
+[hesiod] [18:21:41] [---I---] Release mode: Release
+[hesiod] [18:21:41] [---T---] AppSettings::Icons::Icons
+[hesiod] [18:21:41] [---T---] HesiodApplication::HesiodApplication
+[hesiod] [18:21:41] [---T---] AppContext::initialize
+[hesiod] [18:21:41] [---T---] AppContext::load_settings
+[hesiod] [18:21:41] [---E---] json_from_file: Could not open file $WORK/hes/hesiod_v0.6.0/hesiod.json to load JSON
+[hesiod] [18:21:41] [---T---] AppContext::settings_json_from
+[hesiod] [18:21:41] [---E---] AppContext::settings_json_from: could not parse app_settings
+[hesiod] [18:21:41] [---E---] AppContext::settings_json_from: could not parse style_settings
+[hesiod] [18:21:41] [---T---] AppContext::load_node_documentation
+[hesiod] [18:21:41] [---T---] JSON successfully loaded from data/node_documentation.json
+[clwrap] [18:21:41] [---T---] DeviceManager::DeviceManager
+[clwrap] [18:21:41] [---T---] initializing OpenCL devices...
+[clwrap] [18:21:42] [---T---] checking device performances...
+[clwrap] [18:21:42] [---T---] checking platform: Intel(R) Corporation - Intel(R) OpenCL Graphics
+[clwrap] [18:21:42] [---T---] rating - device: Intel(R) UHD Graphics 730, score: 50028.815348232194
+[clwrap] [18:21:42] [---I---] Selected OpenCL device: Intel(R) UHD Graphics 730
+[clwrap] [18:21:42] [---I---] - device Name: Intel(R) UHD Graphics 730
+[clwrap] [18:21:42] [---I---]  - device Vendor: Intel(R) Corporation
+[clwrap] [18:21:42] [---I---]  - device Version: OpenCL 3.0 NEO
+[clwrap] [18:21:42] [---I---]  - device Type: GPU
+[clwrap] [18:21:42] [---T---] loading kernel sources
+[clwrap] [18:21:42] [---T---] program building skipped, kernel sources are empty
+[clwrap] [18:21:42] [---T---] loading kernel sources
+[clwrap] [18:21:42] [---T---] building OpenCL kernels
+[clwrap] [18:21:42] [---T---] build options: -cl-fast-relaxed-math -cl-mad-enable -cl-no-signed-zeros -cl-denorms-are-zero -cl-finite-math-only
+[clwrap] [18:21:42] [---T---] available kernels: advection_particle;advection_warp;bilateral_filter;poisson_compute_laplacian;blend_poisson_red_black;coastal_fetch;coastal_fetch_directional;curvature_quadric;directional_blur;eulerian_transport;expand;flow_accum_stochastic_solve;flow_accum_stochastic_normalize;flow_direction_d8;gabor_wave;gabor_wave_fbm;gavoronoise;gavoronoise_with_base;generate_riverbed;gradient_norm;harmonic_interpolation_red_black;harmonic_interpolation_red_black_diff;harmonic_interpolation_red_black_diff_aniso;hemisphere_field;hemisphere_field_fbm;mcdonald_solve;mcdonald_filter;mcdonald_debris;hydraulic_particle;hydraulic_schott;hydraulic_schott_erosion;hydraulic_vpipes_flow_pass;hydraulic_vpipes_water_pass;hydraulic_vpipes_erosion_pass;hydraulic_vpipes_sediment_transport_pass;hydraulic_vpipes_rain_pass;interpolate_array_bicubic;interpolate_array_bilinear;interpolate_array_nearest;interpolate_array_lagrange;jagged;jump_flooding;laplace;laplacian_fract;local_max;local_mean;local_min;local_relief;local_skewness;local_variance;local_z_score;maximum_smooth;mean_shift;median_3x3;minimum_smooth;mountain_range_radial;noise;noise_fbm;normal_displacement;phase_averaging;phase_field;plateau_post;polygon_field;polygon_field_fbm;project_talus_along_direction;ridge_accentuate;rotate_hmap;ruggedness;rugosity_post;sdf_2d_polyline;sdf_2d_polyline_bezier;shallow_viscous_flow;thinning;relative_distance_from_skeleton;smooth_cpulse;snow_simulation;sparse_max_convolution;sparse_max_convolution_with_size;thermal;thermal_with_bedrock;thermal_auto_bedrock;thermal_conserve;thermal_flatten;thermal_inflate;thermal_olsen;thermal_rib;thermal_ridge;thermal_schott;thermal_scree;topographic_position_index;vorolines;voronoi_edge_distance;voronoi;voronoi_fbm;voronoise;voronoise_fbm;vororand;warp_xy;warp_x;warp_y;water_depth_filter;wavelet_noise;rifts;strata;strata_cells;strata_terrace
+hmap [info ] [openmp.cpp              :33] OpenMP enabled
+hmap [info ] [openmp.cpp              :36] Version: 200203
+hmap [info ] [openmp.cpp              :39] Num processors: 12
+hmap [info ] [openmp.cpp              :42] Max threads: 12
+hmap [info ] [openmp.cpp              :45] Dynamic threads: OFF
+hmap [info ] [openmp.cpp              :48] Nested parallelism: OFF
+hmap [info ] [openmp.cpp              :55] Actual threads in parallel region: 12
+[hesiod] [18:21:42] [---T---] HesiodApplication::HesiodApplication: OpenCV build information dumped in: opencv_build_information.log
+[hesiod] [18:21:42] [---I---] ColorGradientManager::ColorGradientManager: initializing...
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\051c4a.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\051c4a.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\06d0d3.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\06d0d3.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\154abe.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\154abe.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\17e67d.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\17e67d.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\19354f.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\19354f.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\200b67.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\200b67.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\277d46.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\277d46.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\376b60.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\376b60.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\4153cd.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\4153cd.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\428333.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\428333.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\459ca6.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\459ca6.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\468801.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\468801.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\48a9c3.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\48a9c3.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\4e2050.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\4e2050.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\4ff108.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\4ff108.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\54cd78.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\54cd78.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\5995c7.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\5995c7.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\6588a0.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\6588a0.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\736888.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\736888.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\771b3c.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\771b3c.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\780427.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\780427.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\7f27bd.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\7f27bd.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\84a5d1.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\84a5d1.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\8ef2a2.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\8ef2a2.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\94b013.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\94b013.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\9aa90a.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\9aa90a.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\b071dc.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\b071dc.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\b49b6c.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\b49b6c.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\b8e244.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\b8e244.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\bc6950.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\bc6950.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\bf4b51.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\bf4b51.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\c386e3.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\c386e3.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\c8001c.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\c8001c.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\ceb39f.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\ceb39f.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\cf1702.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\cf1702.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\e0b6b6.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\e0b6b6.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\e34d7a.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\e34d7a.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\f0afea.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\f0afea.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\f57b18.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\f57b18.json
+[hesiod] [18:21:42] [---T---] ColorGradientManager::update_data: parsing data/color_gradients\fe1bcc.json
+[hesiod] [18:21:42] [---T---] json_from_file: JSON successfully loaded from data/color_gradients\fe1bcc.json
+[hesiod] [18:21:42] [---T---] BlenderStreamer::start: port 9001
+[hesiod] [18:21:43] [---T---] apply_global_style
+[hesiod] [18:21:43] [---T---] AppSettings::Icons::apply_text_color: #f4f4f5
+[hesiod] [18:21:43] [---T---] apply_animation_settings: true
+[hesiod] [18:21:43] [---T---] MainWindow::MainWindow
+[hesiod] [18:21:43] [---T---] MainWindow::restore_geometry
+[hesiod] [18:21:43] [---T---] MainWindow::setup_progress_bar
+[hesiod] [18:21:43] [---T---] AutosaveManager::AutosaveManager: $WORK/hes/hesiod_v0.6.0\autosave
+[hesiod] [18:21:43] [---T---] HesiodApplication::offer_recovery
+[hesiod] [18:21:43] [---T---] HesiodApplication::load_project_model_and_ui: fname [$WORK\gen\preview.hsd]
+[hesiod] [18:21:43] [---T---] HesiodApplication::notify: Loading project... $WORK\gen\preview.hsd
+[hesiod] [18:21:43] [---T---] HesiodApplication::cleanup
+[hesiod] [18:21:43] [---T---] AppContext::load_project_model: $WORK\gen\preview.hsd
+[hesiod] [18:21:43] [---T---] AppContext::new_project
+[hesiod] [18:21:43] [---T---] ProjectModel::ProjectModel
+[hesiod] [18:21:43] [---T---] ProjectModel::initialize
+[hesiod] [18:21:43] [---T---] GraphManager::GraphManager: id:
+[hesiod] [18:21:43] [---T---] json_from_file: JSON successfully loaded from $WORK\gen\preview.hsd
+[hesiod] [18:21:43] [---T---] ProjectModel::json_from
+[hesiod] [18:21:43] [---E---] Required json key "force_maximum_fbm_octaves" not found.
+[hesiod] [18:21:43] [---T---] GraphManager::json_from
+[hesiod] [18:21:43] [---T---] GraphManager::clear
+[hesiod] [18:21:43] [---T---] graph graph_id: graph
+[hesiod] [18:21:43] [---T---] GraphConfig::GraphConfig
+[hesiod] [18:21:43] [---D---]
+GraphConfig
+  Shape          : 1024 x 1024
+  Aspect ratio   : 1
+  Tiling         : 4 x 4
+  Overlap        : 0.5
+  Tile shape     : 256 x 256
+  Halo           : 128
+
+  Storage mode   : VA_DISK_LRU
+
+  Compute modes
+    CPU           : VA_DISTRIBUTED (trim=0)
+    GPU           : VA_SINGLE_ARRAY (trim=0)
+    Single array  : VA_SINGLE_ARRAY (trim=0)
+
+[hesiod] [18:21:43] [---T---] GraphNode::GraphNode
+[hesiod] [18:21:43] [---T---] GraphManager::add_graph_node: graph
+[hesiod] [18:21:43] [---T---] GraphNode::set_p_broadcast_params: ptr = OK
+[hesiod] [18:21:43] [---T---] GraphNode::json_from, graph graph
+[hesiod] [18:21:43] [---D---]
+GraphConfig
+  Shape          : 1025 x 1025
+  Aspect ratio   : 1
+  Tiling         : 1 x 1
+  Overlap        : 0
+  Tile shape     : 1025 x 1025
+  Halo           : 0
+
+  Storage mode   : VA_DISK_LRU
+
+  Compute modes
+    CPU           : VA_DISTRIBUTED (trim=0)
+    GPU           : VA_SINGLE_ARRAY (trim=0)
+    Single array  : VA_SINGLE_ARRAY (trim=0)
+
+[hesiod] [18:21:43] [---T---] GraphNode::json_from, node type: CoherentNoise
+[hesiod] [18:21:43] [---T---] BaseNode::BaseNode, label: CoherentNoise
+[hesiod] [18:21:43] [---T---] setup node CoherentNoise
+[hesiod] [18:21:43] [---T---] setup_post_process_heightmap_attributes: [CoherentNoise]/[]
+[hesiod] [18:21:43] [---T---] setup_post_process_heightmap_attributes: [CoherentNoise]/[]
+[hesiod] [18:21:43] [---T---] setup_post_process_heightmap_attributes: [CoherentNoise]/[]
+[hesiod] [18:21:43] [---T---] setup_post_process_heightmap_attributes: [CoherentNoise]/[]
+[hesiod] [18:21:43] [---T---] setup_post_process_heightmap_attributes: [CoherentNoise]/[]
+[hesiod] [18:21:43] [---T---] setup_post_process_heightmap_attributes: [CoherentNoise]/[]
+[hesiod] [18:21:43] [---T---] setup_post_process_heightmap_attributes: [CoherentNoise]/[]
+[hesiod] [18:21:43] [---T---] BaseNode::update_attributes_tool_tip
+[hesiod] [18:21:43] [---T---] GraphNode::add_node: id = 1
+[hesiod] [18:21:43] [---T---] GraphNode::json_from, node type: Clamp
+[hesiod] [18:21:43] [---T---] BaseNode::BaseNode, label: Clamp
+[hesiod] [18:21:43] [---T---] setup node Clamp
+[hesiod] [18:21:43] [---T---] setup_histogram_for_range_slider: node Clamp
+[hesiod] [18:21:43] [---T---] setup_post_process_heightmap_attributes: [Clamp]/[]
+[hesiod] [18:21:43] [---T---] BaseNode::update_attributes_tool_tip
+[hesiod] [18:21:43] [---T---] GraphNode::add_node: id = 2
+[hesiod] [18:21:43] [---T---] GraphNode::json_from, node type: ExportHeightmap
+[hesiod] [18:21:43] [---T---] BaseNode::BaseNode, label: ExportHeightmap
+[hesiod] [18:21:43] [---T---] setup node ExportHeightmap
+[hesiod] [18:21:43] [---T---] BaseNode::update_attributes_tool_tip
+[hesiod] [18:21:43] [---T---] GraphNode::add_node: id = 3
+[hesiod] [18:21:43] [---T---] GraphNode::json_from, new link request: 1/output => 2/input
+[hesiod] [18:21:43] [---T---] GraphNode::json_from, new link request: 2/output => 3/input
+[hesiod] [18:21:43] [---T---] GraphManager::update()
+[hesiod] [18:21:43] [---T---] GraphNode::update
+[gnode-] [18:21:43] [---T---] Updating graph...
+[gnode-] [18:21:43] [---T---] Graph::update: update queue:
+[gnode-] [18:21:43] [---T---] Graph::update: node id: 1
+[gnode-] [18:21:43] [---T---] Graph::update: node id: 2
+[gnode-] [18:21:43] [---T---] Graph::update: node id: 3
+[gnode-] [18:21:43] [---T---] Updating node: CoherentNoise(1)
+[hesiod] [18:21:43] [---T---] computing node [CoherentNoise]/[1]
+[hesiod] [18:21:43] [---T---] compute_coherent_noise_node: current_group Ridged
+[hesiod] [18:21:43] [---T---] post_apply_enveloppe: [CoherentNoise]/[1]
+[hesiod] [18:21:43] [---T---] post_process_heightmap: [CoherentNoise]/[1]
+[gnode-] [18:21:43] [---T---] Updating node: Clamp(2)
+[hesiod] [18:21:43] [---T---] computing node [Clamp]/[2]
+[hesiod] [18:21:43] [---T---] post_process_heightmap: [Clamp]/[2]
+[gnode-] [18:21:43] [---T---] Updating node: ExportHeightmap(3)
+[hesiod] [18:21:43] [---T---] computing node [ExportHeightmap]/[3]
+[hesiod] [18:21:43] [---T---] compute_export_heightmap_node: [ExportHeightmap]/[3]: export path = $WORK/gen\preview.exr
+[hesiod] [18:21:43] [---T---] Project::Project
+[hesiod] [18:21:43] [---T---] ProjectUI::initialize
+[hesiod] [18:21:43] [---T---] CoordFrameWidget::CoordFrameWidget
+[hesiod] [18:21:43] [---T---] CoordFrameWidget::reset
+[hesiod] [18:21:43] [---T---] CoordFrameWidget::CoordFrameWidget: adding graph: graph
+[hesiod] [18:21:43] [---T---] GraphQListWidget::GraphQListWidget
+[hesiod] [18:21:43] [---T---] GraphQListWidget::update_combobox, tag: NONE
+[hesiod] [18:21:43] [---T---] GraphQListWidget::on_combobox_changed: current tag: NONE
+[hesiod] [18:21:43] [---T---] GraphTabsWidget::GraphTabsWidget
+[hesiod] [18:21:43] [---T---] GraphTabsWidget::update_tab_widget
+[hesiod] [18:21:43] [---T---] creating GraphWorkspaceWidget for graph
+[hesiod] [18:21:43] [---T---] GraphWorkspaceWidget::GraphWorkspaceWidget
+[hesiod] [18:21:43] [---T---] GraphWorkspaceWidget::setup_layout
+[gngui-] [18:21:43] [---T---] GraphViewer::GraphViewer
+[hesiod] [18:21:43] [---T---] GraphNodeWidget::GraphNodeWidget: id:
+[hesiod] [18:21:43] [---T---] Viewer::Viewer
+[hesiod] [18:21:43] [---T---] Viewer3D::Viewer3D
+[hesiod] [18:21:43] [---T---] Viewer3D::setup_layout
+[hesiod] [18:21:43] [---T---] Viewer::setup_layout
+[qtr---] [18:21:43] [---T---] RenderWidget::RenderWidget
+[hesiod] [18:21:43] [---T---] Viewer3D::set_skybox, path=data/skybox/DaySkyHDRI057B_1K_TONEMAPPED.jpg
+[qtr---] [18:21:43] [---T---] RenderWidget::set_skybox_image: width=1024
+[qtr---] [18:21:43] [---T---] RenderWidget::set_skybox_image: OpenGL not initialized yet, deferring skybox upload
+[hesiod] [18:21:43] [---T---] Viewer::update_widgets
+[hesiod] [18:21:43] [---T---] Viewer3D::setup_connections
+[hesiod] [18:21:43] [---T---] Viewer::setup_connections
+[hesiod] [18:21:43] [---T---] Viewer::update_param_visibility_icons
+[hesiod] [18:21:43] [---T---] GraphToolbar::GraphToolbar
+[hesiod] [18:21:43] [---T---] GraphToolbar::setup_layout
+[hesiod] [18:21:43] [---T---] NodeSettingsWidget::NodeSettingsWidget
+[hesiod] [18:21:43] [---T---] NodeSettingsWidget::setup_layout
+[hesiod] [18:21:43] [---T---] NodeSettingsWidget::setup_connections
+[hesiod] [18:21:43] [---T---] NodeSettingsWidget::update_content
+[hesiod] [18:21:43] [---T---] GraphWorkspaceWidget::setup_connections
+[hesiod] [18:21:43] [---T---] GraphTabsWidget::setup_connections
+[hesiod] [18:21:43] [---T---] Project::setup_connections
+[hesiod] [18:21:43] [---T---] ProjectUI::load: $WORK\gen\preview.hsd
+[hesiod] [18:21:43] [---T---] json_from_file: JSON successfully loaded from $WORK\gen\preview.hsd
+[hesiod] [18:21:43] [---T---] GraphQListWidget::GraphQListWidget
+[hesiod] [18:21:43] [---T---] GraphQListWidget::update_combobox, tag: NONE
+[hesiod] [18:21:43] [---T---] GraphQListWidget::on_combobox_changed: current tag: NONE
+[hesiod] [18:21:43] [---T---] CoordFrameWidget::reset
+[hesiod] [18:21:43] [---T---] CoordFrameWidget::CoordFrameWidget: adding graph: graph
+[hesiod] [18:21:43] [---T---] GraphQListWidget::on_combobox_changed: current tag: NONE
+[hesiod] [18:21:43] [---T---] FrameItem::set_background_image: frame graph
+[hesiod] [18:21:43] [---T---] GraphTabsWidget::update_tab_widget
+[hesiod] [18:21:43] [---T---] GraphNodeWidget::json_from
+[hesiod] [18:21:43] [---T---] NodeSettingsWidget::update_content
+[hesiod] [18:21:43] [---T---] NodeSettingsWidget::update_content
+[hesiod] [18:21:43] [---T---] GraphNodeWidget::on_new_graphics_node_request: 1 0,0
+[hesiod] [18:21:43] [---T---] NodeWidget::NodeWidget
+[hesiod] [18:21:43] [---T---] DataPreview::DataPreview, node CoherentNoise(1)
+[hesiod] [18:21:43] [---T---] DataPreview::update_preview, data_type: struct hmap::VirtualArray
+[gngui-] [18:21:43] [---D---] GraphicsNode::set_widget
+[gngui-] [18:21:43] [---T---] NoiseRidged
+[gngui-] [18:21:43] [---T---] 5
+[hesiod] [18:21:43] [---T---] GraphNodeWidget::on_new_graphics_node_request: 2 390,0
+[hesiod] [18:21:43] [---T---] NodeWidget::NodeWidget
+[hesiod] [18:21:43] [---T---] DataPreview::DataPreview, node Clamp(2)
+[hesiod] [18:21:43] [---T---] DataPreview::update_preview, data_type: struct hmap::VirtualArray
+[gngui-] [18:21:43] [---D---] GraphicsNode::set_widget
+[gngui-] [18:21:43] [---T---] Clamp
+[gngui-] [18:21:43] [---T---] 2
+[hesiod] [18:21:43] [---T---] GraphNodeWidget::on_new_graphics_node_request: 3 780,0
+[hesiod] [18:21:43] [---T---] NodeWidget::NodeWidget
+[hesiod] [18:21:43] [---T---] DataPreview::DataPreview, node ExportHeightmap(3)
+[hesiod] [18:21:43] [---T---] DataPreview::update_preview, data_type: struct hmap::VirtualArray
+[hesiod] [18:21:43] [---T---] ExportNodeWidget::ExportNodeWidget
+[gngui-] [18:21:43] [---D---] GraphicsNode::set_widget
+[gngui-] [18:21:43] [---T---] ExportHeightmap
+[gngui-] [18:21:43] [---T---] 1
+[hesiod] [18:21:43] [---T---] MainWindow::setup_connections_with_project
+[hesiod] [18:21:43] [---T---] HesiodApplication::notify: Project loaded successfully.
+[hesiod] [18:21:43] [---T---] HesiodApplication::add_recent_file: $WORK\gen\preview.hsd
+[hesiod] [18:21:43] [---T---] HesiodApplication::setup_menu_bar
+[hesiod] [18:21:43] [---T---] HesiodApplication::notify: Ready
+[hesiod] [18:21:43] [---T---] HesiodApplication::show
+[hesiod] [18:21:43] [---T---] Viewer::update_widgets
+[hesiod] [18:21:43] [---T---] Viewer3D::update_renderer
+[qtr---] [18:21:43] [---T---] RenderWidget::clear
