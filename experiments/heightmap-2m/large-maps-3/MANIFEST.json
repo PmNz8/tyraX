@@ -1,0 +1,2334 @@
+{
+  "release": "https://github.com/PmNz8/tyraX/releases/tag/untagged-0b3eec90c123d42a8773",
+  "masterAsset": "https://api.github.com/repos/PmNz8/tyraX/releases/assets/856443757",
+  "tag": "h2-large-maps-master-1",
+  "omitted": {
+    "gen/H2-32768.f32": {
+      "bytes": 1073872900,
+      "sha256": "f97cef5719a653f206956fadfe1631c2507497cd18fd4f5c7c96a8cd8ff74a30"
+    },
+    "base.f32": {
+      "bytes": 66564,
+      "sha256": "a8ddff322b2bdc91a3b8dc9af7d2e8adfd6e25092b4388c36fda26975c220855"
+    },
+    "pages64.bin": {
+      "bytes": 1481896960,
+      "sha256": "71c601cc6003f5c6039c0eeb359004c668495a75e0507ba258714783b32d6c23"
+    },
+    "pages32.bin": {
+      "bytes": 1543409664,
+      "sha256": "f4ca926a44e6db5a5c4f9a180521f5ed6d36aeac8f814ae6ee836857560ff8ed"
+    }
+  },
+  "base": "e2dd961edb8332f6ad96bccfe68a52e39727b347",
+  "branch": "codex/h2-large-maps-cadence",
+  "stage2": "https://github.com/PmNz8/tyraX/pull/10",
+  "recovery": "See RESUME.md for the original master and encoder commands.",
+  "previousZip": {
+    "filename": "TyraX_H2_duze_mapy_etap2.zip",
+    "bytes": 38781368,
+    "sha256": "5b3005fd8345f1af28c8ac431df0453e6eaa95a1427a45daaa7b7c3f63b4b770"
+  },
+  "versions": {
+    "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.5",
+    "pillow": "12.3.0",
+    "psutil": "7.2.2",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "cpu": "Intel64 Family 6 Model 167 Stepping 1, GenuineIntel",
+    "compiler": "g++ (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 16.2.0",
+    "encoder": "ffmpeg version 8.1.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "runtimeKey": "b3d39eef33ff1e9b24843509ef47808c154f83cb166b49d368a4c332b19f5456",
+  "files": {
+    "inputs/HEIGHT.BIN": {
+      "bytes": 1052676,
+      "sha256": "a9be79abf6fcb7caeb2aa654824abc349b80de1e55d2587ba7a6a6a2865a1975"
+    },
+    "inputs/map.json": {
+      "bytes": 826,
+      "sha256": "75ac513ca597af8401fa4c100f1a16050dd8cf73e9873da8fd0a0f701d08db2f"
+    },
+    "large-maps-1/bench.py": {
+      "bytes": 6446,
+      "sha256": "7d7e2a4faacd74792f6789dcb0e589fc1a1394a4225642761a373c3379803b20"
+    },
+    "large-maps-1/checks.py": {
+      "bytes": 5727,
+      "sha256": "775a71d13222d4b9de7493730ca475314ba5bcdf76743fdfc8457384bd34710e"
+    },
+    "large-maps-1/contract.json": {
+      "bytes": 1347,
+      "sha256": "666220cf1ee0be137aed11671090122aa6790e9886c497a21c0e55429b93e2fc"
+    },
+    "large-maps-1/data/lod_error.json": {
+      "bytes": 1799,
+      "sha256": "86366eabf11b37c3008ce1819cbb4b40f8116a0c637491b2808fec1223decb56"
+    },
+    "large-maps-1/data/master.json": {
+      "bytes": 2787,
+      "sha256": "9f582c4d1625b045f7401d9e477dd06a949e47a23f0880cc7e7e4c8fe3fb06c6"
+    },
+    "large-maps-1/data/pages.json": {
+      "bytes": 4318,
+      "sha256": "9d1a46647273201e6b399495e174247d46dc81ce1a870a84eded7f4fc38d8573"
+    },
+    "large-maps-1/drive.py": {
+      "bytes": 6201,
+      "sha256": "1eb35030d94fd62c897b08c187ff8dea070f5f81a6247927d913d55f836a3e6b"
+    },
+    "large-maps-1/GATE.md": {
+      "bytes": 3348,
+      "sha256": "05b43bceaf6554abfd6245ecd4f8fc3d975d0026f134a7459e7193254fb7cc5a"
+    },
+    "large-maps-1/layout.py": {
+      "bytes": 5341,
+      "sha256": "ad49827e5c826a9609dbdbf5229c029d088bc39f65f928e722b5ff7c1cea45aa"
+    },
+    "large-maps-1/METHOD.md": {
+      "bytes": 3660,
+      "sha256": "4058ec1ef2b1cb7fcba773d11d517016e06e17418d1f6cae95abf249b5984ddf"
+    },
+    "large-maps-1/MODEL.md": {
+      "bytes": 13728,
+      "sha256": "213496ee38c11505552b351780b072f9122dee7927c712da6de3d27f0b2aab89"
+    },
+    "large-maps-1/observe.py": {
+      "bytes": 4911,
+      "sha256": "157e5ee153d983006693c5eb8cf02bdd80c1747808907d02af11a894c2802f61"
+    },
+    "large-maps-1/oracle.cpp": {
+      "bytes": 5970,
+      "sha256": "692696c307502b1ecdbac466dcc94c69be6f6dbf846e95cf4287b5c4e6d32636"
+    },
+    "large-maps-1/pages.py": {
+      "bytes": 2850,
+      "sha256": "673f7aa4a1a45c35ea7e468e1752a375d6bf17c4ad216bb2ea981060cda6df43"
+    },
+    "large-maps-1/README.md": {
+      "bytes": 8397,
+      "sha256": "349176bebdfec689a4ac1f5316b0be9082274cdd4c547649d97a993f5eebab07"
+    },
+    "large-maps-1/REPORT.md": {
+      "bytes": 18349,
+      "sha256": "127da7811241502df81721a7902b8c91de69ad7eb90345edaaa54fe7a30d948e"
+    },
+    "large-maps-1/results/cameras/edge.json.gz": {
+      "bytes": 5181,
+      "sha256": "64b19374cc6c1c7a1d2b23e21b1e1bdb18d6301a99ec04f2329a51afc5b0a547"
+    },
+    "large-maps-1/results/cameras/exposure.json.gz": {
+      "bytes": 149,
+      "sha256": "a49b779202faaef934c0ad0171ddc615d858f6eb7225c542c81cf88cd39381ad"
+    },
+    "large-maps-1/results/cameras/flat.json.gz": {
+      "bytes": 127,
+      "sha256": "72bd037c30cfef06947e8604dc5c194d4c4b363279aea53f21b60b77689c143a"
+    },
+    "large-maps-1/results/cameras/high.json.gz": {
+      "bytes": 14717,
+      "sha256": "b9ae8517936222e28d702757c0f7cad57c62aaf139e6e1c9c412792315caf504"
+    },
+    "large-maps-1/results/cameras/jitter.json.gz": {
+      "bytes": 304,
+      "sha256": "6594ce90c3f732a7b750ecff7e9a0e31a7d1d883c5bed1ba0f61fedd5de4a37c"
+    },
+    "large-maps-1/results/cameras/lap.json.gz": {
+      "bytes": 21405,
+      "sha256": "40c454b408702cb69c3e33e81b8b30bde8f3df3a920f0171ed263814fee1e001"
+    },
+    "large-maps-1/results/cameras/long.json.gz": {
+      "bytes": 55212,
+      "sha256": "1fbdd81e0dc6c4fc54c8c6d400247ada40dc84689339208305c41d848734b920"
+    },
+    "large-maps-1/results/cameras/pressure.json.gz": {
+      "bytes": 188,
+      "sha256": "bba9856ac0aab2fbebe812764d6179b2f3206e7b1954c82c9d395177dc192c59"
+    },
+    "large-maps-1/results/cameras/ridge.json.gz": {
+      "bytes": 8808,
+      "sha256": "dd4365125d23dff3bbc849ae7d6b2c0e83feed2d3aabeb67229cb83a03d0fab1"
+    },
+    "large-maps-1/results/cameras/scale.json.gz": {
+      "bytes": 145,
+      "sha256": "49f9094dc03247266ba7134067d34be8cb2dcfbea9c8b9494a2d5041c480c794"
+    },
+    "large-maps-1/results/cameras/stress.json.gz": {
+      "bytes": 309,
+      "sha256": "c556db1522ee929bc3e112292d111ecf1eb4d0f67f605ab60402aa327f2adb8b"
+    },
+    "large-maps-1/results/cameras/turn.json.gz": {
+      "bytes": 2910,
+      "sha256": "2b465415c9db43b091fefdd4b7748a25c3de2c21a5b281bb97d2fba3611d9e71"
+    },
+    "large-maps-1/results/cameras/walk.json.gz": {
+      "bytes": 4379,
+      "sha256": "f1c8d9e4b8b45c8bed670fadf85fb956c1b187a0ed4605cb4184b866c5dce323"
+    },
+    "large-maps-1/routes.py": {
+      "bytes": 4219,
+      "sha256": "4d8250b2f0b90468f91d9a97e39f060084d57403ea82ece4221cfd43e0f435db"
+    },
+    "large-maps-1/simulation.py": {
+      "bytes": 5797,
+      "sha256": "828b7d7fffcce96e226e4de7428fe979f58ea14e8461e6e5701afeb30f0a5837"
+    },
+    "large-maps-2/build.py": {
+      "bytes": 1186,
+      "sha256": "27fcbdeb4843673f11b067942e785c0a211426ebed5d25408bbfc74c35949819"
+    },
+    "large-maps-2/channel.py": {
+      "bytes": 2426,
+      "sha256": "6dcdca34e5dbc0f1991059da1b1b3541c3cec53472af722a9278bdae53b67c14"
+    },
+    "large-maps-2/common.py": {
+      "bytes": 6002,
+      "sha256": "d63e3e7840ee0f4331bc95f9212dfff2dba9e77d381bd9fbaf8282b986202559"
+    },
+    "large-maps-2/COST.md": {
+      "bytes": 8250,
+      "sha256": "e805b3c2886297033a2bbe8b191296fdc9168d3f3a3d98328362494ea056cdd9"
+    },
+    "large-maps-2/dense.py": {
+      "bytes": 1362,
+      "sha256": "163e32d814fa357f94244638f0bb8229c499129e33bc1c32f3f2cfbac6f00b88"
+    },
+    "large-maps-2/diagnostics.py": {
+      "bytes": 7746,
+      "sha256": "510d120c3aa093591ee2c931216da5152ae294abd9f5e8c2591f2706bc478ba8"
+    },
+    "large-maps-2/engine.cpp": {
+      "bytes": 878,
+      "sha256": "e57e98816478f0b6ef77211b0b01834dfd2b23f94c01c7535c113f82f427c2ca"
+    },
+    "large-maps-2/frames.py": {
+      "bytes": 7261,
+      "sha256": "f63c92b2a4de113160467b7adc10abb88660707ff1dbde0413720075ceeda708"
+    },
+    "large-maps-2/grazing.py": {
+      "bytes": 2244,
+      "sha256": "45a05b9c9cf90528f18879fa4da78376b12a0c5f33d4d6ad0c2ce4e1c086c621"
+    },
+    "large-maps-2/handoff.py": {
+      "bytes": 4633,
+      "sha256": "30072530fe4580f61abb04276742c3fbfc11ad20cbf7f8d1d206216d5e6549c2"
+    },
+    "large-maps-2/MODEL.md": {
+      "bytes": 10605,
+      "sha256": "0be7c2ab9d397536ceaffdaf790c0a4ad6f18fa5acaa8696f556731c736fc4ab"
+    },
+    "large-maps-2/parity.py": {
+      "bytes": 5556,
+      "sha256": "442d95165d76316de8234155a6e028e7f6b9cb3bb76730dae92fac1cda1fe6ef"
+    },
+    "large-maps-2/picker.hpp": {
+      "bytes": 5031,
+      "sha256": "7196d2524bb6cf85280a7959db80d634c38225acfce0736cc77dc65a6d3cad05"
+    },
+    "large-maps-2/planner.cpp": {
+      "bytes": 922,
+      "sha256": "b9255f38f36816aa5177bea7ec4ad766c42c50263135e4fc580059d0417f9024"
+    },
+    "large-maps-2/plots.py": {
+      "bytes": 4609,
+      "sha256": "8b9f80c20d1d685b046ea9306237dedd64f0fc6f15cc4740b111445bd3afce40"
+    },
+    "large-maps-2/proof.py": {
+      "bytes": 8879,
+      "sha256": "c7769e07c9972d4cd00513b88d434c352e264e92c9ce771f34f2ec228ca9bd3b"
+    },
+    "large-maps-2/RAPORT_PL.md": {
+      "bytes": 6014,
+      "sha256": "3f1c786709f2a49a79f70ef11ad0c24bc6ab50e5d3bf5485c37f21184436466d"
+    },
+    "large-maps-2/README.md": {
+      "bytes": 8429,
+      "sha256": "a4f18ed44fa537c4d87dbebfefdd792234537ae053373cc4370278a138f03f08"
+    },
+    "large-maps-2/replay.py": {
+      "bytes": 1151,
+      "sha256": "57e112f6083f1353b6dbfd173e3f45a3f50a797f0c1b13a3b11ab03d1eb16a97"
+    },
+    "large-maps-2/results/cameras/descent.json.gz": {
+      "bytes": 51877,
+      "sha256": "b58497999094499cae35da175f8c5e48db2284395044f42a619aa17772fa24b4"
+    },
+    "large-maps-2/results/cameras/edge.json.gz": {
+      "bytes": 5181,
+      "sha256": "64b19374cc6c1c7a1d2b23e21b1e1bdb18d6301a99ec04f2329a51afc5b0a547"
+    },
+    "large-maps-2/results/cameras/exchange.json.gz": {
+      "bytes": 82981,
+      "sha256": "07a4173e014b90551134d79796874b408a60a3c2b0e890dcebc2ab0d7d8ee3ea"
+    },
+    "large-maps-2/results/cameras/exposure.json.gz": {
+      "bytes": 149,
+      "sha256": "a49b779202faaef934c0ad0171ddc615d858f6eb7225c542c81cf88cd39381ad"
+    },
+    "large-maps-2/results/cameras/flat.json.gz": {
+      "bytes": 127,
+      "sha256": "72bd037c30cfef06947e8604dc5c194d4c4b363279aea53f21b60b77689c143a"
+    },
+    "large-maps-2/results/cameras/high.json.gz": {
+      "bytes": 14717,
+      "sha256": "b9ae8517936222e28d702757c0f7cad57c62aaf139e6e1c9c412792315caf504"
+    },
+    "large-maps-2/results/cameras/jitter.json.gz": {
+      "bytes": 304,
+      "sha256": "6594ce90c3f732a7b750ecff7e9a0e31a7d1d883c5bed1ba0f61fedd5de4a37c"
+    },
+    "large-maps-2/results/cameras/lap.json.gz": {
+      "bytes": 21405,
+      "sha256": "40c454b408702cb69c3e33e81b8b30bde8f3df3a920f0171ed263814fee1e001"
+    },
+    "large-maps-2/results/cameras/long.json.gz": {
+      "bytes": 55212,
+      "sha256": "1fbdd81e0dc6c4fc54c8c6d400247ada40dc84689339208305c41d848734b920"
+    },
+    "large-maps-2/results/cameras/orient.json.gz": {
+      "bytes": 238,
+      "sha256": "b3ae037ed260bda74154c8a9be7529d561c8b294e70b871d80f9b1086617f561"
+    },
+    "large-maps-2/results/cameras/pressure.json.gz": {
+      "bytes": 188,
+      "sha256": "bba9856ac0aab2fbebe812764d6179b2f3206e7b1954c82c9d395177dc192c59"
+    },
+    "large-maps-2/results/cameras/ridge.json.gz": {
+      "bytes": 8808,
+      "sha256": "dd4365125d23dff3bbc849ae7d6b2c0e83feed2d3aabeb67229cb83a03d0fab1"
+    },
+    "large-maps-2/results/cameras/scale.json.gz": {
+      "bytes": 145,
+      "sha256": "49f9094dc03247266ba7134067d34be8cb2dcfbea9c8b9494a2d5041c480c794"
+    },
+    "large-maps-2/results/cameras/start.json.gz": {
+      "bytes": 116,
+      "sha256": "9ae22c3c09e0ed28c95f4a3905916eb455a39189fa645646ba5033806cba8bfb"
+    },
+    "large-maps-2/results/cameras/stress.json.gz": {
+      "bytes": 309,
+      "sha256": "c556db1522ee929bc3e112292d111ecf1eb4d0f67f605ab60402aa327f2adb8b"
+    },
+    "large-maps-2/results/cameras/turn.json.gz": {
+      "bytes": 2910,
+      "sha256": "2b465415c9db43b091fefdd4b7748a25c3de2c21a5b281bb97d2fba3611d9e71"
+    },
+    "large-maps-2/results/cameras/valley.json.gz": {
+      "bytes": 14915,
+      "sha256": "084cbf299b7065eeeffa10c0b20c8802f8f675412dbae82e33472c2548ef8c69"
+    },
+    "large-maps-2/results/cameras/walk.json.gz": {
+      "bytes": 4379,
+      "sha256": "f1c8d9e4b8b45c8bed670fadf85fb956c1b187a0ed4605cb4184b866c5dce323"
+    },
+    "large-maps-2/results/dense/high-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 149839,
+      "sha256": "b51912fb7b1ecdc46814b472775a1b5907efd4e5ee6bcad8a34c9b5fdee60bd5"
+    },
+    "large-maps-2/results/dense/lap-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 276758,
+      "sha256": "8649867e898903bff738ae5b439c81cd4a9196addac2b56818c18782f10c63db"
+    },
+    "large-maps-2/results/dense/long-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 1011742,
+      "sha256": "d0b0279eb23ac7dc03d469094340fd6d64bee68b7ddacebf516beec5d9d67b32"
+    },
+    "large-maps-2/results/dense/ridge-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 94729,
+      "sha256": "4b6d977131371674c92f4302e1d1567a88d0a8d83252476684789301a567071c"
+    },
+    "large-maps-2/results/dense/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 38796,
+      "sha256": "542ea9bafeb55d64f00d9fc433405b34ae3625f024c86168829386be35f03759"
+    },
+    "large-maps-2/results/dense/walk-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 50764,
+      "sha256": "3e65aea2fc176ae71874e3f8f4052a9507bade188a49ae3ea5dd642485eab51a"
+    },
+    "large-maps-2/results/grazing.json": {
+      "bytes": 414,
+      "sha256": "b2b1568cd64095160a8f930b04b1dba26558e3336db630fefd15c2f1768b5ba3"
+    },
+    "large-maps-2/results/proof.json.gz": {
+      "bytes": 6256,
+      "sha256": "58d9ba62a9793fe84e0948af97f3f0c6ace4d217285da9fc4ad7c6585de05ed4"
+    },
+    "large-maps-2/results/raw/jitter-axis-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 16052,
+      "sha256": "6fe5f994e3a332bb972d6edf648fdc6babfa051f465a1b777ce61cf29b42b7ed"
+    },
+    "large-maps-2/results/raw/pressure-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw-track.json.gz": {
+      "bytes": 22109,
+      "sha256": "f9ec1f51ab6a299222a55974d67cbef1cf1108954503da6e399357e6b1327e05"
+    },
+    "large-maps-2/results/raw/ridge-hull-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 72015,
+      "sha256": "66d19f2fad6ac23f118385c5069fd44c9dbac798a58fa2ecd797a4ce46c416cc"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-full-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 34030,
+      "sha256": "9621021d6c05208963b6ddbb1d87a619818a1840d4894e4d7b93b9a2d14f605a"
+    },
+    "large-maps-2/results/raw/turn-belt-disc-r4096-w32768-t7168-b4499327-sparse-u192-m16-q972-d3-group-yaw.json.gz": {
+      "bytes": 30697,
+      "sha256": "30d075407b3515177be4aa10d07efaa0c454d1c1313a774234186eb092e2314c"
+    },
+    "large-maps-2/results/raw/turn-view-disc-r4096-w32768-t7168-b4499327.json.gz": {
+      "bytes": 21336,
+      "sha256": "b7f0b7d0ba9d8b75d5ad756bc50f6194a38e15c2c386fdd1a7edb634df548eb1"
+    },
+    "large-maps-2/RESUME.md": {
+      "bytes": 6962,
+      "sha256": "4f4ebdc37b41e11e35b4cff62c47aa2341eae2809134ad358d78e9d5fc1b107c"
+    },
+    "large-maps-2/run.py": {
+      "bytes": 7768,
+      "sha256": "4bc16d5aa04daaef7afbb4872cb9ca5ad9b8d0ec5bfa649839fa77a8cc6decf4"
+    },
+    "large-maps-2/schedule.py": {
+      "bytes": 4111,
+      "sha256": "3559d40a024777e77aeabd0e601475148134900d4bfb84d8171909e44caa17de"
+    },
+    "large-maps-2/smoke.cpp": {
+      "bytes": 1545,
+      "sha256": "4f1dc53ac648147621f0ad9dbb045e8a58cfe4af7572cd28c0f17746fd85f941"
+    },
+    "large-maps-2/study.json": {
+      "bytes": 808,
+      "sha256": "38b6338d32df3419e9655c39a2b4dd0941fc83194934e2c9a47d01942ba2586d"
+    },
+    "large-maps-2/surface.hpp": {
+      "bytes": 12079,
+      "sha256": "fbfbb0a382565f192ee9cbb9c815d9dbb17ae4051ffd3ff0caf244cb89bff613"
+    },
+    "large-maps-2/surface.py": {
+      "bytes": 12764,
+      "sha256": "44c81733acbdaa77a7d7c337cc8fe987498e994f7bbe42c8a65b45b8abffe577"
+    },
+    "large-maps-2/tables.py": {
+      "bytes": 11849,
+      "sha256": "b38e2c8fe9af70f8537abe63a45db775c7f0019d919ac0f5d59b9dd7f14d6adc"
+    },
+    "large-maps-2/verify.cpp": {
+      "bytes": 2563,
+      "sha256": "688a6aac2b86249ab37835265d23194faa2dfc0e31d65defb13003f20a5bde47"
+    },
+    "large-maps-3/adaptive.py": {
+      "bytes": 1579,
+      "sha256": "ef57d0edf5491f1be210564d4f06e905f58cec9745e1ef57a703163593134c1d"
+    },
+    "large-maps-3/assurance.py": {
+      "bytes": 3490,
+      "sha256": "05c1835255ed6778de5cbc402787b605fea39678bc24b77e9e09666c5a5cbbe9"
+    },
+    "large-maps-3/bridge.cpp": {
+      "bytes": 2632,
+      "sha256": "29863acb92f0b8cef9c507b1ddb2153ea45490a9c4377cf8354b210f839a45bf"
+    },
+    "large-maps-3/build3.py": {
+      "bytes": 773,
+      "sha256": "0a33c7d90f6e41c4bfae2b28b25ad9dd7be7b5e538e7a1443828450cc534a934"
+    },
+    "large-maps-3/causes.py": {
+      "bytes": 4163,
+      "sha256": "c1d8f96b42bbb2cd63c2bbec31e01224668ee05a5ee962381b3964dcb60ef89b"
+    },
+    "large-maps-3/charts3.py": {
+      "bytes": 4433,
+      "sha256": "d766df6fef6e1ca972543154f5c89d951646684a19d0aa73d27b6497ea204d47"
+    },
+    "large-maps-3/choice.py": {
+      "bytes": 1085,
+      "sha256": "c1ba11ebfe7eaf3c5a9b8fb138083d94b26474f44e9a43c58393b4dd57792769"
+    },
+    "large-maps-3/contact.py": {
+      "bytes": 3624,
+      "sha256": "7538b3e4e59e762d203afd09652c898050997d6ac28653336b03376279658323"
+    },
+    "large-maps-3/delivery.py": {
+      "bytes": 5141,
+      "sha256": "d93062dde84df206b845c09fec73ec3a86ebdef0d5a1b05186daa71b3927cc58"
+    },
+    "large-maps-3/evidence3.py": {
+      "bytes": 7739,
+      "sha256": "cbe36c66db95390de5f0ef6fd5d9389084a109fc88fa42d51c3abb5d316d8e04"
+    },
+    "large-maps-3/film.py": {
+      "bytes": 5121,
+      "sha256": "711348b34db8be2eeb83f0a5346e60ffa3041314e8a6213555145c56efc9ad00"
+    },
+    "large-maps-3/grazing3.py": {
+      "bytes": 2585,
+      "sha256": "548edaae6334b8924b0507d5dd9372a72748be2ee21555b3fa88a7c8aa3412d8"
+    },
+    "large-maps-3/latency.py": {
+      "bytes": 5691,
+      "sha256": "649fb9f677a186e0fa684bb4e09cecaac4609e789ab00b77727ad5ba897dd486"
+    },
+    "large-maps-3/measure.py": {
+      "bytes": 2655,
+      "sha256": "de6af33e9aa3dd4357c518a71b1068d20d1fa9e0696fe479fa5fea7a4d8b0b2e"
+    },
+    "large-maps-3/MODEL.md": {
+      "bytes": 13053,
+      "sha256": "4260c31693db3433821a0a3335bea889ebf01e516e84a62893878b5308874efd"
+    },
+    "large-maps-3/motion.cpp": {
+      "bytes": 2141,
+      "sha256": "fb01e19e3e7d9505151b3b9fbc0c3cd1f482f331936d7c69f1384724e9d58fe2"
+    },
+    "large-maps-3/picker.hpp": {
+      "bytes": 6142,
+      "sha256": "59ab8fa0ad872a9a7612a08e8ea4b94a48b801da8a5838e93dca12c1f3611c7d"
+    },
+    "large-maps-3/protocol.json": {
+      "bytes": 906,
+      "sha256": "102d534ad51e56f27f8389216983c7247b44aae239786f36bc3100c5270d819d"
+    },
+    "large-maps-3/qualify.py": {
+      "bytes": 4558,
+      "sha256": "76aeafa161c8566c62778bc78c9a49a226c384da99cb54b9fc4178e64e55246c"
+    },
+    "large-maps-3/RAPORT_PL.md": {
+      "bytes": 19443,
+      "sha256": "38ac994f24c7637edd8448edb0cf225483e8fc9b7308a3016629415d6f8a7211"
+    },
+    "large-maps-3/README.md": {
+      "bytes": 7276,
+      "sha256": "f4cea915c72867f6e0fcf60b925835cd1cb7ecf8f2251d989e278fa073fb2d1b"
+    },
+    "large-maps-3/reduce3.py": {
+      "bytes": 9441,
+      "sha256": "77dd31d2233dab5077d260751dfae63c3c37878fc31fd67347cd16c9497fe172"
+    },
+    "large-maps-3/refine.py": {
+      "bytes": 941,
+      "sha256": "5dcaba9681ceee9057575f25ad03f9729f34460e7405df57e6b30f7f5e051554"
+    },
+    "large-maps-3/replay3.py": {
+      "bytes": 1393,
+      "sha256": "216f2beb55a9822db1391e3d9e010c27ba14676ca34a921866d6dbc772e2d9b9"
+    },
+    "large-maps-3/results/adaptive/B20-arc.json.gz": {
+      "bytes": 35403,
+      "sha256": "d39d43c785f9f6d06d1e68417a7e5fe5d0e9bd80bc5630b75e9b607c83547610"
+    },
+    "large-maps-3/results/adaptive/B20-high.json.gz": {
+      "bytes": 44497,
+      "sha256": "3438d476d6d9ecd3aee27e5d4198500e00fc1ccf54c0393fcd777a528c9a321e"
+    },
+    "large-maps-3/results/adaptive/B20-ridge.json.gz": {
+      "bytes": 73684,
+      "sha256": "648b1860a44addc8f00cbb5317208a3e6128e028709bf0debee3e3a0e1a428d5"
+    },
+    "large-maps-3/results/adaptive/B20-start.json.gz": {
+      "bytes": 11642,
+      "sha256": "ac309450f14d7f6cee3665cb993905077da8f1573301145940d207fe01acd84f"
+    },
+    "large-maps-3/results/adaptive/B20-turn.json.gz": {
+      "bytes": 53582,
+      "sha256": "2d37a38647dfbcc0b9ca6c9a6d667b5133538ac18278b56d513efbef4ca6a8b1"
+    },
+    "large-maps-3/results/adaptive/B20-walk.json.gz": {
+      "bytes": 27362,
+      "sha256": "88acb50c5e44b6fcabc92ce5db4f51a4e141a0be9748ab32a6d2f21b9df0a2a7"
+    },
+    "large-maps-3/results/adaptive/B21-arc.json.gz": {
+      "bytes": 35359,
+      "sha256": "f6d9c9e61787a7d917fb708639e3d20d2bc130121979cc824dce1dc15c2e7f2f"
+    },
+    "large-maps-3/results/adaptive/B21-high.json.gz": {
+      "bytes": 44399,
+      "sha256": "511b179d7133a5617f15fc0c6d8b54c2d86f357e55442a521bb740d3e927ddbe"
+    },
+    "large-maps-3/results/adaptive/B21-ridge.json.gz": {
+      "bytes": 74298,
+      "sha256": "1a6fa75e08c9a62f3352a55c9a4003ebe8e2b3c319029e2578522c05e3a9c6d8"
+    },
+    "large-maps-3/results/adaptive/B21-start.json.gz": {
+      "bytes": 11637,
+      "sha256": "ec48262fc80891b23d9d199f68f6319322e61a5fbe0870146e9a935a03c27122"
+    },
+    "large-maps-3/results/adaptive/B21-turn.json.gz": {
+      "bytes": 53612,
+      "sha256": "fac94856e078b2bb3e1f1050728ce0f2570c508dc75cfa2bcc32cc9797da2c14"
+    },
+    "large-maps-3/results/adaptive/B21-walk.json.gz": {
+      "bytes": 27400,
+      "sha256": "b96efbc11e9098221dc49c12c0fcb635fc91434500dab1a69dface7da21f2ce3"
+    },
+    "large-maps-3/results/assurance.json.gz": {
+      "bytes": 10509,
+      "sha256": "5dcc9a12e339a2c890565be175965da789e372919a37b79d40d1a78adecf3670"
+    },
+    "large-maps-3/results/cameras/arc.json.gz": {
+      "bytes": 10381,
+      "sha256": "4ab756f857013c557a5afec8d7a5b5203d614d35f0fc584c3889c4408719630b"
+    },
+    "large-maps-3/results/cameras/crossing.json.gz": {
+      "bytes": 45232,
+      "sha256": "4f77a8122165a2a4f028221f32a45f0ab85fe18a02789db9389db2bd8b4794a5"
+    },
+    "large-maps-3/results/cameras/descent.json.gz": {
+      "bytes": 51877,
+      "sha256": "b58497999094499cae35da175f8c5e48db2284395044f42a619aa17772fa24b4"
+    },
+    "large-maps-3/results/cameras/edge.json.gz": {
+      "bytes": 5181,
+      "sha256": "64b19374cc6c1c7a1d2b23e21b1e1bdb18d6301a99ec04f2329a51afc5b0a547"
+    },
+    "large-maps-3/results/cameras/exchange.json.gz": {
+      "bytes": 82981,
+      "sha256": "07a4173e014b90551134d79796874b408a60a3c2b0e890dcebc2ab0d7d8ee3ea"
+    },
+    "large-maps-3/results/cameras/exposure.json.gz": {
+      "bytes": 149,
+      "sha256": "a49b779202faaef934c0ad0171ddc615d858f6eb7225c542c81cf88cd39381ad"
+    },
+    "large-maps-3/results/cameras/flat.json.gz": {
+      "bytes": 127,
+      "sha256": "72bd037c30cfef06947e8604dc5c194d4c4b363279aea53f21b60b77689c143a"
+    },
+    "large-maps-3/results/cameras/high.json.gz": {
+      "bytes": 14717,
+      "sha256": "b9ae8517936222e28d702757c0f7cad57c62aaf139e6e1c9c412792315caf504"
+    },
+    "large-maps-3/results/cameras/jitter.json.gz": {
+      "bytes": 304,
+      "sha256": "6594ce90c3f732a7b750ecff7e9a0e31a7d1d883c5bed1ba0f61fedd5de4a37c"
+    },
+    "large-maps-3/results/cameras/lap.json.gz": {
+      "bytes": 21405,
+      "sha256": "40c454b408702cb69c3e33e81b8b30bde8f3df3a920f0171ed263814fee1e001"
+    },
+    "large-maps-3/results/cameras/long.json.gz": {
+      "bytes": 55212,
+      "sha256": "1fbdd81e0dc6c4fc54c8c6d400247ada40dc84689339208305c41d848734b920"
+    },
+    "large-maps-3/results/cameras/orient.json.gz": {
+      "bytes": 238,
+      "sha256": "b3ae037ed260bda74154c8a9be7529d561c8b294e70b871d80f9b1086617f561"
+    },
+    "large-maps-3/results/cameras/pressure.json.gz": {
+      "bytes": 188,
+      "sha256": "bba9856ac0aab2fbebe812764d6179b2f3206e7b1954c82c9d395177dc192c59"
+    },
+    "large-maps-3/results/cameras/ridge.json.gz": {
+      "bytes": 8808,
+      "sha256": "dd4365125d23dff3bbc849ae7d6b2c0e83feed2d3aabeb67229cb83a03d0fab1"
+    },
+    "large-maps-3/results/cameras/scale.json.gz": {
+      "bytes": 145,
+      "sha256": "49f9094dc03247266ba7134067d34be8cb2dcfbea9c8b9494a2d5041c480c794"
+    },
+    "large-maps-3/results/cameras/start.json.gz": {
+      "bytes": 116,
+      "sha256": "9ae22c3c09e0ed28c95f4a3905916eb455a39189fa645646ba5033806cba8bfb"
+    },
+    "large-maps-3/results/cameras/stress.json.gz": {
+      "bytes": 309,
+      "sha256": "c556db1522ee929bc3e112292d111ecf1eb4d0f67f605ab60402aa327f2adb8b"
+    },
+    "large-maps-3/results/cameras/turn.json.gz": {
+      "bytes": 2910,
+      "sha256": "2b465415c9db43b091fefdd4b7748a25c3de2c21a5b281bb97d2fba3611d9e71"
+    },
+    "large-maps-3/results/cameras/valley.json.gz": {
+      "bytes": 14915,
+      "sha256": "084cbf299b7065eeeffa10c0b20c8802f8f675412dbae82e33472c2548ef8c69"
+    },
+    "large-maps-3/results/cameras/walk.json.gz": {
+      "bytes": 4379,
+      "sha256": "f1c8d9e4b8b45c8bed670fadf85fb956c1b187a0ed4605cb4184b866c5dce323"
+    },
+    "large-maps-3/results/CASES.md": {
+      "bytes": 35329,
+      "sha256": "42ab8008657ad6440334a2ea28018d49657b57712f3cbdab688f097d68b0bf49"
+    },
+    "large-maps-3/results/diagnosis.json": {
+      "bytes": 41522,
+      "sha256": "b80943005e686d571dd88df000d63dd39f47cbccecc6fed3634a6c707ebf6aa3"
+    },
+    "large-maps-3/results/EVENTS.md": {
+      "bytes": 5010,
+      "sha256": "9b9ec971eb71d0be791aac53aae7724198ea10db0cb4239f9077c2e910f49d95"
+    },
+    "large-maps-3/results/figures/deadline.png": {
+      "bytes": 53562,
+      "sha256": "39924a947b1df4b5555b17ab2a07e3e073eb5969164fecce4d1b8f094552058b"
+    },
+    "large-maps-3/results/figures/motion.png": {
+      "bytes": 49395,
+      "sha256": "090dd2f74aba3f21193bd877c969f120d40679b46b6638eeeceb3e0bc4943fa2"
+    },
+    "large-maps-3/results/figures/work.png": {
+      "bytes": 45246,
+      "sha256": "c439389d76ae9d9b5e277cfbb229d77f7cce9a44a25ad86b137ddd23214e2731"
+    },
+    "large-maps-3/results/film/arc.json.gz": {
+      "bytes": 164651,
+      "sha256": "248b51cb3884298be7ae75bc3878617989ff700deb2853a19930b66216d407d4"
+    },
+    "large-maps-3/results/film/arc.mp4": {
+      "bytes": 546714,
+      "sha256": "cb9476447016e0268d580d83c6ae163432c062e9b50645f594580082cc83ab02"
+    },
+    "large-maps-3/results/film/arc.png": {
+      "bytes": 55112,
+      "sha256": "848a0243bbec597b6426b461c81a056e8d5da8c5cd77278ac86c154536a6cd6c"
+    },
+    "large-maps-3/results/film/high.json.gz": {
+      "bytes": 94591,
+      "sha256": "6012a6ed6b32c47e3aca35da296c68c92e674a9251a8a9845167072da666e089"
+    },
+    "large-maps-3/results/film/high.mp4": {
+      "bytes": 313420,
+      "sha256": "833efa3f79d7ace73ceb87da6759615367746507c90d30707e4341841d2b3aee"
+    },
+    "large-maps-3/results/film/high.png": {
+      "bytes": 61465,
+      "sha256": "a8bc59c550af6d3372c28868079091fac770c051a89401d1aa2843780b254e32"
+    },
+    "large-maps-3/results/film/ridge.json.gz": {
+      "bytes": 61729,
+      "sha256": "947ab6561e7e30ac410196b67f73955c45649aa3b934f182741606fedf38ad95"
+    },
+    "large-maps-3/results/film/ridge.mp4": {
+      "bytes": 213231,
+      "sha256": "c6e28b96e071a01e3704cebe756926474901fbd5e29a4c6ff12c6bf60fa4b317"
+    },
+    "large-maps-3/results/film/ridge.png": {
+      "bytes": 80937,
+      "sha256": "af4fab15568d242fe70d9fff15711df518d45fbcdbf0a35f0377eec85aa3dec7"
+    },
+    "large-maps-3/results/film/start.json.gz": {
+      "bytes": 67008,
+      "sha256": "08b74a4a512a4c2779dd7d52c40d8d95a39b9b632d1c7941e33729a6f7ff2720"
+    },
+    "large-maps-3/results/film/start.mp4": {
+      "bytes": 165617,
+      "sha256": "6e3c05c9f0862a2b4f2a89c1f4f1a4431ba4f71d271dd246ffd89173ac68c863"
+    },
+    "large-maps-3/results/film/start.png": {
+      "bytes": 52163,
+      "sha256": "fc43618a49d6ddaacb718ec8c04ba56da4ee180cb4dee928a72cb0e2c97e23c4"
+    },
+    "large-maps-3/results/film/thresholds.json.gz": {
+      "bytes": 5509,
+      "sha256": "ccbd64e43e528844e0ca85b8443a8c4bdd8a8f733f5989da42af045acbf1782f"
+    },
+    "large-maps-3/results/film/turn.json.gz": {
+      "bytes": 37831,
+      "sha256": "640690dc015b756a70507ef2a80a540b27f6cc548885ad7d813a4e80e698bef0"
+    },
+    "large-maps-3/results/film/turn.mp4": {
+      "bytes": 138737,
+      "sha256": "a58640a9800357e9621a9838cba72d69998478c142fe6860c6459f6a1b863089"
+    },
+    "large-maps-3/results/film/turn.png": {
+      "bytes": 42814,
+      "sha256": "2dfe1fd7f44a1e54ab77dc7f8249c274c021d4ad0889b025977bc8ab0d641b45"
+    },
+    "large-maps-3/results/film/walk.json.gz": {
+      "bytes": 108527,
+      "sha256": "688f32e1e9625a4a1718bbf12c512514e2c60a62166b13269e189ba135fa1752"
+    },
+    "large-maps-3/results/film/walk.mp4": {
+      "bytes": 244925,
+      "sha256": "67582af0b43431e3cf3ecff12fd19842202f0216fc86cdf71549f880b5e1dd6b"
+    },
+    "large-maps-3/results/film/walk.png": {
+      "bytes": 85169,
+      "sha256": "28cca62bd2b709b25d4963a1dfd76b868451dbc09d7ee8b5e37a49e5e1b2cba5"
+    },
+    "large-maps-3/results/latency.json.gz": {
+      "bytes": 104758,
+      "sha256": "bb78ee406a04adf365439bea2ed08d3591ff038d21d67662a486038b25d7e26c"
+    },
+    "large-maps-3/results/metrics.json.gz": {
+      "bytes": 1404021,
+      "sha256": "39bef3eddb27ddb05801a13c54a7577a05ddb8533dac7a2c0d08a01e334cfe54"
+    },
+    "large-maps-3/results/MOTION.md": {
+      "bytes": 5898,
+      "sha256": "8157a7a8964d452d57d8451ff25e64fe9ed90dd0d4c0a39b6ecf204ecd5aeec1"
+    },
+    "large-maps-3/results/raw/B1-arc-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 103133,
+      "sha256": "6d7b2b08291de74f4d137bc15d7473fd369f6592c11730cbefe7fa13292e2893"
+    },
+    "large-maps-3/results/raw/B1-arc-disc-r4096-w32768-delay.json.gz": {
+      "bytes": 110638,
+      "sha256": "153c2573b3f88020f7fe1c10e14aea87c79c4c38c910fb89fe3b2ac861420969"
+    },
+    "large-maps-3/results/raw/B1-arc-disc-r4096-w32768.json.gz": {
+      "bytes": 110581,
+      "sha256": "3ebc0f8b4f5995ab4329c5ec6f2a2203251e2eade4ed39506430995f59272335"
+    },
+    "large-maps-3/results/raw/B1-crossing-disc-r4096-w32768.json.gz": {
+      "bytes": 144688,
+      "sha256": "6f02acd8643f7e7908c010de722594bb65e8e36b26152895315546f452ced2db"
+    },
+    "large-maps-3/results/raw/B1-descent-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 378571,
+      "sha256": "45fc424c9945bbd4e18047d9ddde8b62633a4a20a532dd361c2c6a2751cb1417"
+    },
+    "large-maps-3/results/raw/B1-descent-disc-r4096-w32768.json.gz": {
+      "bytes": 460533,
+      "sha256": "deb5ac5878c98aae6766dbf323250a509d4185a9ec09b9b802759b9f708e67dd"
+    },
+    "large-maps-3/results/raw/B1-edge-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 32695,
+      "sha256": "a0b4e5d7e5c3122d2819a4b8bd1f7157a778aeef8086410a7a42122307ed3fa8"
+    },
+    "large-maps-3/results/raw/B1-edge-disc-r4096-w32768.json.gz": {
+      "bytes": 33925,
+      "sha256": "3e6a4baf13f2c0058f93328b69c67e4a6cb435c125f3d544d361cbce85703814"
+    },
+    "large-maps-3/results/raw/B1-exchange-disc-r4096-w32768.json.gz": {
+      "bytes": 1307270,
+      "sha256": "61be8a7f06a004745998b77ecc93fc7d7b283e11ebc49c20c2d6c797178ada68"
+    },
+    "large-maps-3/results/raw/B1-exposure-disc-r4096-w32768.json.gz": {
+      "bytes": 14337,
+      "sha256": "4349da720d2c8af70c9088d7cf120635d463dc9da00aaff8e073f6a014d8afcc"
+    },
+    "large-maps-3/results/raw/B1-flat-disc-r4096-w32768.json.gz": {
+      "bytes": 15229,
+      "sha256": "e3345b3183406873e2c7966fc5d8c5e9af8f2930c1175a275622b4af85fcc660"
+    },
+    "large-maps-3/results/raw/B1-high-disc-r4096-w32768.json.gz": {
+      "bytes": 154992,
+      "sha256": "16433731defb11ae325f31c1204bc9a6969cacf254ccdf6fb759d55c5546b8cf"
+    },
+    "large-maps-3/results/raw/B1-jitter-disc-r4096-w32768.json.gz": {
+      "bytes": 21604,
+      "sha256": "c2cc0723402b1e8a5f88e646d382d2d983ff6713b42a7a9bffd1a202bfdae2c5"
+    },
+    "large-maps-3/results/raw/B1-lap-disc-r4096-w32768.json.gz": {
+      "bytes": 143851,
+      "sha256": "fb46c118e7cc85cce67ae646905664b293f0bbbd555a9a4d5668d172427244f4"
+    },
+    "large-maps-3/results/raw/B1-long-disc-r4096-w32768.json.gz": {
+      "bytes": 953356,
+      "sha256": "39d8202b3e99cfcb3bf663e9c985e9b6ace897b3742d7c22d385ce128349d9a1"
+    },
+    "large-maps-3/results/raw/B1-orient-disc-r4096-w32768.json.gz": {
+      "bytes": 35122,
+      "sha256": "b49cdb2a4c4f2c0eeda63c88635070c24f9b2e8021ac0d7c8b575ba6a11b9136"
+    },
+    "large-maps-3/results/raw/B1-pressure-disc-r4096-w32768.json.gz": {
+      "bytes": 19364,
+      "sha256": "f21c1e5f08e1320521be765dca6eb560995264a7f1f7ae763962443601ccdead"
+    },
+    "large-maps-3/results/raw/B1-pressure-fast-r4096-w32768.json.gz": {
+      "bytes": 17325,
+      "sha256": "575403c9832e1d3175f91eea8f3e80d081c3e7fbcb3a224b54e95567776b56ea"
+    },
+    "large-maps-3/results/raw/B1-pressure-ideal-r4096-w32768.json.gz": {
+      "bytes": 16587,
+      "sha256": "06b32b017c6abcf5b441ec73093ad3b6448eada5c2e8115cfcf6a8f1d797122d"
+    },
+    "large-maps-3/results/raw/B1-pressure-slow-r4096-w32768.json.gz": {
+      "bytes": 23510,
+      "sha256": "119a34db2dce61423217d8361274c4e1609a2f193caa6f55979423b3974fd56d"
+    },
+    "large-maps-3/results/raw/B1-ridge-disc-r4096-w32768.json.gz": {
+      "bytes": 120581,
+      "sha256": "715601c5c263f78cac3abda94269c2bb2361d7c8a2391897149b8921f56ac813"
+    },
+    "large-maps-3/results/raw/B1-ridge-fast-r4096-w32768.json.gz": {
+      "bytes": 118267,
+      "sha256": "0ac788f80f073c429a7aa2370a4f32b6700bad1d72d976714b0c6eb8d59dfbdf"
+    },
+    "large-maps-3/results/raw/B1-ridge-ideal-r4096-w32768.json.gz": {
+      "bytes": 117735,
+      "sha256": "618d41aa7652283279b7646f5349ad93b68607d996bd69794ddaa4b958eb6fe7"
+    },
+    "large-maps-3/results/raw/B1-ridge-slow-r4096-w32768.json.gz": {
+      "bytes": 124126,
+      "sha256": "bc69311ae71c4e24aa3760aeeca1089ff695a581714239fd53ec6415c4eca2a6"
+    },
+    "large-maps-3/results/raw/B1-scale-disc-r512-w1024.json.gz": {
+      "bytes": 15461,
+      "sha256": "1ed9472ef0d975446acaa7216e21226c7e5fcbe2a0c7e3870627be4072262d38"
+    },
+    "large-maps-3/results/raw/B1-scale-disc-r512-w32768.json.gz": {
+      "bytes": 16487,
+      "sha256": "61ccd01be46be83dc62dc0b9efc7b27d28cb640b7d0651866ba18a77a16594a9"
+    },
+    "large-maps-3/results/raw/B1-scale-disc-r512-w4096.json.gz": {
+      "bytes": 16480,
+      "sha256": "0739829e0f6319f5506e2fe29a2dbd5ffaea2ff77a7b80a1e22795e84fd471a7"
+    },
+    "large-maps-3/results/raw/B1-scale-disc-r512-w8192.json.gz": {
+      "bytes": 16486,
+      "sha256": "998b0e55bc2a702b11d0e45090ed1dee6557d819a72d4001406361d68eda7764"
+    },
+    "large-maps-3/results/raw/B1-start-disc-r4096-w32768.json.gz": {
+      "bytes": 13063,
+      "sha256": "47334f177f5417c91da3c50a1d9898fa84771691183400eeca926514d24d61be"
+    },
+    "large-maps-3/results/raw/B1-stress-slow-r4096-w32768.json.gz": {
+      "bytes": 49327,
+      "sha256": "091da3e8fb99c1b79bc6f30ec580c8bf23748796562d6543db2e84de86bfceb7"
+    },
+    "large-maps-3/results/raw/B1-turn-disc-r1024-w32768.json.gz": {
+      "bytes": 54428,
+      "sha256": "f08a768fbcda12b300d151d98520f604df373a5c6adba8c87311a03054369799"
+    },
+    "large-maps-3/results/raw/B1-turn-disc-r2048-w32768.json.gz": {
+      "bytes": 54944,
+      "sha256": "58ebc0031bfaf676a059851a7db5c25bf12182afcb7982d9acfafba158fba1fb"
+    },
+    "large-maps-3/results/raw/B1-turn-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 44727,
+      "sha256": "0ed563101722e196ea4339689ce2f92aaa422df6ad8e6a2837cc04ae2d1c4e11"
+    },
+    "large-maps-3/results/raw/B1-turn-disc-r4096-w32768-delay.json.gz": {
+      "bytes": 55689,
+      "sha256": "20df48650b901f9ae136a796db48b1c76301f13c912c1b1ce0407a3f10f562d5"
+    },
+    "large-maps-3/results/raw/B1-turn-disc-r4096-w32768.json.gz": {
+      "bytes": 55642,
+      "sha256": "c9d7c2104f2fddc0f4632060850b85441741d57c107aed0f1691dab55ffe17bc"
+    },
+    "large-maps-3/results/raw/B1-turn-disc-r512-w32768.json.gz": {
+      "bytes": 54926,
+      "sha256": "b10ed63c9cf1608a94bc5c94afb0665230510af52f36f4b60dcfa627dcd26955"
+    },
+    "large-maps-3/results/raw/B1-turn-fast-r4096-w32768.json.gz": {
+      "bytes": 53680,
+      "sha256": "b50c890bf7ba42139245bb699cf55b01955e59fbd4aae4dfe71c2a8174e42704"
+    },
+    "large-maps-3/results/raw/B1-turn-ideal-r4096-w32768.json.gz": {
+      "bytes": 53340,
+      "sha256": "7aff60c0df452e1de25edcb76198b295c7d3b5c0456798a4707d0209c19a5965"
+    },
+    "large-maps-3/results/raw/B1-turn-slow-r4096-w32768.json.gz": {
+      "bytes": 58291,
+      "sha256": "8cab416117af97f99703c5be23e2d1a6894f04432adcd02a4a8da654ce0bfa1e"
+    },
+    "large-maps-3/results/raw/B1-valley-disc-r4096-w32768.json.gz": {
+      "bytes": 96421,
+      "sha256": "71607bbe7faadba226cc4dc4305c3256ad0405b56f412faad3f93e8e924be8f8"
+    },
+    "large-maps-3/results/raw/B1-walk-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 51955,
+      "sha256": "6114477fdcd82ef209e02eb9bcf57c9b0bd6a2f849829dfc39e62d9909a138e9"
+    },
+    "large-maps-3/results/raw/B1-walk-disc-r4096-w32768.json.gz": {
+      "bytes": 56644,
+      "sha256": "61f6fa1b1232eb83fdba5e563199fdef98069698131cf0285d6f34ecb8232fbb"
+    },
+    "large-maps-3/results/raw/B20-arc-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 101645,
+      "sha256": "30487f132f152f963d9547bf05d046401a61fa27a570135d79ee58544d92f447"
+    },
+    "large-maps-3/results/raw/B20-arc-disc-r4096-w32768-delay.json.gz": {
+      "bytes": 108232,
+      "sha256": "ee1991451bbf305374a972046b1a58b5f0977d043372bc94422ffa6da413ca56"
+    },
+    "large-maps-3/results/raw/B20-arc-disc-r4096-w32768.json.gz": {
+      "bytes": 108165,
+      "sha256": "f6cc09c2cdb676f8b474612447cff6b9e1d4e4c616f5ee10454b5bb94eaa4eab"
+    },
+    "large-maps-3/results/raw/B20-crossing-disc-r4096-w32768.json.gz": {
+      "bytes": 144360,
+      "sha256": "85ca03fe8491bee4a1f46be6f3bb89eff3de328e72b8c158af6b7103bd40c1dd"
+    },
+    "large-maps-3/results/raw/B20-descent-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 377870,
+      "sha256": "185bfcdb711e35019733985ae39f7579a028ac4f6587d91b9f862cc1c879ad66"
+    },
+    "large-maps-3/results/raw/B20-descent-disc-r4096-w32768.json.gz": {
+      "bytes": 457197,
+      "sha256": "269d9108a8165b5d64a3c51e4a751adc1b49aa07d8816dedc7e06242963ba40e"
+    },
+    "large-maps-3/results/raw/B20-edge-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 32897,
+      "sha256": "e0b221e555ddc78681ea947a9383c0446e293c24b4b0dc28281f49d8b70e5cc2"
+    },
+    "large-maps-3/results/raw/B20-edge-disc-r4096-w32768.json.gz": {
+      "bytes": 33747,
+      "sha256": "4289a23053a7641da979c3ba4f475e01c3af540e2b3b08c07d241ec00a8e9367"
+    },
+    "large-maps-3/results/raw/B20-exchange-disc-r4096-w32768.json.gz": {
+      "bytes": 1297256,
+      "sha256": "d8a866358a2bc858ae4c11b59ed60935c048a8636587a8e1169faebe54ec2629"
+    },
+    "large-maps-3/results/raw/B20-exposure-disc-r4096-w32768.json.gz": {
+      "bytes": 13160,
+      "sha256": "1fd709fa85209fc743eeafb9db46734787b70c4df87cda4f77fc23c29ba4619d"
+    },
+    "large-maps-3/results/raw/B20-flat-disc-r4096-w32768.json.gz": {
+      "bytes": 14309,
+      "sha256": "8413dcb56370f3cb08f451583e4ad12d1353f27bd7665e8bb24789854f9ef250"
+    },
+    "large-maps-3/results/raw/B20-high-disc-r4096-w32768.json.gz": {
+      "bytes": 154027,
+      "sha256": "a7391d61552ccc92a3eb3d187469e6049807d983213e1d605f10d910266afa69"
+    },
+    "large-maps-3/results/raw/B20-jitter-disc-r4096-w32768.json.gz": {
+      "bytes": 20950,
+      "sha256": "0a8813d5202c6949a276dd117666705b0386b8af7c8f8c70023b878f84c2061b"
+    },
+    "large-maps-3/results/raw/B20-lap-disc-r4096-w32768.json.gz": {
+      "bytes": 171419,
+      "sha256": "29f7a8266bb434d6e31bcb6b7ab303459d00b51db9f007f76fbe2528b04a0dd4"
+    },
+    "large-maps-3/results/raw/B20-long-disc-r4096-w32768.json.gz": {
+      "bytes": 932654,
+      "sha256": "f7101d9472d2ba28268031860e4e46bc40f257e614239c4506f50e3df6035234"
+    },
+    "large-maps-3/results/raw/B20-orient-disc-r4096-w32768.json.gz": {
+      "bytes": 33218,
+      "sha256": "cfdb8676ef54502bc44cdf8b9c390140528ffd671dba3c6b1ea34860792ea61e"
+    },
+    "large-maps-3/results/raw/B20-pressure-disc-r4096-w32768.json.gz": {
+      "bytes": 18082,
+      "sha256": "09448d548a28712d7fdcd98fd36393fca05529560b28841b8a5b8c3ccd981840"
+    },
+    "large-maps-3/results/raw/B20-pressure-fast-r4096-w32768.json.gz": {
+      "bytes": 15985,
+      "sha256": "557d7bf1c90b6e5ae6f9704c028fac7775535ddf349c4e5c2b0a67cbbaf8727b"
+    },
+    "large-maps-3/results/raw/B20-pressure-ideal-r4096-w32768.json.gz": {
+      "bytes": 15180,
+      "sha256": "8294ec82cdef4fe2a8605af2e053e0704c84a99b4868dcdf8aa2c1d28346a7a5"
+    },
+    "large-maps-3/results/raw/B20-pressure-slow-r4096-w32768.json.gz": {
+      "bytes": 21393,
+      "sha256": "f4bcc4759fdae3817219cd6fb8931f2d050d495d9ad2bc887d4b6dfb833e99c5"
+    },
+    "large-maps-3/results/raw/B20-ridge-disc-r4096-w32768.json.gz": {
+      "bytes": 115837,
+      "sha256": "9be8bcb6890e85bbe33ea849c4aaaac13f40aefef978780f827a452ad10edc91"
+    },
+    "large-maps-3/results/raw/B20-ridge-fast-r4096-w32768.json.gz": {
+      "bytes": 113889,
+      "sha256": "22321e94e88860af3bb01edad349317116d2046e9eec1c470ec1b39788aa2867"
+    },
+    "large-maps-3/results/raw/B20-ridge-ideal-r4096-w32768.json.gz": {
+      "bytes": 113120,
+      "sha256": "fe081738a29596dd701d3fe42ea76257647944a3a7a4b3fb288f74d52fa3bf95"
+    },
+    "large-maps-3/results/raw/B20-ridge-slow-r4096-w32768.json.gz": {
+      "bytes": 119279,
+      "sha256": "9cf14e9280ca954b0e94f7581e2f78ff5d645c8d9b373cd0fa1b3e279af7648e"
+    },
+    "large-maps-3/results/raw/B20-scale-disc-r512-w1024.json.gz": {
+      "bytes": 14578,
+      "sha256": "9261379c76edede1b0aa8420d5cfa64920cb565f0f8bb7353cb5483d022758cc"
+    },
+    "large-maps-3/results/raw/B20-scale-disc-r512-w32768.json.gz": {
+      "bytes": 15518,
+      "sha256": "870c07a2ef59e48d66b58e306d49f0aed434b5957a0719b880e711f49ffec528"
+    },
+    "large-maps-3/results/raw/B20-scale-disc-r512-w4096.json.gz": {
+      "bytes": 15504,
+      "sha256": "efb1848c6fce9be79e7597f0319be505051e6990a0aff14951e342024597e4dc"
+    },
+    "large-maps-3/results/raw/B20-scale-disc-r512-w8192.json.gz": {
+      "bytes": 15520,
+      "sha256": "b1e700ddb4b52c1e7eee92522afdfd3fded2b39ba552829e21e4e975a01d18e8"
+    },
+    "large-maps-3/results/raw/B20-start-disc-r4096-w32768.json.gz": {
+      "bytes": 12373,
+      "sha256": "a5d540cd7c347acf9fdd2c71118de8f6707b5e658ae568b571b23a695e63ec36"
+    },
+    "large-maps-3/results/raw/B20-stress-slow-r4096-w32768.json.gz": {
+      "bytes": 43961,
+      "sha256": "cbc5700a3baf31d64a980562612244ffebe5b75992f5a837077aafb22216432a"
+    },
+    "large-maps-3/results/raw/B20-turn-disc-r1024-w32768.json.gz": {
+      "bytes": 52755,
+      "sha256": "e343872241b7467d40f7a0a9e05418e53c9fe254f0cdb03d94844d0f59964df4"
+    },
+    "large-maps-3/results/raw/B20-turn-disc-r2048-w32768.json.gz": {
+      "bytes": 52905,
+      "sha256": "69b4d704dca0779609c060e93a63e10a4bee4a52a689dfa0596372a3e90c13ff"
+    },
+    "large-maps-3/results/raw/B20-turn-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 44572,
+      "sha256": "ded9e6de1a8c66ff0a12684e339089f86100aa6c9ae6e6471c2b043852681c23"
+    },
+    "large-maps-3/results/raw/B20-turn-disc-r4096-w32768-delay.json.gz": {
+      "bytes": 53698,
+      "sha256": "ce0ac8411dd4f018d8caa3b18c857fff3acee3f94d319b5584bb4dab6d3dd180"
+    },
+    "large-maps-3/results/raw/B20-turn-disc-r4096-w32768.json.gz": {
+      "bytes": 53648,
+      "sha256": "a99a844f38accda408aac8f98bd965fdf9397788659402487614a978def7ae7f"
+    },
+    "large-maps-3/results/raw/B20-turn-disc-r512-w32768.json.gz": {
+      "bytes": 53269,
+      "sha256": "bd196c5fdb6ee767ad4e7bc69228428938de3cac7e077df5579fd81c12d79ca1"
+    },
+    "large-maps-3/results/raw/B20-turn-fast-r4096-w32768.json.gz": {
+      "bytes": 52223,
+      "sha256": "4777509135b1273b00d258154b2ae30067064b975dbfadf31cb68f994667f493"
+    },
+    "large-maps-3/results/raw/B20-turn-ideal-r4096-w32768.json.gz": {
+      "bytes": 51763,
+      "sha256": "bb319e85458e67059688440c5843a67f7f198dc6b4fd9395aeedd4f2232e8845"
+    },
+    "large-maps-3/results/raw/B20-turn-slow-r4096-w32768.json.gz": {
+      "bytes": 56443,
+      "sha256": "0768dcdac6f5b39dffe85ffa4ad5cbdf1eb06e6389a13ad315f149588b62e554"
+    },
+    "large-maps-3/results/raw/B20-valley-disc-r4096-w32768.json.gz": {
+      "bytes": 94971,
+      "sha256": "257a98eb5ceba8f91a152095f5c714f29875ab90400e73ad35f5498e3efd9d00"
+    },
+    "large-maps-3/results/raw/B20-walk-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 51871,
+      "sha256": "e3e82e0faf499366d0b764ed5993bffcc7bbf6afa33fabc30cb167cd1215d09f"
+    },
+    "large-maps-3/results/raw/B20-walk-disc-r4096-w32768.json.gz": {
+      "bytes": 55553,
+      "sha256": "64a0a2fbf5abcbd1a3eeef244dda214b771569433c2d89b95ea996e759e737f9"
+    },
+    "large-maps-3/results/raw/B21-arc-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 101318,
+      "sha256": "1188f43f728548f7887996a8a3804686794ef5825e68924436e8b6d8dfad2311"
+    },
+    "large-maps-3/results/raw/B21-arc-disc-r4096-w32768-delay.json.gz": {
+      "bytes": 108124,
+      "sha256": "7ba2721f59878a09e0b596aa115ca3ccd777905573f9f6c7747587c79efd6c0b"
+    },
+    "large-maps-3/results/raw/B21-arc-disc-r4096-w32768.json.gz": {
+      "bytes": 108055,
+      "sha256": "d90a7211de5f539589b206ff60c208ac531e105c9c6ff7e9a5a272f15f3bcc84"
+    },
+    "large-maps-3/results/raw/B21-crossing-disc-r4096-w32768.json.gz": {
+      "bytes": 144496,
+      "sha256": "1f46104ba2c35bb54d62280138b93d8f8c68392d3ab987592c785ce17c469169"
+    },
+    "large-maps-3/results/raw/B21-descent-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 377261,
+      "sha256": "8e0685b293e3a9c1345fad5af6226225d70022e208e4f86558d77d7db6d1b142"
+    },
+    "large-maps-3/results/raw/B21-descent-disc-r4096-w32768.json.gz": {
+      "bytes": 456898,
+      "sha256": "998675a40636b0f88aeca37583cd3bc4043f93926d20f255532d77d0d472dd7e"
+    },
+    "large-maps-3/results/raw/B21-edge-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 32921,
+      "sha256": "93d2158fd8435dbfec6ff6a295154bfc092419a1a02e417f1cfdc0351878ec5f"
+    },
+    "large-maps-3/results/raw/B21-edge-disc-r4096-w32768.json.gz": {
+      "bytes": 33865,
+      "sha256": "c4bbf427d0a502a9755c141e7a8def948b51ffc142533970ba7f55c80ca060f9"
+    },
+    "large-maps-3/results/raw/B21-exchange-disc-r4096-w32768.json.gz": {
+      "bytes": 1297940,
+      "sha256": "9724fc35d06047e7a150f698681ef410028162c31f4544d673826b3ab094e7e5"
+    },
+    "large-maps-3/results/raw/B21-exposure-disc-r4096-w32768.json.gz": {
+      "bytes": 13422,
+      "sha256": "3b310f6d4ea98d62d8f5e4823b9a6d1f65de202e45bbef0d5bf049d7b89e1750"
+    },
+    "large-maps-3/results/raw/B21-flat-disc-r4096-w32768.json.gz": {
+      "bytes": 14301,
+      "sha256": "b62cec5897437bdc29402c13c3fe1b82838e4047c996df5d6e33308c32054148"
+    },
+    "large-maps-3/results/raw/B21-high-disc-r4096-w32768.json.gz": {
+      "bytes": 153629,
+      "sha256": "3f9d5984fdcf89fff911e110a4d067d7cf602db38fba95d652da9bdcd91a885c"
+    },
+    "large-maps-3/results/raw/B21-jitter-disc-r4096-w32768.json.gz": {
+      "bytes": 20811,
+      "sha256": "a33e1d0a84b8e59a62b80a7374bdaa121fe580b6e7a6607d7cb6d202a0927187"
+    },
+    "large-maps-3/results/raw/B21-lap-disc-r4096-w32768.json.gz": {
+      "bytes": 171409,
+      "sha256": "0c5b940aad9be01c5f1a9b0ce3082405e05f534f68687d098e1436bc6f3f7eb6"
+    },
+    "large-maps-3/results/raw/B21-long-disc-r4096-w32768.json.gz": {
+      "bytes": 931758,
+      "sha256": "4340ffb954babf31157f58532ed86340bda07a779fc090bb092be4107869de79"
+    },
+    "large-maps-3/results/raw/B21-orient-disc-r4096-w32768.json.gz": {
+      "bytes": 32834,
+      "sha256": "f1ba56d3ded7607ceb4db2648bb39eca67ad312d2ff6ab3030c62d1f11cd51b7"
+    },
+    "large-maps-3/results/raw/B21-pressure-disc-r4096-w32768.json.gz": {
+      "bytes": 17970,
+      "sha256": "d7bedcb83ab21adf27dbc159774f9b5632bd27374c048aef6af48e173f188ecf"
+    },
+    "large-maps-3/results/raw/B21-pressure-fast-r4096-w32768.json.gz": {
+      "bytes": 15866,
+      "sha256": "8eb881e824a095fbea2291bd07619c07c144ec2a3ce431f8600cd056fb31a82d"
+    },
+    "large-maps-3/results/raw/B21-pressure-ideal-r4096-w32768.json.gz": {
+      "bytes": 15288,
+      "sha256": "f7a8b25bc091d5f6679650351670ed4ef907be1f71801aac0eb2b690ffd323f7"
+    },
+    "large-maps-3/results/raw/B21-pressure-slow-r4096-w32768.json.gz": {
+      "bytes": 20896,
+      "sha256": "f78f53bf157b2b4a8f0789285e4ac86c2c81853a20accd11e5c8a0d6cde67491"
+    },
+    "large-maps-3/results/raw/B21-ridge-disc-r4096-w32768.json.gz": {
+      "bytes": 116843,
+      "sha256": "4f048ae61cd53c9b48ea64688091e4efa7a4fb55d5a8095284e49b9917eb785b"
+    },
+    "large-maps-3/results/raw/B21-ridge-fast-r4096-w32768.json.gz": {
+      "bytes": 114522,
+      "sha256": "884922c03f41913f6ba1be5c764545f3d9590a019c8e433d1521fcb429ab2904"
+    },
+    "large-maps-3/results/raw/B21-ridge-ideal-r4096-w32768.json.gz": {
+      "bytes": 113995,
+      "sha256": "7aec5cf2c95cebbe814f9c6027d77d2f7caf3f23e5a51b81518d316352983627"
+    },
+    "large-maps-3/results/raw/B21-ridge-slow-r4096-w32768.json.gz": {
+      "bytes": 119826,
+      "sha256": "94193c5de082eb71cdaec57059f84ba5c021e00ab3ad4db77e1b98d5239205d7"
+    },
+    "large-maps-3/results/raw/B21-scale-disc-r512-w1024.json.gz": {
+      "bytes": 14381,
+      "sha256": "1ef541b6b87c0e47e6ab2005da495cd10a4e8f4b3f9b0e83939022de14911ad6"
+    },
+    "large-maps-3/results/raw/B21-scale-disc-r512-w32768.json.gz": {
+      "bytes": 15329,
+      "sha256": "c43ae20da5b1c8d51f267fca1b871c726f9dc2837cffd77f475c9d046f51df2e"
+    },
+    "large-maps-3/results/raw/B21-scale-disc-r512-w4096.json.gz": {
+      "bytes": 15328,
+      "sha256": "bb05d7c861be2e6e3d86a23b0778f3bd7ada149fe1b5a764d415d97c55179dbd"
+    },
+    "large-maps-3/results/raw/B21-scale-disc-r512-w8192.json.gz": {
+      "bytes": 15330,
+      "sha256": "011b23011db06e3f919a4e6ad71f1ba187f06e7a80f1adb6768be2f31d6f7520"
+    },
+    "large-maps-3/results/raw/B21-start-disc-r4096-w32768.json.gz": {
+      "bytes": 12622,
+      "sha256": "87adc603583f4d209481a4d9d3236f3c5d049182fbdd2fd0b5ab9f4dae05efba"
+    },
+    "large-maps-3/results/raw/B21-stress-slow-r4096-w32768.json.gz": {
+      "bytes": 43774,
+      "sha256": "34a629947f9d52677d43ec72b2490c50bf081e6d0c0d77d8d74258e16fc87e4f"
+    },
+    "large-maps-3/results/raw/B21-turn-disc-r1024-w32768.json.gz": {
+      "bytes": 52768,
+      "sha256": "70a6a3d8b5382357d5ea3f437b3adecfb4f0f3f4597baa2e6d6fcbd5dc79e586"
+    },
+    "large-maps-3/results/raw/B21-turn-disc-r2048-w32768.json.gz": {
+      "bytes": 52910,
+      "sha256": "18e46f4bcc09a652213994dc05848ec2542084d3e070c7791386e2040715af0e"
+    },
+    "large-maps-3/results/raw/B21-turn-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 44331,
+      "sha256": "31fc471c2aa7547df520be1a849a4fe913b867284c5563f9f302b8fe75052102"
+    },
+    "large-maps-3/results/raw/B21-turn-disc-r4096-w32768-delay.json.gz": {
+      "bytes": 53575,
+      "sha256": "4a9443f364e263c83227a79f3d6e33328fd13f52aa614eb862b54bea7964fd79"
+    },
+    "large-maps-3/results/raw/B21-turn-disc-r4096-w32768.json.gz": {
+      "bytes": 53526,
+      "sha256": "0905c41d0d10780548ed9b0b02597947199cd1618b28555e91e9055951d8be9e"
+    },
+    "large-maps-3/results/raw/B21-turn-disc-r512-w32768.json.gz": {
+      "bytes": 53389,
+      "sha256": "36a221d96141f089128ccf5db6e44734a1f3176f509bbed0c196440d6cea647a"
+    },
+    "large-maps-3/results/raw/B21-turn-fast-r4096-w32768.json.gz": {
+      "bytes": 51837,
+      "sha256": "4184afd8c4b97a656055282769ce66d920cf91dffeabf51ee8f7e0ce94609889"
+    },
+    "large-maps-3/results/raw/B21-turn-ideal-r4096-w32768.json.gz": {
+      "bytes": 51453,
+      "sha256": "1dc8a26469d61de7e5b28dc0ba8495fa639725240e34a08861097a34dfda7c2d"
+    },
+    "large-maps-3/results/raw/B21-turn-slow-r4096-w32768.json.gz": {
+      "bytes": 55612,
+      "sha256": "84dbb6093b52352515e4977d8724199daa3a18d09f458974fac67bad5669a9b9"
+    },
+    "large-maps-3/results/raw/B21-valley-disc-r4096-w32768.json.gz": {
+      "bytes": 94508,
+      "sha256": "86c9bf57148b047990e5eb4d74e80cf382035bbe2dc99ba870ce53c45b0ffa33"
+    },
+    "large-maps-3/results/raw/B21-walk-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 51731,
+      "sha256": "283b5725f1d962b661d8382ae565dfca52e29d0272e3fa7999148caf42e76c44"
+    },
+    "large-maps-3/results/raw/B21-walk-disc-r4096-w32768.json.gz": {
+      "bytes": 55410,
+      "sha256": "cf1deb05072d24f222bf8c236861e9185bd8ded8e963a00013cf7e56a02abf9f"
+    },
+    "large-maps-3/results/raw/F1-arc-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 92441,
+      "sha256": "32adfddd96e245169e60084641687926e206cf39b2f23ed5cffd6a70622d100c"
+    },
+    "large-maps-3/results/raw/F1-arc-disc-r4096-w32768-delay.json.gz": {
+      "bytes": 100165,
+      "sha256": "e57b80b6cd2af651d6f1b0a222b91cf804c0c08482fbd84c81a9f2e02edc935b"
+    },
+    "large-maps-3/results/raw/F1-arc-disc-r4096-w32768.json.gz": {
+      "bytes": 100110,
+      "sha256": "d9421e6e2bf7bb022ef28c3d7dc2920cf78bac0e547577cda3bf2ae0f33ec5dd"
+    },
+    "large-maps-3/results/raw/F1-crossing-disc-r4096-w32768.json.gz": {
+      "bytes": 145370,
+      "sha256": "c49b2fbe24086bed2a6af4fa454e671bbcd293527df6173ca4c1ca5760f4c850"
+    },
+    "large-maps-3/results/raw/F1-descent-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 386064,
+      "sha256": "bdc8c282ea4b36c6172391c3e6d644d4464f0f88d5251210299831bd57e69248"
+    },
+    "large-maps-3/results/raw/F1-descent-disc-r4096-w32768.json.gz": {
+      "bytes": 476192,
+      "sha256": "7d8c519297c66266c5a90d53f4574c87e5917e70bc45345a9b122d825f07860b"
+    },
+    "large-maps-3/results/raw/F1-edge-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 31597,
+      "sha256": "e96fbd4c18ec2b469e77cc2393a72aa65f8868fa090034cc74dcf0425405f755"
+    },
+    "large-maps-3/results/raw/F1-edge-disc-r4096-w32768.json.gz": {
+      "bytes": 32620,
+      "sha256": "9c51b7efc0a83b50bf988f54e1891b07d0f079fddc387a594f67d9bcbde1eb6d"
+    },
+    "large-maps-3/results/raw/F1-exchange-disc-r4096-w32768.json.gz": {
+      "bytes": 1267848,
+      "sha256": "51b8ecd44e684e5a993cbccb8ec050fc56152dcc278917531838756c6a59af06"
+    },
+    "large-maps-3/results/raw/F1-exposure-disc-r4096-w32768.json.gz": {
+      "bytes": 13921,
+      "sha256": "b14286fed03c0411dc52a1ade035c3a142804d41415dd0e8d82a0d19f7b9d417"
+    },
+    "large-maps-3/results/raw/F1-flat-disc-r4096-w32768.json.gz": {
+      "bytes": 14008,
+      "sha256": "3924cb8381997611019f25aa4e5b211d79ab37e80484483859d7283d7fee2f4a"
+    },
+    "large-maps-3/results/raw/F1-high-disc-r4096-w32768.json.gz": {
+      "bytes": 156572,
+      "sha256": "d33f72ff48eca5ddae72e95c9e311252ab42aa227a63c7117508eef1ccdf59d5"
+    },
+    "large-maps-3/results/raw/F1-jitter-disc-r4096-w32768.json.gz": {
+      "bytes": 19869,
+      "sha256": "0898d56d27eb70ef923d3b8ae0e1cc9c965cc211d9eff7ee333051516eabb0fe"
+    },
+    "large-maps-3/results/raw/F1-lap-disc-r4096-w32768.json.gz": {
+      "bytes": 148370,
+      "sha256": "06194c21f34bf2c8beb0bff3ddadd897f656ae93035aa3dcf9ee6981a39423e3"
+    },
+    "large-maps-3/results/raw/F1-long-disc-r4096-w32768.json.gz": {
+      "bytes": 926889,
+      "sha256": "5622f404be639acd4d282b8136e1d0ec286b5dffa608ef086688ae76a0bc778c"
+    },
+    "large-maps-3/results/raw/F1-orient-disc-r4096-w32768.json.gz": {
+      "bytes": 35256,
+      "sha256": "b04df4e6c4b3c67de4d7abdb900630dd8ad010b4acdabab8a4a82efe405cf9e4"
+    },
+    "large-maps-3/results/raw/F1-pressure-disc-r4096-w32768.json.gz": {
+      "bytes": 19399,
+      "sha256": "210d033ab06b0c86498046e77676b315fd947f41bffc658671d7a3a640eb748b"
+    },
+    "large-maps-3/results/raw/F1-pressure-fast-r4096-w32768.json.gz": {
+      "bytes": 17346,
+      "sha256": "e0cd9c9d945946dedebd8534edabbe2a89b21898034f6d7debcbb26b3ff94fcf"
+    },
+    "large-maps-3/results/raw/F1-pressure-ideal-r4096-w32768.json.gz": {
+      "bytes": 16577,
+      "sha256": "509426c17e4fd44225b72e98e18857bbc4044726f42bd67fbd189c28443b6763"
+    },
+    "large-maps-3/results/raw/F1-pressure-slow-r4096-w32768.json.gz": {
+      "bytes": 23553,
+      "sha256": "5361728ba77cca520331d58dc27147735494f85a2f879c158e21ba6cc2af2c81"
+    },
+    "large-maps-3/results/raw/F1-ridge-disc-r4096-w32768.json.gz": {
+      "bytes": 121608,
+      "sha256": "85a408e6ecf50b74bf52971ac4f54f9b056c80d1821f5b564a3d39c723af6650"
+    },
+    "large-maps-3/results/raw/F1-ridge-fast-r4096-w32768.json.gz": {
+      "bytes": 119246,
+      "sha256": "6898453d661ae1ba6fb6e6c883ca2ec47b8c690453c7c271e68d158b07242f5a"
+    },
+    "large-maps-3/results/raw/F1-ridge-ideal-r4096-w32768.json.gz": {
+      "bytes": 118722,
+      "sha256": "3593c5aa9453c00e4b494f0543a85f9f82a35df4e8b0fcfc7c0c336e5fd23526"
+    },
+    "large-maps-3/results/raw/F1-ridge-slow-r4096-w32768.json.gz": {
+      "bytes": 122486,
+      "sha256": "af8e9984e5d00a77c6406740255df49e0ef04abf7351db1bc3cd62c54dffe2de"
+    },
+    "large-maps-3/results/raw/F1-scale-disc-r512-w1024.json.gz": {
+      "bytes": 15726,
+      "sha256": "c49b3714a9c0f6572a48d23fb1baae0800ad4b12e1fdc33bbd3fd49b3130e3f7"
+    },
+    "large-maps-3/results/raw/F1-scale-disc-r512-w32768.json.gz": {
+      "bytes": 15535,
+      "sha256": "65277e4354a1793e6616c03dd3a9f7cee7bb11ea80444ce10ad3cc3394ea262b"
+    },
+    "large-maps-3/results/raw/F1-scale-disc-r512-w4096.json.gz": {
+      "bytes": 15520,
+      "sha256": "eb343508790029096bb6a9e2a002f2a250b0e07b18e5157e60e62d3e4c4f9619"
+    },
+    "large-maps-3/results/raw/F1-scale-disc-r512-w8192.json.gz": {
+      "bytes": 15527,
+      "sha256": "2d9e2a4bd608ebe779867f16b2057baa6e51476e044539ddd0c864f7bb541a38"
+    },
+    "large-maps-3/results/raw/F1-start-disc-r4096-w32768.json.gz": {
+      "bytes": 13207,
+      "sha256": "6a4577031d6f1831cd7f1126810e5f49b55e4923454e658db7af57dbdbad5ea0"
+    },
+    "large-maps-3/results/raw/F1-stress-slow-r4096-w32768.json.gz": {
+      "bytes": 48028,
+      "sha256": "317f5cbb2a39d579091652d856499887c8504e2cf515704a271ffb812d1b96ba"
+    },
+    "large-maps-3/results/raw/F1-turn-disc-r1024-w32768.json.gz": {
+      "bytes": 55079,
+      "sha256": "cb10d570fdb80b5ad6879579b06e6fe71898f532a7df19549aaf0bd4b78886a2"
+    },
+    "large-maps-3/results/raw/F1-turn-disc-r2048-w32768.json.gz": {
+      "bytes": 53764,
+      "sha256": "234ddcbc78805a9503f2588fad92d6ddba177f2f812e68e8419d23a1a22b6283"
+    },
+    "large-maps-3/results/raw/F1-turn-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 44369,
+      "sha256": "b9def981acd3f9ac02e7003bf0dda15035dfd3801280554995c146079cae7e32"
+    },
+    "large-maps-3/results/raw/F1-turn-disc-r4096-w32768-delay.json.gz": {
+      "bytes": 52766,
+      "sha256": "cd4fc6b074148251160da5466182a45aa27bac160f2562ad007cd0ed676dcf53"
+    },
+    "large-maps-3/results/raw/F1-turn-disc-r4096-w32768.json.gz": {
+      "bytes": 52719,
+      "sha256": "ba54fbb0b9fca056363693b88ee1d1657f9f5b8084f850470e8dd90b8e10d3dc"
+    },
+    "large-maps-3/results/raw/F1-turn-disc-r512-w32768.json.gz": {
+      "bytes": 54593,
+      "sha256": "ff5105192da7ca40bde56d2cc42f3866a25985a5e84f209db346516f2b3171d7"
+    },
+    "large-maps-3/results/raw/F1-turn-fast-r4096-w32768.json.gz": {
+      "bytes": 51089,
+      "sha256": "53a170e836a2e64cc7ed760b70ea8c9f5897f6e4ade60d29cc429550636ede3b"
+    },
+    "large-maps-3/results/raw/F1-turn-ideal-r4096-w32768.json.gz": {
+      "bytes": 50615,
+      "sha256": "a31eea64d82e60b0c94c43bb0922f3d49a5aef955b9907faf29c89873576f833"
+    },
+    "large-maps-3/results/raw/F1-turn-slow-r4096-w32768.json.gz": {
+      "bytes": 55476,
+      "sha256": "48b95ae72fa2bac6ec302632d623b29efc0a0283f514054879d4774537d0c817"
+    },
+    "large-maps-3/results/raw/F1-valley-disc-r4096-w32768.json.gz": {
+      "bytes": 90990,
+      "sha256": "aa734399706f5047493c0d52e67599714028046ba7a930219236406fc7cdd05d"
+    },
+    "large-maps-3/results/raw/F1-walk-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 51486,
+      "sha256": "827a4b1ef1a39c19fb05fb31c5a89269cde3361fea616330185ae4861a42b8d9"
+    },
+    "large-maps-3/results/raw/F1-walk-disc-r4096-w32768.json.gz": {
+      "bytes": 54533,
+      "sha256": "397102f6bf2deacf0443ee9236ab46fe257fe4cec6721eee35761bd454e59d3c"
+    },
+    "large-maps-3/results/raw/F20-arc-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 91670,
+      "sha256": "d607711bcc6a66d01c0128b113680ccddae8bac27357e2070f4d9d4622b21ab5"
+    },
+    "large-maps-3/results/raw/F20-arc-disc-r4096-w32768-delay.json.gz": {
+      "bytes": 98336,
+      "sha256": "21a54f050dd3dc84bd6c776183ea06d492aa81f75ac9cce29ec7e420c96238d7"
+    },
+    "large-maps-3/results/raw/F20-arc-disc-r4096-w32768.json.gz": {
+      "bytes": 98272,
+      "sha256": "f0b06d0e4a6c4498660dccdc15304a878184a6445c02ee1b674b06854e501d91"
+    },
+    "large-maps-3/results/raw/F20-crossing-disc-r4096-w32768.json.gz": {
+      "bytes": 144296,
+      "sha256": "d8d81f8517e7ea6b2db6b958dd797449ce8984b5f46b8cb3ebc5026bc484b7dc"
+    },
+    "large-maps-3/results/raw/F20-descent-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 386442,
+      "sha256": "1b886d294c3ad7ab1e67dc16f5c40264f6f024079489caf9c056d2dadd0acb08"
+    },
+    "large-maps-3/results/raw/F20-descent-disc-r4096-w32768.json.gz": {
+      "bytes": 473974,
+      "sha256": "7c56bb3aaed707d36de39a368a11def80ecfd28c2e63509f4cd14ced3459be7c"
+    },
+    "large-maps-3/results/raw/F20-edge-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 32018,
+      "sha256": "a991eeb08f8ace7fa00a08b02c95519e5c80443b0020a5d1d4d526aa38019558"
+    },
+    "large-maps-3/results/raw/F20-edge-disc-r4096-w32768.json.gz": {
+      "bytes": 32755,
+      "sha256": "aeaae3dee15cab32f2dabe8b099aa4580acca83c0adeca79d5fe3df8013e2226"
+    },
+    "large-maps-3/results/raw/F20-exchange-disc-r4096-w32768.json.gz": {
+      "bytes": 1262040,
+      "sha256": "db079b73cc83bf18b3767313ca9d6ee445692209404bb086c86c5f9bd96bdfb9"
+    },
+    "large-maps-3/results/raw/F20-exposure-disc-r4096-w32768.json.gz": {
+      "bytes": 12698,
+      "sha256": "72ed02514e91281d84707ec37046202f743563f4d5bdc27b476ea0584026cbbe"
+    },
+    "large-maps-3/results/raw/F20-flat-disc-r4096-w32768.json.gz": {
+      "bytes": 13177,
+      "sha256": "c545404917500ee12d18aee1a45a9209889fc6f9cb21f3663461f95043461532"
+    },
+    "large-maps-3/results/raw/F20-high-disc-r4096-w32768.json.gz": {
+      "bytes": 155088,
+      "sha256": "110986bb4b04354a88c94c43e34394781aa234efa4555a5dd7090cc0dd8a95c4"
+    },
+    "large-maps-3/results/raw/F20-jitter-disc-r4096-w32768.json.gz": {
+      "bytes": 19241,
+      "sha256": "b0c25049afdebef64357834fe76685c1272671b521a4e95b701da20f0e68f8aa"
+    },
+    "large-maps-3/results/raw/F20-lap-disc-r4096-w32768.json.gz": {
+      "bytes": 178280,
+      "sha256": "4de4bad7b228d82c636162c86eaa5923bf0f20409b160c74355d4f317f79d6fb"
+    },
+    "large-maps-3/results/raw/F20-long-disc-r4096-w32768.json.gz": {
+      "bytes": 920388,
+      "sha256": "b1f3ef791fa67b280afddedd9e54712a7dc280e4e572523cce83b43409943b98"
+    },
+    "large-maps-3/results/raw/F20-orient-disc-r4096-w32768.json.gz": {
+      "bytes": 32931,
+      "sha256": "84a92b6875dfc6978866329029d13cced920970d89723660981e008d43da9647"
+    },
+    "large-maps-3/results/raw/F20-pressure-disc-r4096-w32768.json.gz": {
+      "bytes": 18102,
+      "sha256": "3acf3bf1056d8046fb7e141655a55908361f26b0338e733996331d012ce231b5"
+    },
+    "large-maps-3/results/raw/F20-pressure-fast-r4096-w32768.json.gz": {
+      "bytes": 15965,
+      "sha256": "1dff1e165c7d4a1e79f804921707c9c6ea8ca7a11c38bb6b95ef7009af7d5ecb"
+    },
+    "large-maps-3/results/raw/F20-pressure-ideal-r4096-w32768.json.gz": {
+      "bytes": 15192,
+      "sha256": "97057d9ca22f151698af57ae8c004aa12956662c404ad74b04ac639e5e63f978"
+    },
+    "large-maps-3/results/raw/F20-pressure-slow-r4096-w32768.json.gz": {
+      "bytes": 21417,
+      "sha256": "27542b65c31adfae22ddcf723a2f60108a2610520df7f1a0f08baf0a8be3d6eb"
+    },
+    "large-maps-3/results/raw/F20-ridge-disc-r4096-w32768.json.gz": {
+      "bytes": 116767,
+      "sha256": "94df2c5c7b5d12d66ed80dd046c1c9537412f38a2db78085586f7124c136f9f2"
+    },
+    "large-maps-3/results/raw/F20-ridge-fast-r4096-w32768.json.gz": {
+      "bytes": 114362,
+      "sha256": "5ec2bcf5732c456e5461c0d01893819f72280543a3b25af8210c43c98b9d19fc"
+    },
+    "large-maps-3/results/raw/F20-ridge-ideal-r4096-w32768.json.gz": {
+      "bytes": 113932,
+      "sha256": "3a20c40689b655df87815fb02add2449911b053a651420a045a78eb98f3d4ec0"
+    },
+    "large-maps-3/results/raw/F20-ridge-slow-r4096-w32768.json.gz": {
+      "bytes": 117518,
+      "sha256": "18a8574e22cc0044e4401787d13943aa99edac71c67ed9dd8ab73f4ec1ee8818"
+    },
+    "large-maps-3/results/raw/F20-scale-disc-r512-w1024.json.gz": {
+      "bytes": 14595,
+      "sha256": "7b0bc7b454f95c291c87a57a2243ba26b184cbb82ad6786c60ebc6267d5651ab"
+    },
+    "large-maps-3/results/raw/F20-scale-disc-r512-w32768.json.gz": {
+      "bytes": 14491,
+      "sha256": "cc425bbd59a3cef17b55769000f547565fbe1da4fa5804495865f082e4674a19"
+    },
+    "large-maps-3/results/raw/F20-scale-disc-r512-w4096.json.gz": {
+      "bytes": 14478,
+      "sha256": "b42550a023208b18461de8a9f49845c23a8e28e0b03bfcdf3c0b5c33c35f4a0b"
+    },
+    "large-maps-3/results/raw/F20-scale-disc-r512-w8192.json.gz": {
+      "bytes": 14486,
+      "sha256": "2497e4f6868c3e77a01a3dfc60b5d19b11654db51fd09da4659377b488244b62"
+    },
+    "large-maps-3/results/raw/F20-start-disc-r4096-w32768.json.gz": {
+      "bytes": 12433,
+      "sha256": "9ce31f132ae5c80e2a549125a1cc01cce2283cdb2093bf90aedbc4e7bae085a3"
+    },
+    "large-maps-3/results/raw/F20-stress-slow-r4096-w32768.json.gz": {
+      "bytes": 42645,
+      "sha256": "c3d7787804916fb9e0dc03666b1958d7aa491c9c25b079027881ca4513e27aa3"
+    },
+    "large-maps-3/results/raw/F20-turn-disc-r1024-w32768.json.gz": {
+      "bytes": 53552,
+      "sha256": "1d1fd191a490c0e7fa0a449791611bf167d21368bc3de6de6383814ff5bbb789"
+    },
+    "large-maps-3/results/raw/F20-turn-disc-r2048-w32768.json.gz": {
+      "bytes": 52025,
+      "sha256": "65ca484b94e94ce9c180986ac6d0d41d4f6be614809425481c727365fbbf5edb"
+    },
+    "large-maps-3/results/raw/F20-turn-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 43841,
+      "sha256": "18a4782a68d5c2d2df54a1318945bd54893cfe545b8eeb5f26baccc1c367d7d0"
+    },
+    "large-maps-3/results/raw/F20-turn-disc-r4096-w32768-delay.json.gz": {
+      "bytes": 51065,
+      "sha256": "e7540b04a86ef5dee507e62a9ba6bbbc734a6b1dbcd99e099d045043f6575f0f"
+    },
+    "large-maps-3/results/raw/F20-turn-disc-r4096-w32768.json.gz": {
+      "bytes": 51024,
+      "sha256": "9de21fd39ec5d28e0d9409f5938a54d41c9d4b016ab986c136e347bd05ae9dcd"
+    },
+    "large-maps-3/results/raw/F20-turn-disc-r512-w32768.json.gz": {
+      "bytes": 53219,
+      "sha256": "3f4104fef295f5601e508673f54a519d1747162cb3cdbf1567d0a35d2fef11bc"
+    },
+    "large-maps-3/results/raw/F20-turn-fast-r4096-w32768.json.gz": {
+      "bytes": 49669,
+      "sha256": "13e6d68b869cc6869b0e06a5e3900bcdf13054f0fe2cb928ebf321b36b6ad304"
+    },
+    "large-maps-3/results/raw/F20-turn-ideal-r4096-w32768.json.gz": {
+      "bytes": 49125,
+      "sha256": "4f8af6ed5fdb7f25c17e5fc452d9081dfc122a06c87830e6894c42edee20189c"
+    },
+    "large-maps-3/results/raw/F20-turn-slow-r4096-w32768.json.gz": {
+      "bytes": 53631,
+      "sha256": "800482924dbf4672fb38df3775ef8f6fe1fe956df119dfb6f44f2779678171ce"
+    },
+    "large-maps-3/results/raw/F20-valley-disc-r4096-w32768.json.gz": {
+      "bytes": 89202,
+      "sha256": "492dcda048477fcea3ac61c09c7d7cfdfa2d5c9794efafda59d1365ffb41b962"
+    },
+    "large-maps-3/results/raw/F20-walk-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 51419,
+      "sha256": "3c3b03ed2a56caad1816c15203711e600ed21afffd56511b02606e292f69c81e"
+    },
+    "large-maps-3/results/raw/F20-walk-disc-r4096-w32768.json.gz": {
+      "bytes": 53797,
+      "sha256": "3a1b8d4f6c4d47c6148b11bfc90c40e9dd47e21666479cbac5514312d96fae3b"
+    },
+    "large-maps-3/results/raw/F21-arc-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 91176,
+      "sha256": "c9a53eb8a0a5bc87e06f267fa6011de778e83875fe83dc5ea29aa61110d51cf4"
+    },
+    "large-maps-3/results/raw/F21-arc-disc-r4096-w32768-delay.json.gz": {
+      "bytes": 97621,
+      "sha256": "29ae881ce3fd7f7e110ec62b65b06ef064239a4e92837443bf4b9f15f66cf8fd"
+    },
+    "large-maps-3/results/raw/F21-arc-disc-r4096-w32768.json.gz": {
+      "bytes": 97553,
+      "sha256": "a03175a02dc0538f7ba0abd49f0b15a068265baa489b57bfd767df506dffb0f7"
+    },
+    "large-maps-3/results/raw/F21-crossing-disc-r4096-w32768.json.gz": {
+      "bytes": 144311,
+      "sha256": "29cf89d56055390b0f0afbc604013a56253aabecfa0b3a7c50b2172fd6cc5ce3"
+    },
+    "large-maps-3/results/raw/F21-descent-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 386231,
+      "sha256": "467bed600584dc5588f9866cc2e9044cef95c8ff453f12a51fdb2d2abab8e211"
+    },
+    "large-maps-3/results/raw/F21-descent-disc-r4096-w32768.json.gz": {
+      "bytes": 473755,
+      "sha256": "172da3063876abe3807adb97304bd32ddc36c9b5f8448e27790dc04c89d05dcf"
+    },
+    "large-maps-3/results/raw/F21-edge-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 31862,
+      "sha256": "d87c5da7854d8dcdb0641ad5e61dc6fc448a53f11ef21cae6288a30eed0f9dc6"
+    },
+    "large-maps-3/results/raw/F21-edge-disc-r4096-w32768.json.gz": {
+      "bytes": 32650,
+      "sha256": "f934f1762257d90fae70a1c675c810d15fdb4438580a19265142f7ab526a9d3e"
+    },
+    "large-maps-3/results/raw/F21-exchange-disc-r4096-w32768.json.gz": {
+      "bytes": 1261493,
+      "sha256": "9c8831e49e866cc515faf17fd90c3ef6446ed1a166600ca8fd6809f7bb1fe40d"
+    },
+    "large-maps-3/results/raw/F21-exposure-disc-r4096-w32768.json.gz": {
+      "bytes": 12831,
+      "sha256": "f1d35ced42c42586f3a0f3574b4a83801c1fc8844b61938f0dd6cf9f112ad707"
+    },
+    "large-maps-3/results/raw/F21-flat-disc-r4096-w32768.json.gz": {
+      "bytes": 13384,
+      "sha256": "b444ea74b36359ad4b158cd85b595932d60280979156a18fd70ca74295118cbd"
+    },
+    "large-maps-3/results/raw/F21-high-disc-r4096-w32768.json.gz": {
+      "bytes": 155353,
+      "sha256": "8673d019d7c97e0f687bc24f5b6a2ef1d76855afb42842c64c7e888261b56a63"
+    },
+    "large-maps-3/results/raw/F21-jitter-disc-r4096-w32768.json.gz": {
+      "bytes": 19398,
+      "sha256": "bf136c7a6356cb2e549bd51416d14e18fd51c03d6adbb1bced01f4144c899e4f"
+    },
+    "large-maps-3/results/raw/F21-lap-disc-r4096-w32768.json.gz": {
+      "bytes": 178197,
+      "sha256": "6e9a0d119790445752b3218e61fc3cd0d894b1b4567121b8db7bb88a3f29d843"
+    },
+    "large-maps-3/results/raw/F21-long-disc-r4096-w32768.json.gz": {
+      "bytes": 918946,
+      "sha256": "d7ae0f9c7d95deef1d9b5ec45350a7b2d1211e093276551bebc67b3c8eba1a4a"
+    },
+    "large-maps-3/results/raw/F21-orient-disc-r4096-w32768.json.gz": {
+      "bytes": 33078,
+      "sha256": "78ca414a5b6a497d6a15204040261c79ca87dfac958a0177291487d39e68ce54"
+    },
+    "large-maps-3/results/raw/F21-pressure-disc-r4096-w32768.json.gz": {
+      "bytes": 17976,
+      "sha256": "71c8808d6c66385bc2cdbc72df5fe9170a303cecefaf36d7df53004a510df1fc"
+    },
+    "large-maps-3/results/raw/F21-pressure-fast-r4096-w32768.json.gz": {
+      "bytes": 15867,
+      "sha256": "6867de6e318caded12f55dcaa8a7916575e39d36c2cf5113546fccf879f2dec1"
+    },
+    "large-maps-3/results/raw/F21-pressure-ideal-r4096-w32768.json.gz": {
+      "bytes": 15267,
+      "sha256": "77bbf02a6daf49ba5b56e50406f2b03b8991457bc3e6d7abb5cbc79f9a6ad996"
+    },
+    "large-maps-3/results/raw/F21-pressure-slow-r4096-w32768.json.gz": {
+      "bytes": 20889,
+      "sha256": "8f4adea4ef6afeebbcd0354b96a9ff28b1ec428ce773b1e69aa4e0fd8074dc5a"
+    },
+    "large-maps-3/results/raw/F21-ridge-disc-r4096-w32768.json.gz": {
+      "bytes": 117600,
+      "sha256": "9199ce212d23cfd9b53577aed88c18bb6e2c9daca16604ba1927afe0d8315fa2"
+    },
+    "large-maps-3/results/raw/F21-ridge-fast-r4096-w32768.json.gz": {
+      "bytes": 115097,
+      "sha256": "912971bbb347486ba87bb571463cc0e331467b184f2945f06a629dcce93a4083"
+    },
+    "large-maps-3/results/raw/F21-ridge-ideal-r4096-w32768.json.gz": {
+      "bytes": 114600,
+      "sha256": "5512acd7fa05b757c5be7d47504c9dd028d199b346485fa7fbaa414d3d85811c"
+    },
+    "large-maps-3/results/raw/F21-ridge-slow-r4096-w32768.json.gz": {
+      "bytes": 118054,
+      "sha256": "32be441f38f69eefa2026bb0b94b8e476b45adae9c24f07835dfebeba7059b4b"
+    },
+    "large-maps-3/results/raw/F21-scale-disc-r512-w1024.json.gz": {
+      "bytes": 14898,
+      "sha256": "06d991a1af1abeb17e250287df46102b14758ad9774be3ed75bab89e9f132920"
+    },
+    "large-maps-3/results/raw/F21-scale-disc-r512-w32768.json.gz": {
+      "bytes": 14503,
+      "sha256": "edeada3d3f74319f805be4589ebcd1b1b097cc43cc108a2d84d3b5f7e542bec0"
+    },
+    "large-maps-3/results/raw/F21-scale-disc-r512-w4096.json.gz": {
+      "bytes": 14498,
+      "sha256": "b4a023577a552cc013a0c83ae4208c3a6f68d692fe406ac55e7d41a08b4d65fe"
+    },
+    "large-maps-3/results/raw/F21-scale-disc-r512-w8192.json.gz": {
+      "bytes": 14505,
+      "sha256": "ac24c06a3d7998a54a0da928de2a13d48ba3d4506d288bf1b1e70560503af9be"
+    },
+    "large-maps-3/results/raw/F21-start-disc-r4096-w32768.json.gz": {
+      "bytes": 12650,
+      "sha256": "c640c984caf675ee783334ebe281579128ef3ce56135fc7cbf969670cbc3152e"
+    },
+    "large-maps-3/results/raw/F21-stress-slow-r4096-w32768.json.gz": {
+      "bytes": 42462,
+      "sha256": "88c4b33bcb4c33f0122a6e4a6675b929dceae03c94f28130d57448de30176db3"
+    },
+    "large-maps-3/results/raw/F21-turn-disc-r1024-w32768.json.gz": {
+      "bytes": 53527,
+      "sha256": "8fdc05b03f7e2c8fb8d733c8bc3c5a147fb833127bc6610a3bfd121f89a0efdb"
+    },
+    "large-maps-3/results/raw/F21-turn-disc-r2048-w32768.json.gz": {
+      "bytes": 51946,
+      "sha256": "c12a470a85ef79ce51f27e0bc407b967a8d8dcb5f896b70950f3f50e1d6325ff"
+    },
+    "large-maps-3/results/raw/F21-turn-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 43936,
+      "sha256": "8bff1a689615370060e75b485c3270acfd82aa9fb420072ff2bb09e38a536396"
+    },
+    "large-maps-3/results/raw/F21-turn-disc-r4096-w32768-delay.json.gz": {
+      "bytes": 51339,
+      "sha256": "1b51bdc77aeda7fe2bd36456cf694d81283a27d9ebe388819f3577ada96e6a8c"
+    },
+    "large-maps-3/results/raw/F21-turn-disc-r4096-w32768.json.gz": {
+      "bytes": 51283,
+      "sha256": "a8d51ec24830b0916dfc600115e004a5b031d8ba729680eea85f0c677148070b"
+    },
+    "large-maps-3/results/raw/F21-turn-disc-r512-w32768.json.gz": {
+      "bytes": 53058,
+      "sha256": "aea17fc88257d02a039fd6d41dbe438d15123bc065cf65f66a965e19d153193f"
+    },
+    "large-maps-3/results/raw/F21-turn-fast-r4096-w32768.json.gz": {
+      "bytes": 49875,
+      "sha256": "fd531a2fe47b187038bcb94bdb3b18e4c2bedc0fc0d6c02e932fcca124d85fc1"
+    },
+    "large-maps-3/results/raw/F21-turn-ideal-r4096-w32768.json.gz": {
+      "bytes": 49452,
+      "sha256": "206a185ec9f4cd25102f7779fc6486d6d70b04e59cf2908115695cd84ab8bdf7"
+    },
+    "large-maps-3/results/raw/F21-turn-slow-r4096-w32768.json.gz": {
+      "bytes": 53790,
+      "sha256": "eebe5404534f4879f715a63a2871555bbe17127dbba62bba69b00d5df9f6b838"
+    },
+    "large-maps-3/results/raw/F21-valley-disc-r4096-w32768.json.gz": {
+      "bytes": 89584,
+      "sha256": "78235af395a0a0d9f76952bb8708b6d22f03eaa5ebdf9e0bd3b3244fbdd8961f"
+    },
+    "large-maps-3/results/raw/F21-walk-disc-r4096-w32768-cap3000.json.gz": {
+      "bytes": 51325,
+      "sha256": "97199696ba02183b1213d786aa138ff5e4a73ec42325f9dd72e08c116086fa2e"
+    },
+    "large-maps-3/results/raw/F21-walk-disc-r4096-w32768.json.gz": {
+      "bytes": 53703,
+      "sha256": "cb4060396c45a9998d8e1540cc75d106c40c7bc1e3e42d44d72bfef312c1ce93"
+    },
+    "large-maps-3/results/refine/check-arc.json.gz": {
+      "bytes": 995,
+      "sha256": "08808cf9018df6efb3d9efbd3e1a26b90e063623a04dda0350098d1ac704f6c7"
+    },
+    "large-maps-3/results/refine/check-descent.json.gz": {
+      "bytes": 1257,
+      "sha256": "0556f6c8402ce2c8d2aca3c49813a4e586fb8579a4138a30e5271315cd52e400"
+    },
+    "large-maps-3/results/refine/check-high.json.gz": {
+      "bytes": 975,
+      "sha256": "4a1c1bf95cc15081df6674dc886ca0ad068854ea420882c78c94b02646c3fddc"
+    },
+    "large-maps-3/results/refine/check-jitter.json.gz": {
+      "bytes": 867,
+      "sha256": "b84b198cf9bf2180f0067b539688426dcb8d43fb932547e1ace45988af55fbb0"
+    },
+    "large-maps-3/results/refine/check-lap.json.gz": {
+      "bytes": 1082,
+      "sha256": "b5d4da256d979ae3f1e2572b91e719da0fb2b9a40318ca337f6d30638de8c520"
+    },
+    "large-maps-3/results/refine/check-long.json.gz": {
+      "bytes": 997,
+      "sha256": "2af562fcd1af8273405eca1f15ef4f328b4cb940a58a0f0b2f009f279dc8ba3a"
+    },
+    "large-maps-3/results/refine/check-pressure.json.gz": {
+      "bytes": 870,
+      "sha256": "6656c18162e2f903610f735f0730c9e71d63d5df29fb03b53fbdd9317f09c24f"
+    },
+    "large-maps-3/results/refine/check-ridge.json.gz": {
+      "bytes": 977,
+      "sha256": "ba731b961119f4db8780086611d8d41b6ce74abfbae7a96f93d57728faaee5ae"
+    },
+    "large-maps-3/results/refine/check-stress.json.gz": {
+      "bytes": 1078,
+      "sha256": "6ca527687a4e98accca55f7a1ac6bc526a6d697501c5a395342c423fcd0d6f5c"
+    },
+    "large-maps-3/results/refine/check-turn.json.gz": {
+      "bytes": 998,
+      "sha256": "9d6c24654160e0522139bcb182e724878bd4cfab7aaaa046ffd82aa8ad8b5c47"
+    },
+    "large-maps-3/results/refine/check-walk.json.gz": {
+      "bytes": 906,
+      "sha256": "b26b10b3a3d9fedacc44f056c737226bf3acfd174207332276ddd2255d222e8d"
+    },
+    "large-maps-3/results/refine/pick5b-arc.json.gz": {
+      "bytes": 1029,
+      "sha256": "88f2c6f96f5382cfe634b2e703de7d837b433e744b7f569248334d415531502a"
+    },
+    "large-maps-3/results/refine/pick5b-descent.json.gz": {
+      "bytes": 1223,
+      "sha256": "4af931ceed59a77bf8c0e2ca85296f5eb6ece316243dcd7888d5d2ab299acbea"
+    },
+    "large-maps-3/results/refine/pick5b-high.json.gz": {
+      "bytes": 972,
+      "sha256": "2eae5c732cf14124f83b8095c8649e449b0f69aece1c2109e89d2a5f1db8f6e7"
+    },
+    "large-maps-3/results/refine/pick5b-jitter.json.gz": {
+      "bytes": 885,
+      "sha256": "ad2823086edfe928b64220566ecbf3004886bf41a7ed8c59e8cc66c14dfb13ed"
+    },
+    "large-maps-3/results/refine/pick5b-lap.json.gz": {
+      "bytes": 1087,
+      "sha256": "57f3493d8b66852e69243ebf5dc53fc5e89294a50a44de91bc954edbd4116a1b"
+    },
+    "large-maps-3/results/refine/pick5b-long.json.gz": {
+      "bytes": 996,
+      "sha256": "4736d5cbff3ee3153c65cf6b5d57ffd872c9555e6571f6421c2c5f99834bfb55"
+    },
+    "large-maps-3/results/refine/pick5b-pressure.json.gz": {
+      "bytes": 886,
+      "sha256": "9cd3f959727a40789ff0393fb6f20caea60af3ff63284ab3953e44b5697b3947"
+    },
+    "large-maps-3/results/refine/pick5b-ridge.json.gz": {
+      "bytes": 974,
+      "sha256": "f6ec571558f35cc967ae7813cd13f3881f9e6a7e65edfd2423aacb1f3290ef8f"
+    },
+    "large-maps-3/results/refine/pick5b-stress.json.gz": {
+      "bytes": 1077,
+      "sha256": "98cfe79e8b9ef5fc33a45ddc8776bb42eb78204982c9719b828d26755c36933c"
+    },
+    "large-maps-3/results/refine/pick5b-turn.json.gz": {
+      "bytes": 992,
+      "sha256": "692a61f838015e61c6a5dbbc3b094a38b5ffb62c68ff3d558962db901f8c93f0"
+    },
+    "large-maps-3/results/refine/pick5b-walk.json.gz": {
+      "bytes": 911,
+      "sha256": "692a78a0ee04afcbf3f3bfa5bfe5a7b67f9dba20b204d3bf70387ca8c6d8ae5c"
+    },
+    "large-maps-3/results/refine/pick6b-arc.json.gz": {
+      "bytes": 996,
+      "sha256": "cdc5245f60e2975c062c560cdea292cbd88d52a56fbbae1142048bd08046f9c1"
+    },
+    "large-maps-3/results/refine/pick6b-descent.json.gz": {
+      "bytes": 1223,
+      "sha256": "860fd4b4d73846f7b9eeb4bd1680c24270a2ce2c086a6525d8d0f8b2bb89cd9a"
+    },
+    "large-maps-3/results/refine/pick6b-high.json.gz": {
+      "bytes": 975,
+      "sha256": "a21df807a20a030e79bcf832ae40c208746c85f46ecf0547845dd5196aa247b3"
+    },
+    "large-maps-3/results/refine/pick6b-jitter.json.gz": {
+      "bytes": 868,
+      "sha256": "c77abcb4fa6f27376cb233418104bfa67fce6416003bdc4e78f3a45725cbd79e"
+    },
+    "large-maps-3/results/refine/pick6b-lap.json.gz": {
+      "bytes": 1084,
+      "sha256": "6719a6dff255f89baf8f0e618994291aee82432afdc200d8e61404e7465ed073"
+    },
+    "large-maps-3/results/refine/pick6b-long.json.gz": {
+      "bytes": 994,
+      "sha256": "58a0e238c0bdc6980d4ac01181b6174c1e985698316c80c511a39962e2c375e2"
+    },
+    "large-maps-3/results/refine/pick6b-pressure.json.gz": {
+      "bytes": 880,
+      "sha256": "c89adb571ce2b18ebfa01b3ad8670c6ffb081c5dfa1dfc7b19f5c332be3bb5f9"
+    },
+    "large-maps-3/results/refine/pick6b-ridge.json.gz": {
+      "bytes": 979,
+      "sha256": "17361be01f214cde244a6f1650d3f0bd2e31d2ec79eddbf0f4e4ea6378b1a8a6"
+    },
+    "large-maps-3/results/refine/pick6b-stress.json.gz": {
+      "bytes": 1079,
+      "sha256": "339d8335e592913bd0cdd555416d87ea8bc1b6a60d0d6e701e31c42f8c3d1dca"
+    },
+    "large-maps-3/results/refine/pick6b-turn.json.gz": {
+      "bytes": 998,
+      "sha256": "56ba6c55b3460bf52a20a459413a1d69c46b81019b39049c4e0f537cad62a803"
+    },
+    "large-maps-3/results/refine/pick6b-walk.json.gz": {
+      "bytes": 907,
+      "sha256": "b5d44d1f37d0ab6b7159d62776ce4c942863b535670231185f404e1f7f88a7fa"
+    },
+    "large-maps-3/results/refine/pick7b-arc.json.gz": {
+      "bytes": 1025,
+      "sha256": "ef33b6c7d9ae286c8d394578eca9c6ddbf01d423b75b968ba5e46c08737eb315"
+    },
+    "large-maps-3/results/refine/pick7b-descent.json.gz": {
+      "bytes": 1215,
+      "sha256": "cc03c86e2be316ca5fc8d5d986d582a4f367249110a8aaaff203c014045fb100"
+    },
+    "large-maps-3/results/refine/pick7b-high.json.gz": {
+      "bytes": 977,
+      "sha256": "e4a84e947da53441565b11317e39f88c31e572c971ebafeef9ec4427ef72e6d9"
+    },
+    "large-maps-3/results/refine/pick7b-jitter.json.gz": {
+      "bytes": 868,
+      "sha256": "afac332d22f9395a76940c57b5f0f6ac8d86e208330723808005cd86800a8ba3"
+    },
+    "large-maps-3/results/refine/pick7b-lap.json.gz": {
+      "bytes": 1086,
+      "sha256": "330bb1ddf74ffc64b40d4100840e136f99e04c30a09029526ab9f6efb76383fd"
+    },
+    "large-maps-3/results/refine/pick7b-long.json.gz": {
+      "bytes": 1002,
+      "sha256": "fef9c9704286cc9c2644598c3fe565631dbec69b89622f0122eac06e713c444b"
+    },
+    "large-maps-3/results/refine/pick7b-pressure.json.gz": {
+      "bytes": 884,
+      "sha256": "77cc2e872b21957b069814af4e758e82e78a394a43da472018d15e51a8ec4c75"
+    },
+    "large-maps-3/results/refine/pick7b-ridge.json.gz": {
+      "bytes": 979,
+      "sha256": "4a6d363b0b0a7ef2fea70222e86e692a6a64ee5e8276e8621d4e77d7e266766b"
+    },
+    "large-maps-3/results/refine/pick7b-stress.json.gz": {
+      "bytes": 1077,
+      "sha256": "d1631260a719a1ab8f5669ffb7dcd5e480027773b25273c75d29f0e7fed12cf1"
+    },
+    "large-maps-3/results/refine/pick7b-turn.json.gz": {
+      "bytes": 995,
+      "sha256": "241a0929911e4b25025beae8fb8880b9bb92ed85ee5a448cfdf43cd2c027c63e"
+    },
+    "large-maps-3/results/refine/pick7b-walk.json.gz": {
+      "bytes": 904,
+      "sha256": "95af81001f8255179d6b544a598109ee6dff652ed59c56907a589991729c00f0"
+    },
+    "large-maps-3/results/screen/footFalse-descent.json.gz": {
+      "bytes": 1030,
+      "sha256": "71bce2da4dbbc140a7d9f6d6e1b57b55d24f49b196b019ad2ff08c6d905a1150"
+    },
+    "large-maps-3/results/screen/footFalse-high.json.gz": {
+      "bytes": 983,
+      "sha256": "52f5275b5503ad2193f7af00edfbe729756c9af85a75f30a43358f481a50e54e"
+    },
+    "large-maps-3/results/screen/footFalse-jitter.json.gz": {
+      "bytes": 874,
+      "sha256": "730561605a6b2137d46def995cfa44535b2f8f80e61a532ac483a49fde103fa4"
+    },
+    "large-maps-3/results/screen/footFalse-pressure.json.gz": {
+      "bytes": 864,
+      "sha256": "036539112d55f591d4a07fdf7a9376544036050a9e3523749950d1a31d6cfcf0"
+    },
+    "large-maps-3/results/screen/footFalse-stress.json.gz": {
+      "bytes": 1085,
+      "sha256": "6e251be99d3c54cc4b47bffe16c25f3e5a72435729160819f2babf998e221e93"
+    },
+    "large-maps-3/results/screen/footguard-descent.json.gz": {
+      "bytes": 1002,
+      "sha256": "35133606564a793d0f375553125bf73860bda330b11506c75e6b06bf74e56179"
+    },
+    "large-maps-3/results/screen/footguard-high.json.gz": {
+      "bytes": 969,
+      "sha256": "0d27d284faa8687a2d8ad4c2e17f894caefa96ff8b1dbae8ef5316bfabe6e66a"
+    },
+    "large-maps-3/results/screen/footguard-jitter.json.gz": {
+      "bytes": 869,
+      "sha256": "2ccf2d3baf389d5e5f50b2818ce31c5ce931e0592c895ac5c43cd592ffb29ec6"
+    },
+    "large-maps-3/results/screen/footguard-pressure.json.gz": {
+      "bytes": 864,
+      "sha256": "b0ee2ec5076faee8e1c9471bb3b5640470c950c50410f751944e25edf56557e2"
+    },
+    "large-maps-3/results/screen/footguard-stress.json.gz": {
+      "bytes": 1111,
+      "sha256": "2d3d9dbbb7d547c5d1d015b2b20dcfc26d7f19c8690f86500a276f14c3d1ad1d"
+    },
+    "large-maps-3/results/screen/foottrack-descent.json.gz": {
+      "bytes": 1005,
+      "sha256": "c987b798a5d08a7cebe0a0211236503f871a51b5a5cbdbf2a997b44ae4aacbcb"
+    },
+    "large-maps-3/results/screen/foottrack-high.json.gz": {
+      "bytes": 971,
+      "sha256": "e4394773c94e157d30e8728f8d4c44d13ea4c3dfeadaed752a5655976c87812a"
+    },
+    "large-maps-3/results/screen/foottrack-jitter.json.gz": {
+      "bytes": 876,
+      "sha256": "900f98659c92dd462bd3c7594fe067de1aa521edda26a94a4c0e38a86ff9625a"
+    },
+    "large-maps-3/results/screen/foottrack-pressure.json.gz": {
+      "bytes": 866,
+      "sha256": "1ab00ed1ef4c0ff715e040c98e67fcc163aaa39b68ead45b27df576ae97589c3"
+    },
+    "large-maps-3/results/screen/foottrack-stress.json.gz": {
+      "bytes": 1087,
+      "sha256": "534f4db139c80c8bf0c373603c7c65739c9cba44a3386cc2579feb64b4810ab4"
+    },
+    "large-maps-3/results/screen/footTrue-descent.json.gz": {
+      "bytes": 1002,
+      "sha256": "91aba464d9d19cc1782b382860b10e7c3831ac76f6b04de37e07ea5e38945d18"
+    },
+    "large-maps-3/results/screen/footTrue-high.json.gz": {
+      "bytes": 967,
+      "sha256": "8e25423b00076abb9253f4fdd2c410621afa8d83c5785acb1f08588c5e8ac742"
+    },
+    "large-maps-3/results/screen/footTrue-jitter.json.gz": {
+      "bytes": 867,
+      "sha256": "43760ae03d229b81ac6f3e4a5e59a2aa450b0e751377fff7d79d6ab8e0b1218f"
+    },
+    "large-maps-3/results/screen/footTrue-pressure.json.gz": {
+      "bytes": 887,
+      "sha256": "3e8b841c805fe4b60a33e7617da436c0dc89704ccc71e1e787078bcf711f5ab8"
+    },
+    "large-maps-3/results/screen/footTrue-stress.json.gz": {
+      "bytes": 1108,
+      "sha256": "e4de9ed4504b60e93384f814fc39cbb1935ae3ad7f7397661eea67f526dabacb"
+    },
+    "large-maps-3/results/screen/hold10-ridge.json.gz": {
+      "bytes": 971,
+      "sha256": "75463da077899523ea2fc4f0c2656b928073d7935a1b21b5ec25a1a0812c4e2f"
+    },
+    "large-maps-3/results/screen/hold20-ridge.json.gz": {
+      "bytes": 983,
+      "sha256": "08d949a4c1222ce3397388ce3b17fe3e9a32f6bb204ce22936440c6f2e5fe28e"
+    },
+    "large-maps-3/results/screen/hold21-ridge.json.gz": {
+      "bytes": 976,
+      "sha256": "23acaf4120d6640df75b81404e73378f4568b92d94ea9b5e8eebfce6cd5fba8f"
+    },
+    "large-maps-3/results/screen/local-high.json.gz": {
+      "bytes": 984,
+      "sha256": "cd28724c8763fb9996f4a5b99bf53df48fbb3e5c848233246e9a9ac42ec7ff24"
+    },
+    "large-maps-3/results/screen/local-ridge.json.gz": {
+      "bytes": 966,
+      "sha256": "390daffad9ca7fc82245ac8cf341d3acb6c2e3ad335e71410c2da1f6242aae19"
+    },
+    "large-maps-3/results/screen/local-turn.json.gz": {
+      "bytes": 991,
+      "sha256": "a265cdf5ee2b55f0465bef3cfff84ae8425311175659005fbf28249055319ebb"
+    },
+    "large-maps-3/results/screen/local-walk.json.gz": {
+      "bytes": 899,
+      "sha256": "030b6441630ad987a1f0ac851641d2d1e5fd923504d1f961feb14a40191e8e63"
+    },
+    "large-maps-3/results/screen/math0-arc.json.gz": {
+      "bytes": 1057,
+      "sha256": "8b7af1d9ea380ba7b1896fc47d8c1d2ec335ed491465f18e7b0ee50da91028c4"
+    },
+    "large-maps-3/results/screen/math0-descent.json.gz": {
+      "bytes": 1035,
+      "sha256": "37edbef63d02e611b09aa9b3996a6afc816a4c7e7914060ed271f7a37219d558"
+    },
+    "large-maps-3/results/screen/math0-edge.json.gz": {
+      "bytes": 978,
+      "sha256": "cac2969c2764b1be1cc4faadd448cb947aa466d9b935a5a4e0033c9d1f568a13"
+    },
+    "large-maps-3/results/screen/math0-high.json.gz": {
+      "bytes": 990,
+      "sha256": "3bfd9c073d22a6280bc3cd3366e515e6c239191ac5cdb9aed370c67622d03e7a"
+    },
+    "large-maps-3/results/screen/math0-ridge.json.gz": {
+      "bytes": 978,
+      "sha256": "534e09ba450bd00fb9e8a2b6e3c78ba3385d471130d0dde9da20ae7adae25b90"
+    },
+    "large-maps-3/results/screen/math0-turn.json.gz": {
+      "bytes": 1001,
+      "sha256": "74f3fb226cb99d1a238735f2ca6d4dbab4da5bc63b88a7200eb6c34ec89be478"
+    },
+    "large-maps-3/results/screen/math1-arc.json.gz": {
+      "bytes": 1157,
+      "sha256": "3ceefabecae4c85e623b711015f1cfc1bd257df879e4a37bf4fd8f866f49894d"
+    },
+    "large-maps-3/results/screen/math1-descent.json.gz": {
+      "bytes": 1049,
+      "sha256": "0d7ee37fa944d69e5b5f2119810c69b6112d74341178a0422f9d6a1b38418d4f"
+    },
+    "large-maps-3/results/screen/math1-edge.json.gz": {
+      "bytes": 1124,
+      "sha256": "f7aaa7363f494c847bb4c21b4707ca02aa79a39718c486cb20b457df3a5ba909"
+    },
+    "large-maps-3/results/screen/math1-high.json.gz": {
+      "bytes": 1004,
+      "sha256": "e4b2faab9f0a528232d84b7bbf7e97e4b8e26354db127bc624bcd94b5a5f836e"
+    },
+    "large-maps-3/results/screen/math1-ridge.json.gz": {
+      "bytes": 1075,
+      "sha256": "c4e5824b81d021e3964c32ab1536c91ea3bc053dc034037a9f3d0ab65bb9265c"
+    },
+    "large-maps-3/results/screen/math1-turn.json.gz": {
+      "bytes": 1013,
+      "sha256": "8bf09451340a6d464317bedb5cb3e514b5ff8abda8f752045df0ae36b9fd9bec"
+    },
+    "large-maps-3/results/screen/math2-arc.json.gz": {
+      "bytes": 1057,
+      "sha256": "4fe942ab79c90be5404261ed290bac51fdbd581c2cdfcab4eb2abf69568b510b"
+    },
+    "large-maps-3/results/screen/math2-descent.json.gz": {
+      "bytes": 1038,
+      "sha256": "243fcb2e5ff1b6f5d219cd6b5dd108def0aa3a2b4ba59fb76c58ec9d4d81541d"
+    },
+    "large-maps-3/results/screen/math2-edge.json.gz": {
+      "bytes": 976,
+      "sha256": "566f7b3c29bb82a53b8d311bc65e72bbe3710bf18fe3fbe797e4cfdb82563603"
+    },
+    "large-maps-3/results/screen/math2-high.json.gz": {
+      "bytes": 990,
+      "sha256": "ecbb71c9f7bfd4fa55bf4fd8e744626d5c16c43604638f3a83967c4c2772c4b4"
+    },
+    "large-maps-3/results/screen/math2-ridge.json.gz": {
+      "bytes": 979,
+      "sha256": "10b05beebfd1204cfa0d0579e04399c157f3251ff5b7cde2858500d5fb372dae"
+    },
+    "large-maps-3/results/screen/math2-turn.json.gz": {
+      "bytes": 1003,
+      "sha256": "4a1b77995a46083878fd91d9887cd73aa9d6c21bdc476544e83142c7aa3c9a79"
+    },
+    "large-maps-3/results/screen/pick0-descent.json.gz": {
+      "bytes": 955,
+      "sha256": "199538b70c0ce79ed7a9a711aff268a237e31a6317b66fda63ed7380f5d82df0"
+    },
+    "large-maps-3/results/screen/pick0-high.json.gz": {
+      "bytes": 982,
+      "sha256": "1de131e34e1bc4a23d48176bd3486eb8b5bc01ddf70e18216111675c40a457ec"
+    },
+    "large-maps-3/results/screen/pick0-jitter.json.gz": {
+      "bytes": 873,
+      "sha256": "f8941677bfa4ac6eb539a2034011a0458c3b017f39b18ff7d1b50fba21fdd1ed"
+    },
+    "large-maps-3/results/screen/pick0-long.json.gz": {
+      "bytes": 985,
+      "sha256": "7dd4241358905f63b283e6bbd16954c679ac2e39df15ab425f46aad045f5ac68"
+    },
+    "large-maps-3/results/screen/pick0-orient.json.gz": {
+      "bytes": 1024,
+      "sha256": "35e420d7296c6b36218048f0fb3215b44d0425149368acb1d75cc156dd18913b"
+    },
+    "large-maps-3/results/screen/pick0-ridge.json.gz": {
+      "bytes": 970,
+      "sha256": "b02f76b00707f1b8355b1dda152fd3a5584c17586576f6dfe96380017d339ea4"
+    },
+    "large-maps-3/results/screen/pick0-turn.json.gz": {
+      "bytes": 994,
+      "sha256": "9631b472a7983d4ca41a4bcd562e2e1e63d8eb38639bafb0da475f88be32eda7"
+    },
+    "large-maps-3/results/screen/pick0-walk.json.gz": {
+      "bytes": 905,
+      "sha256": "db3f791980403f93723bba1b632f33044569761c3ce26700e69c85b55d77e332"
+    },
+    "large-maps-3/results/screen/pick1-descent.json.gz": {
+      "bytes": 960,
+      "sha256": "8fc12d0ebf0523eefbf8d791e86a92128cf8c08bf849ef4bf097f303c0542ce7"
+    },
+    "large-maps-3/results/screen/pick1-high.json.gz": {
+      "bytes": 983,
+      "sha256": "99cb025a0ef86e4efedfaa697b13eb17fd6db2e5a7cc6175999254a89cbdecde"
+    },
+    "large-maps-3/results/screen/pick1-jitter.json.gz": {
+      "bytes": 873,
+      "sha256": "6f23d1ab0d239258162d7d29fac8a23f990172da7d1eac96baf96b0b2142b946"
+    },
+    "large-maps-3/results/screen/pick1-long.json.gz": {
+      "bytes": 988,
+      "sha256": "1623994e0f497888f5470827b6333578e42648bfec21895ebd70847afa49499b"
+    },
+    "large-maps-3/results/screen/pick1-orient.json.gz": {
+      "bytes": 1025,
+      "sha256": "0cf99f84a77f13855800e48832a91e8ed83d23f1ff75397357889a2978df2cba"
+    },
+    "large-maps-3/results/screen/pick1-ridge.json.gz": {
+      "bytes": 969,
+      "sha256": "49cfcbf75052180bef2ac1293c2cf9a08fe771883d785fbf5caa9776e7d00a92"
+    },
+    "large-maps-3/results/screen/pick1-turn.json.gz": {
+      "bytes": 997,
+      "sha256": "4d2cf7d254c709c1d55b8c846894b6fb98dcb74e991566f761c64779c158295d"
+    },
+    "large-maps-3/results/screen/pick1-walk.json.gz": {
+      "bytes": 905,
+      "sha256": "93aad23372b54102fed717015e86736a4445a6a808f955dcce686afd6f0c98d4"
+    },
+    "large-maps-3/results/screen/pick2-descent.json.gz": {
+      "bytes": 960,
+      "sha256": "ce677e9492aaa2dd589eadff53695ba168773c159fbece3a7934a520c1673453"
+    },
+    "large-maps-3/results/screen/pick2-high.json.gz": {
+      "bytes": 980,
+      "sha256": "594ca0920216555a73b580257c21a735312faf5373d908bf8d8be3eddb634a1d"
+    },
+    "large-maps-3/results/screen/pick2-jitter.json.gz": {
+      "bytes": 884,
+      "sha256": "deb7554d97f68278c3ea23097026528af23c91bd7ba63333d96651da6355ecbe"
+    },
+    "large-maps-3/results/screen/pick2-long.json.gz": {
+      "bytes": 991,
+      "sha256": "82c5114a380414858af6e5bb17d358fc1a99e4171dca67f9ae7c5c1ead22ab65"
+    },
+    "large-maps-3/results/screen/pick2-orient.json.gz": {
+      "bytes": 1030,
+      "sha256": "c8a615511b662ae0668c1b44620c13017aaf045a66ccb503cd7e75ac0819d530"
+    },
+    "large-maps-3/results/screen/pick2-ridge.json.gz": {
+      "bytes": 969,
+      "sha256": "c946462503bf252be1b02657b9cb571d06967edc9213df797af7971c1b9c5fc9"
+    },
+    "large-maps-3/results/screen/pick2-turn.json.gz": {
+      "bytes": 988,
+      "sha256": "54b5c8c8a82deda7ea761eee13f38f9347fb0f13d7cd80d21631b839c72eb9ca"
+    },
+    "large-maps-3/results/screen/pick2-walk.json.gz": {
+      "bytes": 901,
+      "sha256": "6ea51ccd80e474a8f4c86c7c0113f4a322ce92a3d06d3fd8d096b2f808734dd8"
+    },
+    "large-maps-3/results/screen/pick3-descent.json.gz": {
+      "bytes": 959,
+      "sha256": "d08b8501327a1d2d4bfa662ffd328e6715b76cfda6f611cffe66358ed1877747"
+    },
+    "large-maps-3/results/screen/pick3-high.json.gz": {
+      "bytes": 989,
+      "sha256": "c814ebf0c87a826b8be1b1b7bfdcc4f6f79c36dfe4f547e5700faa360ab36c53"
+    },
+    "large-maps-3/results/screen/pick3-jitter.json.gz": {
+      "bytes": 867,
+      "sha256": "718d58544049f77a5dc8eb9938bda5c371f85e612048d1506f5766359b71646f"
+    },
+    "large-maps-3/results/screen/pick3-long.json.gz": {
+      "bytes": 992,
+      "sha256": "b1fc2a947adf9ca746d6c04519a22dfbacfe7215e310e8d05e8eb85db5f2983c"
+    },
+    "large-maps-3/results/screen/pick3-orient.json.gz": {
+      "bytes": 1043,
+      "sha256": "c1dfc479127ad3b092ced761d471c989d40d8e1f28700dd5c5c2e787a9f28606"
+    },
+    "large-maps-3/results/screen/pick3-ridge.json.gz": {
+      "bytes": 969,
+      "sha256": "6367ebea88ce11ac94fd7e71e95ad72cb61e4cde8d1d8ea61ba6cb30048d5634"
+    },
+    "large-maps-3/results/screen/pick3-turn.json.gz": {
+      "bytes": 984,
+      "sha256": "fcc27c737788b05142d05c9d401a9d6e2af7a1f31e752e37a7faab85e006bdfe"
+    },
+    "large-maps-3/results/screen/pick3-walk.json.gz": {
+      "bytes": 898,
+      "sha256": "eb9f231c3304b0d8eb29c843343a3969d077ad95f7356d786e95aab8f7d641fb"
+    },
+    "large-maps-3/results/screen/pick4-descent.json.gz": {
+      "bytes": 961,
+      "sha256": "c9cb6394b2965b3af83c568b8165908ae3f23e9a49d37a2ab5273f1df80d5de6"
+    },
+    "large-maps-3/results/screen/pick4-high.json.gz": {
+      "bytes": 990,
+      "sha256": "c303d800671895cba0710ecbb8642f59a3a08cfb87dacb73e67ad1f27e352456"
+    },
+    "large-maps-3/results/screen/pick4-jitter.json.gz": {
+      "bytes": 867,
+      "sha256": "7fe89b5df6305878283f5b07e62b5d57b9ef747d0ed0423ed8fe01190c881fc5"
+    },
+    "large-maps-3/results/screen/pick4-long.json.gz": {
+      "bytes": 996,
+      "sha256": "893d7966751859724192b3a762b956199b85fd61748623262f36887c550cf429"
+    },
+    "large-maps-3/results/screen/pick4-orient.json.gz": {
+      "bytes": 1025,
+      "sha256": "08c808550b42913e3dd6b74ed2fe4e2faa2f7d14d5672c6c50bd2c8c61aeaa26"
+    },
+    "large-maps-3/results/screen/pick4-ridge.json.gz": {
+      "bytes": 976,
+      "sha256": "082fa10b454c73eda95c9dfa07bf6dfc828a3f4233ca458e391bd4fd3dd4ad23"
+    },
+    "large-maps-3/results/screen/pick4-turn.json.gz": {
+      "bytes": 985,
+      "sha256": "81d25be009067240fc24a3306f3de42b08257015da88b2719a1d355a8089d484"
+    },
+    "large-maps-3/results/screen/pick4-walk.json.gz": {
+      "bytes": 901,
+      "sha256": "75d0520be97655329ab648ea721723e5a26b838bb809ae6a0576c656c13ec4b0"
+    },
+    "large-maps-3/results/tangent.json": {
+      "bytes": 2644,
+      "sha256": "f59cc426f3020acc010cd15578a1c7bfe9eef36a1be11aca63851ceb7bcee9ba"
+    },
+    "large-maps-3/results/TIMING.md": {
+      "bytes": 13002,
+      "sha256": "6a2858fb7c6544206c584de3f4d07fd65c4fd490f07aa512a13380f7b6059945"
+    },
+    "large-maps-3/results/timings.json.gz": {
+      "bytes": 4345326,
+      "sha256": "1a9e3c3023a3dff5217308a678f06bd30b9bddd4e9b6d238380f22c6a1eb48b5"
+    },
+    "large-maps-3/results/WINDOWS.md": {
+      "bytes": 94024,
+      "sha256": "e9e2a628d71e756272733efbb4fc9fc56701e7cf05986a676996dc4979651818"
+    },
+    "large-maps-3/results/WORK.md": {
+      "bytes": 40079,
+      "sha256": "ca3fc1c0e1b1be2a24490f1598883a2f11b94693222cf8d1cbe4061723b9741f"
+    },
+    "large-maps-3/RESUME.md": {
+      "bytes": 7494,
+      "sha256": "08760acae0b7916e5153d667b6458706e7390fd26cdb53fac78c2719e269e2c7"
+    },
+    "large-maps-3/runner3.py": {
+      "bytes": 1527,
+      "sha256": "364dbe348fd028338acfca762caa5cc78f72b46c7c59152db3b4156d96122fb2"
+    },
+    "large-maps-3/runtime3.py": {
+      "bytes": 7995,
+      "sha256": "05da2b78dbca1fa3093449b26dc1ea4cffc38c6ad345b59095d186ad8f520ea5"
+    },
+    "large-maps-3/scenario.py": {
+      "bytes": 4395,
+      "sha256": "d8203e9ad6226913d2d7854a0ad3bc876f4effe54d324a7903378e903b331e3b"
+    },
+    "large-maps-3/screen.py": {
+      "bytes": 3302,
+      "sha256": "8f715ac9f37b7f9f2a4b4f3acd0df8528d5fbc0b683dfe8b7a01ada3ea4f9fff"
+    },
+    "large-maps-3/surface.hpp": {
+      "bytes": 14352,
+      "sha256": "34d698019346e9528b327e68c3fca59f2f36e3c8c8bfc2058f9c806b8665284f"
+    },
+    "large-maps-3/timings.py": {
+      "bytes": 4405,
+      "sha256": "86f9964e5fb611f49b65af478a592aebb5ad227b26b1db54a31837ebfe901a1a"
+    },
+    "large-maps-3/topology.cpp": {
+      "bytes": 373,
+      "sha256": "8b7ccc46a49589febb18f0fbec8a3525601c08b1d1918d6dab65247fedd3034d"
+    }
+  },
+  "sourceHash": "d7d4abe9c126d5ce41aa3dba96556f7edd0d95779cd251563d1a44510fc20bfd"
+}
