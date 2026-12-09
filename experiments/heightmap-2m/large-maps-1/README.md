@@ -4,6 +4,21 @@
 
 This host experiment keeps the shipped engine and the existing benchmarks unchanged. The entire input is a single 32,768 m square at 2 m spacing. Use the archived **H2-32768.f32** as the immutable reference. Generate intermediates in an external directory.
 
+## Input retrieval and first comparison
+
+The [owner's draft archive](https://github.com/PmNz8/tyraX/releases/tag/untagged-0b3eec90c123d42a8773) holds the [1,073,872,900 byte master](https://api.github.com/repos/PmNz8/tyraX/releases/assets/856443757) and [manifest](https://api.github.com/repos/PmNz8/tyraX/releases/assets/856443759). Access requires repository write permissions. The research ZIP includes this exact binary under gen. Choose an empty work directory and use either the archive or an authenticated download. Do not mix regeneration with this directory.
+
+~~~powershell
+gh release download h2-large-maps-master-1 -R PmNz8/tyraX --pattern 'H2-32768.f32' -D "$work/gen"
+py -3.14 -B pages.py $work
+py -3.14 -B bench.py $work verify "$work/replay"
+g++ -std=c++17 -O3 -ffp-contract=off -static -shared oracle.cpp -o "$work/oracle.dll"
+py -3.14 -B bench.py $work check "$work/replay"
+py -3.14 -B bench.py $work screen "$work/replay"
+~~~
+
+[Research](RESEARCH.md) and [frozen protocol](METHOD.md) precede the first screen. The 30 initial cases use the turn route. At 20,480 triangles, view64 returned 87.3% at +30 on the reversal against 96.0% for square64, but ended the stop at 98.6% against 84.0%. The velocity-prefetch arm added requests with little change to credit. A follow-up axis arm keeps both forward and reverse sectors, penalizing transverse distance squared by four. Run the same turn conditions and independent scale and exposure tests before choosing a core. Keep ridge unseen for the final check. No quality, geometry, I/O or RAM limits change.
+
 ## Generating the terrain
 
 Windows, 64-bit Python 3.14, NumPy 2.5.5, Pillow, OpenEXR 3.5.5 and psutil 7.2.2. The portable Windows [Hesiod v0.6.0 archive](https://github.com/ottolink-dev/Hesiod/releases/tag/v0.6.0) has SHA-256 a4ac17972aebef560db0c3d451baa18bdf61d874dd715e1299ef2ccdfefdb33d. Its bundled git_version.txt says v0.5.2-745-gc9877dd2 and the banner confirms v0.6.0. The Qt 6.11.1 offscreen platform comes from the same-version Windows x64 PySide6 Essentials wheel (SHA-256 63311bd48e32c584599ab04b9ef7c324082374cd2c9fa533f978fb893bb47e40). Use a separate portable copy of Hesiod with a portable.flag file in the application folder. Extract just PySide6/plugins/platforms/qoffscreen.dll from the wheel into $work/qt/platforms. Do not copy Qt libraries into system folders.

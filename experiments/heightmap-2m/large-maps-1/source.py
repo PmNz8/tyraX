@@ -40,6 +40,7 @@ def inspect(root,out):
         shutil.copyfile(root/(k+'.json'),out/(k+'.json'))
         save(out/(k+'.hsd'),graph(Path(k+'.exr'),k=='probe',{'probe':65,'preview':1025,'world':16385}[k]))
     for k in ['probe','preview','world','native-batch']:
+        if k=='native-batch' and not (root/(k+'.log')).exists():continue
         s=(root/(k+'.log')).read_text(encoding='utf-8',errors='replace')
         s=re.sub(r'(?i)C:[/\\]Users[/\\][^/\\\n]+',r'%USERPROFILE%',s)
         s=re.sub(r'(?i)F:[/\\]CD[/\\]PS2_ALT[/\\]LargeMap-1',r'$WORK',s)
