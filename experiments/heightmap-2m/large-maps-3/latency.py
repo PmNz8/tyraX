@@ -4,10 +4,18 @@ def batches(out):
     data=read(out/'timings.json.gz')
     assert data['conditions']['code']==sourceid()
     groups={};book={}
+    expected={}
     for run in data['runs']:
         q=dict(zip(run['columns'],np.array(run['rows'],'f8').T))
-        peak=int(q['hostNs'].argmax())
-        stats=dict(runtime=seq(q['hostNs']*.000001),peak=peak)
+        # The timed path bypasses the audit-only labels. Derive them from measured stores.
+        q['worked']=(q['blendVertices']!=0).astype('f8')
+        q['oldWrites']=q['blendVertices']-q['newWrites']
+        assert np.all(q['oldWrites']>=0) and np.array_equal(q['blendVertices']*4,q['surfaceBytes'])
+        if run['arm'] in ARMS:
+            pair=(run['arm'],run['rt'])
+            if pair not in expected:expected[pair]=pull(out,*pair)['trace']
+            for k in ('worked','oldWrites','blendVertices','scheduled','triangles','packBytes','newWrites','edgeWrites','parentWrites'):
+                assert np.array_equal(q[k],expected[pair][k]),(pair,k)
         group=(run['arm'],run['part'])
         groups.setdefault(group,[]).append((run['rep'],run['rt'],q))
     table=[];components=[];breakdown=[];outliers=[]
@@ -47,6 +55,7 @@ def batches(out):
         book[name]=info
     dump(out/'latency.json.gz',dict(timing=sha(out/'timings.json.gz'),data=book))
     save(out/'TIMING.md',['# Host timing in milliseconds','','One warm pass and three sequential measured repetitions. Rotating order. Identical turn, ridge and descent poses. Every row is computed from its actual sample population. Overlapping pairs stay inside each run and route. No stage percentile is added to another. Blank measurements have zero matching frames. See [the complete distributions](latency.json.gz) and [input samples](timings.json.gz).','',
+        'The raw timed records retain two zero placeholders from the disabled auditor, worked and oldWrites. The reducer derives activity from nonzero blendVertices and retained writes from total minus new. It checks these fields and seven other work counters against the corresponding dense traces on every timed tick of the six arms.','',
         *tables('## Full path','Arm Population N Mean Median P95 P99 Max'.split(),table),
         *tables('## Main intervals','Arm Interval Mean Median P95 P99 Max'.split(),components),
         *tables('## Host outliers and repeat means','Arm Scope Route Frame Run Peak R1 R2 R3'.split(),outliers),

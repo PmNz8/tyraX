@@ -19,7 +19,7 @@ def tables(title,headers,rows):
             *['| '+' | '.join(map(str,row))+' |' for row in rows],'']
 def pct(v):return '–' if v==None else f'{100*v:.3f}'
 def number(v):return '–' if v==None else str(v)
-def save(p,lines):p.write_text('\n'.join(lines)+'\n',encoding='utf8',newline='\n')
+def save(p,lines):p.write_text('\n'.join(lines).rstrip()+'\n',encoding='utf8',newline='\n')
 def streak(x):
     runs=[];start=None
     for i,yes in enumerate(itertools.chain(x,[False])):

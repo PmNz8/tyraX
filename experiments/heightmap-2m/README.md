@@ -1,5 +1,7 @@
 # Resident heightfield experiment
 
+The [third large-map study](large-maps-3/README.md) qualifies full and alternate-frame morphing, pitch-sensitive selection, collision and two-bank safety on PC. See the [decision in Polish](large-maps-3/RAPORT_PL.md), [event-level comparison](large-maps-3/results/EVENTS.md) and [replay guide](large-maps-3/RESUME.md). The full-rate trial is retained as a partial improvement.
+
 The [second large-map study](large-maps-2/README.md) compares geometry, transitions and 2× versus 4× steps on PC. See the [decision in Polish](large-maps-2/RAPORT_PL.md), [host evidence](large-maps-2/results/TABLES.md) and [replay guide](large-maps-2/RESUME.md). It leaves the Stage 4 engine and prior research unchanged.
 
 The [large-world study](large-maps-1/README.md) compares bounded FP32 streaming and terrain cuts on PC. See the [decision](large-maps-1/REPORT.md), [replay instructions](large-maps-1/README.md#reproduce-the-study) and [frozen backup](large-maps-1/RESUME.md). The last qualified engine build remains Stage 4.

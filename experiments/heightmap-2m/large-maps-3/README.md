@@ -1,5 +1,9 @@
 # H2 large maps 3 · PC campaign
 
+**Keep the archived belt reference. Retain the joint full-rate trial as a partial quality improvement.** It preserved all 17 previous passes and reached 20 of 32. Only one of the three additions held to the end of its event. The alternate-frame hold saved about 44% of height writes, increased near jumps and lost a deadline in the worse offset. No measured end-to-end speedup. More PC work remains on ground admission and graceful budget degradation.
+
+[Decision in Polish](RAPORT_PL.md) · [Method and safety](MODEL.md) · [All deadlines](results/EVENTS.md) · [Risk cases](results/CASES.md) · [Windows](results/WINDOWS.md) · [Work](results/WORK.md) · [Timing](results/TIMING.md) · [Motion](results/MOTION.md) · [Reproduction](RESUME.md) · [Manifest](MANIFEST.json)
+
 The [Stage 2 archival draft](https://github.com/PmNz8/tyraX/pull/10) was created after checking the remote branch, ZIP receipt and all 643 manifest members at e2dd961edb8332f6ad96bccfe68a52e39727b347. All original asset lengths and SHA-256 digests matched, including the unused 32-cell image. The original host smoke test and six deterministic replays, including three native comparisons, passed before changes. This study does not modify either earlier study or any runtime build.
 
 ## Protocol established before candidate results
