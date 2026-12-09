@@ -43,10 +43,10 @@ struct Index {
     }
 };
 inline float line(float a,float b,float t){return a+(b-a)*t;}
-inline float prolong(const float* h,I row,I x,I z,I f){
+inline double prolong(const float* h,I row,I x,I z,I f){
     I a=std::min(3,x/f),b=std::min(3,z/f);
     h+=a+row*b;
-    float u=float(x-a*f)/f,v=float(z-b*f)/f;
+    double u=double(x-a*f)/f,v=double(z-b*f)/f;
     if(u+v<=1)return h[0]*(1-u-v)+h[1]*u+h[row]*v;
     return h[1+row]*(u+v-1)+h[row]*(1-u)+h[1]*(1-v);
 }
@@ -168,9 +168,9 @@ struct Surface {
                 hi=parentGrid.hi.data()+(old-parentGrid.h.data());
             }
             for(I z=0;z<=len;z++)for(I x=0;x<=len;x++){
-                float val=raw[z*65+x],res=val-prolong(coarse,5,x,z,f);
-                g.lo[z*stride+x]=std::min(val,prolong(lo,row,x,z,f)+std::min(res,0.f))-.0005f;
-                g.hi[z*stride+x]=std::max(val,prolong(hi,row,x,z,f)+std::max(res,0.f))+.0005f;
+                double val=raw[z*65+x],res=val-prolong(coarse,5,x,z,f);
+                g.lo[z*stride+x]=float(std::min(val,prolong(lo,row,x,z,f)+std::min(res,0.))-.0005);
+                g.hi[z*stride+x]=float(std::max(val,prolong(hi,row,x,z,f)+std::max(res,0.))+.0005);
             }
             m.coarse+=stride*stride;
         }
@@ -181,9 +181,9 @@ struct Surface {
             const bool inheritedVertex=x%f==0&&z%f==0;
             float y=target;
             if(q<cam.duration||(!inheritedVertex&&w<cam.duration)){
-                float origin=prolong(old,row,x,z,f);
+                double origin=prolong(old,row,x,z,f);
                 m.phaseReads+=3;
-                y=inheritedVertex||!w?origin:origin+(target-prolong(coarse,5,x,z,f))*(float(w)/cam.duration);
+                y=float(inheritedVertex||!w?origin:origin+(target-prolong(coarse,5,x,z,f))*(double(w)/cam.duration));
             }
             auto& out=g.h[z*stride+x];
             if(!fresh){

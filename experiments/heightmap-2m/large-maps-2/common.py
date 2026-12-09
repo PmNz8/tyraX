@@ -35,6 +35,14 @@ def cameras(name,src):
             t=min(i,8400-i)*STEP/3e6
             add(22528,8192+40*t,12,90 if i<4200 else 270,19,0,40 if i<4200 else -40,
                 {0:'out',4200:'reverse'}.get(i,''))
+    if name=='descent':
+        # A separate 12 m/s descent with time for the cut to follow the eye.
+        for i in range(3001):
+            dt=max(0,min(i-360,2500))*STEP/3e6
+            h=max(2,500-12*dt)
+            pitch=0 if i<120 else 90 if i<240 else 65 if i<360 else max(17,65-1.2*dt)
+            add(11184+20*dt,27384,h,0,pitch,20 if 360<=i<2860 else 0,0,
+                {0:'horizon',120:'nadir',240:'oblique',360:'descend',2860:'land'}.get(i,''))
     assert out,name
     return out
 def case(mode='view',route='turn',b=0,r=4096,io='disc',size=32768,ladder='full',units=100,

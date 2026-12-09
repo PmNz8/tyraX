@@ -3,6 +3,10 @@ def finalist(s,route='turn',**kw):
     return dict(case(s,route,steps=16,units=kw.pop('units',192),group=True,**kw),yawGuard=True)
 
 def matrix(label):
+    if label=='descent':
+        for s in ('view','axis'):yield case(s,'descent')
+        for s in ('hull','belt'):yield finalist(s,'descent')
+        return
     if label=='qualification':
         for rt in ('turn','ridge','lap','walk','high','pressure','stress','flat','exposure','edge','jitter',
                    'orient','start','valley','long','exchange'):

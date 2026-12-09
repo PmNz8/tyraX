@@ -183,7 +183,11 @@ class Builder:
         t['motion']=m.motion;t['bakeNs']=int(self.times[0]);t['packNs']=int(self.times[1])
         t['records']=m.triangles*3;t['packBytes']=m.triangles*96
         t['boundBytes']=8*m.coarse;t['boundSamples']=m.coarse
-        t['samples']=m.sourceReads+3*(sim.collision is not None)
+        t['samples']=m.sourceReads+m.coarse+3*(sim.collision is not None)
+        t['boundInputReads']=9*m.coarse
+        t['versionsLive']=sum(self.nodes[i,3]**2*16+8*self.nodes[i,3]+1 for i in range(len(state))) if 4 in lad.f.values() else 81*len(state)
+        t['reservedStreamUsed']=t['packBytes']+m.packets*64+getattr(self,'prior',0)
+        self.prior=t['packBytes']+m.packets*64
         t['degenerates']=0
         assert m.newGrid==t['prepared'] and m.blendVertices<=81*c['units']
         sim.draw=self.tiles[:m.patches];sim.output=stream[:m.triangles]
@@ -221,6 +225,11 @@ class Cut:
         t['usedBytes']=self.mem['fixed']+len(ready)*self.mem['slot']
         t['requestedSplits']=len(want);t['readySplits']=sum(self.bank(k) in ready for k in want)
         t['desiredPages']=len(m.wanted)
+        t['residentPayload']=len(ready)*65*65*4
+        t['pageEpoch']=m.epoch
+        t['activePins']=len({self.bank(k) for k in self.state})
+        assert all(m.cache[self.bank(k)][0].ctypes.data+4*((k[2]*4*self.lad.f[k[0]]%64)*65+
+                   k[1]*4*self.lad.f[k[0]]%64)==self.address[k] for k in new)
         assert t['usedBytes']<=self.mem['full']<=c['ram']
         assert all(self.bank(k) in ready and all(new.get(a,0)>=q for a in self.lad.parents(k))for k,q in new.items())
         return t
