@@ -973,7 +973,7 @@ bool Runtime::renderTree(int l,int ix,int iz,Geometry* parent,const Vec4& eye,co
     tile.lastDrawFrame=frame;
     tile.bag.cacheWholeBody=unchangedDraws==ReplayDelay;
     tile.pinnedBatch=batchId;draws.push_back(&tile);++last.drawn[l];
-    const unsigned missing=AllQuadrants-__builtin_popcount(static_cast<unsigned>(effectiveMask));
+    const unsigned missing=4u-__builtin_popcount(static_cast<unsigned>(effectiveMask));
     const unsigned edge=QuadrantCells*stride(l);
     last.coverage[l]+=l ? missing*edge*edge : Cells*Cells;
     last.triangles+=2*(Cells*Cells-QuadrantCells*QuadrantCells*__builtin_popcount(static_cast<unsigned>(effectiveMask)));

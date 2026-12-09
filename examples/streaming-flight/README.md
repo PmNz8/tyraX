@@ -42,3 +42,9 @@ For repeatable timings, use PCSX2 on Windows with PINE enabled and the port numb
 python "$sample/tests/record.py" "$game/streaming-flight.iso" work/mixed-1 --elf "$game/bin/streaming-flight.elf.sym" --nm $nm --emulator $pcsx2 --port 28968 --mode 1 --rate 60 --seconds 96 --outer 1024 --horizon 4096 --reserve
 python "$sample/tests/record.py" "$game/streaming-flight.iso" work/high-1 --elf "$game/bin/streaming-flight.elf.sym" --nm $nm --emulator $pcsx2 --port 28968 --mode 4 --rate 60 --seconds 96 --outer 1024 --horizon 4096 --reserve
 ```
+
+## Coverage telemetry
+
+The terrain coverage counter is expressed in LOD0 cell areas. For a drawn patch above LOD0, the number of quadrants still covered by the parent is `4 - popcount(effectiveMask)`: each set mask bit marks a quadrant replaced by a child. `AllQuadrants` is the bit mask `0x0f`, not the quadrant count.
+
+The original benchmark snapshot `3471872` subtracted the popcount from 15, inflating coverage for LOD1–7. Archived results retain those historical values. The correction affects only coverage telemetry; LOD selection, culling, submitted geometry and triangle counts are unchanged. The PS2 benchmark has not been rerun for this counter-only fix.
