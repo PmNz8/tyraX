@@ -11,3 +11,11 @@ Keep Stage 3 bands of 0.001 ms for means, 0.01 for percentiles and 0.05 for isol
 Test the cost of rebuilding pointer commands when only contents change, constructing temporary boxes on updates and retaining more complete packet bodies across returns. Evaluate each in isolation before combination. Only a promising locked candidate gets the full campaign. The final choice must justify its complexity.
 
 Use a prepared external work directory per [Stage 3](../stage3/README.md#fresh-build-and-resume). From here run `py -3.14 -B s4lab.py $work controls`. A separate stage4 tree and runs/s4-* keep previous results intact. PR 7 remains frozen.
+
+## Gate A freeze
+
+Only `links_bounds` advances, with the original 250 update lifetime and Stage 3 game settings unchanged. The light ELF is `da96c281026f549c94bafd49c1fae7626cf50b8b3ce91e3e5de126d79ddbe9f4`. Two independent trials averaged 3.70511 and 3.70510 ms moving versus 3.93345, and 4.46001 and 4.45888 ms in the difficult turn versus 4.68264. Charged short RAM matched the control. Seven RGB views, 63 surfaces and the separate command and bounds checks passed.
+
+Reject extended retention even when conditioned on strip activity. Relative to the selected pair, its extra saving averaged 0.000225 ms in one exploratory lap. It used another 12,160 B of envelope and showed an isolated 0.388 ms loss against control on resuming motion. The pure pair keeps normal eviction. The long stationary reveal remains expensive. No retuning after this point.
+
+Use `py -3.14 -B campaign.py $work build main controls` for the five additional diagnostic links, 12 light boots, five paired zeros, manual and bad-input smoke tests and selected diagnostics. The earlier probe link and light screen are reused. Only index zero of each boot is excluded. No emulator runs overlap.

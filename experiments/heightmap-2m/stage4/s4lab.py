@@ -40,7 +40,7 @@ def archive3(w):
 def call(w,path,script,*args):
     subprocess.run([sys.executable,'-B',path/script,w,*args],check=True)
 def cases(w,tag,items):
-    path=base(w) if tag.startswith('ref') else build_path(w,tag)
+    path=base(w) if tag.startswith('ref') else build_path(w,tag.removesuffix('-repeat'))
     if items==['screen']:items=SHORT
     if items==['all']:items=MAIN+['zero-'+k for k in ROUTES]+['central','legacy','play','bad']
     call(w,path,'run.py','--label','s4-'+tag,*items)
