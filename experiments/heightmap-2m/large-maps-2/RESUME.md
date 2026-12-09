@@ -1,0 +1,7 @@
+# H2 host geometry study
+
+The [Stage 1 draft PR 9](https://github.com/PmNz8/tyraX/pull/9) points to [207bdeb68d378b1d77a05dff8a10d8646f3a7eef](https://github.com/PmNz8/tyraX/tree/207bdeb68d378b1d77a05dff8a10d8646f3a7eef/experiments/heightmap-2m/large-maps-1) against codex/h2-stage4. On 2026-12-09 the clean local tree, delivered PACKAGE.json and remote head matched. The PR is open and draft with auto-merge disabled. Preserve [PR 7](https://github.com/PmNz8/tyraX/pull/7) and [PR 8](https://github.com/PmNz8/tyraX/pull/8). All new work lives on codex/h2-large-maps-geometry alongside the immutable Stage 1 directory.
+
+Use the [original manifest](../large-maps-1/data/master.json) and [owner-accessible draft release](https://github.com/PmNz8/tyraX/releases/tag/untagged-0b3eec90c123d42a8773), tag h2-large-maps-master-1, asset H2-32768.f32, 1,073,872,900 bytes, SHA-256 f97cef5719a653f206956fadfe1631c2507497cd18fd4f5c7c96a8cd8ff74a30. The same file is in gen inside the Stage 1 ZIP. The [encoding ledger](../large-maps-1/data/pages.json) identifies the external base and page files. All four digests and both page directories matched before development. No regeneration of terrain.
+
+Replayed the guarded 64-cell disc cases turn/view at 7,168 and jitter/axis at 20,480. All 782 updates matched the archived non-timing counters, settings, memory, final media state, errors and all 80 sampled views. Ratios were 0.34003536132015594 and 0.7836418056319101. See the [experiment protocol](README.md).
