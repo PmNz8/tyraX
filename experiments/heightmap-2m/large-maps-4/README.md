@@ -1,4 +1,8 @@
-# H2 large maps 4
+# H2 large maps 4 · stable contact and native replay
+
+**Keep B1 as the baseline. Retain C1 as a partial candidate.** C1 matches F1 at 20/32 deadlines and 15/32 sustained windows. It trades a longer initial hold for reliable contact on the sampled continuous routes. At a 3000-triangle ceiling turn improves from 1.45% to 75.18% versus F1. The native replay puts visibility and stream preparation first for subsequent profiling. Physical hardware and the 10 ms target remain unverified.
+
+[Decisions in Polish](RAPORT_PL.md) · [Recovery and exact commands](RESUME.md) · [PC method](METHOD.md) · [EE method and memory](EE_METHOD.md) · [Draft PR 12](https://github.com/PmNz8/tyraX/pull/12)
 
 Stacked on the [unchanged third experiment](https://github.com/PmNz8/tyraX/pull/11). Standalone research. No engine, SDK, old benchmark or game project is patched. [Plan](plan.json) fixes the finalists, holdout seed, pressure, video and guest windows before dense qualification. All three use M1. Historical ratios, endpoints, clocks and limits come from the parent protocol.
 
@@ -10,8 +14,16 @@ On overflow the same unpublished bank is rewritten once. Order the active hierar
 
 The [screen](results/pilots.json.gz) contrasts probing alone, twice as fast initial phases and both. Single-policy tests left repeat blocks, the unrestricted boost doubled some jumps, and even both failed on exchange. C1 bounds the boost, adds readiness and a trend check, and is the only new finalist. Pilot results are archived separately. EE input selection includes original worst work ticks and a forced failure path, independently of PC outcome.
 
-## Evidence checkpoint
+## Evidence
 
 The full 150-run matrix, 16 silent clips and per-tick records are in results. The native harness uses the frozen TyraX links_bounds archive, SDK v2.0.0 and EE GCC 15.2.0. The first 165 guest preflight steps reproduced the ordered decisions, phases, XZ stream and output sizes, with an explicit precision failure on the diagnostic B1S. A separate run records a preflight, warm pass and three repeats. These are PCSX2 functional and modeled-clock results only. The physical console and a complete streaming game remain unmeasured.
 
-The guest first uses the ready-page tape, native selection and native phase progression. No assets, drivers, memory cards, original PCSX2 settings or BIOS are included in the repository. The C1 startup guard and activation of accelerated progression are not included in the guest windows. Use collect.py verify results/ee for the losslessly encoded preflight evidence.
+The guest uses the ready-page tape, native selection and native phase progression. Only small source inputs and the extracted working set are supplied. Drivers, memory cards, original PCSX2 installation and BIOS are excluded. The C1 startup guard and activation of accelerated progression are outside the guest windows. Use the collector on both the independent check and the complete measurement.
+
+| Question | Evidence |
+|---|---|
+| Which deadlines and windows held? | [Historical events](results/EVENTS.md), [all windows](results/WINDOWS.md), [sequences](results/film) |
+| What moved and what waited? | [Contact and stopped player](results/GROUND.md), [work](results/WORK.md), [bands](results/BANDS.md) |
+| What fits? | [Trials](results/CASES.md), [pressure](results/LIMITS.md), [topology](results/proof.json.gz) |
+| What was timed? | [Host](results/HOST.md), [guest](results/EE.md), [distributions](results/EE_DISTRIBUTIONS.md) |
+| Can this be checked independently? | [Receipt](MANIFEST.json), [measured ELF](ee/H4.elf), [replay](ee/replay.bin), [build](ee/build.json), [independent rebuild](results/independent.txt) |

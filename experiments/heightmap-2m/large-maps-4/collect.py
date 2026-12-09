@@ -5,6 +5,7 @@ import numpy as np
 D=Path(__file__).resolve().parent
 KIT=D/'ee'
 NAMES='magic tape frame kind pass bad crc underLo underHi whole begin choose publish bake pack cpu copy send drain finish service end present tri writes new retained cells seams tests support dependencies desired active moving dirty origin residual discarded excess counts countCells planes kept sequences allocation heap brk stack ready tiles reads bounds attempts projected lookups packets qwords insideWait waits unknown stored rejected firstCells'.split()
+NAMES+=['dry','dryFaces','dryCells','dryTiles']
 META='magic version columns tapes pages replay pools planner surface grid bank tiles vertices bags renderer pipeline frame info paint node record mark tile pointers sp before initialized prepared usable brk high width height rate fov near far audit model color cycles bus initialSequence vec'.split()
 ARMS=['B1','F1','C1','B1Q','B1S']
 COST='whole begin choose publish bake pack cpu copy send drain finish service end present insideWait'.split()
@@ -19,11 +20,11 @@ def dist(items):
                 **dict(zip(['median','p95','p99'],map(float,np.percentile(a,[50,95,99])))))
 def decode(blob):
     a=np.frombuffer(blob,'<u4');meta=dict(zip(META,a[:44].tolist()))
-    assert len(META)==44 and len(NAMES)==64 and meta['magic']==0x34484545 and meta['version']==2
-    tail=a[-8:].tolist();assert tail[0]==0x34454e44
+    assert len(META)==44 and len(NAMES)==68 and meta['magic']==0x34484545 and meta['version']==3
+    tail=a[-12:].tolist();assert tail[0]==0x34454e44
     assert abs(meta['cycles']/meta['bus']-2)<.01
     rows=[]
-    for r in a[300:-8].reshape(-1,64):
+    for r in a[300:-12].reshape(-1,68):
         t=dict(zip(NAMES,r.tolist()));assert t['magic']==0x344c4f47
         t['under']=struct.unpack('<d',r[7:9].tobytes())[0]
         assert t['bad']==0 and t['unknown']==0 and t['packets']>0 and t['qwords']>0
@@ -31,6 +32,7 @@ def decode(blob):
         assert t['whole']==t['begin']+t['service']+t['end']
         assert t['service']==t['cpu']+t['copy']+t['send']+t['drain']+t['finish']
         assert t['insideWait']<=t['send'] and t['present']<=t['end']
+        assert t['dryFaces']==t['tri'] and t['dryTiles']==t['tiles'] and t['dryCells']==t['cells']
         rows.append(t)
     return meta,tail,rows,a[44:300].tolist()
 def oracle(ref,r):
@@ -67,7 +69,9 @@ def audit(guest,rows,tapes,delta=False):
     assert pos==len(guest)
     return tests,b''.join(patch),hashbytes(b''.join(recovered))
 def process(source,dst,emulated,verify=False):
-    meta,tail,rows,over=decode((source/'H4.bin').read_bytes())
+    blob=(source/'H4.bin').read_bytes()
+    assert not (source/'H4.fail').exists() and (source/'H4.done').read_bytes()==blob[-48:], 'Missing or mismatched completion record'
+    meta,tail,rows,over=decode(blob)
     tapes=load(KIT/'replay.json.gz')['tapes']
     assert meta['replay']==(KIT/'replay.bin').stat().st_size
     seen={};work={}
@@ -91,6 +95,7 @@ def process(source,dst,emulated,verify=False):
     if verify:
         saved=load(source/'measure.json.gz')
         assert saved['checkHash']==digest and saved['checks']==checks and saved['rows']==rows
+        assert saved['meta']==meta and saved['tail']==tail and saved['clock']==over
         return
     dst.mkdir(exist_ok=True,parents=True)
     (dst/'check.xor.gz').write_bytes(gzip.compress(patch,mtime=0))

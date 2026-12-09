@@ -178,16 +178,22 @@ void sequence(const Tape& tape,U kind,U rep){
         for(I i=0;i<p.n;i++)active+=p.active[i].q<16;
         for(I i=0;i<p.n;i++)changed+=s.grids[s.positions[i]].dirty;
         U Y[2];memcpy(Y,&ground,8);
-        const U row[]={0x344c4f47,tape.id,f.i,kind,rep,bad,hash,Y[0],Y[1],
+        U row[]={0x344c4f47,tape.id,f.i,kind,rep,bad,hash,Y[0],Y[1],
             z-frame,a-frame,b-a,d-b,e-d,h-e,h-a,u-h,v-u,w-v,y-w,y-a,z-y,stall,
             U(m.sent),U(m.vertices),U(m.newGrid),U(m.retained),U(m.cellTests),U(m.extra),
             U(p.tests),U(p.support),U(p.probes),U(p.count),U(p.n),active,changed,
             U(x[1]),U(x[2]),U(x[7]),U(x[8]),U(x[12]),U(x[13]),U(x[6]),U(x[15]),
             chains,U(malloc_usable_size(s.grids[0].h.data())),__malloc_max_total_mem,U(sbrk(0)),maxStack,
             U(f.ready),U(m.tiles),U(m.sourceReads),U(m.coarse),U(x[11]),U(x[16]),U(m.lookup),
-            submitted,qwords,waitTicks,waitCount,unknown,U(m.stored),U(m.rejected),U(x[10])};
-        static_assert(sizeof(row)==64*4);
-        record(row,64);
+            submitted,qwords,waitTicks,waitCount,unknown,U(m.stored),U(m.rejected),U(x[10]),0,0,0,0};
+        static_assert(sizeof(row)==68*4);
+        // A separate hot count on precisely the final cut. All direct intervals and
+        // validation are already closed. No record or active grid is changed.
+        s.counting=true;s.rewind();
+        U beginDry=stamp();s.pack();U endDry=stamp();
+        row[64]=endDry-beginDry;row[65]=m.sent;row[66]=m.cellTests;row[67]=m.tiles;
+        if(row[65]!=row[23]||row[66]!=row[27]||row[67]!=row[50])fail(6,tape.id,f.i);
+        record(row,68);
         if(bad&&kind!=4){printf("H4 mismatch %u %u %u %u\n",tape.id,f.i,kind,bad);fflush(logFile);}
     }
 }
@@ -226,7 +232,7 @@ int main(){
     auto ab=GetTimerSystemTime();U aa=stamp();
     for(int i=0;i<4;i++)graph_wait_vsync();
     U ac=stamp();auto ad=GetTimerSystemTime();
-    const U meta[]={0x34484545,2,64,header[1],pageCount,U(inputEnd-input),sizeof(pool),sizeof(Planner),
+    const U meta[]={0x34484545,3,68,header[1],pageCount,U(inputEnd-input),sizeof(pool),sizeof(Planner),
         sizeof(Surface),sizeof(Grid),sizeof(Banks),sizeof(pool.tiles),sizeof(tx::vertices),sizeof(tx::bags),
         sizeof(tx::view),sizeof(tx::pipe),sizeof(Frame),sizeof(tx::info),sizeof(tx::paint),sizeof(Node),sizeof(Record),
         sizeof(Mark),sizeof(Tile),sizeof(pool.raw),rootSP,heapBase,rx,highHeap,reserve,U(sbrk(0)),__malloc_max_total_mem,
@@ -241,8 +247,12 @@ int main(){
     auto delta=GetTimerSystemTime()-wall;U cb=stamp();
     fclose(checks);checks=nullptr;
     if(!shortRun)for(U r=1;r<=4;r++)sweep(r);
-    const U tail[]={0x34454e44,cb-ca,U(delta),U(delta>>32),__malloc_max_total_mem,U(sbrk(0)),maxStack,U(shortRun!=nullptr)};
-    record(tail,8);fclose(logFile);
+    auto& q=tx::pipe.core.qbufferRenderer;
+    U maxQ=0;
+    for(U i=0;i<q.kPacketCount;i++)maxQ+=q.packets[i]->max_qwords_count;
+    const U tail[]={0x34454e44,cb-ca,U(delta),U(delta>>32),__malloc_max_total_mem,U(sbrk(0)),maxStack,
+                    q.kPacketCount,maxQ,sizeof(packet2_t),q.packetSize,U(shortRun!=nullptr)};
+    record(tail,12);fclose(logFile);
     FILE* end=fopen("host:H4.done","wb");
     if(end){append(end,tail,sizeof(tail));fclose(end);}
     printf("H4 completed\n");SleepThread();return 0;
