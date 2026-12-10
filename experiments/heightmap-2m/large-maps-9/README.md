@@ -2,6 +2,20 @@
 
 This experiment uses the unmodified stage 8 backup on [draft #16](https://github.com/PmNz8/tyraX/pull/16), handoff f273b213ebe91b37e23e1e72bf3d592974e61694, measured guest sources 54e6978493a1eb713230c8dacefb21a071609c57. It targets the pinned renderer, mode 12, scope 3, terrain 16179, geometry 15 and policy 4. No engine changes. All guest measurements use the PCSX2 software renderer.
 
+## Decision
+
+Keep the local play DVD with policy 2 and the b192ebd6 support loop. Qualification remains partial. The three short 40 m/s runs had 0/3561 late scenes. At 20 m/s the count was 1/7116. Two 6464 m runs at each speed gave 3/39106 late scenes at 20 and 2/19736 at 40. The worst 47.762 ms included 40.628 ms between the drained VIF queue and completed GS fence plus releases. No hardware claim. The two minimal full-scene replays also exceeded a period on the long runs.
+
+Continuous quality reached 180/180 for stationary rotation in both views, 540/540 for mixed input and 800/800 in the historical flight. The historical diagonal remains 734/800 in the first candidate. The independent 76 m/s turn reached 625/625 after preparation. In that separate zone the projected actor left the image bounds on 16 warmup steps while movement was denied. Full phase still lags. The short T service target holds with the old view. The chase control exceeds 10 ms twice at 40 m/s. The screen does not imply a guarantee on arbitrary trajectories.
+
+The release process peaked at 6,733,824 B, against 10 MiB. The comparable terrain charge is 4,020,572 B. GS residency is 2,998,272 B. Each long route used 116 keys, 131 evictions and 66 different keys requested again after eviction. Details are in [the tables](results/RESULTS.md), [frame comparisons](results/live-comparison.json), [event paths](results/live-causes.json), [poses](results/poses.json), [visible pixels](results/pixels.json) and [the replay guide](RESUME.md). The source index covers 106 runs, including preflight and diagnostics. Do not mix the first-candidate labels with the release labels.
+
+| Terrain | Same frame with scenery |
+|---|---|
+| ![Terrain](docs/img/stage9-ground.png) | ![Village](docs/img/stage9-village.png) |
+
+These are direct software GS readbacks at step 40. The local package includes the animated-player captures and the Polish report. The colour-key check found a maximum of 12 contributing buildings in short flight and 13 during mixed controls, out of at most 16 submitted. A one-channel edge rounding loss is excluded by counting only exact palette colours. Four or more pixels per instance give the same peaks. Report the filtered count separately from the conservative candidate count.
+
 ## Inputs and lock
 
 The base and pages retain the [stage 8 identities](../large-maps-8/RESUME.md). Before any changes, the archived DVD booted without HostFS through frame 900. With the original guest, 40 m/s took 6.924 ms on average, 0 of 1187 over 10 ms and 1187 geometry passes. Stationary rotation reached 165/180 with the 89.3% minimum. See [receipts](results/pin).
@@ -26,7 +40,7 @@ The pilot [contact diagnostic](results/support) found up to 0.461 m of pose pene
 
 The [first fitted run](results/audit/fit/mix_2_1_3.json) brought walking error down to 0.0000153 m. The [first timed candidate](results/final/mix_2_1_3) then missed 79 of 540 mixed deadlines. On step 67 actor preparation alone cost 7.58 ms. Qualify one targeted revision of the same scene and planner, using local float height deltas for the actor support loop only. Keep all pose points and the separate high precision checks. This code only executes below 5 m. The earlier guests are named final, check and dvd. The second set is live, proof and play. Keep both series separate. The first disc [booted through frame 900](results/dvd/disc/guest.txt) with the model and textures loaded.
 
-## Interim evidence
+## First candidate and follow-up
 
 The first set completes all four long runs at 6464 m, using 116 distinct keys and 131 evictions each. Complete ownership and CRC checks use [review9.py](review9.py). The [initial comparison](results/final-comparison.json) shows one 20 m/s scene overrun in 7116 controlled steps and zero in 3561 at 40 m/s. Long runs show occasional larger shared-fence waits. Keep them in the evidence. The revised fit reduces the mixed peak from 18.692 to 11.523 ms, with 0 of 540 above budget.
 

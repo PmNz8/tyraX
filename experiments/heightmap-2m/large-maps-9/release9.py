@@ -54,6 +54,10 @@ def kit():
                 yield name,z.read(name)
 def analysis(path):
     idx=verify();items=dict(kit())
+    for name,h in load(R/'offline.json')['observer'].items():
+        file=Path(os.environ['H2HOST'])/name
+        assert sha(file)==h
+        items['host/'+name]=file
     for p in sorted(D.rglob('*')):
         if not p.is_file():continue
         rel=p.relative_to(D).as_posix()

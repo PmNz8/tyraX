@@ -158,6 +158,13 @@ def compare(arm='final'):
         pairs[case]=dict(lengths=[len(a),len(b)],maxError={k:max(abs(x[k]-y[k])for x,y in zip(a,b))
              for k in 'px pz x z h eye yaw pitch vx vz dt clip sample phase submitted decor'.split()})
     save(R/(arm+'-comparison.json'),dict(groups=out,pairs=pairs))
+    for speed in [20,40]:
+        long=[R/arm/f'long{speed}-{rep}_2_1_3' for rep in [1,2]]
+        if all((f/'run.json').exists()for f in long):
+            trials=[read(f)for f in long]
+            save(R/(arm+'-long'+str(speed)+'.json'),dict(
+                play=costs([r[m['prepare']:]for m,t,r in trials]),
+                prepare=costs([r[:m['prepare']]for m,t,r in trials])))
 def causes(arm='final'):
     sim=paths8.q.host(SRC,HOST);result={}
     for name in ['pivot_2_0_0','pivot_0_1_3','pivot_2_1_3','mix_0_1_3','mix_2_1_3','flight_2_0_0',
