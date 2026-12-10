@@ -1,0 +1,5036 @@
+{
+  "larger-fullbase40": {
+    "all": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568,
+        "min": 568
+      },
+      "align": {
+        "maximum": 1.2030707465277777,
+        "mean": 0.11844974451048101,
+        "median": 0.0830078125,
+        "min": 0.012664794921875
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "decor": {
+        "maximum": 1206,
+        "mean": 905.3765796124684,
+        "median": 1128,
+        "min": 0
+      },
+      "drain": {
+        "maximum": 0.00543212890625,
+        "mean": 0.00543212890625,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 9.736619737413195,
+        "mean": 7.454389519355067,
+        "median": 7.42317369249132,
+        "min": 5.328077528211805
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "install": {
+        "maximum": 1,
+        "mean": 0.012636899747262006,
+        "median": 0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 16.73581271701389,
+        "mean": 16.683349115174774,
+        "median": 16.683349609375,
+        "min": 16.630788167317707
+      },
+      "io": {
+        "maximum": 0.7704840766059028,
+        "mean": 0.11615780383407048,
+        "median": 0.1234469943576389,
+        "min": 0.07967122395833333
+      },
+      "issued": {
+        "maximum": 21,
+        "mean": 17.12299915754002,
+        "median": 17,
+        "min": 14
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 2.9460825610783488,
+        "median": 3,
+        "min": 2
+      },
+      "modelRelease": {
+        "maximum": 0.013858371310763888,
+        "mean": 0.0057657273899073495,
+        "median": 0.006568060980902778,
+        "min": 0.0022413465711805555
+      },
+      "modelSend": {
+        "maximum": 0.657958984375,
+        "mean": 0.4668590299625427,
+        "median": 0.5273980034722222,
+        "min": 0.16936238606770834
+      },
+      "n": 3561,
+      "new": {
+        "maximum": 4,
+        "mean": 0.6857624262847515,
+        "median": 0,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 192,
+        "mean": 191.8340353833193,
+        "median": 192,
+        "min": 172
+      },
+      "objectBags": {
+        "maximum": 3,
+        "mean": 2.486099410278012,
+        "median": 3,
+        "min": 0
+      },
+      "pack": {
+        "maximum": 3.7260810004340277,
+        "mean": 2.5613056551726094,
+        "median": 2.5806070963541665,
+        "min": 1.8698357476128473
+      },
+      "read": {
+        "maximum": 1,
+        "mean": 0.061499578770008424,
+        "median": 0,
+        "min": 0
+      },
+      "rebuilt": {
+        "maximum": 24,
+        "mean": 18.796967144060655,
+        "median": 24,
+        "min": 0
+      },
+      "requestPage": {
+        "maximum": 1,
+        "mean": 0.012636899747262006,
+        "median": 0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "send": {
+        "maximum": 2.0286797417534723,
+        "mean": 1.577728154361778,
+        "median": 1.6356845431857638,
+        "min": 1.1172892252604167
+      },
+      "service": {
+        "maximum": 11.30112033420139,
+        "mean": 9.175288602838561,
+        "median": 9.207489013671875,
+        "min": 6.893669976128472
+      },
+      "submitted": {
+        "maximum": 24,
+        "mean": 18.796967144060655,
+        "median": 24,
+        "min": 0
+      },
+      "terrainBags": {
+        "maximum": 16,
+        "mean": 12.770008424599832,
+        "median": 13,
+        "min": 9
+      },
+      "terrainRelease": {
+        "maximum": 0.045481363932291664,
+        "mean": 0.03217994199311991,
+        "median": 0.033057318793402776,
+        "min": 0.019324408637152776
+      },
+      "tri": {
+        "maximum": 6567,
+        "mean": 5155.545914069082,
+        "median": 5402,
+        "min": 3522
+      },
+      "uv": {
+        "maximum": 0.5513543023003472,
+        "mean": 0.43295140111534536,
+        "median": 0.453643798828125,
+        "min": 0.295867919921875
+      }
+    },
+    "incidents": [
+      {
+        "actors": 568,
+        "align": 12.333628336588541,
+        "busyAfter": 0,
+        "case": "speed40-1_2_1_3",
+        "changed": 0,
+        "decor": 1202,
+        "drain": 0.00543212890625,
+        "end": 16.13593207465278,
+        "index": -180,
+        "inflight": 1,
+        "install": 0,
+        "interval": 33.37300279405382,
+        "io": 0.1294793023003472,
+        "issued": 6,
+        "materials": 3,
+        "modelRelease": 0.006568060980902778,
+        "modelSend": 0.9721917046440972,
+        "n": 0,
+        "new": 0,
+        "objectBags": 3,
+        "pack": 0.3669772677951389,
+        "read": 1,
+        "rebuilt": 24,
+        "requestPage": 1,
+        "reused": 0,
+        "send": 0.2595486111111111,
+        "service": 17.236548529730904,
+        "submitted": 24,
+        "terrainBags": 1,
+        "terrainRelease": 0.0014207628038194445,
+        "tri": 318,
+        "uv": 0.0269775390625
+      },
+      {
+        "actors": 568,
+        "align": 12.544742160373264,
+        "busyAfter": 0,
+        "case": "speed40-2_2_1_3",
+        "changed": 0,
+        "decor": 1202,
+        "drain": 0.00543212890625,
+        "end": 15.924818250868055,
+        "index": -180,
+        "inflight": 1,
+        "install": 0,
+        "interval": 33.37300279405382,
+        "io": 0.1294793023003472,
+        "issued": 6,
+        "materials": 3,
+        "modelRelease": 0.006568060980902778,
+        "modelSend": 0.9721917046440972,
+        "n": 0,
+        "new": 0,
+        "objectBags": 3,
+        "pack": 0.3669772677951389,
+        "read": 1,
+        "rebuilt": 24,
+        "requestPage": 1,
+        "reused": 0,
+        "send": 0.2595486111111111,
+        "service": 17.447662353515625,
+        "submitted": 24,
+        "terrainBags": 1,
+        "terrainRelease": 0.0014207628038194445,
+        "tri": 318,
+        "uv": 0.0269775390625
+      },
+      {
+        "actors": 568,
+        "align": 13.035990397135416,
+        "busyAfter": 0,
+        "case": "speed40-3_2_1_3",
+        "changed": 0,
+        "decor": 1202,
+        "drain": 0.00543212890625,
+        "end": 15.433570014105904,
+        "index": -180,
+        "inflight": 1,
+        "install": 0,
+        "interval": 33.37300279405382,
+        "io": 0.1294793023003472,
+        "issued": 6,
+        "materials": 3,
+        "modelRelease": 0.006568060980902778,
+        "modelSend": 0.9721917046440972,
+        "n": 0,
+        "new": 0,
+        "objectBags": 3,
+        "pack": 0.3669772677951389,
+        "read": 1,
+        "rebuilt": 24,
+        "requestPage": 1,
+        "reused": 0,
+        "send": 0.2595486111111111,
+        "service": 17.93891059027778,
+        "submitted": 24,
+        "terrainBags": 1,
+        "terrainRelease": 0.0014207628038194445,
+        "tri": 318,
+        "uv": 0.0269775390625
+      }
+    ],
+    "late": {
+      "n": 0
+    },
+    "warmLate": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568,
+        "min": 568
+      },
+      "align": {
+        "maximum": 13.035990397135416,
+        "mean": 12.638120298032407,
+        "median": 12.544742160373264,
+        "min": 12.333628336588541
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "decor": {
+        "maximum": 1202,
+        "mean": 1202,
+        "median": 1202,
+        "min": 1202
+      },
+      "drain": {
+        "maximum": 0.00543212890625,
+        "mean": 0.00543212890625,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 16.13593207465278,
+        "mean": 15.831440113208913,
+        "median": 15.924818250868055,
+        "min": 15.433570014105904
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "install": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 33.37300279405382,
+        "mean": 33.37300279405382,
+        "median": 33.37300279405382,
+        "min": 33.37300279405382
+      },
+      "io": {
+        "maximum": 0.1294793023003472,
+        "mean": 0.1294793023003472,
+        "median": 0.1294793023003472,
+        "min": 0.1294793023003472
+      },
+      "issued": {
+        "maximum": 6,
+        "mean": 6,
+        "median": 6,
+        "min": 6
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 3,
+        "median": 3,
+        "min": 3
+      },
+      "modelRelease": {
+        "maximum": 0.006568060980902778,
+        "mean": 0.006568060980902778,
+        "median": 0.006568060980902778,
+        "min": 0.006568060980902778
+      },
+      "modelSend": {
+        "maximum": 0.9721917046440972,
+        "mean": 0.9721917046440972,
+        "median": 0.9721917046440972,
+        "min": 0.9721917046440972
+      },
+      "n": 3,
+      "new": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "objectBags": {
+        "maximum": 3,
+        "mean": 3,
+        "median": 3,
+        "min": 3
+      },
+      "pack": {
+        "maximum": 0.3669772677951389,
+        "mean": 0.3669772677951389,
+        "median": 0.3669772677951389,
+        "min": 0.3669772677951389
+      },
+      "read": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "rebuilt": {
+        "maximum": 24,
+        "mean": 24,
+        "median": 24,
+        "min": 24
+      },
+      "requestPage": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "reused": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "send": {
+        "maximum": 0.2595486111111111,
+        "mean": 0.2595486111111111,
+        "median": 0.2595486111111111,
+        "min": 0.2595486111111111
+      },
+      "service": {
+        "maximum": 17.93891059027778,
+        "mean": 17.54104049117477,
+        "median": 17.447662353515625,
+        "min": 17.236548529730904
+      },
+      "submitted": {
+        "maximum": 24,
+        "mean": 24,
+        "median": 24,
+        "min": 24
+      },
+      "terrainBags": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "terrainRelease": {
+        "maximum": 0.0014207628038194445,
+        "mean": 0.0014207628038194445,
+        "median": 0.0014207628038194445,
+        "min": 0.0014207628038194445
+      },
+      "tri": {
+        "maximum": 318,
+        "mean": 318,
+        "median": 318,
+        "min": 318
+      },
+      "uv": {
+        "maximum": 0.0269775390625,
+        "mean": 0.0269775390625,
+        "median": 0.0269775390625,
+        "min": 0.0269775390625
+      }
+    }
+  },
+  "larger-fulllive40": {
+    "all": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568,
+        "min": 568
+      },
+      "align": {
+        "maximum": 3.455844455295139,
+        "mean": 0.11992241357350268,
+        "median": 0.08644951714409722,
+        "min": 0.009884304470486112
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "decor": {
+        "maximum": 1206,
+        "mean": 905.3765796124684,
+        "median": 1128,
+        "min": 0
+      },
+      "drain": {
+        "maximum": 0.005537245008680556,
+        "mean": 0.005432187943656588,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 10.04079861111111,
+        "mean": 8.294646687364649,
+        "median": 8.26145765516493,
+        "min": 5.133965386284722
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "install": {
+        "maximum": 1,
+        "mean": 0.012636899747262006,
+        "median": 0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 16.735877143012154,
+        "mean": 16.683349126601367,
+        "median": 16.683349609375,
+        "min": 16.630733913845486
+      },
+      "io": {
+        "maximum": 0.7759195963541666,
+        "mean": 0.11616303054898602,
+        "median": 0.12345716688368055,
+        "min": 0.079681396484375
+      },
+      "issued": {
+        "maximum": 21,
+        "mean": 17.12299915754002,
+        "median": 17,
+        "min": 14
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 2.9460825610783488,
+        "median": 3,
+        "min": 2
+      },
+      "modelRelease": {
+        "maximum": 0.006568060980902778,
+        "mean": 0.0057636801250014625,
+        "median": 0.006568060980902778,
+        "min": 0.0022413465711805555
+      },
+      "modelSend": {
+        "maximum": 0.6577521430121528,
+        "mean": 0.4666066774247295,
+        "median": 0.5270555284288194,
+        "min": 0.1692843967013889
+      },
+      "n": 3561,
+      "new": {
+        "maximum": 4,
+        "mean": 0.6857624262847515,
+        "median": 0,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 192,
+        "mean": 191.8340353833193,
+        "median": 192,
+        "min": 172
+      },
+      "objectBags": {
+        "maximum": 3,
+        "mean": 2.486099410278012,
+        "median": 3,
+        "min": 0
+      },
+      "pack": {
+        "maximum": 3.5937025282118054,
+        "mean": 2.4316995338573966,
+        "median": 2.447536892361111,
+        "min": 1.7642144097222223
+      },
+      "read": {
+        "maximum": 1,
+        "mean": 0.061499578770008424,
+        "median": 0,
+        "min": 0
+      },
+      "rebuilt": {
+        "maximum": 24,
+        "mean": 4.286436394271272,
+        "median": 3,
+        "min": 0
+      },
+      "requestPage": {
+        "maximum": 1,
+        "mean": 0.012636899747262006,
+        "median": 0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 24,
+        "mean": 14.510530749789385,
+        "median": 18,
+        "min": 0
+      },
+      "send": {
+        "maximum": 2.0289408365885415,
+        "mean": 1.577477113977937,
+        "median": 1.6355929904513888,
+        "min": 1.1169840494791667
+      },
+      "service": {
+        "maximum": 11.496195475260416,
+        "mean": 8.334717057782248,
+        "median": 8.368106418185764,
+        "min": 6.589209662543403
+      },
+      "submitted": {
+        "maximum": 24,
+        "mean": 18.796967144060655,
+        "median": 24,
+        "min": 0
+      },
+      "terrainBags": {
+        "maximum": 16,
+        "mean": 12.770008424599832,
+        "median": 13,
+        "min": 9
+      },
+      "terrainRelease": {
+        "maximum": 0.045501708984375,
+        "mean": 0.0321982274014863,
+        "median": 0.03307766384548611,
+        "min": 0.019344753689236112
+      },
+      "tri": {
+        "maximum": 6567,
+        "mean": 5155.545914069082,
+        "median": 5402,
+        "min": 3522
+      },
+      "uv": {
+        "maximum": 0.4931403266059028,
+        "mean": 0.38718838019059926,
+        "median": 0.4058024088541667,
+        "min": 0.2647603352864583
+      }
+    },
+    "incidents": [
+      {
+        "actors": 568,
+        "align": 12.747734917534721,
+        "busyAfter": 0,
+        "case": "speed40-1_10_1_3",
+        "changed": 0,
+        "decor": 1202,
+        "drain": 0.00543212890625,
+        "end": 15.977071126302084,
+        "index": -180,
+        "inflight": 1,
+        "install": 0,
+        "interval": 33.37299262152778,
+        "io": 0.12928602430555555,
+        "issued": 6,
+        "materials": 3,
+        "modelRelease": 0.006568060980902778,
+        "modelSend": 0.9722154405381944,
+        "n": 0,
+        "new": 0,
+        "objectBags": 3,
+        "pack": 0.3610568576388889,
+        "read": 1,
+        "rebuilt": 24,
+        "requestPage": 1,
+        "reused": 0,
+        "send": 0.2608812120225694,
+        "service": 17.395402696397568,
+        "submitted": 24,
+        "terrainBags": 1,
+        "terrainRelease": 0.0014411078559027778,
+        "tri": 318,
+        "uv": 0.024136013454861112
+      },
+      {
+        "actors": 568,
+        "align": 14.556952582465279,
+        "busyAfter": 0,
+        "case": "speed40-2_10_1_3",
+        "changed": 0,
+        "decor": 1202,
+        "drain": 0.00543212890625,
+        "end": 14.167853461371529,
+        "index": -180,
+        "inflight": 1,
+        "install": 0,
+        "interval": 33.37299262152778,
+        "io": 0.12928602430555555,
+        "issued": 6,
+        "materials": 3,
+        "modelRelease": 0.006568060980902778,
+        "modelSend": 0.9722154405381944,
+        "n": 0,
+        "new": 0,
+        "objectBags": 3,
+        "pack": 0.3610568576388889,
+        "read": 1,
+        "rebuilt": 24,
+        "requestPage": 1,
+        "reused": 0,
+        "send": 0.2608812120225694,
+        "service": 19.204620361328125,
+        "submitted": 24,
+        "terrainBags": 1,
+        "terrainRelease": 0.0014411078559027778,
+        "tri": 318,
+        "uv": 0.024136013454861112
+      },
+      {
+        "actors": 568,
+        "align": 12.872975667317709,
+        "busyAfter": 0,
+        "case": "speed40-3_10_1_3",
+        "changed": 0,
+        "decor": 1202,
+        "drain": 0.00543212890625,
+        "end": 15.851830376519096,
+        "index": -180,
+        "inflight": 1,
+        "install": 0,
+        "interval": 33.37299262152778,
+        "io": 0.12928602430555555,
+        "issued": 6,
+        "materials": 3,
+        "modelRelease": 0.006568060980902778,
+        "modelSend": 0.9722154405381944,
+        "n": 0,
+        "new": 0,
+        "objectBags": 3,
+        "pack": 0.3610568576388889,
+        "read": 1,
+        "rebuilt": 24,
+        "requestPage": 1,
+        "reused": 0,
+        "send": 0.2608812120225694,
+        "service": 17.520643446180557,
+        "submitted": 24,
+        "terrainBags": 1,
+        "terrainRelease": 0.0014411078559027778,
+        "tri": 318,
+        "uv": 0.024136013454861112
+      },
+      {
+        "actors": 568,
+        "align": 44.90038045247396,
+        "busyAfter": 0,
+        "case": "speed40-3_10_1_3",
+        "changed": 0,
+        "decor": 1202,
+        "drain": 0.00543212890625,
+        "end": 3.1046278211805554,
+        "index": -176,
+        "inflight": 1,
+        "install": 0,
+        "interval": 50.05005900065104,
+        "io": 0.055596245659722224,
+        "issued": 6,
+        "materials": 3,
+        "modelRelease": 0.006568060980902778,
+        "modelSend": 0.5317281087239584,
+        "n": 0,
+        "new": 0,
+        "objectBags": 3,
+        "pack": 0.3610195583767361,
+        "read": 1,
+        "rebuilt": 0,
+        "requestPage": 0,
+        "reused": 24,
+        "send": 0.1396721733940972,
+        "service": 46.899627685546875,
+        "submitted": 24,
+        "terrainBags": 1,
+        "terrainRelease": 0.0014411078559027778,
+        "tri": 318,
+        "uv": 0.024136013454861112
+      }
+    ],
+    "late": {
+      "n": 0
+    },
+    "warmLate": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568.0,
+        "min": 568
+      },
+      "align": {
+        "maximum": 44.90038045247396,
+        "mean": 21.269510904947918,
+        "median": 13.714964124891495,
+        "min": 12.747734917534721
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "decor": {
+        "maximum": 1202,
+        "mean": 1202,
+        "median": 1202.0,
+        "min": 1202
+      },
+      "drain": {
+        "maximum": 0.00543212890625,
+        "mean": 0.00543212890625,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 15.977071126302084,
+        "mean": 12.275345696343315,
+        "median": 15.009841918945312,
+        "min": 3.1046278211805554
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1.0,
+        "min": 1
+      },
+      "install": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 50.05005900065104,
+        "mean": 37.542259216308594,
+        "median": 33.37299262152778,
+        "min": 33.37299262152778
+      },
+      "io": {
+        "maximum": 0.12928602430555555,
+        "mean": 0.11086357964409722,
+        "median": 0.12928602430555555,
+        "min": 0.055596245659722224
+      },
+      "issued": {
+        "maximum": 6,
+        "mean": 6,
+        "median": 6.0,
+        "min": 6
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 3,
+        "median": 3.0,
+        "min": 3
+      },
+      "modelRelease": {
+        "maximum": 0.006568060980902778,
+        "mean": 0.006568060980902778,
+        "median": 0.006568060980902778,
+        "min": 0.006568060980902778
+      },
+      "modelSend": {
+        "maximum": 0.9722154405381944,
+        "mean": 0.8620936075846354,
+        "median": 0.9722154405381944,
+        "min": 0.5317281087239584
+      },
+      "n": 4,
+      "new": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "objectBags": {
+        "maximum": 3,
+        "mean": 3,
+        "median": 3.0,
+        "min": 3
+      },
+      "pack": {
+        "maximum": 0.3610568576388889,
+        "mean": 0.36104753282335067,
+        "median": 0.3610568576388889,
+        "min": 0.3610195583767361
+      },
+      "read": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1.0,
+        "min": 1
+      },
+      "rebuilt": {
+        "maximum": 24,
+        "mean": 18,
+        "median": 24.0,
+        "min": 0
+      },
+      "requestPage": {
+        "maximum": 1,
+        "mean": 0.75,
+        "median": 1.0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 24,
+        "mean": 6,
+        "median": 0.0,
+        "min": 0
+      },
+      "send": {
+        "maximum": 0.2608812120225694,
+        "mean": 0.23057895236545137,
+        "median": 0.2608812120225694,
+        "min": 0.1396721733940972
+      },
+      "service": {
+        "maximum": 46.899627685546875,
+        "mean": 25.25507354736328,
+        "median": 18.36263190375434,
+        "min": 17.395402696397568
+      },
+      "submitted": {
+        "maximum": 24,
+        "mean": 24,
+        "median": 24.0,
+        "min": 24
+      },
+      "terrainBags": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1.0,
+        "min": 1
+      },
+      "terrainRelease": {
+        "maximum": 0.0014411078559027778,
+        "mean": 0.0014411078559027778,
+        "median": 0.0014411078559027778,
+        "min": 0.0014411078559027778
+      },
+      "tri": {
+        "maximum": 318,
+        "mean": 318,
+        "median": 318.0,
+        "min": 318
+      },
+      "uv": {
+        "maximum": 0.024136013454861112,
+        "mean": 0.024136013454861112,
+        "median": 0.024136013454861112,
+        "min": 0.024136013454861112
+      }
+    }
+  },
+  "long-base20": {
+    "all": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568.0,
+        "min": 568
+      },
+      "align": {
+        "maximum": 19.901343451605904,
+        "mean": 0.1364343282134088,
+        "median": 0.09984334309895833,
+        "min": 0.009884304470486112
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "decor": {
+        "maximum": 800,
+        "mean": 357.80147961270967,
+        "median": 336.0,
+        "min": 0
+      },
+      "drain": {
+        "maximum": 0.025427924262152776,
+        "mean": 0.005867619860332489,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 11.03574964735243,
+        "mean": 9.132797304734314,
+        "median": 9.171093410915798,
+        "min": 0.6730821397569444
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1.0,
+        "min": 1
+      },
+      "install": {
+        "maximum": 1,
+        "mean": 0.008233328787672167,
+        "median": 0.0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 33.36670600043403,
+        "mean": 16.68363396642439,
+        "median": 16.683349609375,
+        "min": 16.641584608289932
+      },
+      "io": {
+        "maximum": 0.793426513671875,
+        "mean": 0.11358631075711922,
+        "median": 0.12751600477430555,
+        "min": 0.07967122395833333
+      },
+      "issued": {
+        "maximum": 20,
+        "mean": 15.88272194190645,
+        "median": 16.0,
+        "min": 11
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 2.8011727805809357,
+        "median": 3.0,
+        "min": 2
+      },
+      "modelRelease": {
+        "maximum": 0.01220703125,
+        "mean": 0.003816687125286294,
+        "median": 0.003455268012152778,
+        "min": 0.0022413465711805555
+      },
+      "modelSend": {
+        "maximum": 0.537109375,
+        "mean": 0.2928632638551146,
+        "median": 0.2871229383680556,
+        "min": 0.16648695203993055
+      },
+      "n": 58664,
+      "new": {
+        "maximum": 12,
+        "mean": 0.3134290195008864,
+        "median": 0.0,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 192,
+        "mean": 191.99084617482612,
+        "median": 192.0,
+        "min": 172
+      },
+      "objectBags": {
+        "maximum": 2,
+        "mean": 1.2388688122187372,
+        "median": 1.0,
+        "min": 0
+      },
+      "pack": {
+        "maximum": 4.314259847005208,
+        "mean": 2.5170424255433983,
+        "median": 2.4807230631510415,
+        "min": 2.0078260633680554
+      },
+      "read": {
+        "maximum": 1,
+        "mean": 0.03814946133915178,
+        "median": 0.0,
+        "min": 0
+      },
+      "rebuilt": {
+        "maximum": 16,
+        "mean": 7.357271921450975,
+        "median": 7.0,
+        "min": 0
+      },
+      "requestPage": {
+        "maximum": 1,
+        "mean": 0.00838674485203873,
+        "median": 0.0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "send": {
+        "maximum": 2.077212863498264,
+        "mean": 1.5858842732481973,
+        "median": 1.5921817355685763,
+        "min": 1.1291334364149306
+      },
+      "service": {
+        "maximum": 27.49978976779514,
+        "mean": 7.515322813343322,
+        "median": 7.4771270751953125,
+        "min": 5.613230387369792
+      },
+      "submitted": {
+        "maximum": 16,
+        "mean": 7.357271921450975,
+        "median": 7.0,
+        "min": 0
+      },
+      "terrainBags": {
+        "maximum": 16,
+        "mean": 12.7122766943952,
+        "median": 13.0,
+        "min": 9
+      },
+      "terrainRelease": {
+        "maximum": 0.04794650607638889,
+        "mean": 0.031029902597390347,
+        "median": 0.031972249348958336,
+        "min": 0.018273247612847224
+      },
+      "tri": {
+        "maximum": 6624,
+        "mean": 5131.183229919542,
+        "median": 5230.0,
+        "min": 3361
+      },
+      "uv": {
+        "maximum": 0.5560404459635416,
+        "mean": 0.4309079720363192,
+        "median": 0.4392191569010417,
+        "min": 0.2824028862847222
+      }
+    },
+    "incidents": [
+      {
+        "actors": 568,
+        "align": 14.764522976345486,
+        "busyAfter": 0,
+        "case": "long20-1_2_1_3",
+        "changed": 0,
+        "decor": 636,
+        "drain": 0.00543212890625,
+        "end": 14.60748291015625,
+        "index": -180,
+        "inflight": 1,
+        "install": 0,
+        "interval": 33.372904459635414,
+        "io": 0.1294894748263889,
+        "issued": 5,
+        "materials": 3,
+        "modelRelease": 0.004831949869791667,
+        "modelSend": 0.7439066569010416,
+        "n": 0,
+        "new": 0,
+        "objectBags": 2,
+        "pack": 0.3669772677951389,
+        "read": 1,
+        "rebuilt": 13,
+        "requestPage": 1,
+        "reused": 0,
+        "send": 0.26025390625,
+        "service": 18.76489935980903,
+        "submitted": 13,
+        "terrainBags": 1,
+        "terrainRelease": 0.0012308756510416667,
+        "tri": 318,
+        "uv": 0.0269775390625
+      },
+      {
+        "actors": 568,
+        "align": 19.901343451605904,
+        "busyAfter": 0,
+        "case": "long20-1_2_1_3",
+        "changed": 0,
+        "decor": 268,
+        "drain": 0.00543212890625,
+        "end": 5.832200792100695,
+        "index": 2283,
+        "inflight": 1,
+        "install": 0,
+        "interval": 33.36670600043403,
+        "io": 0.08516438802083333,
+        "issued": 16,
+        "materials": 3,
+        "modelRelease": 0.003455268012152778,
+        "modelSend": 0.2509053548177083,
+        "n": 192,
+        "new": 0,
+        "objectBags": 1,
+        "pack": 3.2895880805121527,
+        "read": 0,
+        "rebuilt": 6,
+        "requestPage": 0,
+        "reused": 0,
+        "send": 1.6397705078125,
+        "service": 27.49978976779514,
+        "submitted": 6,
+        "terrainBags": 13,
+        "terrainRelease": 0.031728108723958336,
+        "tri": 5443,
+        "uv": 0.4570244683159722
+      }
+    ],
+    "late": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568,
+        "min": 568
+      },
+      "align": {
+        "maximum": 19.901343451605904,
+        "mean": 19.901343451605904,
+        "median": 19.901343451605904,
+        "min": 19.901343451605904
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "decor": {
+        "maximum": 268,
+        "mean": 268,
+        "median": 268,
+        "min": 268
+      },
+      "drain": {
+        "maximum": 0.00543212890625,
+        "mean": 0.00543212890625,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 5.832200792100695,
+        "mean": 5.832200792100695,
+        "median": 5.832200792100695,
+        "min": 5.832200792100695
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "install": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 33.36670600043403,
+        "mean": 33.36670600043403,
+        "median": 33.36670600043403,
+        "min": 33.36670600043403
+      },
+      "io": {
+        "maximum": 0.08516438802083333,
+        "mean": 0.08516438802083333,
+        "median": 0.08516438802083333,
+        "min": 0.08516438802083333
+      },
+      "issued": {
+        "maximum": 16,
+        "mean": 16,
+        "median": 16,
+        "min": 16
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 3,
+        "median": 3,
+        "min": 3
+      },
+      "modelRelease": {
+        "maximum": 0.003455268012152778,
+        "mean": 0.003455268012152778,
+        "median": 0.003455268012152778,
+        "min": 0.003455268012152778
+      },
+      "modelSend": {
+        "maximum": 0.2509053548177083,
+        "mean": 0.2509053548177083,
+        "median": 0.2509053548177083,
+        "min": 0.2509053548177083
+      },
+      "n": 1,
+      "new": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 192,
+        "mean": 192,
+        "median": 192,
+        "min": 192
+      },
+      "objectBags": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "pack": {
+        "maximum": 3.2895880805121527,
+        "mean": 3.2895880805121527,
+        "median": 3.2895880805121527,
+        "min": 3.2895880805121527
+      },
+      "read": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "rebuilt": {
+        "maximum": 6,
+        "mean": 6,
+        "median": 6,
+        "min": 6
+      },
+      "requestPage": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "send": {
+        "maximum": 1.6397705078125,
+        "mean": 1.6397705078125,
+        "median": 1.6397705078125,
+        "min": 1.6397705078125
+      },
+      "service": {
+        "maximum": 27.49978976779514,
+        "mean": 27.49978976779514,
+        "median": 27.49978976779514,
+        "min": 27.49978976779514
+      },
+      "submitted": {
+        "maximum": 6,
+        "mean": 6,
+        "median": 6,
+        "min": 6
+      },
+      "terrainBags": {
+        "maximum": 13,
+        "mean": 13,
+        "median": 13,
+        "min": 13
+      },
+      "terrainRelease": {
+        "maximum": 0.031728108723958336,
+        "mean": 0.031728108723958336,
+        "median": 0.031728108723958336,
+        "min": 0.031728108723958336
+      },
+      "tri": {
+        "maximum": 5443,
+        "mean": 5443,
+        "median": 5443,
+        "min": 5443
+      },
+      "uv": {
+        "maximum": 0.4570244683159722,
+        "mean": 0.4570244683159722,
+        "median": 0.4570244683159722,
+        "min": 0.4570244683159722
+      }
+    },
+    "warmLate": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568,
+        "min": 568
+      },
+      "align": {
+        "maximum": 14.764522976345486,
+        "mean": 14.764522976345486,
+        "median": 14.764522976345486,
+        "min": 14.764522976345486
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "decor": {
+        "maximum": 636,
+        "mean": 636,
+        "median": 636,
+        "min": 636
+      },
+      "drain": {
+        "maximum": 0.00543212890625,
+        "mean": 0.00543212890625,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 14.60748291015625,
+        "mean": 14.60748291015625,
+        "median": 14.60748291015625,
+        "min": 14.60748291015625
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "install": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 33.372904459635414,
+        "mean": 33.372904459635414,
+        "median": 33.372904459635414,
+        "min": 33.372904459635414
+      },
+      "io": {
+        "maximum": 0.1294894748263889,
+        "mean": 0.1294894748263889,
+        "median": 0.1294894748263889,
+        "min": 0.1294894748263889
+      },
+      "issued": {
+        "maximum": 5,
+        "mean": 5,
+        "median": 5,
+        "min": 5
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 3,
+        "median": 3,
+        "min": 3
+      },
+      "modelRelease": {
+        "maximum": 0.004831949869791667,
+        "mean": 0.004831949869791667,
+        "median": 0.004831949869791667,
+        "min": 0.004831949869791667
+      },
+      "modelSend": {
+        "maximum": 0.7439066569010416,
+        "mean": 0.7439066569010416,
+        "median": 0.7439066569010416,
+        "min": 0.7439066569010416
+      },
+      "n": 1,
+      "new": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "objectBags": {
+        "maximum": 2,
+        "mean": 2,
+        "median": 2,
+        "min": 2
+      },
+      "pack": {
+        "maximum": 0.3669772677951389,
+        "mean": 0.3669772677951389,
+        "median": 0.3669772677951389,
+        "min": 0.3669772677951389
+      },
+      "read": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "rebuilt": {
+        "maximum": 13,
+        "mean": 13,
+        "median": 13,
+        "min": 13
+      },
+      "requestPage": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "reused": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "send": {
+        "maximum": 0.26025390625,
+        "mean": 0.26025390625,
+        "median": 0.26025390625,
+        "min": 0.26025390625
+      },
+      "service": {
+        "maximum": 18.76489935980903,
+        "mean": 18.76489935980903,
+        "median": 18.76489935980903,
+        "min": 18.76489935980903
+      },
+      "submitted": {
+        "maximum": 13,
+        "mean": 13,
+        "median": 13,
+        "min": 13
+      },
+      "terrainBags": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "terrainRelease": {
+        "maximum": 0.0012308756510416667,
+        "mean": 0.0012308756510416667,
+        "median": 0.0012308756510416667,
+        "min": 0.0012308756510416667
+      },
+      "tri": {
+        "maximum": 318,
+        "mean": 318,
+        "median": 318,
+        "min": 318
+      },
+      "uv": {
+        "maximum": 0.0269775390625,
+        "mean": 0.0269775390625,
+        "median": 0.0269775390625,
+        "min": 0.0269775390625
+      }
+    }
+  },
+  "long-base40": {
+    "all": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568.0,
+        "min": 568
+      },
+      "align": {
+        "maximum": 22.716176350911457,
+        "mean": 0.13106517329118386,
+        "median": 0.09179857042100695,
+        "min": 0.009884304470486112
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "decor": {
+        "maximum": 800,
+        "mean": 356.05668535909734,
+        "median": 332.0,
+        "min": 0
+      },
+      "drain": {
+        "maximum": 0.025427924262152776,
+        "mean": 0.005857010849323537,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 16.180545383029514,
+        "mean": 8.586336538943414,
+        "median": 8.595514933268229,
+        "min": 0.22364298502604166
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1.0,
+        "min": 1
+      },
+      "install": {
+        "maximum": 1,
+        "mean": 0.01631646510370921,
+        "median": 0.0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 33.36670939127604,
+        "mean": 16.6861675098562,
+        "median": 16.683349609375,
+        "min": 16.641577826605904
+      },
+      "io": {
+        "maximum": 0.796112060546875,
+        "mean": 0.11915529386823379,
+        "median": 0.1275872124565972,
+        "min": 0.07967122395833333
+      },
+      "issued": {
+        "maximum": 20,
+        "mean": 16.278562259306803,
+        "median": 17.0,
+        "min": 11
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 2.8010607391392472,
+        "median": 3.0,
+        "min": 2
+      },
+      "modelRelease": {
+        "maximum": 0.008466932508680556,
+        "mean": 0.0038122348329929965,
+        "median": 0.003455268012152778,
+        "min": 0.0022413465711805555
+      },
+      "modelSend": {
+        "maximum": 0.5382588704427084,
+        "mean": 0.2943744709681646,
+        "median": 0.2884487575954861,
+        "min": 0.16716172960069445
+      },
+      "n": 29602,
+      "new": {
+        "maximum": 12,
+        "mean": 0.6007702182284981,
+        "median": 0.0,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 192,
+        "mean": 191.9838862239038,
+        "median": 192.0,
+        "min": 172
+      },
+      "objectBags": {
+        "maximum": 2,
+        "mean": 1.235592189716911,
+        "median": 1.0,
+        "min": 0
+      },
+      "pack": {
+        "maximum": 4.360415988498264,
+        "mean": 2.5612073891915075,
+        "median": 2.524447970920139,
+        "min": 2.0936075846354165
+      },
+      "read": {
+        "maximum": 1,
+        "mean": 0.075602999797311,
+        "median": 0.0,
+        "min": 0
+      },
+      "rebuilt": {
+        "maximum": 16,
+        "mean": 7.321735017904196,
+        "median": 7.0,
+        "min": 0
+      },
+      "requestPage": {
+        "maximum": 1,
+        "mean": 0.01662049861495845,
+        "median": 0.0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "send": {
+        "maximum": 2.0775383843315973,
+        "mean": 1.6364323422921832,
+        "median": 1.6401570638020833,
+        "min": 1.1289333767361112
+      },
+      "service": {
+        "maximum": 33.08867730034722,
+        "mean": 8.063853740352075,
+        "median": 8.052854749891493,
+        "min": 5.93000962999132
+      },
+      "submitted": {
+        "maximum": 16,
+        "mean": 7.321735017904196,
+        "median": 7.0,
+        "min": 0
+      },
+      "terrainBags": {
+        "maximum": 16,
+        "mean": 13.113269373690967,
+        "median": 13.0,
+        "min": 9
+      },
+      "terrainRelease": {
+        "maximum": 0.048210991753472224,
+        "mean": 0.03253691297512128,
+        "median": 0.03222317165798611,
+        "min": 0.018273247612847224
+      },
+      "tri": {
+        "maximum": 6624,
+        "mean": 5296.662151205999,
+        "median": 5392.0,
+        "min": 3361
+      },
+      "uv": {
+        "maximum": 0.5560404459635416,
+        "mean": 0.4447967818186259,
+        "median": 0.4529351128472222,
+        "min": 0.2824028862847222
+      }
+    },
+    "incidents": [
+      {
+        "actors": 568,
+        "align": 16.61929660373264,
+        "busyAfter": 0,
+        "case": "long40-1_2_1_3",
+        "changed": 0,
+        "decor": 756,
+        "drain": 0.00543212890625,
+        "end": 8.666771782769096,
+        "index": 8866,
+        "inflight": 1,
+        "install": 0,
+        "interval": 33.36668904622396,
+        "io": 0.12751600477430555,
+        "issued": 16,
+        "materials": 3,
+        "modelRelease": 0.004831949869791667,
+        "modelSend": 0.4232211642795139,
+        "n": 192,
+        "new": 1,
+        "objectBags": 2,
+        "pack": 2.4706827799479165,
+        "read": 0,
+        "rebuilt": 16,
+        "requestPage": 0,
+        "reused": 0,
+        "send": 1.5854458279079862,
+        "service": 24.663340250651043,
+        "submitted": 16,
+        "terrainBags": 12,
+        "terrainRelease": 0.028533935546875,
+        "tri": 4929,
+        "uv": 0.4139946831597222
+      },
+      {
+        "actors": 568,
+        "align": 10.881483289930555,
+        "busyAfter": 0,
+        "case": "long40-2_2_1_3",
+        "changed": 0,
+        "decor": 746,
+        "drain": 0.00543212890625,
+        "end": 14.4248046875,
+        "index": 2564,
+        "inflight": 1,
+        "install": 0,
+        "interval": 33.36669921875,
+        "io": 0.08415391710069445,
+        "issued": 18,
+        "materials": 3,
+        "modelRelease": 0.004831949869791667,
+        "modelSend": 0.4161444769965278,
+        "n": 192,
+        "new": 1,
+        "objectBags": 2,
+        "pack": 2.5906507703993054,
+        "read": 0,
+        "rebuilt": 15,
+        "requestPage": 0,
+        "reused": 0,
+        "send": 1.7167934841579862,
+        "service": 18.907725016276043,
+        "submitted": 15,
+        "terrainBags": 14,
+        "terrainRelease": 0.036095513237847224,
+        "tri": 5826,
+        "uv": 0.489227294921875
+      },
+      {
+        "actors": 568,
+        "align": 9.533013237847221,
+        "busyAfter": 0,
+        "case": "long40-2_2_1_3",
+        "changed": 0,
+        "decor": 136,
+        "drain": 0.00543212890625,
+        "end": 16.180545383029514,
+        "index": 3966,
+        "inflight": 1,
+        "install": 0,
+        "interval": 33.36670260959201,
+        "io": 0.08439805772569445,
+        "issued": 16,
+        "materials": 3,
+        "modelRelease": 0.003455268012152778,
+        "modelSend": 0.2331271701388889,
+        "n": 192,
+        "new": 1,
+        "objectBags": 1,
+        "pack": 2.4375474717881946,
+        "read": 0,
+        "rebuilt": 3,
+        "requestPage": 0,
+        "reused": 0,
+        "send": 1.5734117296006944,
+        "service": 17.151892768012154,
+        "submitted": 3,
+        "terrainBags": 13,
+        "terrainRelease": 0.031728108723958336,
+        "tri": 5166,
+        "uv": 0.433837890625
+      },
+      {
+        "actors": 568,
+        "align": 11.66288587782118,
+        "busyAfter": 0,
+        "case": "long40-2_2_1_3",
+        "changed": 0,
+        "decor": 426,
+        "drain": 0.025427924262152776,
+        "end": 13.095391167534721,
+        "index": 5229,
+        "inflight": 1,
+        "install": 0,
+        "interval": 33.36669582790799,
+        "io": 0.1290961371527778,
+        "issued": 18,
+        "materials": 3,
+        "modelRelease": 0.004831949869791667,
+        "modelSend": 0.3129984537760417,
+        "n": 192,
+        "new": 0,
+        "objectBags": 2,
+        "pack": 2.6827833387586804,
+        "read": 0,
+        "rebuilt": 9,
+        "requestPage": 0,
+        "reused": 0,
+        "send": 1.7652147081163194,
+        "service": 20.23699951171875,
+        "submitted": 9,
+        "terrainBags": 14,
+        "terrainRelease": 0.036095513237847224,
+        "tri": 5828,
+        "uv": 0.4892374674479167
+      },
+      {
+        "actors": 568,
+        "align": 22.716176350911457,
+        "busyAfter": 0,
+        "case": "long40-2_2_1_3",
+        "changed": 0,
+        "decor": 636,
+        "drain": 0.00543212890625,
+        "end": 0.22364298502604166,
+        "index": 9396,
+        "inflight": 1,
+        "install": 0,
+        "interval": 33.36670939127604,
+        "io": 0.1268853081597222,
+        "issued": 18,
+        "materials": 3,
+        "modelRelease": 0.004831949869791667,
+        "modelSend": 0.405914306640625,
+        "n": 188,
+        "new": 4,
+        "objectBags": 2,
+        "pack": 2.7510613335503473,
+        "read": 0,
+        "rebuilt": 13,
+        "requestPage": 0,
+        "reused": 0,
+        "send": 1.7715081108940973,
+        "service": 33.08867730034722,
+        "submitted": 13,
+        "terrainBags": 14,
+        "terrainRelease": 0.036095513237847224,
+        "tri": 5639,
+        "uv": 0.4734734429253472
+      }
+    ],
+    "late": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568,
+        "min": 568
+      },
+      "align": {
+        "maximum": 22.716176350911457,
+        "mean": 14.282571072048611,
+        "median": 11.66288587782118,
+        "min": 9.533013237847221
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "decor": {
+        "maximum": 756,
+        "mean": 540,
+        "median": 636,
+        "min": 136
+      },
+      "drain": {
+        "maximum": 0.025427924262152776,
+        "mean": 0.009431287977430555,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 16.180545383029514,
+        "mean": 10.518231201171874,
+        "median": 13.095391167534721,
+        "min": 0.22364298502604166
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "install": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 33.36670939127604,
+        "mean": 33.36669921875,
+        "median": 33.36669921875,
+        "min": 33.36668904622396
+      },
+      "io": {
+        "maximum": 0.1290961371527778,
+        "mean": 0.11040988498263889,
+        "median": 0.1268853081597222,
+        "min": 0.08415391710069445
+      },
+      "issued": {
+        "maximum": 18,
+        "mean": 17.2,
+        "median": 18,
+        "min": 16
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 3,
+        "median": 3,
+        "min": 3
+      },
+      "modelRelease": {
+        "maximum": 0.004831949869791667,
+        "mean": 0.0045566134982638895,
+        "median": 0.004831949869791667,
+        "min": 0.003455268012152778
+      },
+      "modelSend": {
+        "maximum": 0.4232211642795139,
+        "mean": 0.35828111436631943,
+        "median": 0.405914306640625,
+        "min": 0.2331271701388889
+      },
+      "n": 5,
+      "new": {
+        "maximum": 4,
+        "mean": 1.4,
+        "median": 1,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 192,
+        "mean": 191.2,
+        "median": 192,
+        "min": 188
+      },
+      "objectBags": {
+        "maximum": 2,
+        "mean": 1.8,
+        "median": 2,
+        "min": 1
+      },
+      "pack": {
+        "maximum": 2.7510613335503473,
+        "mean": 2.586545138888889,
+        "median": 2.5906507703993054,
+        "min": 2.4375474717881946
+      },
+      "read": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "rebuilt": {
+        "maximum": 16,
+        "mean": 11.2,
+        "median": 13,
+        "min": 3
+      },
+      "requestPage": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "send": {
+        "maximum": 1.7715081108940973,
+        "mean": 1.6824747721354167,
+        "median": 1.7167934841579862,
+        "min": 1.5734117296006944
+      },
+      "service": {
+        "maximum": 33.08867730034722,
+        "mean": 22.80972696940104,
+        "median": 20.23699951171875,
+        "min": 17.151892768012154
+      },
+      "submitted": {
+        "maximum": 16,
+        "mean": 11.2,
+        "median": 13,
+        "min": 3
+      },
+      "terrainBags": {
+        "maximum": 14,
+        "mean": 13.4,
+        "median": 14,
+        "min": 12
+      },
+      "terrainRelease": {
+        "maximum": 0.036095513237847224,
+        "mean": 0.033709716796875004,
+        "median": 0.036095513237847224,
+        "min": 0.028533935546875
+      },
+      "tri": {
+        "maximum": 5828,
+        "mean": 5477.6,
+        "median": 5639,
+        "min": 4929
+      },
+      "uv": {
+        "maximum": 0.4892374674479167,
+        "mean": 0.4599541558159722,
+        "median": 0.4734734429253472,
+        "min": 0.4139946831597222
+      }
+    },
+    "warmLate": {
+      "n": 0
+    }
+  },
+  "long-live20": {
+    "all": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568,
+        "min": 568
+      },
+      "align": {
+        "maximum": 9.99571058485243,
+        "mean": 0.13434395894333462,
+        "median": 0.09928385416666667,
+        "min": 0.009884304470486112
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "decor": {
+        "maximum": 800,
+        "mean": 357.7976578081585,
+        "median": 336,
+        "min": 0
+      },
+      "drain": {
+        "maximum": 0.025427924262152776,
+        "mean": 0.00586760092620017,
+        "median": 0.00543212890625,
+        "min": 0.0032450358072916665
+      },
+      "end": {
+        "maximum": 16.63808865017361,
+        "mean": 9.616445642112756,
+        "median": 9.677286783854166,
+        "min": 6.178741455078125
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "install": {
+        "maximum": 1,
+        "mean": 0.008233469137275625,
+        "median": 0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 33.36669921875,
+        "mean": 16.68391836386127,
+        "median": 16.683349609375,
+        "min": 16.641604953342014
+      },
+      "io": {
+        "maximum": 0.7895677354600694,
+        "mean": 0.11342622801873818,
+        "median": 0.12736680772569445,
+        "min": 0.07947455512152778
+      },
+      "issued": {
+        "maximum": 20,
+        "mean": 15.882736989243647,
+        "median": 16,
+        "min": 11
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 2.8011693912687723,
+        "median": 3,
+        "min": 2
+      },
+      "modelRelease": {
+        "maximum": 0.010823567708333334,
+        "mean": 0.003816560399297565,
+        "median": 0.003455268012152778,
+        "min": 0.0022413465711805555
+      },
+      "modelSend": {
+        "maximum": 0.5369296603732638,
+        "mean": 0.2928796062241128,
+        "median": 0.2870720757378472,
+        "min": 0.16645643446180555
+      },
+      "n": 58663,
+      "new": {
+        "maximum": 12,
+        "mean": 0.31343436237492117,
+        "median": 0,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 192,
+        "mean": 191.99084601878528,
+        "median": 192,
+        "min": 172
+      },
+      "objectBags": {
+        "maximum": 2,
+        "mean": 1.238855837580758,
+        "median": 1,
+        "min": 0
+      },
+      "pack": {
+        "maximum": 4.182796902126736,
+        "mean": 2.390223434839533,
+        "median": 2.3536309136284723,
+        "min": 1.9053378634982638
+      },
+      "read": {
+        "maximum": 1,
+        "mean": 0.03815011165470569,
+        "median": 0,
+        "min": 0
+      },
+      "rebuilt": {
+        "maximum": 16,
+        "mean": 0.25043042462881204,
+        "median": 0,
+        "min": 0
+      },
+      "requestPage": {
+        "maximum": 1,
+        "mean": 0.00838688781685219,
+        "median": 0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 16,
+        "mean": 7.106779400985289,
+        "median": 6,
+        "min": 0
+      },
+      "send": {
+        "maximum": 2.0753919813368054,
+        "mean": 1.5853690226167847,
+        "median": 1.59161376953125,
+        "min": 1.1281467013888888
+      },
+      "service": {
+        "maximum": 16.994021945529514,
+        "mean": 7.0319049264272495,
+        "median": 6.970652262369792,
+        "min": 5.524190266927083
+      },
+      "submitted": {
+        "maximum": 16,
+        "mean": 7.357209825614101,
+        "median": 7,
+        "min": 0
+      },
+      "terrainBags": {
+        "maximum": 16,
+        "mean": 12.712288836234082,
+        "median": 13,
+        "min": 9
+      },
+      "terrainRelease": {
+        "maximum": 0.047966851128472224,
+        "mean": 0.031050079103917123,
+        "median": 0.031992594401041664,
+        "min": 0.018293592664930556
+      },
+      "tri": {
+        "maximum": 6624,
+        "mean": 5131.180727204541,
+        "median": 5230,
+        "min": 3361
+      },
+      "uv": {
+        "maximum": 0.4970770941840278,
+        "mean": 0.38536433031523737,
+        "median": 0.3928866916232639,
+        "min": 0.2525058322482639
+      }
+    },
+    "incidents": [
+      {
+        "actors": 568,
+        "align": 9.99571058485243,
+        "busyAfter": 0,
+        "case": "long20-1_10_1_3",
+        "changed": 0,
+        "decor": 104,
+        "drain": 0.00543212890625,
+        "end": 16.338199191623264,
+        "index": 6755,
+        "inflight": 1,
+        "install": 0,
+        "interval": 33.36669921875,
+        "io": 0.0860256618923611,
+        "issued": 15,
+        "materials": 3,
+        "modelRelease": 0.003455268012152778,
+        "modelSend": 0.1913418240017361,
+        "n": 192,
+        "new": 0,
+        "objectBags": 1,
+        "pack": 2.3275994194878473,
+        "read": 0,
+        "rebuilt": 0,
+        "requestPage": 0,
+        "reused": 2,
+        "send": 1.5654500325520833,
+        "service": 16.994021945529514,
+        "submitted": 2,
+        "terrainBags": 13,
+        "terrainRelease": 0.031748453776041664,
+        "tri": 5088,
+        "uv": 0.3818427191840278
+      },
+      {
+        "actors": 568,
+        "align": 9.92921617296007,
+        "busyAfter": 0,
+        "case": "long20-1_10_1_3",
+        "changed": 0,
+        "decor": 746,
+        "drain": 0.00543212890625,
+        "end": 16.63808865017361,
+        "index": 12996,
+        "inflight": 1,
+        "install": 0,
+        "interval": 33.36669582790799,
+        "io": 0.128173828125,
+        "issued": 17,
+        "materials": 3,
+        "modelRelease": 0.004831949869791667,
+        "modelSend": 0.390472412109375,
+        "n": 192,
+        "new": 1,
+        "objectBags": 2,
+        "pack": 2.335296630859375,
+        "read": 0,
+        "rebuilt": 0,
+        "requestPage": 0,
+        "reused": 15,
+        "send": 1.5112948947482638,
+        "service": 16.694898817274307,
+        "submitted": 15,
+        "terrainBags": 13,
+        "terrainRelease": 0.03224351671006945,
+        "tri": 5150,
+        "uv": 0.38665771484375
+      }
+    ],
+    "late": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568.0,
+        "min": 568
+      },
+      "align": {
+        "maximum": 9.99571058485243,
+        "mean": 9.96246337890625,
+        "median": 9.96246337890625,
+        "min": 9.92921617296007
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "decor": {
+        "maximum": 746,
+        "mean": 425,
+        "median": 425.0,
+        "min": 104
+      },
+      "drain": {
+        "maximum": 0.00543212890625,
+        "mean": 0.00543212890625,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 16.63808865017361,
+        "mean": 16.488143920898438,
+        "median": 16.488143920898438,
+        "min": 16.338199191623264
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1.0,
+        "min": 1
+      },
+      "install": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 33.36669921875,
+        "mean": 33.366697523328995,
+        "median": 33.366697523328995,
+        "min": 33.36669582790799
+      },
+      "io": {
+        "maximum": 0.128173828125,
+        "mean": 0.10709974500868055,
+        "median": 0.10709974500868055,
+        "min": 0.0860256618923611
+      },
+      "issued": {
+        "maximum": 17,
+        "mean": 16,
+        "median": 16.0,
+        "min": 15
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 3,
+        "median": 3.0,
+        "min": 3
+      },
+      "modelRelease": {
+        "maximum": 0.004831949869791667,
+        "mean": 0.004143608940972222,
+        "median": 0.004143608940972222,
+        "min": 0.003455268012152778
+      },
+      "modelSend": {
+        "maximum": 0.390472412109375,
+        "mean": 0.2909071180555556,
+        "median": 0.2909071180555556,
+        "min": 0.1913418240017361
+      },
+      "n": 2,
+      "new": {
+        "maximum": 1,
+        "mean": 0.5,
+        "median": 0.5,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 192,
+        "mean": 192,
+        "median": 192.0,
+        "min": 192
+      },
+      "objectBags": {
+        "maximum": 2,
+        "mean": 1.5,
+        "median": 1.5,
+        "min": 1
+      },
+      "pack": {
+        "maximum": 2.335296630859375,
+        "mean": 2.331448025173611,
+        "median": 2.331448025173611,
+        "min": 2.3275994194878473
+      },
+      "read": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "rebuilt": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "requestPage": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 15,
+        "mean": 8.5,
+        "median": 8.5,
+        "min": 2
+      },
+      "send": {
+        "maximum": 1.5654500325520833,
+        "mean": 1.5383724636501737,
+        "median": 1.5383724636501737,
+        "min": 1.5112948947482638
+      },
+      "service": {
+        "maximum": 16.994021945529514,
+        "mean": 16.84446038140191,
+        "median": 16.84446038140191,
+        "min": 16.694898817274307
+      },
+      "submitted": {
+        "maximum": 15,
+        "mean": 8.5,
+        "median": 8.5,
+        "min": 2
+      },
+      "terrainBags": {
+        "maximum": 13,
+        "mean": 13,
+        "median": 13.0,
+        "min": 13
+      },
+      "terrainRelease": {
+        "maximum": 0.03224351671006945,
+        "mean": 0.03199598524305555,
+        "median": 0.03199598524305555,
+        "min": 0.031748453776041664
+      },
+      "tri": {
+        "maximum": 5150,
+        "mean": 5119,
+        "median": 5119.0,
+        "min": 5088
+      },
+      "uv": {
+        "maximum": 0.38665771484375,
+        "mean": 0.3842502170138889,
+        "median": 0.3842502170138889,
+        "min": 0.3818427191840278
+      }
+    },
+    "warmLate": {
+      "n": 0
+    }
+  },
+  "long-live40": {
+    "all": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568.0,
+        "min": 568
+      },
+      "align": {
+        "maximum": 19.460974799262154,
+        "mean": 0.12206398768514716,
+        "median": 0.09016248914930555,
+        "min": 0.009884304470486112
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "decor": {
+        "maximum": 800,
+        "mean": 356.083699250152,
+        "median": 332.0,
+        "min": 0
+      },
+      "drain": {
+        "maximum": 0.025427924262152776,
+        "mean": 0.005857465747268408,
+        "median": 0.00543212890625,
+        "min": 0.00299072265625
+      },
+      "end": {
+        "maximum": 10.895416259765625,
+        "mean": 9.070595100900647,
+        "median": 9.057371351453995,
+        "min": 0.2232293023003472
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1.0,
+        "min": 1
+      },
+      "install": {
+        "maximum": 1,
+        "mean": 0.01631426062284672,
+        "median": 0.0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 33.36669921875,
+        "mean": 16.68391307933403,
+        "median": 16.683349609375,
+        "min": 16.64145236545139
+      },
+      "io": {
+        "maximum": 0.7960781521267362,
+        "mean": 0.11898339683496466,
+        "median": 0.12744140625,
+        "min": 0.07947455512152778
+      },
+      "issued": {
+        "maximum": 20,
+        "mean": 16.27865973113558,
+        "median": 17.0,
+        "min": 11
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 2.8010876173748565,
+        "median": 3.0,
+        "min": 2
+      },
+      "modelRelease": {
+        "maximum": 0.016947428385416668,
+        "mean": 0.0038131281736980167,
+        "median": 0.003455268012152778,
+        "min": 0.0022413465711805555
+      },
+      "modelSend": {
+        "maximum": 0.5367533365885416,
+        "mean": 0.29435200234418396,
+        "median": 0.2883843315972222,
+        "min": 0.16713121202256945
+      },
+      "n": 29606,
+      "new": {
+        "maximum": 12,
+        "mean": 0.6006890495169898,
+        "median": 0.0,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 192,
+        "mean": 191.9838884009998,
+        "median": 192.0,
+        "min": 172
+      },
+      "objectBags": {
+        "maximum": 2,
+        "mean": 1.235661690197933,
+        "median": 1.0,
+        "min": 0
+      },
+      "pack": {
+        "maximum": 4.224734836154514,
+        "mean": 2.4311096441773765,
+        "median": 2.39410400390625,
+        "min": 1.9863993326822917
+      },
+      "read": {
+        "maximum": 1,
+        "mean": 0.07559278524623388,
+        "median": 0.0,
+        "min": 0
+      },
+      "rebuilt": {
+        "maximum": 16,
+        "mean": 0.4748361818550294,
+        "median": 0.0,
+        "min": 0
+      },
+      "requestPage": {
+        "maximum": 1,
+        "mean": 0.016618253056812807,
+        "median": 0.0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 16,
+        "mean": 6.847463352023238,
+        "median": 6.0,
+        "min": 0
+      },
+      "send": {
+        "maximum": 2.0757073296440973,
+        "mean": 1.6359407524183276,
+        "median": 1.6396009657118056,
+        "min": 1.1281365288628473
+      },
+      "service": {
+        "maximum": 27.354136149088543,
+        "mean": 7.577294560617354,
+        "median": 7.590303209092882,
+        "min": 5.753445095486111
+      },
+      "submitted": {
+        "maximum": 16,
+        "mean": 7.322299533878268,
+        "median": 7.0,
+        "min": 0
+      },
+      "terrainBags": {
+        "maximum": 16,
+        "mean": 13.113321623995136,
+        "median": 13.0,
+        "min": 9
+      },
+      "terrainRelease": {
+        "maximum": 0.04823133680555555,
+        "mean": 0.032558686461571756,
+        "median": 0.03224351671006945,
+        "min": 0.018293592664930556
+      },
+      "tri": {
+        "maximum": 6624,
+        "mean": 5296.7383638451665,
+        "median": 5392.0,
+        "min": 3361
+      },
+      "uv": {
+        "maximum": 0.4970770941840278,
+        "mean": 0.39778434498411896,
+        "median": 0.4049394395616319,
+        "min": 0.2525058322482639
+      }
+    },
+    "incidents": [
+      {
+        "actors": 568,
+        "align": 19.460974799262154,
+        "busyAfter": 0,
+        "case": "long40-1_10_1_3",
+        "changed": 0,
+        "decor": 518,
+        "drain": 0.00543212890625,
+        "end": 5.978064643012153,
+        "index": 3233,
+        "inflight": 1,
+        "install": 0,
+        "interval": 33.36669921875,
+        "io": 0.0862087673611111,
+        "issued": 18,
+        "materials": 3,
+        "modelRelease": 0.004831949869791667,
+        "modelSend": 0.3831448025173611,
+        "n": 192,
+        "new": 2,
+        "objectBags": 2,
+        "pack": 2.331817626953125,
+        "read": 0,
+        "rebuilt": 0,
+        "requestPage": 0,
+        "reused": 11,
+        "send": 1.7339002821180556,
+        "service": 27.354136149088543,
+        "submitted": 11,
+        "terrainBags": 14,
+        "terrainRelease": 0.03611585828993055,
+        "tri": 5470,
+        "uv": 0.4106648763020833
+      }
+    ],
+    "late": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568,
+        "min": 568
+      },
+      "align": {
+        "maximum": 19.460974799262154,
+        "mean": 19.460974799262154,
+        "median": 19.460974799262154,
+        "min": 19.460974799262154
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "decor": {
+        "maximum": 518,
+        "mean": 518,
+        "median": 518,
+        "min": 518
+      },
+      "drain": {
+        "maximum": 0.00543212890625,
+        "mean": 0.00543212890625,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 5.978064643012153,
+        "mean": 5.978064643012153,
+        "median": 5.978064643012153,
+        "min": 5.978064643012153
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "install": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 33.36669921875,
+        "mean": 33.36669921875,
+        "median": 33.36669921875,
+        "min": 33.36669921875
+      },
+      "io": {
+        "maximum": 0.0862087673611111,
+        "mean": 0.0862087673611111,
+        "median": 0.0862087673611111,
+        "min": 0.0862087673611111
+      },
+      "issued": {
+        "maximum": 18,
+        "mean": 18,
+        "median": 18,
+        "min": 18
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 3,
+        "median": 3,
+        "min": 3
+      },
+      "modelRelease": {
+        "maximum": 0.004831949869791667,
+        "mean": 0.004831949869791667,
+        "median": 0.004831949869791667,
+        "min": 0.004831949869791667
+      },
+      "modelSend": {
+        "maximum": 0.3831448025173611,
+        "mean": 0.3831448025173611,
+        "median": 0.3831448025173611,
+        "min": 0.3831448025173611
+      },
+      "n": 1,
+      "new": {
+        "maximum": 2,
+        "mean": 2,
+        "median": 2,
+        "min": 2
+      },
+      "nodes": {
+        "maximum": 192,
+        "mean": 192,
+        "median": 192,
+        "min": 192
+      },
+      "objectBags": {
+        "maximum": 2,
+        "mean": 2,
+        "median": 2,
+        "min": 2
+      },
+      "pack": {
+        "maximum": 2.331817626953125,
+        "mean": 2.331817626953125,
+        "median": 2.331817626953125,
+        "min": 2.331817626953125
+      },
+      "read": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "rebuilt": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "requestPage": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 11,
+        "mean": 11,
+        "median": 11,
+        "min": 11
+      },
+      "send": {
+        "maximum": 1.7339002821180556,
+        "mean": 1.7339002821180556,
+        "median": 1.7339002821180556,
+        "min": 1.7339002821180556
+      },
+      "service": {
+        "maximum": 27.354136149088543,
+        "mean": 27.354136149088543,
+        "median": 27.354136149088543,
+        "min": 27.354136149088543
+      },
+      "submitted": {
+        "maximum": 11,
+        "mean": 11,
+        "median": 11,
+        "min": 11
+      },
+      "terrainBags": {
+        "maximum": 14,
+        "mean": 14,
+        "median": 14,
+        "min": 14
+      },
+      "terrainRelease": {
+        "maximum": 0.03611585828993055,
+        "mean": 0.03611585828993055,
+        "median": 0.03611585828993055,
+        "min": 0.03611585828993055
+      },
+      "tri": {
+        "maximum": 5470,
+        "mean": 5470,
+        "median": 5470,
+        "min": 5470
+      },
+      "uv": {
+        "maximum": 0.4106648763020833,
+        "mean": 0.4106648763020833,
+        "median": 0.4106648763020833,
+        "min": 0.4106648763020833
+      }
+    },
+    "warmLate": {
+      "n": 0
+    }
+  },
+  "long20-probe_2_1_3": {
+    "all": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568,
+        "min": 568
+      },
+      "align": {
+        "maximum": 0.9850904676649306,
+        "mean": 0.15122263185605192,
+        "median": 0.13478597005208334,
+        "min": 0.009884304470486112
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "clear": {
+        "maximum": 0.000152587890625,
+        "mean": 0.000152587890625,
+        "median": 0.000152587890625,
+        "min": 0.000152587890625
+      },
+      "decor": {
+        "maximum": 800,
+        "mean": 357.7999488621836,
+        "median": 336,
+        "min": 0
+      },
+      "drain": {
+        "maximum": 0.025427924262152776,
+        "mean": 0.005867603188966661,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 10.87112765842014,
+        "mean": 9.097591273629323,
+        "median": 9.136844211154514,
+        "min": 5.51973130967882
+      },
+      "finishWait": {
+        "maximum": 0.9753892686631944,
+        "mean": 0.14152119928417045,
+        "median": 0.1250847710503472,
+        "min": 0.00018310546875
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "install": {
+        "maximum": 1,
+        "mean": 0.00823318844285349,
+        "median": 0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 16.724551730685764,
+        "mean": 16.683349577469354,
+        "median": 16.683349609375,
+        "min": 16.641835530598957
+      },
+      "io": {
+        "maximum": 0.7935045030381944,
+        "mean": 0.11360841154655939,
+        "median": 0.1275397406684028,
+        "min": 0.079681396484375
+      },
+      "issued": {
+        "maximum": 20,
+        "mean": 15.882740986959856,
+        "median": 16,
+        "min": 11
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 2.8011761697775506,
+        "median": 3,
+        "min": 2
+      },
+      "modelRelease": {
+        "maximum": 0.013454861111111112,
+        "mean": 0.0038169103730974247,
+        "median": 0.003455268012152778,
+        "min": 0.0022413465711805555
+      },
+      "modelSend": {
+        "maximum": 0.5363023546006944,
+        "mean": 0.29242434498261227,
+        "median": 0.2866685655381944,
+        "min": 0.16620890299479166
+      },
+      "n": 19555,
+      "new": {
+        "maximum": 12,
+        "mean": 0.31342367680900024,
+        "median": 0,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 192,
+        "mean": 191.99084633086167,
+        "median": 192,
+        "min": 172
+      },
+      "objectBags": {
+        "maximum": 2,
+        "mean": 1.2388647404755817,
+        "median": 1,
+        "min": 0
+      },
+      "pack": {
+        "maximum": 4.291771782769097,
+        "mean": 2.4947779978712554,
+        "median": 2.458377414279514,
+        "min": 1.9855889214409723
+      },
+      "read": {
+        "maximum": 1,
+        "mean": 0.038148811045768345,
+        "median": 0,
+        "min": 0
+      },
+      "rebuilt": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "request": {
+        "maximum": 0.014116075303819444,
+        "mean": 0.009548844681256483,
+        "median": 0.009548611111111112,
+        "min": 0.009548611111111112
+      },
+      "requestPage": {
+        "maximum": 1,
+        "mean": 0.008386601892099207,
+        "median": 0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "send": {
+        "maximum": 2.0733540852864585,
+        "mean": 1.5835951189950244,
+        "median": 1.5898607042100694,
+        "min": 1.1275770399305556
+      },
+      "service": {
+        "maximum": 11.109612358940971,
+        "mean": 7.550091987795619,
+        "median": 7.511389838324653,
+        "min": 5.77783203125
+      },
+      "submitted": {
+        "maximum": 16,
+        "mean": 7.35724878547686,
+        "median": 7,
+        "min": 0
+      },
+      "terrainBags": {
+        "maximum": 16,
+        "mean": 12.712298644847865,
+        "median": 13,
+        "min": 9
+      },
+      "terrainRelease": {
+        "maximum": 0.04505750868055555,
+        "mean": 0.031029547410626458,
+        "median": 0.031972249348958336,
+        "min": 0.018273247612847224
+      },
+      "tri": {
+        "maximum": 6624,
+        "mean": 5131.189363334186,
+        "median": 5230,
+        "min": 3361
+      },
+      "uv": {
+        "maximum": 0.5560404459635416,
+        "mean": 0.43090947848388583,
+        "median": 0.4392191569010417,
+        "min": 0.28240966796875
+      }
+    },
+    "incidents": [],
+    "late": {
+      "n": 0
+    },
+    "warmLate": {
+      "n": 0
+    }
+  },
+  "long40-off_2_1_3": {
+    "all": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568,
+        "min": 568
+      },
+      "align": {
+        "maximum": 0.021999782986111112,
+        "mean": 0.00988553210028808,
+        "median": 0.009884304470486112,
+        "min": 0.009884304470486112
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "clear": {
+        "maximum": 0.000152587890625,
+        "mean": 0.000152587890625,
+        "median": 0.000152587890625,
+        "min": 0.000152587890625
+      },
+      "decor": {
+        "maximum": 800,
+        "mean": 356.089168102138,
+        "median": 332,
+        "min": 0
+      },
+      "drain": {
+        "maximum": 0.025427924262152776,
+        "mean": 0.0058576144696038945,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 10.802558051215279,
+        "mean": 8.649341421723976,
+        "median": 8.63871595594618,
+        "min": 5.91520521375868
+      },
+      "finishWait": {
+        "maximum": 0.00018310546875,
+        "mean": 0.00018310546875,
+        "median": 0.00018310546875,
+        "min": 0.00018310546875
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "install": {
+        "maximum": 1,
+        "mean": 0.016313709595703718,
+        "median": 0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 16.724945068359375,
+        "mean": 16.683349567114025,
+        "median": 16.683349609375,
+        "min": 16.641571044921875
+      },
+      "io": {
+        "maximum": 0.795989990234375,
+        "mean": 0.11917279728428964,
+        "median": 0.12761433919270834,
+        "min": 0.079681396484375
+      },
+      "issued": {
+        "maximum": 20,
+        "mean": 16.27875164657007,
+        "median": 17,
+        "min": 11
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 2.8010943357989664,
+        "median": 3,
+        "min": 2
+      },
+      "modelRelease": {
+        "maximum": 0.010545518663194444,
+        "mean": 0.0038126876359827633,
+        "median": 0.003455268012152778,
+        "min": 0.0022413465711805555
+      },
+      "modelSend": {
+        "maximum": 0.5361735026041666,
+        "mean": 0.29395321702035376,
+        "median": 0.2879876030815972,
+        "min": 0.16688368055555555
+      },
+      "n": 9869,
+      "new": {
+        "maximum": 12,
+        "mean": 0.600668760766035,
+        "median": 0,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 192,
+        "mean": 191.9838889451819,
+        "median": 192,
+        "min": 172
+      },
+      "objectBags": {
+        "maximum": 2,
+        "mean": 1.2356875063329618,
+        "median": 1,
+        "min": 0
+      },
+      "pack": {
+        "maximum": 4.337619357638889,
+        "mean": 2.5386031176984027,
+        "median": 2.5016716851128473,
+        "min": 2.0707770453559027
+      },
+      "read": {
+        "maximum": 1,
+        "mean": 0.07559023203972033,
+        "median": 0,
+        "min": 0
+      },
+      "rebuilt": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "request": {
+        "maximum": 0.021664089626736112,
+        "mean": 0.00954983874091308,
+        "median": 0.009548611111111112,
+        "min": 0.009548611111111112
+      },
+      "requestPage": {
+        "maximum": 1,
+        "mean": 0.016617691762083293,
+        "median": 0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "send": {
+        "maximum": 2.0739576551649304,
+        "mean": 1.6340878554996012,
+        "median": 1.6378343370225694,
+        "min": 1.1276991102430556
+      },
+      "service": {
+        "maximum": 10.713372124565971,
+        "mean": 7.99789136629187,
+        "median": 8.008738199869791,
+        "min": 5.846289740668403
+      },
+      "submitted": {
+        "maximum": 16,
+        "mean": 7.322423751139933,
+        "median": 7,
+        "min": 0
+      },
+      "terrainBags": {
+        "maximum": 16,
+        "mean": 13.11338534805958,
+        "median": 13,
+        "min": 9
+      },
+      "terrainRelease": {
+        "maximum": 0.04437594943576389,
+        "mean": 0.03253699994449863,
+        "median": 0.03222317165798611,
+        "min": 0.018273247612847224
+      },
+      "tri": {
+        "maximum": 6624,
+        "mean": 5296.751747897457,
+        "median": 5392,
+        "min": 3361
+      },
+      "uv": {
+        "maximum": 0.5560404459635416,
+        "mean": 0.44479979980859063,
+        "median": 0.45294189453125,
+        "min": 0.28240966796875
+      }
+    },
+    "incidents": [],
+    "late": {
+      "n": 0
+    },
+    "warmLate": {
+      "n": 0
+    }
+  },
+  "long40-on_2_1_3": {
+    "all": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568,
+        "min": 568
+      },
+      "align": {
+        "maximum": 1.1263020833333333,
+        "mean": 0.12653545599919713,
+        "median": 0.09428236219618055,
+        "min": 0.009884304470486112
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "clear": {
+        "maximum": 0.000152587890625,
+        "mean": 0.000152587890625,
+        "median": 0.000152587890625,
+        "min": 0.000152587890625
+      },
+      "decor": {
+        "maximum": 800,
+        "mean": 356.089168102138,
+        "median": 332,
+        "min": 0
+      },
+      "drain": {
+        "maximum": 0.025427924262152776,
+        "mean": 0.0058576144696038945,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 10.739200168185764,
+        "mean": 8.532687067294338,
+        "median": 8.525146484375,
+        "min": 5.653805202907986
+      },
+      "finishWait": {
+        "maximum": 1.1166008843315973,
+        "mean": 0.11683302936765905,
+        "median": 0.08458116319444445,
+        "min": 0.00018310546875
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "install": {
+        "maximum": 1,
+        "mean": 0.016313709595703718,
+        "median": 0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 16.72494167751736,
+        "mean": 16.683349567114025,
+        "median": 16.683349609375,
+        "min": 16.641564263237846
+      },
+      "io": {
+        "maximum": 0.7958848741319444,
+        "mean": 0.11917343566553007,
+        "median": 0.12761094835069445,
+        "min": 0.079681396484375
+      },
+      "issued": {
+        "maximum": 20,
+        "mean": 16.27875164657007,
+        "median": 17,
+        "min": 11
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 2.8010943357989664,
+        "median": 3,
+        "min": 2
+      },
+      "modelRelease": {
+        "maximum": 0.004831949869791667,
+        "mean": 0.0038121086949762374,
+        "median": 0.003455268012152778,
+        "min": 0.0022413465711805555
+      },
+      "modelSend": {
+        "maximum": 0.5361735026041666,
+        "mean": 0.2939531699491859,
+        "median": 0.2879876030815972,
+        "min": 0.16688368055555555
+      },
+      "n": 9869,
+      "new": {
+        "maximum": 12,
+        "mean": 0.600668760766035,
+        "median": 0,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 192,
+        "mean": 191.9838889451819,
+        "median": 192,
+        "min": 172
+      },
+      "objectBags": {
+        "maximum": 2,
+        "mean": 1.2356875063329618,
+        "median": 1,
+        "min": 0
+      },
+      "pack": {
+        "maximum": 4.337161593967014,
+        "mean": 2.5386075925516187,
+        "median": 2.5016581217447915,
+        "min": 2.0707770453559027
+      },
+      "read": {
+        "maximum": 1,
+        "mean": 0.07559023203972033,
+        "median": 0,
+        "min": 0
+      },
+      "rebuilt": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "request": {
+        "maximum": 0.021664089626736112,
+        "mean": 0.00954983874091308,
+        "median": 0.009548611111111112,
+        "min": 0.009548611111111112
+      },
+      "requestPage": {
+        "maximum": 1,
+        "mean": 0.016617691762083293,
+        "median": 0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "send": {
+        "maximum": 2.0739576551649304,
+        "mean": 1.6340874710277993,
+        "median": 1.6378343370225694,
+        "min": 1.1276991102430556
+      },
+      "service": {
+        "maximum": 10.975301106770834,
+        "mean": 8.114546315467432,
+        "median": 8.123538547092014,
+        "min": 5.909657796223958
+      },
+      "submitted": {
+        "maximum": 16,
+        "mean": 7.322423751139933,
+        "median": 7,
+        "min": 0
+      },
+      "terrainBags": {
+        "maximum": 16,
+        "mean": 13.11338534805958,
+        "median": 13,
+        "min": 9
+      },
+      "terrainRelease": {
+        "maximum": 0.045878092447916664,
+        "mean": 0.032537044610570345,
+        "median": 0.03222317165798611,
+        "min": 0.018273247612847224
+      },
+      "tri": {
+        "maximum": 6624,
+        "mean": 5296.751747897457,
+        "median": 5392,
+        "min": 3361
+      },
+      "uv": {
+        "maximum": 0.5560404459635416,
+        "mean": 0.444798747750809,
+        "median": 0.45294189453125,
+        "min": 0.28240966796875
+      }
+    },
+    "incidents": [],
+    "late": {
+      "n": 0
+    },
+    "warmLate": {
+      "n": 0
+    }
+  },
+  "long40-probe_2_1_3": {
+    "all": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568,
+        "min": 568
+      },
+      "align": {
+        "maximum": 4.734107123480903,
+        "mean": 0.12047620204617555,
+        "median": 0.0872802734375,
+        "min": 0.009884304470486112
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "clear": {
+        "maximum": 0.000152587890625,
+        "mean": 0.000152587890625,
+        "median": 0.000152587890625,
+        "min": 0.000152587890625
+      },
+      "decor": {
+        "maximum": 800,
+        "mean": 356.089168102138,
+        "median": 332,
+        "min": 0
+      },
+      "drain": {
+        "maximum": 0.025427924262152776,
+        "mean": 0.0058576144696038945,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 10.77044677734375,
+        "mean": 8.538742558646195,
+        "median": 8.532050238715279,
+        "min": 4.277598063151042
+      },
+      "finishWait": {
+        "maximum": 4.724405924479167,
+        "mean": 0.11077377541463748,
+        "median": 0.0775790744357639,
+        "min": 0.00018310546875
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "install": {
+        "maximum": 1,
+        "mean": 0.016313709595703718,
+        "median": 0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 16.72494845920139,
+        "mean": 16.68334956677044,
+        "median": 16.683349609375,
+        "min": 16.64157443576389
+      },
+      "io": {
+        "maximum": 0.7959933810763888,
+        "mean": 0.1191762468793671,
+        "median": 0.12761094835069445,
+        "min": 0.079681396484375
+      },
+      "issued": {
+        "maximum": 20,
+        "mean": 16.27875164657007,
+        "median": 17,
+        "min": 11
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 2.8010943357989664,
+        "median": 3,
+        "min": 2
+      },
+      "modelRelease": {
+        "maximum": 0.004831949869791667,
+        "mean": 0.0038121086949762374,
+        "median": 0.003455268012152778,
+        "min": 0.0022413465711805555
+      },
+      "modelSend": {
+        "maximum": 0.5361735026041666,
+        "mean": 0.2939531984667548,
+        "median": 0.2879876030815972,
+        "min": 0.16688368055555555
+      },
+      "n": 9869,
+      "new": {
+        "maximum": 12,
+        "mean": 0.600668760766035,
+        "median": 0,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 192,
+        "mean": 191.9838889451819,
+        "median": 192,
+        "min": 172
+      },
+      "objectBags": {
+        "maximum": 2,
+        "mean": 1.2356875063329618,
+        "median": 1,
+        "min": 0
+      },
+      "pack": {
+        "maximum": 4.33795166015625,
+        "mean": 2.538614335410523,
+        "median": 2.5016309950086804,
+        "min": 2.0707770453559027
+      },
+      "read": {
+        "maximum": 1,
+        "mean": 0.07559023203972033,
+        "median": 0,
+        "min": 0
+      },
+      "rebuilt": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "request": {
+        "maximum": 0.021664089626736112,
+        "mean": 0.00954983874091308,
+        "median": 0.009548611111111112,
+        "min": 0.009548611111111112
+      },
+      "requestPage": {
+        "maximum": 1,
+        "mean": 0.016617691762083293,
+        "median": 0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "send": {
+        "maximum": 2.0739576551649304,
+        "mean": 1.6340879857183794,
+        "median": 1.6378343370225694,
+        "min": 1.1276991102430556
+      },
+      "service": {
+        "maximum": 12.371290418836805,
+        "mean": 8.10849062621052,
+        "median": 8.115746392144096,
+        "min": 5.878397623697917
+      },
+      "submitted": {
+        "maximum": 16,
+        "mean": 7.322423751139933,
+        "median": 7,
+        "min": 0
+      },
+      "terrainBags": {
+        "maximum": 16,
+        "mean": 13.11338534805958,
+        "median": 13,
+        "min": 9
+      },
+      "terrainRelease": {
+        "maximum": 0.04467434353298611,
+        "mean": 0.03253779259547907,
+        "median": 0.03222317165798611,
+        "min": 0.018273247612847224
+      },
+      "tri": {
+        "maximum": 6624,
+        "mean": 5296.751747897457,
+        "median": 5392,
+        "min": 3361
+      },
+      "uv": {
+        "maximum": 0.5560404459635416,
+        "mean": 0.44480038940073735,
+        "median": 0.45294189453125,
+        "min": 0.28240966796875
+      }
+    },
+    "incidents": [],
+    "late": {
+      "n": 0
+    },
+    "warmLate": {
+      "n": 0
+    }
+  },
+  "short-base20": {
+    "all": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568.0,
+        "min": 568
+      },
+      "align": {
+        "maximum": 8.381201850043404,
+        "mean": 0.1250636507172132,
+        "median": 0.0819736056857639,
+        "min": 0.009884304470486112
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "decor": {
+        "maximum": 798,
+        "mean": 495.82630691399663,
+        "median": 626.0,
+        "min": 0
+      },
+      "drain": {
+        "maximum": 0.00543212890625,
+        "mean": 0.00543212890625,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 10.241085476345486,
+        "mean": 8.6972780938256,
+        "median": 8.669623480902779,
+        "min": 0.7436726888020834
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1.0,
+        "min": 1
+      },
+      "install": {
+        "maximum": 1,
+        "mean": 0.006323777403035413,
+        "median": 0.0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 16.725290934244793,
+        "mean": 16.68334926342906,
+        "median": 16.683349609375,
+        "min": 16.641109890407986
+      },
+      "io": {
+        "maximum": 0.7817247178819444,
+        "mean": 0.1120813279333288,
+        "median": 0.12345208062065972,
+        "min": 0.07967461480034722
+      },
+      "issued": {
+        "maximum": 20,
+        "mean": 15.827993254637438,
+        "median": 16.0,
+        "min": 13
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 2.938026981450253,
+        "median": 3.0,
+        "min": 2
+      },
+      "modelRelease": {
+        "maximum": 0.004831949869791667,
+        "mean": 0.004240753991518527,
+        "median": 0.004831949869791667,
+        "min": 0.0022413465711805555
+      },
+      "modelSend": {
+        "maximum": 0.5368109809027778,
+        "mean": 0.3431680789037615,
+        "median": 0.3913336859809028,
+        "min": 0.16883341471354166
+      },
+      "n": 7116,
+      "new": {
+        "maximum": 4,
+        "mean": 0.3655143338954469,
+        "median": 0.0,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 192,
+        "mean": 191.89924114671163,
+        "median": 192.0,
+        "min": 169
+      },
+      "objectBags": {
+        "maximum": 2,
+        "mean": 1.563237774030354,
+        "median": 2.0,
+        "min": 0
+      },
+      "pack": {
+        "maximum": 3.6878187391493054,
+        "mean": 2.5265189977270266,
+        "median": 2.5498521592881946,
+        "min": 1.87176513671875
+      },
+      "read": {
+        "maximum": 1,
+        "mean": 0.03414839797639123,
+        "median": 0.0,
+        "min": 0
+      },
+      "rebuilt": {
+        "maximum": 16,
+        "mean": 10.301433389544687,
+        "median": 13.0,
+        "min": 0
+      },
+      "requestPage": {
+        "maximum": 1,
+        "mean": 0.006323777403035413,
+        "median": 0.0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "send": {
+        "maximum": 2.006954616970486,
+        "mean": 1.5336034773708127,
+        "median": 1.5921563042534723,
+        "min": 1.0313924153645833
+      },
+      "service": {
+        "maximum": 15.885657416449654,
+        "mean": 7.9324886180736405,
+        "median": 7.960467868381077,
+        "min": 6.388563368055555
+      },
+      "submitted": {
+        "maximum": 16,
+        "mean": 10.301433389544687,
+        "median": 13.0,
+        "min": 0
+      },
+      "terrainBags": {
+        "maximum": 16,
+        "mean": 12.413996627318719,
+        "median": 13.0,
+        "min": 9
+      },
+      "terrainRelease": {
+        "maximum": 0.048210991753472224,
+        "mean": 0.030169297289143988,
+        "median": 0.031728108723958336,
+        "min": 0.018578423394097224
+      },
+      "tri": {
+        "maximum": 6567,
+        "mean": 5014.93718381113,
+        "median": 5248.0,
+        "min": 3366
+      },
+      "uv": {
+        "maximum": 0.5513543023003472,
+        "mean": 0.4211449235050439,
+        "median": 0.4405754937065972,
+        "min": 0.28277587890625
+      }
+    },
+    "incidents": [],
+    "late": {
+      "n": 0
+    },
+    "warmLate": {
+      "n": 0
+    }
+  },
+  "short-base40": {
+    "all": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568,
+        "min": 568
+      },
+      "align": {
+        "maximum": 24.849904378255207,
+        "mean": 0.13864022904563617,
+        "median": 0.09333292643229167,
+        "min": 0.009884304470486112
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "decor": {
+        "maximum": 798,
+        "mean": 495.91743892165124,
+        "median": 622,
+        "min": 0
+      },
+      "drain": {
+        "maximum": 0.00543212890625,
+        "mean": 0.00543212890625,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 9.91752454969618,
+        "mean": 8.081121525461988,
+        "median": 8.081729465060764,
+        "min": 0.2233310275607639
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "install": {
+        "maximum": 1,
+        "mean": 0.012636899747262006,
+        "median": 0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 33.36670260959201,
+        "mean": 16.688034108560757,
+        "median": 16.683349609375,
+        "min": 16.64114718967014
+      },
+      "io": {
+        "maximum": 0.7707112630208334,
+        "mean": 0.11614954240601305,
+        "median": 0.1234469943576389,
+        "min": 0.07967122395833333
+      },
+      "issued": {
+        "maximum": 20,
+        "mean": 16.183656276326875,
+        "median": 16,
+        "min": 13
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 2.937657961246841,
+        "median": 3,
+        "min": 2
+      },
+      "modelRelease": {
+        "maximum": 0.004831949869791667,
+        "mean": 0.004240160810582526,
+        "median": 0.004831949869791667,
+        "min": 0.0022413465711805555
+      },
+      "modelSend": {
+        "maximum": 0.5366753472222222,
+        "mean": 0.34607211640890706,
+        "median": 0.3917609320746528,
+        "min": 0.1688300238715278
+      },
+      "n": 3561,
+      "new": {
+        "maximum": 4,
+        "mean": 0.6857624262847515,
+        "median": 0,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 192,
+        "mean": 191.8340353833193,
+        "median": 192,
+        "min": 172
+      },
+      "objectBags": {
+        "maximum": 2,
+        "mean": 1.5627632687447346,
+        "median": 2,
+        "min": 0
+      },
+      "pack": {
+        "maximum": 3.7260810004340277,
+        "mean": 2.56137114670084,
+        "median": 2.5806070963541665,
+        "min": 1.8698357476128473
+      },
+      "read": {
+        "maximum": 1,
+        "mean": 0.061499578770008424,
+        "median": 0,
+        "min": 0
+      },
+      "rebuilt": {
+        "maximum": 16,
+        "mean": 10.302443133951137,
+        "median": 13,
+        "min": 0
+      },
+      "requestPage": {
+        "maximum": 1,
+        "mean": 0.012636899747262006,
+        "median": 0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "send": {
+        "maximum": 2.0291917588975696,
+        "mean": 1.5777176257068644,
+        "median": 1.6354573567708333,
+        "min": 1.117218017578125
+      },
+      "service": {
+        "maximum": 33.08998277452257,
+        "mean": 8.553236105352108,
+        "median": 8.548607720269096,
+        "min": 6.711310492621528
+      },
+      "submitted": {
+        "maximum": 16,
+        "mean": 10.302443133951137,
+        "median": 13,
+        "min": 0
+      },
+      "terrainBags": {
+        "maximum": 16,
+        "mean": 12.770008424599832,
+        "median": 13,
+        "min": 9
+      },
+      "terrainRelease": {
+        "maximum": 0.04437594943576389,
+        "mean": 0.03148825783309834,
+        "median": 0.03222317165798611,
+        "min": 0.018578423394097224
+      },
+      "tri": {
+        "maximum": 6567,
+        "mean": 5155.545914069082,
+        "median": 5402,
+        "min": 3522
+      },
+      "uv": {
+        "maximum": 0.5513543023003472,
+        "mean": 0.4329646121633938,
+        "median": 0.4539794921875,
+        "min": 0.295867919921875
+      }
+    },
+    "incidents": [
+      {
+        "actors": 568,
+        "align": 24.849904378255207,
+        "busyAfter": 0,
+        "case": "speed40-3_2_1_3",
+        "changed": 0,
+        "decor": 662,
+        "drain": 0.00543212890625,
+        "end": 0.2233310275607639,
+        "index": 313,
+        "inflight": 1,
+        "install": 0,
+        "interval": 33.36670260959201,
+        "io": 0.08253987630208333,
+        "issued": 18,
+        "materials": 3,
+        "modelRelease": 0.004831949869791667,
+        "modelSend": 0.4154866536458333,
+        "n": 192,
+        "new": 1,
+        "objectBags": 2,
+        "pack": 2.649142795138889,
+        "read": 0,
+        "rebuilt": 14,
+        "requestPage": 0,
+        "reused": 0,
+        "send": 1.7482503255208333,
+        "service": 33.08998277452257,
+        "submitted": 14,
+        "terrainBags": 14,
+        "terrainRelease": 0.036095513237847224,
+        "tri": 5734,
+        "uv": 0.48150634765625
+      }
+    ],
+    "late": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568,
+        "min": 568
+      },
+      "align": {
+        "maximum": 24.849904378255207,
+        "mean": 24.849904378255207,
+        "median": 24.849904378255207,
+        "min": 24.849904378255207
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "decor": {
+        "maximum": 662,
+        "mean": 662,
+        "median": 662,
+        "min": 662
+      },
+      "drain": {
+        "maximum": 0.00543212890625,
+        "mean": 0.00543212890625,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 0.2233310275607639,
+        "mean": 0.2233310275607639,
+        "median": 0.2233310275607639,
+        "min": 0.2233310275607639
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "install": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 33.36670260959201,
+        "mean": 33.36670260959201,
+        "median": 33.36670260959201,
+        "min": 33.36670260959201
+      },
+      "io": {
+        "maximum": 0.08253987630208333,
+        "mean": 0.08253987630208333,
+        "median": 0.08253987630208333,
+        "min": 0.08253987630208333
+      },
+      "issued": {
+        "maximum": 18,
+        "mean": 18,
+        "median": 18,
+        "min": 18
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 3,
+        "median": 3,
+        "min": 3
+      },
+      "modelRelease": {
+        "maximum": 0.004831949869791667,
+        "mean": 0.004831949869791667,
+        "median": 0.004831949869791667,
+        "min": 0.004831949869791667
+      },
+      "modelSend": {
+        "maximum": 0.4154866536458333,
+        "mean": 0.4154866536458333,
+        "median": 0.4154866536458333,
+        "min": 0.4154866536458333
+      },
+      "n": 1,
+      "new": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "nodes": {
+        "maximum": 192,
+        "mean": 192,
+        "median": 192,
+        "min": 192
+      },
+      "objectBags": {
+        "maximum": 2,
+        "mean": 2,
+        "median": 2,
+        "min": 2
+      },
+      "pack": {
+        "maximum": 2.649142795138889,
+        "mean": 2.649142795138889,
+        "median": 2.649142795138889,
+        "min": 2.649142795138889
+      },
+      "read": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "rebuilt": {
+        "maximum": 14,
+        "mean": 14,
+        "median": 14,
+        "min": 14
+      },
+      "requestPage": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "send": {
+        "maximum": 1.7482503255208333,
+        "mean": 1.7482503255208333,
+        "median": 1.7482503255208333,
+        "min": 1.7482503255208333
+      },
+      "service": {
+        "maximum": 33.08998277452257,
+        "mean": 33.08998277452257,
+        "median": 33.08998277452257,
+        "min": 33.08998277452257
+      },
+      "submitted": {
+        "maximum": 14,
+        "mean": 14,
+        "median": 14,
+        "min": 14
+      },
+      "terrainBags": {
+        "maximum": 14,
+        "mean": 14,
+        "median": 14,
+        "min": 14
+      },
+      "terrainRelease": {
+        "maximum": 0.036095513237847224,
+        "mean": 0.036095513237847224,
+        "median": 0.036095513237847224,
+        "min": 0.036095513237847224
+      },
+      "tri": {
+        "maximum": 5734,
+        "mean": 5734,
+        "median": 5734,
+        "min": 5734
+      },
+      "uv": {
+        "maximum": 0.48150634765625,
+        "mean": 0.48150634765625,
+        "median": 0.48150634765625,
+        "min": 0.48150634765625
+      }
+    },
+    "warmLate": {
+      "n": 0
+    }
+  },
+  "short-live20": {
+    "all": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568.0,
+        "min": 568
+      },
+      "align": {
+        "maximum": 1.7818874782986112,
+        "mean": 0.1196310762745266,
+        "median": 0.08204142252604167,
+        "min": 0.009884304470486112
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "decor": {
+        "maximum": 798,
+        "mean": 495.82630691399663,
+        "median": 626.0,
+        "min": 0
+      },
+      "drain": {
+        "maximum": 0.00543212890625,
+        "mean": 0.00543212890625,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 10.759528266059029,
+        "mean": 9.287500518823606,
+        "median": 9.326624552408854,
+        "min": 6.784081353081597
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1.0,
+        "min": 1
+      },
+      "install": {
+        "maximum": 1,
+        "mean": 0.006323777403035413,
+        "median": 0.0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 16.72555881076389,
+        "mean": 16.683349259140474,
+        "median": 16.683349609375,
+        "min": 16.641048855251736
+      },
+      "io": {
+        "maximum": 0.7724372016059028,
+        "mean": 0.11193642661838199,
+        "median": 0.12337409125434028,
+        "min": 0.07947794596354167
+      },
+      "issued": {
+        "maximum": 20,
+        "mean": 15.827993254637438,
+        "median": 16.0,
+        "min": 13
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 2.938026981450253,
+        "median": 3.0,
+        "min": 2
+      },
+      "modelRelease": {
+        "maximum": 0.016947428385416668,
+        "mean": 0.00424245656016884,
+        "median": 0.004831949869791667,
+        "min": 0.0022413465711805555
+      },
+      "modelSend": {
+        "maximum": 0.5369296603732638,
+        "mean": 0.3431465759334525,
+        "median": 0.3912285698784722,
+        "min": 0.16880289713541666
+      },
+      "n": 7116,
+      "new": {
+        "maximum": 4,
+        "mean": 0.3655143338954469,
+        "median": 0.0,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 192,
+        "mean": 191.89924114671163,
+        "median": 192.0,
+        "min": 169
+      },
+      "objectBags": {
+        "maximum": 2,
+        "mean": 1.563237774030354,
+        "median": 2.0,
+        "min": 0
+      },
+      "pack": {
+        "maximum": 3.5590006510416665,
+        "mean": 2.399915834212093,
+        "median": 2.4209357367621527,
+        "min": 1.767181396484375
+      },
+      "read": {
+        "maximum": 1,
+        "mean": 0.03414839797639123,
+        "median": 0.0,
+        "min": 0
+      },
+      "rebuilt": {
+        "maximum": 16,
+        "mean": 0.8149241146711635,
+        "median": 0.0,
+        "min": 0
+      },
+      "requestPage": {
+        "maximum": 1,
+        "mean": 0.006323777403035413,
+        "median": 0.0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 16,
+        "mean": 9.486509274873525,
+        "median": 11.0,
+        "min": 0
+      },
+      "send": {
+        "maximum": 2.0063035753038196,
+        "mean": 1.5331643833434154,
+        "median": 1.5919409857855902,
+        "min": 1.0310431586371527
+      },
+      "service": {
+        "maximum": 9.8475341796875,
+        "mean": 7.342205894126652,
+        "median": 7.302929348415798,
+        "min": 5.870534261067708
+      },
+      "submitted": {
+        "maximum": 16,
+        "mean": 10.301433389544687,
+        "median": 13.0,
+        "min": 0
+      },
+      "terrainBags": {
+        "maximum": 16,
+        "mean": 12.413996627318719,
+        "median": 13.0,
+        "min": 9
+      },
+      "terrainRelease": {
+        "maximum": 0.051778157552083336,
+        "mean": 0.03019111618528985,
+        "median": 0.031748453776041664,
+        "min": 0.018598768446180556
+      },
+      "tri": {
+        "maximum": 6567,
+        "mean": 5014.93718381113,
+        "median": 5248.0,
+        "min": 3366
+      },
+      "uv": {
+        "maximum": 0.4931538899739583,
+        "mean": 0.37664068435403053,
+        "median": 0.3941243489583333,
+        "min": 0.2528177897135417
+      }
+    },
+    "incidents": [],
+    "late": {
+      "n": 0
+    },
+    "warmLate": {
+      "n": 0
+    }
+  },
+  "short-live40": {
+    "all": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568,
+        "min": 568
+      },
+      "align": {
+        "maximum": 24.758351643880207,
+        "mean": 0.14721916694120965,
+        "median": 0.09246826171875,
+        "min": 0.010426839192708334
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "decor": {
+        "maximum": 798,
+        "mean": 495.91743892165124,
+        "median": 622,
+        "min": 0
+      },
+      "drain": {
+        "maximum": 0.00543212890625,
+        "mean": 0.00543212890625,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 10.395277235243055,
+        "mean": 8.639462852460174,
+        "median": 8.624254014756945,
+        "min": 0.22392103407118055
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "install": {
+        "maximum": 1,
+        "mean": 0.012636899747262006,
+        "median": 0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 33.36670260959201,
+        "mean": 16.68803410760854,
+        "median": 16.683349609375,
+        "min": 16.64116753472222
+      },
+      "io": {
+        "maximum": 0.7758449978298612,
+        "mean": 0.11603405095548272,
+        "median": 0.12336900499131945,
+        "min": 0.07947455512152778
+      },
+      "issued": {
+        "maximum": 20,
+        "mean": 16.183656276326875,
+        "median": 16,
+        "min": 13
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 2.937657961246841,
+        "median": 3,
+        "min": 2
+      },
+      "modelRelease": {
+        "maximum": 0.004831949869791667,
+        "mean": 0.004240160810582526,
+        "median": 0.004831949869791667,
+        "min": 0.0022413465711805555
+      },
+      "modelSend": {
+        "maximum": 0.5367533365885416,
+        "mean": 0.34610561537606477,
+        "median": 0.3916897243923611,
+        "min": 0.1687995062934028
+      },
+      "n": 3561,
+      "new": {
+        "maximum": 4,
+        "mean": 0.6857624262847515,
+        "median": 0,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 192,
+        "mean": 191.8340353833193,
+        "median": 192,
+        "min": 172
+      },
+      "objectBags": {
+        "maximum": 2,
+        "mean": 1.5627632687447346,
+        "median": 2,
+        "min": 0
+      },
+      "pack": {
+        "maximum": 3.5939195421006946,
+        "mean": 2.4318523121912685,
+        "median": 2.4476826985677085,
+        "min": 1.7642076280381944
+      },
+      "read": {
+        "maximum": 1,
+        "mean": 0.061499578770008424,
+        "median": 0,
+        "min": 0
+      },
+      "rebuilt": {
+        "maximum": 16,
+        "mean": 1.523167649536647,
+        "median": 1,
+        "min": 0
+      },
+      "requestPage": {
+        "maximum": 1,
+        "mean": 0.012636899747262006,
+        "median": 0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 16,
+        "mean": 8.779275484414491,
+        "median": 10,
+        "min": 0
+      },
+      "send": {
+        "maximum": 2.0281236436631946,
+        "mean": 1.577258358485554,
+        "median": 1.6359761555989583,
+        "min": 1.1168246799045138
+      },
+      "service": {
+        "maximum": 33.08741251627604,
+        "mean": 7.994911340250902,
+        "median": 8.006052652994791,
+        "min": 6.27577379014757
+      },
+      "submitted": {
+        "maximum": 16,
+        "mean": 10.302443133951137,
+        "median": 13,
+        "min": 0
+      },
+      "terrainBags": {
+        "maximum": 16,
+        "mean": 12.770008424599832,
+        "median": 13,
+        "min": 9
+      },
+      "terrainRelease": {
+        "maximum": 0.044396294487847224,
+        "mean": 0.03150804393425156,
+        "median": 0.03224351671006945,
+        "min": 0.018598768446180556
+      },
+      "tri": {
+        "maximum": 6567,
+        "mean": 5155.545914069082,
+        "median": 5402,
+        "min": 3522
+      },
+      "uv": {
+        "maximum": 0.4931538899739583,
+        "mean": 0.3872196681116586,
+        "median": 0.4058634440104167,
+        "min": 0.2647738986545139
+      }
+    },
+    "incidents": [
+      {
+        "actors": 568,
+        "align": 24.758351643880207,
+        "busyAfter": 0,
+        "case": "speed40-3_10_1_3",
+        "changed": 0,
+        "decor": 798,
+        "drain": 0.00543212890625,
+        "end": 0.22392103407118055,
+        "index": 73,
+        "inflight": 1,
+        "install": 0,
+        "interval": 33.36670260959201,
+        "io": 0.08251953125,
+        "issued": 18,
+        "materials": 3,
+        "modelRelease": 0.004831949869791667,
+        "modelSend": 0.4425523546006944,
+        "n": 192,
+        "new": 0,
+        "objectBags": 2,
+        "pack": 2.6236945258246527,
+        "read": 0,
+        "rebuilt": 2,
+        "requestPage": 0,
+        "reused": 14,
+        "send": 1.7379421657986112,
+        "service": 33.08741251627604,
+        "submitted": 16,
+        "terrainBags": 14,
+        "terrainRelease": 0.03611585828993055,
+        "tri": 5680,
+        "uv": 0.4262559678819444
+      }
+    ],
+    "late": {
+      "actors": {
+        "maximum": 568,
+        "mean": 568,
+        "median": 568,
+        "min": 568
+      },
+      "align": {
+        "maximum": 24.758351643880207,
+        "mean": 24.758351643880207,
+        "median": 24.758351643880207,
+        "min": 24.758351643880207
+      },
+      "busyAfter": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "changed": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "decor": {
+        "maximum": 798,
+        "mean": 798,
+        "median": 798,
+        "min": 798
+      },
+      "drain": {
+        "maximum": 0.00543212890625,
+        "mean": 0.00543212890625,
+        "median": 0.00543212890625,
+        "min": 0.00543212890625
+      },
+      "end": {
+        "maximum": 0.22392103407118055,
+        "mean": 0.22392103407118055,
+        "median": 0.22392103407118055,
+        "min": 0.22392103407118055
+      },
+      "inflight": {
+        "maximum": 1,
+        "mean": 1,
+        "median": 1,
+        "min": 1
+      },
+      "install": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "interval": {
+        "maximum": 33.36670260959201,
+        "mean": 33.36670260959201,
+        "median": 33.36670260959201,
+        "min": 33.36670260959201
+      },
+      "io": {
+        "maximum": 0.08251953125,
+        "mean": 0.08251953125,
+        "median": 0.08251953125,
+        "min": 0.08251953125
+      },
+      "issued": {
+        "maximum": 18,
+        "mean": 18,
+        "median": 18,
+        "min": 18
+      },
+      "materials": {
+        "maximum": 3,
+        "mean": 3,
+        "median": 3,
+        "min": 3
+      },
+      "modelRelease": {
+        "maximum": 0.004831949869791667,
+        "mean": 0.004831949869791667,
+        "median": 0.004831949869791667,
+        "min": 0.004831949869791667
+      },
+      "modelSend": {
+        "maximum": 0.4425523546006944,
+        "mean": 0.4425523546006944,
+        "median": 0.4425523546006944,
+        "min": 0.4425523546006944
+      },
+      "n": 1,
+      "new": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "nodes": {
+        "maximum": 192,
+        "mean": 192,
+        "median": 192,
+        "min": 192
+      },
+      "objectBags": {
+        "maximum": 2,
+        "mean": 2,
+        "median": 2,
+        "min": 2
+      },
+      "pack": {
+        "maximum": 2.6236945258246527,
+        "mean": 2.6236945258246527,
+        "median": 2.6236945258246527,
+        "min": 2.6236945258246527
+      },
+      "read": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "rebuilt": {
+        "maximum": 2,
+        "mean": 2,
+        "median": 2,
+        "min": 2
+      },
+      "requestPage": {
+        "maximum": 0,
+        "mean": 0,
+        "median": 0,
+        "min": 0
+      },
+      "reused": {
+        "maximum": 14,
+        "mean": 14,
+        "median": 14,
+        "min": 14
+      },
+      "send": {
+        "maximum": 1.7379421657986112,
+        "mean": 1.7379421657986112,
+        "median": 1.7379421657986112,
+        "min": 1.7379421657986112
+      },
+      "service": {
+        "maximum": 33.08741251627604,
+        "mean": 33.08741251627604,
+        "median": 33.08741251627604,
+        "min": 33.08741251627604
+      },
+      "submitted": {
+        "maximum": 16,
+        "mean": 16,
+        "median": 16,
+        "min": 16
+      },
+      "terrainBags": {
+        "maximum": 14,
+        "mean": 14,
+        "median": 14,
+        "min": 14
+      },
+      "terrainRelease": {
+        "maximum": 0.03611585828993055,
+        "mean": 0.03611585828993055,
+        "median": 0.03611585828993055,
+        "min": 0.03611585828993055
+      },
+      "tri": {
+        "maximum": 5680,
+        "mean": 5680,
+        "median": 5680,
+        "min": 5680
+      },
+      "uv": {
+        "maximum": 0.4262559678819444,
+        "mean": 0.4262559678819444,
+        "median": 0.4262559678819444,
+        "min": 0.4262559678819444
+      }
+    },
+    "warmLate": {
+      "n": 0
+    }
+  }
+}
