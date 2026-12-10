@@ -1,0 +1,5980 @@
+{
+  "observations": {
+    "check/fault": {
+      "checks": 278272,
+      "closed": 43,
+      "contact": 0.0,
+      "culled": 222449,
+      "cuts": 43,
+      "direct": 31,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 23273,
+      "maxArea": 0.0,
+      "maxY": 3.0517578125e-05,
+      "missing": 549,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 58,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 90686
+    },
+    "check/flight-1": {
+      "checks": 770832,
+      "closed": 75,
+      "contact": 0.0,
+      "culled": 616620,
+      "cuts": 75,
+      "direct": 60,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 78,
+      "maxArea": 0.0,
+      "maxY": 6.103515625e-05,
+      "missing": 396,
+      "seam": 7.62939453125e-06,
+      "streamChecks": 96,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 251418
+    },
+    "check/pressure": {
+      "checks": 490272,
+      "closed": 54,
+      "contact": 0.0,
+      "culled": 406226,
+      "cuts": 54,
+      "direct": 43,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 207,
+      "maxArea": 0.0,
+      "maxY": 6.103515625e-05,
+      "missing": 696,
+      "seam": 1.52587890625e-05,
+      "streamChecks": 72,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 139483
+    },
+    "check/traverse-1": {
+      "checks": 1692432,
+      "closed": 163,
+      "contact": 0.0,
+      "culled": 1322095,
+      "cuts": 163,
+      "direct": 147,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 241,
+      "maxArea": 0.0,
+      "maxY": 3.0517578125e-05,
+      "missing": 1165,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 184,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 688349
+    },
+    "control/fault": {
+      "checks": 43312,
+      "closed": 11,
+      "contact": 0.0,
+      "culled": 35137,
+      "cuts": 11,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 23164,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 287,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 22,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "control/flight-1": {
+      "checks": 9877152,
+      "closed": 14,
+      "contact": 2.7418136596679688e-06,
+      "culled": 8143091,
+      "cuts": 980,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 744,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 1432,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 28,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "control/flight-2": {
+      "checks": 146448,
+      "closed": 14,
+      "contact": 0.0,
+      "culled": 120464,
+      "cuts": 14,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 12,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 161,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 28,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "control/flight-3": {
+      "checks": 146448,
+      "closed": 14,
+      "contact": 0.0,
+      "culled": 120464,
+      "cuts": 14,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 12,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 161,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 28,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "control/holdout": {
+      "checks": 105120,
+      "closed": 10,
+      "contact": 0.0,
+      "culled": 84461,
+      "cuts": 10,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 64,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 84,
+      "seam": 7.62939453125e-06,
+      "streamChecks": 20,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "control/pressure": {
+      "checks": 5603616,
+      "closed": 12,
+      "contact": 2.7418136596679688e-06,
+      "culled": 4607746,
+      "cuts": 640,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 1873,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 2737,
+      "seam": 7.62939453125e-06,
+      "streamChecks": 24,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "control/start": {
+      "checks": 1889616,
+      "closed": 5,
+      "contact": 2.8691004274605802e-06,
+      "culled": 1493663,
+      "cuts": 220,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 973,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 1203,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 10,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "control/traverse-1": {
+      "checks": 117264,
+      "closed": 13,
+      "contact": 0.0,
+      "culled": 91890,
+      "cuts": 13,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 137,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 396,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 26,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "control/traverse-2": {
+      "checks": 117264,
+      "closed": 13,
+      "contact": 0.0,
+      "culled": 91890,
+      "cuts": 13,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 137,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 396,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 26,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "control/traverse-3": {
+      "checks": 117264,
+      "closed": 13,
+      "contact": 0.0,
+      "culled": 91890,
+      "cuts": 13,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 137,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 396,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 26,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "control/turns": {
+      "checks": 168192,
+      "closed": 16,
+      "contact": 0.0,
+      "culled": 126691,
+      "cuts": 16,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 78,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 316,
+      "seam": 7.62939453125e-06,
+      "streamChecks": 32,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "control/walk3000": {
+      "checks": 26640,
+      "closed": 4,
+      "contact": 0.0,
+      "culled": 21043,
+      "cuts": 4,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 60,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 122,
+      "seam": 7.62939453125e-06,
+      "streamChecks": 8,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "control/walk4500": {
+      "checks": 38256,
+      "closed": 4,
+      "contact": 0.0,
+      "culled": 29646,
+      "cuts": 4,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 60,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 113,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 8,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "final/fault": {
+      "checks": 43312,
+      "closed": 11,
+      "contact": 0.0,
+      "culled": 35136,
+      "cuts": 11,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 23164,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 287,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 22,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "final/flight-1": {
+      "checks": 9873072,
+      "closed": 14,
+      "contact": 2.7418136596679688e-06,
+      "culled": 7804286,
+      "cuts": 980,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 744,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 1433,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 28,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "final/flight-2": {
+      "checks": 147168,
+      "closed": 14,
+      "contact": 0.0,
+      "culled": 116056,
+      "cuts": 14,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 12,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 161,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 28,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "final/flight-3": {
+      "checks": 147168,
+      "closed": 14,
+      "contact": 0.0,
+      "culled": 116056,
+      "cuts": 14,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 12,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 161,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 28,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "final/holdout": {
+      "checks": 105120,
+      "closed": 10,
+      "contact": 0.0,
+      "culled": 81559,
+      "cuts": 10,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 64,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 84,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 20,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "final/pressure": {
+      "checks": 5603616,
+      "closed": 12,
+      "contact": 2.7418136596679688e-06,
+      "culled": 4607746,
+      "cuts": 640,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 1873,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 2737,
+      "seam": 7.62939453125e-06,
+      "streamChecks": 24,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "final/start": {
+      "checks": 1889616,
+      "closed": 5,
+      "contact": 2.8690995748092973e-06,
+      "culled": 1493663,
+      "cuts": 220,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 973,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 1203,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 10,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "final/traverse-1": {
+      "checks": 117264,
+      "closed": 13,
+      "contact": 0.0,
+      "culled": 91890,
+      "cuts": 13,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 137,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 396,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 26,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "final/traverse-2": {
+      "checks": 117264,
+      "closed": 13,
+      "contact": 0.0,
+      "culled": 91890,
+      "cuts": 13,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 137,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 396,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 26,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "final/traverse-3": {
+      "checks": 117264,
+      "closed": 13,
+      "contact": 0.0,
+      "culled": 91890,
+      "cuts": 13,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 137,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 396,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 26,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "final/turns": {
+      "checks": 168192,
+      "closed": 16,
+      "contact": 0.0,
+      "culled": 124232,
+      "cuts": 16,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 83,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 339,
+      "seam": 7.62939453125e-06,
+      "streamChecks": 32,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "final/walk3000": {
+      "checks": 26640,
+      "closed": 4,
+      "contact": 0.0,
+      "culled": 21043,
+      "cuts": 4,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 60,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 122,
+      "seam": 7.62939453125e-06,
+      "streamChecks": 8,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    },
+    "final/walk4500": {
+      "checks": 38256,
+      "closed": 4,
+      "contact": 0.0,
+      "culled": 29646,
+      "cuts": 4,
+      "direct": 0,
+      "edgeMax": 3.0517578125e-05,
+      "extra": 60,
+      "maxArea": 0.0,
+      "maxY": null,
+      "missing": 113,
+      "seam": 3.814697265625e-06,
+      "streamChecks": 8,
+      "survivors": 0,
+      "unmatched": 0,
+      "witnessTriangles": 0
+    }
+  },
+  "requests": {
+    "control/fault": {
+      "audit": {
+        "abandoned": 8,
+        "cancelled": 1,
+        "checkedCuts": 430,
+        "completeDemand": true,
+        "counts": {
+          "failed": 1,
+          "installed": 20,
+          "stale": 1
+        },
+        "epochWidthMs": 0.084320068359375,
+        "maxGap": 0.2483240475290529,
+        "minClear": 1.751675952470947,
+        "noUse": 0,
+        "pages": 20,
+        "phases": 51331,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 2.7367689344619066,
+            "mean": 1.769578721788264,
+            "n": 2,
+            "p95": 2.640049913194542
+          },
+          "discardedPoll": {
+            "maximum": 233.48080105251742,
+            "mean": 233.43286810980905,
+            "n": 2,
+            "p95": 233.4760077582466
+          },
+          "dropped": 8,
+          "install": {
+            "maximum": 0.49620903862887644,
+            "mean": 0.4949579874675692,
+            "n": 20,
+            "p95": 0.4960769653325315
+          },
+          "issued": 22,
+          "latency": {
+            "maximum": 233.97265624999994,
+            "mean": 233.51804402669273,
+            "n": 20,
+            "p95": 233.56840243869405
+          },
+          "mesh": {
+            "maximum": 2806.117587619358,
+            "mean": 189.55610114203552,
+            "n": 20,
+            "p95": 1031.1622524685345
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "failed": 1,
+            "installed": 20,
+            "stale": 1
+          },
+          "queue": {
+            "maximum": 4837.72221883138,
+            "mean": 2735.5982064587333,
+            "n": 19,
+            "p95": 4627.513707478841
+          },
+          "read": {
+            "maximum": 233.47908528645831,
+            "mean": 233.02308603922518,
+            "n": 20,
+            "p95": 233.07285359700492
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        },
+        "fault": {
+          "collision": {
+            "maximum": 2.7367689344619066,
+            "mean": 1.769578721788264,
+            "n": 2,
+            "p95": 2.640049913194542
+          },
+          "discardedPoll": {
+            "maximum": 233.48080105251742,
+            "mean": 233.43286810980905,
+            "n": 2,
+            "p95": 233.4760077582466
+          },
+          "dropped": 8,
+          "install": {
+            "maximum": 0.49620903862887644,
+            "mean": 0.4949579874675692,
+            "n": 20,
+            "p95": 0.4960769653325315
+          },
+          "issued": 22,
+          "latency": {
+            "maximum": 233.97265624999994,
+            "mean": 233.51804402669273,
+            "n": 20,
+            "p95": 233.56840243869405
+          },
+          "mesh": {
+            "maximum": 2806.117587619358,
+            "mean": 189.55610114203552,
+            "n": 20,
+            "p95": 1031.1622524685345
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "failed": 1,
+            "installed": 20,
+            "stale": 1
+          },
+          "queue": {
+            "maximum": 4837.72221883138,
+            "mean": 2735.5982064587333,
+            "n": 19,
+            "p95": 4627.513707478841
+          },
+          "read": {
+            "maximum": 233.47908528645831,
+            "mean": 233.02308603922518,
+            "n": 20,
+            "p95": 233.07285359700492
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 1217.8919372558594,
+        "start": 1201.2333204481338,
+        "step": 72
+      },
+      "lastHold": 181,
+      "oldest": 1,
+      "slotCount": 20
+    },
+    "control/flight-1": {
+      "audit": {
+        "abandoned": 1,
+        "cancelled": 1,
+        "checkedCuts": 980,
+        "completeDemand": true,
+        "counts": {
+          "installed": 37,
+          "stale": 1
+        },
+        "epochWidthMs": 0.09765625,
+        "maxGap": 0.23375755548477173,
+        "minClear": 1.9254223108291626,
+        "noUse": 1,
+        "pages": 37,
+        "phases": 179314,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 1622.5465630425344,
+            "mean": 731.5380208333333,
+            "n": 5,
+            "p95": 1449.2740892198349
+          },
+          "discardedPoll": {
+            "maximum": 116.76502482096294,
+            "mean": 116.76502482096294,
+            "n": 1,
+            "p95": 116.76502482096294
+          },
+          "dropped": 1,
+          "install": {
+            "maximum": 0.5030042860244066,
+            "mean": 0.4966251041079077,
+            "n": 37,
+            "p95": 0.4999254014746839
+          },
+          "issued": 38,
+          "latency": {
+            "maximum": 117.27069091796784,
+            "mean": 81.66055600278014,
+            "n": 37,
+            "p95": 117.26785685221475
+          },
+          "mesh": {
+            "maximum": 854.5238545735676,
+            "mean": 33.6438275560921,
+            "n": 36,
+            "p95": 60.54853312174487
+          },
+          "noObservedUse": 1,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 37,
+            "stale": 1
+          },
+          "queue": {
+            "maximum": 1451.019839816623,
+            "mean": 421.5306893196907,
+            "n": 37,
+            "p95": 1394.2965053982205
+          },
+          "read": {
+            "maximum": 116.77399020724806,
+            "mean": 81.16393089867223,
+            "n": 37,
+            "p95": 116.76718071831638
+          },
+          "unique": 37,
+          "unusedEvicted": 0
+        },
+        "game": {
+          "collision": {
+            "maximum": 756.1841939290371,
+            "mean": 678.1135016547311,
+            "n": 3,
+            "p95": 752.8108249240456
+          },
+          "discardedPoll": {
+            "maximum": 116.76502482096294,
+            "mean": 116.76502482096294,
+            "n": 1,
+            "p95": 116.76502482096294
+          },
+          "dropped": 1,
+          "install": {
+            "maximum": 0.5030042860244066,
+            "mean": 0.4986133450773677,
+            "n": 17,
+            "p95": 0.5007364908846285
+          },
+          "issued": 18,
+          "latency": {
+            "maximum": 117.27069091796784,
+            "mean": 85.5998748579836,
+            "n": 17,
+            "p95": 117.27017279730917
+          },
+          "mesh": {
+            "maximum": 135.94784545898347,
+            "mean": 17.962935765584405,
+            "n": 16,
+            "p95": 60.54853312174487
+          },
+          "noObservedUse": 1,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 17,
+            "stale": 1
+          },
+          "queue": {
+            "maximum": 117.44664849175297,
+            "mean": 26.85965085497069,
+            "n": 17,
+            "p95": 104.1100870768232
+          },
+          "read": {
+            "maximum": 116.77399020724806,
+            "mean": 85.10126151290623,
+            "n": 17,
+            "p95": 116.76899617513081
+          },
+          "unique": 17,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 1622.5465630425344,
+            "mean": 811.6747996012368,
+            "n": 2,
+            "p95": 1541.4593866984046
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4962090386284217,
+            "mean": 0.4949350992838667,
+            "n": 20,
+            "p95": 0.49607696533207674
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.712168375651,
+            "mean": 78.31213497585722,
+            "n": 20,
+            "p95": 116.71184624565977
+          },
+          "mesh": {
+            "maximum": 854.5238545735676,
+            "mean": 46.188540988498254,
+            "n": 20,
+            "p95": 48.292067464193295
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.019839816623,
+            "mean": 757.0010720147027,
+            "n": 20,
+            "p95": 1435.1676038953992
+          },
+          "read": {
+            "maximum": 116.21706475151916,
+            "mean": 77.81719987657334,
+            "n": 20,
+            "p95": 116.21693912082247
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 33.33978949652783,
+        "start": 16.6854248046875,
+        "step": 1
+      },
+      "lastHold": 0,
+      "oldest": 1,
+      "slotCount": 37
+    },
+    "control/flight-2": {
+      "audit": {
+        "abandoned": 1,
+        "cancelled": 1,
+        "checkedCuts": 980,
+        "completeDemand": true,
+        "counts": {
+          "installed": 37,
+          "stale": 1
+        },
+        "epochWidthMs": 0.09765625,
+        "maxGap": 0.23375755548477173,
+        "minClear": 1.9254223108291626,
+        "noUse": 1,
+        "pages": 37,
+        "phases": 179314,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 1622.5465630425347,
+            "mean": 731.5380208333335,
+            "n": 5,
+            "p95": 1449.2740892198349
+          },
+          "discardedPoll": {
+            "maximum": 116.76502482096294,
+            "mean": 116.76502482096294,
+            "n": 1,
+            "p95": 116.76502482096294
+          },
+          "dropped": 1,
+          "install": {
+            "maximum": 0.5030042860244066,
+            "mean": 0.4966251041079077,
+            "n": 37,
+            "p95": 0.4999254014746839
+          },
+          "issued": 38,
+          "latency": {
+            "maximum": 117.27069091796784,
+            "mean": 81.66055453647009,
+            "n": 37,
+            "p95": 117.26785685221475
+          },
+          "mesh": {
+            "maximum": 854.5238545735676,
+            "mean": 33.643829063133,
+            "n": 36,
+            "p95": 60.54853312174487
+          },
+          "noObservedUse": 1,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 37,
+            "stale": 1
+          },
+          "queue": {
+            "maximum": 1451.0198398166233,
+            "mean": 421.5306902361345,
+            "n": 37,
+            "p95": 1394.2965121799043
+          },
+          "read": {
+            "maximum": 116.77399020724806,
+            "mean": 81.16392943236217,
+            "n": 37,
+            "p95": 116.76718071831638
+          },
+          "unique": 37,
+          "unusedEvicted": 0
+        },
+        "game": {
+          "collision": {
+            "maximum": 756.1841939290371,
+            "mean": 678.1135016547311,
+            "n": 3,
+            "p95": 752.8108249240456
+          },
+          "discardedPoll": {
+            "maximum": 116.76502482096294,
+            "mean": 116.76502482096294,
+            "n": 1,
+            "p95": 116.76502482096294
+          },
+          "dropped": 1,
+          "install": {
+            "maximum": 0.5030042860244066,
+            "mean": 0.4986133450773677,
+            "n": 17,
+            "p95": 0.5007364908846285
+          },
+          "issued": 18,
+          "latency": {
+            "maximum": 117.27069091796784,
+            "mean": 85.5998748579836,
+            "n": 17,
+            "p95": 117.27017279730917
+          },
+          "mesh": {
+            "maximum": 135.94784545898347,
+            "mean": 17.962935765584405,
+            "n": 16,
+            "p95": 60.54853312174487
+          },
+          "noObservedUse": 1,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 17,
+            "stale": 1
+          },
+          "queue": {
+            "maximum": 117.44664849175297,
+            "mean": 26.85965085497069,
+            "n": 17,
+            "p95": 104.1100870768232
+          },
+          "read": {
+            "maximum": 116.77399020724806,
+            "mean": 85.10126151290623,
+            "n": 17,
+            "p95": 116.76899617513081
+          },
+          "unique": 17,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 1622.5465630425347,
+            "mean": 811.6747996012369,
+            "n": 2,
+            "p95": 1541.4593866984048
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4962090386284217,
+            "mean": 0.4949350992838667,
+            "n": 20,
+            "p95": 0.49607696533207674
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.712168375651,
+            "mean": 78.3121322631836,
+            "n": 20,
+            "p95": 116.71184624565977
+          },
+          "mesh": {
+            "maximum": 854.5238545735676,
+            "mean": 46.188543701171874,
+            "n": 20,
+            "p95": 48.292067464193295
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.0198398166233,
+            "mean": 757.0010737101237,
+            "n": 20,
+            "p95": 1435.1676361083985
+          },
+          "read": {
+            "maximum": 116.21706475151916,
+            "mean": 77.81719716389972,
+            "n": 20,
+            "p95": 116.21693912082247
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 33.33978949652783,
+        "start": 16.6854248046875,
+        "step": 1
+      },
+      "lastHold": 0,
+      "oldest": 1,
+      "slotCount": 37
+    },
+    "control/flight-3": {
+      "audit": {
+        "abandoned": 1,
+        "cancelled": 1,
+        "checkedCuts": 980,
+        "completeDemand": true,
+        "counts": {
+          "installed": 37,
+          "stale": 1
+        },
+        "epochWidthMs": 0.09765625,
+        "maxGap": 0.23375755548477173,
+        "minClear": 1.9254223108291626,
+        "noUse": 1,
+        "pages": 37,
+        "phases": 179314,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 1622.5465630425344,
+            "mean": 731.5380208333333,
+            "n": 5,
+            "p95": 1449.2740892198349
+          },
+          "discardedPoll": {
+            "maximum": 116.76502482096294,
+            "mean": 116.76502482096294,
+            "n": 1,
+            "p95": 116.76502482096294
+          },
+          "dropped": 1,
+          "install": {
+            "maximum": 0.5030042860244066,
+            "mean": 0.4966251041079077,
+            "n": 37,
+            "p95": 0.4999254014746839
+          },
+          "issued": 38,
+          "latency": {
+            "maximum": 117.27069091796784,
+            "mean": 81.66055600278014,
+            "n": 37,
+            "p95": 117.26785685221475
+          },
+          "mesh": {
+            "maximum": 854.5238545735676,
+            "mean": 33.6438275560921,
+            "n": 36,
+            "p95": 60.54853312174487
+          },
+          "noObservedUse": 1,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 37,
+            "stale": 1
+          },
+          "queue": {
+            "maximum": 1451.019839816623,
+            "mean": 421.5306893196907,
+            "n": 37,
+            "p95": 1394.2965053982205
+          },
+          "read": {
+            "maximum": 116.77399020724806,
+            "mean": 81.16393089867223,
+            "n": 37,
+            "p95": 116.76718071831638
+          },
+          "unique": 37,
+          "unusedEvicted": 0
+        },
+        "game": {
+          "collision": {
+            "maximum": 756.1841939290371,
+            "mean": 678.1135016547311,
+            "n": 3,
+            "p95": 752.8108249240456
+          },
+          "discardedPoll": {
+            "maximum": 116.76502482096294,
+            "mean": 116.76502482096294,
+            "n": 1,
+            "p95": 116.76502482096294
+          },
+          "dropped": 1,
+          "install": {
+            "maximum": 0.5030042860244066,
+            "mean": 0.4986133450773677,
+            "n": 17,
+            "p95": 0.5007364908846285
+          },
+          "issued": 18,
+          "latency": {
+            "maximum": 117.27069091796784,
+            "mean": 85.5998748579836,
+            "n": 17,
+            "p95": 117.27017279730917
+          },
+          "mesh": {
+            "maximum": 135.94784545898347,
+            "mean": 17.962935765584405,
+            "n": 16,
+            "p95": 60.54853312174487
+          },
+          "noObservedUse": 1,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 17,
+            "stale": 1
+          },
+          "queue": {
+            "maximum": 117.44664849175297,
+            "mean": 26.85965085497069,
+            "n": 17,
+            "p95": 104.1100870768232
+          },
+          "read": {
+            "maximum": 116.77399020724806,
+            "mean": 85.10126151290623,
+            "n": 17,
+            "p95": 116.76899617513081
+          },
+          "unique": 17,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 1622.5465630425344,
+            "mean": 811.6747996012368,
+            "n": 2,
+            "p95": 1541.4593866984046
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4962090386284217,
+            "mean": 0.4949350992838667,
+            "n": 20,
+            "p95": 0.49607696533207674
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.712168375651,
+            "mean": 78.31213497585722,
+            "n": 20,
+            "p95": 116.71184624565977
+          },
+          "mesh": {
+            "maximum": 854.5238545735676,
+            "mean": 46.188540988498254,
+            "n": 20,
+            "p95": 48.292067464193295
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.019839816623,
+            "mean": 757.0010720147027,
+            "n": 20,
+            "p95": 1435.1676038953992
+          },
+          "read": {
+            "maximum": 116.21706475151916,
+            "mean": 77.81719987657334,
+            "n": 20,
+            "p95": 116.21693912082247
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 33.33978949652783,
+        "start": 16.6854248046875,
+        "step": 1
+      },
+      "lastHold": 0,
+      "oldest": 1,
+      "slotCount": 37
+    },
+    "control/holdout": {
+      "audit": {
+        "abandoned": 3,
+        "cancelled": 2,
+        "checkedCuts": 980,
+        "completeDemand": true,
+        "counts": {
+          "installed": 38,
+          "stale": 2
+        },
+        "epochWidthMs": 0.10294596354166667,
+        "maxGap": 0.20688533782958984,
+        "minClear": 1.7931146621704102,
+        "noUse": 1,
+        "pages": 38,
+        "phases": 181655,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 10065.513583713107,
+            "mean": 2083.0751693160446,
+            "n": 9,
+            "p95": 7049.997098795571
+          },
+          "discardedPoll": {
+            "maximum": 116.77775065104288,
+            "mean": 116.75256856282522,
+            "n": 2,
+            "p95": 116.77523244222111
+          },
+          "dropped": 3,
+          "install": {
+            "maximum": 0.5002271864141221,
+            "mean": 0.4965644524111882,
+            "n": 38,
+            "p95": 0.4998962402349207
+          },
+          "issued": 40,
+          "latency": {
+            "maximum": 117.27764553493944,
+            "mean": 90.96449110243056,
+            "n": 38,
+            "p95": 117.27174190945075
+          },
+          "mesh": {
+            "maximum": 10780.190117730033,
+            "mean": 329.43190538561015,
+            "n": 37,
+            "p95": 323.35615370008543
+          },
+          "noObservedUse": 1,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 38,
+            "stale": 2
+          },
+          "queue": {
+            "maximum": 1467.711978488498,
+            "mean": 367.4581143414533,
+            "n": 36,
+            "p95": 1330.0662697686091
+          },
+          "read": {
+            "maximum": 116.78094482421875,
+            "mean": 90.46792665001936,
+            "n": 38,
+            "p95": 116.77427995469807
+          },
+          "unique": 38,
+          "unusedEvicted": 0
+        },
+        "game": {
+          "collision": {
+            "maximum": 10065.513583713107,
+            "mean": 2358.065349276104,
+            "n": 7,
+            "p95": 7803.876220024951
+          },
+          "discardedPoll": {
+            "maximum": 116.77775065104288,
+            "mean": 116.75256856282522,
+            "n": 2,
+            "p95": 116.77523244222111
+          },
+          "dropped": 3,
+          "install": {
+            "maximum": 0.5002271864141221,
+            "mean": 0.49816826714420587,
+            "n": 20,
+            "p95": 0.5000661214194224
+          },
+          "issued": 22,
+          "latency": {
+            "maximum": 117.27764553493944,
+            "mean": 97.01616923014323,
+            "n": 20,
+            "p95": 117.27338697645487
+          },
+          "mesh": {
+            "maximum": 10780.190117730033,
+            "mean": 609.8966772960639,
+            "n": 19,
+            "p95": 1320.7419274223946
+          },
+          "noObservedUse": 1,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20,
+            "stale": 2
+          },
+          "queue": {
+            "maximum": 100.7527364095049,
+            "mean": 25.365821367428754,
+            "n": 18,
+            "p95": 100.73647783067466
+          },
+          "read": {
+            "maximum": 116.78094482421875,
+            "mean": 96.51800096299903,
+            "n": 20,
+            "p95": 116.77467617458805
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 2240.398193359375,
+            "mean": 1120.6095394558376,
+            "n": 2,
+            "p95": 2128.419327969021
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49593098958325754,
+            "mean": 0.49478243604116856,
+            "n": 18,
+            "p95": 0.4958128187391594
+          },
+          "issued": 18,
+          "latency": {
+            "maximum": 116.71718004014758,
+            "mean": 84.2404042938609,
+            "n": 18,
+            "p95": 116.71441311306421
+          },
+          "mesh": {
+            "maximum": 538.0122545030382,
+            "mean": 33.385757257908956,
+            "n": 18,
+            "p95": 86.47252112494503
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 18
+          },
+          "queue": {
+            "maximum": 1467.711978488498,
+            "mean": 709.550407315478,
+            "n": 18,
+            "p95": 1425.167638481988
+          },
+          "read": {
+            "maximum": 116.22236124674475,
+            "mean": 83.74562185781974,
+            "n": 18,
+            "p95": 116.2194444444444
+          },
+          "unique": 18,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 33.34007093641503,
+        "start": 16.685509575737797,
+        "step": 1
+      },
+      "lastHold": 0,
+      "oldest": 1,
+      "slotCount": 38
+    },
+    "control/long": {
+      "audit": {
+        "abandoned": 1,
+        "cancelled": 23,
+        "checkedCuts": 272,
+        "completeDemand": false,
+        "counts": {
+          "installed": 1057,
+          "pending": 1,
+          "stale": 23
+        },
+        "epochWidthMs": 0.1043124728732639,
+        "maxGap": 0.20550155639648438,
+        "minClear": 1.7944984436035156,
+        "noUse": 665,
+        "pages": 208,
+        "phases": 46818,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 2242.8582831488716,
+            "mean": 447.28824929489474,
+            "n": 284,
+            "p95": 506.25118560791014
+          },
+          "discardedPoll": {
+            "maximum": 116.7741427951405,
+            "mean": 103.69506069312207,
+            "n": 23,
+            "p95": 116.76780225963739
+          },
+          "dropped": null,
+          "install": {
+            "maximum": 0.5145094129838981,
+            "mean": 0.5031119653079547,
+            "n": 1057,
+            "p95": 0.5034688313899096
+          },
+          "issued": 1081,
+          "latency": {
+            "maximum": 117.38255818685866,
+            "mean": 81.5913190100831,
+            "n": 1057,
+            "p95": 117.28390096028161
+          },
+          "mesh": null,
+          "noObservedUse": 665,
+          "openDemand": null,
+          "outcomes": {
+            "installed": 1057,
+            "pending": 1,
+            "stale": 23
+          },
+          "queue": null,
+          "read": {
+            "maximum": 116.87935384115553,
+            "mean": 81.08820704477515,
+            "n": 1057,
+            "p95": 116.78040907118411
+          },
+          "unique": 208,
+          "unusedEvicted": null
+        },
+        "game": {
+          "collision": {
+            "maximum": 506.6956007215631,
+            "mean": 442.50424712581537,
+            "n": 282,
+            "p95": 506.23071017795155
+          },
+          "discardedPoll": {
+            "maximum": 116.7741427951405,
+            "mean": 103.69506069312207,
+            "n": 23,
+            "p95": 116.76780225963739
+          },
+          "dropped": null,
+          "install": {
+            "maximum": 0.5145094129838981,
+            "mean": 0.503263192165377,
+            "n": 1038,
+            "p95": 0.5034688313899096
+          },
+          "issued": 1062,
+          "latency": {
+            "maximum": 117.38255818685866,
+            "mean": 81.39906255827812,
+            "n": 1038,
+            "p95": 117.28467983668888
+          },
+          "mesh": null,
+          "noObservedUse": 665,
+          "openDemand": null,
+          "outcomes": {
+            "installed": 1038,
+            "pending": 1,
+            "stale": 23
+          },
+          "queue": null,
+          "read": {
+            "maximum": 116.87935384115553,
+            "mean": 80.89579936611274,
+            "n": 1038,
+            "p95": 116.7806484646222
+          },
+          "unique": 206,
+          "unusedEvicted": null
+        },
+        "prep": {
+          "collision": {
+            "maximum": 2242.8582831488716,
+            "mean": 1121.832555135091,
+            "n": 2,
+            "p95": 2130.7557103474933
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": null,
+          "install": {
+            "maximum": 0.49607001410572593,
+            "mean": 0.49485020330772717,
+            "n": 19,
+            "p95": 0.4959448920355044
+          },
+          "issued": 19,
+          "latency": {
+            "maximum": 116.71832275390625,
+            "mean": 92.09459253500776,
+            "n": 19,
+            "p95": 116.71652526855459
+          },
+          "mesh": null,
+          "noObservedUse": 0,
+          "openDemand": null,
+          "outcomes": {
+            "installed": 19
+          },
+          "queue": null,
+          "read": {
+            "maximum": 116.22336493598084,
+            "mean": 91.59974233170004,
+            "n": 19,
+            "p95": 116.22131720648864
+          },
+          "unique": 19,
+          "unusedEvicted": null
+        }
+      },
+      "firstAccepted": {
+        "flip": 33.35227796766503,
+        "start": 16.69791666666697,
+        "step": 1
+      },
+      "lastHold": 0,
+      "oldest": 27,
+      "slotCount": 51
+    },
+    "control/pressure": {
+      "audit": {
+        "abandoned": 0,
+        "cancelled": 0,
+        "checkedCuts": 640,
+        "completeDemand": true,
+        "counts": {
+          "installed": 21
+        },
+        "epochWidthMs": 0.09763929578993055,
+        "maxGap": 0.23375755548477173,
+        "minClear": 1.9254223108291626,
+        "noUse": 0,
+        "pages": 21,
+        "phases": 113878,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 3242.8557366265195,
+            "mean": 1621.8725755479602,
+            "n": 2,
+            "p95": 3080.7574205186634
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49634806315134483,
+            "mean": 0.495002383277546,
+            "n": 21,
+            "p95": 0.4962090386284217
+          },
+          "issued": 21,
+          "latency": {
+            "maximum": 116.71217176649304,
+            "mean": 76.93657090928815,
+            "n": 21,
+            "p95": 116.7117919921875
+          },
+          "mesh": {
+            "maximum": 854.5238477918837,
+            "mean": 48.19324117993551,
+            "n": 21,
+            "p95": 88.29043579101562
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 21
+          },
+          "queue": {
+            "maximum": 1451.019839816623,
+            "mean": 720.9577836939897,
+            "n": 21,
+            "p95": 1434.3333299424912
+          },
+          "read": {
+            "maximum": 116.21693589952258,
+            "mean": 76.4415685260106,
+            "n": 21,
+            "p95": 116.21688842773438
+          },
+          "unique": 21,
+          "unusedEvicted": 0
+        },
+        "game": {
+          "collision": {
+            "n": 0
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49634806315134483,
+            "mean": 0.49634806315134483,
+            "n": 1,
+            "p95": 0.49634806315134483
+          },
+          "issued": 1,
+          "latency": {
+            "maximum": 49.42213609483406,
+            "mean": 49.42213609483406,
+            "n": 1,
+            "p95": 49.42213609483406
+          },
+          "mesh": {
+            "maximum": 88.29043579101562,
+            "mean": 88.29043579101562,
+            "n": 1,
+            "p95": 88.29043579101562
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 1
+          },
+          "queue": {
+            "maximum": 0.09163411458303017,
+            "mean": 0.09163411458303017,
+            "n": 1,
+            "p95": 0.09163411458303017
+          },
+          "read": {
+            "maximum": 48.925788031682714,
+            "mean": 48.925788031682714,
+            "n": 1,
+            "p95": 48.925788031682714
+          },
+          "unique": 1,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 3242.8557366265195,
+            "mean": 1621.8725755479602,
+            "n": 2,
+            "p95": 3080.7574205186634
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4962090386284217,
+            "mean": 0.49493509928385604,
+            "n": 20,
+            "p95": 0.49607696533186074
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.71217176649304,
+            "mean": 78.31229265001085,
+            "n": 20,
+            "p95": 116.71181098090278
+          },
+          "mesh": {
+            "maximum": 854.5238477918837,
+            "mean": 46.18838144938151,
+            "n": 20,
+            "p95": 48.29205746120939
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.019839816623,
+            "mean": 757.0010911729601,
+            "n": 20,
+            "p95": 1435.1676554361977
+          },
+          "read": {
+            "maximum": 116.21693589952258,
+            "mean": 77.817357550727,
+            "n": 20,
+            "p95": 116.21689080132379
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 16.65550740559911,
+        "start": 0.0,
+        "step": 0
+      },
+      "lastHold": null,
+      "oldest": 1,
+      "slotCount": 21
+    },
+    "control/start": {
+      "audit": {
+        "abandoned": 0,
+        "cancelled": 0,
+        "checkedCuts": 220,
+        "completeDemand": true,
+        "counts": {
+          "installed": 20
+        },
+        "epochWidthMs": 0.09306844075520833,
+        "maxGap": 0.23375755548477173,
+        "minClear": 1.9248105316261217,
+        "noUse": 0,
+        "pages": 20,
+        "phases": 33427,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 571.2721896701389,
+            "mean": 286.04161241319446,
+            "n": 2,
+            "p95": 542.7491319444445
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4962090386284217,
+            "mean": 0.49493509928383544,
+            "n": 20,
+            "p95": 0.49607696533207674
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 117.81941731770814,
+            "mean": 78.3116287231445,
+            "n": 20,
+            "p95": 116.76763068305127
+          },
+          "mesh": {
+            "maximum": 855.6486545138888,
+            "mean": 46.252838473849856,
+            "n": 20,
+            "p95": 48.34726376003753
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.0232510036894,
+            "mean": 757.0589609781902,
+            "n": 20,
+            "p95": 1435.171143934462
+          },
+          "read": {
+            "maximum": 117.32423570420985,
+            "mean": 77.81669362386066,
+            "n": 20,
+            "p95": 116.27352498372395
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        },
+        "game": {
+          "collision": {
+            "maximum": 571.2721896701389,
+            "mean": 286.04161241319446,
+            "n": 2,
+            "p95": 542.7491319444445
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4962090386284217,
+            "mean": 0.49493509928383544,
+            "n": 20,
+            "p95": 0.49607696533207674
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 117.81941731770814,
+            "mean": 78.3116287231445,
+            "n": 20,
+            "p95": 116.76763068305127
+          },
+          "mesh": {
+            "maximum": 855.6486545138888,
+            "mean": 46.252838473849856,
+            "n": 20,
+            "p95": 48.34726376003753
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.0232510036894,
+            "mean": 757.0589609781902,
+            "n": 20,
+            "p95": 1435.171143934462
+          },
+          "read": {
+            "maximum": 117.32423570420985,
+            "mean": 77.81669362386066,
+            "n": 20,
+            "p95": 116.27352498372395
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 350.3625183105469,
+        "start": 333.69885592990454,
+        "step": 20
+      },
+      "lastHold": 19,
+      "oldest": 1,
+      "slotCount": 20
+    },
+    "control/texture": {
+      "audit": {
+        "abandoned": 0,
+        "cancelled": 0,
+        "checkedCuts": 640,
+        "completeDemand": true,
+        "counts": {
+          "installed": 21
+        },
+        "epochWidthMs": 0.0977749294704861,
+        "maxGap": 0.24353885650634766,
+        "minClear": 1.7564611434936523,
+        "noUse": 0,
+        "pages": 21,
+        "phases": 101173,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 3557.541815863715,
+            "mean": 1779.1730431450735,
+            "n": 2,
+            "p95": 3379.704938591851
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49634806315043534,
+            "mean": 0.49500238327750135,
+            "n": 21,
+            "p95": 0.4962090386284217
+          },
+          "issued": 21,
+          "latency": {
+            "maximum": 200.13350762261325,
+            "mean": 200.0750982698309,
+            "n": 21,
+            "p95": 200.13326009114587
+          },
+          "mesh": {
+            "maximum": 2205.5192023383247,
+            "mean": 110.01558237227181,
+            "n": 21,
+            "p95": 55.53438313802053
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 21
+          },
+          "queue": {
+            "maximum": 3803.3670450846353,
+            "mean": 1810.9333488020318,
+            "n": 21,
+            "p95": 3603.1668056911894
+          },
+          "read": {
+            "maximum": 199.6393296983507,
+            "mean": 199.5800958865534,
+            "n": 21,
+            "p95": 199.63842434353296
+          },
+          "unique": 21,
+          "unusedEvicted": 0
+        },
+        "game": {
+          "collision": {
+            "n": 0
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49634806315043534,
+            "mean": 0.49634806315043534,
+            "n": 1,
+            "p95": 0.49634806315043534
+          },
+          "issued": 1,
+          "latency": {
+            "maximum": 199.57811143663184,
+            "mean": 199.57811143663184,
+            "n": 1,
+            "p95": 199.57811143663184
+          },
+          "mesh": {
+            "maximum": 55.53438313802053,
+            "mean": 55.53438313802053,
+            "n": 1,
+            "p95": 55.53438313802053
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 1
+          },
+          "queue": {
+            "maximum": 0.0877685546875,
+            "mean": 0.0877685546875,
+            "n": 1,
+            "p95": 0.0877685546875
+          },
+          "read": {
+            "maximum": 199.0817633734814,
+            "mean": 199.0817633734814,
+            "n": 1,
+            "p95": 199.0817633734814
+          },
+          "unique": 1,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 3557.541815863715,
+            "mean": 1779.1730431450735,
+            "n": 2,
+            "p95": 3379.704938591851
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4962090386284217,
+            "mean": 0.49493509928385465,
+            "n": 20,
+            "p95": 0.49607696533207674
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 200.13350762261325,
+            "mean": 200.09994761149088,
+            "n": 20,
+            "p95": 200.13327246771925
+          },
+          "mesh": {
+            "maximum": 2205.5192023383247,
+            "mean": 112.73964233398436,
+            "n": 20,
+            "p95": 114.03398335774888
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 3803.3670450846353,
+            "mean": 1901.4756278143989,
+            "n": 20,
+            "p95": 3613.176817660862
+          },
+          "read": {
+            "maximum": 199.6393296983507,
+            "mean": 199.60501251220703,
+            "n": 20,
+            "p95": 199.63846961127385
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 16.65486992730075,
+        "start": 0.0,
+        "step": 0
+      },
+      "lastHold": null,
+      "oldest": 1,
+      "slotCount": 21
+    },
+    "control/traverse-1": {
+      "audit": {
+        "abandoned": 0,
+        "cancelled": 0,
+        "checkedCuts": 2630,
+        "completeDemand": true,
+        "counts": {
+          "installed": 22
+        },
+        "epochWidthMs": 0.09765625,
+        "maxGap": 0.23375755548477173,
+        "minClear": 1.9254223108291626,
+        "noUse": 0,
+        "pages": 22,
+        "phases": 496174,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 16120.062198215059,
+            "mean": 6453.8241961443855,
+            "n": 3,
+            "p95": 14832.116713799367
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4965379503046279,
+            "mean": 0.495072181778828,
+            "n": 22,
+            "p95": 0.4963411119260627
+          },
+          "issued": 22,
+          "latency": {
+            "maximum": 116.712168375651,
+            "mean": 78.71734757856906,
+            "n": 22,
+            "p95": 116.7118274264866
+          },
+          "mesh": {
+            "maximum": 854.5238545735676,
+            "mean": 45.11613649310493,
+            "n": 22,
+            "p95": 64.3990993923626
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 22
+          },
+          "queue": {
+            "maximum": 1451.0198398166233,
+            "mean": 688.1912085022587,
+            "n": 22,
+            "p95": 1431.8310097588433
+          },
+          "read": {
+            "maximum": 116.21706475151916,
+            "mean": 78.22227539679022,
+            "n": 22,
+            "p95": 116.21693030463322
+          },
+          "unique": 22,
+          "unusedEvicted": 0
+        },
+        "game": {
+          "collision": {
+            "maximum": 16120.062198215059,
+            "mean": 16120.062198215059,
+            "n": 1,
+            "p95": 16120.062198215059
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4965379503046279,
+            "mean": 0.4964430067284411,
+            "n": 2,
+            "p95": 0.49652845594700923
+          },
+          "issued": 2,
+          "latency": {
+            "maximum": 116.135837131078,
+            "mean": 82.7695007324237,
+            "n": 2,
+            "p95": 112.79920349121257
+          },
+          "mesh": {
+            "maximum": 67.48016696506238,
+            "mean": 34.3920644124355,
+            "n": 2,
+            "p95": 64.1713567097997
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 2
+          },
+          "queue": {
+            "maximum": 0.09384494357436779,
+            "mean": 0.09255642360949423,
+            "n": 2,
+            "p95": 0.09371609157788044
+          },
+          "read": {
+            "maximum": 115.63948906792575,
+            "mean": 82.27305772569525,
+            "n": 2,
+            "p95": 112.3028459337027
+          },
+          "unique": 2,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 3240.607354058159,
+            "mean": 1620.7051951090493,
+            "n": 2,
+            "p95": 3078.617138163248
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4962090386284217,
+            "mean": 0.4949350992838667,
+            "n": 20,
+            "p95": 0.49607696533207674
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.712168375651,
+            "mean": 78.3121322631836,
+            "n": 20,
+            "p95": 116.71184624565977
+          },
+          "mesh": {
+            "maximum": 854.5238545735676,
+            "mean": 46.188543701171874,
+            "n": 20,
+            "p95": 48.292067464193295
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.0198398166233,
+            "mean": 757.0010737101237,
+            "n": 20,
+            "p95": 1435.1676361083985
+          },
+          "read": {
+            "maximum": 116.21706475151916,
+            "mean": 77.81719716389972,
+            "n": 20,
+            "p95": 116.21693912082247
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 16.655663384331547,
+        "start": 0.0,
+        "step": 0
+      },
+      "lastHold": null,
+      "oldest": 1,
+      "slotCount": 22
+    },
+    "control/traverse-2": {
+      "audit": {
+        "abandoned": 0,
+        "cancelled": 0,
+        "checkedCuts": 2630,
+        "completeDemand": true,
+        "counts": {
+          "installed": 22
+        },
+        "epochWidthMs": 0.09765625,
+        "maxGap": 0.23375755548477173,
+        "minClear": 1.9254223108291626,
+        "noUse": 0,
+        "pages": 22,
+        "phases": 496174,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 16120.062198215059,
+            "mean": 6453.8241961443855,
+            "n": 3,
+            "p95": 14832.116713799367
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4965379503046279,
+            "mean": 0.495072181778828,
+            "n": 22,
+            "p95": 0.4963411119260627
+          },
+          "issued": 22,
+          "latency": {
+            "maximum": 116.712168375651,
+            "mean": 78.71735004463598,
+            "n": 22,
+            "p95": 116.7118274264866
+          },
+          "mesh": {
+            "maximum": 854.5238545735676,
+            "mean": 45.116134027038,
+            "n": 22,
+            "p95": 64.3990993923626
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 22
+          },
+          "queue": {
+            "maximum": 1451.019839816623,
+            "mean": 688.191206960967,
+            "n": 22,
+            "p95": 1431.830977545844
+          },
+          "read": {
+            "maximum": 116.21706475151916,
+            "mean": 78.22227786285715,
+            "n": 22,
+            "p95": 116.21693030463322
+          },
+          "unique": 22,
+          "unusedEvicted": 0
+        },
+        "game": {
+          "collision": {
+            "maximum": 16120.062198215059,
+            "mean": 16120.062198215059,
+            "n": 1,
+            "p95": 16120.062198215059
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4965379503046279,
+            "mean": 0.4964430067284411,
+            "n": 2,
+            "p95": 0.49652845594700923
+          },
+          "issued": 2,
+          "latency": {
+            "maximum": 116.135837131078,
+            "mean": 82.7695007324237,
+            "n": 2,
+            "p95": 112.79920349121257
+          },
+          "mesh": {
+            "maximum": 67.48016696506238,
+            "mean": 34.3920644124355,
+            "n": 2,
+            "p95": 64.1713567097997
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 2
+          },
+          "queue": {
+            "maximum": 0.09384494357436779,
+            "mean": 0.09255642360949423,
+            "n": 2,
+            "p95": 0.09371609157788044
+          },
+          "read": {
+            "maximum": 115.63948906792575,
+            "mean": 82.27305772569525,
+            "n": 2,
+            "p95": 112.3028459337027
+          },
+          "unique": 2,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 3240.607354058159,
+            "mean": 1620.7051951090493,
+            "n": 2,
+            "p95": 3078.617138163248
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4962090386284217,
+            "mean": 0.4949350992838667,
+            "n": 20,
+            "p95": 0.49607696533207674
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.712168375651,
+            "mean": 78.31213497585722,
+            "n": 20,
+            "p95": 116.71184624565977
+          },
+          "mesh": {
+            "maximum": 854.5238545735676,
+            "mean": 46.188540988498254,
+            "n": 20,
+            "p95": 48.292067464193295
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.019839816623,
+            "mean": 757.0010720147027,
+            "n": 20,
+            "p95": 1435.1676038953992
+          },
+          "read": {
+            "maximum": 116.21706475151916,
+            "mean": 77.81719987657334,
+            "n": 20,
+            "p95": 116.21693912082247
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 16.655663384331547,
+        "start": 0.0,
+        "step": 0
+      },
+      "lastHold": null,
+      "oldest": 1,
+      "slotCount": 22
+    },
+    "control/traverse-3": {
+      "audit": {
+        "abandoned": 0,
+        "cancelled": 0,
+        "checkedCuts": 2630,
+        "completeDemand": true,
+        "counts": {
+          "installed": 22
+        },
+        "epochWidthMs": 0.09765625,
+        "maxGap": 0.23375755548477173,
+        "minClear": 1.9254223108291626,
+        "noUse": 0,
+        "pages": 22,
+        "phases": 496174,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 16120.062198215059,
+            "mean": 6453.8241961443855,
+            "n": 3,
+            "p95": 14832.116713799367
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4965379503046279,
+            "mean": 0.495072181778828,
+            "n": 22,
+            "p95": 0.4963411119260627
+          },
+          "issued": 22,
+          "latency": {
+            "maximum": 116.712168375651,
+            "mean": 78.71734757856906,
+            "n": 22,
+            "p95": 116.7118274264866
+          },
+          "mesh": {
+            "maximum": 854.5238545735676,
+            "mean": 45.11613649310493,
+            "n": 22,
+            "p95": 64.3990993923626
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 22
+          },
+          "queue": {
+            "maximum": 1451.0198398166233,
+            "mean": 688.1912085022587,
+            "n": 22,
+            "p95": 1431.8310097588433
+          },
+          "read": {
+            "maximum": 116.21706475151916,
+            "mean": 78.22227539679022,
+            "n": 22,
+            "p95": 116.21693030463322
+          },
+          "unique": 22,
+          "unusedEvicted": 0
+        },
+        "game": {
+          "collision": {
+            "maximum": 16120.062198215059,
+            "mean": 16120.062198215059,
+            "n": 1,
+            "p95": 16120.062198215059
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4965379503046279,
+            "mean": 0.4964430067284411,
+            "n": 2,
+            "p95": 0.49652845594700923
+          },
+          "issued": 2,
+          "latency": {
+            "maximum": 116.135837131078,
+            "mean": 82.7695007324237,
+            "n": 2,
+            "p95": 112.79920349121257
+          },
+          "mesh": {
+            "maximum": 67.48016696506238,
+            "mean": 34.3920644124355,
+            "n": 2,
+            "p95": 64.1713567097997
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 2
+          },
+          "queue": {
+            "maximum": 0.09384494357436779,
+            "mean": 0.09255642360949423,
+            "n": 2,
+            "p95": 0.09371609157788044
+          },
+          "read": {
+            "maximum": 115.63948906792575,
+            "mean": 82.27305772569525,
+            "n": 2,
+            "p95": 112.3028459337027
+          },
+          "unique": 2,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 3240.6073540581597,
+            "mean": 1620.7051951090496,
+            "n": 2,
+            "p95": 3078.6171381632485
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4962090386284217,
+            "mean": 0.4949350992838667,
+            "n": 20,
+            "p95": 0.49607696533207674
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.712168375651,
+            "mean": 78.3121322631836,
+            "n": 20,
+            "p95": 116.71184624565977
+          },
+          "mesh": {
+            "maximum": 854.5238545735676,
+            "mean": 46.188543701171874,
+            "n": 20,
+            "p95": 48.292067464193295
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.0198398166233,
+            "mean": 757.0010737101237,
+            "n": 20,
+            "p95": 1435.1676361083985
+          },
+          "read": {
+            "maximum": 116.21706475151916,
+            "mean": 77.81719716389972,
+            "n": 20,
+            "p95": 116.21693912082247
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 16.655663384331547,
+        "start": 0.0,
+        "step": 0
+      },
+      "lastHold": null,
+      "oldest": 1,
+      "slotCount": 22
+    },
+    "control/turns": {
+      "audit": {
+        "abandoned": 1,
+        "cancelled": 26,
+        "checkedCuts": 306,
+        "completeDemand": false,
+        "counts": {
+          "installed": 1150,
+          "stale": 26
+        },
+        "epochWidthMs": 0.1043124728732639,
+        "maxGap": 0.20550155639648438,
+        "minClear": 1.7944984436035156,
+        "noUse": 718,
+        "pages": 208,
+        "phases": 53346,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 2242.8582831488716,
+            "mean": 446.38511013674844,
+            "n": 308,
+            "p95": 506.22007378472335
+          },
+          "discardedPoll": {
+            "maximum": 116.7741427951405,
+            "mean": 105.20264297876427,
+            "n": 26,
+            "p95": 116.76779768200504
+          },
+          "dropped": null,
+          "install": {
+            "maximum": 0.5145094129838981,
+            "mean": 0.5031413733442855,
+            "n": 1150,
+            "p95": 0.5034688314059167
+          },
+          "issued": 1176,
+          "latency": {
+            "maximum": 117.38255818685866,
+            "mean": 81.4966768627813,
+            "n": 1150,
+            "p95": 117.28313344319614
+          },
+          "mesh": null,
+          "noObservedUse": 718,
+          "openDemand": null,
+          "outcomes": {
+            "installed": 1150,
+            "stale": 26
+          },
+          "queue": null,
+          "read": {
+            "maximum": 116.87935384115553,
+            "mean": 80.99353548943701,
+            "n": 1150,
+            "p95": 116.77977498371911
+          },
+          "unique": 208,
+          "unusedEvicted": null
+        },
+        "game": {
+          "collision": {
+            "maximum": 506.6956007215631,
+            "mean": 441.97042095375275,
+            "n": 306,
+            "p95": 506.1733144124373
+          },
+          "discardedPoll": {
+            "maximum": 116.7741427951405,
+            "mean": 105.20264297876427,
+            "n": 26,
+            "p95": 116.76779768200504
+          },
+          "dropped": null,
+          "install": {
+            "maximum": 0.5145094129838981,
+            "mean": 0.5032806591362348,
+            "n": 1131,
+            "p95": 0.5034688314190134
+          },
+          "issued": 1157,
+          "latency": {
+            "maximum": 117.38255818685866,
+            "mean": 81.31863937580313,
+            "n": 1131,
+            "p95": 117.28334723578882
+          },
+          "mesh": null,
+          "noObservedUse": 718,
+          "openDemand": null,
+          "outcomes": {
+            "installed": 1131,
+            "stale": 26
+          },
+          "queue": null,
+          "read": {
+            "maximum": 116.87935384115553,
+            "mean": 80.81535871666689,
+            "n": 1131,
+            "p95": 116.77988349067164
+          },
+          "unique": 206,
+          "unusedEvicted": null
+        },
+        "prep": {
+          "collision": {
+            "maximum": 2242.8582831488716,
+            "mean": 1121.832555135091,
+            "n": 2,
+            "p95": 2130.7557103474933
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": null,
+          "install": {
+            "maximum": 0.49607001410572593,
+            "mean": 0.49485020330772717,
+            "n": 19,
+            "p95": 0.4959448920355044
+          },
+          "issued": 19,
+          "latency": {
+            "maximum": 116.71832275390625,
+            "mean": 92.09459253500776,
+            "n": 19,
+            "p95": 116.71652526855459
+          },
+          "mesh": null,
+          "noObservedUse": 0,
+          "openDemand": null,
+          "outcomes": {
+            "installed": 19
+          },
+          "queue": null,
+          "read": {
+            "maximum": 116.22336493598084,
+            "mean": 91.59974233170004,
+            "n": 19,
+            "p95": 116.22131720648864
+          },
+          "unique": 19,
+          "unusedEvicted": null
+        }
+      },
+      "firstAccepted": {
+        "flip": 33.35227796766503,
+        "start": 16.69791666666697,
+        "step": 1
+      },
+      "lastHold": 0,
+      "oldest": 29,
+      "slotCount": 51
+    },
+    "control/walk3000": {
+      "audit": {
+        "abandoned": 0,
+        "cancelled": 0,
+        "checkedCuts": 600,
+        "completeDemand": true,
+        "counts": {
+          "installed": 20
+        },
+        "epochWidthMs": 0.09764607747395833,
+        "maxGap": 0.23375755548477173,
+        "minClear": 1.9254223108291626,
+        "noUse": 0,
+        "pages": 20,
+        "phases": 106414,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 3242.259148491754,
+            "mean": 1621.5742831759985,
+            "n": 2,
+            "p95": 3080.190661960178
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4962090386284217,
+            "mean": 0.4949350992838717,
+            "n": 20,
+            "p95": 0.49607696533207674
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.71223280164918,
+            "mean": 78.3123002794054,
+            "n": 20,
+            "p95": 116.71184946695956
+          },
+          "mesh": {
+            "maximum": 854.5238172743055,
+            "mean": 46.18833601209853,
+            "n": 20,
+            "p95": 48.28909556071029
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.0316196017795,
+            "mean": 757.0016123453776,
+            "n": 20,
+            "p95": 1435.1674874199762
+          },
+          "read": {
+            "maximum": 116.21706475151905,
+            "mean": 77.81736518012153,
+            "n": 20,
+            "p95": 116.21700032552073
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 3242.259148491754,
+            "mean": 1621.5742831759985,
+            "n": 2,
+            "p95": 3080.190661960178
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4962090386284217,
+            "mean": 0.4949350992838717,
+            "n": 20,
+            "p95": 0.49607696533207674
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.71223280164918,
+            "mean": 78.3123002794054,
+            "n": 20,
+            "p95": 116.71184946695956
+          },
+          "mesh": {
+            "maximum": 854.5238172743055,
+            "mean": 46.18833601209853,
+            "n": 20,
+            "p95": 48.28909556071029
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.0316196017795,
+            "mean": 757.0016123453776,
+            "n": 20,
+            "p95": 1435.1674874199762
+          },
+          "read": {
+            "maximum": 116.21706475151905,
+            "mean": 77.81736518012153,
+            "n": 20,
+            "p95": 116.21700032552073
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 16.655270046658188,
+        "start": 0.0,
+        "step": 0
+      },
+      "lastHold": null,
+      "oldest": 1,
+      "slotCount": 20
+    },
+    "control/walk4500": {
+      "audit": {
+        "abandoned": 0,
+        "cancelled": 0,
+        "checkedCuts": 600,
+        "completeDemand": true,
+        "counts": {
+          "installed": 20
+        },
+        "epochWidthMs": 0.09764607747395833,
+        "maxGap": 0.23375755548477173,
+        "minClear": 1.9254223108291626,
+        "noUse": 0,
+        "pages": 20,
+        "phases": 106414,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 3242.8564690483945,
+            "mean": 1621.8729434543188,
+            "n": 2,
+            "p95": 3080.7581164889866
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4962090386284217,
+            "mean": 0.4949350992838376,
+            "n": 20,
+            "p95": 0.49607696533207674
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.71223280164918,
+            "mean": 78.31230316162109,
+            "n": 20,
+            "p95": 116.71184946695956
+          },
+          "mesh": {
+            "maximum": 854.5238172743055,
+            "mean": 46.18837263319228,
+            "n": 20,
+            "p95": 48.28909556071029
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.0198432074653,
+            "mean": 757.0010913425021,
+            "n": 20,
+            "p95": 1435.1676427205405
+          },
+          "read": {
+            "maximum": 116.21706475151905,
+            "mean": 77.81736806233725,
+            "n": 20,
+            "p95": 116.21700032552073
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 3242.8564690483945,
+            "mean": 1621.8729434543188,
+            "n": 2,
+            "p95": 3080.7581164889866
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4962090386284217,
+            "mean": 0.4949350992838376,
+            "n": 20,
+            "p95": 0.49607696533207674
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.71223280164918,
+            "mean": 78.31230316162109,
+            "n": 20,
+            "p95": 116.71184946695956
+          },
+          "mesh": {
+            "maximum": 854.5238172743055,
+            "mean": 46.18837263319228,
+            "n": 20,
+            "p95": 48.28909556071029
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.0198432074653,
+            "mean": 757.0010913425021,
+            "n": 20,
+            "p95": 1435.1676427205405
+          },
+          "read": {
+            "maximum": 116.21706475151905,
+            "mean": 77.81736806233725,
+            "n": 20,
+            "p95": 116.21700032552073
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 16.655490451388687,
+        "start": 0.0,
+        "step": 0
+      },
+      "lastHold": null,
+      "oldest": 1,
+      "slotCount": 20
+    },
+    "final/fault": {
+      "audit": {
+        "abandoned": 8,
+        "cancelled": 1,
+        "checkedCuts": 430,
+        "completeDemand": true,
+        "counts": {
+          "failed": 1,
+          "installed": 20,
+          "stale": 1
+        },
+        "epochWidthMs": 0.083251953125,
+        "maxGap": 0.24832375597372902,
+        "minClear": 1.751676244026271,
+        "noUse": 0,
+        "pages": 20,
+        "phases": 51331,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 2.37357584635447,
+            "mean": 1.5603162977432135,
+            "n": 2,
+            "p95": 2.292249891493344
+          },
+          "discardedPoll": {
+            "maximum": 233.4825337727865,
+            "mean": 233.4587148030599,
+            "n": 2,
+            "p95": 233.48015187581385
+          },
+          "dropped": 8,
+          "install": {
+            "maximum": 0.4962124294706882,
+            "mean": 0.4949613783094719,
+            "n": 20,
+            "p95": 0.49608035617434326
+          },
+          "issued": 22,
+          "latency": {
+            "maximum": 233.98419528537318,
+            "mean": 233.51797366672093,
+            "n": 20,
+            "p95": 233.52537909613702
+          },
+          "mesh": {
+            "maximum": 2806.1060757107207,
+            "mean": 189.49033610026038,
+            "n": 20,
+            "p95": 1031.0859666612423
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "failed": 1,
+            "installed": 20,
+            "stale": 1
+          },
+          "queue": {
+            "maximum": 4837.925520155165,
+            "mean": 2735.8012891624408,
+            "n": 19,
+            "p95": 4627.717234632703
+          },
+          "read": {
+            "maximum": 233.4906209309895,
+            "mean": 233.02301228841145,
+            "n": 20,
+            "p95": 233.03133121066614
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        },
+        "fault": {
+          "collision": {
+            "maximum": 2.37357584635447,
+            "mean": 1.5603162977432135,
+            "n": 2,
+            "p95": 2.292249891493344
+          },
+          "discardedPoll": {
+            "maximum": 233.4825337727865,
+            "mean": 233.4587148030599,
+            "n": 2,
+            "p95": 233.48015187581385
+          },
+          "dropped": 8,
+          "install": {
+            "maximum": 0.4962124294706882,
+            "mean": 0.4949613783094719,
+            "n": 20,
+            "p95": 0.49608035617434326
+          },
+          "issued": 22,
+          "latency": {
+            "maximum": 233.98419528537318,
+            "mean": 233.51797366672093,
+            "n": 20,
+            "p95": 233.52537909613702
+          },
+          "mesh": {
+            "maximum": 2806.1060757107207,
+            "mean": 189.49033610026038,
+            "n": 20,
+            "p95": 1031.0859666612423
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "failed": 1,
+            "installed": 20,
+            "stale": 1
+          },
+          "queue": {
+            "maximum": 4837.925520155165,
+            "mean": 2735.8012891624408,
+            "n": 19,
+            "p95": 4627.717234632703
+          },
+          "read": {
+            "maximum": 233.4906209309895,
+            "mean": 233.02301228841145,
+            "n": 20,
+            "p95": 233.03133121066614
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 1217.8918762207031,
+        "start": 1201.2333645290798,
+        "step": 72
+      },
+      "lastHold": 181,
+      "oldest": 1,
+      "slotCount": 20
+    },
+    "final/flight-1": {
+      "audit": {
+        "abandoned": 6,
+        "cancelled": 3,
+        "checkedCuts": 980,
+        "completeDemand": true,
+        "counts": {
+          "installed": 35,
+          "stale": 3
+        },
+        "epochWidthMs": 0.10039605034722222,
+        "maxGap": 0.23375755548477173,
+        "minClear": 1.9254223108291626,
+        "noUse": 0,
+        "pages": 35,
+        "phases": 179229,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 1623.7267625596787,
+            "mean": 921.5297098795569,
+            "n": 5,
+            "p95": 1510.127009412977
+          },
+          "discardedPoll": {
+            "maximum": 116.79163953992975,
+            "mean": 116.58774029767073,
+            "n": 3,
+            "p95": 116.78976643880137
+          },
+          "dropped": 6,
+          "install": {
+            "maximum": 0.49977959526950144,
+            "mean": 0.49628392779637887,
+            "n": 35,
+            "p95": 0.49932149251326335
+          },
+          "issued": 38,
+          "latency": {
+            "maximum": 117.26642184787488,
+            "mean": 80.61217709495904,
+            "n": 35,
+            "p95": 117.26008199056041
+          },
+          "mesh": {
+            "maximum": 854.4662204318577,
+            "mean": 33.038111707899276,
+            "n": 35,
+            "p95": 65.07297668457039
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 35,
+            "stale": 3
+          },
+          "queue": {
+            "maximum": 1451.2196926540796,
+            "mean": 445.6904594300285,
+            "n": 35,
+            "p95": 1399.50374484592
+          },
+          "read": {
+            "maximum": 116.7692599826396,
+            "mean": 80.11589316716265,
+            "n": 35,
+            "p95": 116.76206359863382
+          },
+          "unique": 35,
+          "unusedEvicted": 0
+        },
+        "game": {
+          "collision": {
+            "maximum": 1055.727996826171,
+            "mean": 994.3929759837956,
+            "n": 3,
+            "p95": 1052.374861653645
+          },
+          "discardedPoll": {
+            "maximum": 116.79163953992975,
+            "mean": 116.58774029767073,
+            "n": 3,
+            "p95": 116.78976643880137
+          },
+          "dropped": 6,
+          "install": {
+            "maximum": 0.49977959526950144,
+            "mean": 0.4980778446903969,
+            "n": 15,
+            "p95": 0.49964667426283993
+          },
+          "issued": 18,
+          "latency": {
+            "maximum": 117.26642184787488,
+            "mean": 83.66480871129913,
+            "n": 15,
+            "p95": 117.26625569661527
+          },
+          "mesh": {
+            "maximum": 135.32891845703034,
+            "mean": 15.626504629629531,
+            "n": 15,
+            "p95": 65.07297668457056
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 15,
+            "stale": 3
+          },
+          "queue": {
+            "maximum": 100.76121012369731,
+            "mean": 30.355730749059695,
+            "n": 15,
+            "p95": 100.42147352430565
+          },
+          "read": {
+            "maximum": 116.7692599826396,
+            "mean": 83.16673086660873,
+            "n": 15,
+            "p95": 116.76742757161564
+          },
+          "unique": 15,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 1623.7267625596787,
+            "mean": 812.2348107231987,
+            "n": 2,
+            "p95": 1542.5775673760306
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49621242947046085,
+            "mean": 0.4949384901258654,
+            "n": 20,
+            "p95": 0.4960803561741159
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.72450086805543,
+            "mean": 78.32270338270396,
+            "n": 20,
+            "p95": 116.71908908420144
+          },
+          "mesh": {
+            "maximum": 854.4662204318577,
+            "mean": 46.096817016601584,
+            "n": 20,
+            "p95": 48.283120049371306
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.2196926540796,
+            "mean": 757.1915059407552,
+            "n": 20,
+            "p95": 1435.3811633639866
+          },
+          "read": {
+            "maximum": 116.22926161024293,
+            "mean": 77.8277648925781,
+            "n": 20,
+            "p95": 116.22442966037332
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 33.33987087673631,
+        "start": 16.685516357421875,
+        "step": 1
+      },
+      "lastHold": 0,
+      "oldest": 1,
+      "slotCount": 35
+    },
+    "final/flight-2": {
+      "audit": {
+        "abandoned": 6,
+        "cancelled": 3,
+        "checkedCuts": 980,
+        "completeDemand": true,
+        "counts": {
+          "installed": 35,
+          "stale": 3
+        },
+        "epochWidthMs": 0.10039605034722222,
+        "maxGap": 0.23375755548477173,
+        "minClear": 1.9254223108291626,
+        "noUse": 0,
+        "pages": 35,
+        "phases": 179229,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 1623.7267625596787,
+            "mean": 921.5297098795569,
+            "n": 5,
+            "p95": 1510.127009412977
+          },
+          "discardedPoll": {
+            "maximum": 116.79163953992975,
+            "mean": 116.58774029767073,
+            "n": 3,
+            "p95": 116.78976643880137
+          },
+          "dropped": 6,
+          "install": {
+            "maximum": 0.49977959526950144,
+            "mean": 0.49628392779637887,
+            "n": 35,
+            "p95": 0.49932149251326335
+          },
+          "issued": 38,
+          "latency": {
+            "maximum": 117.26642184787488,
+            "mean": 80.61217709495904,
+            "n": 35,
+            "p95": 117.26008199056041
+          },
+          "mesh": {
+            "maximum": 854.4662204318577,
+            "mean": 33.038111707899276,
+            "n": 35,
+            "p95": 65.07297668457039
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 35,
+            "stale": 3
+          },
+          "queue": {
+            "maximum": 1451.2196926540796,
+            "mean": 445.6904594300285,
+            "n": 35,
+            "p95": 1399.50374484592
+          },
+          "read": {
+            "maximum": 116.7692599826396,
+            "mean": 80.11589316716265,
+            "n": 35,
+            "p95": 116.76206359863382
+          },
+          "unique": 35,
+          "unusedEvicted": 0
+        },
+        "game": {
+          "collision": {
+            "maximum": 1055.727996826171,
+            "mean": 994.3929759837956,
+            "n": 3,
+            "p95": 1052.374861653645
+          },
+          "discardedPoll": {
+            "maximum": 116.79163953992975,
+            "mean": 116.58774029767073,
+            "n": 3,
+            "p95": 116.78976643880137
+          },
+          "dropped": 6,
+          "install": {
+            "maximum": 0.49977959526950144,
+            "mean": 0.4980778446903969,
+            "n": 15,
+            "p95": 0.49964667426283993
+          },
+          "issued": 18,
+          "latency": {
+            "maximum": 117.26642184787488,
+            "mean": 83.66480871129913,
+            "n": 15,
+            "p95": 117.26625569661527
+          },
+          "mesh": {
+            "maximum": 135.32891845703034,
+            "mean": 15.626504629629531,
+            "n": 15,
+            "p95": 65.07297668457056
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 15,
+            "stale": 3
+          },
+          "queue": {
+            "maximum": 100.76121012369731,
+            "mean": 30.355730749059695,
+            "n": 15,
+            "p95": 100.42147352430565
+          },
+          "read": {
+            "maximum": 116.7692599826396,
+            "mean": 83.16673086660873,
+            "n": 15,
+            "p95": 116.76742757161564
+          },
+          "unique": 15,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 1623.7267625596787,
+            "mean": 812.2348107231987,
+            "n": 2,
+            "p95": 1542.5775673760306
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49621242947046085,
+            "mean": 0.4949384901258654,
+            "n": 20,
+            "p95": 0.4960803561741159
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.72450086805543,
+            "mean": 78.32270338270396,
+            "n": 20,
+            "p95": 116.71908908420144
+          },
+          "mesh": {
+            "maximum": 854.4662204318577,
+            "mean": 46.096817016601584,
+            "n": 20,
+            "p95": 48.283120049371306
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.2196926540796,
+            "mean": 757.1915059407552,
+            "n": 20,
+            "p95": 1435.3811633639866
+          },
+          "read": {
+            "maximum": 116.22926161024293,
+            "mean": 77.8277648925781,
+            "n": 20,
+            "p95": 116.22442966037332
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 33.33987087673631,
+        "start": 16.685516357421875,
+        "step": 1
+      },
+      "lastHold": 0,
+      "oldest": 1,
+      "slotCount": 35
+    },
+    "final/flight-3": {
+      "audit": {
+        "abandoned": 6,
+        "cancelled": 3,
+        "checkedCuts": 980,
+        "completeDemand": true,
+        "counts": {
+          "installed": 35,
+          "stale": 3
+        },
+        "epochWidthMs": 0.10039605034722222,
+        "maxGap": 0.23375755548477173,
+        "minClear": 1.9254223108291626,
+        "noUse": 0,
+        "pages": 35,
+        "phases": 179229,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 1623.7267625596787,
+            "mean": 921.5297098795569,
+            "n": 5,
+            "p95": 1510.127009412977
+          },
+          "discardedPoll": {
+            "maximum": 116.79163953992975,
+            "mean": 116.58774029767073,
+            "n": 3,
+            "p95": 116.78976643880137
+          },
+          "dropped": 6,
+          "install": {
+            "maximum": 0.49977959526950144,
+            "mean": 0.49628392779637887,
+            "n": 35,
+            "p95": 0.49932149251326335
+          },
+          "issued": 38,
+          "latency": {
+            "maximum": 117.26642184787488,
+            "mean": 80.61217709495904,
+            "n": 35,
+            "p95": 117.26008199056041
+          },
+          "mesh": {
+            "maximum": 854.4662204318577,
+            "mean": 33.038111707899276,
+            "n": 35,
+            "p95": 65.07297668457039
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 35,
+            "stale": 3
+          },
+          "queue": {
+            "maximum": 1451.2196926540796,
+            "mean": 445.6904594300285,
+            "n": 35,
+            "p95": 1399.50374484592
+          },
+          "read": {
+            "maximum": 116.7692599826396,
+            "mean": 80.11589316716265,
+            "n": 35,
+            "p95": 116.76206359863382
+          },
+          "unique": 35,
+          "unusedEvicted": 0
+        },
+        "game": {
+          "collision": {
+            "maximum": 1055.727996826171,
+            "mean": 994.3929759837956,
+            "n": 3,
+            "p95": 1052.374861653645
+          },
+          "discardedPoll": {
+            "maximum": 116.79163953992975,
+            "mean": 116.58774029767073,
+            "n": 3,
+            "p95": 116.78976643880137
+          },
+          "dropped": 6,
+          "install": {
+            "maximum": 0.49977959526950144,
+            "mean": 0.4980778446903969,
+            "n": 15,
+            "p95": 0.49964667426283993
+          },
+          "issued": 18,
+          "latency": {
+            "maximum": 117.26642184787488,
+            "mean": 83.66480871129913,
+            "n": 15,
+            "p95": 117.26625569661527
+          },
+          "mesh": {
+            "maximum": 135.32891845703034,
+            "mean": 15.626504629629531,
+            "n": 15,
+            "p95": 65.07297668457056
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 15,
+            "stale": 3
+          },
+          "queue": {
+            "maximum": 100.76121012369731,
+            "mean": 30.355730749059695,
+            "n": 15,
+            "p95": 100.42147352430565
+          },
+          "read": {
+            "maximum": 116.7692599826396,
+            "mean": 83.16673086660873,
+            "n": 15,
+            "p95": 116.76742757161564
+          },
+          "unique": 15,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 1623.7267625596787,
+            "mean": 812.2348107231987,
+            "n": 2,
+            "p95": 1542.5775673760306
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49621242947046085,
+            "mean": 0.4949384901258654,
+            "n": 20,
+            "p95": 0.4960803561741159
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.72450086805543,
+            "mean": 78.32270338270396,
+            "n": 20,
+            "p95": 116.71908908420144
+          },
+          "mesh": {
+            "maximum": 854.4662204318577,
+            "mean": 46.096817016601584,
+            "n": 20,
+            "p95": 48.283120049371306
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.2196926540796,
+            "mean": 757.1915059407552,
+            "n": 20,
+            "p95": 1435.3811633639866
+          },
+          "read": {
+            "maximum": 116.22926161024293,
+            "mean": 77.8277648925781,
+            "n": 20,
+            "p95": 116.22442966037332
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 33.33987087673631,
+        "start": 16.685516357421875,
+        "step": 1
+      },
+      "lastHold": 0,
+      "oldest": 1,
+      "slotCount": 35
+    },
+    "final/holdout": {
+      "audit": {
+        "abandoned": 1,
+        "cancelled": 1,
+        "checkedCuts": 980,
+        "completeDemand": true,
+        "counts": {
+          "installed": 36,
+          "stale": 1
+        },
+        "epochWidthMs": 0.0988803439670139,
+        "maxGap": 0.20688533782958984,
+        "minClear": 1.7931146621704102,
+        "noUse": 0,
+        "pages": 36,
+        "phases": 181717,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 10281.853668212892,
+            "mean": 2271.5456652229227,
+            "n": 9,
+            "p95": 7298.413116455077
+          },
+          "discardedPoll": {
+            "maximum": 116.767727322047,
+            "mean": 116.767727322047,
+            "n": 1,
+            "p95": 116.767727322047
+          },
+          "dropped": 1,
+          "install": {
+            "maximum": 0.49984063042575144,
+            "mean": 0.49637829815887,
+            "n": 36,
+            "p95": 0.49949561224957506
+          },
+          "issued": 37,
+          "latency": {
+            "maximum": 117.27800157334968,
+            "mean": 96.49461619059227,
+            "n": 36,
+            "p95": 117.27324930826774
+          },
+          "mesh": {
+            "maximum": 521.3125949435764,
+            "mean": 33.997500384295485,
+            "n": 36,
+            "p95": 156.91003841824022
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 36,
+            "stale": 1
+          },
+          "queue": {
+            "maximum": 1451.2121548122827,
+            "mean": 358.2480212553048,
+            "n": 36,
+            "p95": 1313.5693333943682
+          },
+          "read": {
+            "maximum": 116.77821858724019,
+            "mean": 95.9982378924334,
+            "n": 36,
+            "p95": 116.77598063151004
+          },
+          "unique": 36,
+          "unusedEvicted": 0
+        },
+        "game": {
+          "collision": {
+            "maximum": 10281.853668212892,
+            "mean": 2597.826317196802,
+            "n": 7,
+            "p95": 8044.273254394528
+          },
+          "discardedPoll": {
+            "maximum": 116.767727322047,
+            "mean": 116.767727322047,
+            "n": 1,
+            "p95": 116.767727322047
+          },
+          "dropped": 1,
+          "install": {
+            "maximum": 0.49984063042575144,
+            "mean": 0.4979707694345355,
+            "n": 18,
+            "p95": 0.49979163275693284
+          },
+          "issued": 19,
+          "latency": {
+            "maximum": 117.27800157334968,
+            "mean": 109.66424786602973,
+            "n": 18,
+            "p95": 117.2743469238281
+          },
+          "mesh": {
+            "maximum": 269.07974921332425,
+            "mean": 35.611929999457594,
+            "n": 18,
+            "p95": 141.95407697889547
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 18,
+            "stale": 1
+          },
+          "queue": {
+            "maximum": 100.76439412434866,
+            "mean": 16.965254607024136,
+            "n": 18,
+            "p95": 86.57920633951919
+          },
+          "read": {
+            "maximum": 116.77821858724019,
+            "mean": 109.1662770965952,
+            "n": 18,
+            "p95": 116.77771708170607
+          },
+          "unique": 18,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 2258.365363226997,
+            "mean": 1129.563383314345,
+            "n": 2,
+            "p95": 2145.4851652357315
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49593438042552407,
+            "mean": 0.49478582688320455,
+            "n": 18,
+            "p95": 0.4958162095812327
+          },
+          "issued": 18,
+          "latency": {
+            "maximum": 116.7237277560763,
+            "mean": 83.32498451515481,
+            "n": 18,
+            "p95": 116.7138475206163
+          },
+          "mesh": {
+            "maximum": 521.3125949435764,
+            "mean": 32.383070769133376,
+            "n": 18,
+            "p95": 83.95455322265549
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 18
+          },
+          "queue": {
+            "maximum": 1451.2121548122827,
+            "mean": 699.5307879035855,
+            "n": 18,
+            "p95": 1408.6634857177733
+          },
+          "read": {
+            "maximum": 116.22890557183155,
+            "mean": 82.83019868827161,
+            "n": 18,
+            "p95": 116.21989864773218
+          },
+          "unique": 18,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 33.34001329210059,
+        "start": 16.68537055121533,
+        "step": 1
+      },
+      "lastHold": 0,
+      "oldest": 1,
+      "slotCount": 36
+    },
+    "final/pressure": {
+      "audit": {
+        "abandoned": 0,
+        "cancelled": 0,
+        "checkedCuts": 640,
+        "completeDemand": true,
+        "counts": {
+          "installed": 21
+        },
+        "epochWidthMs": 0.10039605034722222,
+        "maxGap": 0.23375755548477173,
+        "minClear": 1.9254223108291626,
+        "noUse": 0,
+        "pages": 21,
+        "phases": 113878,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 3241.9097357855903,
+            "mean": 1621.369411892361,
+            "n": 2,
+            "p95": 3079.8557033962675
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4963514539931566,
+            "mean": 0.4950057741195466,
+            "n": 21,
+            "p95": 0.49621242947046085
+          },
+          "issued": 21,
+          "latency": {
+            "maximum": 116.72450086805566,
+            "mean": 76.95502790824447,
+            "n": 21,
+            "p95": 116.71880425347229
+          },
+          "mesh": {
+            "maximum": 854.4662102593315,
+            "mean": 48.07372772378267,
+            "n": 21,
+            "p95": 87.61149088541697
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 21
+          },
+          "queue": {
+            "maximum": 1451.219679090712,
+            "mean": 721.1393938014116,
+            "n": 21,
+            "p95": 1434.5475531684028
+          },
+          "read": {
+            "maximum": 116.22926161024316,
+            "mean": 76.46002213412493,
+            "n": 21,
+            "p95": 116.22417534722229
+          },
+          "unique": 21,
+          "unusedEvicted": 0
+        },
+        "game": {
+          "collision": {
+            "n": 0
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4963514539931566,
+            "mean": 0.4963514539931566,
+            "n": 1,
+            "p95": 0.4963514539931566
+          },
+          "issued": 1,
+          "latency": {
+            "maximum": 49.60185072157128,
+            "mean": 49.60185072157128,
+            "n": 1,
+            "p95": 49.60185072157128
+          },
+          "mesh": {
+            "maximum": 87.61149088541697,
+            "mean": 87.61149088541697,
+            "n": 1,
+            "p95": 87.61149088541697
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 1
+          },
+          "queue": {
+            "maximum": 0.09676106770803017,
+            "mean": 0.09676106770803017,
+            "n": 1,
+            "p95": 0.09676106770803017
+          },
+          "read": {
+            "maximum": 49.105499267578125,
+            "mean": 49.105499267578125,
+            "n": 1,
+            "p95": 49.105499267578125
+          },
+          "unique": 1,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 3241.9097357855903,
+            "mean": 1621.369411892361,
+            "n": 2,
+            "p95": 3079.8557033962675
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49621242947046085,
+            "mean": 0.4949384901258661,
+            "n": 20,
+            "p95": 0.4960803561741159
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.72450086805566,
+            "mean": 78.32268676757813,
+            "n": 20,
+            "p95": 116.71908908420146
+          },
+          "mesh": {
+            "maximum": 854.4662102593315,
+            "mean": 46.09683956570095,
+            "n": 20,
+            "p95": 48.28311954074495
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.219679090712,
+            "mean": 757.1915254380967,
+            "n": 20,
+            "p95": 1435.3811594645183
+          },
+          "read": {
+            "maximum": 116.22926161024316,
+            "mean": 77.82774827745227,
+            "n": 20,
+            "p95": 116.22442966037333
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 16.655687120225593,
+        "start": 0.0,
+        "step": 0
+      },
+      "lastHold": null,
+      "oldest": 1,
+      "slotCount": 21
+    },
+    "final/start": {
+      "audit": {
+        "abandoned": 0,
+        "cancelled": 0,
+        "checkedCuts": 220,
+        "completeDemand": true,
+        "counts": {
+          "installed": 20
+        },
+        "epochWidthMs": 0.096282958984375,
+        "maxGap": 0.23375755548477173,
+        "minClear": 1.9248105255186942,
+        "noUse": 0,
+        "pages": 20,
+        "phases": 33427,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 570.6465386284724,
+            "mean": 285.69791158040374,
+            "n": 2,
+            "p95": 542.1516759236655
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49621242947046085,
+            "mean": 0.49493849012586677,
+            "n": 20,
+            "p95": 0.4960803561738999
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 117.63041178385413,
+            "mean": 78.32334221733942,
+            "n": 20,
+            "p95": 116.76219736735055
+          },
+          "mesh": {
+            "maximum": 855.3955247667101,
+            "mean": 46.15252651638455,
+            "n": 20,
+            "p95": 48.33218807644374
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.2203131781682,
+            "mean": 757.2367684258354,
+            "n": 20,
+            "p95": 1435.3659383138022
+          },
+          "read": {
+            "maximum": 117.1352267795138,
+            "mean": 77.82840372721355,
+            "n": 20,
+            "p95": 116.2660363091366
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        },
+        "game": {
+          "collision": {
+            "maximum": 570.6465386284724,
+            "mean": 285.69791158040374,
+            "n": 2,
+            "p95": 542.1516759236655
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49621242947046085,
+            "mean": 0.49493849012586677,
+            "n": 20,
+            "p95": 0.4960803561738999
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 117.63041178385413,
+            "mean": 78.32334221733942,
+            "n": 20,
+            "p95": 116.76219736735055
+          },
+          "mesh": {
+            "maximum": 855.3955247667101,
+            "mean": 46.15252651638455,
+            "n": 20,
+            "p95": 48.33218807644374
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.2203131781682,
+            "mean": 757.2367684258354,
+            "n": 20,
+            "p95": 1435.3659383138022
+          },
+          "read": {
+            "maximum": 117.1352267795138,
+            "mean": 77.82840372721355,
+            "n": 20,
+            "p95": 116.2660363091366
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 350.35724555121527,
+        "start": 333.6985575358073,
+        "step": 20
+      },
+      "lastHold": 19,
+      "oldest": 1,
+      "slotCount": 20
+    },
+    "final/texture": {
+      "audit": {
+        "abandoned": 0,
+        "cancelled": 0,
+        "checkedCuts": 640,
+        "completeDemand": true,
+        "counts": {
+          "installed": 21
+        },
+        "epochWidthMs": 0.102264404296875,
+        "maxGap": 0.24353885650634766,
+        "minClear": 1.7564611434936523,
+        "noUse": 0,
+        "pages": 21,
+        "phases": 101173,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 3556.838280571831,
+            "mean": 1778.794230143229,
+            "n": 2,
+            "p95": 3379.033875528971
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4963514539931566,
+            "mean": 0.4950057741195865,
+            "n": 21,
+            "p95": 0.4962124294702335
+          },
+          "issued": 21,
+          "latency": {
+            "maximum": 200.13886176215283,
+            "mean": 200.09320003771907,
+            "n": 21,
+            "p95": 200.1302252875439
+          },
+          "mesh": {
+            "maximum": 2205.509758843316,
+            "mean": 109.92006768120663,
+            "n": 21,
+            "p95": 54.54237535264838
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 21
+          },
+          "queue": {
+            "maximum": 3803.565148247613,
+            "mean": 1811.1137587128492,
+            "n": 21,
+            "p95": 3603.363444010417
+          },
+          "read": {
+            "maximum": 199.64464992947046,
+            "mean": 199.59819426359948,
+            "n": 21,
+            "p95": 199.6349148220488
+          },
+          "unique": 21,
+          "unusedEvicted": 0
+        },
+        "game": {
+          "collision": {
+            "n": 0
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4963514539931566,
+            "mean": 0.4963514539931566,
+            "n": 1,
+            "p95": 0.4963514539931566
+          },
+          "issued": 1,
+          "latency": {
+            "maximum": 199.75759887695222,
+            "mean": 199.75759887695222,
+            "n": 1,
+            "p95": 199.75759887695222
+          },
+          "mesh": {
+            "maximum": 54.54237535264838,
+            "mean": 54.54237535264838,
+            "n": 1,
+            "p95": 54.54237535264838
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 1
+          },
+          "queue": {
+            "maximum": 0.08955891927053017,
+            "mean": 0.08955891927053017,
+            "n": 1,
+            "p95": 0.08955891927053017
+          },
+          "read": {
+            "maximum": 199.26124742295906,
+            "mean": 199.26124742295906,
+            "n": 1,
+            "p95": 199.26124742295906
+          },
+          "unique": 1,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 3556.838280571831,
+            "mean": 1778.794230143229,
+            "n": 2,
+            "p95": 3379.033875528971
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4962124294702335,
+            "mean": 0.494938490125908,
+            "n": 20,
+            "p95": 0.4960803561738885
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 200.13886176215283,
+            "mean": 200.1099800957574,
+            "n": 20,
+            "p95": 200.13065711127436
+          },
+          "mesh": {
+            "maximum": 2205.509758843316,
+            "mean": 112.68895229763454,
+            "n": 20,
+            "p95": 114.0288692898236
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 3803.565148247613,
+            "mean": 1901.664968702528,
+            "n": 20,
+            "p95": 3613.373529222277
+          },
+          "read": {
+            "maximum": 199.64464992947046,
+            "mean": 199.6150416056315,
+            "n": 20,
+            "p95": 199.63540157741988
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 16.686248779296875,
+        "start": 0.0,
+        "step": 0
+      },
+      "lastHold": null,
+      "oldest": 1,
+      "slotCount": 21
+    },
+    "final/traverse-1": {
+      "audit": {
+        "abandoned": 0,
+        "cancelled": 0,
+        "checkedCuts": 2630,
+        "completeDemand": true,
+        "counts": {
+          "installed": 22
+        },
+        "epochWidthMs": 0.10039605034722222,
+        "maxGap": 0.23375755548477173,
+        "minClear": 1.9254223108291626,
+        "noUse": 0,
+        "pages": 22,
+        "phases": 496174,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 16119.460571289059,
+            "mean": 6453.396436903211,
+            "n": 3,
+            "p95": 14831.513102213537
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49654134114825865,
+            "mean": 0.49507557262097507,
+            "n": 22,
+            "p95": 0.4963445027696139
+          },
+          "issued": 22,
+          "latency": {
+            "maximum": 116.72450086805543,
+            "mean": 78.7449239095052,
+            "n": 22,
+            "p95": 116.71869472927523
+          },
+          "mesh": {
+            "maximum": 854.4662204318577,
+            "mean": 45.028819691051154,
+            "n": 22,
+            "p95": 64.35948028564526
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 22
+          },
+          "queue": {
+            "maximum": 1451.2196926540796,
+            "mean": 688.3642175847833,
+            "n": 22,
+            "p95": 1432.04442715115
+          },
+          "read": {
+            "maximum": 116.22926161024293,
+            "mean": 78.24984833688423,
+            "n": 22,
+            "p95": 116.2239866468642
+          },
+          "unique": 22,
+          "unusedEvicted": 0
+        },
+        "game": {
+          "collision": {
+            "maximum": 16119.460571289059,
+            "mean": 16119.460571289059,
+            "n": 1,
+            "p95": 16119.460571289059
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49654134114825865,
+            "mean": 0.4964463975720719,
+            "n": 2,
+            "p95": 0.49653184679064
+          },
+          "issued": 2,
+          "latency": {
+            "maximum": 116.332858615453,
+            "mean": 82.96712917751756,
+            "n": 2,
+            "p95": 112.99628567165946
+          },
+          "mesh": {
+            "maximum": 67.43879869249213,
+            "mean": 34.348846435546875,
+            "n": 2,
+            "p95": 64.1298034667976
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 2
+          },
+          "queue": {
+            "maximum": 0.09396023220324423,
+            "mean": 0.09133402506449784,
+            "n": 2,
+            "p95": 0.09369761148936959
+          },
+          "read": {
+            "maximum": 115.83650716145712,
+            "mean": 82.47068277994549,
+            "n": 2,
+            "p95": 112.49992472330595
+          },
+          "unique": 2,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 3239.985880533854,
+            "mean": 1620.3643697102864,
+            "n": 2,
+            "p95": 3078.0237294514973
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49621242947046085,
+            "mean": 0.4949384901258654,
+            "n": 20,
+            "p95": 0.4960803561741159
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.72450086805543,
+            "mean": 78.32270338270396,
+            "n": 20,
+            "p95": 116.71908908420144
+          },
+          "mesh": {
+            "maximum": 854.4662204318577,
+            "mean": 46.096817016601584,
+            "n": 20,
+            "p95": 48.283120049371306
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.2196926540796,
+            "mean": 757.1915059407552,
+            "n": 20,
+            "p95": 1435.3811633639866
+          },
+          "read": {
+            "maximum": 116.22926161024293,
+            "mean": 77.8277648925781,
+            "n": 20,
+            "p95": 116.22442966037332
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 16.655795627169937,
+        "start": 0.0,
+        "step": 0
+      },
+      "lastHold": null,
+      "oldest": 1,
+      "slotCount": 22
+    },
+    "final/traverse-2": {
+      "audit": {
+        "abandoned": 0,
+        "cancelled": 0,
+        "checkedCuts": 2630,
+        "completeDemand": true,
+        "counts": {
+          "installed": 22
+        },
+        "epochWidthMs": 0.10039605034722222,
+        "maxGap": 0.23375755548477173,
+        "minClear": 1.9254223108291626,
+        "noUse": 0,
+        "pages": 22,
+        "phases": 496174,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 16119.460571289059,
+            "mean": 6453.396436903211,
+            "n": 3,
+            "p95": 14831.513102213537
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49654134114825865,
+            "mean": 0.49507557262097507,
+            "n": 22,
+            "p95": 0.4963445027696139
+          },
+          "issued": 22,
+          "latency": {
+            "maximum": 116.72450086805543,
+            "mean": 78.7449239095052,
+            "n": 22,
+            "p95": 116.71869472927523
+          },
+          "mesh": {
+            "maximum": 854.4662204318577,
+            "mean": 45.028819691051154,
+            "n": 22,
+            "p95": 64.35948028564526
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 22
+          },
+          "queue": {
+            "maximum": 1451.2196926540796,
+            "mean": 688.3642175847833,
+            "n": 22,
+            "p95": 1432.04442715115
+          },
+          "read": {
+            "maximum": 116.22926161024293,
+            "mean": 78.24984833688423,
+            "n": 22,
+            "p95": 116.2239866468642
+          },
+          "unique": 22,
+          "unusedEvicted": 0
+        },
+        "game": {
+          "collision": {
+            "maximum": 16119.460571289059,
+            "mean": 16119.460571289059,
+            "n": 1,
+            "p95": 16119.460571289059
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49654134114825865,
+            "mean": 0.4964463975720719,
+            "n": 2,
+            "p95": 0.49653184679064
+          },
+          "issued": 2,
+          "latency": {
+            "maximum": 116.332858615453,
+            "mean": 82.96712917751756,
+            "n": 2,
+            "p95": 112.99628567165946
+          },
+          "mesh": {
+            "maximum": 67.43879869249213,
+            "mean": 34.348846435546875,
+            "n": 2,
+            "p95": 64.1298034667976
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 2
+          },
+          "queue": {
+            "maximum": 0.09396023220324423,
+            "mean": 0.09133402506449784,
+            "n": 2,
+            "p95": 0.09369761148936959
+          },
+          "read": {
+            "maximum": 115.83650716145712,
+            "mean": 82.47068277994549,
+            "n": 2,
+            "p95": 112.49992472330595
+          },
+          "unique": 2,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 3239.985880533854,
+            "mean": 1620.3643697102864,
+            "n": 2,
+            "p95": 3078.0237294514973
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49621242947046085,
+            "mean": 0.4949384901258654,
+            "n": 20,
+            "p95": 0.4960803561741159
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.72450086805543,
+            "mean": 78.32270338270396,
+            "n": 20,
+            "p95": 116.71908908420144
+          },
+          "mesh": {
+            "maximum": 854.4662204318577,
+            "mean": 46.096817016601584,
+            "n": 20,
+            "p95": 48.283120049371306
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.2196926540796,
+            "mean": 757.1915059407552,
+            "n": 20,
+            "p95": 1435.3811633639866
+          },
+          "read": {
+            "maximum": 116.22926161024293,
+            "mean": 77.8277648925781,
+            "n": 20,
+            "p95": 116.22442966037332
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 16.655795627169937,
+        "start": 0.0,
+        "step": 0
+      },
+      "lastHold": null,
+      "oldest": 1,
+      "slotCount": 22
+    },
+    "final/traverse-3": {
+      "audit": {
+        "abandoned": 0,
+        "cancelled": 0,
+        "checkedCuts": 2630,
+        "completeDemand": true,
+        "counts": {
+          "installed": 22
+        },
+        "epochWidthMs": 0.10039605034722222,
+        "maxGap": 0.23375755548477173,
+        "minClear": 1.9254223108291626,
+        "noUse": 0,
+        "pages": 22,
+        "phases": 496174,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 16119.460571289059,
+            "mean": 6453.396436903211,
+            "n": 3,
+            "p95": 14831.513102213537
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49654134114825865,
+            "mean": 0.49507557262097507,
+            "n": 22,
+            "p95": 0.4963445027696139
+          },
+          "issued": 22,
+          "latency": {
+            "maximum": 116.72450086805543,
+            "mean": 78.7449239095052,
+            "n": 22,
+            "p95": 116.71869472927523
+          },
+          "mesh": {
+            "maximum": 854.4662204318577,
+            "mean": 45.028819691051154,
+            "n": 22,
+            "p95": 64.35948028564526
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 22
+          },
+          "queue": {
+            "maximum": 1451.2196926540796,
+            "mean": 688.3642175847833,
+            "n": 22,
+            "p95": 1432.04442715115
+          },
+          "read": {
+            "maximum": 116.22926161024293,
+            "mean": 78.24984833688423,
+            "n": 22,
+            "p95": 116.2239866468642
+          },
+          "unique": 22,
+          "unusedEvicted": 0
+        },
+        "game": {
+          "collision": {
+            "maximum": 16119.460571289059,
+            "mean": 16119.460571289059,
+            "n": 1,
+            "p95": 16119.460571289059
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49654134114825865,
+            "mean": 0.4964463975720719,
+            "n": 2,
+            "p95": 0.49653184679064
+          },
+          "issued": 2,
+          "latency": {
+            "maximum": 116.332858615453,
+            "mean": 82.96712917751756,
+            "n": 2,
+            "p95": 112.99628567165946
+          },
+          "mesh": {
+            "maximum": 67.43879869249213,
+            "mean": 34.348846435546875,
+            "n": 2,
+            "p95": 64.1298034667976
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 2
+          },
+          "queue": {
+            "maximum": 0.09396023220324423,
+            "mean": 0.09133402506449784,
+            "n": 2,
+            "p95": 0.09369761148936959
+          },
+          "read": {
+            "maximum": 115.83650716145712,
+            "mean": 82.47068277994549,
+            "n": 2,
+            "p95": 112.49992472330595
+          },
+          "unique": 2,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 3239.985880533854,
+            "mean": 1620.3643697102864,
+            "n": 2,
+            "p95": 3078.0237294514973
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49621242947046085,
+            "mean": 0.4949384901258654,
+            "n": 20,
+            "p95": 0.4960803561741159
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.72450086805543,
+            "mean": 78.32270338270396,
+            "n": 20,
+            "p95": 116.71908908420144
+          },
+          "mesh": {
+            "maximum": 854.4662204318577,
+            "mean": 46.096817016601584,
+            "n": 20,
+            "p95": 48.283120049371306
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.2196926540796,
+            "mean": 757.1915059407552,
+            "n": 20,
+            "p95": 1435.3811633639866
+          },
+          "read": {
+            "maximum": 116.22926161024293,
+            "mean": 77.8277648925781,
+            "n": 20,
+            "p95": 116.22442966037332
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 16.655795627169937,
+        "start": 0.0,
+        "step": 0
+      },
+      "lastHold": null,
+      "oldest": 1,
+      "slotCount": 22
+    },
+    "final/turns": {
+      "audit": {
+        "abandoned": 0,
+        "cancelled": 20,
+        "checkedCuts": 306,
+        "completeDemand": false,
+        "counts": {
+          "installed": 1150,
+          "stale": 20
+        },
+        "epochWidthMs": 0.10027058919270833,
+        "maxGap": 0.20550155639648438,
+        "minClear": 1.7944984436035156,
+        "noUse": 707,
+        "pages": 208,
+        "phases": 52784,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 2242.397233751085,
+            "mean": 743.7201008211825,
+            "n": 308,
+            "p95": 805.9703976101722
+          },
+          "discardedPoll": {
+            "maximum": 116.76752048061462,
+            "mean": 116.74943542478677,
+            "n": 20,
+            "p95": 116.76685367158788
+          },
+          "dropped": null,
+          "install": {
+            "maximum": 0.5102776421117596,
+            "mean": 0.5031176197583493,
+            "n": 1150,
+            "p95": 0.5035027397971135
+          },
+          "issued": 1170,
+          "latency": {
+            "maximum": 117.32188245984435,
+            "mean": 81.58605178022104,
+            "n": 1150,
+            "p95": 117.2773685031294
+          },
+          "mesh": null,
+          "noObservedUse": 707,
+          "openDemand": null,
+          "outcomes": {
+            "installed": 1150,
+            "stale": 20
+          },
+          "queue": null,
+          "read": {
+            "maximum": 116.81851196289062,
+            "mean": 81.08293416046268,
+            "n": 1150,
+            "p95": 116.77413482664197
+          },
+          "unique": 208,
+          "unusedEvicted": null
+        },
+        "game": {
+          "collision": {
+            "maximum": 806.4035101996269,
+            "mean": 741.2505000273039,
+            "n": 306,
+            "p95": 805.7337010702067
+          },
+          "discardedPoll": {
+            "maximum": 116.76752048061462,
+            "mean": 116.74943542478677,
+            "n": 20,
+            "p95": 116.76685367158788
+          },
+          "dropped": null,
+          "install": {
+            "maximum": 0.5102776421117596,
+            "mean": 0.503256449543109,
+            "n": 1131,
+            "p95": 0.5035027397971135
+          },
+          "issued": 1151,
+          "latency": {
+            "maximum": 117.32188245984435,
+            "mean": 81.40933394232924,
+            "n": 1131,
+            "p95": 117.27737765841448
+          },
+          "mesh": null,
+          "noObservedUse": 707,
+          "openDemand": null,
+          "outcomes": {
+            "installed": 1131,
+            "stale": 20
+          },
+          "queue": null,
+          "read": {
+            "maximum": 116.81851196289062,
+            "mean": 80.90607749278614,
+            "n": 1131,
+            "p95": 116.77414109969686
+          },
+          "unique": 206,
+          "unusedEvicted": null
+        },
+        "prep": {
+          "collision": {
+            "maximum": 2242.397233751085,
+            "mean": 1121.5690222846138,
+            "n": 2,
+            "p95": 2130.3144126044376
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": null,
+          "install": {
+            "maximum": 0.4960734049477651,
+            "mean": 0.4948535941497618,
+            "n": 19,
+            "p95": 0.49594828287774817
+          },
+          "issued": 19,
+          "latency": {
+            "maximum": 116.72329711914051,
+            "mean": 92.10541360420093,
+            "n": 19,
+            "p95": 116.71741943359373
+          },
+          "mesh": null,
+          "noObservedUse": 0,
+          "openDemand": null,
+          "outcomes": {
+            "installed": 19
+          },
+          "queue": null,
+          "read": {
+            "maximum": 116.22833591037318,
+            "mean": 91.61056001005117,
+            "n": 19,
+            "p95": 116.22220798068575
+          },
+          "unique": 19,
+          "unusedEvicted": null
+        }
+      },
+      "firstAccepted": {
+        "flip": 33.35397677951414,
+        "start": 16.699520534939438,
+        "step": 1
+      },
+      "lastHold": 0,
+      "oldest": 29,
+      "slotCount": 51
+    },
+    "final/walk3000": {
+      "audit": {
+        "abandoned": 0,
+        "cancelled": 0,
+        "checkedCuts": 600,
+        "completeDemand": true,
+        "counts": {
+          "installed": 20
+        },
+        "epochWidthMs": 0.10039605034722222,
+        "maxGap": 0.23375755548477173,
+        "minClear": 1.9254223108291626,
+        "noUse": 0,
+        "pages": 20,
+        "phases": 106414,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 3241.3131239149307,
+            "mean": 1621.0711059570312,
+            "n": 2,
+            "p95": 3079.288922119141
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4962124294706882,
+            "mean": 0.4949384901258682,
+            "n": 20,
+            "p95": 0.4960803561739112
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.72450086805566,
+            "mean": 78.32293023003473,
+            "n": 20,
+            "p95": 116.71908908420146
+          },
+          "mesh": {
+            "maximum": 854.4662102593315,
+            "mean": 46.0965340508355,
+            "n": 20,
+            "p95": 48.28311954074495
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.2186075846353,
+            "mean": 757.1907238430447,
+            "n": 20,
+            "p95": 1435.3664360894097
+          },
+          "read": {
+            "maximum": 116.22926161024316,
+            "mean": 77.82799173990885,
+            "n": 20,
+            "p95": 116.22442966037333
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 3241.3131239149307,
+            "mean": 1621.0711059570312,
+            "n": 2,
+            "p95": 3079.288922119141
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.4962124294706882,
+            "mean": 0.4949384901258682,
+            "n": 20,
+            "p95": 0.4960803561739112
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.72450086805566,
+            "mean": 78.32293023003473,
+            "n": 20,
+            "p95": 116.71908908420146
+          },
+          "mesh": {
+            "maximum": 854.4662102593315,
+            "mean": 46.0965340508355,
+            "n": 20,
+            "p95": 48.28311954074495
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.2186075846353,
+            "mean": 757.1907238430447,
+            "n": 20,
+            "p95": 1435.3664360894097
+          },
+          "read": {
+            "maximum": 116.22926161024316,
+            "mean": 77.82799173990885,
+            "n": 20,
+            "p95": 116.22442966037333
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 16.655520968966812,
+        "start": 0.0,
+        "step": 0
+      },
+      "lastHold": null,
+      "oldest": 1,
+      "slotCount": 20
+    },
+    "final/walk4500": {
+      "audit": {
+        "abandoned": 0,
+        "cancelled": 0,
+        "checkedCuts": 600,
+        "completeDemand": true,
+        "counts": {
+          "installed": 20
+        },
+        "epochWidthMs": 0.10039605034722222,
+        "maxGap": 0.23375755548477173,
+        "minClear": 1.9254223108291626,
+        "noUse": 0,
+        "pages": 20,
+        "phases": 106414,
+        "waiting": 0
+      },
+      "cohorts": {
+        "all": {
+          "collision": {
+            "maximum": 3241.9106174045132,
+            "mean": 1621.3698527018225,
+            "n": 2,
+            "p95": 3079.856540934244
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49621242947046085,
+            "mean": 0.4949384901258796,
+            "n": 20,
+            "p95": 0.4960803561741159
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.72450086805566,
+            "mean": 78.32270982530382,
+            "n": 20,
+            "p95": 116.71908908420146
+          },
+          "mesh": {
+            "maximum": 854.4662102593315,
+            "mean": 46.09681650797527,
+            "n": 20,
+            "p95": 48.28311954074495
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.2196858723958,
+            "mean": 757.1914983113606,
+            "n": 20,
+            "p95": 1435.3811662462024
+          },
+          "read": {
+            "maximum": 116.22926161024316,
+            "mean": 77.82777133517794,
+            "n": 20,
+            "p95": 116.22442966037333
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        },
+        "prep": {
+          "collision": {
+            "maximum": 3241.9106174045132,
+            "mean": 1621.3698527018225,
+            "n": 2,
+            "p95": 3079.856540934244
+          },
+          "discardedPoll": {
+            "n": 0
+          },
+          "dropped": 0,
+          "install": {
+            "maximum": 0.49621242947046085,
+            "mean": 0.4949384901258796,
+            "n": 20,
+            "p95": 0.4960803561741159
+          },
+          "issued": 20,
+          "latency": {
+            "maximum": 116.72450086805566,
+            "mean": 78.32270982530382,
+            "n": 20,
+            "p95": 116.71908908420146
+          },
+          "mesh": {
+            "maximum": 854.4662102593315,
+            "mean": 46.09681650797527,
+            "n": 20,
+            "p95": 48.28311954074495
+          },
+          "noObservedUse": 0,
+          "openDemand": 0,
+          "outcomes": {
+            "installed": 20
+          },
+          "queue": {
+            "maximum": 1451.2196858723958,
+            "mean": 757.1914983113606,
+            "n": 20,
+            "p95": 1435.3811662462024
+          },
+          "read": {
+            "maximum": 116.22926161024316,
+            "mean": 77.82777133517794,
+            "n": 20,
+            "p95": 116.22442966037333
+          },
+          "unique": 20,
+          "unusedEvicted": 0
+        }
+      },
+      "firstAccepted": {
+        "flip": 16.65568372938378,
+        "start": 0.0,
+        "step": 0
+      },
+      "lastHold": null,
+      "oldest": 1,
+      "slotCount": 20
+    }
+  },
+  "screens": {
+    "ahead": [
+      [
+        96.214,
+        80.903,
+        77.648,
+        81.163,
+        80.425,
+        93.88,
+        99.643
+      ],
+      [
+        99.359,
+        96.571,
+        95.486,
+        92.448,
+        97.222,
+        99.392,
+        99.866
+      ],
+      [
+        95.778,
+        81.395,
+        77.633,
+        80.556,
+        80.609,
+        94.266,
+        99.673
+      ],
+      [
+        99.178,
+        96.624,
+        94.464,
+        92.221,
+        97.27,
+        99.31,
+        99.886
+      ]
+    ],
+    "bank": [
+      [
+        95.05,
+        79.08,
+        79.948,
+        66.71,
+        88.151,
+        93.359,
+        99.643
+      ],
+      [
+        98.427,
+        99.392,
+        98.307,
+        93.012,
+        99.392,
+        99.826,
+        99.866
+      ],
+      [
+        94.476,
+        79.581,
+        79.991,
+        66.961,
+        88.03,
+        93.519,
+        99.673
+      ],
+      [
+        98.349,
+        99.378,
+        97.608,
+        92.93,
+        99.46,
+        99.783,
+        99.886
+      ]
+    ],
+    "borrow": [
+      [
+        95.05,
+        79.08,
+        79.948,
+        66.71,
+        88.151,
+        93.359,
+        99.643
+      ],
+      [
+        98.427,
+        99.392,
+        98.307,
+        93.012,
+        99.392,
+        99.826,
+        99.866
+      ],
+      [
+        94.476,
+        79.581,
+        79.991,
+        66.961,
+        88.03,
+        93.519,
+        99.673
+      ],
+      [
+        98.349,
+        99.378,
+        97.608,
+        92.93,
+        99.46,
+        99.783,
+        99.886
+      ]
+    ],
+    "control": [
+      [
+        95.05,
+        79.08,
+        79.948,
+        66.71,
+        88.151,
+        93.359,
+        99.643
+      ],
+      [
+        98.427,
+        99.392,
+        98.307,
+        93.012,
+        99.392,
+        99.826,
+        99.866
+      ],
+      [
+        94.476,
+        79.581,
+        79.991,
+        66.961,
+        88.03,
+        93.519,
+        99.673
+      ],
+      [
+        98.349,
+        99.378,
+        97.608,
+        92.93,
+        99.46,
+        99.783,
+        99.886
+      ]
+    ],
+    "edge": [
+      [
+        95.05,
+        79.08,
+        79.948,
+        66.71,
+        88.151,
+        93.359,
+        99.643
+      ],
+      [
+        98.427,
+        99.392,
+        98.307,
+        93.012,
+        99.392,
+        99.826,
+        99.866
+      ],
+      [
+        94.476,
+        79.581,
+        79.991,
+        66.961,
+        88.03,
+        93.519,
+        99.673
+      ],
+      [
+        98.349,
+        99.378,
+        97.608,
+        92.93,
+        99.46,
+        99.783,
+        99.886
+      ]
+    ],
+    "fetch": [
+      [
+        95.05,
+        79.08,
+        79.948,
+        66.71,
+        88.151,
+        93.359,
+        99.643
+      ],
+      [
+        98.427,
+        99.392,
+        98.307,
+        93.012,
+        99.392,
+        99.826,
+        99.866
+      ],
+      [
+        94.476,
+        79.581,
+        79.991,
+        66.961,
+        88.03,
+        93.519,
+        99.673
+      ],
+      [
+        98.349,
+        99.378,
+        97.608,
+        92.93,
+        99.46,
+        99.783,
+        99.886
+      ]
+    ],
+    "horizon": [
+      [
+        95.807,
+        84.462,
+        90.061,
+        61.936,
+        92.491,
+        95.226,
+        99.643
+      ],
+      [
+        99.418,
+        99.957,
+        99.219,
+        94.618,
+        100.0,
+        99.957,
+        99.866
+      ],
+      [
+        95.59,
+        84.684,
+        90.095,
+        62.133,
+        92.496,
+        95.457,
+        99.673
+      ],
+      [
+        99.281,
+        99.937,
+        98.693,
+        94.502,
+        100.0,
+        99.976,
+        99.886
+      ]
+    ],
+    "lead": [
+      [
+        96.214,
+        78.516,
+        87.674,
+        57.075,
+        91.623,
+        92.882,
+        99.643
+      ],
+      [
+        99.359,
+        99.957,
+        99.002,
+        94.705,
+        100.0,
+        99.957,
+        99.866
+      ],
+      [
+        95.778,
+        78.897,
+        88.084,
+        57.017,
+        91.454,
+        93.33,
+        99.673
+      ],
+      [
+        99.178,
+        99.932,
+        98.519,
+        94.575,
+        100.0,
+        99.976,
+        99.886
+      ]
+    ],
+    "limit": [
+      [
+        95.807,
+        84.462,
+        90.061,
+        84.896,
+        93.229,
+        95.226,
+        99.643
+      ],
+      [
+        99.418,
+        99.957,
+        99.219,
+        92.448,
+        100.0,
+        99.957,
+        99.866
+      ],
+      [
+        95.59,
+        84.684,
+        90.095,
+        84.38,
+        93.166,
+        95.457,
+        99.673
+      ],
+      [
+        99.281,
+        99.937,
+        98.693,
+        92.221,
+        100.0,
+        99.976,
+        99.886
+      ]
+    ],
+    "mid": [
+      [
+        95.457,
+        85.2,
+        87.413,
+        84.896,
+        87.543,
+        96.658,
+        99.643
+      ],
+      [
+        99.359,
+        99.957,
+        99.219,
+        92.448,
+        100.0,
+        99.957,
+        99.866
+      ],
+      [
+        95.254,
+        85.364,
+        87.625,
+        84.38,
+        87.375,
+        96.933,
+        99.673
+      ],
+      [
+        99.178,
+        99.952,
+        98.693,
+        92.221,
+        100.0,
+        99.976,
+        99.886
+      ]
+    ],
+    "near": [
+      [
+        96.331,
+        74.349,
+        74.913,
+        78.429,
+        70.79,
+        91.623,
+        99.643
+      ],
+      [
+        98.952,
+        93.49,
+        91.753,
+        92.448,
+        95.747,
+        99.392,
+        99.866
+      ],
+      [
+        95.81,
+        74.711,
+        75.149,
+        77.72,
+        70.939,
+        91.855,
+        99.673
+      ],
+      [
+        98.757,
+        93.509,
+        90.77,
+        92.221,
+        95.756,
+        99.31,
+        99.886
+      ]
+    ],
+    "plane": [
+      [
+        95.05,
+        79.08,
+        79.948,
+        66.71,
+        88.151,
+        93.359,
+        99.643
+      ],
+      [
+        98.427,
+        99.392,
+        98.307,
+        93.012,
+        99.392,
+        99.826,
+        99.866
+      ],
+      [
+        94.476,
+        79.581,
+        79.991,
+        66.961,
+        88.03,
+        93.519,
+        99.673
+      ],
+      [
+        98.349,
+        99.378,
+        97.608,
+        92.93,
+        99.46,
+        99.783,
+        99.886
+      ]
+    ],
+    "round": [
+      [
+        95.05,
+        75.651,
+        68.88,
+        74.826,
+        65.799,
+        84.288,
+        99.643
+      ],
+      [
+        98.427,
+        93.012,
+        85.634,
+        90.365,
+        84.158,
+        98.047,
+        99.866
+      ],
+      [
+        94.476,
+        76.051,
+        69.063,
+        74.05,
+        65.938,
+        84.688,
+        99.673
+      ],
+      [
+        98.349,
+        93.094,
+        84.602,
+        90.191,
+        84.288,
+        97.979,
+        99.886
+      ]
+    ],
+    "spread": [
+      [
+        96.214,
+        79.297,
+        87.674,
+        59.115,
+        91.623,
+        92.882,
+        99.643
+      ],
+      [
+        99.359,
+        99.826,
+        99.002,
+        96.962,
+        100.0,
+        99.957,
+        99.866
+      ],
+      [
+        95.778,
+        79.678,
+        88.084,
+        58.999,
+        91.454,
+        93.33,
+        99.673
+      ],
+      [
+        99.178,
+        99.778,
+        98.519,
+        96.779,
+        100.0,
+        99.976,
+        99.886
+      ]
+    ],
+    "steady": [
+      [
+        96.331,
+        87.934,
+        86.762,
+        77.344,
+        91.146,
+        91.58,
+        99.643
+      ],
+      [
+        98.952,
+        99.783,
+        98.438,
+        92.448,
+        100.0,
+        99.826,
+        99.866
+      ],
+      [
+        95.81,
+        88.238,
+        86.878,
+        76.529,
+        90.963,
+        91.763,
+        99.673
+      ],
+      [
+        98.757,
+        99.773,
+        97.786,
+        92.221,
+        100.0,
+        99.831,
+        99.886
+      ]
+    ],
+    "turn": [
+      [
+        95.807,
+        84.462,
+        90.061,
+        84.896,
+        93.229,
+        95.226,
+        99.643
+      ],
+      [
+        99.418,
+        99.957,
+        99.219,
+        92.448,
+        100.0,
+        99.957,
+        99.866
+      ],
+      [
+        95.59,
+        84.684,
+        90.095,
+        84.332,
+        93.166,
+        95.457,
+        99.673
+      ],
+      [
+        99.281,
+        99.937,
+        98.693,
+        92.221,
+        100.0,
+        99.976,
+        99.886
+      ]
+    ],
+    "vector": [
+      [
+        95.807,
+        84.462,
+        90.061,
+        84.896,
+        93.229,
+        95.226,
+        99.643
+      ],
+      [
+        99.418,
+        99.957,
+        99.219,
+        92.448,
+        100.0,
+        99.957,
+        99.866
+      ],
+      [
+        95.59,
+        84.684,
+        90.095,
+        84.332,
+        93.166,
+        95.457,
+        99.673
+      ],
+      [
+        99.281,
+        99.937,
+        98.693,
+        92.221,
+        100.0,
+        99.976,
+        99.886
+      ]
+    ]
+  }
+}
