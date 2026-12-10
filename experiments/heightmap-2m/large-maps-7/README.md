@@ -13,3 +13,9 @@ This isolated study is stacked on [draft 14](https://github.com/PmNz8/tyraX/pull
 - Charge the full 1,710,638 B shared reservation plus private linked code, data, BSS and heap high-water increase above renderer initialization. Preserve the 4,499,327 B limit. Present separate whole-EE and instrumentation figures. No recorder storage may back a terrain slot.
 
 No shared engine or editor change. No physical PS2 or optical timing claim.
+
+## Instrumentation
+
+[Builder](build7.py) stages the original headers plus local overrides. Variant 0 retains the original policy and both position banks. H7_LOG selects the shipping binary (0), the timing recorder (1), the validation recorder (2) or an ownership census (3). The last two are excluded from primary timings. The timing recorder reserves 11 MiB for observations, writes after the final flip and captures every update. The 21,700-step run limits full cuts to 34 steps at start, control release and each reversal. Every step still has its cost, pose, contact, memory, admission, page and slot record. The minimal build only writes the header before control and a summary after the run. Booting directly needs neither file. Census samples read Tyra's dynamic bounds storage and the allocated packet sizes. Its flight smoke test found 221,044 B of bounding boxes at peak live memory.
+
+[Runner](run7.py) keeps profiles private. [Decoder](trace7.py) checks clock calibration, record size, caps and the service accumulator. Validation may emit raw witnesses or read GS frames during playback. Never use those capture runs as primary timings.

@@ -1,0 +1,280 @@
+// Native first-person terrain prototype. The host can only choose inputs and collect diagnostics.
+#include "config.hpp"
+#include "adapter.hpp"
+#include "budget.hpp"
+#include <malloc.h>
+#include <zlib.h>
+#include <cstring>
+#include <graph.h>
+// Count exposed calls and command qwords. Referenced streams are separate.
+static unsigned calls,commands,waits,insideWait,zeroSize;
+#if H5_VALIDATE
+#define WRAP_SEND(NAME) \
+extern "C" unsigned __real_##NAME(const void*,unsigned,bool*); \
+extern "C" unsigned __wrap_##NAME(const void* chain,unsigned n,bool* copied){ \
+    ++calls;commands+=n;zeroSize+=!n;return __real_##NAME(chain,n,copied); }
+WRAP_SEND(_ZN4Tyra9Vif1Queue6submitEPKvjPb)
+WRAP_SEND(_ZN4Tyra9Vif1Queue11submitOwnedEPKvjPb)
+extern "C" void __real__ZN4Tyra9Vif1Queue7waitForEj(unsigned);
+extern "C" void __wrap__ZN4Tyra9Vif1Queue7waitForEj(unsigned seq){
+    unsigned a=tx::stamp();__real__ZN4Tyra9Vif1Queue7waitForEj(seq);
+    insideWait+=tx::stamp()-a;++waits;
+}
+#endif
+extern "C" unsigned __malloc_max_total_mem;
+extern "C" const unsigned char input[],inputEnd[];
+asm(".section .rodata\n.balign 64\n.global input\ninput:\n.incbin \"input.bin\"\n.global inputEnd\ninputEnd:\n.previous");
+#include "residency.hpp"
+#include "pilot.hpp"
+#include "material.hpp"
+#include <screenshot.h>
+namespace {
+using namespace study;
+using tx::stamp;
+struct Bank {
+    U guard[16];Record buf[3*7168];U tail[16];
+};
+struct Pools {
+    Planner picker;Surface mesh;
+    Node nodes[Max];const float* raw[Max];Tile tiles[2];
+    alignas(64) Bank banks[2];
+};
+static Pools pool;
+static Cache media;
+static Pilot player;
+static Material mat;
+#include "measure.hpp"
+static FILE* logFile;
+static FILE* validation;
+static FILE* capture;
+#if H7_LOG==1 || H7_LOG==2
+// Diagnostic ELF only. This extra data never exists in the DVD executable.
+alignas(64) static B reportBuffer[11*1024*1024];
+static U usedBytes;
+#endif
+static U rootSP,minSP;
+inline U stack(){U s;asm volatile("move %0,$sp":"=r"(s));return s;}
+static U digest(const void* ptr,U n){return crc32(0,static_cast<const Bytef*>(ptr),n);}
+void fail(U why,U frame){
+    printf("H6 FAIL %u %u\n",why,frame);
+    if(logFile)fflush(logFile);
+    if(FILE* error=fopen("host:H6.fail","wb")){fwrite(&why,4,1,error);fclose(error);}
+    SleepThread();
+}
+void write(FILE* f,const void* data,U size){
+#if H7_LOG==1 || H7_LOG==2
+    if(f&&f==logFile){
+        if(usedBytes+size>sizeof(reportBuffer))fail(41,usedBytes);
+        std::memcpy(reportBuffer+usedBytes,data,size);usedBytes+=size;return;
+    }
+#endif
+    if(f&&size&&fwrite(data,1,size,f)!=size)fail(8,size);
+}
+// Diagnostic only. Read the actual last scene in GS memory after the flip.
+// In 32-bit mode a 16-line band can leave directly in RGBA order.
+void photograph(U k){
+    auto& core=tx::view.core;
+    core.synchronizeFrame();core.sync.align2D();
+    auto* fb=core.gs.getPreviousRealFrameBuffer();
+    if(!fb||fb->width!=448||fb->height!=448||fb->psm!=0)fail(30,k);
+    auto* band=pool.banks[(k&1)^1].buf; // already drained, no further reader
+    for(U y=0;y<448;y+=16){
+        SyncDCache(band,reinterpret_cast<B*>(band)+448*16*4);
+        if(!ps2_screenshot(band,fb->address/64,0,y,448,16,fb->psm))fail(31,k);
+        InvalidDCache(band,reinterpret_cast<B*>(band)+448*16*4);
+        write(capture,band,448*16*4);
+    }
+}
+void publish(U frame,bool boost){
+    auto& p=pool.picker;
+    p.advance(media.ready,media.n,boost);
+    for(I i=0;i<p.n;i++){
+        auto [key,q]=p.active[i];I e=level(key),x=ix(key),z=iz(key);
+        I idx=p.present.get(bank(key),media.ready)-1;
+        if(idx<0||media.slots[idx].key!=bank(key))fail(1,frame);
+        pool.nodes[i]={e,x,z,2,q};
+        pool.raw[i]=media.slots[idx].h+65*((z*8)%64)+(x*8)%64;
+    }
+}
+U check(U frame,I n,U initial){
+    auto& b=pool.banks[frame&1];
+    for(U i=0;i<16;i++)
+        if(b.guard[i]!=0x57cde4a9||b.tail[i]!=0x57cde4a9||mat.head[i]!=0x57cde4a9||mat.tail[i]!=0x57cde4a9)fail(2,frame);
+    if(!H5_VALIDATE)return 0;
+    U crc=digest(b.buf,16*n);
+    if(crc!=initial)fail(3,frame);
+    if(mat.texture)for(I j=0;j<n;j++)
+        if(mat.uv[j].x!=b.buf[j].x/32||mat.uv[j].y!=b.buf[j].z/32||mat.uv[j].z!=1)fail(4,frame);
+    return crc;
+}
+}
+int main(){
+    using namespace study;
+    rootSP=minSP=stack();
+    // The pinned linker reserves 128 KiB for main. Stay inside that block.
+    for(U addr=rootSP-112*1024;addr<rootSP-256;addr+=4)
+        *reinterpret_cast<volatile U*>(addr)=0xa58c22f7;
+    U initialHeap=__malloc_max_total_mem;
+    auto& s=pool.mesh;auto& p=pool.picker;auto& a=player;
+    auto base=reinterpret_cast<const float*>(input);
+    tx::init();measure(0);
+    U rendererHeap=__malloc_max_total_mem;
+    U route=0,limit=7168,texture=1,frames=0,prepare=0,detail=0;
+    if(FILE* f=fopen("host:H6.cfg","r")){
+        if(fscanf(f,"%u %u %u %u %u %u",&route,&limit,&texture,&frames,&prepare,&detail)!=6)fail(20,0);
+        fclose(f);
+    }
+    if(route>9||limit>7168||limit<3000||texture>1||prepare>2000||frames>60000||inputEnd-input!=66564)fail(21,0);
+    printf("H6 boot route=%u limit=%u tex=%u steps=%u prepare=%u check=%u\n",route,limit,texture,frames,prepare,H5_VALIDATE);
+    U m0=stamp();
+    if(!media.dvd.mount())fail(5,0);
+    U mount=stamp()-m0;
+    printf("H6 mounted DVD type=%d pages=%u\n",sceCdGetDiskType(),media.dvd.lba);
+    media.index();a.start(route);
+    measure(1);mat.init(texture);measure(2);
+    U materialHeap=__malloc_max_total_mem;
+    p.reset({0,0,32768,4096,7168,192,972,16,3,1});
+    s.local=true;s.arithmetic=2;
+    U reserve=0;
+    for(auto& g:s.grids)for(auto* arr:{&g.h,&g.lo,&g.hi}){arr->reserve(81);reserve+=malloc_usable_size(arr->data());}
+    for(auto& b:pool.banks)for(U i=0;i<16;i++)b.guard[i]=b.tail[i]=0x57cde4a9;
+    measure(3);
+    U readyHeap=__malloc_max_total_mem;
+    if(route){
+        logFile=fopen("host:H6.bin","wb");
+        if(detail)validation=fopen("host:H6.xyz","wb");
+        if(route>=8)capture=fopen("host:H6.gs","wb");
+        if(!logFile||(detail&&!validation)||(route>=8&&!capture))fail(6,0);
+    }
+    measure(4);
+    auto t0=GetTimerSystemTime();U c0=stamp();
+    for(I i=0;i<4;i++)graph_wait_vsync();
+    U c1=stamp();auto t1=GetTimerSystemTime();
+    const U meta[]={0x36484545,route,limit,texture,frames,prepare,detail,H5_VALIDATE,c1-c0,U(t1-t0),
+        media.dvd.lba,mount,sizeof(pool),sizeof(Planner),sizeof(Surface),sizeof(Bank),sizeof(pool.tiles),sizeof(media),
+        sizeof(media.slots),sizeof(Drive),sizeof(media.dvd.staging),sizeof(mat),sizeof(mat.chunks),sizeof(mat.uv),
+        sizeof(player),sizeof(pad),sizeof(tx::bags),sizeof(tx::view),sizeof(tx::pipe),reserve,
+        rootSP,initialHeap,rendererHeap,materialHeap,readyHeap,__malloc_max_total_mem,U(sbrk(0)),sizeof(Tyra::Texture),
+        sizeof(Tyra::TextureData),U(tx::view.core.getSettings().getWidth()),U(tx::view.core.getSettings().getRenderHeightF()),
+        U(tx::view.core.getSettings().getRefreshRate()*1000),U(tx::view.core.getSettings().getNear()*10000),
+        U(tx::view.core.getSettings().getFar()),sizeof(Events)};
+    write(logFile,meta,sizeof(meta));
+    U previous=stamp(),lastFlip=previous;
+    auto start=GetTimerSystemTime();
+    bool owned=false;
+    U lastTurn=0,lastLeg=0;
+#if H7_LOG==1 || H7_LOG==2
+    summary.capacity=sizeof(reportBuffer);
+#endif
+    for(U k=0;!route||k<frames+prepare;k++){
+        if(owned)fail(9,k);
+        U first=stamp(),step=first-previous;previous=first;
+        I i=I(k)-I(prepare);
+        double dt=(!k||route>=7)?1001./60000.:double(step)/294912000.;
+        double old=a.h;
+        bool jump=a.control(route,i,dt);
+        if(i==0){a.admitted=false;a.previous=NAN;}
+        U cap=route==4?(i<100?4500:i<215?3000:7168):limit;
+        U control=stamp();
+        I model=a.policy(old);
+        if(model!=p.model){p.x=p.z=p.h=p.dir=p.tilt=-1;p.count=0;p.model=model;}
+        p.choose(a.x,a.z,a.h,a.yaw,a.pitch);
+        bool boost=!a.admitted&&a.vx*a.vx+a.vz*a.vz>=400&&a.h<=16;
+        U choose=stamp();
+        Events event;
+        media.plan(p,k,a.x,a.z,a.vx,a.vz);
+        media.service(k,event,jump,route==3&&k>=4&&k<18,route==3?14:route==7?12:0);
+        U io=stamp();
+        publish(k,boost);
+        U published=stamp();
+        double collision=media.sample(a.x,a.z);
+        Camera cam{a.x,a.z,a.yaw*rad,a.pitch*rad,0,4096,0,0,32768,16,I(cap),2,I(k==0)};
+        auto& b=pool.banks[k&1];
+        if((U(b.buf)&63)||(U(mat.uv)&63))fail(13,k);
+        s.start(cam,pool.nodes,p.n,base,pool.tiles,b.buf);
+        s.bake(pool.raw);
+        double surface=ahead(s,a.x,a.z);
+        cam.eye=std::isfinite(collision)?std::max(collision+a.h,surface+.15):surface+a.h;
+        s.cam.eye=cam.eye;s.clip.y=float(cam.eye);
+        U baked=stamp();
+        Budget{s,p}.submit(true);
+        if(s.m.overflow||s.m.sent>I(cap)||!s.captured)fail(11,k);
+        U packed=stamp();
+        Contact foot;
+        foot.apply(a,s,media,p,cam.eye,dt,boost);
+        U contact=stamp();
+        tx::begin(cam.x,cam.z,cam.eye,cam.yaw,cam.pitch);
+        U begin=stamp();
+        I n=3*s.m.sent;
+        mat.map(b.buf,n);
+        U before=H5_VALIDATE?digest(b.buf,n*16):0;
+        U seq=Tyra::Vif1Queue::lastSequence();
+        waits=commands=calls=insideWait=zeroSize=0;
+        owned=true;
+        U ready=stamp();
+        tx::send(n,b.buf);
+        U sent=stamp(),packets=calls,qwords=commands,wait=insideWait,unknown=zeroSize;
+        Tyra::Vif1Queue::drain();
+        U drained=stamp();
+        tx::view.core.sync.align3D();
+        U finished=stamp();
+        owned=false;
+        tx::finish();
+        U flip=stamp(),interval=flip-lastFlip;lastFlip=flip;
+        U crc=check(k,n,before);
+        minSP=std::min(minSP,stack());
+        if(!route){
+            if(k%300==0)printf("H6 play frame=%u pad=%u pos=%.2f,%.2f pages=%d active=%d tri=%d wait=%u\n",
+                k,pad.isConnected(),a.x,a.z,media.n,p.n,s.m.sent,foot.reason);
+            continue;
+        }
+        U recording=stamp();
+        countStep(i,finished-first,interval,event,foot,k);
+#if H7_LOG==1 || H7_LOG==2
+        auto elapsed=GetTimerSystemTime()-start;
+        auto heap=mallinfo();
+        bool witness=detail&&(k%detail==0||i==0||i==30||i==215||i==245||i==345||i==375||i==700||i==730);
+        const double state[]={cam.x,cam.z,cam.eye,a.h,a.yaw,a.pitch,a.vx,a.vz,dt,foot.ground,foot.visible,
+            foot.nx,foot.nz,foot.nextGround,foot.nextVisible,foot.asked,foot.moved};
+        const U row[]={k,cap,U(elapsed),U(elapsed>>32),step,interval,control-first,choose-control,io-choose,
+            published-io,baked-published,packed-baked,contact-packed,begin-contact,ready-begin,
+            sent-ready,drained-sent,finished-drained,ready-first,finished-first,flip-finished,flip-first,
+            U(model),boost,jump,a.legs,foot.reason,U(media.n),U(p.count),U(p.n),U(p.prepared),U(s.m.sent),
+            U(s.extras[7]),U(s.extras[14]),U(s.extras[15]),U(s.m.tiles),U(s.m.extra),U(s.m.vertices),
+            __malloc_max_total_mem,U(sbrk(0)),Tyra::Vif1Queue::lastSequence()-seq,packets,qwords,wait,unknown,
+            crc,U(witness),U(s.m.cellTests),U(s.extras[12]),U(s.m.newGrid),U(s.m.changed),U(s.m.edges),
+            U(heap.uordblks),U(heap.fordblks),U(heap.arena)};
+        write(logFile,row,sizeof(row));write(logFile,state,sizeof(state));write(logFile,&event,sizeof(event));
+        // Preserve the complete decision stream on ordinary routes. A long
+        // run samples exact cuts around startup and every actual reversal.
+        if(route==5&&(i==0||k==0||a.legs!=lastLeg)){lastTurn=k;lastLeg=a.legs;}
+        if(route!=5||k-lastTurn<=33){
+            write(logFile,p.active,p.n*sizeof(Mark));write(logFile,p.plan,p.count*sizeof(Mark));
+            for(I j=0;j<media.count;j++)write(logFile,&media.want[j].k,sizeof(U));
+        }
+        if(witness)write(validation,b.buf,16*n);
+        if(capture&&i>=0&&i%2==0)photograph(k);
+#endif
+        summary.recordCycles+=stamp()-recording;
+    }
+    measure(5);
+    auto& q=tx::pipe.core.qbufferRenderer;
+    U maxQ=0;
+    for(U i=0;i<q.kPacketCount;i++)maxQ+=q.packets[i]->max_qwords_count;
+    for(U addr=rootSP-112*1024;addr<rootSP-256;addr+=4)
+        if(*reinterpret_cast<volatile U*>(addr)!=0xa58c22f7){minSP=addr;break;}
+    if(minSP==rootSP-112*1024)fail(32,0);
+    const U tail[]={0x36454e44,__malloc_max_total_mem,U(sbrk(0)),rootSP-minSP,q.kPacketCount,maxQ,
+        sizeof(packet2_t),q.packetSize,media.pending,a.legs};
+    if(validation)fclose(validation);
+    if(capture)fclose(capture);
+#if H7_LOG==1 || H7_LOG==2
+    if(fwrite(reportBuffer,1,usedBytes,logFile)!=usedBytes)fail(42,usedBytes);
+    printf("H6 deferred %u bytes after last flip\n",usedBytes);
+#endif
+    fclose(logFile);logFile=nullptr;
+    auto stats=fopen("host:H7.sum","wb");if(!stats)fail(43,0);write(stats,&summary,sizeof(summary));fclose(stats);
+    auto end=fopen("host:H6.done","wb");write(end,tail,sizeof(tail));fclose(end);
+    printf("H6 complete legs=%u\n",a.legs);
+    SleepThread();return 0;
+}
