@@ -18,6 +18,7 @@ def main(src,work,out,action):
         return
     mirror=work/'mirror'
     (mirror/'ee').mkdir(parents=True,exist_ok=True)
+    shutil.copyfile(D/'plan.json',mirror/'plan.json')
     for name in ['ee/replay.bin','ee/replay.json.gz']:
         shutil.copyfile(out/name,mirror/name)
     rec=json.loads((D/'results/native/D2-all-time/build.json').read_text())
@@ -30,7 +31,9 @@ def main(src,work,out,action):
         key=native.label('D2','long',check)
         folder=out/'native'/key
         if action=='run':
-            native.execute(work,out/'native','D2','long',check)
+            if not (folder/'H4.done').is_file():
+                native.execute(work,out/'native','D2','long',check)
         else:assert action=='verify'
-        verify5.compare(folder,work,None if check else out/'native/D2-long-check',action=='verify')
+        verify5.compare(folder,work,None if check else out/'native/D2-long-check',
+                        action=='verify' or (folder/'measure.json.gz').is_file())
 if __name__=='__main__':main(*(Path(x).resolve() for x in sys.argv[1:4]),sys.argv[4])

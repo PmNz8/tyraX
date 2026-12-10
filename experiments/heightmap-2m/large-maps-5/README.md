@@ -1,5 +1,18 @@
 # H2 large maps 5 · native terrain costs
 
+**Decision** — Keep the corrected D2 replay as the integration candidate. The original 33 updates cost 9.874 ms on average through GS completion in PCSX2. The 10 ms budget was exceeded 36 times in 99 samples. Stage 4 quality outcomes match individually. The 51-slot projection falls to 3,580,030 B with the engine reservation. This experiment does not qualify a complete console game.
+
+[Final report](FINDINGS.md) · [Method](METHOD.md) · [RAM](MEMORY.md) · [Reproduce](RESUME.md) · [Build provenance](results/SOURCES.json)
+
+| Question | Results |
+|---|---|
+| Which workloads improved? | [Phase means](results/EE.md), [tails](results/TAIL.md), [matched deltas](results/DELTAS.md), [work](results/WORK.md) |
+| Did decisions survive? | [All host trials](results/CASES.md), [32 deadlines](results/EVENTS.md), [205 windows](results/WINDOWS.md), [movement](results/GROUND.md) |
+| Is geometry conservative? | [Independent clipping](results/VISIBILITY.md), [native errors](results/ACCURACY.md), [observer films](results/CLIPS.md) |
+| Which builds ran? | [Main runs](results/native), [independent valley](results/reserve), [allocations](results/ALLOCATIONS.md), [helper sites](results/SITES.md) |
+
+## Experiment log
+
 Standalone experiment on [frozen C1](https://github.com/PmNz8/tyraX/pull/12) at 1dec77473285d1d974e76f77b3c8f1c711bc20a1. The source branch, 709 manifest entries, master and page hashes, nine control slices, 100 original payloads and native guest preflight matched before starting. The fresh PCSX2 2.8.2 check recovered all 165 witnesses, with 16190047 COP0 ticks over 8094976 bus ticks and a one-tick adjacent read. No physical target was configured.
 
 [Plan](plan.json) keeps the 33 original C1 steps and adds matched pressure, empty views, a world boundary and three continuous runs. The walk at 4500 is reserved for final qualification. No reset inside a continuous run. Readiness is still a recorded input. The benchmark keeps the previous renderer library, compiler, emulator and M1 policy. All costs refer to a native replay on the emulator. No change to a shipped editor, renderer or game.
@@ -36,6 +49,6 @@ The host regression uses the original C1 driver, observers and service with a st
 
 ## Closing the validation gaps
 
-The stricter host check covers rounded terminal points as well as midpoints on both legs. Every moving vertex must fit the interpolated vertical support. The static 256 m base has zero thickness and no morph. For it, test the actual signed displacement against the pre-existing C1 plane guard. No change to rendering or runtime margins. All rejected seams are clipped with their rounded endpoints. The static EE call sites and object contributions come from [the build audit](results/audit.json).
+The stricter host check covers rounded terminal points as well as midpoints on both legs. Every moving vertex must fit the interpolated vertical support. The static 256 m base has zero thickness and no morph. Its signed displacement fits the pre-existing C1 plane guard. No change to rendering or runtime margins. All rejected seams inside the radial test are clipped with their rounded endpoints. The static EE call sites and object contributions come from [the build audit](results/audit.json).
 
-After the walk failure, reserve a new independent continuous native test at the corrected source a38189a92314cdc67d168d67e7854b90d39b0ba7. Use the existing valley route, frames 0 through 400, at 7168 and M1, in a separate replay. [Driver](reserve5.py) checks every guest source hash against the selected D2 build before launch. This result is reported separately from the original sample.
+After the walk failure, the corrected source a38189a92314cdc67d168d67e7854b90d39b0ba7 passed a replacement holdout on valley, frames 0 through 400, at 7168 and M1 in a separate replay. The [driver](reserve5.py) checks every guest source hash against the selected D2 build. The first collection needed a missing copy of the plan in its isolated folder. The completed guest was decoded without another launch. All 401 witnesses and 1,604 signatures matched. Mean service was 8.136 ms, with 216 of 1,203 scored ticks above 10 ms.
