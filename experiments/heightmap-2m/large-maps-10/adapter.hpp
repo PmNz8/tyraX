@@ -17,7 +17,7 @@ static StaPipInfoBag info;
 static M4x4 model(M4x4::Identity);
 static StaPipColorBag paint;
 static Color constant(90,145,111,128);
-constexpr int span=(H8_OPT&4)?1260:768;
+constexpr int span=(H10_FLAGS&64)?2520:(H8_OPT&4)?1260:768;
 constexpr int bagCount=(3*7168+span-1)/span;
 static StaPipBag bags[bagCount];
 #if !H5_DIRECT

@@ -425,6 +425,11 @@ struct Surface {
     void triangle(Point a,Point b,Point c){
         if(m.sent>=cam.cap){++m.overflow;return;}
         auto* p=stream+3*m.sent++;
+#if H10_FLAGS & 1
+        p[0].set(a.x-16384,a.y,a.z-16384,1);
+        p[1].set(b.x-16384,b.y,b.z-16384,1);
+        p[2].set(c.x-16384,c.y,c.z-16384,1);
+#else
         for(auto v:{a,b,c}){
 #if H5_DIRECT
             p++->set(v.x-16384,v.y,v.z-16384,1);
@@ -432,6 +437,7 @@ struct Surface {
             *p++={v.x-16384,v.y,v.z-16384,1,1,1,1,1};
 #endif
         }
+#endif
     }
     // Subdivide both perpendicular legs, preserving the original anti-diagonal and its plane.
     void face(Point a,Point b,Point c,I nx,I nz){
@@ -501,7 +507,11 @@ struct Surface {
 #endif
         auto& t=output[tile];
         t.x=float(X);t.z=float(Z);t.s=float(s);t.aux=0;
-        if(!counting)for(I z=0;z<5;z++)for(I x=0;x<5;x++){
+        // A complete cut has no collapsed odd vertices. Keep the one
+        // contact tile for probe(), read every other height in place.
+        bool direct=(H10_FLAGS&1)&&take>=n&&tile!=0;
+        const float* heights=direct?h:t.grid;I pitch=direct?row:5;
+        if(!counting&&!direct)for(I z=0;z<5;z++)for(I x=0;x<5;x++){
             I px=4*(i%f)+x,pz=4*(j%f)+z;
             t.grid[z*5+x]=h[z*row+x];
 #if !H5_FAST || !defined_ee
@@ -537,7 +547,7 @@ struct Surface {
                &&((visibleCells>>(4*z))&15)==15&&m.sent+8<=cam.cap){
                 alignas(16) Record pair[10];
                 for(I v=0;v<2;v++)for(I u=0;u<5;u++)
-                    pair[5*v+u].set(X+u*s-16384,t.grid[5*(z+v)+u],Z+(z+v)*s-16384,1);
+                    pair[5*v+u].set(X+u*s-16384,heights[pitch*(z+v)+u],Z+(z+v)*s-16384,1);
                 auto* dst=stream+m.sent*3;
                 asm volatile(
                     "lq $8,0(%0)\n\t" "lq $9,16(%0)\n\t" "lq $10,80(%0)\n\t" "lq $11,96(%0)\n\t"
@@ -571,15 +581,15 @@ struct Surface {
             if((top|left|right|bottom)==1&&m.sent+2<=cam.cap){
                 H6_SPAN(SimpleFace);
                 auto* p=stream+3*m.sent;m.sent+=2;
-                auto* h=t.grid+z*5+x;
+                auto* cell=heights+z*pitch+x;
                 float l=a-16384,r=l+s,u=b-16384,v=u+s;
-                p[0].set(l,h[0],u,1);p[1].set(r,h[1],u,1);p[2].set(l,h[5],v,1);
-                p[3].set(r,h[6],v,1);p[4].set(l,h[5],v,1);p[5].set(r,h[1],u,1);
+                p[0].set(l,cell[0],u,1);p[1].set(r,cell[1],u,1);p[2].set(l,cell[pitch],v,1);
+                p[3].set(r,cell[pitch+1],v,1);p[4].set(l,cell[pitch],v,1);p[5].set(r,cell[1],u,1);
                 if constexpr(Stats)perLevel[e]+=2;
                 continue;
             }
 #endif
-            const auto pt=[&](I u,I v){return Point{float(a+u*s),t.grid[(z+v)*5+x+u],float(b+v*s)};};
+            const auto pt=[&](I u,I v){return Point{float(a+u*s),heights[(z+v)*pitch+x+u],float(b+v*s)};};
             face(pt(0,0),pt(1,0),pt(0,1),top,left);
             face(pt(1,1),pt(0,1),pt(1,0),bottom,right);
             I more=top+left+right+bottom-4;

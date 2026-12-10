@@ -30,10 +30,23 @@ template<I Size> struct Stream {
     alignas(64) Record pos[Size],uv[Size];
     Tyra::Texture* texture=nullptr;
     I used=0;
+    ~Stream(){
+        // TextureData normally owns its array. The executable owns the embedded
+        // spans, so detach them before destroying our wrapper.
+#if (H10_FLAGS & 4) && !H9_IDS
+        if(texture)texture->core->data=nullptr;
+#endif
+        delete texture;
+    }
     void init(const B* pixels,const char* label){
         Tyra::TextureBuilderData data;
         data.width=data.height=256;data.name=label;
+#if (H10_FLAGS & 4) && !H9_IDS
+        assert(!(U(pixels)&63));
+        data.data=const_cast<B*>(pixels); // read-only GIF source, valid for the entire program
+#else
         data.data=new B[262144];std::memcpy(data.data,pixels,262144);
+#endif
 #if H9_IDS
         // Diagnostic colour key per submission. Preserve alpha, depth, bag
         // count, triangle order and the actual player texture.
@@ -76,7 +89,13 @@ struct Scene {
     double time=0,blend=0;
     I previous=-1;
     U active=0,permanent=0;
-#if H9_IDS
+#if H10_FLAGS & 2
+    // Each entry describes a disjoint range of the last completed submission.
+    struct Last {const Site* site;I offset;float y;};
+    Last last[limitObjects]{};
+    I previousCount=0;
+#endif
+#if H9_IDS || H5_VALIDATE
     U step=0,lastSeen[256]{};
     float previousBase[256]{};
 #endif
@@ -172,8 +191,8 @@ struct Scene {
         if constexpr(Stats)q.pose=crc32(0,reinterpret_cast<const Bytef*>(local),sizeof(local));
     }
     void buildings(Shot& q,Surface& s){
-        village.used=0;
-#if H9_IDS
+        village.used=0;reused=rebuilt=0;
+#if H9_IDS || H5_VALIDATE
         ++step;
 #endif
         const float cx=s.cam.x,cz=s.cam.z,dx=s.dx,dz=s.dz;
@@ -194,30 +213,66 @@ struct Scene {
         }
         for(I j=0;j<count;j++){
             const auto& a=*order[j];float y=float(ahead(s,a.x,a.z));
-#if H9_IDS
+#if H9_IDS || H5_VALIDATE
             U index=order[j]-data->sites;
             if(step>1&&lastSeen[index]==step-1)q.drift=std::max(q.drift,std::abs(y-previousBase[index]));
             previousBase[index]=y;lastSeen[index]=step;
 #endif
             q.kindMask|=1u<<a.kind;
+#if H10_FLAGS & 2
+            auto& prev=last[j];
+            bool hit=j<previousCount&&prev.site==&a&&prev.offset==village.used&&prev.y==y;
+            prev={&a,village.used,y};
+            if(hit){
+                ++reused;
+                village.used+=data->offsets[a.kind+1]-data->offsets[a.kind];
+                if constexpr(!Stats)continue;
+            }else ++rebuilt;
+#else
+            ++rebuilt;
+#endif
             for(U k=data->offsets[a.kind];k<data->offsets[a.kind+1];k++){
-                auto p=data->object[k];I i=village.used++;
+                auto p=data->object[k];
+#if H10_FLAGS & 2
+                I i=hit?prev.offset+I(k-data->offsets[a.kind]):village.used++;
+#else
+                I i=village.used++;
+#endif
                 float x=a.x-16384+p.x*a.c-p.z*a.s,z=a.z-16384+p.z*a.c+p.x*a.s;
                 // Continue the bottom wall below the cut, including sloping sites.
                 float h=y+(p.y==0?-3.8f:p.y*a.scale+.35f);
-                village.pos[i].set(x,h,z,1);village.uv[i].set(p.u,p.v,1,1);
+#if H10_FLAGS & 2
+                if(hit){
+                    const auto& v=village.pos[i];const auto& t=village.uv[i];
+                    assert(v.x==x&&v.y==h&&v.z==z&&v.w==1&&t.x==p.u&&t.y==p.v&&t.z==1&&t.w==1);
+                }else
+#endif
+                {village.pos[i].set(x,h,z,1);village.uv[i].set(p.u,p.v,1,1);}
 #if H9_IDS
                 village.uv[i].set((16*j+8)/256.f,.5f,1,1);
 #endif
                 if constexpr(Stats)if(p.y==0)q.baseError=std::max(q.baseError,h-float(ahead(s,double(x)+16384,double(z)+16384)));
             }
         }
+#if H10_FLAGS & 2
+        previousCount=count;
+#endif
         q.submitted=count;q.decor=village.used/3;
         if(count){++q.materials;q.nearest=std::sqrt(dist[0]);q.farthest=std::sqrt(dist[count-1]);}
     }
     void prepare(Shot& q,const Pilot& a,Surface& s,double dt){
         if(active&1){U t=tx::stamp();animate(q,a,s,dt);q.actorTicks=tx::stamp()-t;}
         if(active&2){U t=tx::stamp();buildings(q,s);q.objectTicks=tx::stamp()-t;}
+    }
+    U verify(U k)const{
+        U crc=0;
+        auto include=[&](auto& b){
+            for(auto p:{b.pos,b.uv})crc=crc32(crc,reinterpret_cast<const Bytef*>(p),b.used*16);
+            if(!(k%64))crc=crc32(crc,b.texture->core->data,262144);
+        };
+        if(active&1)include(actor);
+        if(active&2)include(village);
+        return crc;
     }
     void send(Shot& q){
         U t=tx::stamp();
@@ -242,6 +297,7 @@ struct Scene {
     U permanent=0;
     void init(const B*,U,U parts){assert(!parts);}
     void prepare(Shot&,const Pilot&,Surface&,double){}
+    U verify(U)const{return 0;}
     void send(Shot&){}
     void release(){}
     U memory()const{return 0;}

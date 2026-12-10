@@ -289,6 +289,7 @@ int main(){
         mat.map(b.buf,n);
         U uvEnd=stamp();
         if(parts)scene.prepare(shot,a,s,dt);
+        if constexpr(Stats)scene.signature=scene.verify(k);
         U before=H5_VALIDATE?digest(b.buf,n*16):0;
         U seq=Tyra::Vif1Queue::lastSequence();
         waits=commands=calls=insideWait=zeroSize=0;
@@ -333,6 +334,7 @@ int main(){
         U flip=stamp(),interval=flip-lastFlip;lastFlip=flip;
         if(!k&&!route)printf("H10 mainToFlip=%u flags=%d limit=%d\n",flip-entry,H10_FLAGS,H10_OBJECTS);
         U crc=check(k,n,before);
+        if constexpr(Stats)if(scene.verify(k)!=scene.signature)fail(50,k);
         shot.bytesGS=scene.memory();shot.valid=parts;
         minSP=std::min(minSP,stack());
         if(!route){

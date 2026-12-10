@@ -46,6 +46,27 @@ struct Material {
         // Four independent positions in VU0 macro mode. Copy Z into Y,
         // scale XY exactly by 2^-5, then insert Q=1. Incoming W stays 1.
         const U scale=0x3d000000u;
+#if H10_FLAGS & 16
+        // One scale load per map. Keep independent registers in flight while
+        // older results reach the macro-mode store, including Q=1 and W=1.
+        asm volatile("qmtc2 %0,$vf1"::"r"(scale):"memory");
+        for(;i+8<=count;i+=8){
+#define UV8(OP) OP(4,0) OP(5,16) OP(6,32) OP(7,48) OP(8,64) OP(9,80) OP(10,96) OP(11,112)
+#define READV(V,O) "lqc2 $vf" #V "," #O "(%0)\n\t"
+#define MOVEZ(V,O) "vaddz.y $vf" #V ",$vf0,$vf" #V "\n\t"
+#define SCALE(V,O) "vmulx.xy $vf" #V ",$vf" #V ",$vf1\n\t"
+#define SETQ(V,O) "vaddw.z $vf" #V ",$vf0,$vf0\n\t"
+#define STORE(V,O) "sqc2 $vf" #V "," #O "(%1)\n\t"
+            asm volatile(UV8(READV) UV8(MOVEZ) UV8(SCALE) UV8(SETQ) UV8(STORE)
+                : : "r"(pos+i),"r"(uv+i) : "memory");
+#undef UV8
+#undef READV
+#undef MOVEZ
+#undef SCALE
+#undef SETQ
+#undef STORE
+        }
+#else
         for(;i+4<=count;i+=4){
             asm volatile(
                 "qmtc2 %2,$vf1\n\t"
@@ -61,6 +82,7 @@ struct Material {
                 "sqc2 $vf6,32(%1)\n\t" "sqc2 $vf7,48(%1)\n\t"
                 : : "r"(pos+i),"r"(uv+i),"r"(scale) : "memory");
         }
+#endif
 #endif
         for(;i<count;i++){
             auto& dst=uv[i];
