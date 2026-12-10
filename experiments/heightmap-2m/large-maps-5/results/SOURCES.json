@@ -1,0 +1,299 @@
+{
+  "base": "1dec77473285d1d974e76f77b3c8f1c711bc20a1",
+  "baselineArchive": {
+    "bytes": 60795339,
+    "entries": 709,
+    "sha256": "c5204d488501b875afc6236462ec8560fc1787ed4cfc7d365325521beca2a2cc"
+  },
+  "baselineFiles": "large-maps-4",
+  "baselinePull": 12,
+  "buildValley": "a38189a92314cdc67d168d67e7854b90d39b0ba7",
+  "builds": {
+    "results/native/C-short-check": {
+      "binaryLog": "f4616898da7819e0b52d80a905d55bd53c42bc2932596c834c89553a37ba78f4",
+      "build": "0c659a6ff17705c4a9f0999cbe320b593e83538d1b52ed0da485144a8f6376a1",
+      "elf": "da8379d936261d276ca589836c609e90856095885d85834349784802ff7d5912",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "7db8a41374cc7ae73b31734fee4de807e2357ef640efdb6bba50cc33898f4af1",
+      "source": "d19b7d13d33f6a1c4434bcf9843a83f76d07e769",
+      "state": "verified"
+    },
+    "results/native/C-short-time": {
+      "binaryLog": "cc32363279387b78d82308b494839fae83f12086c81d81b45de973b7bc6113f8",
+      "build": "10fe7171d9b633d13b581d416eff4cfed9a5cbe8c5fa439e32a2872f89d4ac3a",
+      "elf": "333345304d90c84b980ea84a4cd34736c5e50b0ce8bc2ee510954404ef1279f6",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "2798759279cc9faa49e4582e113a32d1e6d69ce8871830c11e72405756fed125",
+      "source": "d19b7d13d33f6a1c4434bcf9843a83f76d07e769",
+      "state": "verified"
+    },
+    "results/native/D1-screen-check": {
+      "binaryLog": "52a3545ed29c9cdcbc49d9b32e844d9a6e05384e559bfb1be0f4f3d3a05bcad3",
+      "build": "0b0c8b09643ab6cab070289bbff24d0bfdacf996ecf65529c930b7f0c4aca2bb",
+      "elf": "7e64023cb892fb3b92fc699e28a6f48783edbb1913917522a534bc571e8dbae1",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "464fd98738905edd9c41e3037e7f51de21a03f36b26369b4cebf3550c5dbf106",
+      "source": "07633d50c3d9fb731f41123d7eaf255bcfeb2b50",
+      "state": "verified"
+    },
+    "results/native/D1-screen-time": {
+      "binaryLog": "b95a2000f0bf572c4e0a0377c46c1292bd9207e448e936e72cad623c4fca37cd",
+      "build": "fe3523d637b427ed5b788bc7be438ea778c4b1a60604268a0bd873788c1949fe",
+      "elf": "5ade83ef068a3b7472b9df7af0426fee35ef6e775ce11b86cd17fe080b10bb19",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "773efa25161746ecd4eedd846d3323751dd212616992c2d4cd107e17e5e4cb85",
+      "source": "07633d50c3d9fb731f41123d7eaf255bcfeb2b50",
+      "state": "verified"
+    },
+    "results/native/D1-short-check": {
+      "binaryLog": "afe816a2eabcbb0fc8e5bd62c857d600789afcf95e659479cdd732f8f1eca4bc",
+      "build": "33222c72ecef8235875746bb1a84690a39085814d0e3cf86ab87105c3ea53d3c",
+      "elf": "383db1439c1cae5748ef63403a2c560000d9a21114d2f9e185208c377d989a3e",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "ca66ce25c13df458b5632c682ce5525655e5fcd1d5e1a74aa111392d466acf34",
+      "source": "07633d50c3d9fb731f41123d7eaf255bcfeb2b50",
+      "state": "verified"
+    },
+    "results/native/D1-short-time": {
+      "binaryLog": "52ab95876f844bb579078da1cba7618636b332bbe509271de8a6162bf609bf82",
+      "build": "229a24722a104430bbe69a41e464409b2b3968d6567ce80d4287be0ae194cfcf",
+      "elf": "acfa42c549e6c52f6cb9ee66a4cf5923536bff6d96747b3207c21f39b87283f9",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "9f539edf6293ccbea3d6f9f8039d32c9c6c78c479a542bf784c7bf0ac9c15c29",
+      "source": "07633d50c3d9fb731f41123d7eaf255bcfeb2b50",
+      "state": "verified"
+    },
+    "results/native/D2-all-check": {
+      "binaryLog": "1555aba254e274d2865f644f2306356476668727dabf1682f0ed3a1659790f2a",
+      "build": "7a450850829712a4202d15ee72251c23f60dd0f5ba61705e6080b3de69c4c164",
+      "elf": "cba20ecb0ed2b1d9e9867bac0c636296a7cdbf377023dc84f739a62adedf8e85",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "ac43e5e80d0fdea0cca42fd97cb42f20bbc8478fd8c17bb1453a263fc185c63b",
+      "source": "a38189a92314cdc67d168d67e7854b90d39b0ba7",
+      "state": "verified"
+    },
+    "results/native/D2-all-time": {
+      "binaryLog": "85180e308583015fd3b9c544e42319bcb5026bf16dabb1b6d3f142d8cc866e2e",
+      "build": "a6e4ec14f98f56f73eb7f75c8e46165f37fb3e89a418bf205313d28a5cdaeb5e",
+      "elf": "2574e591d452fece1bc9f35c4dc0e3eec0908cca0a7e5f301ccbf8df7e788f22",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "8c32b46a8e73118510e781e65edbbd4c35e9bb61f932dd30789eb9f62b39ee73",
+      "source": "a38189a92314cdc67d168d67e7854b90d39b0ba7",
+      "state": "verified"
+    },
+    "results/native/D2-screen-check": {
+      "binaryLog": "d52a916fb4c57fcc08ac4dd5cfcfce534dde6431e5b9c6adeb222ad57b6aeac3",
+      "build": "eacfdc00da87a925f458ae2521a8838d9f6316ef7902557a26284c6d9d38ae1b",
+      "elf": "fe2a7f25ff44f57bf05f770c9ac7d6e299785cb7c94249b166e90b62857d53cc",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "5205234cd30ba7903eb82ed277aa07a653f9fcaf04c0271f0200c5cf3364f4c7",
+      "source": "e22d7f270ce0d3dd1aeeb76fd274f0821bafc06d",
+      "state": "verified"
+    },
+    "results/native/D2-screen-time": {
+      "binaryLog": "171a2135c90b283ab26689ad57e5410a26e1a5f43e08596dfc3e6ba53960ae86",
+      "build": "6e013295167b4ea0aa5fa61e9df6f5c15ec5ee63114cbc7d899657cd646aa3fc",
+      "elf": "9bde011e8e960c6161779f31e86e600b4a521c833c3f14f049fcfc6d4c263178",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "c844f6b8c5c2ea30af1866e5991f409b95e70b4f9e5c00925e2879e3f0be1a69",
+      "source": "e22d7f270ce0d3dd1aeeb76fd274f0821bafc06d",
+      "state": "verified"
+    },
+    "results/native/Float-screen-check": {
+      "binaryLog": "c5e80b78d765a8584a82bd4d724b2c8d7d137a2e5f248486cf8eecd782ff1ddb",
+      "build": "2a5d7d0f560e70e3a5073f720a049c0ef23cd319f0515f842e358b874a69bc6f",
+      "elf": "f38edd17dffd983b374d83f0dcf51e87db707dc5d8b39a97d6dcb26d8eba237f",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "89945050df09dceb8ebd7d0ebff9f38b4715fd7e649aa2619f3a12e52ea89d22",
+      "source": "07633d50c3d9fb731f41123d7eaf255bcfeb2b50",
+      "state": "diagnostic"
+    },
+    "results/native/Float-screen-time": {
+      "binaryLog": "120c81c789c1874f992d662637f097f3a3981df722c7c06ee4ea2165d58d2f00",
+      "build": "d3d4b6ec6b3593c33826377bed8a7f10281f0e7b1a77fadcfc5de1d07b860f7b",
+      "elf": "57eeb40f55555b85e6eec0fa0813594d63d38ac352a5b94f16f266fb3b526e92",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "455e36639e98af375fb9f7b1819c644f55929f92c513e9cb7225d5bb18cf0de8",
+      "source": "07633d50c3d9fb731f41123d7eaf255bcfeb2b50",
+      "state": "diagnostic"
+    },
+    "results/native/Float-short-check": {
+      "binaryLog": "e23dcec34515ebe36af745dbc2d844c7b0389159900a9c5710c048191f9de71b",
+      "build": "d5eab3029ada1cc0ff80f39f41f47781c7864938295d3a9af72372d383d8d6b2",
+      "elf": "884730db06d558723b35cc7140a5f22bd334be06b73e5e1dcbde006f76dd3ad8",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "9b1b2e18d1debd7c5cc6e9ded3643a274bc6c4a5add52a4fa825f7ba1135f88f",
+      "source": "07633d50c3d9fb731f41123d7eaf255bcfeb2b50",
+      "state": "diagnostic"
+    },
+    "results/native/Float-short-time": {
+      "binaryLog": "45ad670b14df83ad87bf79aead9f00f0e0fee61cd3dc9a835fa2b7e941bd25f6",
+      "build": "8f51785dad7bb1b13a602c5c818bb1c9e09ff8d890dc37dea1dbb10273eed79e",
+      "elf": "ed4c99d866e7833a1e5b7c52b2cf4e800ad4feac1ae4f8fb422b7357a17817a1",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "55773b4848491d72f61f48ffcd1ce95dd909fbd7c4934c4e1deb386e4eba186b",
+      "source": "07633d50c3d9fb731f41123d7eaf255bcfeb2b50",
+      "state": "diagnostic"
+    },
+    "results/native/L-short-time": {
+      "binaryLog": "3234c866290461e82fba8edaa16d05f75b14d6015f735ef6691847e556969c09",
+      "build": "275c916384c06fcf71210c17eff9e82e071ddf21a0b0e9c577c6a532d95f4ae6",
+      "elf": "39c5352abb2ee4e4ecf190064a0110bdeb495d56a70ce8ecd24d0fc447a38cf4",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "a6a667c80010ac22652bdd80c5ee42f225941f0b5e92cc08388dad652b8b5151",
+      "source": "d19b7d13d33f6a1c4434bcf9843a83f76d07e769",
+      "state": "verified"
+    },
+    "results/native/M-screen-time": {
+      "binaryLog": "daccb63d4d4f82d69a8a9788387b9812b7fb2f6766a32d530ffccc69c58e003d",
+      "build": "d608667acc50e0e14805d70d7b4d23a8e130fbc2bdf26aa59b799dea6e8c886f",
+      "elf": "56ad92f7637a3137e319b3ab132aa37545e97a4c663c9fe031c3042baabc693e",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "729e20120ab044025568455739861fed80480c6b0042e95214b81817e9cef618",
+      "source": "d19b7d13d33f6a1c4434bcf9843a83f76d07e769",
+      "state": "verified"
+    },
+    "results/native/P-screen-check": {
+      "binaryLog": "a087002af1f29d5c7e2745cc49df8d90bbdd49c51aafa03bb564e26d1fec8e84",
+      "build": "5a1dc7b5b98c79025d1dcab7ed08d41512e136d60b15b2e7cd300e2be1f5dfee",
+      "elf": "7846b24d60ce382f53863b1e937b4a0c2d02ded878fa0331b31f492616c1a0e5",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "891b03072ba7d03e0f70148868077fa342e92b8012c418ee7e82194736d81a34",
+      "source": "20594af8cf8849c49c4e46603db4acd089fbb452",
+      "state": "verified"
+    },
+    "results/native/P-screen-time": {
+      "binaryLog": "2194846959f1ca09a019d8448e3a4359cd726b114aec208f53af97c7600119c7",
+      "build": "ac7334c9fa9a515a034e9ef8660fa553cd653f6627bac004606759a81c71f99a",
+      "elf": "27c968ea2e64e84decd90534c80c948164365f7aaaed0f1e33b4987e141e9989",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "c624b2d8d0fb17af5087776954d8b7fbab89c64497b6f18abd1da5b05b497672",
+      "source": "20594af8cf8849c49c4e46603db4acd089fbb452",
+      "state": "verified"
+    },
+    "results/native/R-screen-check": {
+      "binaryLog": "93cbbd431cb5f12d4f1561b37b09226309ed22f3d122ce1c3719d8d019a7d36f",
+      "build": "3626776017feea8fd11c6b1861e254b175fbe67816adf3b51d9d1ef9bc41bae7",
+      "elf": "c5d85ca50697a2017831b3a20ff29a4074f6b1f0af6bbcc72fc5bb093a2988aa",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "47ec85fdcc1e176b4566fb274f1efa75e461e82d0438f6ec603f07d1d545faf6",
+      "source": "20594af8cf8849c49c4e46603db4acd089fbb452",
+      "state": "verified"
+    },
+    "results/native/R-screen-time": {
+      "binaryLog": "32e7009b8a9d7610c50c0e9ec3d669f5c7973360f0505f68f7769f1bdce1eaa4",
+      "build": "62f99f30e90c5d9ff16d50135a68179e07602e42a37e67a046cab6d47f251cb9",
+      "elf": "4645d82ff143980e50cfb51b226b5e2031112f8270c1c1eea9bb94309eff411a",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "6af71d70af61383f8e7a377a11ad592e9389d25c85b9565954aa8f44371f491f",
+      "source": "20594af8cf8849c49c4e46603db4acd089fbb452",
+      "state": "verified"
+    },
+    "results/native/V-screen-check": {
+      "binaryLog": "f76fa0ec9327ce97555e6ea711ccb496ba1950a84203a00a27ff479099616421",
+      "build": "636ab0d7e28af453e89b11b9322fd6a02a33550600450287ae37b45c6a6de81e",
+      "elf": "cd3a618bafba7c9d2d9ef0fe5139819f5f78f1193efbba39bcacac70fb5772a0",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "13779d1ba11eae0aec374533b206192bf4413a3ce5e6f2082770590dde65164a",
+      "source": "20594af8cf8849c49c4e46603db4acd089fbb452",
+      "state": "verified"
+    },
+    "results/native/V-screen-time": {
+      "binaryLog": "4f78c6e717adf3e611b3483a2b978e620cce780b9e4b9b9bd6ac3502d842d563",
+      "build": "9450a0d4dde07c4b50e8a54fc3296b0df11e7971fda74cb5ee4b357c2eaf3c72",
+      "elf": "653e9453c3bd555035cec14deb7c35a3196b3cf992478bca8c97038a28d35ac3",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "d8a224bded0d4f2567ad2760a2e577849a6f3a0449d13fabbb6fe18f1522ebda",
+      "source": "20594af8cf8849c49c4e46603db4acd089fbb452",
+      "state": "verified"
+    },
+    "results/rejected-rounding": {
+      "binaryLog": "a3048f4b36abc821ea061161cfd97cb8962b46ca94c0ddc21961b50a695e586b",
+      "build": "d805fab3aea12abf48557d66170f8c0e81da3ea47fc6d1d27f6798f64f53f163",
+      "elf": "64cff9f01917b017ba91fcc820c45f0ee059a1ba5dd12e1f5ed4e4697ddbc00d",
+      "inputSHA256": "5c61cb2bcbb01745859874da033f674bb6dcc0a6b05a41316652f11aae29abcc",
+      "inputs": "ee/replay.bin",
+      "settings": "1e2427fee32908e8b52e633ac3e24fb22af209f52334601644ab0122f34aae21",
+      "source": "e22d7f270ce0d3dd1aeeb76fd274f0821bafc06d",
+      "state": "rejected at walk 283"
+    },
+    "results/reserve/native/D2-long-check": {
+      "binaryLog": "387a2471b7776c2692cccdcd057a1a6ea7b0f7937dffc73d127074504c3dc7e2",
+      "build": "0c79544cdeb45daa976aa7e53960c3f6d46d61710b114a13edb3715737abc52a",
+      "elf": "a86a9e578f379d276846dfad7aa0e0835aca83855f1b34022b6a1ff7a9a5d72d",
+      "inputSHA256": "d79a98b7e170c197563c535fb3338a0e02d3f1553d5f852514d63c40ff9f1684",
+      "inputs": "results/reserve/ee/replay.bin",
+      "settings": "fea625d0f092618161213263758ad48ef74e02a708b6df7cfc477fbc16a8251a",
+      "source": "a38189a92314cdc67d168d67e7854b90d39b0ba7",
+      "state": "verified"
+    },
+    "results/reserve/native/D2-long-time": {
+      "binaryLog": "a4247efaca49af2af8845e4a0a3e674bd594efc7bc36e184586fa3f8aca79fa4",
+      "build": "2733e9323e7e973252ad511dbb430a28e6f566f4f12ea0811d32d76f608be72e",
+      "elf": "2b2f28e271a7972554cba0e0e3b19286db7dde77c182aca2c5ff4d6c9dfc2d9e",
+      "inputSHA256": "d79a98b7e170c197563c535fb3338a0e02d3f1553d5f852514d63c40ff9f1684",
+      "inputs": "results/reserve/ee/replay.bin",
+      "settings": "47c8dd934f2ad79a00d0bf846ca34646c069338faec4c3beb3cebce5ce0ac5e9",
+      "source": "a38189a92314cdc67d168d67e7854b90d39b0ba7",
+      "state": "verified"
+    }
+  },
+  "captureValley": "dc30e7a00db18371418f550aa7fd794723373e5f",
+  "dependencies": {
+    "base": "6f9f8eefa4d1689ab044e04b931cffdcf0ec8f1e",
+    "masterAsset": "https://api.github.com/repos/PmNz8/tyraX/releases/assets/856443757",
+    "omitted": {
+      "base.f32": {
+        "bytes": 66564,
+        "sha256": "a8ddff322b2bdc91a3b8dc9af7d2e8adfd6e25092b4388c36fda26975c220855"
+      },
+      "gen/H2-32768.f32": {
+        "bytes": 1073872900,
+        "sha256": "f97cef5719a653f206956fadfe1631c2507497cd18fd4f5c7c96a8cd8ff74a30"
+      },
+      "pages32.bin": {
+        "bytes": 1543409664,
+        "sha256": "f4ca926a44e6db5a5c4f9a180521f5ed6d36aeac8f814ae6ee836857560ff8ed"
+      },
+      "pages64.bin": {
+        "bytes": 1481896960,
+        "sha256": "71c601cc6003f5c6039c0eeb359004c668495a75e0507ba258714783b32d6c23"
+      }
+    },
+    "release": "https://github.com/PmNz8/tyraX/releases/tag/untagged-0b3eec90c123d42a8773",
+    "renderer": "c832580a9f3cfa66977aa6e0c0528c6d1ce505aa",
+    "stage2": "e2dd961edb8332f6ad96bccfe68a52e39727b347",
+    "tag": "h2-large-maps-master-1"
+  },
+  "legacyELF": "b34887dc436c463eb202a3814a9b72e8362da864e29b658448782e1a01b21e8e",
+  "mainInput": "a1a78333b6566744e958d4378d5c663ba0cf51a5",
+  "pc": {
+    "commit": "dc30e7a00db18371418f550aa7fd794723373e5f",
+    "compiler": "f30e75e33ebd89596542ae5b353dcf403fe4873f5be8e00f273f5fc665729776",
+    "dll": "898d5b268f3e3705e1035be747f0caabbb74bcfb3761b26b1d25d9a69778a234",
+    "flags": "-std=c++17 -O3 -DH5_MODE=8 -Wall -Wextra -ffp-contract=off -static -shared topology.cpp",
+    "source": "bdd606eedb8b4e675ab88e56d1a3ce607fe1e39ce112e17a10fa91ca6d671b8f"
+  }
+}
