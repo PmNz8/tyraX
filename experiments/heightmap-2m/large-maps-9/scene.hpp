@@ -19,7 +19,7 @@ struct Library {
     Point pose[90][287];
     Corner triangles[1704];
     StaticVertex object[720];
-    Site sites[1]; // variable tail, count checked at load
+    Site sites[]; // GCC flexible tail, count checked at load
 };
 static_assert(offsetof(Library,sites)==869160);
 constexpr I limitObjects=16;
@@ -84,7 +84,7 @@ struct Scene {
     }
     void animate(Shot& q,const Pilot& a,Surface& s,double dt){
         constexpr I first[]={0,30,55,70},len[]={30,25,15,20};
-        bool air=a.h>2.02;
+        bool air=a.fly||a.h>3.9;
         I state=(air?2:0)+(a.vx*a.vx+a.vz*a.vz>0.01);
         if(state!=previous){
             if(previous>=0){std::memcpy(old,local,sizeof(old));blend=.18;}
@@ -99,23 +99,39 @@ struct Scene {
         const Point* y=data->pose[first[state]+(k+1)%len[state]];
         float cs=std::cos(a.heading*rad),sn=std::sin(a.heading*rad);
         float px=float(q.px-16384.),pz=float(q.pz-16384.);
-        float lowest=1e6f;
         for(I i=0;i<287;i++){
             Point p{x[i].x+w*(y[i].x-x[i].x),x[i].y+w*(y[i].y-x[i].y),x[i].z+w*(y[i].z-x[i].z)};
             if(mix>0){p.x+=mix*(old[i].x-p.x);p.y+=mix*(old[i].y-p.y);p.z+=mix*(old[i].z-p.z);}
-            local[i]=p;lowest=std::min(lowest,p.y);
+            local[i]=p;
             float dx=-sn*p.x-cs*p.z,dz=cs*p.x-sn*p.z;
             temp[i].set(px+dx,p.y,pz+dz,1);
             q.wing=std::max(q.wing,std::abs(p.x));
         }
         float y0=float(q.contact)+float(a.h);
         if(a.h<5.){
+            // Rigid shortest rotation from local up to the sampled slope normal.
+            // Reuse tiny cut tiles only within this pose, never across publications.
+            Tile tiles[6];I count=0;
+            auto ground=[&](double x,double z){
+                x=std::clamp(x,0.,32768.);z=std::clamp(z,0.,32768.);
+                for(I i=0;i<count;i++){
+                    auto& t=tiles[i];
+                    if(x>=t.x&&x<t.x+4*t.s&&z>=t.z&&z<t.z+4*t.s)return float(height(t,x,z));
+                }
+                auto& t=tiles[count<6?count++:5];patchAt(s,x,z,t);
+                return float(height(t,x,z));
+            };
+            const float lift=float((a.h-2.)/3.);
+            float nx=(ground(q.px-1,q.pz)-ground(q.px+1,q.pz))*.5f*(1-lift);
+            float nz=(ground(q.px,q.pz-1)-ground(q.px,q.pz+1))*.5f*(1-lift);
+            float ny=1.f/std::sqrt(1+nx*nx+nz*nz);nx*=ny;nz*=ny;
             float support=-1e6f;
-            for(I i=0;i<287;i++)if(temp[i].y<lowest+.12f){
-                auto& p=temp[i];
-                support=std::max(support,float(ahead(s,double(p.x)+16384,double(p.z)+16384))-p.y);
+            for(auto& p:temp){
+                float dot=nx*(p.x-px)+nz*(p.z-pz),shift=p.y-dot/(1+ny);
+                p.x+=nx*shift;p.z+=nz*shift;p.y=ny*p.y-dot;
+                support=std::max(support,ground(double(p.x)+16384,double(p.z)+16384)-p.y);
             }
-            y0=support+float((a.h-2.)/3.)*(float(q.contact)+5.f-support);
+            y0=support+lift*(float(q.contact)+5.f-support);
         }
         q.actorY=y0;
         for(I i=0;i<287;i++){

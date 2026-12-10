@@ -1,0 +1,557 @@
+{
+  "+30": {
+    "credit": [
+      2,
+      2
+    ],
+    "geometry": [
+      3,
+      3
+    ],
+    "n": 3
+  },
+  "500ms": {
+    "credit": [
+      2,
+      2
+    ],
+    "geometry": [
+      3,
+      3
+    ],
+    "n": 3
+  },
+  "controlled": 180,
+  "credit": {
+    "below": 78,
+    "gaps": [
+      [
+        0,
+        55
+      ],
+      [
+        57,
+        58
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        66,
+        74
+      ],
+      [
+        84,
+        88
+      ],
+      [
+        90,
+        94
+      ]
+    ],
+    "longest": 56,
+    "minimum": 83.735,
+    "passed": 102,
+    "worst": 39
+  },
+  "deadlines": [
+    {
+      "144": {
+        "causes": {
+          "budget": 0,
+          "geometry": 10,
+          "lod": 0,
+          "phase": 1873,
+          "source": 0
+        },
+        "credit": 88.615,
+        "early": 1861,
+        "geomOK": true,
+        "geometry": 99.867,
+        "hits": 16539,
+        "oldOK": false
+      },
+      "48": {
+        "causes": {
+          "budget": 0,
+          "geometry": 2,
+          "lod": 0,
+          "phase": 214,
+          "source": 0
+        },
+        "credit": 88.229,
+        "early": 212,
+        "geomOK": true,
+        "geometry": 99.782,
+        "hits": 1835,
+        "oldOK": false
+      },
+      "elapsed": 16.633792453341812,
+      "event": 0,
+      "step": 0,
+      "tag": "event"
+    },
+    {
+      "144": {
+        "causes": {
+          "budget": 0,
+          "geometry": 86,
+          "lod": 98,
+          "phase": 2576,
+          "source": 0
+        },
+        "credit": 85.423,
+        "early": 2572,
+        "geomOK": true,
+        "geometry": 99.007,
+        "hits": 18934,
+        "oldOK": false
+      },
+      "48": {
+        "causes": {
+          "budget": 0,
+          "geometry": 13,
+          "lod": 10,
+          "phase": 288,
+          "source": 0
+        },
+        "credit": 85.226,
+        "early": 288,
+        "geomOK": true,
+        "geometry": 98.907,
+        "hits": 2105,
+        "oldOK": false
+      },
+      "elapsed": 500.4515007866753,
+      "event": 0,
+      "step": 29,
+      "tag": "prior"
+    },
+    {
+      "144": {
+        "causes": {
+          "budget": 0,
+          "geometry": 86,
+          "lod": 107,
+          "phase": 2407,
+          "source": 0
+        },
+        "credit": 86.393,
+        "early": 2403,
+        "geomOK": true,
+        "geometry": 98.969,
+        "hits": 19108,
+        "oldOK": false
+      },
+      "48": {
+        "causes": {
+          "budget": 0,
+          "geometry": 14,
+          "lod": 12,
+          "phase": 273,
+          "source": 0
+        },
+        "credit": 85.923,
+        "early": 272,
+        "geomOK": true,
+        "geometry": 98.729,
+        "hits": 2124,
+        "oldOK": false
+      },
+      "credit": {
+        "continuous": false,
+        "first": 950.9011535644531,
+        "stable": 1601.5521952311196,
+        "subsequentFailures": 22
+      },
+      "elapsed": 517.1337924533418,
+      "event": 0,
+      "geometric": {
+        "continuous": true,
+        "first": 517.1337924533418,
+        "stable": 517.1337924533418,
+        "subsequentFailures": 0
+      },
+      "step": 30,
+      "tag": "500ms"
+    },
+    {
+      "144": {
+        "causes": {
+          "budget": 0,
+          "geometry": 86,
+          "lod": 107,
+          "phase": 2407,
+          "source": 0
+        },
+        "credit": 86.393,
+        "early": 2403,
+        "geomOK": true,
+        "geometry": 98.969,
+        "hits": 19108,
+        "oldOK": false
+      },
+      "48": {
+        "causes": {
+          "budget": 0,
+          "geometry": 14,
+          "lod": 12,
+          "phase": 273,
+          "source": 0
+        },
+        "credit": 85.923,
+        "early": 272,
+        "geomOK": true,
+        "geometry": 98.729,
+        "hits": 2124,
+        "oldOK": false
+      },
+      "elapsed": 517.1337924533418,
+      "event": 0,
+      "step": 30,
+      "tag": "+30"
+    },
+    {
+      "144": {
+        "causes": {
+          "budget": 0,
+          "geometry": 50,
+          "lod": 7,
+          "phase": 2196,
+          "source": 0
+        },
+        "credit": 89.048,
+        "early": 2189,
+        "geomOK": true,
+        "geometry": 99.689,
+        "hits": 20571,
+        "oldOK": false
+      },
+      "48": {
+        "causes": {
+          "budget": 0,
+          "geometry": 6,
+          "lod": 1,
+          "phase": 240,
+          "source": 0
+        },
+        "credit": 89.195,
+        "early": 240,
+        "geomOK": true,
+        "geometry": 99.694,
+        "hits": 2286,
+        "oldOK": false
+      },
+      "elapsed": 16.631123860677235,
+      "event": 45,
+      "step": 45,
+      "tag": "event"
+    },
+    {
+      "144": {
+        "causes": {
+          "budget": 0,
+          "geometry": 30,
+          "lod": 17,
+          "phase": 966,
+          "source": 0
+        },
+        "credit": 95.1,
+        "early": 962,
+        "geomOK": true,
+        "geometry": 99.753,
+        "hits": 20675,
+        "oldOK": true
+      },
+      "48": {
+        "causes": {
+          "budget": 0,
+          "geometry": 2,
+          "lod": 2,
+          "phase": 116,
+          "source": 0
+        },
+        "credit": 94.778,
+        "early": 116,
+        "geomOK": true,
+        "geometry": 99.826,
+        "hits": 2298,
+        "oldOK": false
+      },
+      "elapsed": 500.4488321940107,
+      "event": 45,
+      "step": 74,
+      "tag": "prior"
+    },
+    {
+      "144": {
+        "causes": {
+          "budget": 0,
+          "geometry": 39,
+          "lod": 15,
+          "phase": 876,
+          "source": 0
+        },
+        "credit": 95.502,
+        "early": 871,
+        "geomOK": true,
+        "geometry": 99.715,
+        "hits": 20678,
+        "oldOK": true
+      },
+      "48": {
+        "causes": {
+          "budget": 0,
+          "geometry": 2,
+          "lod": 2,
+          "phase": 98,
+          "source": 0
+        },
+        "credit": 95.561,
+        "early": 97,
+        "geomOK": true,
+        "geometry": 99.782,
+        "hits": 2298,
+        "oldOK": true
+      },
+      "credit": {
+        "continuous": false,
+        "first": 517.1328599717881,
+        "stable": 850.7995266384551,
+        "subsequentFailures": 10
+      },
+      "elapsed": 517.1328599717881,
+      "event": 45,
+      "geometric": {
+        "continuous": true,
+        "first": 517.1328599717881,
+        "stable": 517.1328599717881,
+        "subsequentFailures": 0
+      },
+      "step": 75,
+      "tag": "500ms"
+    },
+    {
+      "144": {
+        "causes": {
+          "budget": 0,
+          "geometry": 39,
+          "lod": 15,
+          "phase": 876,
+          "source": 0
+        },
+        "credit": 95.502,
+        "early": 871,
+        "geomOK": true,
+        "geometry": 99.715,
+        "hits": 20678,
+        "oldOK": true
+      },
+      "48": {
+        "causes": {
+          "budget": 0,
+          "geometry": 2,
+          "lod": 2,
+          "phase": 98,
+          "source": 0
+        },
+        "credit": 95.561,
+        "early": 97,
+        "geomOK": true,
+        "geometry": 99.782,
+        "hits": 2298,
+        "oldOK": true
+      },
+      "elapsed": 517.1328599717881,
+      "event": 45,
+      "step": 75,
+      "tag": "+30"
+    },
+    {
+      "144": {
+        "causes": {
+          "budget": 0,
+          "geometry": 0,
+          "lod": 0,
+          "phase": 1368,
+          "source": 0
+        },
+        "credit": 93.398,
+        "early": 1362,
+        "geomOK": true,
+        "geometry": 99.971,
+        "hits": 20721,
+        "oldOK": false
+      },
+      "48": {
+        "causes": {
+          "budget": 0,
+          "geometry": 0,
+          "lod": 0,
+          "phase": 155,
+          "source": 0
+        },
+        "credit": 93.27,
+        "early": 155,
+        "geomOK": true,
+        "geometry": 100.0,
+        "hits": 2303,
+        "oldOK": false
+      },
+      "elapsed": 16.599053276910126,
+      "event": 90,
+      "step": 90,
+      "tag": "event"
+    },
+    {
+      "144": {
+        "causes": {
+          "budget": 0,
+          "geometry": 1,
+          "lod": 0,
+          "phase": 244,
+          "source": 0
+        },
+        "credit": 98.818,
+        "early": 244,
+        "geomOK": true,
+        "geometry": 99.995,
+        "hits": 20721,
+        "oldOK": true
+      },
+      "48": {
+        "causes": {
+          "budget": 0,
+          "geometry": 0,
+          "lod": 0,
+          "phase": 29,
+          "source": 0
+        },
+        "credit": 98.741,
+        "early": 29,
+        "geomOK": true,
+        "geometry": 100.0,
+        "hits": 2303,
+        "oldOK": true
+      },
+      "elapsed": 500.41502549913275,
+      "event": 90,
+      "step": 119,
+      "tag": "prior"
+    },
+    {
+      "144": {
+        "causes": {
+          "budget": 0,
+          "geometry": 1,
+          "lod": 0,
+          "phase": 244,
+          "source": 0
+        },
+        "credit": 98.818,
+        "early": 244,
+        "geomOK": true,
+        "geometry": 99.995,
+        "hits": 20721,
+        "oldOK": true
+      },
+      "48": {
+        "causes": {
+          "budget": 0,
+          "geometry": 0,
+          "lod": 0,
+          "phase": 29,
+          "source": 0
+        },
+        "credit": 98.741,
+        "early": 29,
+        "geomOK": true,
+        "geometry": 100.0,
+        "hits": 2303,
+        "oldOK": true
+      },
+      "credit": {
+        "continuous": false,
+        "first": 517.0990532769101,
+        "stable": 517.0990532769101,
+        "subsequentFailures": 0
+      },
+      "elapsed": 517.0990532769101,
+      "event": 90,
+      "geometric": {
+        "continuous": true,
+        "first": 517.0990532769101,
+        "stable": 517.0990532769101,
+        "subsequentFailures": 0
+      },
+      "step": 120,
+      "tag": "500ms"
+    },
+    {
+      "144": {
+        "causes": {
+          "budget": 0,
+          "geometry": 1,
+          "lod": 0,
+          "phase": 244,
+          "source": 0
+        },
+        "credit": 98.818,
+        "early": 244,
+        "geomOK": true,
+        "geometry": 99.995,
+        "hits": 20721,
+        "oldOK": true
+      },
+      "48": {
+        "causes": {
+          "budget": 0,
+          "geometry": 0,
+          "lod": 0,
+          "phase": 29,
+          "source": 0
+        },
+        "credit": 98.741,
+        "early": 29,
+        "geomOK": true,
+        "geometry": 100.0,
+        "hits": 2303,
+        "oldOK": true
+      },
+      "elapsed": 517.0990532769101,
+      "event": 90,
+      "step": 120,
+      "tag": "+30"
+    }
+  ],
+  "geometric": {
+    "below": 0,
+    "gaps": [],
+    "longest": 0,
+    "minimum": 98.412,
+    "passed": 180,
+    "worst": 31
+  },
+  "input": "015d288eea10ebf280986ff6b91df4749eadc7e38dfc5c637c833ff890a128c3",
+  "kind": "dense",
+  "maxSeam": 3.0517578125e-05,
+  "maxY": 0,
+  "nativeTriangles": 0,
+  "observed": 180,
+  "prior": {
+    "credit": [
+      1,
+      2
+    ],
+    "geometry": [
+      3,
+      3
+    ],
+    "n": 3
+  },
+  "survivors": 0,
+  "unmatched": 0,
+  "visits": 180,
+  "witnessFrames": 0
+}

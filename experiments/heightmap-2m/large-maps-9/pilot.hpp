@@ -77,7 +77,9 @@ struct Pilot {
         double v=(fly?(fast?40.:20.):4.)/std::max(1.,std::sqrt(f*f+side*side));
         vx=v*(f*std::cos(heading*rad)-side*std::sin(heading*rad));
         vz=v*(f*std::sin(heading*rad)+side*std::cos(heading*rad));
-        h=fly?std::clamp(h+dt*16*rise,5.,96.):std::max(2.,h-16*dt);
+        if(!fly)h=std::max(2.,h-16*dt);
+        else if(h<5)h=std::min(5.,h+12*dt);
+        else h=std::clamp(h+dt*16*rise,5.,96.);
     }
     void manual(double dt){
         pad.update();vx=vz=0;
@@ -137,7 +139,7 @@ struct Pilot {
 };
 // Resolve another point in the actual emitted cut, including collapsed odd
 // boundary vertices. No new tile bank, publication or off-screen mesh pass.
-inline double ahead(Surface& s,double x,double z){
+inline void patchAt(Surface& s,double x,double z,Tile& t){
     I e=8,i,j;
     for(;;){
         i=std::min(32767,I(x))/(4<<e);j=std::min(32767,I(z))/(4<<e);
@@ -146,7 +148,7 @@ inline double ahead(Surface& s,double x,double z){
     }
     I row;bool dirty;
     auto h=s.parent(e,i,j,row,dirty);
-    Tile t;t.x=i*(4<<e);t.z=j*(4<<e);t.s=1<<e;
+    t.x=i*(4<<e);t.z=j*(4<<e);t.s=1<<e;
     for(I b=0;b<5;b++)for(I a=0;a<5;a++){
         auto ptr=h+b*row+a;
         float value=*ptr;
@@ -161,7 +163,9 @@ inline double ahead(Surface& s,double x,double z){
         }
         t.grid[5*b+a]=value;
     }
-    return height(t,x,z);
+}
+inline double ahead(Surface& s,double x,double z){
+    Tile t;patchAt(s,x,z,t);return height(t,x,z);
 }
 inline double inside(double x){return std::clamp(x,0.,32768.);}
 struct Contact {

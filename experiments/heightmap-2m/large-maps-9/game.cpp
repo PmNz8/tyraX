@@ -233,7 +233,8 @@ int main(){
             currentBias=3;
             lead=std::min(lead,H8_POLICY==4?.12:.20);
             double horizon=slow&&policy>=3?.22:.12;
-            if(H8_POLICY>=2)aim+=std::clamp(delta/dt*horizon,-30.,30.);
+            double bound=slow&&policy>=3?30.:25.;
+            if(H8_POLICY>=2)aim+=std::clamp(delta/dt*horizon,-bound,bound);
         }
 #if H8_POLICY >= 3
         p.direction(steering,aim*rad);
@@ -266,7 +267,7 @@ int main(){
         const double footEye=std::isfinite(collision)?std::max(collision+a.h,surface+.15):surface+a.h;
         cam.eye=footEye;
         if(chase){
-            const double desired=footEye+9.6*std::sin(cam.pitch)+(a.h<=2.02?.10:1.04);
+            const double desired=footEye+9.6*std::sin(cam.pitch)+.10+.94*std::clamp((a.h-2.)/3.,0.,1.);
             cam.eye=std::max(desired,ahead(s,cx,cz)+.4);
             shot.cameraRaise=cam.eye-desired;
         }
