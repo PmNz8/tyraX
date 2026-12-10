@@ -1,0 +1,11 @@
+# H2 large maps · stage 8
+
+This isolated study builds on [stage 7](../large-maps-7/README.md) at `08ed62ad19d69a12492492a25f25d3cf4cf60702`. That handoff maps the DVD and timed 16179 guests to `d707aeb41fc07c6cb1b5ca1d4e5e5a172b65c803`. Keep the older 5122 geometry control separate. The underlying stage 6 handoff is `83d8509ab017ae2c58ab488380b6d3e5b70f4adb`. No shared engine changes. All guest timings are PCSX2 data.
+
+## Preregistered checks
+
+Use the stage 7 DVD, world, master, profile, SDK, two independent hit tests and service boundaries. The full 800-step flight at 48² needs at least 778 geometry passes, a gap at most 9 and first post-deadline recovery by about 551 ms. Independently test the first completed presentation at or beyond 500.5 ms and logical +30 at both resolutions. Count later relapses through the end. Preserve each prior geometry pass. A hard 10 ms budget fails even on an isolated miss. Keep 51 slots and a full terrain charge of at most 4,499,327 B. Refresh loss and preparation are separate.
+
+Driver routes 11–14 start at (19449.5, 13324.25) facing east after 180 stationary updates. Fly 320 m east, turn through π radians at radius 48 m and return 320 m west. The two legs cross 128 m source boundaries on different rows and the arc crosses another. Heights above terrain are 10 m until 160 m, rise to 34 m at 240 m and fall symmetrically. Pitch follows 18–32°. Sample distance stations including both ends and the midpoint of the turn, plus climb and descent boundaries. End when the last chord is accepted or fail after ceil(60 × 790.797 / speed) + 220 updates. The commanded tangent drives prefetch. Contact checks the actual chord, including the final short segment. A denied chord advances no distance. Route 15 rotates in place at 120°/s through 180° then holds, with the same preparation. Reserve route 16 at (21371.5, 17252.25), heading north, mirrored right turn at 76 m/s, and the original diagonal flight until selection is locked. No planner receives the route, remaining distance or upcoming command.
+
+The fresh pinned controls use the exact stage 7 binaries. The new route control adds only the test driver to the same runtime policy. See [preflight](results/pin/preflight.json) for all three repeats. A run counts guest time from inside the EE and records wall time independently.
