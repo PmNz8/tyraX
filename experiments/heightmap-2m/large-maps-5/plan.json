@@ -1,0 +1,18 @@
+{
+  "base": "1dec77473285d1d974e76f77b3c8f1c711bc20a1",
+  "control": "C1",
+  "additional": {
+    "mid": ["turn", 66, 3, 4500],
+    "sky": ["edge", 100, 8],
+    "border": ["edge", 218, 9],
+    "flight": ["arc", 0, 321],
+    "recovery": ["relief", 0, 361],
+    "holdout": ["walk", 0, 321, 4500]
+  },
+  "long": ["flight", "recovery", "holdout"],
+  "screen": ["boot","still","near","turn","nadir","peak","cap","mid"],
+  "scorePasses": 3,
+  "contract": {"height":0.0001,"edges":0.001,"padding":0.0005,"gap":0.25,"clearance":0.1},
+  "weights": "each scored tick once per repeat, separated by limit and tape family",
+  "policy": "unchanged C1, M1, 51 slots, fixed observer windows and phase order"
+}
