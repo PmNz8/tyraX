@@ -32,7 +32,20 @@ def build(work,out,name,variant,logger,check=0):
     assert native.sha(src/'ee/replay.bin')=='a8ddff322b2bdc91a3b8dc9af7d2e8adfd6e25092b4388c36fda26975c220855'
     native.D=src;native.SOURCES=sorted(files)
     dst.mkdir(parents=True)
+    if logger==4:
+        # Use the same linker invocation with allocation-site probes enabled.
+        from types import SimpleNamespace
+        wraps=['-Wl,--wrap='+s for s in 'malloc calloc memalign realloc free _Znwj _Znaj _ZdaPv _ZdlPv _ZdlPvj'.split()]
+        def link(cmd,**kwargs):
+            if cmd[1]=='h4.o':cmd=[*cmd[:2],*wraps,*cmd[2:]]
+            return subprocess.run(cmd,**kwargs)
+        native.subprocess=SimpleNamespace(run=link,PIPE=subprocess.PIPE,STDOUT=subprocess.STDOUT)
     rec=native.build(folder,12,3,check,dst/'H6.elf')
+    if logger==4:
+        native.subprocess=subprocess
+        rec['link'][:0]=wraps
+        import gzip
+        (dst/'symbols.gz').write_bytes(gzip.compress((folder/'symbols.txt').read_bytes(),mtime=0))
     rec.update(main='game.cpp',variant=variant,logger=logger,preamble=config,
         sourcePaths={k:str(p.relative_to(D.parent).as_posix())for k,p in files.items()},
         commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=D,text=True).strip())

@@ -6,6 +6,9 @@
 #include <zlib.h>
 #include <cstring>
 #include <graph.h>
+#if H7_LOG==4
+#include "allocations.hpp"
+#endif
 // Count exposed calls and command qwords. Referenced streams are separate.
 static unsigned calls,commands,waits,insideWait,zeroSize;
 #if H5_VALIDATE
@@ -185,6 +188,12 @@ int main(){
         if(speed2>=400&&std::min({a.x,a.z,32768-a.x,32768-a.z})>512)
             lead=(H7_VARIANT&16)?.38:.20;
 #endif
+#if H7_VARIANT & 64
+        // Avoid rebuilding a directional belt four times during a tight turn.
+        I bias=speed2>=400&&a.h>=6?1:3;
+        if(p.f.bias!=bias){p.f.bias=bias;p.x=-1;}
+#endif
+        if(H7_VARIANT&128)lead*=.5;
         p.choose(a.x+lead*a.vx,a.z+lead*a.vz,a.h,a.yaw,a.pitch);
         p.f.work=(H7_VARIANT&32)&&speed2>=400?4*81:972;
         bool boost=!a.admitted&&a.vx*a.vx+a.vz*a.vz>=400&&a.h<=16;
@@ -238,6 +247,9 @@ int main(){
         }
         U recording=stamp();
         countStep(i,finished-first,interval,event,foot,k);
+#if H7_LOG==4
+        accounting::snapshot(U(mallinfo().uordblks),k);
+#endif
 #if H7_LOG==1 || H7_LOG==2
         auto elapsed=GetTimerSystemTime()-start;
         auto heap=mallinfo();
@@ -281,6 +293,9 @@ int main(){
     printf("H6 deferred %u bytes after last flip\n",usedBytes);
 #endif
     fclose(logFile);logFile=nullptr;
+#if H7_LOG==4
+    accounting::report();
+#endif
     auto stats=fopen("host:H7.sum","wb");if(!stats)fail(43,0);write(stats,&summary,sizeof(summary));fclose(stats);
     auto end=fopen("host:H6.done","wb");write(end,tail,sizeof(tail));fclose(end);
     printf("H6 complete legs=%u\n",a.legs);

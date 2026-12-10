@@ -10,6 +10,7 @@ def collect(work,out,name):
     dst.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(f/'elf/H7.sum',dst/'H7.sum')
     s=summary(dst)
+    if s['logger']==4:shutil.copyfile(f/'elf/H7.alloc',dst/'H7.alloc')
     if s['capacity']:
         campaign6.read=read
         campaign6.collect(work,out,name)

@@ -1,8 +1,6 @@
 """Replay actual publications in the pinned host observer. No scheduling decisions here."""
 from trace7 import *
 import quality6 as q
-from collections import Counter
-import math
 def key(e,x,z):return e<<24 | int(x)<<12 | int(z)
 def bank(k):
     e,x,z=q.triple(k)
@@ -30,13 +28,14 @@ def observe(sim,r,n,without=None,fast=False):
     data=sim.obs.last[0]
     # The observer evaluates spacing and height at the reference hit's XZ.
     trace=[]
-    if not fast and n==48:
-        for i,j in zip(*np.where(hit&img['shown']&(img['step']!=0))):
-            a=abs(int(img['step'][i,j]));e=a.bit_length()
-            if e>8:continue
-            x,z=data[i,j,4:6]
-            node=key(e,min(32767,int(x))//(4<<e),min(32767,int(z))//(4<<e))
-            trace.append((node,int(img['credit'][i,j]),int(geom[i,j]),int(img['step'][i,j]<0),int(fits[i,j])))
+    if n==48:
+        mask=hit&img['shown']&(img['step']!=0)&(abs(img['step'])<=128)
+        e=np.log2(abs(img['step'][mask])).astype('i8')+1
+        x,z=np.clip(data[mask,4:6].astype('i8'),0,32767).T
+        nodes=(e<<24) | ((x>>(e+2))<<12) | (z>>(e+2))
+        bits=8*img['credit'][mask]+4*geom[mask]+2*(img['step'][mask]<0)+fits[mask]
+        ids,amounts=np.unique((nodes<<4)|bits,return_counts=True)
+        trace=[[k>>4,k>>3&1,k>>2&1,k>>1&1,k&1,n] for k,n in zip(ids.tolist(),amounts.tolist())]
     if without is not None:
         _,_,full=sim.obs.assess(without,pose,4096,sim.domain,sim.media.cache,n)
         budget=bad&~source&full['credit']
@@ -50,14 +49,22 @@ def observe(sim,r,n,without=None,fast=False):
         phaseHeight=int((phase&~accurate).sum()),causes={k:int(x.sum())for k,x in causes.items()},
         edgeMax=float(t['edgeMax']),missing=int(t['missing']),extra=int(t['extra']),
         skyMax=int(abs(top-ref).max()),skyMean=float(abs(top-ref).mean()),stream=int(t.get('streammissing',-1)))
-    if trace:result['nodes']=[list(k)+[v]for k,v in sorted(Counter(trace).items())]
+    if trace:result['nodes']=trace
     return result,top-ref
 def pct(x,k='credit'):return round(100*x[k]/x['hits'],3) if x['hits'] else None
 def sample(src,host,arm,case,kind):
     sim=q.host(src,host);folder=R/arm/case
     m,tail,rows=read(folder)
     name=case.split('-')[0];name=name+'-1' if name in ('flight','traverse','walk4500','walk3000','walk') else name
+    if name=='turns':name='long'
     checkpoints=q.select(rows,m,name)
+    if name=='long':
+        for k,r in enumerate(rows):
+            if k and r['legs']!=rows[k-1]['legs'] and k+30<len(rows):
+                start=r['ms']-r['whole']/MS
+                due=next(i for i in range(k,len(rows)) if rows[i]['ms']-start>=500.5)
+                for j,tag in [(k,'event'),(k+30,'+30'),(due,'500ms')]:
+                    if j not in checkpoints:checkpoints.setdefault(j,[]).append([r['i'],tag,round(rows[j]['ms']-start,4)])
     xyz=np.frombuffer(blob(folder,'xyz'),'<f4').reshape(-1,3,4) if m['detail'] else np.empty((0,3,4))
     slots={};j=0;data=[];sky=None;last=-2
     for k,r in enumerate(rows):
