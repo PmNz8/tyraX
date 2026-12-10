@@ -1,0 +1,84 @@
+{
+  "disc": {
+    "bytes": 1486024704,
+    "files": {
+      "META/PAGES.SHA": {
+        "bytes": 77,
+        "lba": 725597,
+        "sha256": "b4dbba617330fc8e0e68454c4c4c4141ca6897da94aae74000bb58f7c3d22d52"
+      },
+      "PAGES.BIN": {
+        "bytes": 1481896960,
+        "lba": 2014,
+        "sha256": "71c601cc6003f5c6039c0eeb359004c668495a75e0507ba258714783b32d6c23"
+      },
+      "SYSTEM.CNF": {
+        "bytes": 41,
+        "lba": 261,
+        "sha256": "c63709b594ad87508f49676d932445ead54a1be3294a457f2f3adfdc7255bff0"
+      },
+      "TYRAX.ELF": {
+        "bytes": 3587444,
+        "lba": 262,
+        "sha256": "1d7bf9bb7c33ebb81a592e99a144b68cb3a0abdc5bb6bf5d761a6aaa9c590fdd"
+      }
+    },
+    "sha256": "a9f97d71de91ba0a2b77d7b31be583bf1ef755ea1bae88909c9c072540237fe3"
+  },
+  "kitStage8": "493ef9b9ec5d1570123dba455e456e3656b7eb7c449f4edb8678f11ae2fc71d1",
+  "observer": {
+    "control/oracle.dll": "e4164beb7c0ed796a11696e7e803628be91f7507e66d905780a4a5dea245c2e4",
+    "control/verify.dll": "6aa001c259c852cfc7a90d985accf18628c9be1f949d100f08c2dcc5757a39a5",
+    "n1/motion.dll": "acdcd22c8f2fec85f7cef3d43f1008d3ebe591962273473de084ebf8364778c4",
+    "resolve.dll": "de3c7b74176dbbebcce8020a510952a97d7d125b05fb8724453d3922b8f381cc"
+  },
+  "reexportedManifest": "ebb05728a878711f0ce11c7b771c35d6719e3d841b45589c4688937cb9f5f8da",
+  "reexportedScene": "0ea70f6f87e9dd99f9d7f7e685852ba2482af74981b575bf1844fd847d12b19b",
+  "restoredElf": "1d7bf9bb7c33ebb81a592e99a144b68cb3a0abdc5bb6bf5d761a6aaa9c590fdd",
+  "selectedInputsSha": "5271836d41c6db421728cbe7142c657ca43ddbf9a7bc6618c2ab2bbc7d966bad",
+  "sourceInventory": {
+    "Arokh_PS2": {
+      ".blend": 2,
+      ".glb": 1,
+      ".jpg": 1,
+      ".md": 3,
+      ".mp4": 1,
+      ".png": 4
+    },
+    "Budynki_Fantasy_PS2": {
+      ".blend": 1,
+      ".csv": 1,
+      ".glb": 30,
+      ".json": 1,
+      ".md": 1,
+      ".mtl": 30,
+      ".obj": 30,
+      ".png": 36
+    },
+    "Drakan_PS2_Modele_LOD": {
+      ".csv": 1,
+      ".glb": 69,
+      ".json": 2,
+      ".md": 1,
+      ".png": 48
+    },
+    "Karneol_Lot_v2": {
+      ".glb": 1,
+      ".jpg": 1,
+      ".md": 1,
+      ".mp4": 2
+    },
+    "Podglady_inwentaryzacji": {
+      ".png": 3
+    }
+  },
+  "tools": {
+    "blender": "5.2.1 LTS",
+    "ffmpeg": "ffmpeg version 8.1.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "gpp": "g++ (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 16.2.0",
+    "numpy": "2.5.5",
+    "pillow": "12.3.0",
+    "psutil": "7.2.2",
+    "python": "3.14.4"
+  }
+}
