@@ -78,6 +78,9 @@ struct Surface {
     double dx=0,dz=0,a0=0,b0=0,a1=0,b1=0;
     double sn=0,cs=0;
     I perLevel[9]{};
+#if H5_INDEX
+    I prefixCosts[Max+2];
+#endif
 #if H5_FAST
 #include "visibility.hpp"
 #endif

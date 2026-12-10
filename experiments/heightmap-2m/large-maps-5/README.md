@@ -19,3 +19,9 @@ Separate validation and runtime builds for all three passed on the 21-step PCSX2
 ## Numerical screen
 
 D1 replaces five signed Q24 conversions and the weighted-numerator conversion by shifts, bit extraction and explicit ties-to-even rounding. The fixed numerator and all other C1 choices are unchanged. The native screen passed with a maximum grid error of 0.000061036 m and 9.000 ms mean CPU. The host integer test covered one million signed pairs, midpoint neighbourhoods and small numerators. Plain FP32 passed the small screen but failed 4,434 grid comparisons in the extended 53-step validation, reaching 0.000244141 m. Keep the original numerical contract and reject Float. D1 still spends 10.074 and 11.952 ms packing the two forced limits. Test sharing exact prefix costs before promoting a finalist.
+
+## Finalist selection
+
+D1 passed 53 steps including the eight empty/near-empty views and the boundary jump. D2 adds a per-frame prefix cost index in 776 bytes. Each leaf contributes two triangles per accepted cell during its exact rank interval. A split neighbour contributes one more per accepted side cell only over the common interval. At reduced limits the same bounded support-first decisions use this table before writing any vertices. Validation recounts every queried prefix and checks the chosen emission.
+
+D2 is the only selected finalist. Pack in the two pressure windows improved from 10.074 to 6.011 and 11.952 to 6.804 ms relative to D1. All 21 validation traces passed and three separate timing passes averaged 7.879 ms CPU on this screen. The 3000/4500 pressure results warrant the continuous test. The near window still exceeded 10 ms. No relaxed-precision candidate will proceed.

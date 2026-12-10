@@ -9,7 +9,8 @@
 #define H5_FAST (H5_MODE>=3)
 #define H5_REUSE (H5_MODE>=4)
 #define H5_DIRECT (H5_MODE>=5 && defined_ee)
-#define H5_FIXED (H5_MODE==6)
+#define H5_INDEX (H5_MODE==8)
+#define H5_FIXED (H5_MODE==6 || H5_INDEX)
 #ifdef _EE
 #define defined_ee 1
 #else

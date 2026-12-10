@@ -6,6 +6,37 @@ struct Budget {
     Surface& s;
     const Planner& p;
     I next=0;
+#if H5_INDEX
+#include "prefix.hpp"
+    void indexed(){
+        auto* x=s.extras;
+        order();indexCosts();
+        I lo=0,hi=s.n;
+        if(delta[hi]<=s.cam.cap){
+            // No cut was requested. Keep the ordinary contact policy.
+            x[14]=0;
+            lo=s.n;
+        }else{
+            // Compatibility field 7 signals C1's overflow to the unchanged
+            // admission gate. No vertex bank has been touched at this point.
+            x[7]=s.cam.cap;x[8]=delta[s.n]-s.cam.cap;
+            for(I attempt=0;attempt<7&&hi-lo>1;attempt++){
+                I mid=!attempt&&x[14]>0&&x[14]<hi?I(x[14]):(lo+hi)/2;
+                ++x[12];
+#if H5_VALIDATE
+                auto saved=s.m;std::int64_t savedX[22];std::copy_n(x,22,savedX);
+                s.take=mid;s.counting=true;s.rewind();s.pack();
+                assert(s.m.sent==delta[mid]);
+                s.counting=false;s.m=saved;std::copy_n(savedX,22,x);
+#endif
+                if(delta[mid]<=s.cam.cap)lo=mid;else hi=mid;
+            }
+            x[15]=lo;
+        }
+        x[13]=s.m.cellTests;s.take=lo;s.rewind();x[11]=1;
+        s.pack();assert(!s.m.overflow&&s.m.sent==delta[lo]);
+    }
+#endif
     void visit(U id){
         I slot=s.at(level(id),ix(id),iz(id));
         if(slot<0)return;
@@ -40,6 +71,9 @@ struct Budget {
     }
     void submit(bool protect){
         auto& m=s.m;auto* x=s.extras;
+#if H5_INDEX
+        if(protect&&s.cam.cap<7168){indexed();return;}
+#endif
         s.pack();x[11]=1;
         if(!m.overflow)return;
         x[7]=m.sent;x[8]=m.overflow;x[9]=m.stored;x[10]=m.cellTests;
