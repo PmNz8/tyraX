@@ -1,5 +1,6 @@
 """Independent rigid-pose and building-anchor checks on host-rebuilt published tiles."""
 from observe10 import *
+from sites10 import compiled
 from collections import Counter
 def sample(tiles,x,z):
     # Find leaf footprints geometrically, without the guest's quadtree lookup.
@@ -119,10 +120,11 @@ if __name__=='__main__':
             continue
         sites=data['instances']+ (load(R/'sites.json')['extra']if load(R/arm/'build.json')['objects']>16 else [])
         coords=np.array([[p['x'],p['z']]for p in sites],'f4')
+        if len(sites)>170:coords[170:]=compiled(sites[170:])
         models=[data['objects'][p['kind']]['variants'][1]['triangles']for p in sites]
         for f in sorted((R/arm).glob('*/summary.json')):
             name=f.parent.name;key=arm+'/'+name
-            if key in results and (not results[key].get('low') or 'withinPad'in results[key]['low']):continue
+            if key in results and not results[key].get('mismatches') and (not results[key].get('low') or 'withinPad'in results[key]['low']):continue
             if arm.startswith('id')or load(f)['meta']['check']:
                 info=anchors(arm,name,coords,models)
                 if not arm.startswith('id'):info['low']=low(arm,name,points)

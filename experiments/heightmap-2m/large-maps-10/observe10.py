@@ -18,7 +18,9 @@ def assess(arm,name,kind):
     folder=R/arm/name
     out=R/'observer'/arm/(name+'.json')
     if out.exists():
-        rec=load(out);assert rec['input']==sha(folder/'H6.bin.gz') and rec['kind']==kind;return
+        rec=load(out)
+        assert rec['input']==sha(folder/'H6.bin.gz') and rec['kind']==kind
+        if 'preparation' in rec:return
     m,_,rows=read(folder);prep=m['prepare'];g=rows[prep:]
     keys=marks(name,m,rows)
     samples={}

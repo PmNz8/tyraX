@@ -23,7 +23,7 @@ def tables():
                 f"{it['mean']:.3f} / {it['maximum']:.3f} | {x['flipsMs']/1000:.3f} | {x['asked']:.2f} / {x['moved']:.2f} | "
                 f"{x['holds']} / {x['holdMs']:.2f} | {x['mps']:.3f} | {cpu} | {meta['logMs']:.4f} |")
     text=['# Recorded trials','',
-        'Times are milliseconds in the guest. Budget applies to readiness from control through the final release. End includes presentation wait. Lost counts missed periods by rounding successive measured flip intervals. Durations use those intervals. Holds require a nonzero request. Host CPU is the entire system sampled once per second. Write is the average recorder cost after presentation, including preparation. No capture, validation or allocator runs enter these distributions. The minimally recorded programs are separate. See [the replay notes](RESUME.md).','']
+        'Times are milliseconds in the guest. Budget applies to readiness from control through the final release. End includes presentation wait. Lost counts missed periods by rounding successive measured flip intervals. The initial window from loop entry to the first flip contributes to duration and service only. Its raw duration appears with an asterisk in the incident table. Holds require a nonzero request. Host CPU is the entire system sampled once per second. Write is the average recorder cost after presentation, including preparation. No capture, validation or allocator runs enter these distributions. The minimally recorded programs are separate. See [the replay notes](RESUME.md).','']
     curves=sorted((R/'audit').glob('*/*.json'))
     runs=[(p.parent.name,p.stem,load(p))for p in curves]
     measured=[(a,b,x)for a,b,x in runs if x['mode']=='timed']
@@ -45,7 +45,7 @@ def tables():
         path=R/'tails'/arm/(name+'.json.gz')
         for r in loadz(path)['context']:
             if r['service']/MS<=a['play']['limit']and r['interval']/MS<=1.5*GAME:continue
-            val=lambda k:f'{r[k]/MS:.4f}'if k in r else '–'
+            val=lambda k:(f'{r[k]/MS:.4f}'+('*'if k=='interval'and r['k']==0 else ''))if k in r else '–'
             times=' | '.join(map(val,['service','drain','align','terrainRelease','modelRelease','end','interval','io']))
             text.append(f"| {arm} / {name} | {r['i']} | {times} | {r['tri']} / {r['actors']} / {r['decor']} | {r['materials']} | {r.get('inflight','–')} / {r.get('issued','–')} |")
             incidents.append(dict(arm=arm,name=name,step=r['i'],threshold=a['play']['limit'],record=r))

@@ -92,6 +92,7 @@ For full reduction, restore H9_RESULTS to the analysis tree with every receipt, 
 py -3.14 -u -B tables10.py all short long larger
 py -3.14 -u -B contact10.py compare start blind mix pressure support
 py -3.14 -u -B support10.py base live examine baseproof proof ids idbase idlive
+py -3.14 -u -B memory10.py --primary
 py -3.14 -u -B memory10.py
 py -3.14 -u -B checks10.py schedule compare validate
 py -3.14 -u -B tables10.py tables

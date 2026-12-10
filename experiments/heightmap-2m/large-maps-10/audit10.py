@@ -31,8 +31,13 @@ def digest(rows,limit):
     elapsed=sum(r['interval']for r in rows)/MS
     holds=[r for r in rows if r['reason'] and r['asked']]
     worst=max(range(len(rows)),key=lambda i:rows[i]['service'])
-    graph={k:distribution([r[k]/MS for r in rows],cap if k=='service' else 1.5*GAME if k=='interval' else math.inf)for k in times}
-    return dict(limit=cap,stats=graph,lost=sum(max(0,round(r['interval']/MS/GAME)-1)for r in rows),
+    # k=0 starts at loop entry. It has a ready time but no preceding flip.
+    # Keep it in exposure and explicitly exclude it from inter-flip statistics.
+    intervals=[r['interval']/MS for r in rows if r['k']>0]
+    graph={k:distribution(intervals if k=='interval'else [r[k]/MS for r in rows],
+         cap if k=='service' else 1.5*GAME if k=='interval' else math.inf)for k in times}
+    return dict(limit=cap,stats=graph,lost=sum(max(0,round(ms/GAME)-1)for ms in intervals),
+        firstWindowMs=rows[0]['interval']/MS if rows[0]['k']==0 else None,
         work={k:stats(k)for k in 'tri sumTri n new actors decor nearby candidates submitted materials bytesGS heap reused rebuilt retained seq inflight'.split()if k in rows[0]},
         anim=sum(r['animTicks']for r in rows),asked=sum(r['asked']for r in rows),moved=sum(r['moved']for r in rows),
         mps=1000*sum(r['moved']for r in rows)/elapsed,flipsMs=elapsed,holds=len(holds),holdMs=sum(r['dt']*1000 for r in holds),
@@ -50,7 +55,8 @@ def build(arm):
 def trial(arm,name):
     folder=R/arm/name;out=R/'audit'/arm/(name+'.json');raw=sha(folder/'H6.bin.gz')
     if out.exists():
-        a=load(out);assert a['raw']==raw;return a
+        a=load(out);assert a['raw']==raw
+        if 'firstWindowMs'in a['play']:return a
     m,tail,allrows=read(folder)
     if not allrows:return
     info=load(folder/'run.json');config=info['config'].split();s=summary(folder);b=build(arm)

@@ -66,13 +66,28 @@ def characteristic(arm,names):
         for field in [*attrs,*finite,'read','install','requestPage']:
             if not records:break
             values=[a[field]for a in records]
-            data[field]=dict(min=min(values),median=median(values),mean=mean(values),maximum=max(values))
+            data['nodes'if field=='n'else field]=dict(min=min(values),median=median(values),mean=mean(values),maximum=max(values))
         out[k]=data
     return out
 def compare():
     controls={}
     for arm in ['base','live']:
         for speed in [20,40]:controls[arm+str(speed)]=check_arms(arm,speed)
+    larger=[]
+    for i in [1,2,3]:
+        def route(arm,policy):
+            m,t,g=read(R/arm/f'speed40-{i}_{policy}_1_3')
+            return g[m['prepare']:]
+        a,b,small=route('fullbase',2),route('fulllive',10),route('live',10)
+        assert len(a)==len(b)==len(small)
+        keys='x z eye yaw pitch h px pz actorY sample phase clip n tri active plan'.split()
+        def matched(g,fields):
+            return sum(all(np.array_equal(x[k],y[k])for k in fields)for x,y in zip(g,b))
+        pair=matched(a,keys+['decor','submitted','kindMask','materials'])
+        core=matched(small,keys)
+        larger.append(dict(pair=i,frames=len(b),sameContent=pair,sameCore=core))
+        assert pair==core==len(b)
+    controls['larger']=larger
     save(R/'controls.json',controls)
     result={}
     for group in ['short','long','larger']:

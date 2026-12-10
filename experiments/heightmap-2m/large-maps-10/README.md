@@ -1,5 +1,23 @@
 # H2 · stage 10 · frame stability
 
+## Decision
+
+Continue with **play, policy 10, 170 sites and at most 16 submissions**. The unchanged scene took 7.44% less time per update at 20 m/s and 6.53% less at 40 m/s on the short course. Long-course means fell by 6.43% and 6.03% respectively. The standard process peaked at 6,209,536 bytes, down 512 KiB. GS usage stayed at 2,998,272 bytes. The release DVD booted through frame 900 with HostFS disabled. All 22 executables rebuilt byte for byte. See [measurements and individual incidents](RESULTS.md), [reproduction and restart points](RESUME.md) and [input hashes](results/SOURCES.json).
+
+The diagonal improved from 734 to 800 geometric passes out of 800. The cold run stayed at 112/220. The eye follows the same surface as the actor during preparation. The withheld direction still loses full-phase frames. At the extreme world edge the rig reconstruction differed by up to 0.000552 m in both arms. Further work should cover cold geometry, exposed building shifts and the intermittent GS wait. All timings come from PCSX2. Control inputs were scripted. A physical pad and console remain untested.
+
+## One larger scene
+
+| Standard, 170 sites | Stress test, 250 sites |
+|---|---|
+| ![Standard buildings at step 200](docs/img/standard.png) | ![Denser buildings at step 200](docs/img/dense.png) |
+
+These are paired GS readbacks at step 200 with the actor disabled for inspection. Timing uses the complete scene. On the same fast route, mean submissions rose from 10.30 to 18.80. In separate [pixel counts](results/pixels.json) the mean number of visible buildings rose from 5.45 to 8.23. All 1,187 coverage records agreed between the two larger arms. Their timed means were 9.175 and 8.335 ms. Both had zero late updates in 3,561 controlled frames. All six initial frames took over one period to prepare. The fifth preparation frame of the third candidate run took 46.900 ms and missed two refreshes. The larger variant stays off the release disc.
+
+The [site audit](sites10.py) checks the compiled coordinates against the linked table before reconstructing model placement. The EE compiler truncates the hexadecimal literals in this bank. Rounding them to nearest on the host changed two selections. The corrected host check matches all 26,632 selections per arm, without changing the tested game.
+
+## Baseline
+
 This isolated experiment starts from the stage 9 handoff 41a219ce09ceb56af2e3d62bc493d2d8b029c6dc, draft #17. Use measured sources b192ebd6fefd131bd0816791c673c55b5ef399da for live, play and proof. Policy 2, the 170 sites and both atlases are fixed. The colour diagnostic in the handoff is normally compiled out. No models or embedded executables belong in this public branch.
 
 The original DVD booted through frame 900. On the original release, short 40 m/s gave 1187/1187 geometric passes, 8.541 ms mean, 10.594 ms maximum. The diagonal is 734/800 with a gap of 23. Cold entry is 112/220 with a gap of 108. The northbound release check is 625/625 after preparation. Keep the new negative-heading turn in a separate region out of selection. All runs use one PCSX2 process at a time with the earlier software GS profile.

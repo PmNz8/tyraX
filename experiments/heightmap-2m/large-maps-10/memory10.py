@@ -1,10 +1,11 @@
 """Generate numerical appendices from the immutable traces. All times are guest ms."""
 from lab10 import *
 from metrics7 import loadz
-def memory():
+def memory(primary=False):
     out={};limits=dict(terrain=4499327,process=10*1024**2,stack=131072,shared=1710638)
     for folder in sorted(R.glob('*/map.json')):
         arm=folder.parent.name
+        if primary and arm in ('heavy0','heavy1','fullbase','fulllive','idbase','idlive','ids'):continue
         sizes=load(R/arm/'map.json')['sizes']
         trials={}
         for p in (R/arm).glob('*/summary.json'):
@@ -41,10 +42,10 @@ def memory():
     ref=max(out['pin-play']['trials'].values(),key=lambda x:x['process'])
     out.update(measuredControl=ref['process'],netDelta=b['process']-ref['process'],
         relativeToStage9=b['process']-6733824,allowance=6733824+131072,margin=6733824+131072-b['process'])
-    for arm in ['heavy0','heavy1']:
-        if arm in out:
+    if not primary:
+        for arm in ['heavy0','heavy1']:
             assert max(x['process']for x in out[arm]['trials'].values())<limits['process']
     assert a['terrainMargin']>=0 and out['margin']>=0 and cc<=2998272
-    save(R/'memory.json',out)
+    save(R/('primary-memory.json' if primary else 'memory.json'),out)
     return out
-if __name__=='__main__':memory()
+if __name__=='__main__':memory('--primary'in sys.argv)

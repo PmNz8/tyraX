@@ -1,6 +1,21 @@
 """Reproduce the additional placements for the isolated 24-submission test."""
 from lab10 import *
 import random
+import hashlib,struct
+def compiled(rows):
+    # The measured EE compiler truncates the f-suffixed hex literals.
+    # Confirm the complete table as linked, including angle, scale and kind.
+    values=np.array([[p['x'],p['z'],p['scale']*math.cos(math.radians(p['angle'])),
+        p['scale']*math.sin(math.radians(p['angle'])),p['scale']]for p in rows],'f8')
+    rounded=values.astype('<f4')
+    bank=np.where(abs(rounded.astype('f8'))>abs(values),np.nextafter(rounded,np.float32(0)),rounded)
+    binary=b''.join(struct.pack('<5fI',*v,p['kind'])for v,p in zip(bank,rows))
+    expected='67505baadbd0fbfa3b5abeb2a1c898af334fe70da8ae1ecd2a5d31289ea74bc6'
+    assert hashlib.sha256(binary).hexdigest()==expected
+    for arm in ['idbase','idlive','fullbase','fulllive','heavy0','heavy1']:
+        elf=W/'builds'/arm/'H6.elf'
+        if elf.is_file():assert elf.read_bytes().count(binary)==1,arm
+    return bank[:,:2]
 def generate():
     data=load(N/'results/assets.json')
     assert data['seed']==0x9a71 and len(data['instances'])==170
@@ -34,5 +49,6 @@ def generate():
     result=dict(seed=seed,total=len(sites),cap=24,rangeMetres=170,extra=records,header=sha(path))
     if 'write'in sys.argv:save(R/'sites.json',result)
     assert load(R/'sites.json')==result
+    compiled(records)
     print(len(sites),'sites / 24 submissions',min(p['spacing']for p in records),max(p['relief']for p in records))
 if __name__=='__main__':generate()
