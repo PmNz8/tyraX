@@ -25,6 +25,7 @@ def host(src,work):
         unbounded=np.empty((48000,3,8),'<f4'),full=np.empty((657,54),'<f4'))
 def select(rows,m,name):
     events=EVENTS[name].copy();prep=m['prepare']
+    if prep and name=='traverse-1':events.insert(0,-prep)
     if name=='long':events.extend([r['i'] for j,r in enumerate(rows) if j and r['legs']!=rows[j-1]['legs']][:6])
     if name=='traverse-1':events.extend([r['i']for r in rows if r['i']>=0 and r['done']!=NONE][:3])
     samples={}
@@ -77,7 +78,10 @@ def see(sim,r,n,without):
         edgeMax=t['edgeMax'],edges=t['edgePoints'],streamMissing=t['streammissing'],streamExtra=t['streamextra'],
         streamMaxDepth=t['streammaxDepth'],causes=causes)
 def qualify(src,work,name):
-    sim=host(src,work);folder=ROOT/name
+    destname=name
+    directory=ROOT
+    if name.startswith('ram-'):directory=ROOT.parent/'deferred';name=name[4:]
+    sim=host(src,work);folder=directory/name
     m,tail,rows=read(folder)
     xyz=np.frombuffer(blob(folder,'xyz'),'<f4').reshape(-1,3,4) if m['detail'] else np.empty((0,3,4))
     samples=select(rows,m,name);slot={};j=0;data=[]
@@ -100,7 +104,7 @@ def qualify(src,work,name):
     assert j==len(xyz)
     def convert(val):return val.item()
     dest=D/'results/quality';dest.mkdir(exist_ok=True)
-    (dest/(name+'.json')).write_text(json.dumps(data,default=convert,separators=(',',':'))+'\n',newline='\n')
+    (dest/(destname+'.json')).write_text(json.dumps(data,default=convert,separators=(',',':'))+'\n',newline='\n')
     print(name,len(data),'snapshots',j,'native triangles',max((r.get('maxY',0)for r in data)),flush=True)
 if __name__=='__main__':
     src,work=map(Path,sys.argv[1:3])

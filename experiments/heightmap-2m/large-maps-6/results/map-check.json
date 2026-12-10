@@ -1,0 +1,238 @@
+{
+ "elf": "5a1a8ab1699648281751cd209a93726dbd02c7401a90ffa282b008ede8b74885",
+ "object": "d9eceb5b2f1b10ba686cdc11fa316b51f8c799e0d67c4652d587ed2eb5eb427e",
+ "sections": [
+  [
+   ".text          0x00106a30     0x41a8 h4.o",
+   16808
+  ],
+  [
+   "0x00205dd8        0x8 h4.o",
+   8
+  ],
+  [
+   "0x00205de0       0x40 h4.o",
+   64
+  ],
+  [
+   "0x00205e20     0x1d10 h4.o",
+   7440
+  ],
+  [
+   "0x00207b30      0x210 h4.o",
+   528
+  ],
+  [
+   "0x00207d40     0x36c0 h4.o",
+   14016
+  ],
+  [
+   "0x0020b400     0x1d18 h4.o",
+   7448
+  ],
+  [
+   "0x0020d118      0x128 h4.o",
+   296
+  ],
+  [
+   "0x0020d240      0x890 h4.o",
+   2192
+  ],
+  [
+   "0x0020dad0      0xbb8 h4.o",
+   3000
+  ],
+  [
+   "0x0020e688      0x198 h4.o",
+   408
+  ],
+  [
+   "0x0020e820      0x8a0 h4.o",
+   2208
+  ],
+  [
+   "0x0020f0c0     0x1708 h4.o",
+   5896
+  ],
+  [
+   "0x002107c8      0x240 h4.o",
+   576
+  ],
+  [
+   "0x00210a08     0x1828 h4.o",
+   6184
+  ],
+  [
+   "0x00212230      0x980 h4.o",
+   2432
+  ],
+  [
+   "0x00212bb0      0x300 h4.o",
+   768
+  ],
+  [
+   "0x00212eb0      0x120 h4.o",
+   288
+  ],
+  [
+   "0x00212fd0      0x370 h4.o",
+   880
+  ],
+  [
+   "0x00213340      0x1a8 h4.o",
+   424
+  ],
+  [
+   "0x002134e8      0x6f0 h4.o",
+   1776
+  ],
+  [
+   ".text.startup  0x00213bd8     0x5708 h4.o",
+   22280
+  ],
+  [
+   "0x002192e0      0x168 h4.o",
+   360
+  ],
+  [
+   ".ctors         0x002ed104        0x4 h4.o",
+   4
+  ],
+  [
+   ".data          0x002edaf0       0x48 h4.o",
+   72
+  ],
+  [
+   "0x002ef420        0x4 h4.o",
+   4
+  ],
+  [
+   ".rodata        0x002efa40    0x10458 h4.o",
+   66648
+  ],
+  [
+   "0x00307a20     0x9d8e h4.o",
+   40334
+  ],
+  [
+   ".rodata.cst8   0x003117b0      0x590 h4.o",
+   1424
+  ],
+  [
+   ".rodata.cst4   0x00311d40      0x1f4 h4.o",
+   500
+  ],
+  [
+   ".eh_frame      0x003193c8      0x764 h4.o",
+   1892
+  ],
+  [
+   "0x0033feec       0x22 h4.o",
+   34
+  ],
+  [
+   "0x00345d80       0x36 h4.o",
+   54
+  ],
+  [
+   ".rel.dyn       0x0034a4bc       0x20 h4.o",
+   32
+  ],
+  [
+   ".bss           0x0034ac00   0x1ebec0 h4.o",
+   2014912
+  ]
+ ],
+ "symbols": {
+  "(anonymous namespace)::fake_mutex": 4,
+  "(anonymous namespace)::validation": 4,
+  "(anonymous namespace)::static_cond": 4,
+  "(anonymous namespace)::static_mutex": 4,
+  "(anonymous namespace)::__new_handler": 4,
+  "(anonymous namespace)::io_category_instance": 4,
+  "(anonymous namespace)::system_category_instance": 4,
+  "(anonymous namespace)::generic_category_instance": 4,
+  "(anonymous namespace)::mx": 4,
+  "(anonymous namespace)::minSP": 4,
+  "(anonymous namespace)::rootSP": 4,
+  "(anonymous namespace)::capture": 4,
+  "(anonymous namespace)::logFile": 4,
+  "(anonymous namespace)::c_locale": 4,
+  "(anonymous namespace)::fake_cond": 4,
+  "(anonymous namespace)::get_locale_cache_mutex()::locale_cache_mutex": 4,
+  "(anonymous namespace)::get_atomic_mutex()::atomic_mutex": 4,
+  "(anonymous namespace)::get_locale_mutex()::locale_mutex": 4,
+  "(anonymous namespace)::eh_globals": 8,
+  "(anonymous namespace)::time_get_c": 8,
+  "(anonymous namespace)::time_get_w": 8,
+  "(anonymous namespace)::time_put_c": 8,
+  "(anonymous namespace)::time_put_w": 8,
+  "(anonymous namespace)::codecvt_c16": 8,
+  "(anonymous namespace)::codecvt_c32": 8,
+  "(anonymous namespace)::money_get_c": 8,
+  "(anonymous namespace)::money_get_w": 8,
+  "(anonymous namespace)::money_put_c": 8,
+  "(anonymous namespace)::money_put_w": 8,
+  "(anonymous namespace)::codecvt_c16_c8": 8,
+  "(anonymous namespace)::codecvt_c32_c8": 8,
+  "(anonymous namespace)::num_get_c": 8,
+  "(anonymous namespace)::num_get_w": 8,
+  "(anonymous namespace)::num_put_c": 8,
+  "(anonymous namespace)::num_put_w": 8,
+  "(anonymous namespace)::numpunct_c": 12,
+  "(anonymous namespace)::numpunct_w": 12,
+  "(anonymous namespace)::moneypunct_cf": 12,
+  "(anonymous namespace)::moneypunct_ct": 12,
+  "(anonymous namespace)::moneypunct_wf": 12,
+  "(anonymous namespace)::moneypunct_wt": 12,
+  "(anonymous namespace)::name_c": 12,
+  "(anonymous namespace)::codecvt_c": 12,
+  "(anonymous namespace)::codecvt_w": 12,
+  "(anonymous namespace)::collate_c": 12,
+  "(anonymous namespace)::collate_w": 12,
+  "tx::paint": 12,
+  "(anonymous namespace)::messages_c": 16,
+  "(anonymous namespace)::messages_w": 16,
+  "(anonymous namespace)::emergency_pool": 16,
+  "tx::up": 16,
+  "tx::eye": 16,
+  "tx::look": 16,
+  "tx::constant": 16,
+  "(anonymous namespace)::get_static_cond()::once": 16,
+  "(anonymous namespace)::get_static_mutex()::once": 16,
+  "(anonymous namespace)::timepunct_c": 20,
+  "(anonymous namespace)::timepunct_w": 20,
+  "(anonymous namespace)::c_locale_impl": 20,
+  "(anonymous namespace)::name_vec": 24,
+  "tx::info": 48,
+  "tx::model": 64,
+  "(anonymous namespace)::moneypunct_cache_cf": 68,
+  "(anonymous namespace)::moneypunct_cache_ct": 68,
+  "(anonymous namespace)::player": 72,
+  "(anonymous namespace)::numpunct_cache_c": 104,
+  "(anonymous namespace)::moneypunct_cache_wf": 112,
+  "(anonymous namespace)::moneypunct_cache_wt": 112,
+  "(anonymous namespace)::cache_vec": 192,
+  "(anonymous namespace)::facet_vec": 192,
+  "(anonymous namespace)::timepunct_cache_c": 200,
+  "(anonymous namespace)::timepunct_cache_w": 200,
+  "(anonymous namespace)::numpunct_cache_w": 296,
+  "study::pad": 512,
+  "(anonymous namespace)::ctype_c": 544,
+  "(anonymous namespace)::ctype_w": 1248,
+  "tx::bags": 2128,
+  "tx::view": 8704,
+  "tx::pipe": 19840,
+  "(anonymous namespace)::mat": 346048,
+  "(anonymous namespace)::pool": 745664,
+  "(anonymous namespace)::media": 891648
+ },
+ "sizes": {
+  "bss": 2014912,
+  "loaded": 4637484,
+  "file": 2401544,
+  "app": 2222190,
+  "base": 66564,
+  "linked": 140714
+ }
+}

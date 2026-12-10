@@ -1,0 +1,86 @@
+{
+  "base": "916efa70f482d380598ce5ebaf5dd5c67435b15a",
+  "eeSource": "a38189a92314cdc67d168d67e7854b90d39b0ba7",
+  "additional": {
+    "mid": [
+      "turn",
+      66,
+      3,
+      4500
+    ],
+    "sky": [
+      "edge",
+      100,
+      8
+    ],
+    "border": [
+      "edge",
+      218,
+      9
+    ],
+    "flight": [
+      "arc",
+      0,
+      321
+    ],
+    "recovery": [
+      "relief",
+      0,
+      361
+    ],
+    "walk4500": [
+      "walk",
+      0,
+      321,
+      4500
+    ],
+    "walk7168": [
+      "walk",
+      0,
+      321
+    ],
+    "walk3000": [
+      "walk",
+      0,
+      321,
+      3000
+    ],
+    "valley": [
+      "valley",
+      0,
+      401
+    ],
+    "test4500": [
+      "walk",
+      200,
+      21,
+      4500
+    ]
+  },
+  "long": [
+    "flight",
+    "recovery",
+    "walk4500",
+    "walk7168",
+    "walk3000",
+    "valley"
+  ],
+  "screen": [
+    "walk7168",
+    "walk4500",
+    "walk3000"
+  ],
+  "reserve": "valley",
+  "clock": [
+    1001,
+    60000
+  ],
+  "slots": 51,
+  "contract": {
+    "height": 0.0001,
+    "edges": 0.001,
+    "padding": 0.0005,
+    "gap": 0.25,
+    "clearance": 0.1
+  }
+}

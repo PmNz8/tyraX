@@ -1,0 +1,19 @@
+{
+ "master": "f97cef5719a653f206956fadfe1631c2507497cd18fd4f5c7c96a8cd8ff74a30",
+ "samples": 268468225,
+ "zero": 54444205,
+ "smallestPositive": 3.2782554626464844e-05,
+ "max": 841.5,
+ "compiler": [
+  "g++",
+  "-std=c++17",
+  "-O3",
+  "-DH5_MODE=12",
+  "-Wall",
+  "-Wextra",
+  "-ffp-contract=off",
+  "-static",
+  "numbertest.cpp"
+ ],
+ "commandOutput": "Q24 verified on 1000000 signed input pairs, 252 midpoint neighbours and all small numerators."
+}

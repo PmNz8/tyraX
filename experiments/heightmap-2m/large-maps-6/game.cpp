@@ -46,6 +46,11 @@ static Material mat;
 static FILE* logFile;
 static FILE* validation;
 static FILE* capture;
+#if H5_SCOPE==2
+// Diagnostic ELF only. This extra data never exists in the DVD executable.
+alignas(64) static B reportBuffer[10*1024*1024];
+static U usedBytes;
+#endif
 static U rootSP,minSP;
 inline U stack(){U s;asm volatile("move %0,$sp":"=r"(s));return s;}
 static U digest(const void* ptr,U n){return crc32(0,static_cast<const Bytef*>(ptr),n);}
@@ -56,6 +61,12 @@ void fail(U why,U frame){
     SleepThread();
 }
 void write(FILE* f,const void* data,U size){
+#if H5_SCOPE==2
+    if(f&&f==logFile){
+        if(usedBytes+size>sizeof(reportBuffer))fail(41,usedBytes);
+        std::memcpy(reportBuffer+usedBytes,data,size);usedBytes+=size;return;
+    }
+#endif
     if(f&&size&&fwrite(data,1,size,f)!=size)fail(8,size);
 }
 // Diagnostic only. Read the actual last scene in GS memory after the flip.
@@ -227,7 +238,7 @@ int main(){
         write(logFile,p.active,p.n*sizeof(Mark));write(logFile,p.plan,p.count*sizeof(Mark));
         if(witness)write(validation,b.buf,16*n);
         if(capture&&i>=0&&i%2==0)photograph(k);
-        if(k%256==0){fflush(logFile);printf("H6 trace %u active=%d pages=%d position=%.1f,%.1f stop=%u tri=%d heap=%u\n",
+        if(H5_SCOPE!=2&&k%256==0){fflush(logFile);printf("H6 trace %u active=%d pages=%d position=%.1f,%.1f stop=%u tri=%d heap=%u\n",
             k,p.n,media.n,a.x,a.z,foot.reason,s.m.sent,__malloc_max_total_mem);}
     }
     auto& q=tx::pipe.core.qbufferRenderer;
@@ -240,7 +251,11 @@ int main(){
         sizeof(packet2_t),q.packetSize,media.pending,a.legs};
     if(validation)fclose(validation);
     if(capture)fclose(capture);
-    fclose(logFile);
+#if H5_SCOPE==2
+    if(fwrite(reportBuffer,1,usedBytes,logFile)!=usedBytes)fail(42,usedBytes);
+    printf("H6 deferred %u bytes after last flip\n",usedBytes);
+#endif
+    fclose(logFile);logFile=nullptr;
     auto end=fopen("host:H6.done","wb");write(end,tail,sizeof(tail));fclose(end);
     printf("H6 complete legs=%u\n",a.legs);
     SleepThread();return 0;
