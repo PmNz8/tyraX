@@ -3,3 +3,9 @@
 Standalone experiment on [frozen C1](https://github.com/PmNz8/tyraX/pull/12) at 1dec77473285d1d974e76f77b3c8f1c711bc20a1. The source branch, 709 manifest entries, master and page hashes, nine control slices, 100 original payloads and native guest preflight matched before starting. The fresh PCSX2 2.8.2 check recovered all 165 witnesses, with 16190047 COP0 ticks over 8094976 bus ticks and a one-tick adjacent read. No physical target was configured.
 
 [Plan](plan.json) keeps the 33 original C1 steps and adds matched pressure, empty views, a world boundary and three continuous runs. The walk at 4500 is reserved for final qualification. No reset inside a continuous run. Readiness is still a recorded input. The benchmark keeps the previous renderer library, compiler, emulator and M1 policy. All costs refer to a native replay on the emulator. No change to a shipped editor, renderer or game.
+
+## Matched control builds
+
+The new runner preserves the native selection, advancement, grid, cut, contact and renderer boundary. It omits the old post-frame dry replay. C retains counters and motion. M suppresses only motion. L also removes the expensive per-element audit and work counters. The independent check build retains the counters and submission wrappers. All variants retain bank ownership, queue drain, GS completion and actual presentation. A common normalized XYZW CRC is computed after each frame.
+
+On PCSX2 the original 33-step CPU interval averaged 404.322 ms for C versus 404.3354 ms archived. On the 21-step screen, Bake averaged 45.653 ms for C, 39.590 for M and 39.065 for L. The original C1 visibility work is still dominant. All 53 control validation steps passed the original tolerances. The extra 4500 case spends 1422.002 ms in Pack in C. The next comparison targets rejected geometry and duplicated visits.
