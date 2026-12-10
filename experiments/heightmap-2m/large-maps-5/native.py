@@ -10,7 +10,7 @@ from ee_build import setup
 from guest import run as launch
 TAGS=['C','M','L','V','R','P','D1','Float']
 SCOPES=['screen','short','long','all']
-SOURCES='h5.cpp config.hpp adapter.hpp picker.hpp budget.hpp surface.hpp native.py'.split()
+SOURCES='h5.cpp config.hpp adapter.hpp picker.hpp budget.hpp surface.hpp visibility.hpp native.py'.split()
 def build(work,mode,scope,check,elf):
     work.mkdir(parents=True,exist_ok=True)
     sdk,inc,lib,tool=setup(work);sdkroot=sdk/'ps2sdk'
@@ -63,7 +63,7 @@ def execute(work,out,tag,scope,check):
     frozen=json.loads((OLD/'results/ee/run.json').read_text())
     assert run.pop('elf')==receipt['elf'];frozen.pop('elf')
     assert run==frozen
-    shutil.copyfile(trial/'run.json',dst/'run.json')
+    (dst/'run.json').write_text((trial/'run.json').read_text(),newline='\n')
     for f in ('H4.bin','H4.done'):shutil.copyfile(trial/'elf'/f,dst/f)
     lines=(trial/'emulog.txt').read_text(errors='replace').splitlines()
     keep=[x for x in lines if re.search('PCSX2 v[0-9]|Set GS CRTC configuration|StaPip|H4 (completed|mismatch)|Framebuffers|RendererCore3D initialized',x)]

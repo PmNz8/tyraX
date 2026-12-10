@@ -78,6 +78,9 @@ struct Surface {
     double dx=0,dz=0,a0=0,b0=0,a1=0,b1=0;
     double sn=0,cs=0;
     I perLevel[9]{};
+#if H5_FAST
+#include "visibility.hpp"
+#endif
     I find(U k){
         if(k==none)return -1;
         return table.slot[table.locate(k,grids,m.lookup)];
@@ -130,6 +133,12 @@ struct Surface {
         double h=1/std::sqrt(3.),near=std::cos(cam.pitch)-h*std::abs(std::sin(cam.pitch));
         if(near<=0){a0=b0=a1=b1=0;}
         else{a0=h*dx-near*dz;b0=h*dz+near*dx;a1=h*dx+near*dz;b1=h*dz-near*dx;}
+#if H5_FAST
+        clip.set(*this);captured=false;
+#if H5_REUSE
+        std::fill_n(masks,81+4*Max,0u);
+#endif
+#endif
     }
     I positions[Max]{};
     // Origin of the 5 x 5 parent patch at the immediately coarser authored level.
@@ -306,28 +315,53 @@ struct Surface {
         if constexpr(Stats){m.two+=f==2;m.four+=f==4;}return f;
     }
     void emit(I e,I i,I j){
+        if constexpr(Stats)++extras[18];
         I k=nodeAt(e,i,j);
         if(k>=0){
             I f=nodes[k].f;
+#if H5_FAST && defined_ee
+            // Descendants stay in this XZ footprint. Preserve the contact
+            // chain even for an empty or backwards view.
+            I span=4<<e;
+            float cx=i*span-clip.x+.5f*span,cz=j*span-clip.z+.5f*span;
+            if(cam.all!=1&&horizontal(cx,cz,.5f*span)<0){
+                if constexpr(Stats)++extras[20];
+                return;
+            }
+#endif
             for(I a=0;a<f;a++)for(I b=0;b<f;b++)emit(desc[e],i*f+a,j*f+b);
             return;
         }
         I s=1<<e,X=i*s*4,Z=j*s*4;
-        auto& t=output[counting?0:m.tiles];
+        I tile=counting?0:m.tiles;
         ++m.tiles;
-        t.x=float(X);t.z=float(Z);t.s=float(s);t.aux=0;
         I row;bool dirty;
         auto h=parent(e,i,j,row,dirty);
         if constexpr(Stats)m.changedTiles+=dirty;
         I f=e==8?1:1<<(asc[e]-e);
-        const Grid* g=e==8?nullptr:&grids[at(asc[e],i/f,j/f)];
+        I slot=e==8?-1:at(asc[e],i/f,j/f);
+        const Grid* g=e==8?nullptr:&grids[slot];
         const float *lo=h,*hi=h;
         if(g&&cam.all==2){lo=g->lo.data()+(h-g->h.data());hi=g->hi.data()+(h-g->h.data());}
+#if H5_FAST
+        U visibleCells=visibility(e,i,j,slot,X,Z,s,lo,hi,row);
+        if constexpr(Stats)m.rejected+=16-__builtin_popcount(visibleCells);
+#ifdef _EE
+        bool contact=!counting&&!captured&&std::abs(float(X+2*s)-clip.x)<=2*s+band&&
+            std::abs(float(Z+2*s)-clip.z)<=2*s+band&&X<=cam.x&&cam.x<=X+4*s&&Z<=cam.z&&cam.z<=Z+4*s;
+        if(!visibleCells&&!contact)return;
+        tile=contact?0:1;captured|=contact;
+#endif
+#endif
+        auto& t=output[tile];
+        t.x=float(X);t.z=float(Z);t.s=float(s);t.aux=0;
         if(!counting)for(I z=0;z<5;z++)for(I x=0;x<5;x++){
             I px=4*(i%f)+x,pz=4*(j%f)+z;
             t.grid[z*5+x]=h[z*row+x];
+#if !H5_FAST || !defined_ee
             t.mask[z*5+x]=!g||(g->ph[0]==cam.duration&&
                ((px%f==0&&pz%f==0)||weight(*g,px,pz,4*f)==cam.duration));
+#endif
             // Only odd edge vertices lose a neighbour on a prefix cut.
             // A finer child cannot meet this edge without the removed support.
             if(take<n&&g&&((px^pz)&1)){
@@ -340,18 +374,27 @@ struct Surface {
                     t.mask[z*5+x]=0;if constexpr(Stats)++extras[16];
                 }
             }
+#if H5_FAST && H5_VALIDATE
+            if(cam.all==2)assert(t.grid[z*5+x]>=lo[z*row+x]&&t.grid[z*5+x]<=hi[z*row+x]);
+#endif
         }
         const I w=ratio(e,i-1,j),east=ratio(e,i+1,j),north=ratio(e,i,j-1),south=ratio(e,i,j+1);
         if constexpr(Stats)m.stored+=32+4*(w+east+north+south-4);
+#if !H5_FAST
         if(!visible(X,Z,4*s)){if constexpr(Stats)m.rejected+=16;return;}
+#endif
         for(I z=0;z<4;z++)for(I x=0;x<4;x++){
-            if constexpr(Stats)++m.cellTests;
             I a=X+x*s,b=Z+z*s;
+#if H5_FAST
+            if(!(visibleCells&(1u<<(4*z+x))))continue;
+#else
+            if constexpr(Stats)++m.cellTests;
             if(!visible(a,b,s)){if constexpr(Stats)++m.rejected;continue;}
             if(cam.all==2){
                 if constexpr(Stats)++extras[6];
                 if(!intersects(a,b,s,lo+z*row+x,hi+z*row+x,row)){if constexpr(Stats)++m.rejected;continue;}
             }
+#endif
             I top=z==0?north:1,left=x==0?w:1,right=x==3?east:1,bottom=z==3?south:1;
             if(counting){m.sent+=top+left+right+bottom-2;continue;}
             const auto pt=[&](I u,I v){return Point{float(a+u*s),t.grid[(z+v)*5+x+u],float(b+v*s)};};
@@ -362,6 +405,9 @@ struct Surface {
         }
     }
     void rewind(){
+#if H5_FAST
+        captured=false;
+#endif
         m.sent=m.extra=m.overflow=m.tiles=m.stored=m.cellTests=m.rejected=m.changedTiles=m.two=m.four=0;
         std::fill_n(perLevel,9,0);
     }

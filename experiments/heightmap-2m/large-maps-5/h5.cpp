@@ -44,7 +44,7 @@ struct Banks {
 struct Pools {
     Planner picker;Surface mesh;
     Mark ready[Max];Node nodes[Max];const float* raw[Max];
-    Tile tiles[81+3*Max];
+    Tile tiles[H5_FAST?2:81+3*Max];
     alignas(64) Banks banks[2];
 };
 static Pools pool;

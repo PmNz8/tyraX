@@ -70,10 +70,15 @@ inline double height(const Tile& t,double x,double z){
     return u+v<=1?(1-u-v)*p[0]+u*p[1]+v*p[5]:(u+v-1)*p[6]+(1-u)*p[5]+(1-v)*p[1];
 }
 inline double probe(const Surface& s,double x,double z){
+#if H5_FAST && defined_ee
+    assert(s.captured);
+    return height(s.output[0],x,z);
+#else
     for(I i=0;i<s.m.tiles;i++){
         const auto& t=s.output[i];
         if(x>=t.x&&x<=t.x+t.s*4&&z>=t.z&&z<=t.z+t.s*4)return height(t,x,z);
     }
     return NAN;
+#endif
 }
 }

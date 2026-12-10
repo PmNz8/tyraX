@@ -9,3 +9,9 @@ Standalone experiment on [frozen C1](https://github.com/PmNz8/tyraX/pull/12) at 
 The new runner preserves the native selection, advancement, grid, cut, contact and renderer boundary. It omits the old post-frame dry replay. C retains counters and motion. M suppresses only motion. L also removes the expensive per-element audit and work counters. The independent check build retains the counters and submission wrappers. All variants retain bank ownership, queue drain, GS completion and actual presentation. A common normalized XYZW CRC is computed after each frame.
 
 On PCSX2 the original 33-step CPU interval averaged 404.322 ms for C versus 404.3354 ms archived. On the 21-step screen, Bake averaged 45.653 ms for C, 39.590 for M and 39.065 for L. The original C1 visibility work is still dominant. All 53 control validation steps passed the original tolerances. The extra 4500 case spends 1422.002 ms in Pack in C. The next comparison targets rejected geometry and duplicated visits.
+
+## Visibility and ownership screen
+
+V adds conservative horizontal subtree rejection, guarded FP32 leaf and cell classification with a double fallback, and two temporary tiles for the guest. The full host retains every tile for the independent observer. R additionally retains within-frame masks for each root or each quadrant of a live parent. Cuts always recalculate edge owners and projected heights. P writes two persistent 64-byte-aligned Vec4 banks directly. The flat color remains in the same StaPip single-color bag. Positions are immutable through the queue drain and GS FINISH. Empty frames submit no stale data.
+
+Separate validation and runtime builds for all three passed on the 21-step PCSX2 screen. Mean Pack changed from 482.914 ms in L to 9.261 in V, 5.806 in R and 5.468 in P. Copy fell from 0.660 ms to an empty timestamp interval. The two bank addresses increased the renderer heap high-water mark by about 99 kB. This must be charged in the final ledger.

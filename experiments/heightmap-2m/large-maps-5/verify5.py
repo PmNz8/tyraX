@@ -53,7 +53,10 @@ def compare(folder,work,checkdir=None,restore=False):
         for x,y in [('active','published'),('ready',None),('tri','triangles'),('limit','limit')]:
             assert r[x]==(ref[y]if y else len(ref['ready'])),(i,f,x)
         if short or mode<2:
-            for x,y in [('writes','blend'),('new','prepared'),('kept','kept'),('counts','counts'),('projected','projected')]:
+            # V and later omit materialization of invisible non-contact leaves.
+            if mode<3:assert r['projected']==ref['projected']
+            else:assert r['projected']<=ref['projected']
+            for x,y in [('writes','blend'),('new','prepared'),('kept','kept'),('counts','counts')]:
                 assert r[x]==ref[y],(i,f,x,r[x],ref[y])
         r['name']=tape['name'];r['group']=tape['group']
         key=(i,f)
