@@ -190,6 +190,30 @@ struct Scene {
         for(I i=0;i<1704;i++)actor.pos[i]=temp[data->triangles[i].index];
         if constexpr(Stats)q.pose=crc32(0,reinterpret_cast<const Bytef*>(local),sizeof(local));
     }
+    float anchor(Surface& s,const Site& a){
+#if H10_FLAGS & 256
+        // Full publication has no collapsed prefix edges. Sample only the
+        // one containing cell, keeping the diagonal and double operation order.
+        if(s.take>=s.n){
+            I e=8,i,j;
+            for(;;){
+                i=I(a.x)>>(e+2);j=I(a.z)>>(e+2);
+                if(s.nodeAt(e,i,j)<0)break;
+                --e;
+            }
+            I row;bool dirty;auto h=s.parent(e,i,j,row,dirty);
+            float x=(a.x-I(i<<(e+2)))/(1<<e),z=(a.z-I(j<<(e+2)))/(1<<e);
+            I u=I(x),v=I(z);assert(u>=0&&u<4&&v>=0&&v<4);
+            double fx=x-u,fz=z-v;
+            h+=row*v+u;
+            float y=fx+fz<=1?(1-fx-fz)*h[0]+fx*h[1]+fz*h[row]:
+                (fx+fz-1)*h[row+1]+(1-fx)*h[row]+(1-fz)*h[1];
+            if constexpr(Stats)assert(y==float(ahead(s,a.x,a.z)));
+            return y;
+        }
+#endif
+        return float(ahead(s,a.x,a.z));
+    }
     void buildings(Shot& q,Surface& s){
         village.used=0;reused=rebuilt=0;
 #if H9_IDS || H5_VALIDATE
@@ -212,7 +236,7 @@ struct Scene {
             if(k<limitObjects){dist[k]=d;order[k]=&a;count=std::min(count+1,limitObjects);}
         }
         for(I j=0;j<count;j++){
-            const auto& a=*order[j];float y=float(ahead(s,a.x,a.z));
+            const auto& a=*order[j];float y=anchor(s,a);
 #if H9_IDS || H5_VALIDATE
             U index=order[j]-data->sites;
             if(step>1&&lastSeen[index]==step-1)q.drift=std::max(q.drift,std::abs(y-previousBase[index]));

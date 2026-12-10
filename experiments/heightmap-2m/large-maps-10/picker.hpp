@@ -73,12 +73,14 @@ struct Planner {
             I across=(forwardX*dz-forwardZ*dx)/64;
             I back=std::min(0,(forwardX*dx+forwardZ*dz)/64);
             distance=dx*dx+dz*dz+across*across+2*back*back;
+#if !(H10_FLAGS & 512)
             if(mode>=5&&h>=6){
                 // Trade priority behind the eye for visible middle bands in flight.
                 if(mode==5||mode==7)distance+=across*across+2*back*back;
                 if(mode==6||mode==7)distance+=2*back*back;
                 if(mode==8)distance+=4*back*back-across*across/2;
             }
+#endif
         }
 #endif
         auto numerator=(std::int64_t(distance)+alt*alt/4+1)<<12;
@@ -91,7 +93,9 @@ struct Planner {
             if(model==4&&std::abs(dot)<cross&&tilt<6)
                 score=score*3/4;
         }
+#if !(H10_FLAGS & 512)
         if((mode==6||mode==7||mode==9)&&h>=12&&e==2)score=score*3/2;
+#endif
         assert(size<I(std::size(heap)));
 #if H7_VARIANT & 2
         // Push along one upward path. Heap key and tie order are unchanged.

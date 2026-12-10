@@ -142,6 +142,9 @@ int main(){
     if(route>20||limit>7168||limit<3000||texture>1||prepare>2000||frames>60000||chase>1||parts>3||policy>10||
        inputEnd-input<66564||(parts&&!chase))fail(21,0);
     printf("H6 boot route=%u limit=%u tex=%u steps=%u prepare=%u check=%u\n",route,limit,texture,frames,prepare,H5_VALIDATE);
+#if H10_FLAGS & 512
+    if(policy!=2&&policy!=10)fail(52,0);
+#endif
     U m0=stamp();
     if(!media.dvd.mount())fail(5,0);
     U mount=stamp()-m0;
