@@ -17,10 +17,11 @@ def tables():
     section=[heading,'|'+' --- |'*(heading.count('|')-1)]
     def line(key,x,meta):
         st=x['stats'];z=st['service'];it=st['interval']
+        cpu='–' if meta.get('hostCpuMean') is None else f"{meta['hostCpuMean']:.1f}"
         return (f"| {key} | {z['n']} | {x['limit']:.3f} | {z['mean']:.3f} | {z['p95']:.3f} | {z['p99']:.3f} | {z['maximum']:.3f} | "
                 f"{z['over']} | {z['pct']:.5f} | {z['streak']} | {x['lost']} | {st['end']['mean']:.3f} | "
                 f"{it['mean']:.3f} / {it['maximum']:.3f} | {x['flipsMs']/1000:.3f} | {x['asked']:.2f} / {x['moved']:.2f} | "
-                f"{x['holds']} / {x['holdMs']:.2f} | {x['mps']:.3f} | {meta.get('hostCpuMean') or 0:.1f} | {meta['logMs']:.4f} |")
+                f"{x['holds']} / {x['holdMs']:.2f} | {x['mps']:.3f} | {cpu} | {meta['logMs']:.4f} |")
     text=['# Recorded trials','',
         'Times are milliseconds in the guest. Budget applies to readiness from control through the final release. End includes presentation wait. Lost counts missed periods by rounding successive measured flip intervals. Durations use those intervals. Holds require a nonzero request. Host CPU is the entire system sampled once per second. Write is the average recorder cost after presentation, including preparation. No capture, validation or allocator runs enter these distributions. The minimally recorded programs are separate. See [the replay notes](RESUME.md).','']
     curves=sorted((R/'audit').glob('*/*.json'))

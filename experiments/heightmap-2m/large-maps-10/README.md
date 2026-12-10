@@ -33,3 +33,9 @@ The locked short pairs average 7.932 to 7.342 ms at 20 m/s and 8.553 to 7.995 ms
 ## Separate load check
 
 Only builds with a submission cap above 16 include additions.hpp. Run sites10.py to verify its 80 extra sites against the master grid. The seed is 0x9a72 with at least 13 m spacing, a 15 m central clearance on each straight and no additions on the turn. Use a single 250-site level capped at 24, still within 170 m, retaining the same models, textures and radius. The larger builds include a 6144-byte contiguous site array and 1920 bytes of constant additions. Compare three short pairs at 40 m/s only after the locked comparison. Measure opaque surviving submissions with a separate five-bit instance-colour pass. The stock disc always ships the 170-site, 16-submission program.
+
+## Closed exposure and model checks
+
+The [three long pairs](results/long.json) give 7.515 to 7.032 ms at 20 m/s and 8.064 to 7.577 ms at 40 m/s. Late counts are 1 to 2 and 5 to 1 respectively. Leave the cause inside the GS handshake open. The extra on/off probe changed FINISH wait but reproduced no large spike. Each long route reloaded 66 different evicted keys. All 3035 controlled samples of the finalist passed geometry. These are samples, not continuous long-route coverage.
+
+The [placement checks](results/placement.json) found 16 clipped frames on the new-zone approach with the control eye and zero with the selected eye. The [independent rigid-pose and site reconstruction](results/support.json) found the same 1.65 m peak building shift during early surface refinement in both arms. The historical pressure script also forces a view below the normal −10° limit and sends the actor entirely out of frame at steps 444–459 in both timed arms. Retain the finding. No such crop was measured within the controller range. See [RESUME](RESUME.md) for reproduction and the distinction between timed and diagnostic paths.

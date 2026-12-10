@@ -1,0 +1,1219 @@
+{
+  "base/fault_2_1_3": {
+    "low": {
+      "clippedWithinPad": [],
+      "edge": [],
+      "floor": 430,
+      "floorError": 0.0005515604158290444,
+      "fullyOutside": [],
+      "low": 430,
+      "maxDepthFraction": 0.8716186751259495,
+      "maxResidualDelta": null,
+      "maxSupportDelta": 0.0005515604158290444,
+      "minClearance": -0.0005515604158290444,
+      "minDepth": 5.9776114023533395,
+      "outside": 0,
+      "withinPad": 430,
+      "worstFrame": {
+        "clipped": 0,
+        "diff": 0.0005515604158290444,
+        "feet": true,
+        "height": -0.0005515604158290444,
+        "near": 6.714698577625164,
+        "outside": false,
+        "pitch": 16.0,
+        "projection": 0.8716186751259495,
+        "px": 32620.0,
+        "pz": 96.0,
+        "raiseMetres": 0.0,
+        "step": 0,
+        "vsEE": null
+      },
+      "worstSupport": {
+        "clipped": 0,
+        "diff": 0.0005515604158290444,
+        "feet": true,
+        "height": -0.0005515604158290444,
+        "near": 6.714698577625164,
+        "outside": false,
+        "pitch": 16.0,
+        "projection": 0.8716186751259495,
+        "px": 32620.0,
+        "pz": 96.0,
+        "raiseMetres": 0.0,
+        "step": 0,
+        "vsEE": null
+      }
+    }
+  },
+  "base/mix_2_1_3": {
+    "low": {
+      "clippedWithinPad": [],
+      "edge": [],
+      "floor": 161,
+      "floorError": 0.00010423496752309802,
+      "fullyOutside": [],
+      "low": 186,
+      "maxDepthFraction": 0.7887499657039372,
+      "maxResidualDelta": null,
+      "maxSupportDelta": 0.00010423496752309802,
+      "minClearance": -0.00010423496752309802,
+      "minDepth": 6.207351214404266,
+      "outside": 0,
+      "withinPad": 186,
+      "worstFrame": {
+        "clipped": 0,
+        "diff": 1.5544623551022596e-05,
+        "feet": false,
+        "height": 1.222389689729738,
+        "near": 8.518834834983423,
+        "outside": false,
+        "pitch": 18.0,
+        "projection": 0.7887499657039372,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 18,
+        "vsEE": null
+      },
+      "worstSupport": {
+        "clipped": 0,
+        "diff": 0.00010423496752309802,
+        "feet": true,
+        "height": -0.00010423496752309802,
+        "near": 6.207351214404266,
+        "outside": false,
+        "pitch": 18.0,
+        "projection": 0.4634229752299329,
+        "px": 19450.234066666664,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 69,
+        "vsEE": null
+      }
+    }
+  },
+  "base/pressure_2_1_3": {
+    "low": {
+      "clippedWithinPad": [],
+      "edge": [
+        438,
+        439,
+        440,
+        441,
+        442,
+        443,
+        444,
+        445,
+        446,
+        447,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459
+      ],
+      "floor": 640,
+      "floorError": 0.00010155879311923854,
+      "fullyOutside": [
+        444,
+        445,
+        446,
+        447,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459
+      ],
+      "low": 640,
+      "maxDepthFraction": 1.7255223876720345,
+      "maxResidualDelta": null,
+      "maxSupportDelta": 0.00010155879311923854,
+      "minClearance": -0.00010155879311923854,
+      "minDepth": 3.924571317155084,
+      "outside": 22,
+      "withinPad": 583,
+      "worstFrame": {
+        "clipped": 287,
+        "diff": 4.1732014523176986e-05,
+        "feet": true,
+        "height": -4.1732014523176986e-05,
+        "near": 4.288590694217828,
+        "outside": true,
+        "pitch": -24.799999999999997,
+        "projection": 1.5380812387702292,
+        "px": 19463.18036113823,
+        "pz": 13324.25,
+        "raiseMetres": 4.472162246704102,
+        "step": 444,
+        "vsEE": null
+      },
+      "worstSupport": {
+        "clipped": 0,
+        "diff": 0.00010155879311923854,
+        "feet": true,
+        "height": -0.00010155879311923854,
+        "near": 6.091800894923606,
+        "outside": false,
+        "pitch": 16.0,
+        "projection": 0.44312484574442523,
+        "px": 19450.234074937613,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 11,
+        "vsEE": null
+      }
+    }
+  },
+  "base/start_2_1_3": {
+    "low": {
+      "clippedWithinPad": [],
+      "edge": [],
+      "floor": 220,
+      "floorError": 0.00010921893525051019,
+      "fullyOutside": [],
+      "low": 220,
+      "maxDepthFraction": 0.6203749165205116,
+      "maxResidualDelta": null,
+      "maxSupportDelta": 0.00010921893525051019,
+      "minClearance": -0.00010921893525051019,
+      "minDepth": 5.997267540600455,
+      "outside": 0,
+      "withinPad": 220,
+      "worstFrame": {
+        "clipped": 0,
+        "diff": 7.82531611775994e-05,
+        "feet": true,
+        "height": -7.82531611775994e-05,
+        "near": 6.043739245204193,
+        "outside": false,
+        "pitch": 16.0,
+        "projection": 0.47726830463629916,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 0,
+        "vsEE": null
+      },
+      "worstSupport": {
+        "clipped": 0,
+        "diff": 0.00010921893525051019,
+        "feet": true,
+        "height": -0.00010921893525051019,
+        "near": 6.094504286034472,
+        "outside": false,
+        "pitch": 16.0,
+        "projection": 0.4497428117793041,
+        "px": 19453.904427395297,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 86,
+        "vsEE": null
+      }
+    }
+  },
+  "baseproof/blind_2_1_3": {
+    "low": null,
+    "maxGuest": 1.651824951171875,
+    "maxWhileAbsent": 0.21751954406499863,
+    "mismatches": [],
+    "observed": 805,
+    "play": {
+      "n": 542,
+      "over10cm": 0,
+      "peak": [
+        440,
+        151,
+        0.011128369718790054
+      ]
+    },
+    "prep": {
+      "n": 273,
+      "over10cm": 194,
+      "peak": [
+        -171,
+        143,
+        1.6518385615199804
+      ]
+    },
+    "sites": 23,
+    "visits": {
+      "preparation": 1980,
+      "returns": 17,
+      "visits": 5455
+    }
+  },
+  "baseproof/mix_2_1_3": {
+    "low": {
+      "clippedWithinPad": [],
+      "edge": [],
+      "floor": 161,
+      "floorError": 0.00010423496752309802,
+      "fullyOutside": [],
+      "low": 186,
+      "maxDepthFraction": 0.7887499657039372,
+      "maxResidualDelta": 9.583161389059569e-05,
+      "maxSupportDelta": 0.00010423496752309802,
+      "minClearance": -0.00010423496752309802,
+      "minDepth": 6.207351214404266,
+      "outside": 0,
+      "withinPad": 186,
+      "worstFrame": {
+        "clipped": 0,
+        "diff": 1.5544623551022596e-05,
+        "feet": false,
+        "height": 1.222389689729738,
+        "near": 8.518834834983423,
+        "outside": false,
+        "pitch": 18.0,
+        "projection": 0.7887499657039372,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 18,
+        "vsEE": 3.861551098793825e-05
+      },
+      "worstSupport": {
+        "clipped": 0,
+        "diff": 0.00010423496752309802,
+        "feet": true,
+        "height": -0.00010423496752309802,
+        "near": 6.207351214404266,
+        "outside": false,
+        "pitch": 18.0,
+        "projection": 0.4634229752299329,
+        "px": 19450.234066666664,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 69,
+        "vsEE": 7.371738939809802e-05
+      }
+    },
+    "maxGuest": 0.37122344970703125,
+    "maxWhileAbsent": 0.017274100333452225,
+    "mismatches": [],
+    "observed": 720,
+    "play": {
+      "n": 443,
+      "over10cm": 0,
+      "peak": [
+        419,
+        24,
+        0.005326107144355774
+      ]
+    },
+    "prep": {
+      "n": 304,
+      "over10cm": 181,
+      "peak": [
+        -160,
+        9,
+        0.37122299522161484
+      ]
+    },
+    "sites": 33,
+    "visits": {
+      "preparation": 2340,
+      "returns": 41,
+      "visits": 8208
+    }
+  },
+  "baseproof/speed40_2_1_3": {
+    "low": null,
+    "maxGuest": 0.37122344970703125,
+    "maxWhileAbsent": 0.10612395778298378,
+    "mismatches": [],
+    "observed": 1367,
+    "play": {
+      "n": 1082,
+      "over10cm": 0,
+      "peak": [
+        649,
+        21,
+        0.023229350335896015
+      ]
+    },
+    "prep": {
+      "n": 304,
+      "over10cm": 181,
+      "peak": [
+        -160,
+        9,
+        0.37122299522161484
+      ]
+    },
+    "sites": 39,
+    "visits": {
+      "preparation": 2340,
+      "returns": 36,
+      "visits": 14569
+    }
+  },
+  "baseproof/start_2_1_3": {
+    "low": {
+      "clippedWithinPad": [],
+      "edge": [],
+      "floor": 220,
+      "floorError": 0.00010606430817006185,
+      "fullyOutside": [],
+      "low": 220,
+      "maxDepthFraction": 0.6196277987478193,
+      "maxResidualDelta": 9.080551910756185e-05,
+      "maxSupportDelta": 0.00010606430817006185,
+      "minClearance": -0.00010606430817006185,
+      "minDepth": 6.007351827254363,
+      "outside": 0,
+      "withinPad": 220,
+      "worstFrame": {
+        "clipped": 0,
+        "diff": 7.82531611775994e-05,
+        "feet": true,
+        "height": -7.82531611775994e-05,
+        "near": 6.043739245204193,
+        "outside": false,
+        "pitch": 16.0,
+        "projection": 0.47726830463629916,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 0,
+        "vsEE": 4.7735583052599395e-05
+      },
+      "worstSupport": {
+        "clipped": 0,
+        "diff": 0.00010606430817006185,
+        "feet": true,
+        "height": -0.00010606430817006185,
+        "near": 6.1832863568127046,
+        "outside": false,
+        "pitch": 16.0,
+        "projection": 0.544554648235563,
+        "px": 19451.986727661133,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 18,
+        "vsEE": 9.080551910756185e-05
+      }
+    },
+    "maxGuest": 0.37122344970703125,
+    "maxWhileAbsent": 0,
+    "mismatches": [],
+    "observed": 220,
+    "play": {
+      "n": 399,
+      "over10cm": 181,
+      "peak": [
+        20,
+        9,
+        0.37122299522161484
+      ]
+    },
+    "prep": {
+      "n": 0,
+      "over10cm": 0,
+      "peak": null
+    },
+    "sites": 21,
+    "visits": {
+      "visits": 3199
+    }
+  },
+  "examine/mix_10_1_3": {
+    "low": {
+      "clippedWithinPad": [],
+      "edge": [],
+      "floor": 161,
+      "floorError": 0.00010423496752309802,
+      "fullyOutside": [],
+      "low": 186,
+      "maxDepthFraction": 0.7887499657039372,
+      "maxResidualDelta": 9.583161389059569e-05,
+      "maxSupportDelta": 0.00010423496752309802,
+      "minClearance": -0.00010423496752309802,
+      "minDepth": 6.207351214404266,
+      "outside": 0,
+      "withinPad": 186,
+      "worstFrame": {
+        "clipped": 0,
+        "diff": 1.5544623551022596e-05,
+        "feet": false,
+        "height": 1.222389689729738,
+        "near": 8.518834834983423,
+        "outside": false,
+        "pitch": 18.0,
+        "projection": 0.7887499657039372,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 18,
+        "vsEE": 3.861551098793825e-05
+      },
+      "worstSupport": {
+        "clipped": 0,
+        "diff": 0.00010423496752309802,
+        "feet": true,
+        "height": -0.00010423496752309802,
+        "near": 6.207351214404266,
+        "outside": false,
+        "pitch": 18.0,
+        "projection": 0.4634229752299329,
+        "px": 19450.234066666664,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 69,
+        "vsEE": 7.371738939809802e-05
+      }
+    },
+    "maxGuest": 0.37122344970703125,
+    "maxWhileAbsent": 0.017274100333452225,
+    "mismatches": [],
+    "observed": 720,
+    "play": {
+      "n": 381,
+      "over10cm": 0,
+      "peak": [
+        471,
+        32,
+        0.006311774253845215
+      ]
+    },
+    "prep": {
+      "n": 304,
+      "over10cm": 181,
+      "peak": [
+        -160,
+        9,
+        0.37122299522161484
+      ]
+    },
+    "sites": 33,
+    "visits": {
+      "preparation": 2340,
+      "returns": 41,
+      "visits": 8208
+    }
+  },
+  "examine/speed40_10_1_3": {
+    "low": null,
+    "maxGuest": 0.37122344970703125,
+    "maxWhileAbsent": 0.10612395778298378,
+    "mismatches": [],
+    "observed": 1367,
+    "play": {
+      "n": 1082,
+      "over10cm": 0,
+      "peak": [
+        649,
+        21,
+        0.023229350335896015
+      ]
+    },
+    "prep": {
+      "n": 304,
+      "over10cm": 181,
+      "peak": [
+        -160,
+        9,
+        0.37122299522161484
+      ]
+    },
+    "sites": 39,
+    "visits": {
+      "preparation": 2340,
+      "returns": 36,
+      "visits": 14569
+    }
+  },
+  "live/fault_10_1_3": {
+    "low": {
+      "clippedWithinPad": [],
+      "edge": [],
+      "floor": 430,
+      "floorError": 0.0005515604158290444,
+      "fullyOutside": [],
+      "low": 430,
+      "maxDepthFraction": 0.8716186751259495,
+      "maxResidualDelta": null,
+      "maxSupportDelta": 0.0005515604158290444,
+      "minClearance": -0.0005515604158290444,
+      "minDepth": 6.016197650474364,
+      "outside": 0,
+      "withinPad": 430,
+      "worstFrame": {
+        "clipped": 0,
+        "diff": 0.0005515604158290444,
+        "feet": true,
+        "height": -0.0005515604158290444,
+        "near": 6.714698577625164,
+        "outside": false,
+        "pitch": 16.0,
+        "projection": 0.8716186751259495,
+        "px": 32620.0,
+        "pz": 96.0,
+        "raiseMetres": 0.0,
+        "step": 0,
+        "vsEE": null
+      },
+      "worstSupport": {
+        "clipped": 0,
+        "diff": 0.0005515604158290444,
+        "feet": true,
+        "height": -0.0005515604158290444,
+        "near": 6.714698577625164,
+        "outside": false,
+        "pitch": 16.0,
+        "projection": 0.8716186751259495,
+        "px": 32620.0,
+        "pz": 96.0,
+        "raiseMetres": 0.0,
+        "step": 0,
+        "vsEE": null
+      }
+    }
+  },
+  "live/mix_10_1_3": {
+    "low": {
+      "clippedWithinPad": [],
+      "edge": [],
+      "floor": 161,
+      "floorError": 0.00010423496752309802,
+      "fullyOutside": [],
+      "low": 186,
+      "maxDepthFraction": 0.7887499657039372,
+      "maxResidualDelta": null,
+      "maxSupportDelta": 0.00010423496752309802,
+      "minClearance": -0.00010423496752309802,
+      "minDepth": 6.207351214404266,
+      "outside": 0,
+      "withinPad": 186,
+      "worstFrame": {
+        "clipped": 0,
+        "diff": 1.5544623551022596e-05,
+        "feet": false,
+        "height": 1.222389689729738,
+        "near": 8.518834834983423,
+        "outside": false,
+        "pitch": 18.0,
+        "projection": 0.7887499657039372,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 18,
+        "vsEE": null
+      },
+      "worstSupport": {
+        "clipped": 0,
+        "diff": 0.00010423496752309802,
+        "feet": true,
+        "height": -0.00010423496752309802,
+        "near": 6.207351214404266,
+        "outside": false,
+        "pitch": 18.0,
+        "projection": 0.4634229752299329,
+        "px": 19450.234066666664,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 69,
+        "vsEE": null
+      }
+    }
+  },
+  "live/pressure_10_1_3": {
+    "low": {
+      "clippedWithinPad": [],
+      "edge": [
+        438,
+        439,
+        440,
+        441,
+        442,
+        443,
+        444,
+        445,
+        446,
+        447,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459
+      ],
+      "floor": 640,
+      "floorError": 0.00010154119854632881,
+      "fullyOutside": [
+        444,
+        445,
+        446,
+        447,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459
+      ],
+      "low": 640,
+      "maxDepthFraction": 1.725522395266178,
+      "maxResidualDelta": null,
+      "maxSupportDelta": 0.00010154119854632881,
+      "minClearance": -0.00010154119854632881,
+      "minDepth": 3.924571304019838,
+      "outside": 22,
+      "withinPad": 583,
+      "worstFrame": {
+        "clipped": 287,
+        "diff": 4.174809161838766e-05,
+        "feet": true,
+        "height": -4.174809161838766e-05,
+        "near": 4.288590676668471,
+        "outside": true,
+        "pitch": -24.799999999999997,
+        "projection": 1.538081244991276,
+        "px": 19463.180361070434,
+        "pz": 13324.25,
+        "raiseMetres": 4.472162246704102,
+        "step": 444,
+        "vsEE": null
+      },
+      "worstSupport": {
+        "clipped": 0,
+        "diff": 0.00010154119854632881,
+        "feet": true,
+        "height": -0.00010154119854632881,
+        "near": 6.091800927843224,
+        "outside": false,
+        "pitch": 16.0,
+        "projection": 0.44312486160767767,
+        "px": 19450.234074951175,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 11,
+        "vsEE": null
+      }
+    }
+  },
+  "live/start_10_1_3": {
+    "low": {
+      "clippedWithinPad": [],
+      "edge": [],
+      "floor": 220,
+      "floorError": 0.00010930326840252746,
+      "fullyOutside": [],
+      "low": 220,
+      "maxDepthFraction": 0.5659065394474068,
+      "maxResidualDelta": null,
+      "maxSupportDelta": 0.00010930326840252746,
+      "minClearance": -0.00010930326840252746,
+      "minDepth": 6.016880882138202,
+      "outside": 0,
+      "withinPad": 220,
+      "worstFrame": {
+        "clipped": 0,
+        "diff": 7.82531611775994e-05,
+        "feet": true,
+        "height": -7.82531611775994e-05,
+        "near": 6.043739245204193,
+        "outside": false,
+        "pitch": 16.0,
+        "projection": 0.47726830463629916,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 0,
+        "vsEE": null
+      },
+      "worstSupport": {
+        "clipped": 0,
+        "diff": 0.00010930326840252746,
+        "feet": true,
+        "height": -0.00010930326840252746,
+        "near": 6.095523270481291,
+        "outside": false,
+        "pitch": 16.0,
+        "projection": 0.4506773918202905,
+        "px": 19453.90442706978,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 86,
+        "vsEE": null
+      }
+    }
+  },
+  "proof/blind_10_1_3": {
+    "low": null,
+    "maxGuest": 1.651824951171875,
+    "maxWhileAbsent": 0.21751954406499863,
+    "mismatches": [],
+    "observed": 805,
+    "play": {
+      "n": 542,
+      "over10cm": 0,
+      "peak": [
+        440,
+        151,
+        0.011128369718790054
+      ]
+    },
+    "prep": {
+      "n": 273,
+      "over10cm": 194,
+      "peak": [
+        -171,
+        143,
+        1.6518385615199804
+      ]
+    },
+    "sites": 23,
+    "visits": {
+      "preparation": 1980,
+      "returns": 17,
+      "visits": 5455
+    }
+  },
+  "proof/fault_10_1_3": {
+    "low": {
+      "clippedWithinPad": [],
+      "edge": [],
+      "floor": 430,
+      "floorError": 0.0005515604158290444,
+      "fullyOutside": [],
+      "low": 430,
+      "maxDepthFraction": 0.8716186751259495,
+      "maxResidualDelta": 0.000507486360220355,
+      "maxSupportDelta": 0.0005515604158290444,
+      "minClearance": -0.0005515604158290444,
+      "minDepth": 6.017171156804857,
+      "outside": 0,
+      "withinPad": 430,
+      "worstFrame": {
+        "clipped": 0,
+        "diff": 0.0005515604158290444,
+        "feet": true,
+        "height": -0.0005515604158290444,
+        "near": 6.714698577625164,
+        "outside": false,
+        "pitch": 16.0,
+        "projection": 0.8716186751259495,
+        "px": 32620.0,
+        "pz": 96.0,
+        "raiseMetres": 0.0,
+        "step": 0,
+        "vsEE": 0.00042949010332904436
+      },
+      "worstSupport": {
+        "clipped": 0,
+        "diff": 0.0005515604158290444,
+        "feet": true,
+        "height": -0.0005515604158290444,
+        "near": 6.714698577625164,
+        "outside": false,
+        "pitch": 16.0,
+        "projection": 0.8716186751259495,
+        "px": 32620.0,
+        "pz": 96.0,
+        "raiseMetres": 0.0,
+        "step": 0,
+        "vsEE": 0.00042949010332904436
+      }
+    },
+    "maxGuest": 0.3430328369140625,
+    "maxWhileAbsent": 0,
+    "mismatches": [],
+    "observed": 430,
+    "play": {
+      "n": 977,
+      "over10cm": 190,
+      "peak": [
+        71,
+        9,
+        0.3430315162986517
+      ]
+    },
+    "prep": {
+      "n": 0,
+      "over10cm": 0,
+      "peak": null
+    },
+    "sites": 24,
+    "visits": {
+      "visits": 6146
+    }
+  },
+  "proof/mix_10_1_3": {
+    "low": {
+      "clippedWithinPad": [],
+      "edge": [],
+      "floor": 161,
+      "floorError": 0.00010423496752309802,
+      "fullyOutside": [],
+      "low": 186,
+      "maxDepthFraction": 0.7887499657039372,
+      "maxResidualDelta": 9.583161389059569e-05,
+      "maxSupportDelta": 0.00010423496752309802,
+      "minClearance": -0.00010423496752309802,
+      "minDepth": 6.207351214404266,
+      "outside": 0,
+      "withinPad": 186,
+      "worstFrame": {
+        "clipped": 0,
+        "diff": 1.5544623551022596e-05,
+        "feet": false,
+        "height": 1.222389689729738,
+        "near": 8.518834834983423,
+        "outside": false,
+        "pitch": 18.0,
+        "projection": 0.7887499657039372,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 18,
+        "vsEE": 3.861551098793825e-05
+      },
+      "worstSupport": {
+        "clipped": 0,
+        "diff": 0.00010423496752309802,
+        "feet": true,
+        "height": -0.00010423496752309802,
+        "near": 6.207351214404266,
+        "outside": false,
+        "pitch": 18.0,
+        "projection": 0.4634229752299329,
+        "px": 19450.234066666664,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 69,
+        "vsEE": 7.371738939809802e-05
+      }
+    },
+    "maxGuest": 0.37122344970703125,
+    "maxWhileAbsent": 0.017274100333452225,
+    "mismatches": [],
+    "observed": 720,
+    "play": {
+      "n": 381,
+      "over10cm": 0,
+      "peak": [
+        471,
+        32,
+        0.006311774253845215
+      ]
+    },
+    "prep": {
+      "n": 304,
+      "over10cm": 181,
+      "peak": [
+        -160,
+        9,
+        0.37122299522161484
+      ]
+    },
+    "sites": 33,
+    "visits": {
+      "preparation": 2340,
+      "returns": 41,
+      "visits": 8208
+    }
+  },
+  "proof/pivot_10_1_3": {
+    "low": null,
+    "maxGuest": 0.37122344970703125,
+    "maxWhileAbsent": 0,
+    "mismatches": [],
+    "observed": 360,
+    "play": {
+      "n": 42,
+      "over10cm": 0,
+      "peak": [
+        19,
+        14,
+        0.012583448551595211
+      ]
+    },
+    "prep": {
+      "n": 304,
+      "over10cm": 181,
+      "peak": [
+        -160,
+        9,
+        0.37122299522161484
+      ]
+    },
+    "sites": 15,
+    "visits": {
+      "preparation": 2340,
+      "visits": 3181
+    }
+  },
+  "proof/pressure_10_1_3": {
+    "low": {
+      "clippedWithinPad": [],
+      "edge": [
+        439,
+        440,
+        441,
+        442,
+        443,
+        444,
+        445,
+        446,
+        447,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459
+      ],
+      "floor": 640,
+      "floorError": 0.00011749171727615249,
+      "fullyOutside": [
+        445,
+        446,
+        447,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459
+      ],
+      "low": 640,
+      "maxDepthFraction": 1.611318784196645,
+      "maxResidualDelta": 0.00010223292821365249,
+      "maxSupportDelta": 0.00011749171727615249,
+      "minClearance": -0.00011749171727615249,
+      "minDepth": 4.018384063554831,
+      "outside": 21,
+      "withinPad": 583,
+      "worstFrame": {
+        "clipped": 287,
+        "diff": 9.90632655373247e-06,
+        "feet": true,
+        "height": 9.90632655373247e-06,
+        "near": 4.181428251584327,
+        "outside": true,
+        "pitch": -26.5,
+        "projection": 1.524930835235518,
+        "px": 19504.612401272254,
+        "pz": 13324.25,
+        "raiseMetres": 4.3888068199157715,
+        "step": 445,
+        "vsEE": 9.90632655373247e-06
+      },
+      "worstSupport": {
+        "clipped": 0,
+        "diff": 0.00011749171727615249,
+        "feet": true,
+        "height": -0.00011749171727615249,
+        "near": 6.186216033149925,
+        "outside": false,
+        "pitch": 16.0,
+        "projection": 0.5420749200750019,
+        "px": 19453.37147115072,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 14,
+        "vsEE": 0.00010223292821365249
+      }
+    },
+    "maxGuest": 0.37122344970703125,
+    "maxWhileAbsent": 0.08521900977939367,
+    "mismatches": [],
+    "observed": 640,
+    "play": {
+      "n": 304,
+      "over10cm": 3,
+      "peak": [
+        215,
+        21,
+        0.18582322541624308
+      ]
+    },
+    "prep": {
+      "n": 305,
+      "over10cm": 181,
+      "peak": [
+        -160,
+        9,
+        0.37122299522161484
+      ]
+    },
+    "sites": 23,
+    "visits": {
+      "preparation": 2340,
+      "returns": 23,
+      "visits": 8716
+    }
+  },
+  "proof/speed20_10_1_3": {
+    "low": null,
+    "maxGuest": 0.37122344970703125,
+    "maxWhileAbsent": 0.10612395778298378,
+    "mismatches": [],
+    "observed": 2552,
+    "play": {
+      "n": 1144,
+      "over10cm": 0,
+      "peak": [
+        1323,
+        32,
+        0.015214778482913971
+      ]
+    },
+    "prep": {
+      "n": 304,
+      "over10cm": 181,
+      "peak": [
+        -160,
+        9,
+        0.37122299522161484
+      ]
+    },
+    "sites": 39,
+    "visits": {
+      "preparation": 2340,
+      "returns": 36,
+      "visits": 26775
+    }
+  },
+  "proof/speed40_10_1_3": {
+    "low": null,
+    "maxGuest": 0.37122344970703125,
+    "maxWhileAbsent": 0.10612395778298378,
+    "mismatches": [],
+    "observed": 1367,
+    "play": {
+      "n": 1082,
+      "over10cm": 0,
+      "peak": [
+        649,
+        21,
+        0.023229350335896015
+      ]
+    },
+    "prep": {
+      "n": 304,
+      "over10cm": 181,
+      "peak": [
+        -160,
+        9,
+        0.37122299522161484
+      ]
+    },
+    "sites": 39,
+    "visits": {
+      "preparation": 2340,
+      "returns": 36,
+      "visits": 14569
+    }
+  },
+  "proof/start_10_1_3": {
+    "low": {
+      "clippedWithinPad": [],
+      "edge": [],
+      "floor": 220,
+      "floorError": 0.00010594742482794572,
+      "fullyOutside": [],
+      "low": 220,
+      "maxDepthFraction": 0.6027470989504283,
+      "maxResidualDelta": 9.165623210094509e-05,
+      "maxSupportDelta": 0.00010594742482794572,
+      "minClearance": -0.00010594742482794572,
+      "minDepth": 6.017679274641546,
+      "outside": 0,
+      "withinPad": 220,
+      "worstFrame": {
+        "clipped": 0,
+        "diff": 7.82531611775994e-05,
+        "feet": true,
+        "height": -7.82531611775994e-05,
+        "near": 6.043739245204193,
+        "outside": false,
+        "pitch": 16.0,
+        "projection": 0.47726830463629916,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 0,
+        "vsEE": 4.7735583052599395e-05
+      },
+      "worstSupport": {
+        "clipped": 0,
+        "diff": 0.00010594742482794572,
+        "feet": true,
+        "height": -0.00010594742482794572,
+        "near": 6.187398520657996,
+        "outside": false,
+        "pitch": 16.0,
+        "projection": 0.5482071598307,
+        "px": 19451.98672800022,
+        "pz": 13324.25,
+        "raiseMetres": 0.0,
+        "step": 18,
+        "vsEE": 9.068863576544572e-05
+      }
+    },
+    "maxGuest": 0.37122344970703125,
+    "maxWhileAbsent": 0,
+    "mismatches": [],
+    "observed": 220,
+    "play": {
+      "n": 399,
+      "over10cm": 181,
+      "peak": [
+        20,
+        9,
+        0.37122299522161484
+      ]
+    },
+    "prep": {
+      "n": 0,
+      "over10cm": 0,
+      "peak": null
+    },
+    "sites": 21,
+    "visits": {
+      "visits": 3201
+    }
+  }
+}

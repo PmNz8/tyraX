@@ -57,7 +57,7 @@ if __name__=='__main__':
             assert sha(old.MEDIA)==load(R/'pin.json')['disc']
             pairs('pin-play:disc pin-live:speed40_2_1_3:diagonal_2_0_0:start_2_1_3:blind_2_1_3')
         elif action=='dvd':disc();pairs('play:disc')
-        elif action=='reserve':pairs('base:reserve_2_0_0 live:reserve_10_0_0')
+        elif action=='reserve':disc();pairs('base:reserve_2_0_0 live:reserve_10_0_0')
         elif action=='long':disc();long(1);long(2)
         elif action=='extra':disc();long(3)
         elif action=='larger':larger()

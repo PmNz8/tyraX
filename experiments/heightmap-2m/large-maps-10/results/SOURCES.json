@@ -1,5 +1,5 @@
 {
-  "archive": "9aa42b221fa28d07c193ad9720ffd283f513af2b4eadb9b77041411ab48a7072",
+  "archive": "3435f4a26bcb61566de1b391c45da7a778cc18fee4046de87d0570fcc7273081",
   "builds": {
     "base": {
       "commit": "ad168e7e853577fcb06d72798cfe10e9119953af",
@@ -165,6 +165,244 @@
         "visibility.hpp": "44f4e1b4e2bb2f55b2eeae8644b053e760f2ab8ced291cdf0d3a1af00ddbdb5a"
       },
       "validation": 1
+    },
+    "fullbase": {
+      "commit": "a06908925b34d11086a4c841a0cbdb8c9cff46d9",
+      "elf": "64719766af3dbdbefe970aa6ff722d24f82ab3366e8a4b40e893c8a4d97f2de7",
+      "headAtBuild": "a06908925b34d11086a4c841a0cbdb8c9cff46d9",
+      "input": "dfadb12c347aaec9d7e93918a1f0cd2716ab935aca0b8bebab0cf2864954e73f",
+      "layout": "faf2e3756db3d812cabda995e8ff88ebf697fcec571f4f2435b9fa91e07c2821",
+      "logger": 1,
+      "receipt": "c9d3fec1841b1f7f707c87d0f3b202a5be1a67cef911ea0bd8ad613cd0bae720",
+      "scene": "0ea70f6f87e9dd99f9d7f7e685852ba2482af74981b575bf1844fd847d12b19b",
+      "source": {
+        "adapter.hpp": "bc6d768c77726ca447821b40e891c8b30f30c2d918699c6ddae95ea26df61c18",
+        "additions.hpp": "bccf93d578b1965e4da27b806e436ac44252477afbdd71b593fdb163db3c4742",
+        "allocations.hpp": "4e212c472072eb4bf0f2d96d7ea6b42bba61c649b33351084ccd851224224a39",
+        "budget.hpp": "1dd4b5c63edb33a72b9dd3a1e0e370ca05312a88355850c766b412104b9d922e",
+        "build10.py": "442d7c5536833671a3b6518023280d06744d9b1353d6118bc496f3b898660dd5",
+        "config.hpp": "2bb9836d00643a0a235b76287974a02baf9381e6ca9965d05794ddb764ff48b5",
+        "coverage.hpp": "e64ff16c38db871cf5cd36f724b5f06d57e8866a39a697a4e6966fbfb8221d51",
+        "dvd.hpp": "80d28d743f11de373c02991b1bc0ad21709f7cdf21cf9944065f3d47eb3ad61b",
+        "frozen.hpp": "bc1c8533e94ecb783c04e2f91f1f8494ae45450cae01452e4b55f39f35155b89",
+        "game.cpp": "58491e18bc11ec47a5079c2a97085748f8ea45588302c474293d6c2e941a7dff",
+        "material.hpp": "7704fc6184913d21fe12d594e2c7c4dbb035a8f12d3c51f3b86d40e35a55aafa",
+        "measure.hpp": "00b9e079fa858e7c838c2ff70d6dd3f4b6623b14895c22d0b646c31ed4f30210",
+        "numbers.hpp": "5331357f0df870e327b569a1e0bf1a2bebdf6a736f6c0c064019782170f253e5",
+        "picker.hpp": "5470b77ef907d050a065aff0c3b50801d4ba2d09f0f47ec3f4481bc92300f1c2",
+        "pilot.hpp": "c6039275d6dc3067b84114b0d386e80ba73e897a93f21d79a9ec10a23a164d65",
+        "prefix.hpp": "17458cc9dc4c5f60cdc5066d2f316c89378a39e7ed82265c1a14bef27878794a",
+        "residency.hpp": "28dd929573ea794964c21ef3a3b35d05b6c1c8518ce3795f21bf70171ffbc7f0",
+        "scene.hpp": "b877a0c9b1c963168cd3b0eb2f42ca2beffaa700ff68d0a79455152768198065",
+        "surface.hpp": "faabce9aafae53b020d5d3f32c6380cdb69a60288c5c8219c80bb7c3bf510d0e",
+        "timers.hpp": "78665d92fa1ed62c04ff0bc542dff108cd2d87db754a0493ad25f0dee550eaf8",
+        "visibility.hpp": "44f4e1b4e2bb2f55b2eeae8644b053e760f2ab8ced291cdf0d3a1af00ddbdb5a"
+      },
+      "validation": 0
+    },
+    "fulllive": {
+      "commit": "a06908925b34d11086a4c841a0cbdb8c9cff46d9",
+      "elf": "350fc91df3351dc6d1699935f26d4069481c83723b42ef09430ed89f0d67ff72",
+      "headAtBuild": "a06908925b34d11086a4c841a0cbdb8c9cff46d9",
+      "input": "dfadb12c347aaec9d7e93918a1f0cd2716ab935aca0b8bebab0cf2864954e73f",
+      "layout": "927c60d68e73c8ccb277e9a3bb5a9ac2485cfd6c616ee0e18b90b3110bda1e82",
+      "logger": 1,
+      "receipt": "d82807a848897df0f5565a53b30d585ac24ccfc8041bcb21cdd117576136a55f",
+      "scene": "0ea70f6f87e9dd99f9d7f7e685852ba2482af74981b575bf1844fd847d12b19b",
+      "source": {
+        "adapter.hpp": "bc6d768c77726ca447821b40e891c8b30f30c2d918699c6ddae95ea26df61c18",
+        "additions.hpp": "bccf93d578b1965e4da27b806e436ac44252477afbdd71b593fdb163db3c4742",
+        "allocations.hpp": "4e212c472072eb4bf0f2d96d7ea6b42bba61c649b33351084ccd851224224a39",
+        "budget.hpp": "1dd4b5c63edb33a72b9dd3a1e0e370ca05312a88355850c766b412104b9d922e",
+        "build10.py": "442d7c5536833671a3b6518023280d06744d9b1353d6118bc496f3b898660dd5",
+        "config.hpp": "6544083d5f6ac549d0e5ddfedbea1327bafc188785b0d16f5b20166c961fc1e7",
+        "coverage.hpp": "e64ff16c38db871cf5cd36f724b5f06d57e8866a39a697a4e6966fbfb8221d51",
+        "dvd.hpp": "80d28d743f11de373c02991b1bc0ad21709f7cdf21cf9944065f3d47eb3ad61b",
+        "frozen.hpp": "bc1c8533e94ecb783c04e2f91f1f8494ae45450cae01452e4b55f39f35155b89",
+        "game.cpp": "58491e18bc11ec47a5079c2a97085748f8ea45588302c474293d6c2e941a7dff",
+        "material.hpp": "7704fc6184913d21fe12d594e2c7c4dbb035a8f12d3c51f3b86d40e35a55aafa",
+        "measure.hpp": "00b9e079fa858e7c838c2ff70d6dd3f4b6623b14895c22d0b646c31ed4f30210",
+        "numbers.hpp": "5331357f0df870e327b569a1e0bf1a2bebdf6a736f6c0c064019782170f253e5",
+        "picker.hpp": "5470b77ef907d050a065aff0c3b50801d4ba2d09f0f47ec3f4481bc92300f1c2",
+        "pilot.hpp": "c6039275d6dc3067b84114b0d386e80ba73e897a93f21d79a9ec10a23a164d65",
+        "prefix.hpp": "17458cc9dc4c5f60cdc5066d2f316c89378a39e7ed82265c1a14bef27878794a",
+        "residency.hpp": "28dd929573ea794964c21ef3a3b35d05b6c1c8518ce3795f21bf70171ffbc7f0",
+        "scene.hpp": "b877a0c9b1c963168cd3b0eb2f42ca2beffaa700ff68d0a79455152768198065",
+        "surface.hpp": "faabce9aafae53b020d5d3f32c6380cdb69a60288c5c8219c80bb7c3bf510d0e",
+        "timers.hpp": "78665d92fa1ed62c04ff0bc542dff108cd2d87db754a0493ad25f0dee550eaf8",
+        "visibility.hpp": "44f4e1b4e2bb2f55b2eeae8644b053e760f2ab8ced291cdf0d3a1af00ddbdb5a"
+      },
+      "validation": 0
+    },
+    "heavy0": {
+      "commit": "a06908925b34d11086a4c841a0cbdb8c9cff46d9",
+      "elf": "c46fd59f3ee5309ac6c40c743035c52505fea4c99b35c9f46bb046c20d66b37d",
+      "headAtBuild": "a06908925b34d11086a4c841a0cbdb8c9cff46d9",
+      "input": "dfadb12c347aaec9d7e93918a1f0cd2716ab935aca0b8bebab0cf2864954e73f",
+      "layout": "a4dcda88c3dbee66d74f2fcc8e8f640c4f207182ff2c5259cd2cd8cc685a6198",
+      "logger": 0,
+      "receipt": "ea638cd3bf8b3fe76f5cfcb93713e880a6c680321a5cb081ce568bdb0210fe43",
+      "scene": "0ea70f6f87e9dd99f9d7f7e685852ba2482af74981b575bf1844fd847d12b19b",
+      "source": {
+        "adapter.hpp": "bc6d768c77726ca447821b40e891c8b30f30c2d918699c6ddae95ea26df61c18",
+        "additions.hpp": "bccf93d578b1965e4da27b806e436ac44252477afbdd71b593fdb163db3c4742",
+        "allocations.hpp": "4e212c472072eb4bf0f2d96d7ea6b42bba61c649b33351084ccd851224224a39",
+        "budget.hpp": "1dd4b5c63edb33a72b9dd3a1e0e370ca05312a88355850c766b412104b9d922e",
+        "build10.py": "442d7c5536833671a3b6518023280d06744d9b1353d6118bc496f3b898660dd5",
+        "config.hpp": "4f39a3abaee873331e5f0c741ed82c94781c82488a7710f3b7a42c51acd418a3",
+        "coverage.hpp": "e64ff16c38db871cf5cd36f724b5f06d57e8866a39a697a4e6966fbfb8221d51",
+        "dvd.hpp": "80d28d743f11de373c02991b1bc0ad21709f7cdf21cf9944065f3d47eb3ad61b",
+        "frozen.hpp": "bc1c8533e94ecb783c04e2f91f1f8494ae45450cae01452e4b55f39f35155b89",
+        "game.cpp": "58491e18bc11ec47a5079c2a97085748f8ea45588302c474293d6c2e941a7dff",
+        "material.hpp": "7704fc6184913d21fe12d594e2c7c4dbb035a8f12d3c51f3b86d40e35a55aafa",
+        "measure.hpp": "00b9e079fa858e7c838c2ff70d6dd3f4b6623b14895c22d0b646c31ed4f30210",
+        "numbers.hpp": "5331357f0df870e327b569a1e0bf1a2bebdf6a736f6c0c064019782170f253e5",
+        "picker.hpp": "5470b77ef907d050a065aff0c3b50801d4ba2d09f0f47ec3f4481bc92300f1c2",
+        "pilot.hpp": "c6039275d6dc3067b84114b0d386e80ba73e897a93f21d79a9ec10a23a164d65",
+        "prefix.hpp": "17458cc9dc4c5f60cdc5066d2f316c89378a39e7ed82265c1a14bef27878794a",
+        "residency.hpp": "28dd929573ea794964c21ef3a3b35d05b6c1c8518ce3795f21bf70171ffbc7f0",
+        "scene.hpp": "b877a0c9b1c963168cd3b0eb2f42ca2beffaa700ff68d0a79455152768198065",
+        "surface.hpp": "faabce9aafae53b020d5d3f32c6380cdb69a60288c5c8219c80bb7c3bf510d0e",
+        "timers.hpp": "78665d92fa1ed62c04ff0bc542dff108cd2d87db754a0493ad25f0dee550eaf8",
+        "visibility.hpp": "44f4e1b4e2bb2f55b2eeae8644b053e760f2ab8ced291cdf0d3a1af00ddbdb5a"
+      },
+      "validation": 0
+    },
+    "heavy1": {
+      "commit": "a06908925b34d11086a4c841a0cbdb8c9cff46d9",
+      "elf": "0e99a4905b2bbfc44d82843683d5cb1a63ac41dc6495966fca4223d87fcbb0ae",
+      "headAtBuild": "a06908925b34d11086a4c841a0cbdb8c9cff46d9",
+      "input": "dfadb12c347aaec9d7e93918a1f0cd2716ab935aca0b8bebab0cf2864954e73f",
+      "layout": "a724082616025bcd2ae55b0e089cd19801dcf03001387abc53f3a948e8942a65",
+      "logger": 0,
+      "receipt": "c6cd355d856d6e9af3cf26b8ce4f02883447a2e2975e6a1900ea8d26d4c4c9c1",
+      "scene": "0ea70f6f87e9dd99f9d7f7e685852ba2482af74981b575bf1844fd847d12b19b",
+      "source": {
+        "adapter.hpp": "bc6d768c77726ca447821b40e891c8b30f30c2d918699c6ddae95ea26df61c18",
+        "additions.hpp": "bccf93d578b1965e4da27b806e436ac44252477afbdd71b593fdb163db3c4742",
+        "allocations.hpp": "4e212c472072eb4bf0f2d96d7ea6b42bba61c649b33351084ccd851224224a39",
+        "budget.hpp": "1dd4b5c63edb33a72b9dd3a1e0e370ca05312a88355850c766b412104b9d922e",
+        "build10.py": "442d7c5536833671a3b6518023280d06744d9b1353d6118bc496f3b898660dd5",
+        "config.hpp": "bac447b6cba71a9eacb97e7b6ab9093de24127d2dc7f5ebe96cf16dfc03c036c",
+        "coverage.hpp": "e64ff16c38db871cf5cd36f724b5f06d57e8866a39a697a4e6966fbfb8221d51",
+        "dvd.hpp": "80d28d743f11de373c02991b1bc0ad21709f7cdf21cf9944065f3d47eb3ad61b",
+        "frozen.hpp": "bc1c8533e94ecb783c04e2f91f1f8494ae45450cae01452e4b55f39f35155b89",
+        "game.cpp": "58491e18bc11ec47a5079c2a97085748f8ea45588302c474293d6c2e941a7dff",
+        "material.hpp": "7704fc6184913d21fe12d594e2c7c4dbb035a8f12d3c51f3b86d40e35a55aafa",
+        "measure.hpp": "00b9e079fa858e7c838c2ff70d6dd3f4b6623b14895c22d0b646c31ed4f30210",
+        "numbers.hpp": "5331357f0df870e327b569a1e0bf1a2bebdf6a736f6c0c064019782170f253e5",
+        "picker.hpp": "5470b77ef907d050a065aff0c3b50801d4ba2d09f0f47ec3f4481bc92300f1c2",
+        "pilot.hpp": "c6039275d6dc3067b84114b0d386e80ba73e897a93f21d79a9ec10a23a164d65",
+        "prefix.hpp": "17458cc9dc4c5f60cdc5066d2f316c89378a39e7ed82265c1a14bef27878794a",
+        "residency.hpp": "28dd929573ea794964c21ef3a3b35d05b6c1c8518ce3795f21bf70171ffbc7f0",
+        "scene.hpp": "b877a0c9b1c963168cd3b0eb2f42ca2beffaa700ff68d0a79455152768198065",
+        "surface.hpp": "faabce9aafae53b020d5d3f32c6380cdb69a60288c5c8219c80bb7c3bf510d0e",
+        "timers.hpp": "78665d92fa1ed62c04ff0bc542dff108cd2d87db754a0493ad25f0dee550eaf8",
+        "visibility.hpp": "44f4e1b4e2bb2f55b2eeae8644b053e760f2ab8ced291cdf0d3a1af00ddbdb5a"
+      },
+      "validation": 0
+    },
+    "idbase": {
+      "commit": "a06908925b34d11086a4c841a0cbdb8c9cff46d9",
+      "elf": "435be8fbbb7dbfde0689a46b3fc1fd508952359b17230a2fda85c5514f47fa9a",
+      "headAtBuild": "a06908925b34d11086a4c841a0cbdb8c9cff46d9",
+      "input": "dfadb12c347aaec9d7e93918a1f0cd2716ab935aca0b8bebab0cf2864954e73f",
+      "layout": "017158526715880d5c77734a187f72cc656e40384e4148439ddc8df077018b17",
+      "logger": 1,
+      "receipt": "99acf58db762219f3466af1016cec8ab63fb620fe86afdb9033b46ad7b9c1429",
+      "scene": "0ea70f6f87e9dd99f9d7f7e685852ba2482af74981b575bf1844fd847d12b19b",
+      "source": {
+        "adapter.hpp": "bc6d768c77726ca447821b40e891c8b30f30c2d918699c6ddae95ea26df61c18",
+        "additions.hpp": "bccf93d578b1965e4da27b806e436ac44252477afbdd71b593fdb163db3c4742",
+        "allocations.hpp": "4e212c472072eb4bf0f2d96d7ea6b42bba61c649b33351084ccd851224224a39",
+        "budget.hpp": "1dd4b5c63edb33a72b9dd3a1e0e370ca05312a88355850c766b412104b9d922e",
+        "build10.py": "442d7c5536833671a3b6518023280d06744d9b1353d6118bc496f3b898660dd5",
+        "config.hpp": "7a8edc9777713cd454d5a1691dda82ffbf2ca240b294f6589d0e4ee50f24d940",
+        "coverage.hpp": "e64ff16c38db871cf5cd36f724b5f06d57e8866a39a697a4e6966fbfb8221d51",
+        "dvd.hpp": "80d28d743f11de373c02991b1bc0ad21709f7cdf21cf9944065f3d47eb3ad61b",
+        "frozen.hpp": "bc1c8533e94ecb783c04e2f91f1f8494ae45450cae01452e4b55f39f35155b89",
+        "game.cpp": "58491e18bc11ec47a5079c2a97085748f8ea45588302c474293d6c2e941a7dff",
+        "material.hpp": "7704fc6184913d21fe12d594e2c7c4dbb035a8f12d3c51f3b86d40e35a55aafa",
+        "measure.hpp": "00b9e079fa858e7c838c2ff70d6dd3f4b6623b14895c22d0b646c31ed4f30210",
+        "numbers.hpp": "5331357f0df870e327b569a1e0bf1a2bebdf6a736f6c0c064019782170f253e5",
+        "picker.hpp": "5470b77ef907d050a065aff0c3b50801d4ba2d09f0f47ec3f4481bc92300f1c2",
+        "pilot.hpp": "c6039275d6dc3067b84114b0d386e80ba73e897a93f21d79a9ec10a23a164d65",
+        "prefix.hpp": "17458cc9dc4c5f60cdc5066d2f316c89378a39e7ed82265c1a14bef27878794a",
+        "residency.hpp": "28dd929573ea794964c21ef3a3b35d05b6c1c8518ce3795f21bf70171ffbc7f0",
+        "scene.hpp": "b877a0c9b1c963168cd3b0eb2f42ca2beffaa700ff68d0a79455152768198065",
+        "surface.hpp": "faabce9aafae53b020d5d3f32c6380cdb69a60288c5c8219c80bb7c3bf510d0e",
+        "timers.hpp": "78665d92fa1ed62c04ff0bc542dff108cd2d87db754a0493ad25f0dee550eaf8",
+        "visibility.hpp": "44f4e1b4e2bb2f55b2eeae8644b053e760f2ab8ced291cdf0d3a1af00ddbdb5a"
+      },
+      "validation": 0
+    },
+    "idlive": {
+      "commit": "a06908925b34d11086a4c841a0cbdb8c9cff46d9",
+      "elf": "5f989b12b57307bd00e3a2fa966c0d02fddda97fb19372d51e172f983cf21d2e",
+      "headAtBuild": "a06908925b34d11086a4c841a0cbdb8c9cff46d9",
+      "input": "dfadb12c347aaec9d7e93918a1f0cd2716ab935aca0b8bebab0cf2864954e73f",
+      "layout": "299edb162ad77b02c7bbf89a6b2f7bb5808e4e535eb423396fbe0b6ac8117746",
+      "logger": 1,
+      "receipt": "5112e7ac3578caaf521de5da8500cb1018be8b738087081ba0d5f68c31ffb75e",
+      "scene": "0ea70f6f87e9dd99f9d7f7e685852ba2482af74981b575bf1844fd847d12b19b",
+      "source": {
+        "adapter.hpp": "bc6d768c77726ca447821b40e891c8b30f30c2d918699c6ddae95ea26df61c18",
+        "additions.hpp": "bccf93d578b1965e4da27b806e436ac44252477afbdd71b593fdb163db3c4742",
+        "allocations.hpp": "4e212c472072eb4bf0f2d96d7ea6b42bba61c649b33351084ccd851224224a39",
+        "budget.hpp": "1dd4b5c63edb33a72b9dd3a1e0e370ca05312a88355850c766b412104b9d922e",
+        "build10.py": "442d7c5536833671a3b6518023280d06744d9b1353d6118bc496f3b898660dd5",
+        "config.hpp": "9f6d7fcab812c6dd9f8eb08f66e54baf2054b0f3ea2c993f39ed3622949e3756",
+        "coverage.hpp": "e64ff16c38db871cf5cd36f724b5f06d57e8866a39a697a4e6966fbfb8221d51",
+        "dvd.hpp": "80d28d743f11de373c02991b1bc0ad21709f7cdf21cf9944065f3d47eb3ad61b",
+        "frozen.hpp": "bc1c8533e94ecb783c04e2f91f1f8494ae45450cae01452e4b55f39f35155b89",
+        "game.cpp": "58491e18bc11ec47a5079c2a97085748f8ea45588302c474293d6c2e941a7dff",
+        "material.hpp": "7704fc6184913d21fe12d594e2c7c4dbb035a8f12d3c51f3b86d40e35a55aafa",
+        "measure.hpp": "00b9e079fa858e7c838c2ff70d6dd3f4b6623b14895c22d0b646c31ed4f30210",
+        "numbers.hpp": "5331357f0df870e327b569a1e0bf1a2bebdf6a736f6c0c064019782170f253e5",
+        "picker.hpp": "5470b77ef907d050a065aff0c3b50801d4ba2d09f0f47ec3f4481bc92300f1c2",
+        "pilot.hpp": "c6039275d6dc3067b84114b0d386e80ba73e897a93f21d79a9ec10a23a164d65",
+        "prefix.hpp": "17458cc9dc4c5f60cdc5066d2f316c89378a39e7ed82265c1a14bef27878794a",
+        "residency.hpp": "28dd929573ea794964c21ef3a3b35d05b6c1c8518ce3795f21bf70171ffbc7f0",
+        "scene.hpp": "b877a0c9b1c963168cd3b0eb2f42ca2beffaa700ff68d0a79455152768198065",
+        "surface.hpp": "faabce9aafae53b020d5d3f32c6380cdb69a60288c5c8219c80bb7c3bf510d0e",
+        "timers.hpp": "78665d92fa1ed62c04ff0bc542dff108cd2d87db754a0493ad25f0dee550eaf8",
+        "visibility.hpp": "44f4e1b4e2bb2f55b2eeae8644b053e760f2ab8ced291cdf0d3a1af00ddbdb5a"
+      },
+      "validation": 0
+    },
+    "ids": {
+      "commit": "a06908925b34d11086a4c841a0cbdb8c9cff46d9",
+      "elf": "e9bc40661efe96c212c24a5878c24fb97ff3338b9af21735383e9e3c71c9785c",
+      "headAtBuild": "a06908925b34d11086a4c841a0cbdb8c9cff46d9",
+      "input": "dfadb12c347aaec9d7e93918a1f0cd2716ab935aca0b8bebab0cf2864954e73f",
+      "layout": "1fdbabb6e46da9df76e97778083aef06cfc9b3be10e8933879f008d4020533a3",
+      "logger": 1,
+      "receipt": "fe4d8160731a957bf0067a3ccd284a6bd7d3763d866db1578dbee130313595b5",
+      "scene": "0ea70f6f87e9dd99f9d7f7e685852ba2482af74981b575bf1844fd847d12b19b",
+      "source": {
+        "adapter.hpp": "bc6d768c77726ca447821b40e891c8b30f30c2d918699c6ddae95ea26df61c18",
+        "additions.hpp": "bccf93d578b1965e4da27b806e436ac44252477afbdd71b593fdb163db3c4742",
+        "allocations.hpp": "4e212c472072eb4bf0f2d96d7ea6b42bba61c649b33351084ccd851224224a39",
+        "budget.hpp": "1dd4b5c63edb33a72b9dd3a1e0e370ca05312a88355850c766b412104b9d922e",
+        "build10.py": "442d7c5536833671a3b6518023280d06744d9b1353d6118bc496f3b898660dd5",
+        "config.hpp": "ccf4a82eb77563098a08ffc99665474fd3eb3ae882027c756ad7707cc6208d80",
+        "coverage.hpp": "e64ff16c38db871cf5cd36f724b5f06d57e8866a39a697a4e6966fbfb8221d51",
+        "dvd.hpp": "80d28d743f11de373c02991b1bc0ad21709f7cdf21cf9944065f3d47eb3ad61b",
+        "frozen.hpp": "bc1c8533e94ecb783c04e2f91f1f8494ae45450cae01452e4b55f39f35155b89",
+        "game.cpp": "58491e18bc11ec47a5079c2a97085748f8ea45588302c474293d6c2e941a7dff",
+        "material.hpp": "7704fc6184913d21fe12d594e2c7c4dbb035a8f12d3c51f3b86d40e35a55aafa",
+        "measure.hpp": "00b9e079fa858e7c838c2ff70d6dd3f4b6623b14895c22d0b646c31ed4f30210",
+        "numbers.hpp": "5331357f0df870e327b569a1e0bf1a2bebdf6a736f6c0c064019782170f253e5",
+        "picker.hpp": "5470b77ef907d050a065aff0c3b50801d4ba2d09f0f47ec3f4481bc92300f1c2",
+        "pilot.hpp": "c6039275d6dc3067b84114b0d386e80ba73e897a93f21d79a9ec10a23a164d65",
+        "prefix.hpp": "17458cc9dc4c5f60cdc5066d2f316c89378a39e7ed82265c1a14bef27878794a",
+        "residency.hpp": "28dd929573ea794964c21ef3a3b35d05b6c1c8518ce3795f21bf70171ffbc7f0",
+        "scene.hpp": "b877a0c9b1c963168cd3b0eb2f42ca2beffaa700ff68d0a79455152768198065",
+        "surface.hpp": "faabce9aafae53b020d5d3f32c6380cdb69a60288c5c8219c80bb7c3bf510d0e",
+        "timers.hpp": "78665d92fa1ed62c04ff0bc542dff108cd2d87db754a0493ad25f0dee550eaf8",
+        "visibility.hpp": "44f4e1b4e2bb2f55b2eeae8644b053e760f2ab8ced291cdf0d3a1af00ddbdb5a"
+      },
+      "validation": 0
     },
     "live": {
       "commit": "ad168e7e853577fcb06d72798cfe10e9119953af",
@@ -612,6 +850,96 @@
       },
       "receipt": "507ac7ae82474f0858057cbebebf96a86eb6767139e2f39d0e6e6f31a643a8bb"
     },
+    "base/long20-1_2_1_3": {
+      "config": "17 7168 1 20000 180 0 1 3 2 0",
+      "disc": "play",
+      "elf": "c894fc8db52d2673953ea19011cbdfc4288b7b0c6f1add5b24593a88374e97d3",
+      "raw": {
+        "H6.bin.gz": "25d630dbff0b31f07c184d93cef65d9a5ea575161d8ce399471fef73c315d9eb",
+        "H6.cfg": "46783f20d105b9632b1a77b27794992559e029dc3faad323e83d5d4068e3dce7",
+        "H6.done": "544ed1813efd1e49d1c9fa6fac3cefda1dfa6ada7dd4fcf02575c9b0172ad3e3",
+        "H7.sum": "cb3c2206638e58a4e1bd84458b62f2bbac775b7e629b5f0143a4e74619d125b9",
+        "guest.txt": "c15b2ed70ac26eb9df2598061c4d8a84182b43a538e612df6f56207550cd124f",
+        "host.json": "587cc65386eabd0118486f27de9e38411206f63db05f8cdca91ae8d21a9f22d9",
+        "summary.json": "d9535637afda2963bb660bbfd5d317e3505e75f3c73b4810322cb5ff793d9b00"
+      },
+      "receipt": "7905b1e8506e47dfb38bfaa5a084c7972c86cd87282d015e19363e7cb8f3b56e"
+    },
+    "base/long20-2_2_1_3": {
+      "config": "17 7168 1 20000 180 0 1 3 2 0",
+      "disc": "play",
+      "elf": "c894fc8db52d2673953ea19011cbdfc4288b7b0c6f1add5b24593a88374e97d3",
+      "raw": {
+        "H6.bin.gz": "cc2e639c6196349df8852c6ff042b2a3d207a19acb754bb53df45c966a06f7bc",
+        "H6.cfg": "46783f20d105b9632b1a77b27794992559e029dc3faad323e83d5d4068e3dce7",
+        "H6.done": "66683640dc8e4599d0b3a277fd44eed348885082d34e5e767eddc53b360651b6",
+        "H7.sum": "4070c91d9e84a1c497652a57a206be3d014466c241f7248ba1dc375e08c37707",
+        "guest.txt": "7c1c1e03bb9366e643faff856839b7b4260a7695cde1c13a17dbf0369df12319",
+        "host.json": "ff1eb75a97b76b9389e094499ef56c12277d31e18d62032dab0272d72bca3213",
+        "summary.json": "1b1350c7878918013e0f7bebab8f9b6745ea563355b3e3aaad1c0b5c2efcb599"
+      },
+      "receipt": "642bc9f0e69cd82347b7d16c8134b9c3cdda2ffd054e5f020bac2f9ecb385787"
+    },
+    "base/long20-3_2_1_3": {
+      "config": "17 7168 1 20000 180 0 1 3 2 0",
+      "disc": "play",
+      "elf": "c894fc8db52d2673953ea19011cbdfc4288b7b0c6f1add5b24593a88374e97d3",
+      "raw": {
+        "H6.bin.gz": "10cede7a41f380766260598d3d21929a7454aaae21aa42d00268bad2da16ee20",
+        "H6.cfg": "46783f20d105b9632b1a77b27794992559e029dc3faad323e83d5d4068e3dce7",
+        "H6.done": "66683640dc8e4599d0b3a277fd44eed348885082d34e5e767eddc53b360651b6",
+        "H7.sum": "4bd7168d8f1ea7db77dce26b886a79ce87de17bb7beb314e22c70752265ef9bc",
+        "guest.txt": "41d1aad63bc7a8ae6b85af1f83363d9543fe514cb146b67273cf3c811ae75d42",
+        "host.json": "ae35a4424dcb8224b732abe8827eb0f9ac3130fb8d8c5c93fc3bd8247e2bca0f",
+        "summary.json": "5311f1e1f7fe1ba06b17404d44b72de489bfed4ddc2f26d7c8c83d5eead94c8d"
+      },
+      "receipt": "5c41eb5b82bff4f0e5d05edb672a87914452ebb9ccee550347056d39c149fb16"
+    },
+    "base/long40-1_2_1_3": {
+      "config": "18 7168 1 10300 180 0 1 3 2 0",
+      "disc": "play",
+      "elf": "c894fc8db52d2673953ea19011cbdfc4288b7b0c6f1add5b24593a88374e97d3",
+      "raw": {
+        "H6.bin.gz": "8b6847f67a442910930fe8c07ccc3b3028b9b750e64fb3ac287743268de27d4c",
+        "H6.cfg": "909b2ee8e2d9ed45f5cab06cb8b0b33ce37f3b3f3eda8e2e2ad6a80490919924",
+        "H6.done": "b9304df5401366a868ef525613becb35ba176e9ba1e762f271811a3165c3ba54",
+        "H7.sum": "106f93d77898564187b1bad7aacad01d2b7d0a35c53517f1cd8d30e81a298e66",
+        "guest.txt": "4e8fcba580bd4e8897b2c458ed8f3f4f45a2873e695d0044f0a27efaaf8221f5",
+        "host.json": "7310f74e2133acf26354c79e3cf372d8a2575b387f977dd70c5c63e70f6fad20",
+        "summary.json": "4e1ad8867e4ee248977ca1bbd0f734e0ec576960d59554dde26afb549431bd89"
+      },
+      "receipt": "831a5634b0ff540cdd79ebc5723b41810443ead15ba13c91315ecdcc6ea105d5"
+    },
+    "base/long40-2_2_1_3": {
+      "config": "18 7168 1 10300 180 0 1 3 2 0",
+      "disc": "play",
+      "elf": "c894fc8db52d2673953ea19011cbdfc4288b7b0c6f1add5b24593a88374e97d3",
+      "raw": {
+        "H6.bin.gz": "acb4698f53aad62ee65be75adbb508dfed952ba4fa6b925d455f958db52186fb",
+        "H6.cfg": "909b2ee8e2d9ed45f5cab06cb8b0b33ce37f3b3f3eda8e2e2ad6a80490919924",
+        "H6.done": "66683640dc8e4599d0b3a277fd44eed348885082d34e5e767eddc53b360651b6",
+        "H7.sum": "e251e7f27142a44bb8dc79b4c025c3546df3db5f062a9ea0389ffb4d1c420a05",
+        "guest.txt": "0c8f7d2034c8b719d651084a5779c38ccff918e4d32a62339ff89532aa4f91c1",
+        "host.json": "b9133f5ea447e64b53e1f5c01aeff92c39818e15432e9d4f0ad340c4e9b401c2",
+        "summary.json": "45bdf5e57a76a47e5bec548e2a389c2e0bc7c97c4a3452851a7a48dc36de2e19"
+      },
+      "receipt": "4db82a4fd81c9e80c1a233f216395aad5a4f9b8e2ffa32f3d58ade5fc4ba8544"
+    },
+    "base/long40-3_2_1_3": {
+      "config": "18 7168 1 10300 180 0 1 3 2 0",
+      "disc": "play",
+      "elf": "c894fc8db52d2673953ea19011cbdfc4288b7b0c6f1add5b24593a88374e97d3",
+      "raw": {
+        "H6.bin.gz": "812861ff71822b35d932dbe8b9e61fdfef49c2baf48f94f23e41b165359ace1c",
+        "H6.cfg": "909b2ee8e2d9ed45f5cab06cb8b0b33ce37f3b3f3eda8e2e2ad6a80490919924",
+        "H6.done": "b9304df5401366a868ef525613becb35ba176e9ba1e762f271811a3165c3ba54",
+        "H7.sum": "0e6dbf588177c4d1e8c3cd79edc863a9b789ba44b87a127d00254ac572eb2baa",
+        "guest.txt": "9e974462fa3d811cdfddf7d4be567e69500de812c56ce0997bd41c46e72c7748",
+        "host.json": "5b6bff24e0e6570fcd3913f91a125ef7d422a50753e9354f067fd01f725e2b3b",
+        "summary.json": "ea1e6db8d335580d2bee5d40166ec2e90cffd3131a6d674e509c8b0dc40a0a3a"
+      },
+      "receipt": "5023d9b05d442c5e00c4cfb9d546d97bcb0a9215e0cf4df0056e156d69dfd001"
+    },
     "base/mix_2_1_3": {
       "config": "19 7168 1 540 180 0 1 3 2 0",
       "disc": "stage9",
@@ -671,6 +999,21 @@
         "summary.json": "28ba90aafb87b1400fb70c808b4f46bed81f27a81f011d06ac1a9cb1e77956fa"
       },
       "receipt": "d1f76bdb9a33bbaeb8b3217d1837117d4d0746acc4b441f8b17a2e148c2f4cd1"
+    },
+    "base/reserve_2_0_0": {
+      "config": "20 7168 1 800 180 0 0 0 2 0",
+      "disc": "play",
+      "elf": "c894fc8db52d2673953ea19011cbdfc4288b7b0c6f1add5b24593a88374e97d3",
+      "raw": {
+        "H6.bin.gz": "1bce9277040b023577e35b1467d130fd3d7cb4ea2945279fb5afc6561da28c89",
+        "H6.cfg": "22bae9733c0a0214e435659fd8fd10ea91fd5da1d655e8bb584570298b2f004a",
+        "H6.done": "938a36cf7ba21ac6dd432b67557b136206d8cce3285c35fc433cbc0d77061e32",
+        "H7.sum": "3d8a36b16698e1973a234c882f85da8ef48a1f0c9c5f60fec2a5310f65dd211a",
+        "guest.txt": "e0e071b8d4a6dd19f0c5dde27927a6f996e8f0a2a25ea8188936d0e0323b1af0",
+        "host.json": "9aa7aaa11f9347eb7a86ac3c51657c089816c0f04ed30caaa43cb7af695d4bc1",
+        "summary.json": "94b1eb3f38c35ae87d54f16341e648b3eebc94c53c8ac2c253bf27cf7cbec9e4"
+      },
+      "receipt": "d869c9cb7ee43d9407dcc52fdb7aa17d47fad65905a07070bf9f253608598371"
     },
     "base/speed20-1_2_1_3": {
       "config": "11 7168 1 2593 180 0 1 3 2 0",
@@ -866,6 +1209,70 @@
         "summary.json": "787439822cc06d3f908f026d963d0660816bdd011d91deb4de75fceaeb584b32"
       },
       "receipt": "c84723172d77e4b8614734d0eb12cadc7b5f46f671d9bcc2d3edbdcbeddad17c"
+    },
+    "baseproof/blind_2_1_3": {
+      "config": "16 7168 1 845 180 23 1 3 2 0",
+      "disc": "play",
+      "elf": "5b1e5be60867f83af074bffe9f6126848e06fb6cd20bb1db9e4dd0b5f48cb71e",
+      "raw": {
+        "H6.bin.gz": "98ea3ae09080862d5fd2b1234cdc56c47b51af09106a57d366b788c7035542a3",
+        "H6.cfg": "c0474a4b6a7025f4980265252ec12d20389a810c552aa92e470b694804289ce8",
+        "H6.done": "e0b98f03c5c77eafb4a4758e91e520334bd59bf8cf4fbbd2cf7d45143da9051e",
+        "H6.xyz.gz": "7f861f266599860c5c2f4fba37640dfe0eb25c9f422655dddf79b63cc8949f9f",
+        "H7.sum": "697e70435dc9848db4204821f5ed49e97004b0249e8fc12b708475ec5dae8f43",
+        "guest.txt": "b913f78f9b525bb334c928db4ff3fe7d8c06e9fce50d647599acb6d31c2deb5a",
+        "host.json": "709e43e1b71099e1124443be5368d6383cf4f5ad900bcb626a6a097676a02750",
+        "summary.json": "e69cb2913a26a7aac33f7bb2f62966b68a4a26d271924266e2ee74ad43469115"
+      },
+      "receipt": "c378ac63e77bc5cde1e87e1d2d767c851312d46bc130bebfed8a038c45b952fb"
+    },
+    "baseproof/mix_2_1_3": {
+      "config": "19 7168 1 540 180 23 1 3 2 0",
+      "disc": "play",
+      "elf": "5b1e5be60867f83af074bffe9f6126848e06fb6cd20bb1db9e4dd0b5f48cb71e",
+      "raw": {
+        "H6.bin.gz": "8683cd9d95c53800c02e0f04355a660ab162eadb85f80ba5ab4bdc0e5d78e56d",
+        "H6.cfg": "cb115cf5b4cd1fafcdf033b83b1c4bd1f24be172edfa73847223ad43eb191337",
+        "H6.done": "e0b98f03c5c77eafb4a4758e91e520334bd59bf8cf4fbbd2cf7d45143da9051e",
+        "H6.xyz.gz": "5a21e32069c3d8707f043064a1e025a816d6ca52bb00bb1f07e6fcc98a5472a2",
+        "H7.sum": "71e85b1f7d07d05b3f84bec6be58fd5011188184388d1b0be995494955ed1b41",
+        "guest.txt": "23a3015330c34346e8ab7814cd66d4b0de90a7cdd05cfafce396782d8710af3e",
+        "host.json": "d7745a529acdedebd526214dd729deeef99fa976ad8e680886328c424d9499e4",
+        "summary.json": "f0be39d0463c0cfa7d60ccf56ea06e6a81555cb70eb657f8135dd3c2da03dbfe"
+      },
+      "receipt": "6ad824bc6752450669b376d554f340dcc68d41c7013ced61e1cfe9c64f1b5fe8"
+    },
+    "baseproof/speed40_2_1_3": {
+      "config": "12 7168 1 1407 180 23 1 3 2 0",
+      "disc": "play",
+      "elf": "5b1e5be60867f83af074bffe9f6126848e06fb6cd20bb1db9e4dd0b5f48cb71e",
+      "raw": {
+        "H6.bin.gz": "fff95ca3210434a421693e54d6b39b86a23f1729a8063db7cf701b46038c25da",
+        "H6.cfg": "85a7f71a2e676247c80444112a6a6b8ca5f6ff26c363d1215c7116f50901efac",
+        "H6.done": "e6416f8e807d6c5dd2b71e1873013afa4549ac5c2be963a246c3f91107f9bb24",
+        "H6.xyz.gz": "bc96372ce1bcccb5537d8c7b150ed5e2b1bb967088d46e5c5b599eb694f51e37",
+        "H7.sum": "c0cfd86b5e12d62d56dc414349898578f983ce4d1246cbf9938c8b0f4e6a5113",
+        "guest.txt": "059b1c052592d933d95579ef090b4f338bc349b4dbdb296cf15a21db5514d4d8",
+        "host.json": "83349178ea03b19e31858732c93d6ddcfa8daf2653e6b1b84cb412733a5daac1",
+        "summary.json": "ff71a47cfb0df321fc9e84b6a92e6ff2668c1f206e7a62b8c216d0e5a79eb80d"
+      },
+      "receipt": "9aa390b4843eff4fcc24ecd4bec1e79e87b5ca5ef81e52a647b1a24dfcbf3516"
+    },
+    "baseproof/start_2_1_3": {
+      "config": "1 7168 1 220 0 23 1 3 2 0",
+      "disc": "play",
+      "elf": "5b1e5be60867f83af074bffe9f6126848e06fb6cd20bb1db9e4dd0b5f48cb71e",
+      "raw": {
+        "H6.bin.gz": "0979f1841a88b90c97285c07ee4354aad8361654e7d2d29190d752ba362ddd91",
+        "H6.cfg": "802375220f34e4a4551b6c6be2dc70e2e9b29f8795f9ef269b7a5fff79634a2e",
+        "H6.done": "fea1cf477dad3df6446c0933e64ef9eabd6b6dbbac62e5a2c517c243278b8d3f",
+        "H6.xyz.gz": "ce4d0361d41d59d731387d9369f897e83e243c4625518b23b9bfdecbf520c764",
+        "H7.sum": "89d27008ed6f33f18df07a17ec4917f317a160370db528ff9938554bf86d95d2",
+        "guest.txt": "694c612f784a661cefaeb491271d77c5a511155ce83a91a214ecddf162b1333c",
+        "host.json": "e4ac8c0bf5cb5b62ea576495f9f972fdf94c568f21905b1f558a2c9ad79145f2",
+        "summary.json": "f623d2355891e94a26a9bfa507b8816bd7c01a0a277853c4e6faa741e30daf71"
+      },
+      "receipt": "d483e47e5dffd529c15d42e2e325ac4c97c140b3afc7addcfd477b6972df0f17"
     },
     "compact/diagonal-screen_10_0_0": {
       "config": "6 7168 1 800 180 0 0 0 10 0",
@@ -1124,6 +1531,96 @@
       },
       "receipt": "d7caa888e9af16e268dfd6b56008dc5b3d104a46fcb02bb49a2c4e05216af6d4"
     },
+    "live/long20-1_10_1_3": {
+      "config": "17 7168 1 20000 180 0 1 3 10 0",
+      "disc": "play",
+      "elf": "dbbe1fadc8a50fdb3ab5494559cf444f293ddd525bbc68d25ba07a2fd2617a6f",
+      "raw": {
+        "H6.bin.gz": "1619a7e68924115d0155e8044606e285161c2391b6fed9ab8a751126a2383e6c",
+        "H6.cfg": "a4868a6fee81b966995850b538e1eeaca212e2e0bec75e1aa4b989a5c6808346",
+        "H6.done": "b39cc9be86363c1dfe777c867adcc7841b2682b0806dd4bf165796337d53c0f0",
+        "H7.sum": "dd1cd0a60b01fca8be9c8312841d95ed799124a88d87367dce8fed7b0c967a5f",
+        "guest.txt": "088938650c6b8c72e57a68b38d1d057e9ca66e9739ebaefbffa294fc709ea1ce",
+        "host.json": "1bcb77a1cc2ccc5791f2bad3d0b798e55a1d22cb14bfee8937c16143d4bf22ac",
+        "summary.json": "ccbf4838cb175255fa4ddbf56fe95229ed7c4608db1e893565ffeb9a72ced50b"
+      },
+      "receipt": "deaf81ca7a7436eb3135157a260d4c3b59b68fa1eaf87e213bc7f110f66cf341"
+    },
+    "live/long20-2_10_1_3": {
+      "config": "17 7168 1 20000 180 0 1 3 10 0",
+      "disc": "play",
+      "elf": "dbbe1fadc8a50fdb3ab5494559cf444f293ddd525bbc68d25ba07a2fd2617a6f",
+      "raw": {
+        "H6.bin.gz": "f9ff8e53cb5d29159d6d11546eaf1b1a05bd6e26983ea18bafbf44cda0dbf9f9",
+        "H6.cfg": "a4868a6fee81b966995850b538e1eeaca212e2e0bec75e1aa4b989a5c6808346",
+        "H6.done": "8840270fb525e7f43e411b0a8a8e4231e8b65089954b172333da7c4b316d4753",
+        "H7.sum": "67cfb3c118794e12bec26b0998f96084acce97db425b1975ef4752b4bacc20e3",
+        "guest.txt": "cdbeab47830a2cad5b82537f0f41494fae4ef5c2a5482cca0ca5547a8a5788aa",
+        "host.json": "5cc3d830aed87700653ef4da0179b8238003f9fee903bfe22f978f2a51b733f9",
+        "summary.json": "4b9b49af82bd317861246724379b0b0893d381e10f7be30556524582ee24f23b"
+      },
+      "receipt": "2aa801cc6883914a2b206c081500f7f7f4a7ac6a56a5242104a3af9df99dbeae"
+    },
+    "live/long20-3_10_1_3": {
+      "config": "17 7168 1 20000 180 0 1 3 10 0",
+      "disc": "play",
+      "elf": "dbbe1fadc8a50fdb3ab5494559cf444f293ddd525bbc68d25ba07a2fd2617a6f",
+      "raw": {
+        "H6.bin.gz": "a1fbf36eb00180a1bc44e93adc44adfdda3f55821f57d4b34fa37da070fab12f",
+        "H6.cfg": "a4868a6fee81b966995850b538e1eeaca212e2e0bec75e1aa4b989a5c6808346",
+        "H6.done": "8840270fb525e7f43e411b0a8a8e4231e8b65089954b172333da7c4b316d4753",
+        "H7.sum": "96f44ab2f3d52a66063eb102506bbdc749b0df40f6a0c97a9af4ad6ee2cd48c5",
+        "guest.txt": "8789b431018dbdc14e3a3ff8dc34dbbe5333d62e4889e0396073773a6c432104",
+        "host.json": "7fd49eb56152decccb38766ca0988edbdb2b339c9bfb512ba087f03d54949efb",
+        "summary.json": "a85474bce89a8c34e9ada25708755901fac8db3672e2591b9583aa27d6c552a2"
+      },
+      "receipt": "86ff8c045423f969be6f6cc5cc181f6b5b9a80f88599fdfe43c77d12ff14e963"
+    },
+    "live/long40-1_10_1_3": {
+      "config": "18 7168 1 10300 180 0 1 3 10 0",
+      "disc": "play",
+      "elf": "dbbe1fadc8a50fdb3ab5494559cf444f293ddd525bbc68d25ba07a2fd2617a6f",
+      "raw": {
+        "H6.bin.gz": "a8cb129eb4bea744b344e79ae348664d6f432c14fef7b967a931f9fb69b61f83",
+        "H6.cfg": "7913a93a91d1e0f55d4367315d4c4afb85dca9a28b12a052f374de8864eb7f0d",
+        "H6.done": "b39cc9be86363c1dfe777c867adcc7841b2682b0806dd4bf165796337d53c0f0",
+        "H7.sum": "87cab4e6e23587341b82ce8945b84482b0cf71a7c804cb4cf654efdcf05e7319",
+        "guest.txt": "3b13a03e54e30195953a40f32341d84a144c4f2c25f9cecd056454ff9fa9cea0",
+        "host.json": "1c657260ef2072f3494ac5254a33c1ce5bb52605472cf543968c4b015fd71b9b",
+        "summary.json": "427b5b96f5a038f91c5472f9645a1a38703b5c65f61f7563a8c0de40b03e3c8c"
+      },
+      "receipt": "f6c061d20d1fbeab094f36f1754aaa72d3780cf51dc9525fd8729c072f5c8184"
+    },
+    "live/long40-2_10_1_3": {
+      "config": "18 7168 1 10300 180 0 1 3 10 0",
+      "disc": "play",
+      "elf": "dbbe1fadc8a50fdb3ab5494559cf444f293ddd525bbc68d25ba07a2fd2617a6f",
+      "raw": {
+        "H6.bin.gz": "6d89ab6e57b15c5d4b1e0154a48b80dab1650579619ab5d31c7b617ffca6dc0a",
+        "H6.cfg": "7913a93a91d1e0f55d4367315d4c4afb85dca9a28b12a052f374de8864eb7f0d",
+        "H6.done": "b39cc9be86363c1dfe777c867adcc7841b2682b0806dd4bf165796337d53c0f0",
+        "H7.sum": "8b520d33a93b2cfd079af6032843d7f7f99f88124a9a07d2682a9ea1d28d3faf",
+        "guest.txt": "fe7b7fe4143625528782887e5d4373613b3f376d72fa470f43e50c415eac3a15",
+        "host.json": "a57d403c303a09e0e546532b9bd12a6315c1dcb6606667058aa88b58979db73d",
+        "summary.json": "3de02beb782df21947aae40920859a9f9481bd6ad82fbac5c7c76afbe60ffe38"
+      },
+      "receipt": "96c83619c87872cce23fd8948576a03e48ebace030e84faacbf229dc23392b20"
+    },
+    "live/long40-3_10_1_3": {
+      "config": "18 7168 1 10300 180 0 1 3 10 0",
+      "disc": "play",
+      "elf": "dbbe1fadc8a50fdb3ab5494559cf444f293ddd525bbc68d25ba07a2fd2617a6f",
+      "raw": {
+        "H6.bin.gz": "7b3b21a3e5f7f0c414851538f5e5065d032226345e7866f8f1039220ea680058",
+        "H6.cfg": "7913a93a91d1e0f55d4367315d4c4afb85dca9a28b12a052f374de8864eb7f0d",
+        "H6.done": "b39cc9be86363c1dfe777c867adcc7841b2682b0806dd4bf165796337d53c0f0",
+        "H7.sum": "c09df96b9960f424fa2063efc33bc79121789eb2cb65a9ab89561cfd439ba955",
+        "guest.txt": "20e2a31932695fe837cc0e0de40de9d5b94269e6f367a8e9f6fce943e2b845bf",
+        "host.json": "a460d9bd8b5b8d172b54ba5ba6844ede963767219597c627eb89c673e089ab9f",
+        "summary.json": "bc57d5f2ab06653ae1e94ea899c42717b226d909bd68494b9e994a7e7ba6000a"
+      },
+      "receipt": "a78f1e78c84019fd0d57580df7b3d2c78cb91dc3c8505ef608b111e9a892686a"
+    },
     "live/mix_10_1_3": {
       "config": "19 7168 1 540 180 0 1 3 10 0",
       "disc": "stage9",
@@ -1184,6 +1681,21 @@
       },
       "receipt": "8a08ec2cf8c61c73d7d0e08fe6bab554386be1ba1dcc4fadec4a20203f0c3e6a"
     },
+    "live/reserve_10_0_0": {
+      "config": "20 7168 1 800 180 0 0 0 10 0",
+      "disc": "play",
+      "elf": "dbbe1fadc8a50fdb3ab5494559cf444f293ddd525bbc68d25ba07a2fd2617a6f",
+      "raw": {
+        "H6.bin.gz": "be5afb8e1c19f2399781c75bc2ae58babd8299a5168d7cfa9150fdf1a1125e50",
+        "H6.cfg": "d0cd9bad7e42e8e6760cde78a6c1407034b85907a89ae86f2c8e043baedf6f2a",
+        "H6.done": "6fee4d7b5553aa66a3a4032a97a8661ccbdabecb6dbebb563327ca4432aa3143",
+        "H7.sum": "cb1fdeb07f87eb6db4a31f10049292d09b997c869010d1401cfc3440e495c9b8",
+        "guest.txt": "1fb6f66b7e780f2dbdb5bb720bfc6e74d77f8d51b564c2ad29afedd7409fe1df",
+        "host.json": "b1e7b78a8bee27ce9b41e483957495155546098a03ee2b48c8726e5790dc9144",
+        "summary.json": "40c0952e2c8537de8ad2bd7f752ef852a8c982e518618c75397098a0effaf10e"
+      },
+      "receipt": "073e69383a628f55240f90efb916075af93dba487b21c2f50db0d5d11b341942"
+    },
     "live/speed20-1_10_1_3": {
       "config": "11 7168 1 2593 180 0 1 3 10 0",
       "disc": "stage9",
@@ -1228,6 +1740,21 @@
         "summary.json": "3300d25cf2f4d3c084994aeeb20a162b0cdeea70d638c5d43acc7ed9c2eb0433"
       },
       "receipt": "7db177a576a7132142c70d6637253b20bd85a676e1df51ecaa4e4bb1e430b11c"
+    },
+    "live/speed20_10_0_0": {
+      "config": "11 7168 1 2593 180 0 0 0 10 0",
+      "disc": "stage9",
+      "elf": "dbbe1fadc8a50fdb3ab5494559cf444f293ddd525bbc68d25ba07a2fd2617a6f",
+      "raw": {
+        "H6.bin.gz": "01e194f8e67a737512d89ef43a3826c7d26f103695036cfa400fae4f113f3224",
+        "H6.cfg": "777453cb3e5dd605ea0357bd4f71822901d8a18249fef0d4a5c3524b70194113",
+        "H6.done": "4de54ddde2afd5b46b06992da0ceeb02220fea97f1c9d8dc622119110b4790c8",
+        "H7.sum": "7a9d359e89b23e522bb6f12a9daafb322442cd39054ea10d5658234a7bd67545",
+        "guest.txt": "d0de4b39d798fd672cd7c5a66caed63db467893a22927b323750d25a1202e2b6",
+        "host.json": "62ae6e69176bc6730cbb9521dc611692dd34848f19461187d6d7e3e6f4f11ffb",
+        "summary.json": "2400ad4e75bde6c67525178f3ce0192ab48789ec8f11d2bf38c976be8abd9597"
+      },
+      "receipt": "923317b720822af6555484fc55fd5b612d77cae6b5801fe2e01485015f5e8240"
     },
     "live/speed20_10_1_0": {
       "config": "11 7168 1 2593 180 0 1 0 10 0",
@@ -1288,6 +1815,21 @@
         "summary.json": "48578efe0bb4955ed0a31766a8c2e9210647070aaba7da61a1b6c6aa57dce15f"
       },
       "receipt": "188df9e28e4a377a19513406133b1031e528d8379bd930db2014b9fbbe715ac9"
+    },
+    "live/speed40_10_0_0": {
+      "config": "12 7168 1 1407 180 0 0 0 10 0",
+      "disc": "stage9",
+      "elf": "dbbe1fadc8a50fdb3ab5494559cf444f293ddd525bbc68d25ba07a2fd2617a6f",
+      "raw": {
+        "H6.bin.gz": "7ea7d8b9ef004ae7945372e5f22cacc0b1c60de288dc0bf4bdb282cd0dc37c12",
+        "H6.cfg": "608beead2b7b58efcdcf541abc9f82894f82e09f044584c8f23d34dd92847e89",
+        "H6.done": "dacd369ce3cf14042d206a0b4a1c4f9bca4ff789ab0cd0a26bdb7eda256b7fcb",
+        "H7.sum": "f363ad94c9c1b28781518d6fc58e57db1278ce90a318b98bb3370b54b21988a8",
+        "guest.txt": "2d5cde517e8985f0a42d19d5876541c2b850ea3a07e6409e12a9c529c6bb4704",
+        "host.json": "59008a30a56511b0ea99b8fad742a26a1463755a6e08afb75c38818f47a7878c",
+        "summary.json": "689b8e8e9fa370086d2549a3a759a332b668d2255b01a1a91a498e920f3ea908"
+      },
+      "receipt": "2f2c8ebeafe7003ff78c6336bbbc0af6029b1dd70c2d7aa3007ec7ced0dff4fc"
     },
     "live/speed40_10_1_0": {
       "config": "12 7168 1 1407 180 0 1 0 10 0",
@@ -1414,6 +1956,204 @@
       },
       "receipt": "bf39155aec1764a54f4f4f974d3a15c0cabd0d0082ebf854f8eed93c90cdf204"
     },
+    "pin-play/mix_2_1_3": {
+      "config": "19 7168 1 540 180 0 1 3 2 0",
+      "disc": "play",
+      "elf": "1d7bf9bb7c33ebb81a592e99a144b68cb3a0abdc5bb6bf5d761a6aaa9c590fdd",
+      "raw": {
+        "H6.bin.gz": "f9736cecce25b7ca50d50720ec809db9987bb5ace40926475ffb1379a85604c9",
+        "H6.cfg": "c6e804cf15d4ec87e0c161ba2c4aba99f7eb05256c6341e2f4ee41768e7c6884",
+        "H6.done": "da3d6333f25e15be9900c8c6c2db4915b4ccf6b1b2e8974e3b76c7fdf19c365d",
+        "H7.sum": "c7826fcb75015b5679050752182125e6006ef2cb1b6a95ddd94bc28ab6edf420",
+        "guest.txt": "0a972b312f7cfadec3911d8af422b6fb4bf1bf0f05c6c707c2b975d0f63dd4d4",
+        "host.json": "66e90c15190fbe21bf1625f591cf24313a8a2962acb0fd9b97a23c432a1dbae7",
+        "summary.json": "7d2993db238d86bffa04f1a2876ca6335de7f143f200be20106da6dee5defa13"
+      },
+      "receipt": "9e69a39b96bcd1015bd90187995f4746e45e79115f4dfecbd8d31a7ecb960778"
+    },
+    "pin-play/speed40_2_1_3": {
+      "config": "12 7168 1 1407 180 0 1 3 2 0",
+      "disc": "play",
+      "elf": "1d7bf9bb7c33ebb81a592e99a144b68cb3a0abdc5bb6bf5d761a6aaa9c590fdd",
+      "raw": {
+        "H6.bin.gz": "233c374b29269ead1995d0dcd4472d64bc2bd3235d1ab1307b31ad6a940760c1",
+        "H6.cfg": "5b7ed6734927d7c1b830edee659cdacc5fa225dc22c74214312181888b445a52",
+        "H6.done": "2a6d6cf98975aceafe7516fb448f582b456009bde1c6ea0600f8e124fad60bda",
+        "H7.sum": "eac72bea6f3365e8fd4f4c85347e32fae10ed8ad68ded177de9d7b9bfdfdead6",
+        "guest.txt": "52e4f701695fef87092638000c8fa504ac02cc36257a6b326f0aecfab53aba50",
+        "host.json": "baa3872c707ff619d96fe7beb3781ef628e7e4a5fda2d1c174a31b74df771ee3",
+        "summary.json": "a5e918df82579b321f6a90a960bd19d610eb6b09a05cb63203574b1bcfaca82c"
+      },
+      "receipt": "a4856d68a04d3e484cc82994281079797d01e9dd7fb09fb37605c0acd281ff89"
+    },
+    "play/disc": {
+      "config": "disc",
+      "disc": "play",
+      "elf": "d7c73746cabdafd50bd458748ae2774a45080fac6d97b68b699f77fd9b474d42",
+      "raw": {
+        "guest.txt": "c5688d93fce5212c026e62aa45bcafe072b19bd809a7db21f643684c37be7052",
+        "host.json": "ce778f0360b51b9074fe67efd7139a540ce6dde2f3a9e6562ec90c4569cae396"
+      },
+      "receipt": "f8a3e30bc18be03a639c5e22955143bf2f55b3bc52b6ed52e1db430549a944bf"
+    },
+    "play/mix_10_1_3": {
+      "config": "19 7168 1 540 180 0 1 3 10 0",
+      "disc": "play",
+      "elf": "d7c73746cabdafd50bd458748ae2774a45080fac6d97b68b699f77fd9b474d42",
+      "raw": {
+        "H6.bin.gz": "1f8314bf676457340125d51fc16f9b637c51a357ba4825276068106f4405c81a",
+        "H6.cfg": "d332f35cb2543ab4e1c653e4b8c543bb0be50df55b9bbb0e7a16075111859912",
+        "H6.done": "66705d19d8139d77e921ce4b0a1cc40deb682fe4f715a4ca28e96ed6449515a0",
+        "H7.sum": "c90e21da4e95fb1e8bcc5f1f8643155f0c63f987768da68a752dc880bdb4a56d",
+        "guest.txt": "8382b01bb64eba8e3a59eaac082b2d589c6ca456626ab3f445031b333518260e",
+        "host.json": "19ea514678957951671aa9fd34ead819c103698d1ea955bc2154c2dabd0a1430",
+        "summary.json": "51e834d5cb50b8c5620cdf3f1955501c7169843a90187231e37dbb292fb55717"
+      },
+      "receipt": "5676ba611f6f86d3ac5dfcb1f62d06389974e37bde0ae416ec70abdd6e09f72b"
+    },
+    "play/speed40_10_1_3": {
+      "config": "12 7168 1 1407 180 0 1 3 10 0",
+      "disc": "play",
+      "elf": "d7c73746cabdafd50bd458748ae2774a45080fac6d97b68b699f77fd9b474d42",
+      "raw": {
+        "H6.bin.gz": "aac40777344840ee4fafbe770a5dc715f294493a93e80ff3a4b608244f2c9206",
+        "H6.cfg": "614646d6ba1754ad5a82268a5d35a370b5e250e132b7e51d1540b48b7098535a",
+        "H6.done": "706446b36e6afb13428de4aa40df84570fbc7f867e76f848a4adf6ca93b5d2ae",
+        "H7.sum": "e5f596cbb4c4fabc97e297b4fc7a348e7dc2650ef464e05f81e06a0b95f9f98c",
+        "guest.txt": "6a0dfa8f1c8ceb9dacdb559457e24a781c1baec5ee58b05262e72f8d30ac8e53",
+        "host.json": "eaba1dc79bbb7bd8e8e1ac23ffc34ba40f11a98fd34187f42f6ea164bd09efc0",
+        "summary.json": "f469ff4b85262666441320b4a64a15e893cdee032ff10534d2c0ad9942bb3c4f"
+      },
+      "receipt": "6cc29b16ebaa2aa281a2f73096184c001e6d7d846139e1dd0e2861121893a7d4"
+    },
+    "proof/blind_10_1_3": {
+      "config": "16 7168 1 845 180 23 1 3 10 0",
+      "disc": "play",
+      "elf": "73cac4eafcc7562610d85dee218954dd2b48fcc0a108c3e0894067f462cd9c5e",
+      "raw": {
+        "H6.bin.gz": "39ce216264be54e98369e61fb5ec8b2193649a430c032351ef74630e45d72f99",
+        "H6.cfg": "6170bc22e6d5850fea8406fc5091e26da2390bf8da8a588059c7e7b6d0fdf85a",
+        "H6.done": "b8093c8f3c4714e0ff4e46c574b1d718cb7ab91d36a5e594ccfbbaad1e971cf3",
+        "H6.xyz.gz": "7f861f266599860c5c2f4fba37640dfe0eb25c9f422655dddf79b63cc8949f9f",
+        "H7.sum": "10e891a92f16a437cf1725a1a28e7405a0ea4923418db5d7df9f199e5cc99d39",
+        "guest.txt": "fad2ef726af55a5c464651086d02be717b1fb8bbbe178b4c3faafd18d1e64660",
+        "host.json": "47954eb37b705c8e8250036ef181f8cfaf913a6ee78faed9b25ea7bcc31267f1",
+        "summary.json": "2b7a58e5cb58cd72c5ddbe019e6f833a70a4213c311e6d31e27561cecf84b5c5"
+      },
+      "receipt": "ef17d6b8e647b547c39cb880d478bbe11a20ad2f75d408ae9027448c622b1096"
+    },
+    "proof/fault_10_1_3": {
+      "config": "3 7168 1 430 0 23 1 3 10 0",
+      "disc": "play",
+      "elf": "73cac4eafcc7562610d85dee218954dd2b48fcc0a108c3e0894067f462cd9c5e",
+      "raw": {
+        "H6.bin.gz": "73f2fcc02520a214165caa235593e52ecdd966f47bf2f15da4cf22af9d395e85",
+        "H6.cfg": "c6f88fb7ec88c01c672e7355ffe436a84bc2c787e3e46899cbd54c6b84dce123",
+        "H6.done": "12dac917dd5d908bc8daf8de617099693549e0854f10a798e2a500049c4a3939",
+        "H6.xyz.gz": "b962578a3408206414fd6c55e3163deeada635a08a6c7dfc256c0b87aa487f7b",
+        "H7.sum": "489b4331899e8b615f341f0a368d2e3b7460233b4fddfd3071a8e9c845e80a94",
+        "guest.txt": "4c199bffd0a00697719a4b3800f423516a62035c799ffb5dfb246b8de70fe683",
+        "host.json": "d7e7a4eeca6918bf751f2169796324bc6b228ba7026239c01006fff725ecdb55",
+        "summary.json": "3c73888b41b70ab0e3c3717942bdb7467f9eac79a9c1e656aaafc54ae89e2127"
+      },
+      "receipt": "48eba79505e7ceb5c9d760813d1de1d64e43f0f56d55bf1b1bea1398e90b946d"
+    },
+    "proof/mix_10_1_3": {
+      "config": "19 7168 1 540 180 23 1 3 10 0",
+      "disc": "play",
+      "elf": "73cac4eafcc7562610d85dee218954dd2b48fcc0a108c3e0894067f462cd9c5e",
+      "raw": {
+        "H6.bin.gz": "756c0c94a36b30daac66c270036bf5962d8806ad38ad3a86baf2d9b14f5287ef",
+        "H6.cfg": "d90ecb22abeee2feb0c42e33c4f22e2ae01d8fc00ed718630fe4596d15cf69af",
+        "H6.done": "b8093c8f3c4714e0ff4e46c574b1d718cb7ab91d36a5e594ccfbbaad1e971cf3",
+        "H6.xyz.gz": "299412216ff3ccf87d58fb698860a964c4a565c084a3fca810eec2d3a2b544c1",
+        "H7.sum": "85333313f9fd8c189e61494d7b5294015b8a22a46239b164e5bc55d3ce4b26df",
+        "guest.txt": "706744ad1897f5cf1a73d921cefb94487fabc38c517f304e143e2e235cfae417",
+        "host.json": "2866cc11ad14de758727295b2db7ecd93fa74b887370f22b7270dcc712490fb3",
+        "summary.json": "fb1e4f5d64d871a0dbf3e2ee68f40eccfa8e861d02f351eb0eeb8e01cd68a8f7"
+      },
+      "receipt": "c6205b672f698c86b4b6705c4705c7534d25fdab1613b36efc24a244ab384aee"
+    },
+    "proof/pivot_10_1_3": {
+      "config": "15 7168 1 180 180 23 1 3 10 0",
+      "disc": "play",
+      "elf": "73cac4eafcc7562610d85dee218954dd2b48fcc0a108c3e0894067f462cd9c5e",
+      "raw": {
+        "H6.bin.gz": "1a7abf43cd905adf88fa9c7fc72d6e57f6cb8b2aeaacb4f463dbf28d5577850f",
+        "H6.cfg": "d06e9b82c41731476de31c67bb2ccfc78b528cc10ef76e1e6a623cf1911e1d9b",
+        "H6.done": "12dac917dd5d908bc8daf8de617099693549e0854f10a798e2a500049c4a3939",
+        "H6.xyz.gz": "d8d8c6ef9b1746e1bc37110f769863ec3a48990bcfb0be03a25de70004e8d5de",
+        "H7.sum": "8e96758771c228e8b6a7ae65d9eaaa1cf20b7b6db0a2962a645ee9a053f9b600",
+        "guest.txt": "eabca4d061125c236d62d617cc51c8ef487ae1fe1de023e4ad8e37999fab070e",
+        "host.json": "5e2fd8a016a5a8489d4a0bc750966af125f00136ece167d3ca10a4b865222b34",
+        "summary.json": "32cb6cddb46e2b394243ce453232f8b17d169dc3a926d7049bc86a24ed6ddb0a"
+      },
+      "receipt": "c299450fb49ccd4fea163a44468c3b62c7b61ebd4a8f68e58840c227cfdcf58c"
+    },
+    "proof/pressure_10_1_3": {
+      "config": "4 7168 1 460 180 23 1 3 10 0",
+      "disc": "play",
+      "elf": "73cac4eafcc7562610d85dee218954dd2b48fcc0a108c3e0894067f462cd9c5e",
+      "raw": {
+        "H6.bin.gz": "3f55db8f8b3496490df672695f825ee888e843a57e5d994d60427b28ee1ad4ee",
+        "H6.cfg": "4d0c173d69161ea70015ca74a62a37b5ddcf2c7578246a4e11f4b0e14f75ac20",
+        "H6.done": "493c4af335af8f129124b7b0a5e4399ba78ed7f975152825fd798ef027ea8f73",
+        "H6.xyz.gz": "b2a0da5ecf8e7e16b9717ec2a08113f60381ca15520195f87c7d3eba41184fe2",
+        "H7.sum": "1b10e134a32f5de9553e5dfdc6ddb9a8366a4f69d34a4c09cfbeafa06d27fba4",
+        "guest.txt": "7f34e08bbc1b19a39a67c77bc563c711a06932013f082e9d30d138cf2ac725be",
+        "host.json": "2552977010f0a64da3719a2452c629cc66d902f4a440553cd703c96fd571cd77",
+        "summary.json": "c24c314a49c87237144921304436873bc23b4db5c157b17f6263b509761a56cf"
+      },
+      "receipt": "33444b4dece7310eee897e9f7624457b421ae88248dca16c375992e9bd95e109"
+    },
+    "proof/speed20_10_1_3": {
+      "config": "11 7168 1 2593 180 23 1 3 10 0",
+      "disc": "play",
+      "elf": "73cac4eafcc7562610d85dee218954dd2b48fcc0a108c3e0894067f462cd9c5e",
+      "raw": {
+        "H6.bin.gz": "ee835647f545193b43d0b92a2d754651f91e353e27342ba451199aa953904bb3",
+        "H6.cfg": "8c5297db444e7abfef9310e5f8cb14b0d9eff71a2d4ba7d625a582e935503fd4",
+        "H6.done": "58e4f8437a6e448dca245fff15dce39d19df678124fd16f68cd68f4d22cdde7c",
+        "H6.xyz.gz": "015683550a33082af3decaf4960ba1a7bb167b596bd60c39b576d273dd9dd274",
+        "H7.sum": "ae421a39b680fa863dd5018b2c30cfe47c1d80c684d77988f9895850ce58ef8d",
+        "guest.txt": "553ebde674429143e7e3253d20cb362c0a38fc7ad1238083cc7516b456fe283c",
+        "host.json": "933328c244bc4e97e0cbcd77822044599ec68286b38fc83bab351bdee75ceed4",
+        "summary.json": "729f1836429ba460758993c6918b899826e3487de2dc9ec0d04a5b8c718342a9"
+      },
+      "receipt": "1afe2dadfabe739306a98b0ebaaa25175baa73a7120827eb550cd22b7e0921f7"
+    },
+    "proof/speed40_10_1_3": {
+      "config": "12 7168 1 1407 180 23 1 3 10 0",
+      "disc": "play",
+      "elf": "73cac4eafcc7562610d85dee218954dd2b48fcc0a108c3e0894067f462cd9c5e",
+      "raw": {
+        "H6.bin.gz": "66798c531a7184868a3afd4471616b989e637a2e6a70e2b68f0324f80b014968",
+        "H6.cfg": "2842c3565d440f84d08d56a5e77e405219c803612490678c943abf273e414d5f",
+        "H6.done": "58e4f8437a6e448dca245fff15dce39d19df678124fd16f68cd68f4d22cdde7c",
+        "H6.xyz.gz": "bc96372ce1bcccb5537d8c7b150ed5e2b1bb967088d46e5c5b599eb694f51e37",
+        "H7.sum": "2ba1c936cbdf518ffcc579c9fc35e76c212a7ed5896019e24bd108f43519236d",
+        "guest.txt": "26e33c25b8fc3604b6af2808c9bc55c1ffcc3ce293c05aa340682c8da7fd3661",
+        "host.json": "f75adb09b2aa74e0f500b3fa10cb4e5f022a978b89cf8074bf64df4f7d53cb4a",
+        "summary.json": "411f70c2b5d77d98e4d68b0ad16e98bd7aa3a4487dac81504df7ee0d20be4d7c"
+      },
+      "receipt": "023e6a1d709fcc275cb7ad7070b1f973ea15bf06fa4416fdb1ec88d48a89a671"
+    },
+    "proof/start_10_1_3": {
+      "config": "1 7168 1 220 0 23 1 3 10 0",
+      "disc": "play",
+      "elf": "73cac4eafcc7562610d85dee218954dd2b48fcc0a108c3e0894067f462cd9c5e",
+      "raw": {
+        "H6.bin.gz": "77c8c49504ed9221821c0c47435fcd640610edc42838981e16a060d6f654ba8c",
+        "H6.cfg": "a2f180a2b5be8b74c6deed22445c9dc84f0c1b3bca62d6c91923452955854f70",
+        "H6.done": "b8093c8f3c4714e0ff4e46c574b1d718cb7ab91d36a5e594ccfbbaad1e971cf3",
+        "H6.xyz.gz": "28fbe2df0cbf667a9806432f73b3ef493d017b93dcfe7df5fb19b4dfd1569e70",
+        "H7.sum": "b63b7ed6ab2d8ff7ad822226461cf4cc88ac97711d85722859f9a8c9fd1da64a",
+        "guest.txt": "bcb7fe3e0d30f3115592d1add61ed622b70c95075c4f587375f8b8fc50c72b1c",
+        "host.json": "d5b50d43178173e4be5b69922b1fddf72df368f303ccbe62519781631a586c5b",
+        "summary.json": "a7984c80f99aa0fab12a473516cc60628c811f750367a9bb28ca7466e33a3c3b"
+      },
+      "receipt": "2c578fc874185c96ad1935c6c105b0419b4e98dbd83cfaaa38c4ce8c976c7e29"
+    },
     "split/long20-probe_2_1_3": {
       "config": "17 7168 1 20000 180 0 1 3 2 0",
       "disc": "stage9",
@@ -1428,6 +2168,37 @@
         "summary.json": "da7539fd782b96064a2504e25512d411bde94ca39d93e50d47f8474400e39dc5"
       },
       "receipt": "c99be16f6cd9c9d1bf94150e471e155139f91aceacf8deee8afb2f4bd9578d89"
+    },
+    "split/long40-off_2_1_3": {
+      "config": "18 7168 1 10300 180 0 1 3 2 0",
+      "disc": "play",
+      "elf": "68a51e3710f574e36ffe0f92cf6150a918b497ff1f5ec62f26e8159c9d1a70fc",
+      "raw": {
+        "H6.bin.gz": "6aaf54ad5f6dd50baca1379e2f97028657c87918b2704e0c29b6607f300ab16f",
+        "H6.cfg": "909b2ee8e2d9ed45f5cab06cb8b0b33ce37f3b3f3eda8e2e2ad6a80490919924",
+        "H6.done": "c60c12d5446388aaf595a3c9266bf373a9e7e65daeea3ab510502c0582149934",
+        "H7.sum": "a7b195a30bb89c510e8bb927fe88d6d050b6ab49db3aaf945b26e53c9502fcf5",
+        "guest.txt": "820197f78b58f5b276c7fce01824db820229204d8fd4e06f7763fcddddbce679",
+        "host.json": "bf90d6051c8089824945bf343f67775a482aa5d5456b9c47f6233c22594d12f8",
+        "profile.ini": "17612211375fefecfe36e1696918d33fc86e70fcc9bdea993f873fae698d5318",
+        "summary.json": "b1247470895fb6c98a7b73f37b6944f509978869c9d96f6564a3a8fe280b977e"
+      },
+      "receipt": "f5ebc9e75747242b71984bacb52244ca428f93b16cb0ab52ac7b15e67b28ba0a"
+    },
+    "split/long40-on_2_1_3": {
+      "config": "18 7168 1 10300 180 0 1 3 2 0",
+      "disc": "play",
+      "elf": "68a51e3710f574e36ffe0f92cf6150a918b497ff1f5ec62f26e8159c9d1a70fc",
+      "raw": {
+        "H6.bin.gz": "c4c04440c1733c8aa8fc2589500886345e2169c7e391f177920dcf92f6413502",
+        "H6.cfg": "909b2ee8e2d9ed45f5cab06cb8b0b33ce37f3b3f3eda8e2e2ad6a80490919924",
+        "H6.done": "c60c12d5446388aaf595a3c9266bf373a9e7e65daeea3ab510502c0582149934",
+        "H7.sum": "5dab672f16cd8f1de9c3cfe9d39251c52ced56b1a43f76f682e21f03ec76ea0b",
+        "guest.txt": "1608fd02858c5d9d5e4b332e04d3a03cbab118d2fa35c4adc58be59ac307159e",
+        "host.json": "f9d3aca425a8f3ee8ce0148aba93727b6b27b1aa7c6a521aab4c31b0cbb286eb",
+        "summary.json": "7a2283fd45aeb6e9b43fdbf3a76a4829bfdef6f271e5c974435f3ed0d39c78ee"
+      },
+      "receipt": "c7f86107d6b5b16dda8b6e9e8e8d53e6dbab54664ba4ff62df5522688baf4bcb"
     },
     "split/long40-probe_2_1_3": {
       "config": "18 7168 1 10300 180 0 1 3 2 0",
