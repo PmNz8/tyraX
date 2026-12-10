@@ -127,7 +127,7 @@ int main(){
         if(fscanf(f,"%u %u %u %u %u %u",&route,&limit,&texture,&frames,&prepare,&detail)!=6)fail(20,0);
         fclose(f);
     }
-    if(route>9||limit>7168||limit<3000||texture>1||prepare>2000||frames>60000||inputEnd-input!=66564)fail(21,0);
+    if(route>10||limit>7168||limit<3000||texture>1||prepare>2000||frames>60000||inputEnd-input!=66564)fail(21,0);
     printf("H6 boot route=%u limit=%u tex=%u steps=%u prepare=%u check=%u\n",route,limit,texture,frames,prepare,H5_VALIDATE);
     U m0=stamp();
     if(!media.dvd.mount())fail(5,0);
@@ -176,9 +176,9 @@ int main(){
         I i=I(k)-I(prepare);
         double dt=(!k||route>=7)?1001./60000.:double(step)/294912000.;
         double old=a.h;
-        bool jump=a.control(route,i,dt);
+        bool jump=a.control(route==10?4:route,i,dt);
         if(i==0){a.admitted=false;a.previous=NAN;}
-        U cap=route==4?(i<100?4500:i<215?3000:7168):limit;
+        U cap=(route==4||route==10)?(i<100?4500:i<215?3000:7168):limit;
         U control=stamp();
         I model=a.policy(old);
         if(model!=p.model){p.x=p.z=p.h=p.dir=p.tilt=-1;p.count=0;p.model=model;}

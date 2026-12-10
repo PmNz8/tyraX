@@ -5,8 +5,8 @@ from functools import lru_cache
 import pc6
 p=pc6.p
 def files():
-    return {key.name:key for root in (OLD,D) for key in root.iterdir()
-            if key.suffix=='.hpp' or key.name in ('topology.cpp','bridge.cpp','pc7.py')}
+    inputs='config.hpp timers.hpp budget.hpp picker.hpp surface.hpp prefix.hpp visibility.hpp numbers.hpp coverage.hpp topology.cpp bridge.cpp pc7.py'.split()
+    return {k:D/k if (D/k).exists() else OLD/k for k in inputs}
 @lru_cache(maxsize=1)
 def source():
     return p.digest(p.FROZEN,'stage7',int(os.environ['H7_GEOMETRY']),
@@ -54,6 +54,9 @@ def report(out):
     assert totals==json.loads((OLD/'results/PC.json').read_bytes())
     save(out/'compare.json',dict(totals=totals,identical=pairs))
 p.source=source;p.one=one;p.build=build
+# Retained interior vertices eliminate stores and reads. Compare actual height
+# changes, temporal motion, every decision and every CRC without exclusions.
+p.WORK.update('blendVertices edgeWrites oldWrites origin phaseReads residual samples sourceReads surfaceBytes'.split())
 if __name__=='__main__':
     os.environ['H7_GEOMETRY']=str(int(sys.argv[3]))
     out=D/'results/pc';out.mkdir(parents=True,exist_ok=True)

@@ -195,6 +195,11 @@ struct Surface {
                 for(I t=1;t<len;t+=2){
                     I x=side<3?(side==1?0:8):t,z=side<3?t:(side==3?0:8);
                     I w=p[side];float y=raw[z*65+x];
+                    if constexpr(Stats){
+                        ++m.vertices;++m.sourceReads;
+                        if(w<cam.duration){m.phaseReads+=2;++extras[w?2:1];}
+                        if(w&&w<cam.duration)m.sourceReads+=2;
+                    }
                     if(!w)y=mid(old,row,x,z);
                     else if(w<cam.duration){
                         const I a=(side<3?65:1),b=(side<3?row:1);
@@ -204,6 +209,7 @@ struct Surface {
                     }
                     float& prev=g.h[z*9+x];
                     if(prev!=y){
+                        if constexpr(Stats)++m.changedY;
                         if constexpr(Motion)m.motion=std::max(m.motion,std::abs(double(prev)-y));
                         g.touched|=1u<<((z>4)*2+(x>4));prev=y;
                     }

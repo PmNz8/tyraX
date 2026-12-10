@@ -3,7 +3,7 @@ from trace7 import *
 import campaign6,shutil,re
 from guest6 import run
 CASES={k:(*v[:5],0) for k,v in base.CASES.items()}
-CASES.update(sweep=(2,7168,1,480,180,0),turns=(5,7168,1,23700,180,0))
+CASES.update(gsRestore=(10,7168,1,460,180,0),turns=(5,7168,1,23700,180,0))
 def collect(work,out,name):
     f=work/name;dst=out/name
     if name=='disc':return campaign6.collect(work,out,name)

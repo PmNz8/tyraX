@@ -31,3 +31,9 @@ On the single flight screen, idle-page prediction did not change deadline credit
 [Allocation samples](sites7.py) attributed 261,056 live bytes at the flight peak to private package copies. Bit 256 borrows read-only vertex and texture streams only within the draw, then releases every registration after VIF drain and GS FINISH. Bit 512 applies lateral priority only during angular motion, with a shorter extrapolation horizon. Bit 1024 shares per-plane conservative tests across adjacent cells and preserves the exact fallback. Neither the engine library nor the observer changes.
 
 The turn-only policy improved all seven historical 48-square flight observations but cost more during straight flight. Bit 2048 uses the EE's VU0 macro instructions for four STQ vectors at once. Bit 4096 stores bounded priorities in 32 bits without changing their order. Bit 8192 caps the forecast at 300 ms. Validation checks XYZW and both constant texture components after the fence. [Host replay](pc7.py) reuses the historical scenarios and runs the new kernels against both controls.
+
+## Selection for qualification
+
+Take mask 16179 into qualification. Its 300 ms lead and four-grid limit at speed gave three overruns in the single 800-step screen. A 380 ms lead with that limit gave 15. The 300 ms screen has slightly lower historical credit at two intermediate sites. The screen does not count towards qualification. The independent diagonal route was withheld throughout selection. Diagnostic route 10 repeats the pressure controls on a fixed clock for image capture only.
+
+The immutable replay exercises bits 2, 1024 and 4096 together (5122). The reduced edge work changes physical read and store counts. Keep those counters separate from checks of input, active nodes, changed heights, movement, stream, bounds and credited hits.
