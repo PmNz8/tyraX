@@ -1,0 +1,37 @@
+{
+  "command": [
+    "g++",
+    "-std=c++17",
+    "-O3",
+    "-DH5_MODE=12",
+    "-DH8_OPT=11",
+    "-DH8_POLICY=0",
+    "-DH7_VARIANT=5122",
+    "-Wall",
+    "-Wextra",
+    "-ffp-contract=off",
+    "-static",
+    "-shared",
+    "topology.cpp",
+    "-o",
+    "F:\\CD\\PS2_ALT\\LargeMap-8\\host\\c1\\engine.dll"
+  ],
+  "commit": "ead24ccb533ca12e31e28cedc8c5eb8dd08cff32",
+  "compiler": "f30e75e33ebd89596542ae5b353dcf403fe4873f5be8e00f273f5fc665729776",
+  "dll": "71e96f794575d7114680672138edbfa4647b8202bf3534a6826ac307b84a9d27",
+  "inputs": {
+    "bridge.cpp": "7cd2580f5186254570b953d6ebf0ebe88cc3dc0042a2a7068d571e96b46d7991",
+    "budget.hpp": "1dd4b5c63edb33a72b9dd3a1e0e370ca05312a88355850c766b412104b9d922e",
+    "config.hpp": "7a76ede3bcfea2a72af662e4e0a44f695298d72f3d8c0121cc00c1f8a34a9cf7",
+    "coverage.hpp": "e64ff16c38db871cf5cd36f724b5f06d57e8866a39a697a4e6966fbfb8221d51",
+    "numbers.hpp": "5331357f0df870e327b569a1e0bf1a2bebdf6a736f6c0c064019782170f253e5",
+    "pc8.py": "a0a8bc27596c0753b3204582c96e29d7779f2f0187e0b8f81186743d014f3b48",
+    "picker.hpp": "77dd188b4c2654140ebcebebf482f7fd84668a649007153e2f2c0b18d992cb53",
+    "prefix.hpp": "17458cc9dc4c5f60cdc5066d2f316c89378a39e7ed82265c1a14bef27878794a",
+    "surface.hpp": "0038f37940a131891d0f4ae5a0973c6b72590779acd51d576507b56fecca101e",
+    "timers.hpp": "78665d92fa1ed62c04ff0bc542dff108cd2d87db754a0493ad25f0dee550eaf8",
+    "topology.cpp": "0c2a6fdd369071a559b8f38cb50b64f4ee323f76e59081efe8ef4cab20933e3d",
+    "visibility.hpp": "44f4e1b4e2bb2f55b2eeae8644b053e760f2ab8ced291cdf0d3a1af00ddbdb5a"
+  },
+  "key": "06f39e483aaf7128bf2e9af9730b38347d2128e487edc50719c0e8170dbfd847"
+}

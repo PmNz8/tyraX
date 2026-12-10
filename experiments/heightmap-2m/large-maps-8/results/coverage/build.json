@@ -1,0 +1,31 @@
+{
+  "compiler": "f30e75e33ebd89596542ae5b353dcf403fe4873f5be8e00f273f5fc665729776",
+  "flags": [
+    "g++",
+    "-std=c++17",
+    "-O3",
+    "-DH5_MODE=12",
+    "-DH7_VARIANT=16179",
+    "-DH8_OPT=15",
+    "-DH8_POLICY=4",
+    "-DH5_VALIDATE=0",
+    "-ffp-contract=off",
+    "-static",
+    "-shared",
+    "straight.cpp",
+    "-o",
+    "plan.dll"
+  ],
+  "inputs": {
+    "config.hpp": "7a76ede3bcfea2a72af662e4e0a44f695298d72f3d8c0121cc00c1f8a34a9cf7",
+    "numbers.hpp": "5331357f0df870e327b569a1e0bf1a2bebdf6a736f6c0c064019782170f253e5",
+    "picker.hpp": "77dd188b4c2654140ebcebebf482f7fd84668a649007153e2f2c0b18d992cb53",
+    "straight.cpp": "ccd4d523bc11aed854d0115613257fa4c2df2957d0060721f9d29854ba75b627",
+    "surface.hpp": "0038f37940a131891d0f4ae5a0973c6b72590779acd51d576507b56fecca101e",
+    "timers.hpp": "78665d92fa1ed62c04ff0bc542dff108cd2d87db754a0493ad25f0dee550eaf8",
+    "visibility.hpp": "44f4e1b4e2bb2f55b2eeae8644b053e760f2ab8ced291cdf0d3a1af00ddbdb5a"
+  },
+  "oracle": "de3c7b74176dbbebcce8020a510952a97d7d125b05fb8724453d3922b8f381cc",
+  "planner": "fb4114d6763ca17aea75351a005263a8959a94c4a28fd689ccadcf71d3612923",
+  "reference": "5b18db1a4c4b67c5231a234a0c7728ea73e41d246644f7f1ffb8604123c07da4"
+}
