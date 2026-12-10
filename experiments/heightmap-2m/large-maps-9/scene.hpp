@@ -112,24 +112,36 @@ struct Scene {
             // Rigid shortest rotation from local up to the sampled slope normal.
             // Reuse tiny cut tiles only within this pose, never across publications.
             Tile tiles[6];I count=0;
-            auto ground=[&](double x,double z){
-                x=std::clamp(x,0.,32768.);z=std::clamp(z,0.,32768.);
+            auto ground=[&](float x,float z){
+                // Match the position stream's local origin. Only tile misses need
+                // a world coordinate. Interpolate height deltas, avoiding a sum
+                // of large weighted elevations and software double operations.
+                x=std::clamp(x,-16384.f,16384.f);z=std::clamp(z,-16384.f,16384.f);
+                auto sample=[&](const Tile& t){
+                    float u=(x-t.x)/t.s,v=(z-t.z)/t.s;
+                    int i=std::min(int(u),3),j=std::min(int(v),3);
+                    const float* p=t.grid+5*j+i;
+                    u-=i;v-=j;
+                    return u+v<=1.f?p[0]+(u*(p[1]-p[0])+v*(p[5]-p[0])):
+                        p[6]+((1.f-u)*(p[5]-p[6])+(1.f-v)*(p[1]-p[6]));
+                };
                 for(I i=0;i<count;i++){
                     auto& t=tiles[i];
-                    if(x>=t.x&&x<t.x+4*t.s&&z>=t.z&&z<t.z+4*t.s)return float(height(t,x,z));
+                    if(x>=t.x&&x<t.x+4*t.s&&z>=t.z&&z<t.z+4*t.s)return sample(t);
                 }
-                auto& t=tiles[count<6?count++:5];patchAt(s,x,z,t);
-                return float(height(t,x,z));
+                auto& t=tiles[count<6?count++:5];patchAt(s,double(x)+16384.,double(z)+16384.,t);
+                t.x-=16384.f;t.z-=16384.f;
+                return sample(t);
             };
             const float lift=float((a.h-2.)/3.);
-            float nx=(ground(q.px-1,q.pz)-ground(q.px+1,q.pz))*.5f*(1-lift);
-            float nz=(ground(q.px,q.pz-1)-ground(q.px,q.pz+1))*.5f*(1-lift);
+            float nx=(ground(px-1,pz)-ground(px+1,pz))*.5f*(1-lift);
+            float nz=(ground(px,pz-1)-ground(px,pz+1))*.5f*(1-lift);
             float ny=1.f/std::sqrt(1+nx*nx+nz*nz);nx*=ny;nz*=ny;
             float support=-1e6f;
             for(auto& p:temp){
                 float dot=nx*(p.x-px)+nz*(p.z-pz),shift=p.y-dot/(1+ny);
                 p.x+=nx*shift;p.z+=nz*shift;p.y=ny*p.y-dot;
-                support=std::max(support,ground(double(p.x)+16384,double(p.z)+16384)-p.y);
+                support=std::max(support,ground(p.x,p.z)-p.y);
             }
             y0=support+lift*(float(q.contact)+5.f-support);
         }
