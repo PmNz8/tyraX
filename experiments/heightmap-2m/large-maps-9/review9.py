@@ -134,12 +134,12 @@ def paths(arm,name,sim,points):
                 **{k:round(v-base,4) if v is not None else None for k,v in x.items()if k.endswith('Ms')}))
             break
     return result
-def compare():
+def compare(arm='final'):
     out={};pairs={}
     for speed in [20,40]:
         keys=[f'speed{speed}-{i}_2_1_3' for i in [1,2,3]]
         def segment(name):
-            m,t,g=read(R/'final'/name);return g[m['prepare']:]
+            m,t,g=read(R/arm/name);return g[m['prepare']:]
         runs=[segment(k)for k in keys]
         out[str(speed)]=costs(runs)
         a=runs[0]
@@ -157,12 +157,13 @@ def compare():
         a,b=[segment(case+'_'+p+'_1_3')for p in ('0','2')]
         pairs[case]=dict(lengths=[len(a),len(b)],maxError={k:max(abs(x[k]-y[k])for x,y in zip(a,b))
              for k in 'px pz x z h eye yaw pitch vx vz dt clip sample phase submitted decor'.split()})
-    save(R/'comparison.json',dict(groups=out,pairs=pairs))
-def causes():
+    save(R/(arm+'-comparison.json'),dict(groups=out,pairs=pairs))
+def causes(arm='final'):
     sim=paths8.q.host(SRC,HOST);result={}
     for name in ['pivot_2_0_0','pivot_0_1_3','pivot_2_1_3','mix_0_1_3','mix_2_1_3','flight_2_0_0',
                  'diagonal_2_0_0','pressure_2_1_3','start_2_1_3','fault_2_1_3','blind_2_1_3','speed20-1_2_1_3','speed40-1_2_1_3']:
-        rec=load(R/'observer/final'/(name+'.json'))
+        if arm=='live' and name=='diagonal_2_0_0':continue
+        rec=load(R/'observer'/arm/(name+'.json'))
         points={(k['event'],k['step']) for k in rec['deadlines']if k['tag']=='500ms'}
         for i,j in rec['geometric']['gaps']:
             event=max(k['event']for k in rec['deadlines'] if k['event']<=i)
@@ -170,12 +171,12 @@ def causes():
         if name.startswith('pivot'):points.add((0,39))
         if name.startswith('mix'):points.add((190,196))
         if name.startswith('flight'):points.add((345,375))
-        result[name]=paths('final',name,sim,sorted(points))
-        save(R/'causes.json',result)
+        result[name]=paths(arm,name,sim,sorted(points))
+        save(R/('causes.json' if arm=='final' else arm+'-causes.json'),result)
         print(name,len(result[name]),flush=True)
 if __name__=='__main__':
     for arm in sys.argv[1:]:
-        if arm=='compare':compare();continue
-        if arm=='causes':causes();continue
+        if arm.startswith('compare'):compare(*arm.split('/')[1:]);continue
+        if arm.startswith('causes'):causes(*arm.split('/')[1:]);continue
         for p in sorted((R/arm).glob('*/summary.json')):
             if (p.parent/'run.json').exists():reduce(arm,p.parent.name)

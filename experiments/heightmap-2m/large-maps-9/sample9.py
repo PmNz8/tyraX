@@ -19,7 +19,13 @@ def openAsset(p):
               matrix=[list(row) for row in obj.matrix_world],origin=list(obj.location))
     return sc,rig,obj,info
 out.mkdir(parents=True,exist_ok=True)
-otherInfo=openAsset(other)[-1]
+if other.exists():
+    otherInfo=openAsset(other)[-1]
+else:
+    # Optional reference, inspected during selection. This file contributes
+    # no geometry, textures, animation or bytes to the executable.
+    otherInfo=json.loads((Path(__file__).parent/'results/assets.json').read_bytes())['comparison']
+    print('Using recorded comparison metadata. No fresh inspection of the alternative model.')
 sc,rig,obj,info=openAsset(src)
 assert (info['points'],info['triangles'],info['bones'])==(287,568,50)
 assert otherInfo['triangles']==2788 and otherInfo['bones']==71

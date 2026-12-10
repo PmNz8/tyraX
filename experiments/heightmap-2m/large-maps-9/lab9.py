@@ -4,7 +4,7 @@ from base8 import quality
 from trace7 import summary,unpack,blob,MS,META,TAIL,ROW,POSE,EVENT,NONE,np
 from guest6 import run
 import gzip,re,math,itertools
-R=D/'results'
+R=Path(os.environ.get('H9_RESULTS',D/'results')).resolve()
 W=Path(os.environ.get('H2WORK','work')).resolve()
 SRC=Path(os.environ.get('H2SRC','map')).resolve()
 HOST=Path(os.environ.get('H2HOST',W/'host')).resolve()
@@ -47,6 +47,7 @@ def distribution(data,limit):
                 streak=max([len(list(g))for k,g in itertools.groupby(bad) if k]+[0]))
 def cfg(label,check=False):
     # case, policy, camera, parts, optional capture stride
+    if label=='watch':return '19 7168 1 540 180 0 1 3 0 10'
     case,policy,chase,parts,*photo=label.split('_')
     name=case.split('-')[0]
     route,n,prep={'walk':(1,2450,180),'flight':(2,800,180),'start':(1,220,0),'fault':(3,430,0),
