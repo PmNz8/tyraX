@@ -23,3 +23,7 @@ The pinned stage 7 failure at 375 has zero unavailable hits and 162 spacing reje
 ## Geometry regressions
 
 Replay the unchanged 2,120-step native sequence and the archived host corpus with mask 5122 and local geometry bits 11. Leave the historical untextured submission span and selector intact. The separate textured tape covers the larger 1,260-vertex bags and STQ stream. Host equality excludes physical work counters already listed by stage 7. It still checks actual height differences, events, phases and stream CRCs.
+
+## Selection lock
+
+Qualify **one** combined runtime with H7_VARIANT 16179, H8_OPT 15 and H8_POLICY 4 (short). In the 800-step main flight the directional belt recovered 787 frames. Predicted octants, smooth steering and short steering all reached 800. Short steering had the best minimum geometric share (97.569%) and lowest service maximum of those three (9.162 ms). The previous fully settled measure remains 3/7. This lock precedes both holdouts and the long route. Keep the engine-only arm for attribution. Do not select again on the independent tests.
