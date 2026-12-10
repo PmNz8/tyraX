@@ -19,3 +19,7 @@ The first submission comparison reduced mean Send from 1.460 to 1.302 ms. Its sy
 ## Turn screening
 
 The pinned stage 7 failure at 375 has zero unavailable hits and 162 spacing rejections at 48². All 192 nodes are occupied. Test keeping directional priority in turns, then projecting the last measured yaw difference by 120 ms (bounded to 25°), then replacing the octant switch with a continuous cross-track and rear distance penalty. The fourth arm shortens translation lookahead from 200 to 120 ms during steering. The actual eye, collision and clipping always use the current view. An abrupt reversal keeps the prior fallback. Only the historical main flight is used to select a policy.
+
+## Geometry regressions
+
+Replay the unchanged 2,120-step native sequence and the archived host corpus with mask 5122 and local geometry bits 11. Leave the historical untextured submission span and selector intact. The separate textured tape covers the larger 1,260-vertex bags and STQ stream. Host equality excludes physical work counters already listed by stage 7. It still checks actual height differences, events, phases and stream CRCs.
