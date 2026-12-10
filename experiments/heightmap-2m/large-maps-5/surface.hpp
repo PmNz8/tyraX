@@ -200,9 +200,18 @@ struct Surface {
             for(I z=0;z<=len;z++)for(I x=0;x<=len;x++){
                 if(arithmetic){
                     const I m=z*stride+x;
+#if H5_INDEX
+                    float val=raw[z*65+x],res=addRN(val,-boundMid(coarse,5,x,z));
+                    float a=boundMid(lo,row,x,z),b=boundMid(hi,row,x,z);
+                    if(res<0)a=addRN(a,res);
+                    if(res>0)b=addRN(b,res);
+                    g.lo[m]=addRN(std::min(val,a),-.0005f);
+                    g.hi[m]=addRN(std::max(val,b), .0005f);
+#else
                     float val=raw[z*65+x],res=val-mid(coarse,5,x,z);
                     g.lo[m]=std::min(val,mid(lo,row,x,z)+std::min(res,0.f))-.0005f;
                     g.hi[m]=std::max(val,mid(hi,row,x,z)+std::max(res,0.f))+.0005f;
+#endif
                 }else{
                     double val=raw[z*65+x],res=val-prolong(coarse,5,x,z,f);
                     g.lo[z*stride+x]=float(std::min(val,prolong(lo,row,x,z,f)+std::min(res,0.))-.0005);

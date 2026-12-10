@@ -9,6 +9,12 @@ int main(){
         U u=rng();u=(u&0x807fffffu)|((rng()%143u)<<23);
         float f;std::memcpy(&f,&u,4);
         assert(Surface::toQ(f)==std::int64_t(f*0x1p24f));
+        float a=float(int(rng()%800000)-400000)*0x1p-8f;
+        float b=float(int(rng()%800000)-400000)*0x1p-8f;
+        b=std::ldexp(b,-int(rng()%34));
+        assert(Surface::addRN(a,b)==a+b&&Surface::addRN(b,a)==b+a);
+        assert(Surface::addRN(a,.0005f)==a+.0005f&&Surface::addRN(a,-.0005f)==a-.0005f);
+        assert(Surface::addRN(a,-a)==0);
         std::int64_t v=(std::int64_t(rng())<<12)|(rng()&4095);
         if(i&1)v=-v;
         assert(Surface::fromQ(v)==float(v)*0x1p-29f);
