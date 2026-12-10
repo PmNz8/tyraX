@@ -203,13 +203,28 @@ int main(){
 #if H7_VARIANT & 512
         // At angular speed a fixed directional belt falls behind and jumps
         // between octants. Give the lateral area equal priority during turns.
-        bool rotating=std::abs(a.yaw-priorYaw)>35*dt&&speed2>=400;
+        double delta=a.yaw-priorYaw;
+        bool rotating=std::abs(delta)>35*dt&&speed2>=400;
+        double aim=a.yaw;
         I currentBias=rotating?1:3;
+#if H8_POLICY
+        // Use the last two view samples only. Keep the prior response to
+        // discontinuous reversals, where angular extrapolation is undefined.
+        bool steering=std::abs(delta)>15*dt&&std::abs(delta)<45&&speed2>=400;
+        if(steering){
+            currentBias=3;
+            lead=std::min(lead,H8_POLICY==4?.12:.20);
+            if(H8_POLICY>=2)aim+=std::clamp(delta/dt*.12,-25.,25.);
+        }
+#if H8_POLICY >= 3
+        p.direction(steering,aim*rad);
+#endif
+#endif
         if(p.f.bias!=currentBias){p.f.bias=currentBias;p.x=-1;}
         if(rotating)lead=std::min(lead,.20);
         priorYaw=a.yaw;
 #endif
-        p.choose(a.x+lead*a.vx,a.z+lead*a.vz,a.h,a.yaw,a.pitch);
+        p.choose(a.x+lead*a.vx,a.z+lead*a.vz,a.h,aim,a.pitch);
         p.f.work=(H7_VARIANT&32)&&speed2>=400?4*81:972;
         bool boost=!a.admitted&&a.vx*a.vx+a.vz*a.vz>=400&&a.h<=16;
         U choose=stamp();
