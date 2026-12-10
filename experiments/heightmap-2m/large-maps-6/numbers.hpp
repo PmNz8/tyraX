@@ -11,11 +11,20 @@ static std::int64_t toQ(float x){
 }
 // Round the signed numerator once, ties to even, scaling by 2^-29 via the
 // binary32 exponent. No conversion through single-precision intermediates.
+static I leading(U x){
+#if defined(_EE) && H6_BOUNDS
+    // PLZCW skips the sign bit. Insert a zero sign bit first. For x=1
+    // it returns 31 on an all-zero word, exactly the required count.
+    U n;asm("plzcw %0,%1":"=r"(n):"r"(x>>1));return I(n);
+#else
+    return __builtin_clz(x);
+#endif
+}
 static float rounded(std::int64_t a,I scale){
     if(!a)return 0;
     std::uint64_t t=a<0?-a:a;
     U high=U(t>>32);
-    I top=high?63-__builtin_clz(high):31-__builtin_clz(U(t));
+    I top=high?63-leading(high):31-leading(U(t));
     I k=top-23;
     U m;
     if(k<=0)m=U(t)<<(-k);

@@ -3,6 +3,7 @@
 // edge cell only on the intersection with that interval.
 I* delta=s.prefixCosts;
 I splitAt(I e,I i,I j){
+    H6_SPAN(Adjacency);
     I t=s.at(e,i,j);
     return t<0?s.n+1:1+s.rank[s.remap[t]];
 }
@@ -10,7 +11,7 @@ void add(I first,I end,I howMany){
     if(first>=end)return;
     delta[first]+=howMany;delta[end]-=howMany;
 }
-void range(I e,I i,I j,I first){
+void range(I e,I i,I j,I first,I owner=-1){
     if constexpr(Stats)++s.extras[18];
     I size=1<<e,X=i*size*4,Z=j*size*4;
     if(s.cam.all!=1&&s.horizontal(float(X)-s.clip.x+size*2,float(Z)-s.clip.z+size*2,size*2)<0)return;
@@ -20,7 +21,7 @@ void range(I e,I i,I j,I first){
     const float* lo;const float* hi;
     if(e==8)lo=hi=s.base+4*(j*129+i);
     else{
-        slot=s.at(e+1,i/2,j/2);row=9;
+        slot=H6_BATCH?owner:s.at(e+1,i/2,j/2);row=9;
         auto& g=s.grids[slot];I k=4*((j&1)*9+(i&1));
         lo=g.lo.data()+k;hi=g.hi.data()+k;
     }
@@ -35,9 +36,10 @@ void range(I e,I i,I j,I first){
             edge(i,j-1,0x000f);edge(i,j+1,0xf000);
         }
     }
-    if(t>=0)for(I a=0;a<2;a++)for(I b=0;b<2;b++)range(e-1,2*i+a,2*j+b,end);
+    if(t>=0)for(I a=0;a<2;a++)for(I b=0;b<2;b++)range(e-1,2*i+a,2*j+b,end,t);
 }
 void indexCosts(){
+    H6_SPAN(IndexBuild);
     std::fill_n(delta,s.n+2,0);
     const auto& c=s.cam;
     for(I i=std::max(c.u/1024,(I(c.x)-c.r)/1024);i<std::min((c.u+c.n)/1024,(I(c.x)+c.r)/1024+1);i++)

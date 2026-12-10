@@ -19,13 +19,30 @@ struct Clip {
 };
 Clip clip;
 bool captured=false;
+#if H6_LIST
+struct Range {float lo,hi;};
+Range ranges[Max][4];
+void setRanges(I slot,const Grid& g){
+    for(I i=0;i<2;i++)for(I j=0;j<2;j++){
+        I k=i*4+j*36;
+        auto& r=ranges[slot][i*2+j];
+        r={g.lo[k],g.hi[k]};
+        for(I v=0;v<5;v++)for(I u=0;u<5;u++){
+            I t=k+v*9+u;
+            r.lo=std::min(r.lo,g.lo[t]);r.hi=std::max(r.hi,g.hi[t]);
+        }
+    }
+}
+#endif
 #if H5_REUSE
 // 81 root positions, then four disjoint children of each grid slot. Bit 16
 // distinguishes empty from uncomputed. Never reuse across separate frames.
 U masks[81+4*Max];
 #endif
-static constexpr float band=.125f;
-static constexpr float radial=512.f;
+// At 32 km each absolute coordinate loses under .002 m in EE float.
+// The filter remains wider than the combined dot-product and origin error.
+static constexpr float band=H6_BATCH?.03125f:.125f;
+static constexpr float radial=H6_BATCH?256.f:512.f;
 static float sq(float x){return x*x;}
 // -1 outside, +1 inside, 0 straddling a plane or a rounding guard.
 I horizontal(float x,float z,float h)const{
@@ -55,7 +72,8 @@ bool cellXZ(I x,I z,I size){
     if constexpr(Stats)++extras[21];
     return visible(x,z,size);
 }
-U classify(I X,I Z,I size,const float* lo,const float* hi,I row){
+U classify(I X,I Z,I size,const float* lo,const float* hi,I row,I key){
+    H6_SPAN(Classify);
     if(cam.all==1)return 65535;
     float h=2*size,x=float(X)-clip.x+h,z=float(Z)-clip.z+h;
     I zone=horizontal(x,z,h);
@@ -65,6 +83,13 @@ U classify(I X,I Z,I size,const float* lo,const float* hi,I row){
     I active=0;
     if(cam.all==2){
         float low=lo[0],high=hi[0];
+#if H6_LIST
+        if(key>=0){
+            auto r=ranges[key/4][key%4];low=r.lo;high=r.hi;
+        }else
+#else
+        (void)key;
+#endif
         for(I v=0;v<5;v++)for(I u=0;u<5;u++){
             low=std::min(low,lo[v*row+u]);high=std::max(high,hi[v*row+u]);
         }
@@ -113,7 +138,7 @@ U visibility(I e,I i,I j,I slot,I X,I Z,I size,const float* lo,const float* hi,I
     U& entry=masks[idx];
     if(entry){if constexpr(Stats)++extras[19];return entry&65535u;}
 #endif
-    U bits=classify(X,Z,size,lo,hi,row);
+    U bits=classify(X,Z,size,lo,hi,row,slot<0?-1:slot*4+(i&1)*2+(j&1));
 #if H5_REUSE
     entry=65536|bits;
 #endif

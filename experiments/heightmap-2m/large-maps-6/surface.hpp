@@ -168,13 +168,15 @@ struct Surface {
     }
     void update(I k,const float* raw){
         const auto [e,i,j,f,q]=nodes[k];auto& g=grids[positions[k]];
+        I row;bool inherited,edge,fresh;const float* old;
+        {
+        H6_SPAN(Linkage);
         if constexpr(Stats)++m.grids;
         B p[]={B(q),B(phase(e,i-1,j,q)),B(phase(e,i+1,j,q)),B(phase(e,i,j-1,q)),B(phase(e,i,j+1,q))};
-        I row;bool inherited;
-        const float* old=parent(e,i,j,row,inherited);
-        bool fresh=g.ph[0]==0;
+        old=parent(e,i,j,row,inherited);
+        fresh=g.ph[0]==0;
         g.touched=0;
-        bool edge=!std::equal(p+1,p+5,g.ph+1);
+        edge=!std::equal(p+1,p+5,g.ph+1);
         g.dirty=fresh||inherited||g.ph[0]!=q||edge;
         if(!g.dirty){if constexpr(Stats)++m.retained;return;}
         if(Stats&&!fresh){
@@ -184,10 +186,12 @@ struct Surface {
         }
         if constexpr(Stats)++m.changed;
         std::copy(p,p+5,g.ph);
+        }
         const I len=f*4,stride=len+1;
         float coarse[25];
         for(I z=0;z<=4;z++)for(I x=0;x<=4;x++)coarse[z*5+x]=raw[65*z*f+x*f];
         if(fresh&&cam.all==2){
+            H6_SPAN(Envelope);
             // For a fixed native revision, every possible coefficient is in [0,1].
             // Nonnegative barycentrics preserve the enclosing interval recursively.
             const float *lo=old,*hi=old;
@@ -201,7 +205,16 @@ struct Surface {
                 if(arithmetic){
                     const I m=z*stride+x;
 #if H5_INDEX
-                    float val=raw[z*65+x],res=addRN(val,-boundMid(coarse,5,x,z));
+                    float val=raw[z*65+x];
+#if H6_BOUNDS
+                    if(((x|z)&1)==0){
+                        I k=(z/2)*row+x/2;
+                        g.lo[m]=addRN(std::min(val,lo[k]),-.0005f);
+                        g.hi[m]=addRN(std::max(val,hi[k]), .0005f);
+                        continue;
+                    }
+#endif
+                    float res=addRN(val,-boundMid(coarse,5,x,z));
                     float a=boundMid(lo,row,x,z),b=boundMid(hi,row,x,z);
                     if(res<0)a=addRN(a,res);
                     if(res>0)b=addRN(b,res);
@@ -219,8 +232,21 @@ struct Surface {
                 }
             }
             if constexpr(Stats)m.coarse+=stride*stride;
+#if H6_LIST
+            setRanges(positions[k],g);
+#endif
         }
+        H6_SPAN(Blend);
         if constexpr(Stats){m.sourceReads+=25+stride*stride;m.vertices+=stride*stride;}
+#if H6_BOUNDS
+        // A proper interior residual reuses endpoints on the same 5x5 patch.
+        // Terminal grids usually only need the handful of transition edges.
+        std::int64_t parentQ[25],coarseQ[25];
+        bool reuseQ=arithmetic==2&&q<cam.duration;
+        if(reuseQ)for(I j=0;j<5;j++)for(I i=0;i<5;i++){
+            parentQ[j*5+i]=toQ(old[j*row+i]);coarseQ[j*5+i]=toQ(coarse[j*5+i]);
+        }
+#endif
         for(I z=0;z<=len;z++)for(I x=0;x<=len;x++){
             const I w=weight(g,x,z,len);
             const float target=raw[z*65+x];
@@ -237,6 +263,12 @@ struct Surface {
                     if constexpr(Stats)m.phaseReads+=2;
                     if(baseOnly)y=mid(old,row,x,z);
                     else if(arithmetic==1)y=mid(old,row,x,z)+(target-mid(coarse,5,x,z))*(float(w)*.0625f);
+#if H6_BOUNDS
+                    else if(reuseQ){
+                        I k=z/2*5+x/2,a=k+(x&1),b=k+5*(z&1);
+                        y=fromQ(16*(parentQ[a]+parentQ[b])+w*(2*toQ(target)-coarseQ[a]-coarseQ[b]));
+                    }
+#endif
                     else y=accurate(old,row,coarse,x,z,target,w);
                 }
             }
@@ -324,12 +356,14 @@ struct Surface {
     }
     // Subdivide both perpendicular legs, preserving the original anti-diagonal and its plane.
     void face(Point a,Point b,Point c,I nx,I nz){
-        if(nx==1&&nz==1){triangle(a,b,c);return;}
+        if(nx==1&&nz==1){H6_SPAN(SimpleFace);triangle(a,b,c);return;}
+        H6_SPAN(SplitFace);
         Point first=mix(a,c,1,nz);
         for(I u=0;u<nx;u++)triangle(mix(a,b,u,nx),mix(a,b,u+1,nx),first);
         for(I v=1;v<nz;v++)triangle(mix(a,c,v,nz),b,mix(a,c,v+1,nz));
     }
     I ratio(I e,I i,I j){
+        H6_SPAN(Adjacency);
         I k=nodeAt(e,i,j);
         if(k<0)return 1;
         I f=nodes[k].f;
@@ -418,6 +452,18 @@ struct Surface {
 #endif
             I top=z==0?north:1,left=x==0?w:1,right=x==3?east:1,bottom=z==3?south:1;
             if(counting){m.sent+=top+left+right+bottom-2;continue;}
+#if H6_BATCH && H5_DIRECT
+            if((top|left|right|bottom)==1&&m.sent+2<=cam.cap){
+                H6_SPAN(SimpleFace);
+                auto* p=stream+3*m.sent;m.sent+=2;
+                auto* h=t.grid+z*5+x;
+                float l=a-16384,r=l+s,u=b-16384,v=u+s;
+                p[0].set(l,h[0],u,1);p[1].set(r,h[1],u,1);p[2].set(l,h[5],v,1);
+                p[3].set(r,h[6],v,1);p[4].set(l,h[5],v,1);p[5].set(r,h[1],u,1);
+                if constexpr(Stats)perLevel[e]+=2;
+                continue;
+            }
+#endif
             const auto pt=[&](I u,I v){return Point{float(a+u*s),t.grid[(z+v)*5+x+u],float(b+v*s)};};
             face(pt(0,0),pt(1,0),pt(0,1),top,left);
             face(pt(1,1),pt(0,1),pt(1,0),bottom,right);
@@ -433,6 +479,7 @@ struct Surface {
         std::fill_n(perLevel,9,0);
     }
     void pack(){
+        H6_SPAN(Emit);
         for(I i=std::max(cam.u/1024,(I(cam.x)-cam.r)/1024);i<std::min((cam.u+cam.n)/1024,(I(cam.x)+cam.r)/1024+1);i++)
             for(I j=std::max(cam.v/1024,(I(cam.z)-cam.r)/1024);j<std::min((cam.v+cam.n)/1024,(I(cam.z)+cam.r)/1024+1);j++)emit(8,i,j);
         if constexpr(!Stats)return;

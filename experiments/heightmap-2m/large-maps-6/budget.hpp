@@ -12,6 +12,8 @@ struct Budget {
         auto* x=s.extras;
         order();indexCosts();
         I lo=0,hi=s.n;
+        {
+        H6_SPAN(CostQuery);
         if(delta[hi]<=s.cam.cap){
             // No cut was requested. Keep the ordinary contact policy.
             x[14]=0;
@@ -33,6 +35,7 @@ struct Budget {
             }
             x[15]=lo;
         }
+        }
         x[13]=s.m.cellTests;s.take=lo;s.rewind();x[11]=1;
         s.pack();assert(!s.m.overflow&&s.m.sent==delta[lo]);
     }
@@ -47,6 +50,7 @@ struct Budget {
         s.rank[k]=next++;
     }
     void order(){
+        H6_SPAN(Order);
         std::fill_n(s.rank,s.n,Max);
         for(I e=2;e<=8;e++){
             I len=4<<e;

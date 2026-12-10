@@ -53,6 +53,9 @@ static const float* pages;
 static U pageCount;
 static FILE* logFile;
 static FILE* checks;
+#if H6_PROFILE
+static FILE* profile;
+#endif
 static U maxStack,rootSP,highHeap,heapBase;
 static unsigned overhead[256];
 static U keys[Max];
@@ -160,6 +163,9 @@ void sequence(const Tape& tape,U kind,U rep){
         if(H5_VALIDATE&&sizes[bi]&&digest(pool.banks[bi].buf,sizes[bi])!=stable[bi])fail(12,tape.id,f.i);
         U seq0=Tyra::Vif1Queue::lastSequence(),stall0=tx::view.core.getStallTotal();
         U frame=stamp();
+#if H6_PROFILE
+        std::memset(Span::bins,0,sizeof(Span::bins));
+#endif
         if(!f.seed)tx::begin(f.x,f.z,f.eye,f.rad,f.angle);
         U a=stamp();
         p.choose(f.x,f.z,f.h,f.yaw,f.pitch);
@@ -221,6 +227,9 @@ void sequence(const Tape& tape,U kind,U rep){
             U(x[18]),U(x[19]),U(x[20]),U(x[21]),U(f.limit),bi,U(x[17]),U(x[9])};
         static_assert(sizeof(row)==72*4);
         record(row,72);
+#if H6_PROFILE
+        append(profile,Span::bins,sizeof(Span::bins));
+#endif
         if(bad)fail(100+bad,tape.id,f.i);
     }
 }
@@ -247,6 +256,9 @@ int main(){
     U rx=__malloc_max_total_mem;
     prepare();highHeap=__malloc_max_total_mem;
     logFile=fopen("host:H4.bin","wb");
+#if H6_PROFILE
+    profile=fopen("host:H6.profile","wb");assert(profile);
+#endif
     if(!logFile){printf("H4 host output unavailable\n");SleepThread();}
     const bool shortRun=H5_VALIDATE;
     if(shortRun){checks=fopen("host:H4.check","wb");if(!checks)fail(5,0,0);}
@@ -277,6 +289,9 @@ int main(){
     const U tail[]={0x34454e44,cb-ca,U(delta),U(delta>>32),__malloc_max_total_mem,U(sbrk(0)),maxStack,
                     q.kPacketCount,maxQ,sizeof(packet2_t),q.packetSize,U(shortRun)};
     record(tail,12);fclose(logFile);
+#if H6_PROFILE
+    fclose(profile);
+#endif
     FILE* end=fopen("host:H4.done","wb");
     if(end){append(end,tail,sizeof(tail));fclose(end);}
     printf("H4 completed\n");SleepThread();return 0;
