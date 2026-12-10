@@ -16,7 +16,7 @@ def replay(work):
     (src/'h5.cpp').write_text(main.replace('U(m.vertices)','U(81*m.changed)'),newline='\n')
     shutil.copyfile(OLD/'ee/replay.bin',src/'ee/replay.bin')
     native.D=src;native.SOURCES=sorted(inputs)+['h5.cpp']
-    if not (dst/'H4.done').is_file():native.execute(work,folder,'Frozen-all-check',12,3,1)
+    if not (dst/'H4.done').is_file():native.execute(work,folder,'Frozen','all',1)
     actual=verify5.compare(dst,work,None,(dst/'measure.json.gz').is_file())
     control=verify5.decode(OLD/'results/bench/Both-all-check')[2]
     fields='tape frame crc tri active ready under seams kept'.split()

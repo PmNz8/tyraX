@@ -39,3 +39,5 @@ Take mask 16179 into qualification. Its 300 ms lead and four-grid limit at speed
 The immutable replay exercises bits 2, 1024 and 4096 together (5122). The reduced edge work changes physical read and store counts. Keep those counters separate from checks of input, active nodes, changed heights, movement, stream, bounds and credited hits.
 
 [Native replay harness](replay7.py) checks the original logical dirty footprint as 81 samples per dirty grid. Physical edge counts remain in the host trace. Each of the 2,120 publications is checked against the separate witness and the stage 6 validation stream.
+
+The original builder accepts a tag, a scope name and a validation switch. Use the Frozen tag with the all scope. The executable is H5.elf to match that loader.
