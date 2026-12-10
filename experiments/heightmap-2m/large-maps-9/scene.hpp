@@ -34,6 +34,14 @@ template<I Size> struct Stream {
         Tyra::TextureBuilderData data;
         data.width=data.height=256;data.name=label;
         data.data=new B[262144];std::memcpy(data.data,pixels,262144);
+#if H9_IDS
+        // Diagnostic colour key per submission. Preserve alpha, depth, bag
+        // count, triangle order and the actual player texture.
+        if constexpr(Size==limitObjects*180)for(I i=0;i<65536;i++){
+            auto p=data.data+4*i;
+            p[0]=0;p[1]=16+12*((i%256)/16);p[2]=255;p[3]=128;
+        }
+#endif
         texture=new Tyra::Texture(&data);
         for(I i=0;i<count;i++){
             auto& bag=bags[i];bag.info=&tx::info;bag.color=&tx::paint;
@@ -67,6 +75,10 @@ struct Scene {
     double time=0,blend=0;
     I previous=-1;
     U active=0,permanent=0;
+#if H9_IDS
+    U step=0,lastSeen[256]{};
+    float previousBase[256]{};
+#endif
     void init(const B* start,U bytes,U parts){
         active=parts;data=reinterpret_cast<const Library*>(start);
         assert(data->magic==0x39483254&&data->version==1&&data->count<=256&&
@@ -160,6 +172,9 @@ struct Scene {
     }
     void buildings(Shot& q,Surface& s){
         village.used=0;
+#if H9_IDS
+        ++step;
+#endif
         const float cx=s.cam.x,cz=s.cam.z,dx=s.dx,dz=s.dz;
         const Site* order[limitObjects];float dist[limitObjects];I count=0;
         for(U j=0;j<data->count;j++){
@@ -178,6 +193,11 @@ struct Scene {
         }
         for(I j=0;j<count;j++){
             const auto& a=*order[j];float y=float(ahead(s,a.x,a.z));
+#if H9_IDS
+            U index=order[j]-data->sites;
+            if(step>1&&lastSeen[index]==step-1)q.drift=std::max(q.drift,std::abs(y-previousBase[index]));
+            previousBase[index]=y;lastSeen[index]=step;
+#endif
             q.kindMask|=1u<<a.kind;
             for(U k=data->offsets[a.kind];k<data->offsets[a.kind+1];k++){
                 auto p=data->object[k];I i=village.used++;
@@ -185,6 +205,9 @@ struct Scene {
                 // Continue the bottom wall below the cut, including sloping sites.
                 float h=y+(p.y==0?-3.8f:p.y*a.scale+.35f);
                 village.pos[i].set(x,h,z,1);village.uv[i].set(p.u,p.v,1,1);
+#if H9_IDS
+                village.uv[i].set((16*j+8)/256.f,.5f,1,1);
+#endif
                 if constexpr(Stats)if(p.y==0)q.baseError=std::max(q.baseError,h-float(ahead(s,double(x)+16384,double(z)+16384)));
             }
         }
