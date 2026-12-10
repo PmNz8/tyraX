@@ -75,6 +75,11 @@ def detail(arm,case):
                     item=links[idx];ph=dict(state(z['i'])['active'].tolist())
                     path=dict(link=idx,node=item['node'],pixels=n,alreadyAdequate=early,atDeadline=ph[item['node']],
                               parents=[[a,ph[a]] for a in deps(item['node'])])
+                    # A fully transitioned node can later fade, then rise again.
+                    # Keep both the first full phase and the next one after this sample.
+                    end=item['retire'] if item['retire'] is not None else len(rows)-prep
+                    future=next((j for j in range(z['i'],end) if dict(state(j)['active'].tolist()).get(item['node'])==16),None)
+                    path['nextFullMs']=None if future is None else round(when(future,'publish')-baseMs,4)
                     for k,v in item.items():
                         if k.endswith('Ms'):path[k]=None if v is None else round(v-baseMs,4)
                     paths.append(path)
@@ -107,14 +112,14 @@ def main():
             if x['tag']!='500ms':continue
             a=x['48']
             row(lines,arm,x['event'],a['hits'],a['credit'],a['early'],*[a['causes'][k] for k in ('source','budget','lod','phase','geometry')],a['phaseHeight'],x['creditFirst'],x['creditRecovery'])
-    lines+=table('Largest sampled phase group per deadline','Arm Event PixelHits Page Slot Gen Node Phase Queue Issue Poll Install Collision Plan Built Visible Adequate Full')
+    lines+=table('Largest sampled phase group per deadline','Arm Event PixelHits Page Slot Gen Node Phase Queue Issue Poll Install Collision Plan Built Visible Adequate First-full Next-full')
     for arm in ['control','final']:
         links=loadz(R/'paths'/arm/'flight-1.json.gz')
         for x in reports[arm+'/flight-1']['deadlines']:
             if x['tag']!='500ms' or not x['paths']:continue
             y=x['paths'][0];rec=links[y['link']]
             row(lines,arm,x['event'],y['pixels'],hex(rec['page']),rec['slot'],rec['generation'],hex(rec['node']),y['atDeadline'],
-                *['-'if y[k+'Ms'] is None else y[k+'Ms'] for k in ['queue','issue','poll','install','collision','plan','built','visible','adequate','full']])
+                *['-'if y[k+'Ms'] is None else y[k+'Ms'] for k in ['queue','issue','poll','install','collision','plan','built','visible','adequate','full','nextFull']])
     lines+=['','Times in the last table are relative to the external command. Negative means earlier. Demand entry uses the start of the service phase. The Count epoch is bracketed by the IO interval. The event audit records its uncertainty per run. Collision is the first step touching the page for ground or forward admission, timed by the end of the contact phase. Built is the end of Bake. Full is the node reaching phase 16. Its edges can still depend on neighbours. Visible, adequate and credited are first 48-square sampled surface observations on that node lifetime. Rays move with the eye. These are not measurements of the first physical display pixel. Unobserved transitions remain null. Recovery is the first qualifying sample at or after the deadline, measured from the input. A later view can recover while its original node is no longer visible.','','[All event groups](detail.json) link to the phase lifetimes by zero-based index. Each dense run also has its complete list under paths. Each actual generation and all cancelled, failed and open requests are retained in events. On the long run the complete-cut fields are sampled only around starts and reversals. Treat missing uses there as unobserved, never as evidence of wasted prefetch.']
     save(R/'detail.json',reports)
     write('DETAIL.md',lines)

@@ -19,6 +19,8 @@ def collect(work,out,name):
         shutil.copyfile(f/'run.json',dst/'run.json')
         lines=(f/'emulog.txt').read_text(errors='replace').splitlines()
         (dst/'guest.txt').write_text('\n'.join(x for x in lines if re.search('PCSX2 v|H6 |PS2 Disc =|ELF Loading:',x))+'\n',newline='\n')
+    cfg=dst/'H6.cfg'
+    cfg.write_bytes(cfg.read_bytes().replace(b'\r\n',b'\n'))
     quick(dst)
     m,t,_=read(dst)
     save(dst/'summary.json',dict(meta=m,tail=t,record=s))

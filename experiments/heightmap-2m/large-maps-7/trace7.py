@@ -1,8 +1,8 @@
 """Decode timed and minimal guests. Every counter in the raw rows is in ticks."""
 from preflight import *
 from trace6 import unpack,blob,MS,META,TAIL,ROW,POSE,EVENT,NONE,np
-import gzip,struct
-R=D/'results'
+import gzip,struct,os
+R=Path(os.environ.get('H7_RESULTS',D/'results')).resolve()
 RES='live free arena entries boxes spare items packets'
 SUMMARY='magic variant logger capacity work installs evicts denied over maxService joined joinedPeak livePeak heapPeak highStep reads bad refused late concurrent concurrentPeak'
 PHASES=['engine','drive','material','grids','files','end','high','live']

@@ -1,5 +1,9 @@
 # H2 large maps 7 · DVD service, detail and memory
 
+**Partial qualification on PCSX2.** Keep variant 16179. The standalone DVD boots with HostFS disabled. The expanded charge fell from 5,172,252 B to 4,034,076 B including the shared reservation. Paired flight went from 370 to 10 overruns in 2,400 updates. The long run still has 14,159 overruns in 23,700 updates. The original 500.5 ms flight observer passes 3/7 at both resolutions, up from 2/7 and 1/7. The companion geometry observer stays at 6/7. No physical PS2 result.
+
+[Resume and rebuild](RESUME.md) · [Measured builds](results/SOURCES.json) · [Service and movement](results/TIMING.md) · [Detail paths](results/DETAIL.md) · [Safety and screen comparisons](results/AUDIT.md) · [Memory](results/MEMORY.md) · [Paired GS footage](results/GS.md)
+
 This isolated study is stacked on [draft 14](https://github.com/PmNz8/tyraX/pull/14), frozen at 83d8509ab017ae2c58ab488380b6d3e5b70f4adb. The remote branch and open draft agreed. The unmodified [source map](../large-maps-6/results/SOURCES.json) identifies 19 builds including the separate disc, validation and delayed-writer programs. The original delivery stays intact. The SDK, renderer library and map are fixed.
 
 [Preflight](results/original/preflight.json) checks every build receipt and input, resolves each source by content, verifies the large files and boots the ISO with HostFS disabled. PCSX2 2.8.2 reached 900 frames. Repeating the original delayed logger flight and crossing on new emulator profiles gave 9.086 and 7.601 ms. Flight step 362 prepared twelve grids in 6.015 ms of Bake. Original guest timing, launch settings and raw traces are included.
@@ -30,7 +34,7 @@ On the single flight screen, idle-page prediction did not change deadline credit
 
 [Allocation samples](sites7.py) attributed 261,056 live bytes at the flight peak to private package copies. Bit 256 borrows read-only vertex and texture streams only within the draw, then releases every registration after VIF drain and GS FINISH. Bit 512 applies lateral priority only during angular motion, with a shorter extrapolation horizon. Bit 1024 shares per-plane conservative tests across adjacent cells and preserves the exact fallback. Neither the engine library nor the observer changes.
 
-The turn-only policy improved all seven historical 48-square flight observations but cost more during straight flight. Bit 2048 uses the EE's VU0 macro instructions for four STQ vectors at once. Bit 4096 stores bounded priorities in 32 bits without changing their order. Bit 8192 caps the forecast at 300 ms. Validation checks XYZW and both constant texture components after the fence. [Host replay](pc7.py) reuses the historical scenarios and runs the new kernels against both controls.
+The turn-only policy improved six historical 48-square flight observations and tied the landing, but cost more during straight flight. Bit 2048 uses the EE's VU0 macro instructions for four STQ vectors at once. Bit 4096 stores bounded priorities in 32 bits without changing their order. Bit 8192 caps the forecast at 300 ms. Validation checks XYZW and both constant texture components after the fence. [Host replay](pc7.py) reuses the historical scenarios and runs the new kernels against both controls.
 
 ## Selection for qualification
 
@@ -41,3 +45,13 @@ The immutable replay exercises bits 2, 1024 and 4096 together (5122). The reduce
 [Native replay harness](replay7.py) checks the original logical dirty footprint as 81 samples per dirty grid. Physical edge counts remain in the host trace. Each of the 2,120 publications is checked against the separate witness and the stage 6 validation stream.
 
 The original builder accepts a tag, a scope name and a validation switch. Use the Frozen tag with the all scope. The executable is H5.elf to match that loader.
+
+## What remains
+
+The matched walk stays under 10 ms in 7,350 updates. The independent diagonal flight falls from 404 to 22 overruns per 800 updates. The 120 m/s return route renders 6,097 triangles on average, up from 4,287. Packing and sending those triangles still cost 5.41 ms combined. One refresh was lost on the first preparation step of the long route in both arms. No refresh was lost during timed control in the paired qualification. A separate earlier long diagnostic on the old disc recorded two GS stalls.
+
+At flight step 362 the control installed page 0x5004002 and built twelve new grids. The finalist installed it at 356 and built four grids at 362. During restoration step 264 there were no new grids but 88 retained phases changed. Releasing the ceiling and turning are separate events. The historical turn score rises from 66.710% to 84.896%. The geometric score drops from 93.012% to 92.448%, with 760 instead of 778 passing frames over the flight. The historical 415 observation drops 0.608 percentage points. All previously passing paired deadline observations remain passing. The original evaluator is still binding.
+
+The [frozen host cases](results/pc/compare.json) retain 20/32 due and 15/32 held at 48 square. The [native replay](results/replay/proof.json) matches all 2,120 publications. The integrated validation compares 281 direct stream snapshots and 1,169,936 triangles with the independent reconstruction. Direct Y error is at most 0.0611 mm. The GS pairs have isolated clear-colour pixels below the contour in both arms. There is no claim of pixel-perfect continuous coverage. The restore pair is byte-identical.
+
+These are experiment-local changes. Keep the existing renderer library, map layout, SDK and stage 6 draft. The [matching ELF rebuilds](results/rebuilds.json) and [disc receipt](builds/dvd/disc.json) are separate from the [boot test](results/dvd/disc/guest.txt). The historical H6 file names and TYRAX_H2_06 volume label come from the frozen harness. Use the new ISO digest and guest receipt for identification.

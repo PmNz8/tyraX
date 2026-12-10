@@ -35,9 +35,11 @@ def phase(groups):
         reads=sum(r['done']!=NONE for r in flat),evictions=sum(r['evicted']!=NONE for r in flat),
         installsWithReadAndBake=sum(r['done']!=NONE and r['busy']!=NONE and r['new']>0 for r in flat),
         grids=sum(r['new']for r in flat),maxGrids=max(r['new']for r in flat),tri=statistics.mean(r['tri'] for r in flat),
+        phaseChanges=describe([r['phaseChanges'] for r in flat if r['phaseChanges'] is not None]),
+        transitioning=describe([r['transitioning'] for r in flat if r['transitioning'] is not None]),
         maxTri=max(r['tri']for r in flat),peakHeap=max(r['heap']for r in flat),peakLive=max(r['live']for r in flat),
         submitted=max(r['resident']for r in flat),pressure=sum(bool(r['pressure'])for r in flat),
-        worst=[{k:r[k]for k in ['i','new','tri','done','busy','cap','model','x','z']}|
+        worst=[{k:r[k]for k in ['i','new','phaseChanges','transitioning','tri','done','busy','cap','model','x','z']}|
                {k:round(r[k]/MS,6)for k in ('io','bake','pack','finish','service','interval')}for r in sorted(flat,key=lambda x:-x['service'])[:5]])
 def cohort(groups):
     out={}
@@ -49,11 +51,23 @@ def cohort(groups):
         if sub:out[name]={f:describe([r[f]/(1 if f=='new' else MS) for r in sub]) for f in ('new','bake','pack','io','finish','service')}
     return out
 def timing(arm,keys,maximum=None):
-    prep=[];groups=[];hosts=[];cost=[];legs=[];motion=[]
+    prep=[];groups=[];hosts=[];cost=[];legs=[];motion=[];anchors=[];reversals=[]
     for name in keys:
         folder=R/arm/name
         m,t,rs=read(folder)
+        # The guest's optional micro-counters are compiled out in timed builds.
+        # Infer M1 activity from consecutive published phase sets instead.
+        previous={}
+        for r in rs:
+            active=dict(r['active'].tolist()) if 'active' in r else None
+            r['transitioning']=None if active is None else sum(p<16 for p in active.values())
+            r['phaseChanges']=None if active is None or previous is None else sum(previous[k]!=active[k] for k in previous.keys()&active.keys())
+            previous=active
         g=rs[m['prepare']:][:maximum];groups.append(g)
+        if name.startswith('flight') or name=='pressure':
+            selected=[349,355,356,362,363,375,650,700] if name.startswith('flight') else [214,215,235,245,249,264,330,413]
+            anchors.append([{k:g[i][k]for k in ('i','new','phaseChanges','transitioning','tri','done','busy','cap')}|
+                {k:g[i][k]/MS for k in ('io','bake','pack','finish','service')} for i in selected])
         if m['prepare']:prep.append(rs[:m['prepare']])
         hosts.append(json.loads((folder/'run.json').read_bytes())['wallSeconds'])
         cost.append(summary(folder)['recordCycles']/MS/len(rs))
@@ -61,17 +75,20 @@ def timing(arm,keys,maximum=None):
         if name.startswith('flight') or name=='holdout':
             motion.append(dict(low=g[:40],climb=g[40:70],outgoing=g[70:345],turn=g[345:415],
                 returnFlight=g[415:650],descent=g[650:700],land=g[700:]))
-        if name=='pressure':motion.append(dict(cap4500=g[:100],cap3000=g[100:215],release=g[215:245],turn=g[245:330],pitch=g[330:]))
+        if name=='pressure':motion.append(dict(cap4500=g[:100],cap3000=g[100:215],release=g[215:235],turn=g[235:330],pitch=g[330:]))
         if name=='turns':
             windows={};a=0
             for i,r in enumerate(g):
                 if i and r['legs']!=g[i-1]['legs']:
+                    reversals.append([i,r['x'],r['z'],r['vx'],r['vz']])
                     windows['leg'+str(g[i-1]['legs'])]=g[a:i];a=i
                     windows['reverse'+str(r['legs'])]=g[i:i+31]
             windows['leg'+str(g[-1]['legs'])]=g[a:]
             motion.append(windows)
     out=phase(groups)
     out.update(cohorts=cohort(groups),wallSeconds=hosts,recorderMs=cost,legs=legs)
+    if anchors:out['anchors']=anchors
+    if reversals:out['reversals']=reversals
     if prep:out['preparation']=phase(prep)
     if motion:out['sections']={label:phase([x[label] for x in motion])for label in motion[0]}
     return out
@@ -99,6 +116,7 @@ def main():
             cases=[f'{name}-{j}' for j in range(1,4)] if name in ('flight','traverse')else ['turns' if name=='prefix'else name]
             if not all((R/arm/x/'summary.json').exists()for x in cases):continue
             data[arm+'/'+name]=timing(arm,cases,21700 if name=='prefix'else None)
+    data['control/long']=timing('control',['long'])
     for arm in SCREENS:data[arm+'/screen']=timing(arm,['flight-1'])
     data['control/screen']=timing('control',['flight-1'])
     data['mid/diagnostic']=timing('mid',['turns'])
@@ -108,10 +126,21 @@ def main():
     for key,v in data.items():
         a=v['components']['interval']
         row(lines,*key.split('/'),v['steps'],v['runs'],*fields(v),a['mean'],a['maximum'],v['lost'])
+    lines+=table('Preparation before control','Arm Route Steps Runs Mean P95 P99 Max Over10 Percent Streak AvgFlip MaxFlip Lost')
+    for key,v in data.items():
+        if key.endswith(('screen','diagnostic','prefix')) or 'preparation' not in v:continue
+        z=v['preparation'];a=z['components']['interval']
+        row(lines,*key.split('/'),z['steps'],z['runs'],*fields(z),a['mean'],a['maximum'],z['lost'])
     lines+=table('Inclusive component means','Arm Route '+' '.join(PHASE))
     for key,v in data.items():row(lines,*key.split('/'),*[v['components'][k]['mean'] for k in PHASE])
     lines+=table('Movement and workload','Arm Route Requested Accepted Denials Wait-ms Stationary Reads Evictions Grids MaxNew MeanTriangles MaxTriangles TotalHostSeconds')
     for key,v in data.items():row(lines,*key.split('/'),*[v[k]for k in ('asked','moved','denied','waitMs','stop','reads','evictions','grids','maxGrids','tri','maxTri')],sum(v['wallSeconds']))
+    lines+=table('Matched updates from the first pair','Arm Route Step Installed Fresh Changed Unsettled Triangles Bake Pack Finish Service')
+    for arm in ['control','final']:
+        for name in ['flight','pressure']:
+            for r in data[arm+'/'+name]['anchors'][0]:
+                row(lines,arm,name,r['i'],'-' if r['done']==NONE else hex(r['done']),*[r[f] for f in ('new','phaseChanges','transitioning','tri','bake','pack','finish','service')])
+    lines+=['','Changed counts retained keys whose published M1 phase changed. Unsettled counts current phases below 16. Both derive from the complete cuts, including edge dependencies through the phase rule. Neither counts individual vertex writes. Unsampled long-run phase fields remain null.']
     lines+=table('Individual phases','Arm Route Section Steps Runs Mean P95 P99 Max Over10 Percent Streak NewGrids Bake Pack PeakHeap')
     for key,v in data.items():
         if key.endswith(('screen','diagnostic','prefix')):continue
