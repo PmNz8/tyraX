@@ -3,7 +3,7 @@ from trace7 import *
 import campaign6,shutil,re
 from guest6 import run
 CASES={k:(*v[:5],0) for k,v in base.CASES.items()}
-CASES.update(sweep=(2,7168,1,480,180,0),passage=(5,7168,1,4000,180,0))
+CASES.update(sweep=(2,7168,1,480,180,0),turns=(5,7168,1,23700,180,0))
 def collect(work,out,name):
     f=work/name;dst=out/name
     if name=='disc':return campaign6.collect(work,out,name)
@@ -39,7 +39,7 @@ def execute(work,image,arm,keys):
             args=list(CASES[case])
             if info['validation']:args[-1]=19 if case not in ('pressure','fault') else 17
             config=' '.join(map(str,args))
-        if not (work/name/'elf/H6.done').exists():run(elf,work/name,image,config,timeout=650 if case=='long' else 150)
+        if not (work/name/'elf/H6.done').exists():run(elf,work/name,image,config,timeout=650 if case in ('long','turns') else 150)
         assert json.loads((work/name/'run.json').read_bytes())['elf']==info['elf']
         collect(work,dest,name)
 if __name__=='__main__':execute(Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve(),sys.argv[3],sys.argv[4:])

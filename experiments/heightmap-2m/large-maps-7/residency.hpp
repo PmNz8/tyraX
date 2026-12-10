@@ -15,7 +15,7 @@ struct Events {
 struct Cache {
     Drive dvd;
     Slot slots[51];
-    Mark ready[51],want[Max+6];
+    Mark ready[51],want[Max+6+((H7_VARIANT&4)?12:0)];
     Bucket resident,demand;
     I count=0,n=0;
     U pending=none,skip=0,issued=0;
@@ -36,7 +36,7 @@ struct Cache {
         return u+v<=1?y[0]*(1-u-v)+y[1]*u+y[65]*v:y[66]*(u+v-1)+y[65]*(1-u)+y[1]*(1-v);
     }
     void request(U k){
-        if(!demand.get(k,want)){want[count]={k,count+1};demand.add(count++,want);}
+        if(!demand.get(k,want)){assert(count<I(std::size(want)));want[count]={k,count+1};demand.add(count++,want);}
     }
     void plan(Planner& p,U frame,double x,double z,double vx,double vz){
         count=0;demand.clear();request(foot(x,z));
@@ -44,6 +44,17 @@ struct Cache {
         else if(x!=int(x)||z!=int(z))
             for(double a:{-.125,.125})for(double b:{-.125,.125})request(foot(x+a,z+b));
         for(I i=0;i<p.count;i++)request(bank(p.plan[i].k));
+#if H7_VARIANT & 4
+        // Fill idle optical time only after real demand. No extra slots.
+        if(vx*vx+vz*vz>=400)for(I l=0;l<=2;l++){
+            I len=128<<l;
+            for(I a:{-1,1})for(I b:{-1,1}){
+                I X=std::clamp(I(x+.75*vx+a*(40<<l)),0,32767);
+                I Z=std::clamp(I(z+.75*vz+b*(40<<l)),0,32767);
+                request(code(l,X/len,Z/len));
+            }
+        }
+#endif
         for(I i=0;i<p.n;i++){
             I s=find(bank(p.active[i].k));assert(s>=0);
             slots[s].until=frame+3;

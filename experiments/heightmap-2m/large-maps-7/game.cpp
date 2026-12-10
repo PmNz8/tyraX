@@ -37,7 +37,7 @@ struct Bank {
 struct Pools {
     Planner picker;Surface mesh;
     Node nodes[Max];const float* raw[Max];Tile tiles[2];
-    alignas(64) Bank banks[2];
+    alignas(64) Bank banks[(H7_VARIANT&1)?1:2];
 };
 static Pools pool;
 static Cache media;
@@ -77,7 +77,7 @@ void photograph(U k){
     core.synchronizeFrame();core.sync.align2D();
     auto* fb=core.gs.getPreviousRealFrameBuffer();
     if(!fb||fb->width!=448||fb->height!=448||fb->psm!=0)fail(30,k);
-    auto* band=pool.banks[(k&1)^1].buf; // already drained, no further reader
+    auto* band=pool.banks[(H7_VARIANT&1)?0:((k&1)^1)].buf; // already drained, no further reader
     for(U y=0;y<448;y+=16){
         SyncDCache(band,reinterpret_cast<B*>(band)+448*16*4);
         if(!ps2_screenshot(band,fb->address/64,0,y,448,16,fb->psm))fail(31,k);
@@ -97,7 +97,7 @@ void publish(U frame,bool boost){
     }
 }
 U check(U frame,I n,U initial){
-    auto& b=pool.banks[frame&1];
+    auto& b=pool.banks[(H7_VARIANT&1)?0:(frame&1)];
     for(U i=0;i<16;i++)
         if(b.guard[i]!=0x57cde4a9||b.tail[i]!=0x57cde4a9||mat.head[i]!=0x57cde4a9||mat.tail[i]!=0x57cde4a9)fail(2,frame);
     if(!H5_VALIDATE)return 0;
@@ -178,7 +178,15 @@ int main(){
         U control=stamp();
         I model=a.policy(old);
         if(model!=p.model){p.x=p.z=p.h=p.dir=p.tilt=-1;p.count=0;p.model=model;}
-        p.choose(a.x,a.z,a.h,a.yaw,a.pitch);
+        double speed2=a.vx*a.vx+a.vz*a.vz;
+        double lead=0;
+#if H7_VARIANT & (8|16)
+        // Shift the detail priority, never the camera, clip planes or contact.
+        if(speed2>=400&&std::min({a.x,a.z,32768-a.x,32768-a.z})>512)
+            lead=(H7_VARIANT&16)?.38:.20;
+#endif
+        p.choose(a.x+lead*a.vx,a.z+lead*a.vz,a.h,a.yaw,a.pitch);
+        p.f.work=(H7_VARIANT&32)&&speed2>=400?4*81:972;
         bool boost=!a.admitted&&a.vx*a.vx+a.vz*a.vz>=400&&a.h<=16;
         U choose=stamp();
         Events event;
@@ -189,7 +197,7 @@ int main(){
         U published=stamp();
         double collision=media.sample(a.x,a.z);
         Camera cam{a.x,a.z,a.yaw*rad,a.pitch*rad,0,4096,0,0,32768,16,I(cap),2,I(k==0)};
-        auto& b=pool.banks[k&1];
+        auto& b=pool.banks[(H7_VARIANT&1)?0:(k&1)];
         if((U(b.buf)&63)||(U(mat.uv)&63))fail(13,k);
         s.start(cam,pool.nodes,p.n,base,pool.tiles,b.buf);
         s.bake(pool.raw);
