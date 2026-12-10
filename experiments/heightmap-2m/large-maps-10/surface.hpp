@@ -75,6 +75,13 @@ struct Surface {
     const float* base=nullptr;
     Tile* output=nullptr;
     Record* stream=nullptr;
+#if H10_FLAGS & 128
+    // Consecutive complete cuts can share the portion of the single bank
+    // which has not been overwritten yet. Prefix retries invalidate all hits.
+    struct LastRange {U key,shape;I stamp,offset,count;};
+    LastRange prior[81+4*Max]{};
+    I complete=0,reusedTriangles=0;
+#endif
     double dx=0,dz=0,a0=0,b0=0,a1=0,b1=0;
     double sn=0,cs=0;
     I perLevel[9]{};
@@ -106,6 +113,9 @@ struct Surface {
             for(auto& g:grids){g.id=none;g.stamp=0;g.h.clear();g.lo.clear();g.hi.clear();}
         }
         ++frame;
+#if H10_FLAGS & 128
+        reusedTriangles=0;
+#endif
         I ids[Max];
         for(I k=0;k<n;k++){
             const auto& t=nodes[k];
@@ -535,6 +545,21 @@ struct Surface {
 #endif
         }
         const I w=ratio(e,i-1,j),east=ratio(e,i+1,j),north=ratio(e,i,j-1),south=ratio(e,i,j+1);
+#if H10_FLAGS & 128
+        const I index=e==8?(i%9)*9+j%9:81+slot*4+(i&1)*2+(j&1);
+        auto& last=prior[index];
+        const bool full=!counting&&take>=n&&!emergency;
+        if(full){
+            U id=code(e,i,j),shape=visibleCells|U(w<<16|east<<19|north<<22|south<<25);
+            bool dirty=g&&(g->touched&(1u<<((j&1)*2+(i&1))));
+            if(!dirty&&complete==frame-1&&last.stamp==complete&&last.key==id&&last.shape==shape&&
+               last.offset==m.sent&&m.sent+last.count<=cam.cap){
+                last.stamp=frame;m.sent+=last.count;reusedTriangles+=last.count;
+                return;
+            }
+            last={id,shape,frame,m.sent,0};
+        }
+#endif
         if constexpr(Stats)m.stored+=32+4*(w+east+north+south-4);
 #if !H5_FAST
         if(!visible(X,Z,4*s)){if constexpr(Stats)m.rejected+=16;return;}
@@ -595,6 +620,9 @@ struct Surface {
             I more=top+left+right+bottom-4;
             if constexpr(Stats){m.extra+=more;perLevel[e]+=2+more;}
         }
+#if H10_FLAGS & 128
+        if(full)last.count=m.sent-last.offset;
+#endif
     }
     void rewind(){
 #if H5_FAST

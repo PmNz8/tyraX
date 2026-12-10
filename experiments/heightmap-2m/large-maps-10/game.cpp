@@ -82,7 +82,11 @@ void photograph(U k){
     core.synchronizeFrame();core.sync.align2D();
     auto* fb=core.gs.getPreviousRealFrameBuffer();
     if(!fb||fb->width!=448||fb->height!=448||fb->psm!=0)fail(30,k);
-    auto* band=pool.banks[(H7_VARIANT&1)?0:((k&1)^1)].buf; // already drained, no further reader
+#if (H10_FLAGS & 128) && (H7_LOG==1 || H7_LOG==2)
+    alignas(64) static B band[448*16*4]; // capture cannot clobber retained positions
+#else
+    auto* band=pool.banks[(H7_VARIANT&1)?0:((k&1)^1)].buf;
+#endif
     for(U y=0;y<448;y+=16){
         SyncDCache(band,reinterpret_cast<B*>(band)+448*16*4);
         if(!ps2_screenshot(band,fb->address/64,0,y,448,16,fb->psm))fail(31,k);
@@ -228,8 +232,11 @@ int main(){
         bool steering=std::abs(delta)>15*dt&&std::abs(delta)<45&&speed2>=400;
         bool slow=speed2<400;
         bool cruise=!slow&&std::abs(delta)<45&&policy>=3;
+        // The existing grid-aligned belt is already accurate along either
+        // cardinal axis. Switch to a vector priority off those axes.
+        if(cruise&&policy==10)cruise=std::abs(std::remainder(aim,90.))>=1.;
         if(slow&&std::abs(delta)<45)steering=true;
-        if(cruise&&policy==4)lead=std::min(lead,.12);
+        if(cruise&&(policy==4||policy==10))lead=std::min(lead,.12);
         if(steering){
             currentBias=3;
             lead=std::min(lead,H8_POLICY==4?.12:.20);
@@ -277,6 +284,11 @@ int main(){
         s.cam.eye=cam.eye;s.clip.y=float(cam.eye);
         U baked=stamp();
         Budget{s,p}.submit(true);
+        [[maybe_unused]] U retained=0;
+#if H10_FLAGS & 128
+        s.complete=s.take>=s.n&&!s.extras[7]?s.frame:0;
+        if(s.complete)retained=s.reusedTriangles;
+#endif
         if(s.m.overflow||s.m.sent>I(cap)||!s.captured)fail(11,k);
         U packed=stamp();
         Contact foot;
@@ -368,7 +380,7 @@ int main(){
         write(logFile,row,sizeof(row));write(logFile,state,sizeof(state));write(logFile,&event,sizeof(event));
         const U span[]={aligned-drained,released-aligned,finished-released,pending,seqEnd-seq,
             cleared-drained,requested-cleared,aligned-requested,Tyra::Vif1Queue::busy(),
-            U((n+tx::span-1)/tx::span),U((shot.decor*3+tx::span-1)/tx::span),U((shot.actors*3+tx::span-1)/tx::span),
+            U((n+tx::span-1)/tx::span),U((shot.decor*3+tx::span-1)/tx::span),retained,
             U(!k?flip-entry:0),scene.reused,scene.rebuilt,scene.signature};
         write(logFile,span,sizeof(span));write(logFile,&shot,sizeof(shot));
         // Preserve the complete decision stream on ordinary routes. A long

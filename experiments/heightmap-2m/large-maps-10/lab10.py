@@ -6,7 +6,7 @@ import lab9 as old
 from lab9 import *
 D=N.parent/'large-maps-10'
 import time,threading,psutil
-FIELDS='align terrainRelease modelRelease inflight issued clear request finishWait busyAfter terrainBags objectBags actorBags firstFlip reused rebuilt signature'
+FIELDS='align terrainRelease modelRelease inflight issued clear request finishWait busyAfter terrainBags objectBags retained firstFlip reused rebuilt signature'
 legacy=read
 def read(folder):
     data=blob(folder,'bin')
@@ -36,6 +36,9 @@ def read(folder):
             r['want']=np.frombuffer(data,'<u4',r['queued'],i);i+=4*r['queued']
         rows.append(r)
     assert i==len(data) and sum(r['service'] for r in rows[m['prepare']:])==s['service'],(i,len(data))
+    info=load(folder.parent/'build.json') if (folder.parent/'build.json').exists()else load(W/'builds'/folder.parent.name/'build.json')
+    for r in rows:
+        if not info.get('options',0)&128:r['retained']=0
     return m,tail,rows
 old.read=read
 def config(label,check=False):
