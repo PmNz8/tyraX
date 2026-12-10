@@ -252,7 +252,7 @@ int main(){
 #if H7_VARIANT & 256
         // Every submitted span was read-only until both fences. Include
         // unregistering it in service, before reusing either stream.
-        for(I j=0;j<(n+767)/768;j++){
+        for(I j=0;j<(n+tx::span-1)/tx::span;j++){
             auto& bag=tx::bags[j];
             if(!bag.immutableRegistered)fail(47,k);
             bag.releaseImmutableStreams();

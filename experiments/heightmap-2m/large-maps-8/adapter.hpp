@@ -17,7 +17,9 @@ static StaPipInfoBag info;
 static M4x4 model(M4x4::Identity);
 static StaPipColorBag paint;
 static Color constant(90,145,111,128);
-static StaPipBag bags[28];
+constexpr int span=(H8_OPT&4)?1260:768;
+constexpr int bagCount=(3*7168+span-1)/span;
+static StaPipBag bags[bagCount];
 #if !H5_DIRECT
 alignas(64) static Vec4 vertices[7168*3];
 #endif
@@ -37,10 +39,10 @@ inline void init(){
     info.frustumCulling=PipelineInfoBagFrustumCulling_Precise;
     info.fullClipChecks=true;info.dynLightPick=false;
     paint.single=&constant;
-    for(int i=0;i<28;i++){
+    for(int i=0;i<bagCount;i++){
         auto& b=bags[i];b.info=&info;b.color=&paint;
 #if !H5_DIRECT
-        b.vertices=vertices+768*i;
+        b.vertices=vertices+span*i;
 #endif
         b.immutableStreams=false;b.cacheWholeBody=false;b.bboxVersion=1;
     }
@@ -55,9 +57,9 @@ inline void begin(double x,double z,double y,double yaw,double pitch){
 }
 inline void send(unsigned n,Vec4* positions){
     for(unsigned i=0;n;i++){
-        auto& b=bags[i];b.count=n>768?768:n;n-=b.count;
+        auto& b=bags[i];b.count=n>span?span:n;n-=b.count;
 #if H5_DIRECT
-        b.vertices=positions+768*i;
+        b.vertices=positions+span*i;
 #else
         (void)positions;
 #endif

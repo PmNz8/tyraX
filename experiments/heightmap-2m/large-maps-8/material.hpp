@@ -1,7 +1,7 @@
 #pragma once
 namespace study {
 struct Material {
-    Tyra::StaPipTextureBag chunks[28];
+    Tyra::StaPipTextureBag chunks[tx::bagCount];
     Tyra::Texture* texture=nullptr;
     alignas(64) U head[16];
     alignas(64) Tyra::Vec4 uv[7168*3];
@@ -34,8 +34,8 @@ struct Material {
         }
         texture=new Tyra::Texture(&src);
         tx::constant=Tyra::Color(128,128,128,128);
-        for(I i=0;i<28;i++){
-            chunks[i].texture=texture;chunks[i].coordinates=uv+768*i;
+        for(I i=0;i<tx::bagCount;i++){
+            chunks[i].texture=texture;chunks[i].coordinates=uv+tx::span*i;
             tx::bags[i].texture=chunks+i;
         }
     }
