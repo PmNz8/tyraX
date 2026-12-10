@@ -3,7 +3,7 @@
 struct Resources {
     U live,free,arena,entries,boxes,spare,items,packets;
 };
-static Resources inventory(){
+[[maybe_unused]] static Resources inventory(){
     auto h=mallinfo();
     Resources r{U(h.uordblks),U(h.fordblks),U(h.arena)};
 #if H7_LOG==3

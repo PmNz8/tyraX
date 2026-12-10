@@ -166,6 +166,7 @@ int main(){
     auto start=GetTimerSystemTime();
     bool owned=false;
     U lastTurn=0,lastLeg=0;
+    [[maybe_unused]] double priorYaw=a.yaw;
 #if H7_LOG==1 || H7_LOG==2
     summary.capacity=sizeof(reportBuffer);
 #endif
@@ -194,6 +195,15 @@ int main(){
         if(p.f.bias!=bias){p.f.bias=bias;p.x=-1;}
 #endif
         if(H7_VARIANT&128)lead*=.5;
+#if H7_VARIANT & 512
+        // At angular speed a fixed directional belt falls behind and jumps
+        // between octants. Give the lateral area equal priority during turns.
+        bool rotating=std::abs(a.yaw-priorYaw)>35*dt&&speed2>=400;
+        I currentBias=rotating?1:3;
+        if(p.f.bias!=currentBias){p.f.bias=currentBias;p.x=-1;}
+        if(rotating)lead=std::min(lead,.20);
+        priorYaw=a.yaw;
+#endif
         p.choose(a.x+lead*a.vx,a.z+lead*a.vz,a.h,a.yaw,a.pitch);
         p.f.work=(H7_VARIANT&32)&&speed2>=400?4*81:972;
         bool boost=!a.admitted&&a.vx*a.vx+a.vz*a.vz>=400&&a.h<=16;
@@ -234,6 +244,16 @@ int main(){
         Tyra::Vif1Queue::drain();
         U drained=stamp();
         tx::view.core.sync.align3D();
+#if H7_VARIANT & 256
+        // Every submitted span was read-only until both fences. Include
+        // unregistering it in service, before reusing either stream.
+        for(I j=0;j<(n+767)/768;j++){
+            auto& bag=tx::bags[j];
+            if(!bag.immutableRegistered)fail(47,k);
+            bag.releaseImmutableStreams();
+            if(bag.immutableRegistered)fail(48,k);
+        }
+#endif
         U finished=stamp();
         owned=false;
         tx::finish();

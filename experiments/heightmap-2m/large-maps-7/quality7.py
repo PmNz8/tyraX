@@ -64,7 +64,7 @@ def sample(src,host,arm,case,kind):
                 start=r['ms']-r['whole']/MS
                 due=next(i for i in range(k,len(rows)) if rows[i]['ms']-start>=500.5)
                 for j,tag in [(k,'event'),(k+30,'+30'),(due,'500ms')]:
-                    if j not in checkpoints:checkpoints.setdefault(j,[]).append([r['i'],tag,round(rows[j]['ms']-start,4)])
+                    if not any(row[1]==tag for row in checkpoints.get(j,[])):checkpoints.setdefault(j,[]).append([r['i'],tag,round(rows[j]['ms']-start,4)])
     xyz=np.frombuffer(blob(folder,'xyz'),'<f4').reshape(-1,3,4) if m['detail'] else np.empty((0,3,4))
     slots={};j=0;data=[];sky=None;last=-2
     for k,r in enumerate(rows):
