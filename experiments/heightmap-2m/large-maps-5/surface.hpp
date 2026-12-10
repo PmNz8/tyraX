@@ -251,13 +251,22 @@ struct Surface {
         const float* p=h+(z/2)*row+x/2;
         return (p[x&1]+p[(z&1)*row])*.5f;
     }
+#include "numbers.hpp"
     static float accurate(const float* p,I row,const float* c,I x,I z,float val,I w){
         // Q24 numerators and signed int64 products. At most 5*1024*2^24*16.
         p+=z/2*row+x/2;c+=z/2*5+x/2;
+#if H5_FIXED
+        auto Q=[](float v){return toQ(v);};
+#else
         auto Q=[](float v){return std::int64_t(v*16777216.f);};
+#endif
         auto origin=Q(p[x&1])+Q(p[(z&1)*row]);
         auto delta=2*Q(val)-Q(c[x&1])-Q(c[(z&1)*5]);
+#if H5_FIXED
+        return fromQ(16*origin+w*delta);
+#else
         return float(16*origin+w*delta)*0x1p-29f;
+#endif
     }
     void bake(const float* const* native){
         for(I e=8;e>=2;e--)for(I k=0;k<n;k++)if(nodes[k].e==e)update(k,native[k]);

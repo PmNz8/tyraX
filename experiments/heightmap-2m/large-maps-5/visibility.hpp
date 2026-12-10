@@ -107,6 +107,7 @@ U classify(I X,I Z,I size,const float* lo,const float* hi,I row){
     return bits;
 }
 U visibility(I e,I i,I j,I slot,I X,I Z,I size,const float* lo,const float* hi,I row){
+    if(cam.all==1)return 65535;
 #if H5_REUSE
     I idx=e==8?(i%9)*9+j%9:81+slot*4+(i&1)*2+(j&1);
     U& entry=masks[idx];

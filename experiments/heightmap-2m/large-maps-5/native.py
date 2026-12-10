@@ -10,7 +10,7 @@ from ee_build import setup
 from guest import run as launch
 TAGS=['C','M','L','V','R','P','D1','Float']
 SCOPES=['screen','short','long','all']
-SOURCES='h5.cpp config.hpp adapter.hpp picker.hpp budget.hpp surface.hpp visibility.hpp native.py'.split()
+SOURCES='h5.cpp config.hpp adapter.hpp picker.hpp budget.hpp surface.hpp visibility.hpp numbers.hpp native.py'.split()
 def build(work,mode,scope,check,elf):
     work.mkdir(parents=True,exist_ok=True)
     sdk,inc,lib,tool=setup(work);sdkroot=sdk/'ps2sdk'
