@@ -29,3 +29,7 @@ The batch definitions live in protocol10.py. The independent camera and timing c
 ## Early qualification
 
 The locked short pairs average 7.932 to 7.342 ms at 20 m/s and 8.553 to 7.995 ms at 40 m/s. Both arms missed a flip in the third fast trial. The long interval is inside align3D, with less than 0.05 ms in releases. There is no claim of a fixed tail. The withheld direction passed 800/800 in each arm, although full phase fell from 227 to 206 frames. The new disc booted to frame 900 without HostFS. The first 15 builds all reproduced byte for byte from the source archive. See restore10.py for input checks, sync10.py for the isolated profile comparison, memory10.py for the allocation scopes and tables10.py for pooling by observation.
+
+## Separate load check
+
+Only builds with a submission cap above 16 include additions.hpp. Run sites10.py to verify its 80 extra sites against the master grid. The seed is 0x9a72 with at least 13 m spacing, a 15 m central clearance on each straight and no additions on the turn. Use a single 250-site level capped at 24, still within 170 m, retaining the same models, textures and radius. The larger builds include a 6144-byte contiguous site array and 1920 bytes of constant additions. Compare three short pairs at 40 m/s only after the locked comparison. Measure opaque surviving submissions with a separate five-bit instance-colour pass. The stock disc always ships the 170-site, 16-submission program.

@@ -40,6 +40,15 @@ def disc():
     spec=load(image.with_suffix('.json'))
     assert spec['files']['PAGES.BIN']['sha256']==load(R/'pin.json')['pages']
     old.MEDIA=image
+def larger():
+    disc()
+    for i in [1,2,3]:
+        p=[f'fullbase:speed40-{i}_2_1_3',f'fulllive:speed40-{i}_10_1_3']
+        pairs(' '.join(p if i%2 else reversed(p)))
+    pairs('heavy0:speed40_2_1_3 heavy1:speed40_10_1_3')
+    pairs('fullbase:speed40_2_1_3_2 fulllive:speed40_10_1_3_2')
+    pairs('idbase:speed40_2_1_3_1 idlive:speed40_10_1_3_1 ids:speed40_10_1_3_1')
+    pairs('live:speed40_10_1_2_4 fulllive:speed40_10_1_2_4')
 if __name__=='__main__':
     for action in sys.argv[1:]:
         if action=='verify':verify()
@@ -51,6 +60,7 @@ if __name__=='__main__':
         elif action=='reserve':pairs('base:reserve_2_0_0 live:reserve_10_0_0')
         elif action=='long':disc();long(1);long(2)
         elif action=='extra':disc();long(3)
+        elif action=='larger':larger()
         elif action=='minimal':
             disc()
             pairs('pin-play:mix_2_1_3:speed40_2_1_3 play:mix_10_1_3:speed40_10_1_3')

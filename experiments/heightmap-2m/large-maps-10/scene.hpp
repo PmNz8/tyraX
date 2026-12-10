@@ -13,6 +13,9 @@ static_assert(sizeof(Shot)==144);
 struct Corner {U index;float u,v;};
 struct StaticVertex {float x,y,z,u,v;};
 struct Site {float x,z,c,s,scale;U kind;};
+#if H10_OBJECTS > 16
+#include "additions.hpp"
+#endif
 struct Library {
     U magic,version,count,offsets[6],pad[7];
     B atlas[2][256*256*4];
@@ -52,7 +55,7 @@ template<I Size> struct Stream {
         // count, triangle order and the actual player texture.
         if constexpr(Size==limitObjects*180)for(I i=0;i<65536;i++){
             auto p=data.data+4*i;
-            p[0]=0;p[1]=16+12*((i%256)/16);p[2]=255;p[3]=128;
+            p[0]=0;p[1]=8+7*((i%256)/8);p[2]=255;p[3]=128;
         }
 #endif
         texture=new Tyra::Texture(&data);
@@ -82,6 +85,9 @@ template<I Size> struct Stream {
 struct Scene {
     U reused=0,rebuilt=0,signature=0;
     const Library* data=nullptr;
+#if H10_OBJECTS > 16
+    Site extended[256];
+#endif
     Stream<1704> actor;
     Stream<limitObjects*180> village;
     alignas(64) Record temp[287];
@@ -103,6 +109,11 @@ struct Scene {
         active=parts;data=reinterpret_cast<const Library*>(start);
         assert(data->magic==0x39483254&&data->version==1&&data->count<=256&&
             bytes==offsetof(Library,sites)+data->count*sizeof(Site)&&data->offsets[5]==720);
+#if H10_OBJECTS > 16
+        assert(data->count==170&&data->count*sizeof(Site)+sizeof(additions)<=sizeof(extended));
+        std::memcpy(extended,data->sites,data->count*sizeof(Site));
+        std::memcpy(extended+data->count,additions,sizeof(additions));
+#endif
         permanent=4*tx::view.core.gs.vram.permanentEnd;
         if(active&1){
             actor.init(data->atlas[0],"Rider");
@@ -221,8 +232,15 @@ struct Scene {
 #endif
         const float cx=s.cam.x,cz=s.cam.z,dx=s.dx,dz=s.dz;
         const Site* order[limitObjects];float dist[limitObjects];I count=0;
-        for(U j=0;j<data->count;j++){
-            auto& a=data->sites[j];float x=a.x-cx,z=a.z-cz;
+#if H10_OBJECTS > 16
+        const Site* sites=extended;
+        const U nSites=data->count+sizeof(additions)/sizeof(Site);
+#else
+        const Site* sites=data->sites;
+        const U nSites=data->count;
+#endif
+        for(U j=0;j<nSites;j++){
+            auto& a=sites[j];float x=a.x-cx,z=a.z-cz;
             float d=x*x+z*z;if(d>170*170)continue;
             ++q.nearby;
             // Conservative horizontal cone. The precise pipeline clips the final triangles.
@@ -238,7 +256,7 @@ struct Scene {
         for(I j=0;j<count;j++){
             const auto& a=*order[j];float y=anchor(s,a);
 #if H9_IDS || H5_VALIDATE
-            U index=order[j]-data->sites;
+            U index=order[j]-sites;
             if(step>1&&lastSeen[index]==step-1)q.drift=std::max(q.drift,std::abs(y-previousBase[index]));
             previousBase[index]=y;lastSeen[index]=step;
 #endif
@@ -273,7 +291,7 @@ struct Scene {
 #endif
                 {village.pos[i].set(x,h,z,1);village.uv[i].set(p.u,p.v,1,1);}
 #if H9_IDS
-                village.uv[i].set((16*j+8)/256.f,.5f,1,1);
+                village.uv[i].set((8*j+4)/256.f,.5f,1,1);
 #endif
                 if constexpr(Stats)if(p.y==0)q.baseError=std::max(q.baseError,h-float(ahead(s,double(x)+16384,double(z)+16384)));
             }
