@@ -27,3 +27,5 @@ Replay the unchanged 2,120-step native sequence and the archived host corpus wit
 ## Selection lock
 
 Qualify **one** combined runtime with H7_VARIANT 16179, H8_OPT 15 and H8_POLICY 4 (short). In the 800-step main flight the directional belt recovered 787 frames. Predicted octants, smooth steering and short steering all reached 800. Short steering had the best minimum geometric share (97.569%) and lowest service maximum of those three (9.162 ms). The previous fully settled measure remains 3/7. This lock precedes both holdouts and the long route. Keep the engine-only arm for attribution. Do not select again on the independent tests.
+
+The first host parity sweep caught two zero attribution counters on the new early return. The first discrepancy was the 3000-triangle descent at index 5 (972 new writes). Restore the three diagnostic write categories and rerun the original comparisons without weakening them. They compile out of the timed and disc guests. The native immutable replay passed all 2,120 publications before this counter correction. Individual build hashes identify the exact snapshots.

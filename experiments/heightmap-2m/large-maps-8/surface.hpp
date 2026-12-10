@@ -317,6 +317,11 @@ struct Surface {
             blend<1,0>(g,raw,old,row,fresh,parentQ,coarseQ);
             blend<0,1>(g,raw,old,row,fresh,parentQ,coarseQ);
             blend<1,1>(g,raw,old,row,fresh,parentQ,coarseQ);
+            if constexpr(Stats){
+                extras[3]+=fresh?81:0;
+                extras[4]+=!fresh&&edge?81:0;
+                extras[5]+=inherited?81:0;
+            }
             return;
         }
 #endif
