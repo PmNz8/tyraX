@@ -6,7 +6,7 @@ const double dx=std::cos(cam.yaw),dz=std::sin(cam.yaw),sn=std::sin(cam.pitch),cs
 // Clip the actual triangles in camera space. For out-of-range cells use
 // the minimum distance to their XZ rectangle, including its boundary.
 struct ViewPoint {double u,v,w;};
-struct Audit {std::int64_t cells,culled,clipped,survivors,vertices,unmatched;};
+struct Audit {std::int64_t cells,culled,clipped,survivors,vertices,unmatched,baseRound,baseNano;};
 Audit audit{};
 ViewPoint project(double x,double y,double z)const{
     double a=x-cam.x,b=z-cam.z,c=y-cam.eye;
@@ -55,22 +55,24 @@ void inspect(const Tile& t,U bits,I row,const float* lo,const float* hi,I w,I ea
         if(shown)continue;
         ++audit.culled;
         I k=5*z+x;
-        if(codes[k]&codes[k+1]&codes[k+5]&codes[k+6])continue;
+        bool seam=(!z&&north)||(!x&&w)||(z==3&&south)||(x==3&&east);
+        if(!seam&&(codes[k]&codes[k+1]&codes[k+5]&codes[k+6]))continue;
         double X=cam.x-std::clamp(cam.x,double(a),double(a+size));
         double Z=cam.z-std::clamp(cam.z,double(b),double(b+size));
         if(X*X+Z*Z>cam.r*cam.r)continue;
         // Also clip the actual rounded seam vertices on ambiguous cells.
-        auto halfway=[&](I u,I v){
-            float y=t.grid[u]+(t.grid[v]-t.grid[u])*.5f;
-            return project(t.x+.5*(u%5+v%5)*size,y,t.z+.5*(u/5+v/5)*size);
+        auto edge=[&](I u,I v,float f){
+            float y=t.grid[u]+(t.grid[v]-t.grid[u])*f;
+            return project(t.x+(u%5+(v%5-u%5)*f)*size,y,t.z+(u/5+(v/5-u/5)*f)*size);
         };
         auto test=[&](I u,I v,I k2,bool splitX,bool splitZ){
-            auto c=splitZ?halfway(u,k2):pos[k2];
-            auto b1=splitX?halfway(u,v):pos[v];
+            bool mix=splitZ||splitX;
+            auto c=mix?edge(u,k2,splitZ?.5f:1.f):pos[k2];
+            auto b1=mix?edge(u,v,splitX?.5f:1.f):pos[v];
             audit.clipped+=1+splitX+splitZ;
             audit.survivors+=survives(pos[u],b1,c);
-            if(splitX)audit.survivors+=survives(b1,pos[v],c);
-            if(splitZ)audit.survivors+=survives(c,pos[v],pos[k2]);
+            if(splitX)audit.survivors+=survives(b1,edge(u,v,1),c);
+            if(splitZ)audit.survivors+=survives(c,pos[v],edge(u,k2,1));
         };
         test(k,k+1,k+5,!z&&north,!x&&w);
         test(k+6,k+5,k+1,z==3&&south,x==3&&east);
@@ -102,7 +104,18 @@ void run(){
             float x=(p.x+16384-t.x)/size,z=(p.z+16384-t.z)/size;
             assert(x>=0&&x<=4&&z>=0&&z<=4);
             I l=I(x)+I(z)*row,r=I(std::ceil(x))+I(std::ceil(z))*row;
-            assert(p.y>=std::min(lo[l],lo[r])&&p.y<=std::max(hi[l],hi[r]));
+            // Linear support at this exact XZ address. The immutable base
+            // has no morph pad. Its rounded seams must fit C1's *existing*
+            // per-plane intercept guard, in each of the four directions.
+            double low=.5*(double(lo[l])+lo[r]),high=.5*(double(hi[l])+hi[r]);
+            double d=std::max(low-p.y,p.y-high);
+            if(d>0){
+                assert(e==8);
+                double f=-sn*.5773502691896258;
+                for(double coeff:{f,f-cs,f+cs})assert(std::abs(coeff)*d<=.0001);
+                audit.baseRound++;
+                audit.baseNano=std::max(audit.baseNano,std::int64_t(std::ceil(d*1e9)));
+            }
             if(l!=r)assert(std::abs(height(t,p.x+16384,p.z+16384)-p.y)<=.001);
         }
         sent+=count;

@@ -10,7 +10,7 @@ from functools import lru_cache
 import shutil
 FROZEN=code()
 BASE=advance
-FIELDS='checked rejectedByMask clipped survived testedVertices visibilityMismatch visits cacheHits excludedLeaves exactFallbacks writePasses'.split()
+FIELDS='checked rejectedByMask clipped survived testedVertices visibilityMismatch visits cacheHits excludedLeaves exactFallbacks writePasses baseRound baseNano'.split()
 # The remaining deterministic columns must match at every tick.
 WORK={'cellTests','firstCells','planeTests','hashProbes','countCells','countTiles','firstStored','attempts','overflowExtra'}
 @lru_cache(maxsize=1)

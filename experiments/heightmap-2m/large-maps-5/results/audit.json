@@ -1,0 +1,2974 @@
+{
+  "C-short-time": {
+    "elf": "333345304d90c84b980ea84a4cd34736c5e50b0ce8bc2ee510954404ef1279f6",
+    "examples": {
+      "__adddf3": "105e90:\t0c070fde \tjal\t1c3f78 <__adddf3>",
+      "__assert_func": "1064f4:\t0c073852 \tjal\t1ce148 <__assert_func>",
+      "__divdf3": "10850c:\t0c0710b6 \tjal\t1c42d8 <__divdf3>",
+      "__divdi3": "2093cc:\t0c071270 \tjal\t1c49c0 <__divdi3>",
+      "__extendsfdf2": "107afc:\t0c070f34 \tjal\t1c3cd0 <__extendsfdf2>",
+      "__fixdfsi": "108490:\t0c0711ec \tjal\t1c47b0 <__fixdfsi>",
+      "__fixsfdi": "204040:\t0c070ebe \tjal\t1c3af8 <__fixsfdi>",
+      "__floatdisf": "2040bc:\t0c070ef0 \tjal\t1c3bc0 <__floatdisf>",
+      "__floatsidf": "106c84:\t0c0711c6 \tjal\t1c4718 <__floatsidf>",
+      "__gedf2": "106e08:\t0c071154 \tjal\t1c4550 <__gedf2>",
+      "__gtdf2": "106cec:\t0c071136 \tjal\t1c44d8 <__gtdf2>",
+      "__ledf2": "105e2c:\t0c071190 \tjal\t1c4640 <__ledf2>",
+      "__ltdf2": "204a04:\t0c071172 \tjal\t1c45c8 <__ltdf2>",
+      "__muldf3": "105e10:\t0c07100a \tjal\t1c4028 <__muldf3>",
+      "__muldi3": "108b20:\t0c071260 \tjal\t1c4980 <__muldi3>",
+      "__subdf3": "105e1c:\t0c070ff2 \tjal\t1c3fc8 <__subdf3>",
+      "__truncdfsf2": "109930:\t0c07122c \tjal\t1c48b0 <__truncdfsf2>"
+    },
+    "map": [
+      [
+        ".text          0x00105438     0x7b38 h4.o",
+        31544
+      ],
+      [
+        "0x002035d0        0x8 h4.o",
+        8
+      ],
+      [
+        "0x002035d8     0x3170 h4.o",
+        12656
+      ],
+      [
+        "0x00206748     0x27a8 h4.o",
+        10152
+      ],
+      [
+        "0x00208ef0      0x890 h4.o",
+        2192
+      ],
+      [
+        "0x00209780      0xca8 h4.o",
+        3240
+      ],
+      [
+        "0x0020a428      0x670 h4.o",
+        1648
+      ],
+      [
+        ".text.startup  0x0020aa98      0xe18 h4.o",
+        3608
+      ],
+      [
+        "0x0020b8b0      0x178 h4.o",
+        376
+      ],
+      [
+        ".ctors         0x002de964        0x4 h4.o",
+        4
+      ],
+      [
+        "0x002e0c80        0x4 h4.o",
+        4
+      ],
+      [
+        ".rodata        0x002e1280   0x25cc78 h4.o",
+        2477176
+      ],
+      [
+        "0x00545a80     0x96b6 h4.o",
+        38582
+      ],
+      [
+        ".rodata.cst8   0x0054f138      0x418 h4.o",
+        1048
+      ],
+      [
+        ".rodata.cst4   0x0054f550      0x1e8 h4.o",
+        488
+      ],
+      [
+        ".eh_frame      0x00556bc8      0x494 h4.o",
+        1172
+      ],
+      [
+        "0x00583000       0x2a h4.o",
+        42
+      ],
+      [
+        ".rel.dyn       0x005871f4       0x20 h4.o",
+        32
+      ],
+      [
+        ".bss           0x00587640   0x1da700 h4.o",
+        1943296
+      ]
+    ],
+    "object": "dfe716565cb1a2edc71b6f79a568e7387cfb0405b370acc399f5933c9aecdc33",
+    "ownNonBssExcludingReplay": 106820,
+    "sites": {
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": {
+        "__adddf3": 4,
+        "__assert_func": 4,
+        "__divdf3": 2,
+        "__extendsfdf2": 9,
+        "__fixdfsi": 16,
+        "__floatsidf": 7,
+        "__gedf2": 5,
+        "__ledf2": 4,
+        "__muldf3": 11,
+        "__subdf3": 14,
+        "__truncdfsf2": 9,
+        "add.s": 4,
+        "mul.s": 1,
+        "sub.s": 1
+      },
+      "study::Budget::visit(unsigned int)": {},
+      "study::Planner::accept(unsigned int)": {
+        "__assert_func": 1,
+        "__divdi3": 1,
+        "__muldi3": 1
+      },
+      "study::Planner::advance(study::Mark const*, int, bool)": {
+        "__assert_func": 1
+      },
+      "study::Planner::choose(double, double, double, double, double) [clone .constprop.0]": {
+        "__adddf3": 2,
+        "__assert_func": 1,
+        "__divdf3": 2,
+        "__fixdfsi": 5,
+        "__floatsidf": 4,
+        "__gtdf2": 2,
+        "__ledf2": 4,
+        "__muldf3": 2,
+        "__muldi3": 1,
+        "__subdf3": 4
+      },
+      "study::Surface::emit(int, int, int)": {
+        "__adddf3": 44,
+        "__assert_func": 1,
+        "__extendsfdf2": 8,
+        "__floatsidf": 10,
+        "__gedf2": 24,
+        "__gtdf2": 6,
+        "__ledf2": 12,
+        "__muldf3": 58,
+        "__subdf3": 28,
+        "add.s": 31,
+        "div.s": 10,
+        "mul.s": 31,
+        "sub.s": 44
+      },
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": {
+        "__adddf3": 36,
+        "__extendsfdf2": 4,
+        "__floatsidf": 8,
+        "__gedf2": 15,
+        "__gtdf2": 6,
+        "__ledf2": 6,
+        "__muldf3": 44,
+        "__subdf3": 20,
+        "add.s": 30,
+        "div.s": 10,
+        "mul.s": 30,
+        "sub.s": 44
+      },
+      "study::Surface::start(study::Camera const&, study::Node const*, int, float const*, study::Tile*, study::Record*) [clone .constprop.0]": {
+        "__adddf3": 2,
+        "__assert_func": 2,
+        "__ledf2": 1,
+        "__muldf3": 5,
+        "__subdf3": 3
+      },
+      "study::Surface::update(int, float const*)": {
+        "__adddf3": 46,
+        "__assert_func": 2,
+        "__divdf3": 11,
+        "__extendsfdf2": 56,
+        "__fixsfdi": 15,
+        "__floatdisf": 3,
+        "__floatsidf": 17,
+        "__gtdf2": 3,
+        "__ledf2": 4,
+        "__ltdf2": 8,
+        "__muldf3": 54,
+        "__muldi3": 3,
+        "__subdf3": 26,
+        "__truncdfsf2": 7,
+        "add.s": 18,
+        "mul.s": 36,
+        "sub.s": 5
+      }
+    },
+    "sizes": {
+      "(anonymous namespace)::pool": 1566400,
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": 15764,
+      "study::Budget::visit(unsigned int)": 1644,
+      "study::Planner::accept(unsigned int)": 2188,
+      "study::Planner::advance(study::Mark const*, int, bool)": 3240,
+      "study::Planner::choose(double, double, double, double, double) [clone .constprop.0]": 3640,
+      "study::Surface::emit(int, int, int)": 10152,
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": 7796,
+      "study::Surface::start(study::Camera const&, study::Node const*, int, float const*, study::Tile*, study::Record*) [clone .constprop.0]": 3672,
+      "study::Surface::update(int, float const*)": 12652,
+      "tx::bags": 2128,
+      "tx::constant": 16,
+      "tx::eye": 16,
+      "tx::info": 48,
+      "tx::look": 16,
+      "tx::model": 64,
+      "tx::paint": 12,
+      "tx::pipe": 19840,
+      "tx::up": 16,
+      "tx::vertices": 344064,
+      "tx::view": 8704
+    },
+    "stack": [
+      "stapip_info_bag.hpp:23:3:Tyra::StaPipInfoBag::~StaPipInfoBag()\t0\tstatic",
+      "h5.cpp:44:8:constexpr {anonymous}::Pools::~Pools()\t32\tstatic",
+      "adapter.hpp:19:18:void __tcf_ZN2txL4bagsE(void*)\t32\tstatic",
+      "h5.cpp:70:6:void {anonymous}::append(FILE*, const void*, study::U)\t32\tstatic",
+      "h5.cpp:74:6:void {anonymous}::fail(study::U, study::U, study::U)\t64\tstatic",
+      "surface.hpp:91:10:void study::Surface::start(const study::Camera&, const study::Node*, study::I, const float*, study::Tile*, study::Record*)\t896\tstatic",
+      "surface.hpp:157:10:void study::Surface::update(study::I, const float*)\t496\tstatic",
+      "surface.hpp:308:10:void study::Surface::emit(study::I, study::I, study::I)\t400\tstatic",
+      "surface.hpp:308:10:void study::Surface::emit(study::I, study::I, study::I)\t336\tstatic",
+      "picker.hpp:73:10:bool study::Planner::accept(study::U)\t224\tstatic",
+      "picker.hpp:83:10:void study::Planner::choose(double, double, double, double, double)\t240\tstatic",
+      "picker.hpp:116:10:void study::Planner::advance(const study::Mark*, study::I, bool)\t112\tstatic",
+      "budget.hpp:9:10:void study::Budget::visit(study::U)\t160\tstatic",
+      "h5.cpp:144:6:void {anonymous}::sequence(const Tape&, study::U, study::U)\t736\tstatic",
+      "h5.cpp:283:1:cpp)\t48\tstatic",
+      "adapter.hpp:24:13:void tx::init()\t64\tstatic",
+      "h5.cpp:240:5:int main()\t352\tstatic"
+    ]
+  },
+  "D1-screen-time": {
+    "elf": "5ade83ef068a3b7472b9df7af0426fee35ef6e775ce11b86cd17fe080b10bb19",
+    "examples": {
+      "__adddf3": "106218:\t0c070efc \tjal\t1c3bf0 <__adddf3>",
+      "__assert_func": "106758:\t0c07376e \tjal\t1cddb8 <__assert_func>",
+      "__clzdi2": "205eb0:\t0c070df8 \tjal\t1c37e0 <__clzdi2>",
+      "__divdf3": "107d20:\t0c070fd4 \tjal\t1c3f50 <__divdf3>",
+      "__divdi3": "108bd4:\t0c0711ac \tjal\t1c46b0 <__divdi3>",
+      "__extendsfdf2": "10abfc:\t0c070e52 \tjal\t1c3948 <__extendsfdf2>",
+      "__fixdfsi": "107cb4:\t0c071128 \tjal\t1c44a0 <__fixdfsi>",
+      "__floatsidf": "1079c4:\t0c071102 \tjal\t1c4408 <__floatsidf>",
+      "__gedf2": "109ff0:\t0c071090 \tjal\t1c4240 <__gedf2>",
+      "__gtdf2": "107c3c:\t0c071072 \tjal\t1c41c8 <__gtdf2>",
+      "__ledf2": "1061a8:\t0c0710cc \tjal\t1c4330 <__ledf2>",
+      "__ltdf2": "208470:\t0c0710ae \tjal\t1c42b8 <__ltdf2>",
+      "__muldf3": "10618c:\t0c070f28 \tjal\t1c3ca0 <__muldf3>",
+      "__muldi3": "10831c:\t0c07119c \tjal\t1c4670 <__muldi3>",
+      "__nedf2": "106254:\t0c071054 \tjal\t1c4150 <__nedf2>",
+      "__subdf3": "106198:\t0c070f10 \tjal\t1c3c40 <__subdf3>",
+      "__truncdfsf2": "10627c:\t0c071168 \tjal\t1c45a0 <__truncdfsf2>"
+    },
+    "map": [
+      [
+        ".text          0x00105438     0x7888 h4.o",
+        30856
+      ],
+      [
+        "0x002031c8        0x8 h4.o",
+        8
+      ],
+      [
+        "0x002031d0     0x1d08 h4.o",
+        7432
+      ],
+      [
+        "0x00204ed8     0x3918 h4.o",
+        14616
+      ],
+      [
+        "0x002087f0     0x1968 h4.o",
+        6504
+      ],
+      [
+        "0x0020a158      0x860 h4.o",
+        2144
+      ],
+      [
+        "0x0020a9b8      0xc98 h4.o",
+        3224
+      ],
+      [
+        "0x0020b650      0x838 h4.o",
+        2104
+      ],
+      [
+        ".text.startup  0x0020be88      0xe10 h4.o",
+        3600
+      ],
+      [
+        "0x0020cc98      0x168 h4.o",
+        360
+      ],
+      [
+        ".ctors         0x002dfd44        0x4 h4.o",
+        4
+      ],
+      [
+        "0x002e2080        0x4 h4.o",
+        4
+      ],
+      [
+        ".rodata        0x002e2680   0x25cc78 h4.o",
+        2477176
+      ],
+      [
+        "0x00546e80     0x9696 h4.o",
+        38550
+      ],
+      [
+        ".rodata.cst8   0x00550518      0x418 h4.o",
+        1048
+      ],
+      [
+        ".rodata.cst4   0x00550930      0x1ec h4.o",
+        492
+      ],
+      [
+        ".eh_frame      0x00557fb0      0x500 h4.o",
+        1280
+      ],
+      [
+        "0x00584480       0x2a h4.o",
+        42
+      ],
+      [
+        ".rel.dyn       0x00588674       0x20 h4.o",
+        32
+      ],
+      [
+        ".bss           0x00588ac0    0xbcbc0 h4.o",
+        773056
+      ]
+    ],
+    "object": "61b574da5098201f7bad0a48d164bdd887c4cacc1f32822fa1844be781910965",
+    "ownNonBssExcludingReplay": 112324,
+    "sites": {
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": {
+        "__adddf3": 4,
+        "__assert_func": 5,
+        "__divdf3": 2,
+        "__extendsfdf2": 7,
+        "__fixdfsi": 16,
+        "__floatsidf": 7,
+        "__gedf2": 3,
+        "__ledf2": 2,
+        "__muldf3": 11,
+        "__subdf3": 14,
+        "__truncdfsf2": 9,
+        "add.s": 2,
+        "sub.s": 1
+      },
+      "study::Budget::visit(unsigned int)": {},
+      "study::Planner::accept(unsigned int)": {
+        "__assert_func": 1,
+        "__divdi3": 1,
+        "__muldi3": 1
+      },
+      "study::Planner::advance(study::Mark const*, int, bool)": {
+        "__assert_func": 1
+      },
+      "study::Planner::choose(double, double, double, double, double) [clone .constprop.0]": {
+        "__adddf3": 2,
+        "__assert_func": 1,
+        "__divdf3": 2,
+        "__divdi3": 1,
+        "__fixdfsi": 5,
+        "__floatsidf": 4,
+        "__gtdf2": 2,
+        "__ledf2": 4,
+        "__muldf3": 2,
+        "__muldi3": 2,
+        "__subdf3": 4
+      },
+      "study::Surface::classify(int, int, int, float const*, float const*, int)": {
+        "__adddf3": 34,
+        "__extendsfdf2": 8,
+        "__floatsidf": 8,
+        "__gedf2": 22,
+        "__gtdf2": 3,
+        "__ledf2": 12,
+        "__muldf3": 49,
+        "__subdf3": 24,
+        "add.s": 78,
+        "mul.s": 75,
+        "sub.s": 41
+      },
+      "study::Surface::emit(int, int, int)": {
+        "__assert_func": 1,
+        "__floatsidf": 4,
+        "__ledf2": 4,
+        "add.s": 44,
+        "div.s": 10,
+        "mul.s": 42,
+        "sub.s": 51
+      },
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": {
+        "__floatsidf": 4,
+        "__ledf2": 4,
+        "add.s": 42,
+        "div.s": 10,
+        "mul.s": 40,
+        "sub.s": 53
+      },
+      "study::Surface::start(study::Camera const&, study::Node const*, int, float const*, study::Tile*, Tyra::Vec4*) [clone .constprop.0]": {
+        "__adddf3": 6,
+        "__assert_func": 2,
+        "__ledf2": 1,
+        "__muldf3": 13,
+        "__nedf2": 2,
+        "__subdf3": 7,
+        "__truncdfsf2": 18
+      },
+      "study::Surface::update(int, float const*)": {
+        "__adddf3": 57,
+        "__assert_func": 1,
+        "__clzdi2": 8,
+        "__divdf3": 14,
+        "__extendsfdf2": 62,
+        "__floatsidf": 21,
+        "__gtdf2": 3,
+        "__ledf2": 5,
+        "__ltdf2": 5,
+        "__muldf3": 68,
+        "__muldi3": 4,
+        "__subdf3": 28,
+        "__truncdfsf2": 8,
+        "add.s": 22,
+        "mul.s": 23,
+        "sub.s": 6
+      }
+    },
+    "sizes": {
+      "(anonymous namespace)::pool": 740288,
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": 15092,
+      "study::Budget::visit(unsigned int)": 2100,
+      "study::Planner::accept(unsigned int)": 2144,
+      "study::Planner::advance(study::Mark const*, int, bool)": 3224,
+      "study::Planner::choose(double, double, double, double, double) [clone .constprop.0]": 5656,
+      "study::Surface::classify(int, int, int, float const*, float const*, int)": 7428,
+      "study::Surface::emit(int, int, int)": 6500,
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": 5132,
+      "study::Surface::start(study::Camera const&, study::Node const*, int, float const*, study::Tile*, Tyra::Vec4*) [clone .constprop.0]": 4300,
+      "study::Surface::update(int, float const*)": 14616,
+      "tx::bags": 2128,
+      "tx::constant": 16,
+      "tx::eye": 16,
+      "tx::info": 48,
+      "tx::look": 16,
+      "tx::model": 64,
+      "tx::paint": 12,
+      "tx::pipe": 19840,
+      "tx::up": 16,
+      "tx::view": 8704
+    },
+    "stack": [
+      "stapip_info_bag.hpp:23:3:Tyra::StaPipInfoBag::~StaPipInfoBag()\t0\tstatic",
+      "h5.cpp:44:8:constexpr {anonymous}::Pools::~Pools()\t32\tstatic",
+      "adapter.hpp:19:18:void __tcf_ZN2txL4bagsE(void*)\t32\tstatic",
+      "h5.cpp:70:6:void {anonymous}::append(FILE*, const void*, study::U)\t32\tstatic",
+      "h5.cpp:74:6:void {anonymous}::fail(study::U, study::U, study::U)\t64\tstatic",
+      "surface.hpp:94:10:void study::Surface::start(const study::Camera&, const study::Node*, study::I, const float*, study::Tile*, study::Record*)\t928\tstatic",
+      "visibility.hpp:58:3:study::U study::Surface::classify(study::I, study::I, study::I, const float*, const float*, study::I)\t432\tstatic",
+      "surface.hpp:166:10:void study::Surface::update(study::I, const float*)\t416\tstatic",
+      "surface.hpp:326:10:void study::Surface::emit(study::I, study::I, study::I)\t160\tstatic",
+      "surface.hpp:326:10:void study::Surface::emit(study::I, study::I, study::I)\t112\tstatic",
+      "picker.hpp:73:10:bool study::Planner::accept(study::U)\t224\tstatic",
+      "picker.hpp:83:10:void study::Planner::choose(double, double, double, double, double)\t336\tstatic",
+      "picker.hpp:116:10:void study::Planner::advance(const study::Mark*, study::I, bool)\t112\tstatic",
+      "budget.hpp:9:10:void study::Budget::visit(study::U)\t192\tstatic",
+      "h5.cpp:144:6:void {anonymous}::sequence(const Tape&, study::U, study::U)\t720\tstatic",
+      "h5.cpp:283:1:cpp)\t48\tstatic",
+      "adapter.hpp:24:13:void tx::init()\t64\tstatic",
+      "h5.cpp:240:5:int main()\t352\tstatic"
+    ]
+  },
+  "D1-short-time": {
+    "elf": "acfa42c549e6c52f6cb9ee66a4cf5923536bff6d96747b3207c21f39b87283f9",
+    "examples": {
+      "__adddf3": "106218:\t0c070efc \tjal\t1c3bf0 <__adddf3>",
+      "__assert_func": "106758:\t0c07376e \tjal\t1cddb8 <__assert_func>",
+      "__clzdi2": "205eb0:\t0c070df8 \tjal\t1c37e0 <__clzdi2>",
+      "__divdf3": "107d20:\t0c070fd4 \tjal\t1c3f50 <__divdf3>",
+      "__divdi3": "108bd4:\t0c0711ac \tjal\t1c46b0 <__divdi3>",
+      "__extendsfdf2": "10abfc:\t0c070e52 \tjal\t1c3948 <__extendsfdf2>",
+      "__fixdfsi": "107cb4:\t0c071128 \tjal\t1c44a0 <__fixdfsi>",
+      "__floatsidf": "1079c4:\t0c071102 \tjal\t1c4408 <__floatsidf>",
+      "__gedf2": "109ff0:\t0c071090 \tjal\t1c4240 <__gedf2>",
+      "__gtdf2": "107c3c:\t0c071072 \tjal\t1c41c8 <__gtdf2>",
+      "__ledf2": "1061a8:\t0c0710cc \tjal\t1c4330 <__ledf2>",
+      "__ltdf2": "208470:\t0c0710ae \tjal\t1c42b8 <__ltdf2>",
+      "__muldf3": "10618c:\t0c070f28 \tjal\t1c3ca0 <__muldf3>",
+      "__muldi3": "10831c:\t0c07119c \tjal\t1c4670 <__muldi3>",
+      "__nedf2": "106254:\t0c071054 \tjal\t1c4150 <__nedf2>",
+      "__subdf3": "106198:\t0c070f10 \tjal\t1c3c40 <__subdf3>",
+      "__truncdfsf2": "10627c:\t0c071168 \tjal\t1c45a0 <__truncdfsf2>"
+    },
+    "map": [
+      [
+        ".text          0x00105438     0x7888 h4.o",
+        30856
+      ],
+      [
+        "0x002031c8        0x8 h4.o",
+        8
+      ],
+      [
+        "0x002031d0     0x1d08 h4.o",
+        7432
+      ],
+      [
+        "0x00204ed8     0x3918 h4.o",
+        14616
+      ],
+      [
+        "0x002087f0     0x1968 h4.o",
+        6504
+      ],
+      [
+        "0x0020a158      0x860 h4.o",
+        2144
+      ],
+      [
+        "0x0020a9b8      0xc98 h4.o",
+        3224
+      ],
+      [
+        "0x0020b650      0x838 h4.o",
+        2104
+      ],
+      [
+        ".text.startup  0x0020be88      0xe10 h4.o",
+        3600
+      ],
+      [
+        "0x0020cc98      0x168 h4.o",
+        360
+      ],
+      [
+        ".ctors         0x002dfd44        0x4 h4.o",
+        4
+      ],
+      [
+        "0x002e2080        0x4 h4.o",
+        4
+      ],
+      [
+        ".rodata        0x002e2680   0x25cc78 h4.o",
+        2477176
+      ],
+      [
+        "0x00546e80     0x9696 h4.o",
+        38550
+      ],
+      [
+        ".rodata.cst8   0x00550518      0x418 h4.o",
+        1048
+      ],
+      [
+        ".rodata.cst4   0x00550930      0x1ec h4.o",
+        492
+      ],
+      [
+        ".eh_frame      0x00557fb0      0x500 h4.o",
+        1280
+      ],
+      [
+        "0x00584480       0x2a h4.o",
+        42
+      ],
+      [
+        ".rel.dyn       0x00588674       0x20 h4.o",
+        32
+      ],
+      [
+        ".bss           0x00588ac0    0xbcbc0 h4.o",
+        773056
+      ]
+    ],
+    "object": "887996ae00b1de2a8fe6371a4c4bc4ede77ea6e8becec2e055a163abdf742907",
+    "ownNonBssExcludingReplay": 112324,
+    "sites": {
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": {
+        "__adddf3": 4,
+        "__assert_func": 5,
+        "__divdf3": 2,
+        "__extendsfdf2": 7,
+        "__fixdfsi": 16,
+        "__floatsidf": 7,
+        "__gedf2": 3,
+        "__ledf2": 2,
+        "__muldf3": 11,
+        "__subdf3": 14,
+        "__truncdfsf2": 9,
+        "add.s": 2,
+        "sub.s": 1
+      },
+      "study::Budget::visit(unsigned int)": {},
+      "study::Planner::accept(unsigned int)": {
+        "__assert_func": 1,
+        "__divdi3": 1,
+        "__muldi3": 1
+      },
+      "study::Planner::advance(study::Mark const*, int, bool)": {
+        "__assert_func": 1
+      },
+      "study::Planner::choose(double, double, double, double, double) [clone .constprop.0]": {
+        "__adddf3": 2,
+        "__assert_func": 1,
+        "__divdf3": 2,
+        "__divdi3": 1,
+        "__fixdfsi": 5,
+        "__floatsidf": 4,
+        "__gtdf2": 2,
+        "__ledf2": 4,
+        "__muldf3": 2,
+        "__muldi3": 2,
+        "__subdf3": 4
+      },
+      "study::Surface::classify(int, int, int, float const*, float const*, int)": {
+        "__adddf3": 34,
+        "__extendsfdf2": 8,
+        "__floatsidf": 8,
+        "__gedf2": 22,
+        "__gtdf2": 3,
+        "__ledf2": 12,
+        "__muldf3": 49,
+        "__subdf3": 24,
+        "add.s": 78,
+        "mul.s": 75,
+        "sub.s": 41
+      },
+      "study::Surface::emit(int, int, int)": {
+        "__assert_func": 1,
+        "__floatsidf": 4,
+        "__ledf2": 4,
+        "add.s": 44,
+        "div.s": 10,
+        "mul.s": 42,
+        "sub.s": 51
+      },
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": {
+        "__floatsidf": 4,
+        "__ledf2": 4,
+        "add.s": 42,
+        "div.s": 10,
+        "mul.s": 40,
+        "sub.s": 53
+      },
+      "study::Surface::start(study::Camera const&, study::Node const*, int, float const*, study::Tile*, Tyra::Vec4*) [clone .constprop.0]": {
+        "__adddf3": 6,
+        "__assert_func": 2,
+        "__ledf2": 1,
+        "__muldf3": 13,
+        "__nedf2": 2,
+        "__subdf3": 7,
+        "__truncdfsf2": 18
+      },
+      "study::Surface::update(int, float const*)": {
+        "__adddf3": 57,
+        "__assert_func": 1,
+        "__clzdi2": 8,
+        "__divdf3": 14,
+        "__extendsfdf2": 62,
+        "__floatsidf": 21,
+        "__gtdf2": 3,
+        "__ledf2": 5,
+        "__ltdf2": 5,
+        "__muldf3": 68,
+        "__muldi3": 4,
+        "__subdf3": 28,
+        "__truncdfsf2": 8,
+        "add.s": 22,
+        "mul.s": 23,
+        "sub.s": 6
+      }
+    },
+    "sizes": {
+      "(anonymous namespace)::pool": 740288,
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": 15092,
+      "study::Budget::visit(unsigned int)": 2100,
+      "study::Planner::accept(unsigned int)": 2144,
+      "study::Planner::advance(study::Mark const*, int, bool)": 3224,
+      "study::Planner::choose(double, double, double, double, double) [clone .constprop.0]": 5656,
+      "study::Surface::classify(int, int, int, float const*, float const*, int)": 7428,
+      "study::Surface::emit(int, int, int)": 6500,
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": 5132,
+      "study::Surface::start(study::Camera const&, study::Node const*, int, float const*, study::Tile*, Tyra::Vec4*) [clone .constprop.0]": 4300,
+      "study::Surface::update(int, float const*)": 14616,
+      "tx::bags": 2128,
+      "tx::constant": 16,
+      "tx::eye": 16,
+      "tx::info": 48,
+      "tx::look": 16,
+      "tx::model": 64,
+      "tx::paint": 12,
+      "tx::pipe": 19840,
+      "tx::up": 16,
+      "tx::view": 8704
+    },
+    "stack": [
+      "stapip_info_bag.hpp:23:3:Tyra::StaPipInfoBag::~StaPipInfoBag()\t0\tstatic",
+      "h5.cpp:44:8:constexpr {anonymous}::Pools::~Pools()\t32\tstatic",
+      "adapter.hpp:19:18:void __tcf_ZN2txL4bagsE(void*)\t32\tstatic",
+      "h5.cpp:70:6:void {anonymous}::append(FILE*, const void*, study::U)\t32\tstatic",
+      "h5.cpp:74:6:void {anonymous}::fail(study::U, study::U, study::U)\t64\tstatic",
+      "surface.hpp:94:10:void study::Surface::start(const study::Camera&, const study::Node*, study::I, const float*, study::Tile*, study::Record*)\t928\tstatic",
+      "visibility.hpp:58:3:study::U study::Surface::classify(study::I, study::I, study::I, const float*, const float*, study::I)\t432\tstatic",
+      "surface.hpp:166:10:void study::Surface::update(study::I, const float*)\t416\tstatic",
+      "surface.hpp:326:10:void study::Surface::emit(study::I, study::I, study::I)\t160\tstatic",
+      "surface.hpp:326:10:void study::Surface::emit(study::I, study::I, study::I)\t112\tstatic",
+      "picker.hpp:73:10:bool study::Planner::accept(study::U)\t224\tstatic",
+      "picker.hpp:83:10:void study::Planner::choose(double, double, double, double, double)\t336\tstatic",
+      "picker.hpp:116:10:void study::Planner::advance(const study::Mark*, study::I, bool)\t112\tstatic",
+      "budget.hpp:9:10:void study::Budget::visit(study::U)\t192\tstatic",
+      "h5.cpp:144:6:void {anonymous}::sequence(const Tape&, study::U, study::U)\t720\tstatic",
+      "h5.cpp:283:1:cpp)\t48\tstatic",
+      "adapter.hpp:24:13:void tx::init()\t64\tstatic",
+      "h5.cpp:240:5:int main()\t352\tstatic"
+    ]
+  },
+  "D2-all-time": {
+    "elf": "2574e591d452fece1bc9f35c4dc0e3eec0908cca0a7e5f301ccbf8df7e788f22",
+    "examples": {
+      "__adddf3": "106e90:\t0c070806 \tjal\t1c2018 <__adddf3>",
+      "__assert_func": "108614:\t0c073078 \tjal\t1cc1e0 <__assert_func>",
+      "__clzdi2": "2042e8:\t0c0706de \tjal\t1c1b78 <__clzdi2>",
+      "__divdf3": "106e9c:\t0c0708de \tjal\t1c2378 <__divdf3>",
+      "__divdi3": "108348:\t0c070ab6 \tjal\t1c2ad8 <__divdi3>",
+      "__extendsfdf2": "109bb0:\t0c07075c \tjal\t1c1d70 <__extendsfdf2>",
+      "__fixdfsi": "106e2c:\t0c070a32 \tjal\t1c28c8 <__fixdfsi>",
+      "__floatsidf": "1068f4:\t0c070a0c \tjal\t1c2830 <__floatsidf>",
+      "__gedf2": "106d94:\t0c07099a \tjal\t1c2668 <__gedf2>",
+      "__gtdf2": "202b54:\t0c07097c \tjal\t1c25f0 <__gtdf2>",
+      "__ledf2": "106900:\t0c0709d6 \tjal\t1c2758 <__ledf2>",
+      "__ltdf2": "106da8:\t0c0709b8 \tjal\t1c26e0 <__ltdf2>",
+      "__muldf3": "106f24:\t0c070832 \tjal\t1c20c8 <__muldf3>",
+      "__muldi3": "1074a8:\t0c070aa6 \tjal\t1c2a98 <__muldi3>",
+      "__nedf2": "108bb4:\t0c07095e \tjal\t1c2578 <__nedf2>",
+      "__popcountdi2": "20b644:\t0c0706fe \tjal\t1c1bf8 <__popcountdi2>",
+      "__subdf3": "106d88:\t0c07081a \tjal\t1c2068 <__subdf3>",
+      "__truncdfsf2": "108b80:\t0c070a72 \tjal\t1c29c8 <__truncdfsf2>"
+    },
+    "map": [
+      [
+        ".text          0x00105438     0x5c20 h4.o",
+        23584
+      ],
+      [
+        "0x002015f8        0x8 h4.o",
+        8
+      ],
+      [
+        "0x00201600     0x1d08 h4.o",
+        7432
+      ],
+      [
+        "0x00203308     0x4f48 h4.o",
+        20296
+      ],
+      [
+        "0x00208250     0x1968 h4.o",
+        6504
+      ],
+      [
+        "0x00209bb8      0x860 h4.o",
+        2144
+      ],
+      [
+        "0x0020a418      0xc98 h4.o",
+        3224
+      ],
+      [
+        "0x0020b0b0      0xbc0 h4.o",
+        3008
+      ],
+      [
+        "0x0020bc70     0x16a8 h4.o",
+        5800
+      ],
+      [
+        "0x0020d318      0x838 h4.o",
+        2104
+      ],
+      [
+        "0x0020db50     0x2150 h4.o",
+        8528
+      ],
+      [
+        ".text.startup  0x0020fca0      0xdb8 h4.o",
+        3512
+      ],
+      [
+        "0x00210a58      0x168 h4.o",
+        360
+      ],
+      [
+        ".ctors         0x002e3b04        0x4 h4.o",
+        4
+      ],
+      [
+        "0x002e5e00        0x4 h4.o",
+        4
+      ],
+      [
+        ".rodata        0x002e6400   0x25cc78 h4.o",
+        2477176
+      ],
+      [
+        "0x0054ac00     0x97c6 h4.o",
+        38854
+      ],
+      [
+        ".rodata.cst4   0x005543c8      0x1f0 h4.o",
+        496
+      ],
+      [
+        ".rodata.cst8   0x005545b8      0x418 h4.o",
+        1048
+      ],
+      [
+        ".eh_frame      0x0055be60      0x528 h4.o",
+        1320
+      ],
+      [
+        "0x00588380       0x2b h4.o",
+        43
+      ],
+      [
+        ".rel.dyn       0x0058c574       0x20 h4.o",
+        32
+      ],
+      [
+        ".bss           0x0058c9c0    0xbcec0 h4.o",
+        773824
+      ]
+    ],
+    "object": "349d324ce41906f697e5cc2175b1ea67580d718101b330a65fdd69ef2f16ab1c",
+    "ownNonBssExcludingReplay": 128329,
+    "sites": {
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": {
+        "__adddf3": 12,
+        "__assert_func": 8,
+        "__divdf3": 4,
+        "__divdi3": 1,
+        "__extendsfdf2": 7,
+        "__fixdfsi": 23,
+        "__floatsidf": 6,
+        "__gedf2": 2,
+        "__ledf2": 4,
+        "__ltdf2": 2,
+        "__muldf3": 26,
+        "__muldi3": 2,
+        "__nedf2": 2,
+        "__subdf3": 21,
+        "__truncdfsf2": 27,
+        "add.s": 2,
+        "sub.s": 1
+      },
+      "study::Budget::indexCosts()": {
+        "__assert_func": 2,
+        "__fixdfsi": 4,
+        "__popcountdi2": 11,
+        "add.s": 20,
+        "mul.s": 16,
+        "sub.s": 8
+      },
+      "study::Budget::order()": {
+        "__assert_func": 1,
+        "__fixdfsi": 2,
+        "__floatsidf": 6,
+        "__gedf2": 4,
+        "__ledf2": 1,
+        "__subdf3": 5
+      },
+      "study::Budget::range(int, int, int, int)": {
+        "__assert_func": 1,
+        "__popcountdi2": 5,
+        "add.s": 12,
+        "mul.s": 10,
+        "sub.s": 5
+      },
+      "study::Budget::visit(unsigned int)": {},
+      "study::Planner::accept(unsigned int)": {
+        "__assert_func": 1,
+        "__divdi3": 1,
+        "__muldi3": 1
+      },
+      "study::Planner::advance(study::Mark const*, int, bool)": {
+        "__assert_func": 1
+      },
+      "study::Surface::classify(int, int, int, float const*, float const*, int)": {
+        "__adddf3": 34,
+        "__extendsfdf2": 8,
+        "__floatsidf": 8,
+        "__gedf2": 22,
+        "__gtdf2": 3,
+        "__ledf2": 12,
+        "__muldf3": 49,
+        "__subdf3": 24,
+        "add.s": 78,
+        "mul.s": 75,
+        "sub.s": 41
+      },
+      "study::Surface::emit(int, int, int)": {
+        "__assert_func": 1,
+        "__floatsidf": 4,
+        "__ledf2": 4,
+        "add.s": 44,
+        "div.s": 10,
+        "mul.s": 42,
+        "sub.s": 51
+      },
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": {
+        "__floatsidf": 4,
+        "__ledf2": 4,
+        "add.s": 42,
+        "div.s": 10,
+        "mul.s": 40,
+        "sub.s": 53
+      },
+      "study::Surface::update(int, float const*)": {
+        "__adddf3": 57,
+        "__assert_func": 1,
+        "__clzdi2": 40,
+        "__divdf3": 14,
+        "__extendsfdf2": 62,
+        "__floatsidf": 21,
+        "__gtdf2": 3,
+        "__ledf2": 5,
+        "__ltdf2": 5,
+        "__muldf3": 68,
+        "__muldi3": 4,
+        "__subdf3": 28,
+        "__truncdfsf2": 8,
+        "add.s": 16,
+        "mul.s": 26,
+        "sub.s": 4
+      }
+    },
+    "sizes": {
+      "(anonymous namespace)::pool": 741056,
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": 17784,
+      "study::Budget::indexCosts()": 5796,
+      "study::Budget::order()": 8524,
+      "study::Budget::range(int, int, int, int)": 3004,
+      "study::Budget::visit(unsigned int)": 2100,
+      "study::Planner::accept(unsigned int)": 2144,
+      "study::Planner::advance(study::Mark const*, int, bool)": 3224,
+      "study::Surface::classify(int, int, int, float const*, float const*, int)": 7428,
+      "study::Surface::emit(int, int, int)": 6500,
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": 5132,
+      "study::Surface::update(int, float const*)": 20296,
+      "tx::bags": 2128,
+      "tx::constant": 16,
+      "tx::eye": 16,
+      "tx::info": 48,
+      "tx::look": 16,
+      "tx::model": 64,
+      "tx::paint": 12,
+      "tx::pipe": 19840,
+      "tx::up": 16,
+      "tx::view": 8704
+    },
+    "stack": [
+      "stapip_info_bag.hpp:23:3:Tyra::StaPipInfoBag::~StaPipInfoBag()\t0\tstatic",
+      "h5.cpp:44:8:constexpr {anonymous}::Pools::~Pools()\t32\tstatic",
+      "adapter.hpp:19:18:void __tcf_ZN2txL4bagsE(void*)\t32\tstatic",
+      "h5.cpp:70:6:void {anonymous}::append(FILE*, const void*, study::U)\t32\tstatic",
+      "h5.cpp:74:6:void {anonymous}::fail(study::U, study::U, study::U)\t64\tstatic",
+      "visibility.hpp:58:3:study::U study::Surface::classify(study::I, study::I, study::I, const float*, const float*, study::I)\t432\tstatic",
+      "surface.hpp:169:10:void study::Surface::update(study::I, const float*)\t432\tstatic",
+      "surface.hpp:338:10:void study::Surface::emit(study::I, study::I, study::I)\t160\tstatic",
+      "surface.hpp:338:10:void study::Surface::emit(study::I, study::I, study::I)\t112\tstatic",
+      "picker.hpp:73:10:bool study::Planner::accept(study::U)\t224\tstatic",
+      "picker.hpp:116:10:void study::Planner::advance(const study::Mark*, study::I, bool)\t112\tstatic",
+      "prefix.hpp:13:6:void study::Budget::range(study::I, study::I, study::I, study::I)\t112\tstatic",
+      "prefix.hpp:40:6:void study::Budget::indexCosts()\t224\tstatic",
+      "budget.hpp:40:10:void study::Budget::visit(study::U)\t192\tstatic",
+      "budget.hpp:49:10:void study::Budget::order()\t240\tstatic",
+      "h5.cpp:144:6:void {anonymous}::sequence(const Tape&, study::U, study::U)\t1312\tstatic",
+      "h5.cpp:283:1:cpp)\t48\tstatic",
+      "adapter.hpp:24:13:void tx::init()\t64\tstatic",
+      "h5.cpp:240:5:int main()\t352\tstatic"
+    ]
+  },
+  "D2-screen-time": {
+    "elf": "9bde011e8e960c6161779f31e86e600b4a521c833c3f14f049fcfc6d4c263178",
+    "examples": {
+      "__adddf3": "106e90:\t0c070806 \tjal\t1c2018 <__adddf3>",
+      "__assert_func": "108614:\t0c073078 \tjal\t1cc1e0 <__assert_func>",
+      "__clzdi2": "2042e0:\t0c0706de \tjal\t1c1b78 <__clzdi2>",
+      "__divdf3": "106e9c:\t0c0708de \tjal\t1c2378 <__divdf3>",
+      "__divdi3": "108348:\t0c070ab6 \tjal\t1c2ad8 <__divdi3>",
+      "__extendsfdf2": "109bb0:\t0c07075c \tjal\t1c1d70 <__extendsfdf2>",
+      "__fixdfsi": "106e2c:\t0c070a32 \tjal\t1c28c8 <__fixdfsi>",
+      "__floatsidf": "1068f4:\t0c070a0c \tjal\t1c2830 <__floatsidf>",
+      "__gedf2": "106d94:\t0c07099a \tjal\t1c2668 <__gedf2>",
+      "__gtdf2": "202b54:\t0c07097c \tjal\t1c25f0 <__gtdf2>",
+      "__ledf2": "106900:\t0c0709d6 \tjal\t1c2758 <__ledf2>",
+      "__ltdf2": "106da8:\t0c0709b8 \tjal\t1c26e0 <__ltdf2>",
+      "__muldf3": "106f24:\t0c070832 \tjal\t1c20c8 <__muldf3>",
+      "__muldi3": "1074a8:\t0c070aa6 \tjal\t1c2a98 <__muldi3>",
+      "__nedf2": "108bb4:\t0c07095e \tjal\t1c2578 <__nedf2>",
+      "__popcountdi2": "20a014:\t0c0706fe \tjal\t1c1bf8 <__popcountdi2>",
+      "__subdf3": "106d88:\t0c07081a \tjal\t1c2068 <__subdf3>",
+      "__truncdfsf2": "108b80:\t0c070a72 \tjal\t1c29c8 <__truncdfsf2>"
+    },
+    "map": [
+      [
+        ".text          0x00105438     0x5c20 h4.o",
+        23584
+      ],
+      [
+        "0x002015f8        0x8 h4.o",
+        8
+      ],
+      [
+        "0x00201600     0x1d08 h4.o",
+        7432
+      ],
+      [
+        "0x00203308     0x3918 h4.o",
+        14616
+      ],
+      [
+        "0x00206c20     0x1968 h4.o",
+        6504
+      ],
+      [
+        "0x00208588      0x860 h4.o",
+        2144
+      ],
+      [
+        "0x00208de8      0xc98 h4.o",
+        3224
+      ],
+      [
+        "0x00209a80      0xbc0 h4.o",
+        3008
+      ],
+      [
+        "0x0020a640     0x16a8 h4.o",
+        5800
+      ],
+      [
+        "0x0020bce8      0x838 h4.o",
+        2104
+      ],
+      [
+        "0x0020c520     0x2150 h4.o",
+        8528
+      ],
+      [
+        ".text.startup  0x0020e670      0xe00 h4.o",
+        3584
+      ],
+      [
+        "0x0020f470      0x168 h4.o",
+        360
+      ],
+      [
+        ".ctors         0x002e2514        0x4 h4.o",
+        4
+      ],
+      [
+        "0x002e4800        0x4 h4.o",
+        4
+      ],
+      [
+        ".rodata        0x002e4e00   0x25cc78 h4.o",
+        2477176
+      ],
+      [
+        "0x00549600     0x97c6 h4.o",
+        38854
+      ],
+      [
+        ".rodata.cst4   0x00552dc8      0x1ec h4.o",
+        492
+      ],
+      [
+        ".rodata.cst8   0x00552fb8      0x418 h4.o",
+        1048
+      ],
+      [
+        ".eh_frame      0x0055a860      0x534 h4.o",
+        1332
+      ],
+      [
+        "0x00586d80       0x2b h4.o",
+        43
+      ],
+      [
+        ".rel.dyn       0x0058af74       0x20 h4.o",
+        32
+      ],
+      [
+        ".bss           0x0058b3c0    0xbcec0 h4.o",
+        773824
+      ]
+    ],
+    "object": "d12bb3936719813245d54e40cfcee1d63e45a135a3ebc923dda04057f4acff50",
+    "ownNonBssExcludingReplay": 122729,
+    "sites": {
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": {
+        "__adddf3": 12,
+        "__assert_func": 8,
+        "__divdf3": 4,
+        "__divdi3": 1,
+        "__extendsfdf2": 7,
+        "__fixdfsi": 23,
+        "__floatsidf": 6,
+        "__gedf2": 2,
+        "__ledf2": 4,
+        "__ltdf2": 2,
+        "__muldf3": 26,
+        "__muldi3": 2,
+        "__nedf2": 2,
+        "__subdf3": 21,
+        "__truncdfsf2": 27,
+        "add.s": 2,
+        "sub.s": 1
+      },
+      "study::Budget::indexCosts()": {
+        "__assert_func": 2,
+        "__fixdfsi": 4,
+        "__popcountdi2": 11,
+        "add.s": 20,
+        "mul.s": 16,
+        "sub.s": 8
+      },
+      "study::Budget::order()": {
+        "__assert_func": 1,
+        "__fixdfsi": 2,
+        "__floatsidf": 6,
+        "__gedf2": 4,
+        "__ledf2": 1,
+        "__subdf3": 5
+      },
+      "study::Budget::range(int, int, int, int)": {
+        "__assert_func": 1,
+        "__popcountdi2": 5,
+        "add.s": 12,
+        "mul.s": 10,
+        "sub.s": 5
+      },
+      "study::Budget::visit(unsigned int)": {},
+      "study::Planner::accept(unsigned int)": {
+        "__assert_func": 1,
+        "__divdi3": 1,
+        "__muldi3": 1
+      },
+      "study::Planner::advance(study::Mark const*, int, bool)": {
+        "__assert_func": 1
+      },
+      "study::Surface::classify(int, int, int, float const*, float const*, int)": {
+        "__adddf3": 34,
+        "__extendsfdf2": 8,
+        "__floatsidf": 8,
+        "__gedf2": 22,
+        "__gtdf2": 3,
+        "__ledf2": 12,
+        "__muldf3": 49,
+        "__subdf3": 24,
+        "add.s": 78,
+        "mul.s": 75,
+        "sub.s": 41
+      },
+      "study::Surface::emit(int, int, int)": {
+        "__assert_func": 1,
+        "__floatsidf": 4,
+        "__ledf2": 4,
+        "add.s": 44,
+        "div.s": 10,
+        "mul.s": 42,
+        "sub.s": 51
+      },
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": {
+        "__floatsidf": 4,
+        "__ledf2": 4,
+        "add.s": 42,
+        "div.s": 10,
+        "mul.s": 40,
+        "sub.s": 53
+      },
+      "study::Surface::update(int, float const*)": {
+        "__adddf3": 57,
+        "__assert_func": 1,
+        "__clzdi2": 8,
+        "__divdf3": 14,
+        "__extendsfdf2": 62,
+        "__floatsidf": 21,
+        "__gtdf2": 3,
+        "__ledf2": 5,
+        "__ltdf2": 5,
+        "__muldf3": 68,
+        "__muldi3": 4,
+        "__subdf3": 28,
+        "__truncdfsf2": 8,
+        "add.s": 22,
+        "mul.s": 23,
+        "sub.s": 6
+      }
+    },
+    "sizes": {
+      "(anonymous namespace)::pool": 741056,
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": 17784,
+      "study::Budget::indexCosts()": 5796,
+      "study::Budget::order()": 8524,
+      "study::Budget::range(int, int, int, int)": 3004,
+      "study::Budget::visit(unsigned int)": 2100,
+      "study::Planner::accept(unsigned int)": 2144,
+      "study::Planner::advance(study::Mark const*, int, bool)": 3224,
+      "study::Surface::classify(int, int, int, float const*, float const*, int)": 7428,
+      "study::Surface::emit(int, int, int)": 6500,
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": 5132,
+      "study::Surface::update(int, float const*)": 14616,
+      "tx::bags": 2128,
+      "tx::constant": 16,
+      "tx::eye": 16,
+      "tx::info": 48,
+      "tx::look": 16,
+      "tx::model": 64,
+      "tx::paint": 12,
+      "tx::pipe": 19840,
+      "tx::up": 16,
+      "tx::view": 8704
+    },
+    "stack": [
+      "stapip_info_bag.hpp:23:3:Tyra::StaPipInfoBag::~StaPipInfoBag()\t0\tstatic",
+      "h5.cpp:44:8:constexpr {anonymous}::Pools::~Pools()\t32\tstatic",
+      "adapter.hpp:19:18:void __tcf_ZN2txL4bagsE(void*)\t32\tstatic",
+      "h5.cpp:70:6:void {anonymous}::append(FILE*, const void*, study::U)\t32\tstatic",
+      "h5.cpp:74:6:void {anonymous}::fail(study::U, study::U, study::U)\t64\tstatic",
+      "visibility.hpp:58:3:study::U study::Surface::classify(study::I, study::I, study::I, const float*, const float*, study::I)\t432\tstatic",
+      "surface.hpp:169:10:void study::Surface::update(study::I, const float*)\t416\tstatic",
+      "surface.hpp:329:10:void study::Surface::emit(study::I, study::I, study::I)\t160\tstatic",
+      "surface.hpp:329:10:void study::Surface::emit(study::I, study::I, study::I)\t112\tstatic",
+      "picker.hpp:73:10:bool study::Planner::accept(study::U)\t224\tstatic",
+      "picker.hpp:116:10:void study::Planner::advance(const study::Mark*, study::I, bool)\t112\tstatic",
+      "prefix.hpp:13:6:void study::Budget::range(study::I, study::I, study::I, study::I)\t112\tstatic",
+      "prefix.hpp:40:6:void study::Budget::indexCosts()\t224\tstatic",
+      "budget.hpp:40:10:void study::Budget::visit(study::U)\t192\tstatic",
+      "budget.hpp:49:10:void study::Budget::order()\t240\tstatic",
+      "h5.cpp:144:6:void {anonymous}::sequence(const Tape&, study::U, study::U)\t1312\tstatic",
+      "h5.cpp:283:1:cpp)\t48\tstatic",
+      "adapter.hpp:24:13:void tx::init()\t64\tstatic",
+      "h5.cpp:240:5:int main()\t352\tstatic"
+    ]
+  },
+  "Float-screen-time": {
+    "elf": "57eeb40f55555b85e6eec0fa0813594d63d38ac352a5b94f16f266fb3b526e92",
+    "examples": {
+      "__adddf3": "106218:\t0c070f32 \tjal\t1c3cc8 <__adddf3>",
+      "__assert_func": "106758:\t0c0737c4 \tjal\t1cdf10 <__assert_func>",
+      "__divdf3": "107d20:\t0c07100a \tjal\t1c4028 <__divdf3>",
+      "__divdi3": "108bd4:\t0c0711e2 \tjal\t1c4788 <__divdi3>",
+      "__extendsfdf2": "10abfc:\t0c070e88 \tjal\t1c3a20 <__extendsfdf2>",
+      "__fixdfsi": "107cb4:\t0c07115e \tjal\t1c4578 <__fixdfsi>",
+      "__fixsfdi": "205e60:\t0c070e12 \tjal\t1c3848 <__fixsfdi>",
+      "__floatdisf": "205eec:\t0c070e44 \tjal\t1c3910 <__floatdisf>",
+      "__floatsidf": "1079c4:\t0c071138 \tjal\t1c44e0 <__floatsidf>",
+      "__gedf2": "109ff0:\t0c0710c6 \tjal\t1c4318 <__gedf2>",
+      "__gtdf2": "107c3c:\t0c0710a8 \tjal\t1c42a0 <__gtdf2>",
+      "__ledf2": "1061a8:\t0c071102 \tjal\t1c4408 <__ledf2>",
+      "__ltdf2": "207a78:\t0c0710e4 \tjal\t1c4390 <__ltdf2>",
+      "__muldf3": "10618c:\t0c070f5e \tjal\t1c3d78 <__muldf3>",
+      "__muldi3": "10831c:\t0c0711d2 \tjal\t1c4748 <__muldi3>",
+      "__nedf2": "106254:\t0c07108a \tjal\t1c4228 <__nedf2>",
+      "__subdf3": "106198:\t0c070f46 \tjal\t1c3d18 <__subdf3>",
+      "__truncdfsf2": "10627c:\t0c07119e \tjal\t1c4678 <__truncdfsf2>"
+    },
+    "map": [
+      [
+        ".text          0x00105438     0x7888 h4.o",
+        30856
+      ],
+      [
+        "0x00203328        0x8 h4.o",
+        8
+      ],
+      [
+        "0x00203330     0x1d08 h4.o",
+        7432
+      ],
+      [
+        "0x00205038     0x2da0 h4.o",
+        11680
+      ],
+      [
+        "0x00207dd8     0x1968 h4.o",
+        6504
+      ],
+      [
+        "0x00209740      0x860 h4.o",
+        2144
+      ],
+      [
+        "0x00209fa0      0xc98 h4.o",
+        3224
+      ],
+      [
+        "0x0020ac38      0x838 h4.o",
+        2104
+      ],
+      [
+        ".text.startup  0x0020b470      0xe10 h4.o",
+        3600
+      ],
+      [
+        "0x0020c280      0x168 h4.o",
+        360
+      ],
+      [
+        ".ctors         0x002df324        0x4 h4.o",
+        4
+      ],
+      [
+        "0x002e1680        0x4 h4.o",
+        4
+      ],
+      [
+        ".rodata        0x002e1c80   0x25cc78 h4.o",
+        2477176
+      ],
+      [
+        "0x00546480     0x9696 h4.o",
+        38550
+      ],
+      [
+        ".rodata.cst8   0x0054fb18      0x418 h4.o",
+        1048
+      ],
+      [
+        ".rodata.cst4   0x0054ff30      0x1f4 h4.o",
+        500
+      ],
+      [
+        ".eh_frame      0x005575b8      0x4f8 h4.o",
+        1272
+      ],
+      [
+        "0x00583a80       0x2a h4.o",
+        42
+      ],
+      [
+        ".rel.dyn       0x00587c74       0x20 h4.o",
+        32
+      ],
+      [
+        ".bss           0x005880c0    0xbcbc0 h4.o",
+        773056
+      ]
+    ],
+    "object": "0517707db3564928a7e661957171af78c7c76f62ea0c7ba7d3dbdf9046998654",
+    "ownNonBssExcludingReplay": 109388,
+    "sites": {
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": {
+        "__adddf3": 4,
+        "__assert_func": 5,
+        "__divdf3": 2,
+        "__extendsfdf2": 7,
+        "__fixdfsi": 16,
+        "__floatsidf": 7,
+        "__gedf2": 3,
+        "__ledf2": 2,
+        "__muldf3": 11,
+        "__subdf3": 14,
+        "__truncdfsf2": 9,
+        "add.s": 2,
+        "sub.s": 1
+      },
+      "study::Budget::visit(unsigned int)": {},
+      "study::Planner::accept(unsigned int)": {
+        "__assert_func": 1,
+        "__divdi3": 1,
+        "__muldi3": 1
+      },
+      "study::Planner::advance(study::Mark const*, int, bool)": {
+        "__assert_func": 1
+      },
+      "study::Planner::choose(double, double, double, double, double) [clone .constprop.0]": {
+        "__adddf3": 2,
+        "__assert_func": 1,
+        "__divdf3": 2,
+        "__divdi3": 1,
+        "__fixdfsi": 5,
+        "__floatsidf": 4,
+        "__gtdf2": 2,
+        "__ledf2": 4,
+        "__muldf3": 2,
+        "__muldi3": 2,
+        "__subdf3": 4
+      },
+      "study::Surface::classify(int, int, int, float const*, float const*, int)": {
+        "__adddf3": 34,
+        "__extendsfdf2": 8,
+        "__floatsidf": 8,
+        "__gedf2": 22,
+        "__gtdf2": 3,
+        "__ledf2": 12,
+        "__muldf3": 49,
+        "__subdf3": 24,
+        "add.s": 78,
+        "mul.s": 75,
+        "sub.s": 41
+      },
+      "study::Surface::emit(int, int, int)": {
+        "__assert_func": 1,
+        "__floatsidf": 4,
+        "__ledf2": 4,
+        "add.s": 44,
+        "div.s": 10,
+        "mul.s": 42,
+        "sub.s": 51
+      },
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": {
+        "__floatsidf": 4,
+        "__ledf2": 4,
+        "add.s": 42,
+        "div.s": 10,
+        "mul.s": 40,
+        "sub.s": 53
+      },
+      "study::Surface::start(study::Camera const&, study::Node const*, int, float const*, study::Tile*, Tyra::Vec4*) [clone .constprop.0]": {
+        "__adddf3": 6,
+        "__assert_func": 2,
+        "__ledf2": 1,
+        "__muldf3": 13,
+        "__nedf2": 2,
+        "__subdf3": 7,
+        "__truncdfsf2": 18
+      },
+      "study::Surface::update(int, float const*)": {
+        "__adddf3": 56,
+        "__assert_func": 1,
+        "__divdf3": 14,
+        "__extendsfdf2": 62,
+        "__fixsfdi": 20,
+        "__floatdisf": 4,
+        "__floatsidf": 21,
+        "__gtdf2": 3,
+        "__ledf2": 5,
+        "__ltdf2": 5,
+        "__muldf3": 67,
+        "__muldi3": 4,
+        "__subdf3": 28,
+        "__truncdfsf2": 8,
+        "add.s": 22,
+        "mul.s": 47,
+        "sub.s": 6
+      }
+    },
+    "sizes": {
+      "(anonymous namespace)::pool": 740288,
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": 15092,
+      "study::Budget::visit(unsigned int)": 2100,
+      "study::Planner::accept(unsigned int)": 2144,
+      "study::Planner::advance(study::Mark const*, int, bool)": 3224,
+      "study::Planner::choose(double, double, double, double, double) [clone .constprop.0]": 5656,
+      "study::Surface::classify(int, int, int, float const*, float const*, int)": 7428,
+      "study::Surface::emit(int, int, int)": 6500,
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": 5132,
+      "study::Surface::start(study::Camera const&, study::Node const*, int, float const*, study::Tile*, Tyra::Vec4*) [clone .constprop.0]": 4300,
+      "study::Surface::update(int, float const*)": 11676,
+      "tx::bags": 2128,
+      "tx::constant": 16,
+      "tx::eye": 16,
+      "tx::info": 48,
+      "tx::look": 16,
+      "tx::model": 64,
+      "tx::paint": 12,
+      "tx::pipe": 19840,
+      "tx::up": 16,
+      "tx::view": 8704
+    },
+    "stack": [
+      "stapip_info_bag.hpp:23:3:Tyra::StaPipInfoBag::~StaPipInfoBag()\t0\tstatic",
+      "h5.cpp:44:8:constexpr {anonymous}::Pools::~Pools()\t32\tstatic",
+      "adapter.hpp:19:18:void __tcf_ZN2txL4bagsE(void*)\t32\tstatic",
+      "h5.cpp:70:6:void {anonymous}::append(FILE*, const void*, study::U)\t32\tstatic",
+      "h5.cpp:74:6:void {anonymous}::fail(study::U, study::U, study::U)\t64\tstatic",
+      "surface.hpp:94:10:void study::Surface::start(const study::Camera&, const study::Node*, study::I, const float*, study::Tile*, study::Record*)\t928\tstatic",
+      "visibility.hpp:58:3:study::U study::Surface::classify(study::I, study::I, study::I, const float*, const float*, study::I)\t432\tstatic",
+      "surface.hpp:166:10:void study::Surface::update(study::I, const float*)\t432\tstatic",
+      "surface.hpp:326:10:void study::Surface::emit(study::I, study::I, study::I)\t160\tstatic",
+      "surface.hpp:326:10:void study::Surface::emit(study::I, study::I, study::I)\t112\tstatic",
+      "picker.hpp:73:10:bool study::Planner::accept(study::U)\t224\tstatic",
+      "picker.hpp:83:10:void study::Planner::choose(double, double, double, double, double)\t336\tstatic",
+      "picker.hpp:116:10:void study::Planner::advance(const study::Mark*, study::I, bool)\t112\tstatic",
+      "budget.hpp:9:10:void study::Budget::visit(study::U)\t192\tstatic",
+      "h5.cpp:144:6:void {anonymous}::sequence(const Tape&, study::U, study::U)\t720\tstatic",
+      "h5.cpp:283:1:cpp)\t48\tstatic",
+      "adapter.hpp:24:13:void tx::init()\t64\tstatic",
+      "h5.cpp:240:5:int main()\t352\tstatic"
+    ]
+  },
+  "Float-short-time": {
+    "elf": "ed4c99d866e7833a1e5b7c52b2cf4e800ad4feac1ae4f8fb422b7357a17817a1",
+    "examples": {
+      "__adddf3": "106218:\t0c070f32 \tjal\t1c3cc8 <__adddf3>",
+      "__assert_func": "106758:\t0c0737c4 \tjal\t1cdf10 <__assert_func>",
+      "__divdf3": "107d20:\t0c07100a \tjal\t1c4028 <__divdf3>",
+      "__divdi3": "108bd4:\t0c0711e2 \tjal\t1c4788 <__divdi3>",
+      "__extendsfdf2": "10abfc:\t0c070e88 \tjal\t1c3a20 <__extendsfdf2>",
+      "__fixdfsi": "107cb4:\t0c07115e \tjal\t1c4578 <__fixdfsi>",
+      "__fixsfdi": "205e60:\t0c070e12 \tjal\t1c3848 <__fixsfdi>",
+      "__floatdisf": "205eec:\t0c070e44 \tjal\t1c3910 <__floatdisf>",
+      "__floatsidf": "1079c4:\t0c071138 \tjal\t1c44e0 <__floatsidf>",
+      "__gedf2": "109ff0:\t0c0710c6 \tjal\t1c4318 <__gedf2>",
+      "__gtdf2": "107c3c:\t0c0710a8 \tjal\t1c42a0 <__gtdf2>",
+      "__ledf2": "1061a8:\t0c071102 \tjal\t1c4408 <__ledf2>",
+      "__ltdf2": "207a78:\t0c0710e4 \tjal\t1c4390 <__ltdf2>",
+      "__muldf3": "10618c:\t0c070f5e \tjal\t1c3d78 <__muldf3>",
+      "__muldi3": "10831c:\t0c0711d2 \tjal\t1c4748 <__muldi3>",
+      "__nedf2": "106254:\t0c07108a \tjal\t1c4228 <__nedf2>",
+      "__subdf3": "106198:\t0c070f46 \tjal\t1c3d18 <__subdf3>",
+      "__truncdfsf2": "10627c:\t0c07119e \tjal\t1c4678 <__truncdfsf2>"
+    },
+    "map": [
+      [
+        ".text          0x00105438     0x7888 h4.o",
+        30856
+      ],
+      [
+        "0x00203328        0x8 h4.o",
+        8
+      ],
+      [
+        "0x00203330     0x1d08 h4.o",
+        7432
+      ],
+      [
+        "0x00205038     0x2da0 h4.o",
+        11680
+      ],
+      [
+        "0x00207dd8     0x1968 h4.o",
+        6504
+      ],
+      [
+        "0x00209740      0x860 h4.o",
+        2144
+      ],
+      [
+        "0x00209fa0      0xc98 h4.o",
+        3224
+      ],
+      [
+        "0x0020ac38      0x838 h4.o",
+        2104
+      ],
+      [
+        ".text.startup  0x0020b470      0xe10 h4.o",
+        3600
+      ],
+      [
+        "0x0020c280      0x168 h4.o",
+        360
+      ],
+      [
+        ".ctors         0x002df324        0x4 h4.o",
+        4
+      ],
+      [
+        "0x002e1680        0x4 h4.o",
+        4
+      ],
+      [
+        ".rodata        0x002e1c80   0x25cc78 h4.o",
+        2477176
+      ],
+      [
+        "0x00546480     0x9696 h4.o",
+        38550
+      ],
+      [
+        ".rodata.cst8   0x0054fb18      0x418 h4.o",
+        1048
+      ],
+      [
+        ".rodata.cst4   0x0054ff30      0x1f4 h4.o",
+        500
+      ],
+      [
+        ".eh_frame      0x005575b8      0x4f8 h4.o",
+        1272
+      ],
+      [
+        "0x00583a80       0x2a h4.o",
+        42
+      ],
+      [
+        ".rel.dyn       0x00587c74       0x20 h4.o",
+        32
+      ],
+      [
+        ".bss           0x005880c0    0xbcbc0 h4.o",
+        773056
+      ]
+    ],
+    "object": "0199db9a9fbce27aa50d34aabd5a2e22022f19b39afd25a656a7a36fdd5e843b",
+    "ownNonBssExcludingReplay": 109388,
+    "sites": {
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": {
+        "__adddf3": 4,
+        "__assert_func": 5,
+        "__divdf3": 2,
+        "__extendsfdf2": 7,
+        "__fixdfsi": 16,
+        "__floatsidf": 7,
+        "__gedf2": 3,
+        "__ledf2": 2,
+        "__muldf3": 11,
+        "__subdf3": 14,
+        "__truncdfsf2": 9,
+        "add.s": 2,
+        "sub.s": 1
+      },
+      "study::Budget::visit(unsigned int)": {},
+      "study::Planner::accept(unsigned int)": {
+        "__assert_func": 1,
+        "__divdi3": 1,
+        "__muldi3": 1
+      },
+      "study::Planner::advance(study::Mark const*, int, bool)": {
+        "__assert_func": 1
+      },
+      "study::Planner::choose(double, double, double, double, double) [clone .constprop.0]": {
+        "__adddf3": 2,
+        "__assert_func": 1,
+        "__divdf3": 2,
+        "__divdi3": 1,
+        "__fixdfsi": 5,
+        "__floatsidf": 4,
+        "__gtdf2": 2,
+        "__ledf2": 4,
+        "__muldf3": 2,
+        "__muldi3": 2,
+        "__subdf3": 4
+      },
+      "study::Surface::classify(int, int, int, float const*, float const*, int)": {
+        "__adddf3": 34,
+        "__extendsfdf2": 8,
+        "__floatsidf": 8,
+        "__gedf2": 22,
+        "__gtdf2": 3,
+        "__ledf2": 12,
+        "__muldf3": 49,
+        "__subdf3": 24,
+        "add.s": 78,
+        "mul.s": 75,
+        "sub.s": 41
+      },
+      "study::Surface::emit(int, int, int)": {
+        "__assert_func": 1,
+        "__floatsidf": 4,
+        "__ledf2": 4,
+        "add.s": 44,
+        "div.s": 10,
+        "mul.s": 42,
+        "sub.s": 51
+      },
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": {
+        "__floatsidf": 4,
+        "__ledf2": 4,
+        "add.s": 42,
+        "div.s": 10,
+        "mul.s": 40,
+        "sub.s": 53
+      },
+      "study::Surface::start(study::Camera const&, study::Node const*, int, float const*, study::Tile*, Tyra::Vec4*) [clone .constprop.0]": {
+        "__adddf3": 6,
+        "__assert_func": 2,
+        "__ledf2": 1,
+        "__muldf3": 13,
+        "__nedf2": 2,
+        "__subdf3": 7,
+        "__truncdfsf2": 18
+      },
+      "study::Surface::update(int, float const*)": {
+        "__adddf3": 56,
+        "__assert_func": 1,
+        "__divdf3": 14,
+        "__extendsfdf2": 62,
+        "__fixsfdi": 20,
+        "__floatdisf": 4,
+        "__floatsidf": 21,
+        "__gtdf2": 3,
+        "__ledf2": 5,
+        "__ltdf2": 5,
+        "__muldf3": 67,
+        "__muldi3": 4,
+        "__subdf3": 28,
+        "__truncdfsf2": 8,
+        "add.s": 22,
+        "mul.s": 47,
+        "sub.s": 6
+      }
+    },
+    "sizes": {
+      "(anonymous namespace)::pool": 740288,
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": 15092,
+      "study::Budget::visit(unsigned int)": 2100,
+      "study::Planner::accept(unsigned int)": 2144,
+      "study::Planner::advance(study::Mark const*, int, bool)": 3224,
+      "study::Planner::choose(double, double, double, double, double) [clone .constprop.0]": 5656,
+      "study::Surface::classify(int, int, int, float const*, float const*, int)": 7428,
+      "study::Surface::emit(int, int, int)": 6500,
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": 5132,
+      "study::Surface::start(study::Camera const&, study::Node const*, int, float const*, study::Tile*, Tyra::Vec4*) [clone .constprop.0]": 4300,
+      "study::Surface::update(int, float const*)": 11676,
+      "tx::bags": 2128,
+      "tx::constant": 16,
+      "tx::eye": 16,
+      "tx::info": 48,
+      "tx::look": 16,
+      "tx::model": 64,
+      "tx::paint": 12,
+      "tx::pipe": 19840,
+      "tx::up": 16,
+      "tx::view": 8704
+    },
+    "stack": [
+      "stapip_info_bag.hpp:23:3:Tyra::StaPipInfoBag::~StaPipInfoBag()\t0\tstatic",
+      "h5.cpp:44:8:constexpr {anonymous}::Pools::~Pools()\t32\tstatic",
+      "adapter.hpp:19:18:void __tcf_ZN2txL4bagsE(void*)\t32\tstatic",
+      "h5.cpp:70:6:void {anonymous}::append(FILE*, const void*, study::U)\t32\tstatic",
+      "h5.cpp:74:6:void {anonymous}::fail(study::U, study::U, study::U)\t64\tstatic",
+      "surface.hpp:94:10:void study::Surface::start(const study::Camera&, const study::Node*, study::I, const float*, study::Tile*, study::Record*)\t928\tstatic",
+      "visibility.hpp:58:3:study::U study::Surface::classify(study::I, study::I, study::I, const float*, const float*, study::I)\t432\tstatic",
+      "surface.hpp:166:10:void study::Surface::update(study::I, const float*)\t432\tstatic",
+      "surface.hpp:326:10:void study::Surface::emit(study::I, study::I, study::I)\t160\tstatic",
+      "surface.hpp:326:10:void study::Surface::emit(study::I, study::I, study::I)\t112\tstatic",
+      "picker.hpp:73:10:bool study::Planner::accept(study::U)\t224\tstatic",
+      "picker.hpp:83:10:void study::Planner::choose(double, double, double, double, double)\t336\tstatic",
+      "picker.hpp:116:10:void study::Planner::advance(const study::Mark*, study::I, bool)\t112\tstatic",
+      "budget.hpp:9:10:void study::Budget::visit(study::U)\t192\tstatic",
+      "h5.cpp:144:6:void {anonymous}::sequence(const Tape&, study::U, study::U)\t720\tstatic",
+      "h5.cpp:283:1:cpp)\t48\tstatic",
+      "adapter.hpp:24:13:void tx::init()\t64\tstatic",
+      "h5.cpp:240:5:int main()\t352\tstatic"
+    ]
+  },
+  "L-short-time": {
+    "elf": "39c5352abb2ee4e4ecf190064a0110bdeb495d56a70ce8ecd24d0fc447a38cf4",
+    "examples": {
+      "__adddf3": "1061fc:\t0c071116 \tjal\t1c4458 <__adddf3>",
+      "__assert_func": "106518:\t0c07398a \tjal\t1ce628 <__assert_func>",
+      "__divdf3": "1083a0:\t0c0711ee \tjal\t1c47b8 <__divdf3>",
+      "__divdi3": "109254:\t0c0713a8 \tjal\t1c4ea0 <__divdi3>",
+      "__extendsfdf2": "107a20:\t0c07106c \tjal\t1c41b0 <__extendsfdf2>",
+      "__fixdfsi": "108334:\t0c071324 \tjal\t1c4c90 <__fixdfsi>",
+      "__fixsfdi": "2048e0:\t0c070ff6 \tjal\t1c3fd8 <__fixsfdi>",
+      "__floatdisf": "20496c:\t0c071028 \tjal\t1c40a0 <__floatdisf>",
+      "__floatsidf": "106ccc:\t0c0712fe \tjal\t1c4bf8 <__floatsidf>",
+      "__gedf2": "106e4c:\t0c07128c \tjal\t1c4a30 <__gedf2>",
+      "__gtdf2": "106d34:\t0c07126e \tjal\t1c49b8 <__gtdf2>",
+      "__ledf2": "106198:\t0c0712c8 \tjal\t1c4b20 <__ledf2>",
+      "__ltdf2": "2064f8:\t0c0712aa \tjal\t1c4aa8 <__ltdf2>",
+      "__muldf3": "10617c:\t0c071142 \tjal\t1c4508 <__muldf3>",
+      "__muldi3": "10899c:\t0c071398 \tjal\t1c4e60 <__muldi3>",
+      "__subdf3": "106188:\t0c07112a \tjal\t1c44a8 <__subdf3>",
+      "__truncdfsf2": "109fc4:\t0c071364 \tjal\t1c4d90 <__truncdfsf2>"
+    },
+    "map": [
+      [
+        ".text          0x00105438     0x8018 h4.o",
+        32792
+      ],
+      [
+        "0x00203ab0        0x8 h4.o",
+        8
+      ],
+      [
+        "0x00203ab8     0x2da0 h4.o",
+        11680
+      ],
+      [
+        "0x00206858     0x2630 h4.o",
+        9776
+      ],
+      [
+        "0x00208e88      0x860 h4.o",
+        2144
+      ],
+      [
+        "0x002096e8      0xc98 h4.o",
+        3224
+      ],
+      [
+        "0x0020a380      0x838 h4.o",
+        2104
+      ],
+      [
+        ".text.startup  0x0020abb8      0xe18 h4.o",
+        3608
+      ],
+      [
+        "0x0020b9d0      0x178 h4.o",
+        376
+      ],
+      [
+        ".ctors         0x002dea84        0x4 h4.o",
+        4
+      ],
+      [
+        "0x002e0d80        0x4 h4.o",
+        4
+      ],
+      [
+        ".rodata        0x002e1380   0x25cc78 h4.o",
+        2477176
+      ],
+      [
+        "0x00545b80     0x964e h4.o",
+        38478
+      ],
+      [
+        ".rodata.cst8   0x0054f1d0      0x418 h4.o",
+        1048
+      ],
+      [
+        ".rodata.cst4   0x0054f5e8      0x1e8 h4.o",
+        488
+      ],
+      [
+        ".eh_frame      0x00556c60      0x470 h4.o",
+        1136
+      ],
+      [
+        "0x00583080       0x2a h4.o",
+        42
+      ],
+      [
+        ".rel.dyn       0x00587274       0x20 h4.o",
+        32
+      ],
+      [
+        ".bss           0x005876c0   0x1da700 h4.o",
+        1943296
+      ]
+    ],
+    "object": "a670847cde920480cf79fe4e8de40771a1dc7a575c1c81b41c911f431f72b96e",
+    "ownNonBssExcludingReplay": 106968,
+    "sites": {
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": {
+        "__adddf3": 4,
+        "__assert_func": 4,
+        "__divdf3": 2,
+        "__extendsfdf2": 9,
+        "__fixdfsi": 16,
+        "__floatsidf": 7,
+        "__gedf2": 5,
+        "__ledf2": 4,
+        "__muldf3": 11,
+        "__subdf3": 14,
+        "__truncdfsf2": 9,
+        "add.s": 4,
+        "mul.s": 1,
+        "sub.s": 1
+      },
+      "study::Budget::visit(unsigned int)": {},
+      "study::Planner::accept(unsigned int)": {
+        "__assert_func": 1,
+        "__divdi3": 1,
+        "__muldi3": 1
+      },
+      "study::Planner::advance(study::Mark const*, int, bool)": {
+        "__assert_func": 1
+      },
+      "study::Planner::choose(double, double, double, double, double) [clone .constprop.0]": {
+        "__adddf3": 2,
+        "__assert_func": 1,
+        "__divdf3": 2,
+        "__divdi3": 1,
+        "__fixdfsi": 5,
+        "__floatsidf": 4,
+        "__gtdf2": 2,
+        "__ledf2": 4,
+        "__muldf3": 2,
+        "__muldi3": 2,
+        "__subdf3": 4
+      },
+      "study::Surface::emit(int, int, int)": {
+        "__adddf3": 44,
+        "__assert_func": 1,
+        "__extendsfdf2": 8,
+        "__floatsidf": 10,
+        "__gedf2": 24,
+        "__gtdf2": 6,
+        "__ledf2": 12,
+        "__muldf3": 58,
+        "__subdf3": 28,
+        "add.s": 31,
+        "div.s": 10,
+        "mul.s": 31,
+        "sub.s": 44
+      },
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": {
+        "__adddf3": 36,
+        "__extendsfdf2": 4,
+        "__floatsidf": 8,
+        "__gedf2": 15,
+        "__gtdf2": 6,
+        "__ledf2": 6,
+        "__muldf3": 44,
+        "__subdf3": 20,
+        "add.s": 30,
+        "div.s": 10,
+        "mul.s": 30,
+        "sub.s": 44
+      },
+      "study::Surface::start(study::Camera const&, study::Node const*, int, float const*, study::Tile*, study::Record*) [clone .constprop.0]": {
+        "__adddf3": 2,
+        "__assert_func": 2,
+        "__ledf2": 1,
+        "__muldf3": 5,
+        "__subdf3": 3
+      },
+      "study::Surface::update(int, float const*)": {
+        "__adddf3": 56,
+        "__assert_func": 1,
+        "__divdf3": 14,
+        "__extendsfdf2": 62,
+        "__fixsfdi": 20,
+        "__floatdisf": 4,
+        "__floatsidf": 21,
+        "__gtdf2": 3,
+        "__ledf2": 5,
+        "__ltdf2": 5,
+        "__muldf3": 67,
+        "__muldi3": 4,
+        "__subdf3": 28,
+        "__truncdfsf2": 8,
+        "add.s": 22,
+        "mul.s": 47,
+        "sub.s": 6
+      }
+    },
+    "sizes": {
+      "(anonymous namespace)::pool": 1566400,
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": 15364,
+      "study::Budget::visit(unsigned int)": 2100,
+      "study::Planner::accept(unsigned int)": 2144,
+      "study::Planner::advance(study::Mark const*, int, bool)": 3224,
+      "study::Planner::choose(double, double, double, double, double) [clone .constprop.0]": 5656,
+      "study::Surface::emit(int, int, int)": 9776,
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": 7376,
+      "study::Surface::start(study::Camera const&, study::Node const*, int, float const*, study::Tile*, study::Record*) [clone .constprop.0]": 3724,
+      "study::Surface::update(int, float const*)": 11676,
+      "tx::bags": 2128,
+      "tx::constant": 16,
+      "tx::eye": 16,
+      "tx::info": 48,
+      "tx::look": 16,
+      "tx::model": 64,
+      "tx::paint": 12,
+      "tx::pipe": 19840,
+      "tx::up": 16,
+      "tx::vertices": 344064,
+      "tx::view": 8704
+    },
+    "stack": [
+      "stapip_info_bag.hpp:23:3:Tyra::StaPipInfoBag::~StaPipInfoBag()\t0\tstatic",
+      "h5.cpp:44:8:constexpr {anonymous}::Pools::~Pools()\t32\tstatic",
+      "adapter.hpp:19:18:void __tcf_ZN2txL4bagsE(void*)\t32\tstatic",
+      "h5.cpp:70:6:void {anonymous}::append(FILE*, const void*, study::U)\t32\tstatic",
+      "h5.cpp:74:6:void {anonymous}::fail(study::U, study::U, study::U)\t64\tstatic",
+      "surface.hpp:91:10:void study::Surface::start(const study::Camera&, const study::Node*, study::I, const float*, study::Tile*, study::Record*)\t896\tstatic",
+      "surface.hpp:157:10:void study::Surface::update(study::I, const float*)\t432\tstatic",
+      "surface.hpp:308:10:void study::Surface::emit(study::I, study::I, study::I)\t400\tstatic",
+      "surface.hpp:308:10:void study::Surface::emit(study::I, study::I, study::I)\t384\tstatic",
+      "picker.hpp:73:10:bool study::Planner::accept(study::U)\t224\tstatic",
+      "picker.hpp:83:10:void study::Planner::choose(double, double, double, double, double)\t336\tstatic",
+      "picker.hpp:116:10:void study::Planner::advance(const study::Mark*, study::I, bool)\t112\tstatic",
+      "budget.hpp:9:10:void study::Budget::visit(study::U)\t192\tstatic",
+      "h5.cpp:144:6:void {anonymous}::sequence(const Tape&, study::U, study::U)\t736\tstatic",
+      "h5.cpp:283:1:cpp)\t48\tstatic",
+      "adapter.hpp:24:13:void tx::init()\t64\tstatic",
+      "h5.cpp:240:5:int main()\t352\tstatic"
+    ]
+  },
+  "M-screen-time": {
+    "elf": "56ad92f7637a3137e319b3ab132aa37545e97a4c663c9fe031c3042baabc693e",
+    "examples": {
+      "__adddf3": "105e90:\t0c070fe0 \tjal\t1c3f80 <__adddf3>",
+      "__assert_func": "1064f4:\t0c073854 \tjal\t1ce150 <__assert_func>",
+      "__divdf3": "10850c:\t0c0710b8 \tjal\t1c42e0 <__divdf3>",
+      "__divdi3": "20930c:\t0c071272 \tjal\t1c49c8 <__divdi3>",
+      "__extendsfdf2": "107afc:\t0c070f36 \tjal\t1c3cd8 <__extendsfdf2>",
+      "__fixdfsi": "108490:\t0c0711ee \tjal\t1c47b8 <__fixdfsi>",
+      "__fixsfdi": "204030:\t0c070ec0 \tjal\t1c3b00 <__fixsfdi>",
+      "__floatdisf": "2040ac:\t0c070ef2 \tjal\t1c3bc8 <__floatdisf>",
+      "__floatsidf": "106c84:\t0c0711c8 \tjal\t1c4720 <__floatsidf>",
+      "__gedf2": "106e08:\t0c071156 \tjal\t1c4558 <__gedf2>",
+      "__gtdf2": "106cec:\t0c071138 \tjal\t1c44e0 <__gtdf2>",
+      "__ledf2": "105e2c:\t0c071192 \tjal\t1c4648 <__ledf2>",
+      "__ltdf2": "206360:\t0c071174 \tjal\t1c45d0 <__ltdf2>",
+      "__muldf3": "105e10:\t0c07100c \tjal\t1c4030 <__muldf3>",
+      "__muldi3": "108b20:\t0c071262 \tjal\t1c4988 <__muldi3>",
+      "__subdf3": "105e1c:\t0c070ff4 \tjal\t1c3fd0 <__subdf3>",
+      "__truncdfsf2": "109930:\t0c07122e \tjal\t1c48b8 <__truncdfsf2>"
+    },
+    "map": [
+      [
+        ".text          0x00105438     0x7b40 h4.o",
+        31552
+      ],
+      [
+        "0x002035e0        0x8 h4.o",
+        8
+      ],
+      [
+        "0x002035e8     0x30a0 h4.o",
+        12448
+      ],
+      [
+        "0x00206688     0x27a8 h4.o",
+        10152
+      ],
+      [
+        "0x00208e30      0x890 h4.o",
+        2192
+      ],
+      [
+        "0x002096c0      0xca8 h4.o",
+        3240
+      ],
+      [
+        "0x0020a368      0x670 h4.o",
+        1648
+      ],
+      [
+        ".text.startup  0x0020a9d8      0xe08 h4.o",
+        3592
+      ],
+      [
+        "0x0020b7e0      0x178 h4.o",
+        376
+      ],
+      [
+        ".ctors         0x002de894        0x4 h4.o",
+        4
+      ],
+      [
+        "0x002e0b80        0x4 h4.o",
+        4
+      ],
+      [
+        ".rodata        0x002e1180   0x25cc78 h4.o",
+        2477176
+      ],
+      [
+        "0x00545980     0x96b6 h4.o",
+        38582
+      ],
+      [
+        ".rodata.cst8   0x0054f038      0x418 h4.o",
+        1048
+      ],
+      [
+        ".rodata.cst4   0x0054f450      0x1e8 h4.o",
+        488
+      ],
+      [
+        ".eh_frame      0x00556ac8      0x490 h4.o",
+        1168
+      ],
+      [
+        "0x00582f00       0x2a h4.o",
+        42
+      ],
+      [
+        ".rel.dyn       0x005870f4       0x20 h4.o",
+        32
+      ],
+      [
+        ".bss           0x00587540   0x1da700 h4.o",
+        1943296
+      ]
+    ],
+    "object": "eb7791710d82c1a23f7408f6f3894724dc1b266ec4f3851cf743701257036489",
+    "ownNonBssExcludingReplay": 106600,
+    "sites": {
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": {
+        "__adddf3": 4,
+        "__assert_func": 4,
+        "__divdf3": 2,
+        "__extendsfdf2": 9,
+        "__fixdfsi": 16,
+        "__floatsidf": 7,
+        "__gedf2": 5,
+        "__ledf2": 4,
+        "__muldf3": 11,
+        "__subdf3": 14,
+        "__truncdfsf2": 9,
+        "add.s": 4,
+        "mul.s": 1,
+        "sub.s": 1
+      },
+      "study::Budget::visit(unsigned int)": {},
+      "study::Planner::accept(unsigned int)": {
+        "__assert_func": 1,
+        "__divdi3": 1,
+        "__muldi3": 1
+      },
+      "study::Planner::advance(study::Mark const*, int, bool)": {
+        "__assert_func": 1
+      },
+      "study::Planner::choose(double, double, double, double, double) [clone .constprop.0]": {
+        "__adddf3": 2,
+        "__assert_func": 1,
+        "__divdf3": 2,
+        "__fixdfsi": 5,
+        "__floatsidf": 4,
+        "__gtdf2": 2,
+        "__ledf2": 4,
+        "__muldf3": 2,
+        "__muldi3": 1,
+        "__subdf3": 4
+      },
+      "study::Surface::emit(int, int, int)": {
+        "__adddf3": 44,
+        "__assert_func": 1,
+        "__extendsfdf2": 8,
+        "__floatsidf": 10,
+        "__gedf2": 24,
+        "__gtdf2": 6,
+        "__ledf2": 12,
+        "__muldf3": 58,
+        "__subdf3": 28,
+        "add.s": 31,
+        "div.s": 10,
+        "mul.s": 31,
+        "sub.s": 44
+      },
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": {
+        "__adddf3": 36,
+        "__extendsfdf2": 4,
+        "__floatsidf": 8,
+        "__gedf2": 15,
+        "__gtdf2": 6,
+        "__ledf2": 6,
+        "__muldf3": 44,
+        "__subdf3": 20,
+        "add.s": 30,
+        "div.s": 10,
+        "mul.s": 30,
+        "sub.s": 44
+      },
+      "study::Surface::start(study::Camera const&, study::Node const*, int, float const*, study::Tile*, study::Record*) [clone .constprop.0]": {
+        "__adddf3": 2,
+        "__assert_func": 2,
+        "__ledf2": 1,
+        "__muldf3": 5,
+        "__subdf3": 3
+      },
+      "study::Surface::update(int, float const*)": {
+        "__adddf3": 45,
+        "__assert_func": 2,
+        "__divdf3": 11,
+        "__extendsfdf2": 50,
+        "__fixsfdi": 15,
+        "__floatdisf": 3,
+        "__floatsidf": 17,
+        "__gtdf2": 3,
+        "__ledf2": 4,
+        "__ltdf2": 5,
+        "__muldf3": 54,
+        "__muldi3": 3,
+        "__subdf3": 23,
+        "__truncdfsf2": 6,
+        "add.s": 18,
+        "mul.s": 36,
+        "sub.s": 5
+      }
+    },
+    "sizes": {
+      "(anonymous namespace)::pool": 1566400,
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": 15772,
+      "study::Budget::visit(unsigned int)": 1644,
+      "study::Planner::accept(unsigned int)": 2188,
+      "study::Planner::advance(study::Mark const*, int, bool)": 3240,
+      "study::Planner::choose(double, double, double, double, double) [clone .constprop.0]": 3640,
+      "study::Surface::emit(int, int, int)": 10152,
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": 7796,
+      "study::Surface::start(study::Camera const&, study::Node const*, int, float const*, study::Tile*, study::Record*) [clone .constprop.0]": 3672,
+      "study::Surface::update(int, float const*)": 12444,
+      "tx::bags": 2128,
+      "tx::constant": 16,
+      "tx::eye": 16,
+      "tx::info": 48,
+      "tx::look": 16,
+      "tx::model": 64,
+      "tx::paint": 12,
+      "tx::pipe": 19840,
+      "tx::up": 16,
+      "tx::vertices": 344064,
+      "tx::view": 8704
+    },
+    "stack": [
+      "stapip_info_bag.hpp:23:3:Tyra::StaPipInfoBag::~StaPipInfoBag()\t0\tstatic",
+      "h5.cpp:44:8:constexpr {anonymous}::Pools::~Pools()\t32\tstatic",
+      "adapter.hpp:19:18:void __tcf_ZN2txL4bagsE(void*)\t32\tstatic",
+      "h5.cpp:70:6:void {anonymous}::append(FILE*, const void*, study::U)\t32\tstatic",
+      "h5.cpp:74:6:void {anonymous}::fail(study::U, study::U, study::U)\t64\tstatic",
+      "surface.hpp:91:10:void study::Surface::start(const study::Camera&, const study::Node*, study::I, const float*, study::Tile*, study::Record*)\t896\tstatic",
+      "surface.hpp:157:10:void study::Surface::update(study::I, const float*)\t496\tstatic",
+      "surface.hpp:308:10:void study::Surface::emit(study::I, study::I, study::I)\t400\tstatic",
+      "surface.hpp:308:10:void study::Surface::emit(study::I, study::I, study::I)\t336\tstatic",
+      "picker.hpp:73:10:bool study::Planner::accept(study::U)\t224\tstatic",
+      "picker.hpp:83:10:void study::Planner::choose(double, double, double, double, double)\t240\tstatic",
+      "picker.hpp:116:10:void study::Planner::advance(const study::Mark*, study::I, bool)\t112\tstatic",
+      "budget.hpp:9:10:void study::Budget::visit(study::U)\t160\tstatic",
+      "h5.cpp:144:6:void {anonymous}::sequence(const Tape&, study::U, study::U)\t736\tstatic",
+      "h5.cpp:283:1:cpp)\t48\tstatic",
+      "adapter.hpp:24:13:void tx::init()\t64\tstatic",
+      "h5.cpp:240:5:int main()\t352\tstatic"
+    ]
+  },
+  "P-screen-time": {
+    "elf": "27c968ea2e64e84decd90534c80c948164365f7aaaed0f1e33b4987e141e9989",
+    "examples": {
+      "__adddf3": "106218:\t0c070f12 \tjal\t1c3c48 <__adddf3>",
+      "__assert_func": "106758:\t0c0737a4 \tjal\t1cde90 <__assert_func>",
+      "__divdf3": "107ca0:\t0c070fea \tjal\t1c3fa8 <__divdf3>",
+      "__divdi3": "108b54:\t0c0711c2 \tjal\t1c4708 <__divdi3>",
+      "__extendsfdf2": "10ab7c:\t0c070e68 \tjal\t1c39a0 <__extendsfdf2>",
+      "__fixdfsi": "107c34:\t0c07113e \tjal\t1c44f8 <__fixdfsi>",
+      "__fixsfdi": "205de0:\t0c070df2 \tjal\t1c37c8 <__fixsfdi>",
+      "__floatdisf": "205e6c:\t0c070e24 \tjal\t1c3890 <__floatdisf>",
+      "__floatsidf": "106c68:\t0c071118 \tjal\t1c4460 <__floatsidf>",
+      "__gedf2": "109f70:\t0c0710a6 \tjal\t1c4298 <__gedf2>",
+      "__gtdf2": "107bbc:\t0c071088 \tjal\t1c4220 <__gtdf2>",
+      "__ledf2": "1061a8:\t0c0710e2 \tjal\t1c4388 <__ledf2>",
+      "__ltdf2": "2079f8:\t0c0710c4 \tjal\t1c4310 <__ltdf2>",
+      "__muldf3": "10618c:\t0c070f3e \tjal\t1c3cf8 <__muldf3>",
+      "__muldi3": "10829c:\t0c0711b2 \tjal\t1c46c8 <__muldi3>",
+      "__nedf2": "106254:\t0c07106a \tjal\t1c41a8 <__nedf2>",
+      "__subdf3": "106198:\t0c070f26 \tjal\t1c3c98 <__subdf3>",
+      "__truncdfsf2": "10627c:\t0c07117e \tjal\t1c45f8 <__truncdfsf2>"
+    },
+    "map": [
+      [
+        ".text          0x00105438     0x7808 h4.o",
+        30728
+      ],
+      [
+        "0x002032a8        0x8 h4.o",
+        8
+      ],
+      [
+        "0x002032b0     0x1d08 h4.o",
+        7432
+      ],
+      [
+        "0x00204fb8     0x2da0 h4.o",
+        11680
+      ],
+      [
+        "0x00207d58     0x1978 h4.o",
+        6520
+      ],
+      [
+        "0x002096d0      0x860 h4.o",
+        2144
+      ],
+      [
+        "0x00209f30      0xc98 h4.o",
+        3224
+      ],
+      [
+        "0x0020abc8      0x838 h4.o",
+        2104
+      ],
+      [
+        ".text.startup  0x0020b400      0xe10 h4.o",
+        3600
+      ],
+      [
+        "0x0020c210      0x168 h4.o",
+        360
+      ],
+      [
+        ".ctors         0x002df2b4        0x4 h4.o",
+        4
+      ],
+      [
+        "0x002e1600        0x4 h4.o",
+        4
+      ],
+      [
+        ".rodata        0x002e1c00   0x25cc78 h4.o",
+        2477176
+      ],
+      [
+        "0x00546400     0x9696 h4.o",
+        38550
+      ],
+      [
+        ".rodata.cst8   0x0054fa98      0x418 h4.o",
+        1048
+      ],
+      [
+        ".rodata.cst4   0x0054feb0      0x1f4 h4.o",
+        500
+      ],
+      [
+        ".eh_frame      0x00557538      0x4f4 h4.o",
+        1268
+      ],
+      [
+        "0x00583a00       0x2a h4.o",
+        42
+      ],
+      [
+        ".rel.dyn       0x00587bf4       0x20 h4.o",
+        32
+      ],
+      [
+        ".bss           0x00588040    0xbcbc0 h4.o",
+        773056
+      ]
+    ],
+    "object": "cba0b316dcf90d4a2d017d011947d03f73474b6139f836c5cd345da85acd5bdc",
+    "ownNonBssExcludingReplay": 109272,
+    "sites": {
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": {
+        "__adddf3": 4,
+        "__assert_func": 5,
+        "__divdf3": 2,
+        "__extendsfdf2": 7,
+        "__fixdfsi": 16,
+        "__floatsidf": 7,
+        "__gedf2": 3,
+        "__ledf2": 2,
+        "__muldf3": 11,
+        "__subdf3": 14,
+        "__truncdfsf2": 9,
+        "add.s": 2,
+        "sub.s": 1
+      },
+      "study::Budget::visit(unsigned int)": {},
+      "study::Planner::accept(unsigned int)": {
+        "__assert_func": 1,
+        "__divdi3": 1,
+        "__muldi3": 1
+      },
+      "study::Planner::advance(study::Mark const*, int, bool)": {
+        "__assert_func": 1
+      },
+      "study::Planner::choose(double, double, double, double, double) [clone .constprop.0]": {
+        "__adddf3": 2,
+        "__assert_func": 1,
+        "__divdf3": 2,
+        "__divdi3": 1,
+        "__fixdfsi": 5,
+        "__floatsidf": 4,
+        "__gtdf2": 2,
+        "__ledf2": 4,
+        "__muldf3": 2,
+        "__muldi3": 2,
+        "__subdf3": 4
+      },
+      "study::Surface::classify(int, int, int, float const*, float const*, int)": {
+        "__adddf3": 34,
+        "__extendsfdf2": 8,
+        "__floatsidf": 8,
+        "__gedf2": 22,
+        "__gtdf2": 3,
+        "__ledf2": 12,
+        "__muldf3": 49,
+        "__subdf3": 24,
+        "add.s": 78,
+        "mul.s": 75,
+        "sub.s": 41
+      },
+      "study::Surface::emit(int, int, int)": {
+        "__assert_func": 1,
+        "__floatsidf": 4,
+        "__ledf2": 4,
+        "add.s": 44,
+        "div.s": 10,
+        "mul.s": 42,
+        "sub.s": 51
+      },
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": {
+        "__floatsidf": 4,
+        "__ledf2": 4,
+        "add.s": 42,
+        "div.s": 10,
+        "mul.s": 40,
+        "sub.s": 51
+      },
+      "study::Surface::start(study::Camera const&, study::Node const*, int, float const*, study::Tile*, Tyra::Vec4*) [clone .constprop.0]": {
+        "__adddf3": 6,
+        "__assert_func": 2,
+        "__ledf2": 1,
+        "__muldf3": 13,
+        "__nedf2": 2,
+        "__subdf3": 7,
+        "__truncdfsf2": 18
+      },
+      "study::Surface::update(int, float const*)": {
+        "__adddf3": 56,
+        "__assert_func": 1,
+        "__divdf3": 14,
+        "__extendsfdf2": 62,
+        "__fixsfdi": 20,
+        "__floatdisf": 4,
+        "__floatsidf": 21,
+        "__gtdf2": 3,
+        "__ledf2": 5,
+        "__ltdf2": 5,
+        "__muldf3": 67,
+        "__muldi3": 4,
+        "__subdf3": 28,
+        "__truncdfsf2": 8,
+        "add.s": 22,
+        "mul.s": 47,
+        "sub.s": 6
+      }
+    },
+    "sizes": {
+      "(anonymous namespace)::pool": 740288,
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": 15092,
+      "study::Budget::visit(unsigned int)": 2100,
+      "study::Planner::accept(unsigned int)": 2144,
+      "study::Planner::advance(study::Mark const*, int, bool)": 3224,
+      "study::Planner::choose(double, double, double, double, double) [clone .constprop.0]": 5656,
+      "study::Surface::classify(int, int, int, float const*, float const*, int)": 7428,
+      "study::Surface::emit(int, int, int)": 6516,
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": 5004,
+      "study::Surface::start(study::Camera const&, study::Node const*, int, float const*, study::Tile*, Tyra::Vec4*) [clone .constprop.0]": 4300,
+      "study::Surface::update(int, float const*)": 11676,
+      "tx::bags": 2128,
+      "tx::constant": 16,
+      "tx::eye": 16,
+      "tx::info": 48,
+      "tx::look": 16,
+      "tx::model": 64,
+      "tx::paint": 12,
+      "tx::pipe": 19840,
+      "tx::up": 16,
+      "tx::view": 8704
+    },
+    "stack": [
+      "stapip_info_bag.hpp:23:3:Tyra::StaPipInfoBag::~StaPipInfoBag()\t0\tstatic",
+      "h5.cpp:44:8:constexpr {anonymous}::Pools::~Pools()\t32\tstatic",
+      "adapter.hpp:19:18:void __tcf_ZN2txL4bagsE(void*)\t32\tstatic",
+      "h5.cpp:70:6:void {anonymous}::append(FILE*, const void*, study::U)\t32\tstatic",
+      "h5.cpp:74:6:void {anonymous}::fail(study::U, study::U, study::U)\t64\tstatic",
+      "surface.hpp:94:10:void study::Surface::start(const study::Camera&, const study::Node*, study::I, const float*, study::Tile*, study::Record*)\t928\tstatic",
+      "visibility.hpp:58:3:study::U study::Surface::classify(study::I, study::I, study::I, const float*, const float*, study::I)\t432\tstatic",
+      "surface.hpp:166:10:void study::Surface::update(study::I, const float*)\t432\tstatic",
+      "surface.hpp:317:10:void study::Surface::emit(study::I, study::I, study::I)\t160\tstatic",
+      "surface.hpp:317:10:void study::Surface::emit(study::I, study::I, study::I)\t112\tstatic",
+      "picker.hpp:73:10:bool study::Planner::accept(study::U)\t224\tstatic",
+      "picker.hpp:83:10:void study::Planner::choose(double, double, double, double, double)\t336\tstatic",
+      "picker.hpp:116:10:void study::Planner::advance(const study::Mark*, study::I, bool)\t112\tstatic",
+      "budget.hpp:9:10:void study::Budget::visit(study::U)\t192\tstatic",
+      "h5.cpp:144:6:void {anonymous}::sequence(const Tape&, study::U, study::U)\t720\tstatic",
+      "h5.cpp:283:1:cpp)\t48\tstatic",
+      "adapter.hpp:24:13:void tx::init()\t64\tstatic",
+      "h5.cpp:240:5:int main()\t352\tstatic"
+    ]
+  },
+  "R-screen-time": {
+    "elf": "4645d82ff143980e50cfb51b226b5e2031112f8270c1c1eea9bb94309eff411a",
+    "examples": {
+      "__adddf3": "106218:\t0c070f76 \tjal\t1c3dd8 <__adddf3>",
+      "__assert_func": "106758:\t0c073808 \tjal\t1ce020 <__assert_func>",
+      "__divdf3": "107dc0:\t0c07104e \tjal\t1c4138 <__divdf3>",
+      "__divdi3": "108c74:\t0c071226 \tjal\t1c4898 <__divdi3>",
+      "__extendsfdf2": "10ac9c:\t0c070ecc \tjal\t1c3b30 <__extendsfdf2>",
+      "__fixdfsi": "107d54:\t0c0711a2 \tjal\t1c4688 <__fixdfsi>",
+      "__fixsfdi": "205f70:\t0c070e56 \tjal\t1c3958 <__fixsfdi>",
+      "__floatdisf": "205ffc:\t0c070e88 \tjal\t1c3a20 <__floatdisf>",
+      "__floatsidf": "106c68:\t0c07117c \tjal\t1c45f0 <__floatsidf>",
+      "__gedf2": "10a090:\t0c07110a \tjal\t1c4428 <__gedf2>",
+      "__gtdf2": "107cdc:\t0c0710ec \tjal\t1c43b0 <__gtdf2>",
+      "__ledf2": "1061a8:\t0c071146 \tjal\t1c4518 <__ledf2>",
+      "__ltdf2": "207b88:\t0c071128 \tjal\t1c44a0 <__ltdf2>",
+      "__muldf3": "10618c:\t0c070fa2 \tjal\t1c3e88 <__muldf3>",
+      "__muldi3": "1083bc:\t0c071216 \tjal\t1c4858 <__muldi3>",
+      "__nedf2": "106254:\t0c0710ce \tjal\t1c4338 <__nedf2>",
+      "__subdf3": "106198:\t0c070f8a \tjal\t1c3e28 <__subdf3>",
+      "__truncdfsf2": "10627c:\t0c0711e2 \tjal\t1c4788 <__truncdfsf2>"
+    },
+    "map": [
+      [
+        ".text          0x00105438     0x7998 h4.o",
+        31128
+      ],
+      [
+        "0x00203438        0x8 h4.o",
+        8
+      ],
+      [
+        "0x00203440     0x1d08 h4.o",
+        7432
+      ],
+      [
+        "0x00205148     0x2da0 h4.o",
+        11680
+      ],
+      [
+        "0x00207ee8     0x1a98 h4.o",
+        6808
+      ],
+      [
+        "0x00209980      0x860 h4.o",
+        2144
+      ],
+      [
+        "0x0020a1e0      0xc98 h4.o",
+        3224
+      ],
+      [
+        "0x0020ae78      0x838 h4.o",
+        2104
+      ],
+      [
+        ".text.startup  0x0020b6b0      0xe08 h4.o",
+        3592
+      ],
+      [
+        "0x0020c4b8      0x178 h4.o",
+        376
+      ],
+      [
+        ".ctors         0x002df574        0x4 h4.o",
+        4
+      ],
+      [
+        "0x002e1880        0x4 h4.o",
+        4
+      ],
+      [
+        ".rodata        0x002e1e80   0x25cc78 h4.o",
+        2477176
+      ],
+      [
+        "0x00546680     0x9696 h4.o",
+        38550
+      ],
+      [
+        ".rodata.cst8   0x0054fd18      0x418 h4.o",
+        1048
+      ],
+      [
+        ".rodata.cst4   0x00550130      0x1f4 h4.o",
+        500
+      ],
+      [
+        ".eh_frame      0x005577b8      0x4f4 h4.o",
+        1268
+      ],
+      [
+        "0x00583c80       0x2a h4.o",
+        42
+      ],
+      [
+        ".rel.dyn       0x00587e74       0x20 h4.o",
+        32
+      ],
+      [
+        ".bss           0x005882c0   0x1b8c00 h4.o",
+        1805312
+      ]
+    ],
+    "object": "24f3abb3a3b08b53e8a099fc8151aef4fc9a76514055cecff6acfc6d5fd39e0e",
+    "ownNonBssExcludingReplay": 109968,
+    "sites": {
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": {
+        "__adddf3": 5,
+        "__assert_func": 5,
+        "__divdf3": 2,
+        "__extendsfdf2": 7,
+        "__fixdfsi": 16,
+        "__floatsidf": 7,
+        "__gedf2": 3,
+        "__ledf2": 2,
+        "__muldf3": 12,
+        "__subdf3": 14,
+        "__truncdfsf2": 9,
+        "add.s": 2,
+        "sub.s": 1
+      },
+      "study::Budget::visit(unsigned int)": {},
+      "study::Planner::accept(unsigned int)": {
+        "__assert_func": 1,
+        "__divdi3": 1,
+        "__muldi3": 1
+      },
+      "study::Planner::advance(study::Mark const*, int, bool)": {
+        "__assert_func": 1
+      },
+      "study::Planner::choose(double, double, double, double, double) [clone .constprop.0]": {
+        "__adddf3": 2,
+        "__assert_func": 1,
+        "__divdf3": 2,
+        "__divdi3": 1,
+        "__fixdfsi": 5,
+        "__floatsidf": 4,
+        "__gtdf2": 2,
+        "__ledf2": 4,
+        "__muldf3": 2,
+        "__muldi3": 2,
+        "__subdf3": 4
+      },
+      "study::Surface::classify(int, int, int, float const*, float const*, int)": {
+        "__adddf3": 34,
+        "__extendsfdf2": 8,
+        "__floatsidf": 8,
+        "__gedf2": 22,
+        "__gtdf2": 3,
+        "__ledf2": 12,
+        "__muldf3": 49,
+        "__subdf3": 24,
+        "add.s": 78,
+        "mul.s": 75,
+        "sub.s": 41
+      },
+      "study::Surface::emit(int, int, int)": {
+        "__assert_func": 1,
+        "__floatsidf": 4,
+        "__ledf2": 4,
+        "add.s": 44,
+        "div.s": 10,
+        "mul.s": 42,
+        "sub.s": 51
+      },
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": {
+        "__floatsidf": 4,
+        "__ledf2": 4,
+        "add.s": 42,
+        "div.s": 10,
+        "mul.s": 40,
+        "sub.s": 51
+      },
+      "study::Surface::start(study::Camera const&, study::Node const*, int, float const*, study::Tile*, study::Record*) [clone .constprop.0]": {
+        "__adddf3": 6,
+        "__assert_func": 2,
+        "__ledf2": 1,
+        "__muldf3": 13,
+        "__nedf2": 2,
+        "__subdf3": 7,
+        "__truncdfsf2": 18
+      },
+      "study::Surface::update(int, float const*)": {
+        "__adddf3": 56,
+        "__assert_func": 1,
+        "__divdf3": 14,
+        "__extendsfdf2": 62,
+        "__fixsfdi": 20,
+        "__floatdisf": 4,
+        "__floatsidf": 21,
+        "__gtdf2": 3,
+        "__ledf2": 5,
+        "__ltdf2": 5,
+        "__muldf3": 67,
+        "__muldi3": 4,
+        "__subdf3": 28,
+        "__truncdfsf2": 8,
+        "add.s": 22,
+        "mul.s": 47,
+        "sub.s": 6
+      }
+    },
+    "sizes": {
+      "(anonymous namespace)::pool": 1428416,
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": 15204,
+      "study::Budget::visit(unsigned int)": 2100,
+      "study::Planner::accept(unsigned int)": 2144,
+      "study::Planner::advance(study::Mark const*, int, bool)": 3224,
+      "study::Planner::choose(double, double, double, double, double) [clone .constprop.0]": 5656,
+      "study::Surface::classify(int, int, int, float const*, float const*, int)": 7428,
+      "study::Surface::emit(int, int, int)": 6804,
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": 5292,
+      "study::Surface::start(study::Camera const&, study::Node const*, int, float const*, study::Tile*, study::Record*) [clone .constprop.0]": 4300,
+      "study::Surface::update(int, float const*)": 11676,
+      "tx::bags": 2128,
+      "tx::constant": 16,
+      "tx::eye": 16,
+      "tx::info": 48,
+      "tx::look": 16,
+      "tx::model": 64,
+      "tx::paint": 12,
+      "tx::pipe": 19840,
+      "tx::up": 16,
+      "tx::vertices": 344064,
+      "tx::view": 8704
+    },
+    "stack": [
+      "stapip_info_bag.hpp:23:3:Tyra::StaPipInfoBag::~StaPipInfoBag()\t0\tstatic",
+      "h5.cpp:44:8:constexpr {anonymous}::Pools::~Pools()\t32\tstatic",
+      "adapter.hpp:19:18:void __tcf_ZN2txL4bagsE(void*)\t32\tstatic",
+      "h5.cpp:70:6:void {anonymous}::append(FILE*, const void*, study::U)\t32\tstatic",
+      "h5.cpp:74:6:void {anonymous}::fail(study::U, study::U, study::U)\t64\tstatic",
+      "surface.hpp:94:10:void study::Surface::start(const study::Camera&, const study::Node*, study::I, const float*, study::Tile*, study::Record*)\t928\tstatic",
+      "visibility.hpp:58:3:study::U study::Surface::classify(study::I, study::I, study::I, const float*, const float*, study::I)\t432\tstatic",
+      "surface.hpp:166:10:void study::Surface::update(study::I, const float*)\t432\tstatic",
+      "surface.hpp:317:10:void study::Surface::emit(study::I, study::I, study::I)\t160\tstatic",
+      "surface.hpp:317:10:void study::Surface::emit(study::I, study::I, study::I)\t112\tstatic",
+      "picker.hpp:73:10:bool study::Planner::accept(study::U)\t224\tstatic",
+      "picker.hpp:83:10:void study::Planner::choose(double, double, double, double, double)\t336\tstatic",
+      "picker.hpp:116:10:void study::Planner::advance(const study::Mark*, study::I, bool)\t112\tstatic",
+      "budget.hpp:9:10:void study::Budget::visit(study::U)\t192\tstatic",
+      "h5.cpp:144:6:void {anonymous}::sequence(const Tape&, study::U, study::U)\t720\tstatic",
+      "h5.cpp:283:1:cpp)\t48\tstatic",
+      "adapter.hpp:24:13:void tx::init()\t64\tstatic",
+      "h5.cpp:240:5:int main()\t352\tstatic"
+    ]
+  },
+  "V-screen-time": {
+    "elf": "653e9453c3bd555035cec14deb7c35a3196b3cf992478bca8c97038a28d35ac3",
+    "examples": {
+      "__adddf3": "106218:\t0c070f3a \tjal\t1c3ce8 <__adddf3>",
+      "__assert_func": "106748:\t0c0737cc \tjal\t1cdf30 <__assert_func>",
+      "__divdf3": "107cd0:\t0c071012 \tjal\t1c4048 <__divdf3>",
+      "__divdi3": "108b84:\t0c0711ea \tjal\t1c47a8 <__divdi3>",
+      "__extendsfdf2": "10abac:\t0c070e90 \tjal\t1c3a40 <__extendsfdf2>",
+      "__fixdfsi": "107c64:\t0c071166 \tjal\t1c4598 <__fixdfsi>",
+      "__fixsfdi": "205e80:\t0c070e1a \tjal\t1c3868 <__fixsfdi>",
+      "__floatdisf": "205f0c:\t0c070e4c \tjal\t1c3930 <__floatdisf>",
+      "__floatsidf": "107578:\t0c071140 \tjal\t1c4500 <__floatsidf>",
+      "__gedf2": "109fa0:\t0c0710ce \tjal\t1c4338 <__gedf2>",
+      "__gtdf2": "107bec:\t0c0710b0 \tjal\t1c42c0 <__gtdf2>",
+      "__ledf2": "1061a8:\t0c07110a \tjal\t1c4428 <__ledf2>",
+      "__ltdf2": "207a98:\t0c0710ec \tjal\t1c43b0 <__ltdf2>",
+      "__muldf3": "10618c:\t0c070f66 \tjal\t1c3d98 <__muldf3>",
+      "__muldi3": "1082cc:\t0c0711da \tjal\t1c4768 <__muldi3>",
+      "__nedf2": "106254:\t0c071092 \tjal\t1c4248 <__nedf2>",
+      "__subdf3": "106198:\t0c070f4e \tjal\t1c3d38 <__subdf3>",
+      "__truncdfsf2": "10627c:\t0c0711a6 \tjal\t1c4698 <__truncdfsf2>"
+    },
+    "map": [
+      [
+        ".text          0x00105438     0x78a8 h4.o",
+        30888
+      ],
+      [
+        "0x00203348        0x8 h4.o",
+        8
+      ],
+      [
+        "0x00203350     0x1d08 h4.o",
+        7432
+      ],
+      [
+        "0x00205058     0x2da0 h4.o",
+        11680
+      ],
+      [
+        "0x00207df8     0x1998 h4.o",
+        6552
+      ],
+      [
+        "0x00209790      0x860 h4.o",
+        2144
+      ],
+      [
+        "0x00209ff0      0xc98 h4.o",
+        3224
+      ],
+      [
+        "0x0020ac88      0x838 h4.o",
+        2104
+      ],
+      [
+        ".text.startup  0x0020b4c0      0xe08 h4.o",
+        3592
+      ],
+      [
+        "0x0020c2c8      0x178 h4.o",
+        376
+      ],
+      [
+        ".ctors         0x002df384        0x4 h4.o",
+        4
+      ],
+      [
+        "0x002e1680        0x4 h4.o",
+        4
+      ],
+      [
+        ".rodata        0x002e1c80   0x25cc78 h4.o",
+        2477176
+      ],
+      [
+        "0x00546480     0x9696 h4.o",
+        38550
+      ],
+      [
+        ".rodata.cst8   0x0054fb18      0x418 h4.o",
+        1048
+      ],
+      [
+        ".rodata.cst4   0x0054ff30      0x1f4 h4.o",
+        500
+      ],
+      [
+        ".eh_frame      0x005575b8      0x4f8 h4.o",
+        1272
+      ],
+      [
+        "0x00583a80       0x2a h4.o",
+        42
+      ],
+      [
+        ".rel.dyn       0x00587c74       0x20 h4.o",
+        32
+      ],
+      [
+        ".bss           0x005880c0   0x1b7ec0 h4.o",
+        1801920
+      ]
+    ],
+    "object": "d59e539bbd1bd3026577845ec9c82038570b6db974c9db6e498b542e2eecdcba",
+    "ownNonBssExcludingReplay": 109476,
+    "sites": {
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": {
+        "__adddf3": 5,
+        "__assert_func": 5,
+        "__divdf3": 2,
+        "__extendsfdf2": 7,
+        "__fixdfsi": 16,
+        "__floatsidf": 7,
+        "__gedf2": 3,
+        "__ledf2": 2,
+        "__muldf3": 12,
+        "__subdf3": 14,
+        "__truncdfsf2": 9,
+        "add.s": 2,
+        "sub.s": 1
+      },
+      "study::Budget::visit(unsigned int)": {},
+      "study::Planner::accept(unsigned int)": {
+        "__assert_func": 1,
+        "__divdi3": 1,
+        "__muldi3": 1
+      },
+      "study::Planner::advance(study::Mark const*, int, bool)": {
+        "__assert_func": 1
+      },
+      "study::Planner::choose(double, double, double, double, double) [clone .constprop.0]": {
+        "__adddf3": 2,
+        "__assert_func": 1,
+        "__divdf3": 2,
+        "__divdi3": 1,
+        "__fixdfsi": 5,
+        "__floatsidf": 4,
+        "__gtdf2": 2,
+        "__ledf2": 4,
+        "__muldf3": 2,
+        "__muldi3": 2,
+        "__subdf3": 4
+      },
+      "study::Surface::classify(int, int, int, float const*, float const*, int)": {
+        "__adddf3": 34,
+        "__extendsfdf2": 8,
+        "__floatsidf": 8,
+        "__gedf2": 22,
+        "__gtdf2": 3,
+        "__ledf2": 12,
+        "__muldf3": 49,
+        "__subdf3": 24,
+        "add.s": 78,
+        "mul.s": 75,
+        "sub.s": 41
+      },
+      "study::Surface::emit(int, int, int)": {
+        "__assert_func": 1,
+        "__floatsidf": 4,
+        "__ledf2": 4,
+        "add.s": 44,
+        "div.s": 10,
+        "mul.s": 42,
+        "sub.s": 51
+      },
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": {
+        "__floatsidf": 4,
+        "__ledf2": 4,
+        "add.s": 42,
+        "div.s": 10,
+        "mul.s": 40,
+        "sub.s": 51
+      },
+      "study::Surface::start(study::Camera const&, study::Node const*, int, float const*, study::Tile*, study::Record*) [clone .constprop.0]": {
+        "__adddf3": 6,
+        "__assert_func": 2,
+        "__ledf2": 1,
+        "__muldf3": 13,
+        "__nedf2": 2,
+        "__subdf3": 7,
+        "__truncdfsf2": 18
+      },
+      "study::Surface::update(int, float const*)": {
+        "__adddf3": 56,
+        "__assert_func": 1,
+        "__divdf3": 14,
+        "__extendsfdf2": 62,
+        "__fixsfdi": 20,
+        "__floatdisf": 4,
+        "__floatsidf": 21,
+        "__gtdf2": 3,
+        "__ledf2": 5,
+        "__ltdf2": 5,
+        "__muldf3": 67,
+        "__muldi3": 4,
+        "__subdf3": 28,
+        "__truncdfsf2": 8,
+        "add.s": 22,
+        "mul.s": 47,
+        "sub.s": 6
+      }
+    },
+    "sizes": {
+      "(anonymous namespace)::pool": 1425024,
+      "(anonymous namespace)::sequence((anonymous namespace)::Tape const&, unsigned int, unsigned int) [clone .constprop.0]": 15204,
+      "study::Budget::visit(unsigned int)": 2100,
+      "study::Planner::accept(unsigned int)": 2144,
+      "study::Planner::advance(study::Mark const*, int, bool)": 3224,
+      "study::Planner::choose(double, double, double, double, double) [clone .constprop.0]": 5656,
+      "study::Surface::classify(int, int, int, float const*, float const*, int)": 7428,
+      "study::Surface::emit(int, int, int)": 6548,
+      "study::Surface::emit(int, int, int) [clone .constprop.0]": 5068,
+      "study::Surface::start(study::Camera const&, study::Node const*, int, float const*, study::Tile*, study::Record*) [clone .constprop.0]": 4284,
+      "study::Surface::update(int, float const*)": 11676,
+      "tx::bags": 2128,
+      "tx::constant": 16,
+      "tx::eye": 16,
+      "tx::info": 48,
+      "tx::look": 16,
+      "tx::model": 64,
+      "tx::paint": 12,
+      "tx::pipe": 19840,
+      "tx::up": 16,
+      "tx::vertices": 344064,
+      "tx::view": 8704
+    },
+    "stack": [
+      "stapip_info_bag.hpp:23:3:Tyra::StaPipInfoBag::~StaPipInfoBag()\t0\tstatic",
+      "h5.cpp:44:8:constexpr {anonymous}::Pools::~Pools()\t32\tstatic",
+      "adapter.hpp:19:18:void __tcf_ZN2txL4bagsE(void*)\t32\tstatic",
+      "h5.cpp:70:6:void {anonymous}::append(FILE*, const void*, study::U)\t32\tstatic",
+      "h5.cpp:74:6:void {anonymous}::fail(study::U, study::U, study::U)\t64\tstatic",
+      "surface.hpp:94:10:void study::Surface::start(const study::Camera&, const study::Node*, study::I, const float*, study::Tile*, study::Record*)\t928\tstatic",
+      "visibility.hpp:58:3:study::U study::Surface::classify(study::I, study::I, study::I, const float*, const float*, study::I)\t432\tstatic",
+      "surface.hpp:166:10:void study::Surface::update(study::I, const float*)\t432\tstatic",
+      "surface.hpp:317:10:void study::Surface::emit(study::I, study::I, study::I)\t160\tstatic",
+      "surface.hpp:317:10:void study::Surface::emit(study::I, study::I, study::I)\t112\tstatic",
+      "picker.hpp:73:10:bool study::Planner::accept(study::U)\t224\tstatic",
+      "picker.hpp:83:10:void study::Planner::choose(double, double, double, double, double)\t336\tstatic",
+      "picker.hpp:116:10:void study::Planner::advance(const study::Mark*, study::I, bool)\t112\tstatic",
+      "budget.hpp:9:10:void study::Budget::visit(study::U)\t192\tstatic",
+      "h5.cpp:144:6:void {anonymous}::sequence(const Tape&, study::U, study::U)\t720\tstatic",
+      "h5.cpp:283:1:cpp)\t48\tstatic",
+      "adapter.hpp:24:13:void tx::init()\t64\tstatic",
+      "h5.cpp:240:5:int main()\t352\tstatic"
+    ]
+  }
+}
