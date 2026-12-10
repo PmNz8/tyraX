@@ -166,6 +166,36 @@ struct Surface {
         if(z==len)return g.ph[4];
         return g.ph[0];
     }
+#if H8_OPT & 2
+    // At 2x, every even/even point is exactly a parent sample. Handle
+    // the other three parities with fixed endpoint offsets. Keep the same
+    // signed numerator, rounding and per-quadrant propagation as the slow path.
+    template<I Ux,I Vz>
+    inline void blend(Grid& g,const float* raw,const float* old,I row,bool fresh,
+                      const std::int64_t* parentQ,const std::int64_t* coarseQ){
+        for(I b=0;b<5-Vz;b++)for(I a=0;a<5-Ux;a++){
+            I x=a*2+Ux,z=b*2+Vz,j=z*9+x;
+            float y;
+            if constexpr(!Ux&&!Vz)y=old[b*row+a];
+            else{
+                I w=weight(g,x,z,8),p=b*5+a+Ux,q=b*5+a+Vz*5;
+                if(!w)y=(old[b*row+a+Ux]+old[(b+Vz)*row+a])*.5f;
+                else y=fromQ(16*(parentQ[p]+parentQ[q])+w*(2*toQ(raw[z*65+x])-coarseQ[p]-coarseQ[q]));
+            }
+            auto& out=g.h[j];
+            if(local&&(fresh||out!=y)){
+                U bits=x<4?1u:x>4?2u:3u;
+                g.touched|=z<4?bits:z>4?bits<<2:bits*5;
+            }
+            if(Stats&&!fresh){
+                if constexpr(Motion)m.motion=std::max(m.motion,std::abs(double(out)-y));
+                m.changedY+=out!=y;
+            }
+            if(Stats&&cam.all==2)assert(y>=g.lo[j]&&y<=g.hi[j]);
+            out=y;
+        }
+    }
+#endif
     void update(I k,const float* raw){
         const auto [e,i,j,f,q]=nodes[k];auto& g=grids[positions[k]];
         I row;bool inherited,edge,fresh;const float* old;
@@ -281,6 +311,15 @@ struct Surface {
         if(reuseQ)for(I j=0;j<5;j++)for(I i=0;i<5;i++){
             parentQ[j*5+i]=toQ(old[j*row+i]);coarseQ[j*5+i]=toQ(coarse[j*5+i]);
         }
+#if H8_OPT & 2
+        if(reuseQ&&f==2){
+            blend<0,0>(g,raw,old,row,fresh,parentQ,coarseQ);
+            blend<1,0>(g,raw,old,row,fresh,parentQ,coarseQ);
+            blend<0,1>(g,raw,old,row,fresh,parentQ,coarseQ);
+            blend<1,1>(g,raw,old,row,fresh,parentQ,coarseQ);
+            return;
+        }
+#endif
 #endif
         for(I z=0;z<=len;z++)for(I x=0;x<=len;x++){
             const I w=weight(g,x,z,len);
@@ -404,7 +443,7 @@ struct Surface {
         I f=nodes[k].f;
         if constexpr(Stats){m.two+=f==2;m.four+=f==4;}return f;
     }
-    void emit(I e,I i,I j){
+    void emit(I e,I i,I j,[[maybe_unused]] I source=-1){
         if constexpr(Stats)++extras[18];
         I k=nodeAt(e,i,j);
         if(k>=0){
@@ -419,18 +458,30 @@ struct Surface {
                 return;
             }
 #endif
-            for(I a=0;a<f;a++)for(I b=0;b<f;b++)emit(desc[e],i*f+a,j*f+b);
+            for(I a=0;a<f;a++)for(I b=0;b<f;b++)emit(desc[e],i*f+a,j*f+b,positions[k]);
             return;
         }
         I s=1<<e,X=i*s*4,Z=j*s*4;
         I tile=counting?0:m.tiles;
         ++m.tiles;
+#if H8_OPT & 8
+        // The parent was just resolved by the caller. Its dense index is
+        // valid until the next start(), including all prefix searches.
+        I slot=source;
+        const Grid* g=e==8?nullptr:&grids[slot];
+        I f=e==8?1:1<<(asc[e]-e);
+        I row=g?4*f+1:129;
+        I offset=4*((j%f)*row+i%f);
+        const float* h=g?g->h.data()+offset:base+4*(j*129+i);
+        if constexpr(Stats)m.changedTiles+=g&&(local?(g->touched&(1u<<((j%f)*f+(i%f))))!=0:g->dirty);
+#else
         I row;bool dirty;
         auto h=parent(e,i,j,row,dirty);
         if constexpr(Stats)m.changedTiles+=dirty;
         I f=e==8?1:1<<(asc[e]-e);
         I slot=e==8?-1:at(asc[e],i/f,j/f);
         const Grid* g=e==8?nullptr:&grids[slot];
+#endif
         const float *lo=h,*hi=h;
         if(g&&cam.all==2){lo=g->lo.data()+(h-g->h.data());hi=g->hi.data()+(h-g->h.data());}
 #if H5_FAST
@@ -474,6 +525,30 @@ struct Surface {
         if(!visible(X,Z,4*s)){if constexpr(Stats)m.rejected+=16;return;}
 #endif
         for(I z=0;z<4;z++)for(I x=0;x<4;x++){
+#if H5_DIRECT && (H8_OPT & 1)
+            // A plain visible row has ten distinct corners for 24 emitted
+            // vertices. Expand it once, in the original anti-diagonal order.
+            if(!x&&!counting&&(w|east)==1&&(z!=0||north==1)&&(z!=3||south==1)
+               &&((visibleCells>>(4*z))&15)==15&&m.sent+8<=cam.cap){
+                alignas(16) Record pair[10];
+                for(I v=0;v<2;v++)for(I u=0;u<5;u++)
+                    pair[5*v+u].set(X+u*s-16384,t.grid[5*(z+v)+u],Z+(z+v)*s-16384,1);
+                auto* dst=stream+m.sent*3;
+                asm volatile(
+                    "lq $8,0(%0)\n\t" "lq $9,16(%0)\n\t" "lq $10,80(%0)\n\t" "lq $11,96(%0)\n\t"
+                    "sq $8,0(%1)\n\t" "sq $9,16(%1)\n\t" "sq $10,32(%1)\n\t" "sq $11,48(%1)\n\t" "sq $10,64(%1)\n\t" "sq $9,80(%1)\n\t"
+                    "lq $8,32(%0)\n\t" "lq $10,112(%0)\n\t"
+                    "sq $9,96(%1)\n\t" "sq $8,112(%1)\n\t" "sq $11,128(%1)\n\t" "sq $10,144(%1)\n\t" "sq $11,160(%1)\n\t" "sq $8,176(%1)\n\t"
+                    "lq $9,48(%0)\n\t" "lq $11,128(%0)\n\t"
+                    "sq $8,192(%1)\n\t" "sq $9,208(%1)\n\t" "sq $10,224(%1)\n\t" "sq $11,240(%1)\n\t" "sq $10,256(%1)\n\t" "sq $9,272(%1)\n\t"
+                    "lq $8,64(%0)\n\t" "lq $10,144(%0)\n\t"
+                    "sq $9,288(%1)\n\t" "sq $8,304(%1)\n\t" "sq $11,320(%1)\n\t" "sq $10,336(%1)\n\t" "sq $11,352(%1)\n\t" "sq $8,368(%1)\n\t"
+                    : : "r"(pair),"r"(dst) : "$8","$9","$10","$11","memory");
+                m.sent+=8;
+                if constexpr(Stats)perLevel[e]+=8;
+                break;
+            }
+#endif
             I a=X+x*s,b=Z+z*s;
 #if H5_FAST
             if(!(visibleCells&(1u<<(4*z+x))))continue;
