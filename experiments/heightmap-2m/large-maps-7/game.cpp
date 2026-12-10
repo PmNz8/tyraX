@@ -107,7 +107,7 @@ U check(U frame,I n,U initial){
     U crc=digest(b.buf,16*n);
     if(crc!=initial)fail(3,frame);
     if(mat.texture)for(I j=0;j<n;j++)
-        if(mat.uv[j].x!=b.buf[j].x/32||mat.uv[j].y!=b.buf[j].z/32||mat.uv[j].z!=1)fail(4,frame);
+        if(mat.uv[j].x!=b.buf[j].x/32||mat.uv[j].y!=b.buf[j].z/32||mat.uv[j].z!=1||mat.uv[j].w!=1)fail(4,frame);
     return crc;
 }
 }
@@ -195,6 +195,7 @@ int main(){
         if(p.f.bias!=bias){p.f.bias=bias;p.x=-1;}
 #endif
         if(H7_VARIANT&128)lead*=.5;
+        if(H7_VARIANT&8192)lead=std::min(lead,.30);
 #if H7_VARIANT & 512
         // At angular speed a fixed directional belt falls behind and jumps
         // between octants. Give the lateral area equal priority during turns.

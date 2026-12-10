@@ -33,7 +33,8 @@ struct Planner {
     Bucket chosen,updated,present;
     I count=0,n=0,x=-1,z=-1,h=-1,dir=-1,cap=0;
     I tests=0,support=0,probes=0,prepared=0;
-    using Entry=std::pair<std::int64_t,U>;
+    using Score=std::conditional_t<(H7_VARIANT&4096)!=0,U,std::int64_t>;
+    using Entry=std::pair<Score,U>;
     Entry heap[81+4*Max];I size=0;
     void reset(Footprint spec){f=spec;count=n=0;x=z=h=dir=-1;assert(f.units<=Max);}
     I deps(U k,U* out)const{
@@ -70,7 +71,10 @@ struct Planner {
         assert(size<I(std::size(heap)));
 #if H7_VARIANT & 2
         // Push along one upward path. Heap key and tie order are unchanged.
-        Entry v{score,code(e,i,j)};
+        // For this 4096 m disk, 16 m minimum node and bias <=3,
+        // even the finest score is below 2^31. No quantization.
+        if constexpr(Stats)assert(score>=0&&score<2147483648ll);
+        Entry v{Score(score),code(e,i,j)};
         I k=size++;
         while(k&&v<heap[(k-1)/2]){
             heap[k]=heap[(k-1)/2];k=(k-1)/2;

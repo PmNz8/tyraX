@@ -1,0 +1,303 @@
+{
+  "endSites": [
+    [
+      "main",
+      191232,
+      576
+    ],
+    [
+      "Tyra::RendererCore2D::RendererCore2D()",
+      131216,
+      4
+    ],
+    [
+      "operator new(unsigned int, std::align_val_t)",
+      112852,
+      119
+    ],
+    [
+      "packet2_create",
+      107296,
+      52
+    ],
+    [
+      "Tyra::StaPipRetainedCommands::acquire(Tyra::StaPipRetainedEntry const&)",
+      20188,
+      37
+    ],
+    [
+      "study::Material::init(bool)",
+      16504,
+      2
+    ],
+    [
+      "_GLOBAL__sub_I__ZN9__gnu_cxx9__freeresEv",
+      12300,
+      1
+    ],
+    [
+      "Tyra::StapipBagBBoxesCacher::getBBoxes(Tyra::Vec4 const*, unsigned int const&, unsigned int const&, unsigned int const&, unsigned int const&)",
+      2824,
+      30
+    ],
+    [
+      "Tyra::StaPipQBufferRenderer::allocateOnUse()",
+      1716,
+      35
+    ],
+    [
+      "Tyra::RendererCoreGSVRam::RendererCoreGSVRam()",
+      792,
+      2
+    ],
+    [
+      "std::vector<Tyra::StaPipBagPackage, std::allocator<Tyra::StaPipBagPackage> >::_M_default_append(unsigned int)",
+      364,
+      1
+    ],
+    [
+      "Tyra::StaPipBagPackagesBBox::StaPipBagPackagesBBox(Tyra::Vec4 const*, unsigned int const&, unsigned int const&)",
+      348,
+      29
+    ],
+    [
+      "pthread_self.part.0",
+      316,
+      1
+    ],
+    [
+      "Tyra::StaPipCore::render(Tyra::StaPipBag*, Tyra::StaPipLightReception, unsigned char)",
+      268,
+      1
+    ],
+    [
+      "pthread_mutex_init",
+      168,
+      6
+    ],
+    [
+      "pteTlsThreadInit",
+      140,
+      1
+    ],
+    [
+      "pteTlsGlobalInit",
+      140,
+      1
+    ],
+    [
+      "pthread_init",
+      56,
+      2
+    ],
+    [
+      "Tyra::Texture::Texture(Tyra::TextureBuilderData*)",
+      56,
+      2
+    ],
+    [
+      "__retarget_lock_init_recursive",
+      48,
+      4
+    ],
+    [
+      "__libcglue_init_stdio",
+      36,
+      3
+    ],
+    [
+      "void std::vector<Tyra::RendererCoreTextureBuffers, std::allocator<Tyra::RendererCoreTextureBuffers> >::_M_realloc_append<Tyra::RendererCoreTextureBuffers const&>(Tyra::RendererCoreTextureBuffers const&)",
+      28,
+      1
+    ],
+    [
+      "__fioOpenHelper",
+      28,
+      1
+    ],
+    [
+      "pthread_mutex_lock",
+      28,
+      1
+    ],
+    [
+      "pthread_key_create",
+      28,
+      1
+    ],
+    [
+      "Tyra::RendererCoreTextureSender::allocateTextureCore(Tyra::Texture const*)",
+      28,
+      1
+    ],
+    [
+      "Tyra::RendererCoreTexture::useTexture(Tyra::Texture const*)",
+      12,
+      1
+    ],
+    [
+      "pte_osInit",
+      12,
+      1
+    ],
+    [
+      "Tyra::Renderer3D::usePipeline(Tyra::Renderer3DPipeline&)",
+      12,
+      1
+    ]
+  ],
+  "endSitesBytes": 599036,
+  "peak": 625404,
+  "peakSites": [
+    [
+      "main",
+      191232,
+      576
+    ],
+    [
+      "Tyra::RendererCore2D::RendererCore2D()",
+      131216,
+      4
+    ],
+    [
+      "operator new(unsigned int, std::align_val_t)",
+      129316,
+      155
+    ],
+    [
+      "packet2_create",
+      107296,
+      52
+    ],
+    [
+      "Tyra::StaPipRetainedCommands::acquire(Tyra::StaPipRetainedEntry const&)",
+      22836,
+      43
+    ],
+    [
+      "study::Material::init(bool)",
+      16504,
+      2
+    ],
+    [
+      "_GLOBAL__sub_I__ZN9__gnu_cxx9__freeresEv",
+      12300,
+      1
+    ],
+    [
+      "Tyra::StapipBagBBoxesCacher::getBBoxes(Tyra::Vec4 const*, unsigned int const&, unsigned int const&, unsigned int const&, unsigned int const&)",
+      3220,
+      39
+    ],
+    [
+      "Tyra::StaPipQBufferRenderer::allocateOnUse()",
+      1716,
+      35
+    ],
+    [
+      "Tyra::RendererCoreGSVRam::RendererCoreGSVRam()",
+      792,
+      2
+    ],
+    [
+      "Tyra::StaPipBagPackagesBBox::StaPipBagPackagesBBox(Tyra::Vec4 const*, unsigned int const&, unsigned int const&)",
+      456,
+      38
+    ],
+    [
+      "std::vector<Tyra::StaPipBagPackage, std::allocator<Tyra::StaPipBagPackage> >::_M_default_append(unsigned int)",
+      364,
+      1
+    ],
+    [
+      "pthread_self.part.0",
+      316,
+      1
+    ],
+    [
+      "Tyra::StaPipCore::render(Tyra::StaPipBag*, Tyra::StaPipLightReception, unsigned char)",
+      268,
+      1
+    ],
+    [
+      "pthread_mutex_init",
+      168,
+      6
+    ],
+    [
+      "pteTlsThreadInit",
+      140,
+      1
+    ],
+    [
+      "pteTlsGlobalInit",
+      140,
+      1
+    ],
+    [
+      "pthread_init",
+      56,
+      2
+    ],
+    [
+      "Tyra::Texture::Texture(Tyra::TextureBuilderData*)",
+      56,
+      2
+    ],
+    [
+      "__retarget_lock_init_recursive",
+      48,
+      4
+    ],
+    [
+      "__libcglue_init_stdio",
+      36,
+      3
+    ],
+    [
+      "void std::vector<Tyra::RendererCoreTextureBuffers, std::allocator<Tyra::RendererCoreTextureBuffers> >::_M_realloc_append<Tyra::RendererCoreTextureBuffers const&>(Tyra::RendererCoreTextureBuffers const&)",
+      28,
+      1
+    ],
+    [
+      "pthread_mutex_lock",
+      28,
+      1
+    ],
+    [
+      "__fioOpenHelper",
+      28,
+      1
+    ],
+    [
+      "pthread_key_create",
+      28,
+      1
+    ],
+    [
+      "Tyra::RendererCoreTextureSender::allocateTextureCore(Tyra::Texture const*)",
+      28,
+      1
+    ],
+    [
+      "Tyra::RendererCoreTexture::useTexture(Tyra::Texture const*)",
+      12,
+      1
+    ],
+    [
+      "pte_osInit",
+      12,
+      1
+    ],
+    [
+      "Tyra::Renderer3D::usePipeline(Tyra::Renderer3DPipeline&)",
+      12,
+      1
+    ]
+  ],
+  "peakSitesBytes": 618652,
+  "replaced": 0,
+  "step": 231,
+  "unattributed": 6752,
+  "unknownFrees": 0
+}
