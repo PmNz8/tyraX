@@ -1,6 +1,6 @@
 # DVD, contact and spatial exposure
 
-The totals include preparation. Per kilometre uses accepted horizontal chord length. Each speed follows an identical analytical path of 640 + 48π metres. The sub-centimetre to centimetre differences between arc and chord integrals depend on speed. Only a successful contact advances the route. An attempted command denied by the safety check remains in the total. The first and last position, all visited 128 m regions, prepared and moving counts, outcome categories, hold flags and per-km statistics are recorded in [traffic.json](traffic.json).
+The totals include preparation. Per kilometre uses accepted horizontal chord length. Each speed follows an identical analytical path of 640 + 48π metres. The sub-centimetre to centimetre differences between arc and chord integrals depend on speed. Only a successful contact advances the route. An attempted command denied by the safety check remains in the total. The last position, all visited 128 m regions, prepared and moving counts, outcome categories, hold flags and per-km statistics are recorded in [traffic.json](traffic.json).
 
 ## One row per attempt
 
@@ -17,6 +17,7 @@ The totals include preparation. Per kilometre uses accepted horizontal chord len
 | reference/speed76-1 | 625 | 845 | True | 792.0600 | 790.7921 | 1 | 4 | 34 | 35 | 655360 | 34 | 0 | 1 | 34 |
 | final/blind | 625 | 845 | True | 792.0600 | 790.7921 | 1 | 8 | 36 | 37 | 706560 | 36 | 0 | 1 | 36 |
 | final/speed120-1 | 397 | 616 | True | 792.7876 | 790.7856 | 1 | 4 | 35 | 36 | 677888 | 35 | 0 | 1 | 35 |
+| final/speed120-2 | 397 | 616 | True | 792.7876 | 790.7856 | 1 | 4 | 35 | 36 | 677888 | 35 | 0 | 1 | 35 |
 | final/speed20-1 | 2372 | 2593 | True | 791.1298 | 790.7961 | 1 | 4 | 35 | 36 | 677888 | 35 | 0 | 1 | 35 |
 | final/speed20-2 | 2372 | 2593 | True | 791.1298 | 790.7961 | 1 | 4 | 35 | 36 | 677888 | 35 | 0 | 1 | 35 |
 | final/speed20-3 | 2372 | 2593 | True | 791.1298 | 790.7961 | 1 | 4 | 35 | 36 | 677888 | 35 | 0 | 1 | 35 |
@@ -45,6 +46,7 @@ The totals include preparation. Per kilometre uses accepted horizontal chord len
 | reference/speed76-1 | 42.9949 | 44.2594 | 828738.7045 | 42.9949 | 0.0000 | 1.2646 |
 | final/blind | 45.5240 | 46.7885 | 893483.9158 | 45.5240 | 0.0000 | 1.2646 |
 | final/speed120-1 | 44.2598 | 45.5244 | 857233.6601 | 44.2598 | 0.0000 | 1.2646 |
+| final/speed120-2 | 44.2598 | 45.5244 | 857233.6601 | 44.2598 | 0.0000 | 1.2646 |
 | final/speed20-1 | 44.2592 | 45.5237 | 857222.1873 | 44.2592 | 0.0000 | 1.2645 |
 | final/speed20-2 | 44.2592 | 45.5237 | 857222.1873 | 44.2592 | 0.0000 | 1.2645 |
 | final/speed20-3 | 44.2592 | 45.5237 | 857222.1873 | 44.2592 | 0.0000 | 1.2645 |
@@ -87,10 +89,12 @@ The totals include preparation. Per kilometre uses accepted horizontal chord len
 | final/flight-1 | 980 | 179257 | 36 | 36 | 0 | 3 | 3 | 0 | False | 0.23375756 | 1.92542231 |
 | final/flight-2 | 980 | 179449 | 36 | 36 | 0 | 3 | 3 | 0 | False | 0.23375756 | 1.92542231 |
 | final/flight-3 | 980 | 179257 | 36 | 36 | 0 | 3 | 3 | 0 | False | 0.23375756 | 1.92542231 |
+| final/holdout-2 | 980 | 181487 | 38 | 38 | 0 | 1 | 1 | 0 | False | 0.20688534 | 1.79311466 |
 | final/holdout | 980 | 181487 | 38 | 38 | 0 | 1 | 1 | 0 | False | 0.20688534 | 1.79311466 |
 | final/pivot | 360 | 60418 | 21 | 21 | 0 | 0 | 0 | 0 | False | 0.23375756 | 9.92542231 |
 | final/pressure | 640 | 113878 | 21 | 21 | 0 | 0 | 0 | 0 | False | 0.23375756 | 1.92542231 |
 | final/speed120-1 | 577 | 101880 | 35 | 35 | 0 | 1 | 1 | 0 | False | 0.23375756 | 9.92542231 |
+| final/speed120-2 | 577 | 101880 | 35 | 35 | 0 | 1 | 1 | 0 | False | 0.23375756 | 9.92542231 |
 | final/speed20-1 | 2552 | 481025 | 35 | 35 | 0 | 1 | 1 | 0 | False | 0.23375756 | 9.92542231 |
 | final/speed20-2 | 2552 | 481025 | 35 | 35 | 0 | 1 | 1 | 0 | False | 0.23375756 | 9.92542231 |
 | final/speed20-3 | 2552 | 481025 | 35 | 35 | 0 | 1 | 1 | 0 | False | 0.23375756 | 9.92542231 |
@@ -103,6 +107,7 @@ The totals include preparation. Per kilometre uses accepted horizontal chord len
 | final/traverse-1 | 2630 | 496174 | 22 | 22 | 0 | 0 | 0 | 0 | False | 0.23375756 | 1.92542231 |
 | final/traverse-2 | 2630 | 496366 | 22 | 22 | 0 | 0 | 0 | 0 | False | 0.23375756 | 1.92542231 |
 | final/traverse-3 | 2630 | 496174 | 22 | 22 | 0 | 0 | 0 | 0 | False | 0.23375756 | 1.92542231 |
+| final/turns-2 | 306 | 52784 | 51 | 1150 | 1099 | 20 | 20 | 0 | False | 0.20550156 | 1.79449844 |
 | final/turns | 306 | 52786 | 51 | 1150 | 1099 | 20 | 20 | 0 | False | 0.20550156 | 1.79449844 |
 | final/walk3000 | 600 | 106414 | 20 | 20 | 0 | 0 | 0 | 0 | False | 0.23375756 | 1.92542231 |
 | final/walk4500 | 600 | 106414 | 20 | 20 | 0 | 0 | 0 | 0 | False | 0.23375756 | 1.92542231 |
@@ -147,10 +152,12 @@ The totals include preparation. Per kilometre uses accepted horizontal chord len
 | final/flight-1 | 980 | 980 | 0 | 4303524 | 9874416 | 1516436 | 0 | 0 | 0.000002742 |
 | final/flight-2 | 980 | 980 | 0 | 4308086 | 9883632 | 1517988 | 0 | 0 | 0.000002742 |
 | final/flight-3 | 980 | 980 | 0 | 4303524 | 9874416 | 1516436 | 0 | 0 | 0.000002742 |
+| final/holdout-2 | 980 | 980 | 0 | 4916581 | 9981456 | 1654102 | 0 | 0 | 0.000011444 |
 | final/holdout | 980 | 980 | 0 | 4914551 | 9981456 | 1654190 | 0 | 0 | 0.000011444 |
 | final/pivot | 360 | 360 | 0 | 1371143 | 3366624 | 512117 | 0 | 0 | 0.000002742 |
 | final/pressure | 640 | 640 | 0 | 2053137 | 5603616 | 916685 | 0 | 0 | 0.000002742 |
 | final/speed120-1 | 577 | 577 | 0 | 2680594 | 5638032 | 829218 | 0 | 0 | 0.000002742 |
+| final/speed120-2 | 577 | 577 | 0 | 2680594 | 5638032 | 829218 | 0 | 0 | 0.000002742 |
 | final/speed20-1 | 2552 | 2552 | 0 | 11256755 | 26396592 | 4090471 | 0 | 0 | 0.000002742 |
 | final/speed20-2 | 2552 | 2552 | 0 | 11256755 | 26396592 | 4090471 | 0 | 0 | 0.000002742 |
 | final/speed20-3 | 2552 | 2552 | 0 | 11256755 | 26396592 | 4090471 | 0 | 0 | 0.000002742 |
@@ -163,6 +170,7 @@ The totals include preparation. Per kilometre uses accepted horizontal chord len
 | final/traverse-1 | 2630 | 2630 | 0 | 12225635 | 27224832 | 4019967 | 0 | 0 | 0.000002742 |
 | final/traverse-2 | 2630 | 2630 | 0 | 12230199 | 27234048 | 4021519 | 0 | 0 | 0.000002742 |
 | final/traverse-3 | 2630 | 2630 | 0 | 12225635 | 27224832 | 4019967 | 0 | 0 | 0.000002742 |
+| final/turns-2 | 23880 | 306 | 23574 | 145225986 | 250490064 | 38127674 | 0 | 0 | 0.000000000 |
 | final/turns | 23880 | 306 | 23574 | 145225028 | 250489872 | 38127814 | 0 | 0 | 0.000000000 |
 | final/walk3000 | 600 | 600 | 0 | 1662619 | 3935280 | 684035 | 0 | 0 | 0.000002742 |
 | final/walk4500 | 600 | 600 | 0 | 2464682 | 5447136 | 840154 | 0 | 0 | 0.000002742 |
@@ -173,7 +181,7 @@ The admission audit follows actual planner order. It checks all required parents
 
 ## Stalls in controlled timing runs
 
-| Run | Over10 | Finish-above2 | Over10-and-slow-finish | Over10-other | Lost | Peak-ms | Peak-finish-ms |
+| Run | Over10 | Slow-or-long-flip | Over10-and-slow-finish | Over10-other | Lost | Peak-ms | Peak-finish-ms |
 |---|---|---|---|---|---|---|---|
 | pin/final/flight-1 | 2 | 0 | 0 | 2 | 0 | 10.3646 | 0.2791 |
 | pin/final/flight-2 | 2 | 0 | 0 | 2 | 0 | 10.2652 | 0.1797 |
@@ -200,10 +208,12 @@ The admission audit follows actual planner order. It checks all required parents
 | final/flight-1 | 0 | 0 | 0 | 0 | 0 | 9.3136 | 0.6570 |
 | final/flight-2 | 0 | 0 | 0 | 0 | 0 | 9.0931 | 0.8534 |
 | final/flight-3 | 1 | 1 | 1 | 0 | 0 | 10.4640 | 2.4102 |
+| final/holdout-2 | 0 | 0 | 0 | 0 | 0 | 9.2250 | 1.1977 |
 | final/holdout | 1 | 1 | 1 | 0 | 1 | 20.3279 | 12.5801 |
 | final/pivot | 0 | 0 | 0 | 0 | 0 | 9.4646 | 0.0905 |
 | final/pressure | 0 | 0 | 0 | 0 | 0 | 9.4522 | 0.0864 |
 | final/speed120-1 | 1 | 0 | 0 | 1 | 0 | 10.1310 | 0.0944 |
+| final/speed120-2 | 1 | 0 | 0 | 1 | 0 | 10.2145 | 0.1780 |
 | final/speed20-1 | 0 | 0 | 0 | 0 | 0 | 9.3020 | 0.0544 |
 | final/speed20-2 | 0 | 0 | 0 | 0 | 0 | 9.3073 | 0.0597 |
 | final/speed20-3 | 0 | 0 | 0 | 0 | 0 | 9.3020 | 0.0544 |
@@ -216,6 +226,7 @@ The admission audit follows actual planner order. It checks all required parents
 | final/traverse-1 | 0 | 0 | 0 | 0 | 0 | 7.3985 | 0.9391 |
 | final/traverse-2 | 0 | 1 | 0 | 0 | 0 | 8.3858 | 2.4768 |
 | final/traverse-3 | 0 | 0 | 0 | 0 | 0 | 7.0746 | 0.2736 |
+| final/turns-2 | 100 | 1 | 1 | 99 | 0 | 11.9904 | 3.7942 |
 | final/turns | 113 | 5 | 5 | 108 | 3 | 24.2914 | 16.3426 |
 | final/walk3000 | 0 | 0 | 0 | 0 | 0 | 7.7950 | 0.0983 |
 | final/walk4500 | 0 | 0 | 0 | 0 | 0 | 8.8742 | 0.2658 |

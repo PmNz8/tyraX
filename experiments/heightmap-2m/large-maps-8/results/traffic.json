@@ -3367,6 +3367,158 @@
     },
     "waiting": 0
   },
+  "final/holdout-2": {
+    "abandoned": 1,
+    "accepted": 892.9598027479175,
+    "asked": 894.2277373182308,
+    "cancelled": 1,
+    "cells": [
+      [
+        147,
+        181
+      ],
+      [
+        148,
+        181
+      ],
+      [
+        148,
+        182
+      ],
+      [
+        149,
+        181
+      ],
+      [
+        149,
+        182
+      ],
+      [
+        150,
+        182
+      ],
+      [
+        150,
+        183
+      ],
+      [
+        151,
+        182
+      ],
+      [
+        151,
+        183
+      ]
+    ],
+    "checkedCuts": 980,
+    "completeDemand": true,
+    "counts": {
+      "installed": 38,
+      "stale": 1
+    },
+    "denials": {
+      "capacity": 6737,
+      "page": 5619,
+      "support": 874,
+      "work": 730
+    },
+    "epochWidthMs": 0.11030069986979167,
+    "frames": 800,
+    "holds": [
+      [
+        0,
+        16,
+        1.2679345703133034,
+        16.683349609375
+      ]
+    ],
+    "inclusive": {
+      "counts": {
+        "blocked": 0,
+        "bytes": 735232,
+        "cancellations": 1,
+        "commands": 39,
+        "evictions": 0,
+        "installs": 38,
+        "invalid": 0,
+        "stale": 1,
+        "uniqueInstalled": 38,
+        "uniqueRequested": 38
+      },
+      "perKm": {
+        "blocked": 0.0,
+        "bytes": 823365.1702321431,
+        "cancellations": 1.119871238237921,
+        "commands": 43.67497829127892,
+        "evictions": 0.0,
+        "installs": 42.555107053041,
+        "invalid": 0.0,
+        "stale": 1.119871238237921,
+        "uniqueInstalled": 42.555107053041,
+        "uniqueRequested": 42.555107053041
+      }
+    },
+    "maxGap": 0.20688533782958984,
+    "minClear": 1.7931146621704102,
+    "movement": {
+      "counts": {
+        "blocked": 0,
+        "bytes": 393216,
+        "cancellations": 1,
+        "commands": 21,
+        "evictions": 0,
+        "installs": 20,
+        "invalid": 0,
+        "stale": 1,
+        "uniqueInstalled": 20,
+        "uniqueRequested": 20
+      },
+      "perKm": {
+        "blocked": 0.0,
+        "bytes": 440351.2888149623,
+        "cancellations": 1.119871238237921,
+        "commands": 23.51729600299634,
+        "evictions": 0.0,
+        "installs": 22.39742476475842,
+        "invalid": 0.0,
+        "stale": 1.119871238237921,
+        "uniqueInstalled": 22.39742476475842,
+        "uniqueRequested": 22.39742476475842
+      }
+    },
+    "noUse": 2,
+    "pages": 38,
+    "peakSlots": 38,
+    "pending": false,
+    "phases": 181487,
+    "prepare": {
+      "counts": {
+        "blocked": 0,
+        "bytes": 342016,
+        "cancellations": 0,
+        "commands": 18,
+        "evictions": 0,
+        "installs": 18,
+        "invalid": 0,
+        "stale": 0,
+        "uniqueInstalled": 18,
+        "uniqueRequested": 18
+      },
+      "perKm": {
+        "blocked": 0.0,
+        "bytes": 383013.88141718076,
+        "cancellations": 0.0,
+        "commands": 20.157682288282576,
+        "evictions": 0.0,
+        "installs": 20.157682288282576,
+        "invalid": 0.0,
+        "stale": 0.0,
+        "uniqueInstalled": 20.157682288282576,
+        "uniqueRequested": 20.157682288282576
+      }
+    },
+    "waiting": 0
+  },
   "final/pivot": {
     "abandoned": 0,
     "accepted": 0.0,
@@ -3563,6 +3715,147 @@
     "waiting": 0
   },
   "final/speed120-1": {
+    "abandoned": 3,
+    "accepted": 790.7855600143624,
+    "arcDistance": 790.79644737231,
+    "asked": 792.7875615605875,
+    "cancelled": 1,
+    "cells": [
+      [
+        151,
+        104
+      ],
+      [
+        152,
+        104
+      ],
+      [
+        153,
+        104
+      ],
+      [
+        154,
+        104
+      ]
+    ],
+    "checkedCuts": 577,
+    "completeDemand": true,
+    "counts": {
+      "installed": 35,
+      "stale": 1
+    },
+    "denials": {
+      "capacity": 4783,
+      "page": 7986,
+      "support": 899,
+      "work": 494
+    },
+    "epochWidthMs": 0.11116875542534722,
+    "frames": 397,
+    "holds": [
+      [
+        0,
+        16,
+        2.002001546225074,
+        16.683346218532986
+      ]
+    ],
+    "inclusive": {
+      "counts": {
+        "blocked": 0,
+        "bytes": 677888,
+        "cancellations": 1,
+        "commands": 36,
+        "evictions": 0,
+        "installs": 35,
+        "invalid": 0,
+        "stale": 1,
+        "uniqueInstalled": 35,
+        "uniqueRequested": 36
+      },
+      "perKm": {
+        "blocked": 0.0,
+        "bytes": 857233.6601438296,
+        "cancellations": 1.2645653266377774,
+        "commands": 45.52435175895999,
+        "evictions": 0.0,
+        "installs": 44.25978643232221,
+        "invalid": 0.0,
+        "stale": 1.2645653266377774,
+        "uniqueInstalled": 44.25978643232221,
+        "uniqueRequested": 45.52435175895999
+      }
+    },
+    "last": [
+      19449.5,
+      13420.25
+    ],
+    "limit": 616,
+    "maxGap": 0.23375755548477173,
+    "minClear": 9.925422310829163,
+    "movement": {
+      "counts": {
+        "blocked": 0,
+        "bytes": 303104,
+        "cancellations": 1,
+        "commands": 16,
+        "evictions": 0,
+        "installs": 15,
+        "invalid": 0,
+        "stale": 1,
+        "uniqueInstalled": 15,
+        "uniqueRequested": 16
+      },
+      "perKm": {
+        "blocked": 0.0,
+        "bytes": 383294.8087652169,
+        "cancellations": 1.2645653266377774,
+        "commands": 20.23304522620444,
+        "evictions": 0.0,
+        "installs": 18.968479899566663,
+        "invalid": 0.0,
+        "stale": 1.2645653266377774,
+        "uniqueInstalled": 18.968479899566663,
+        "uniqueRequested": 20.23304522620444
+      }
+    },
+    "noUse": 2,
+    "pages": 35,
+    "pathError": 0.0,
+    "peakSlots": 35,
+    "pending": false,
+    "phases": 101880,
+    "prepare": {
+      "counts": {
+        "blocked": 0,
+        "bytes": 374784,
+        "cancellations": 0,
+        "commands": 20,
+        "evictions": 0,
+        "installs": 20,
+        "invalid": 0,
+        "stale": 0,
+        "uniqueInstalled": 20,
+        "uniqueRequested": 20
+      },
+      "perKm": {
+        "blocked": 0.0,
+        "bytes": 473938.8513786128,
+        "cancellations": 0.0,
+        "commands": 25.29130653275555,
+        "evictions": 0.0,
+        "installs": 25.29130653275555,
+        "invalid": 0.0,
+        "stale": 0.0,
+        "uniqueInstalled": 25.29130653275555,
+        "uniqueRequested": 25.29130653275555
+      }
+    },
+    "reached": true,
+    "speed": 120,
+    "waiting": 0
+  },
+  "final/speed120-2": {
     "abandoned": 3,
     "accepted": 790.7855600143624,
     "arcDistance": 790.79644737231,
@@ -5717,6 +6010,328 @@
         "stale": 0.0,
         "uniqueInstalled": 0.40040925549904305,
         "uniqueRequested": 0.40040925549904305
+      }
+    },
+    "waiting": 0
+  },
+  "final/turns-2": {
+    "abandoned": 0,
+    "accepted": 47445.444564213074,
+    "asked": 47447.4465665731,
+    "cancelled": 20,
+    "cells": [
+      [
+        141,
+        118
+      ],
+      [
+        142,
+        118
+      ],
+      [
+        143,
+        118
+      ],
+      [
+        144,
+        118
+      ],
+      [
+        145,
+        118
+      ],
+      [
+        146,
+        118
+      ],
+      [
+        147,
+        118
+      ],
+      [
+        148,
+        118
+      ],
+      [
+        149,
+        118
+      ],
+      [
+        150,
+        118
+      ],
+      [
+        151,
+        118
+      ],
+      [
+        152,
+        118
+      ],
+      [
+        153,
+        118
+      ],
+      [
+        154,
+        118
+      ],
+      [
+        155,
+        118
+      ],
+      [
+        156,
+        118
+      ],
+      [
+        157,
+        118
+      ],
+      [
+        158,
+        118
+      ],
+      [
+        159,
+        118
+      ],
+      [
+        160,
+        118
+      ],
+      [
+        161,
+        118
+      ],
+      [
+        162,
+        118
+      ],
+      [
+        163,
+        118
+      ],
+      [
+        164,
+        118
+      ],
+      [
+        165,
+        118
+      ],
+      [
+        166,
+        118
+      ],
+      [
+        167,
+        118
+      ],
+      [
+        168,
+        118
+      ],
+      [
+        169,
+        118
+      ],
+      [
+        170,
+        118
+      ],
+      [
+        171,
+        118
+      ],
+      [
+        172,
+        118
+      ],
+      [
+        173,
+        118
+      ],
+      [
+        174,
+        118
+      ],
+      [
+        175,
+        118
+      ],
+      [
+        176,
+        118
+      ],
+      [
+        177,
+        118
+      ],
+      [
+        178,
+        118
+      ],
+      [
+        179,
+        118
+      ],
+      [
+        180,
+        118
+      ],
+      [
+        181,
+        118
+      ],
+      [
+        182,
+        118
+      ],
+      [
+        183,
+        118
+      ],
+      [
+        184,
+        118
+      ],
+      [
+        185,
+        118
+      ],
+      [
+        186,
+        118
+      ],
+      [
+        187,
+        118
+      ],
+      [
+        188,
+        118
+      ],
+      [
+        189,
+        118
+      ],
+      [
+        190,
+        118
+      ],
+      [
+        191,
+        118
+      ],
+      [
+        192,
+        118
+      ],
+      [
+        193,
+        118
+      ]
+    ],
+    "checkedCuts": 306,
+    "completeDemand": false,
+    "counts": {
+      "installed": 1150,
+      "stale": 20
+    },
+    "epochWidthMs": 0.11151801215277778,
+    "frames": 23700,
+    "holds": [
+      [
+        0,
+        16,
+        2.002002360026381,
+        16.683353000217014
+      ]
+    ],
+    "inclusive": {
+      "counts": {
+        "blocked": 0,
+        "bytes": 22198272,
+        "cancellations": 20,
+        "commands": 1170,
+        "evictions": 1099,
+        "installs": 1150,
+        "invalid": 0,
+        "stale": 20,
+        "uniqueInstalled": 208,
+        "uniqueRequested": 208
+      },
+      "perKm": {
+        "blocked": 0.0,
+        "bytes": 467869.406723688,
+        "cancellations": 0.42153678153298424,
+        "commands": 24.659901719679578,
+        "evictions": 23.163446145237483,
+        "installs": 24.238364938146592,
+        "invalid": 0.0,
+        "stale": 0.42153678153298424,
+        "uniqueInstalled": 4.383982527943036,
+        "uniqueRequested": 4.383982527943036
+      }
+    },
+    "maxGap": 0.20550155639648438,
+    "minClear": 1.7944984436035156,
+    "movement": {
+      "counts": {
+        "blocked": 0,
+        "bytes": 21827584,
+        "cancellations": 20,
+        "commands": 1151,
+        "evictions": 1099,
+        "installs": 1131,
+        "invalid": 0,
+        "stale": 20,
+        "uniqueInstalled": 206,
+        "uniqueRequested": 206
+      },
+      "perKm": {
+        "blocked": 0.0,
+        "bytes": 460056.47540004307,
+        "cancellations": 0.42153678153298424,
+        "commands": 24.25944177722324,
+        "evictions": 23.163446145237483,
+        "installs": 23.837904995690256,
+        "invalid": 0.0,
+        "stale": 0.42153678153298424,
+        "uniqueInstalled": 4.341828849789738,
+        "uniqueRequested": 4.341828849789738
+      }
+    },
+    "noUse": 707,
+    "pages": 208,
+    "peakSlots": 51,
+    "pending": false,
+    "phases": 52784,
+    "prepare": {
+      "counts": {
+        "blocked": 0,
+        "bytes": 370688,
+        "cancellations": 0,
+        "commands": 19,
+        "evictions": 0,
+        "installs": 19,
+        "invalid": 0,
+        "stale": 0,
+        "uniqueInstalled": 19,
+        "uniqueRequested": 19
+      },
+      "perKm": {
+        "blocked": 0.0,
+        "bytes": 7812.9313236449425,
+        "cancellations": 0.0,
+        "commands": 0.400459942456335,
+        "evictions": 0.0,
+        "installs": 0.400459942456335,
+        "invalid": 0.0,
+        "stale": 0.0,
+        "uniqueInstalled": 0.400459942456335,
+        "uniqueRequested": 0.400459942456335
       }
     },
     "waiting": 0

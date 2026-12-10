@@ -52,4 +52,10 @@ if __name__=='__main__':
         for label,g in v['groups'].items():
             row(lines,name,label,len(g['frames']),g['meanRGB'],g['peakRGB']['rgb'],g['peakRGB']['step'],g['peakSky']['skyPixels'],g['peakEdge'],*g['maxInterior'])
     lines+=['','[Flight control](../../large-maps-7/results/final/gsFlight/gsFlight.mp4) · [Flight candidate](final/gsFlight/gsFlight.mp4) · [Restoration control](../../large-maps-7/results/final/gsRestore/gsRestore.mp4) · [Restoration candidate](final/gsRestore/gsRestore.mp4) · [Per-frame differences](gs.json)','','The videos sample every second logical step at 30000/1001 fps. Readback follows the flip. The EE waits for the transfer, so these captures are unsuitable for service, DVD or pacing measurements. Matching controls do not force identical page or morph state. A difference alone does not establish a visible defect.']
+    for name,i,key in [('gsFlight',199,'turn'),('gsRestore',122,'restore')]:
+        args=['ffmpeg','-v','error','-y']
+        for root in work:args+=['-f','rawvideo','-pix_fmt','rgba','-s','448x448','-i',root/'final'/name/'elf/H6.gs']
+        vf=rf'[0:v]select=eq(n\,{i})[a];[1:v]select=eq(n\,{i})[b];[a][b]hstack=inputs=2,format=rgb24'
+        subprocess.run(args+['-filter_complex',vf,'-frames:v','1','-update','1',R/(key+'.png')],check=True)
+    lines+=['','[Turn at 398](turn.png) | [Restoration at 244](restore.png). Left is stage 7. Right is stage 8. At the peak RGB difference, the downward view shows small changes in the texture pattern. The restoration pair shows the same ridge and foreground. The material repeats visibly in both. The two samples cannot rule out every temporal artifact.']
     write('GS.md',lines)

@@ -38,6 +38,9 @@ Fresh stage 7 binaries are pin/final. Reference adds the spatial driver. Archive
 | final/turns | 1 | 23700 | 8.8176 | 9.5688 | 9.8601 | 24.2914 | 113 | 0.4768 | 2 | 16.6855 | 33.3667 | 3 | 395.4454 | 123.6858 |
 | archive/texture | 1 | 320 | 6.4457 | 8.9994 | 9.9997 | 10.9489 | 4 | 1.2500 | 1 | 16.6834 | 16.7142 | 0 | 5.3387 | 5.3935 |
 | final/texture | 1 | 320 | 5.9053 | 7.7027 | 8.9382 | 9.7236 | 0 | 0.0000 | 0 | 16.6834 | 16.7127 | 0 | 5.3387 | 5.8015 |
+| final/holdout-2 | 1 | 800 | 7.7817 | 8.6411 | 8.9951 | 9.2250 | 0 | 0.0000 | 0 | 16.6833 | 16.7243 | 0 | 13.3467 | 8.5185 |
+| final/speed120-2 | 1 | 397 | 8.2168 | 9.0453 | 9.3878 | 10.2145 | 1 | 0.2519 | 1 | 16.6833 | 16.7148 | 0 | 6.6233 | 6.3993 |
+| final/turns-2 | 1 | 23700 | 8.8111 | 9.5599 | 9.8516 | 11.9904 | 100 | 0.4219 | 2 | 16.6833 | 16.7241 | 0 | 395.3954 | 121.0933 |
 
 ## Preparation
 
@@ -71,6 +74,9 @@ Fresh stage 7 binaries are pin/final. Reference adds the spatial driver. Archive
 | final/turns | 1 | 180 | 5.7483 | 7.5213 | 8.7996 | 23.1874 | 1 | 0.5556 | 1 | 16.7761 | 33.3726 | 1 | 3.0030 | – |
 | archive/texture | 1 | 320 | 4.6704 | 6.4712 | 8.0714 | 13.4185 | 2 | 0.6250 | 1 | 16.6834 | 16.7156 | 0 | 5.3220 | – |
 | final/texture | 1 | 320 | 4.3388 | 5.9642 | 7.5250 | 16.1754 | 1 | 0.3125 | 1 | 16.6834 | 16.7134 | 0 | 5.3220 | – |
+| final/holdout-2 | 1 | 180 | 5.7144 | 7.5843 | 10.8484 | 16.5093 | 2 | 1.1111 | 1 | 16.6834 | 16.6892 | 0 | 2.9864 | – |
+| final/speed120-2 | 1 | 180 | 5.0997 | 7.1332 | 8.9174 | 15.3018 | 1 | 0.5556 | 1 | 16.6834 | 16.6892 | 0 | 2.9864 | – |
+| final/turns-2 | 1 | 180 | 5.7267 | 7.4908 | 8.6643 | 20.7513 | 1 | 0.5556 | 1 | 16.7761 | 33.3726 | 1 | 3.0030 | – |
 
 ## Disjoint service components
 
@@ -108,6 +114,9 @@ Fresh stage 7 binaries are pin/final. Reference adds the spatial driver. Archive
 | final/turns | 0.0053 | 0.8566 | 0.1097 | 0.2752 | 1.9558 | 2.8648 | 0.0909 | 0.0743 | 0.5121 | 1.8764 | 0.0081 | 0.1885 | 16.3426 | 5 |
 | archive/texture | 0.0034 | 0.0974 | 0.0696 | 0.2743 | 1.4437 | 2.4737 | 0.0947 | 0.0805 | 0.3152 | 1.3680 | 0.0041 | 0.2209 | 0.4358 | 0 |
 | final/texture | 0.0034 | 0.0898 | 0.0795 | 0.2743 | 1.2511 | 2.2429 | 0.0948 | 0.0806 | 0.3153 | 1.2450 | 0.0079 | 0.2206 | 0.4604 | 0 |
+| final/holdout-2 | 0.0576 | 0.7755 | 0.0945 | 0.2724 | 1.6667 | 2.5286 | 0.0985 | 0.0945 | 0.4426 | 1.5757 | 0.0080 | 0.1670 | 1.1977 | 0 |
+| final/speed120-2 | 0.0823 | 0.8740 | 0.1020 | 0.2753 | 2.0111 | 2.5195 | 0.0922 | 0.0802 | 0.4319 | 1.5799 | 0.0082 | 0.1603 | 0.4752 | 0 |
+| final/turns-2 | 0.0053 | 0.8566 | 0.1097 | 0.2752 | 1.9557 | 2.8648 | 0.0908 | 0.0743 | 0.5121 | 1.8765 | 0.0081 | 0.1821 | 3.7942 | 1 |
 
 ## Per-run motion totals across the group
 
@@ -145,5 +154,8 @@ Fresh stage 7 binaries are pin/final. Reference adds the spatial driver. Archive
 | final/turns | 47453.4526 | 47451.4506 | 1 | 16.6834 | 6096.9877 | 7072 | 44573 | 8.8176 |
 | archive/texture | 21.3547 | 21.3547 | 0 | 0 | 3752.4469 | 5245 | 205 | 6.4457 |
 | final/texture | 21.3547 | 21.3547 | 0 | 0 | 3752.4469 | 5245 | 205 | 5.9053 |
+| final/holdout-2 | 894.2277 | 892.9598 | 1 | 16.6833 | 5270.1675 | 6039 | 932 | 7.7817 |
+| final/speed120-2 | 792.7876 | 790.7856 | 1 | 16.6833 | 5141.8060 | 6124 | 648 | 8.2168 |
+| final/turns-2 | 47447.4466 | 47445.4446 | 1 | 16.6834 | 6097.0281 | 7072 | 44562 | 8.8111 |
 
-The first twelve components add to service. Finish includes GS completion and releasing borrowed buffers after VIF drain. Presentation is separate. Lost counts whole missing periods relative to 1001/60 ms. See [timing.json](timing.json) for per-phase and per-case tails, recorded reversals, stop indices, I/O cohorts and warmup. The 120 m/s long case is one full seven-reversal traversal per build.
+The first twelve components add to service. Finish includes GS completion and releasing borrowed buffers after VIF drain. Presentation is separate. Lost counts whole missing periods relative to 1001/60 ms. See [timing.json](timing.json) for per-phase and per-case tails, recorded reversals, stop indices, I/O cohorts and warmup. The primary 120 m/s long case is one full seven-reversal traversal per build. Cases ending in -2 in this table are targeted follow-ups reported separately.

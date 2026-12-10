@@ -64,6 +64,8 @@ def profiles():
         elif name.startswith('speed') or name in ['pivot','blind']:baseArm='reference'
         else:baseArm='archive'
         for arm in (baseArm,'final'):yield arm,name,cases(name)
+    for label in ['holdout-2','speed120-2','turns-2']:
+        yield 'final',label,[label]
 def timing():
     records={};prior=load(SEVEN/'results/timing.json')
     for arm,name,names in profiles():
@@ -88,7 +90,7 @@ def timing():
     lines+=table('Per-run motion totals across the group','Run Asked-m Accepted-m Holds Held-ms Tri-mean Tri-max New-grids Mean-ms-per-run')
     for k,r in records.items():
         row(lines,k,*[r[f]for f in ['asked','moved','denied','waitMs','tri','maxTri','grids']],', '.join(f'{value:.4f}'for value in r['perRun']))
-    lines+=['','The first twelve components add to service. Finish includes GS completion and releasing borrowed buffers after VIF drain. Presentation is separate. Lost counts whole missing periods relative to 1001/60 ms. See [timing.json](timing.json) for per-phase and per-case tails, recorded reversals, stop indices, I/O cohorts and warmup. The 120 m/s long case is one full seven-reversal traversal per build.']
+    lines+=['','The first twelve components add to service. Finish includes GS completion and releasing borrowed buffers after VIF drain. Presentation is separate. Lost counts whole missing periods relative to 1001/60 ms. See [timing.json](timing.json) for per-phase and per-case tails, recorded reversals, stop indices, I/O cohorts and warmup. The primary 120 m/s long case is one full seven-reversal traversal per build. Cases ending in -2 in this table are targeted follow-ups reported separately.']
     write('TIMING.md',lines)
     return records
 def memory():
