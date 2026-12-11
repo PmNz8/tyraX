@@ -24,9 +24,26 @@ def source(strategy,logger,render):
         a=picker.index("        I margin=")
         b=picker.index("        alt=h;",a)
         files["picker.hpp"]=(picker[:a]+"        // The submitted cover is bounded by Budget using its actual projected cost.\n        cap=f.units;\n"+picker[b:]).encode()
-    if strategy>=2:
+    if strategy==2:
         pilot=files["pilot.hpp"].decode()
         files["pilot.hpp"]=change(pilot,"std::min({x,z,32768-x,32768-z})<384||(climb&&pitch<40)","(climb&&pitch<40)").encode()
+    if strategy>=3:
+        picker=files["picker.hpp"].decode()
+        picker=change(picker,"I model=0,tilt=-1","I offsetX=0,offsetZ=0;\n    I model=0,tilt=-1")
+        picker=change(picker,"        I dot=X[dir]*dx", "        dx-=offsetX;dz-=offsetZ;\n        I dot=X[dir]*dx")
+        start="        for(I i=std::max(f.u/1024,"
+        picker=change(picker,start,"""        offsetX=offsetZ=0;
+        if(h>=72&&tilt>=5&&std::min({x-f.u,z-f.v,f.u+f.n-1-x,f.v+f.n-1-z})<=1024){
+            // Project the centre ray onto the local horizontal plane. Protect
+            // the overhead budget with the same exact emitted triangle cap.
+            constexpr double rad=.017453292519943295;
+            double reach=std::min(96.,h/std::tan(std::max(45.,pitch)*rad));
+            offsetX=I(std::round(reach*std::cos(yaw*rad)));
+            offsetZ=I(std::round(reach*std::sin(yaw*rad)));
+            cap=f.units;
+        }
+"""+start)
+        files["picker.hpp"]=picker.encode()
     game=files["game.cpp"].decode()
     game=change(game,'#include "pilot.hpp"','#include "pilot.hpp"\n#include "edge13.hpp"')
     game=change(game,"void photograph(U k)",'#include "cutlog13.hpp"\nvoid photograph(U k)')

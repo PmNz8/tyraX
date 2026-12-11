@@ -8,3 +8,5 @@ Put the measured stage 12 builds B, play, proof and terrain12 under `$H2WORK/bui
 
 A boundary label contains the site, speed, repeat, policy, camera and parts, for example `west-40-1_10_1_3`. Use `lab13.py` for the losslessly encoded extended traces. Every frame retains all queue, cut, phase and timing values. Diagnostic compression runs after the measured service ends. For old routes the format is byte-for-byte compatible.
 
+Run `screen13.py east 0 1 2` and `screen13.py open 0 1 2` for the frozen reference rays and open sites. Strategy 3 also centres steep elevated views on their projected ground footprint inside one root tile of a finite edge. `observe13.py ARM:LABEL[:LABEL...]` reconstructs each recorded publication, counts empty reference images separately and keeps the raw hit numerator, denominator and optical source identities.
+
