@@ -7,7 +7,7 @@ from lab14 import *
 import timing14
 
 def memory():
-    arms=("minimalA","play","terrainMinA","terrainMinB")
+    arms=("minimalA","play","terrainMinA","terrainMinB","finalPlay","finalBare","minHighA","minHighFinal","bareHighA","bareHighFinal")
     results={}
     for arm in arms:
         sizes=load(RESULTS/arm/"map.json")["sizes"];runs={}
@@ -18,16 +18,28 @@ def memory():
                 process=sizes["loaded"]+peak+131072,readyHeap=meta["readyHeap"],rendererHeap=meta["rendererHeap"],
                 initialHeap=meta["initialHeap"],joinedPeak=stats["joinedPeak"],coexistFrames=stats["concurrent"],
                 coexistPeak=stats["concurrentPeak"],peakStep=stats["highStep"],surface=meta["surface"],bss=sizes["bss"],linked=sizes["linked"])
-            if arm.startswith("terrainMin"):
+            if arm.startswith(("terrainMin","bareHigh")) or arm=="finalBare":
                 value["terrain"]=sizes["bss"]-meta["view"]-meta["pipe"]+sizes["linked"]+sizes["base"]+1710638+peak-meta["rendererHeap"]
             runs[path.parent.name]=value
         if runs:results[arm]=dict(runs=runs,maxProcess=max(r["process"] for r in runs.values()),maxTerrain=max(r.get("terrain",0) for r in runs.values()))
+    for actual,extended in (("minimalA","minHighA"),("finalPlay","minHighFinal"),("terrainMinA","bareHighA"),("finalBare","bareHighFinal")):
+        if actual not in results or extended not in results:continue
+        # The command-only ELF has extra test code. Transfer its measured transient
+        # heap to the true release layout, retaining alignment and the full stack.
+        original=results[actual]
+        sample=next(iter(original["runs"].values()))
+        high=max(r["heap"] for r in results[extended]["runs"].values())
+        original["extendedPeakHeap"]=high
+        original["boundedProcess"]=max(original["maxProcess"],sample["loaded"]+131072+high)
+        if "terrain" in sample:
+            original["boundedTerrain"]=max(original["maxTerrain"],sample["terrain"]-sample["heap"]+high)
     save(RESULTS/"memory14.json",results);return results
 
 def vram():
     values={}
     cases={"terrainA","terrainB","A13","B14","A13x","B14x","witnessA","witnessB","witnessX","live","liveX",
-           "liveProof","eastReturnA","eastReturnB","minimalA","terrainMinA","terrainMinB","play"}
+           "liveProof","eastReturnA","eastReturnB","minimalA","terrainMinA","terrainMinB","play",
+           "finalLive","finalX","repairX","interiorA","finalPlay","finalBare","finalProof","minHighA","minHighFinal","bareHighA","bareHighFinal"}
     for arm in cases:
         for folder in (RESULTS/arm).glob("*"):
             if not (folder/"run.json").exists():continue
@@ -39,11 +51,11 @@ def vram():
                 _,_,rows=read(folder);peaks.extend(r["bytesGS"] for r in rows)
             assert peaks,(arm,folder)
             values[arm+"/"+folder.name]=max(peaks)
-    fresh=WORK/"fresh-run/results/play/disc/guest.txt"
+    fresh=WORK/"fresh-final-run/results/play/disc/guest.txt"
     if fresh.exists():
         values["rebuilt/play/disc"]=max(map(int,re.findall(r"(?:vram|gs)=(\d+)",fresh.read_text())))
     for arm in ("live","play"):
-        for folder in (WORK/"fresh-run/results"/arm).glob("*/summary.json"):
+        for folder in (WORK/"fresh-final-run/results"/arm).glob("*/summary.json"):
             _,_,rows=read(folder.parent)
             if rows:values["rebuilt/"+arm+"/"+folder.parent.name]=max(r["bytesGS"] for r in rows)
     maxval=max(values.values())
@@ -51,8 +63,8 @@ def vram():
     save(RESULTS/"vram14.json",result);return result
 
 def transitions():
-    for arm in ("A13x","B14x","liveX"):
-        for name in CASES:
+    for arm in ("A13x","B14x","liveX","repairX","finalX","interiorA"):
+        for name in CASES | EXTRA_CASES:
             label=name+"-q1_10_1_3";folder=RESULTS/arm/label
             if not (folder/"run.json").exists():continue
             m,t,rows=read(folder);g=[r for r in rows if not r["screen"]&1]
@@ -90,8 +102,8 @@ def operation_profiles():
     save(RESULTS/"profile14.json",rec)
 def scene_cost():
     result={}
-    for pattern,left,right in (("nw-*-q1_10_1_3","B14","live"),("border-q1_10_1_3","B14","live"),("pad_10_1_3","B14","live"),
-            ("speed40-q1_10_1_3","B14","live"),("north-*-q1_10_1_3","B14","live"),("*-q1_10_1_3","B14x","liveX")):
+    for pattern,left,right in (("nw-*-q1_10_1_3","B14","finalLive"),("border-q1_10_1_3","B14","finalLive"),("pad_10_1_3","B14","finalLive"),
+            ("speed40-q1_10_1_3","B14","finalLive"),("north-*-q1_10_1_3","B14","finalLive"),("*-q1_10_1_3","repairX","finalX")):
         for path in (RESULTS/right).glob(pattern+"/summary.json"):
             label=path.parent.name;entry={}
             for arm in (left,right):
@@ -105,4 +117,3 @@ def scene_cost():
 
 if __name__=="__main__":
     for job in sys.argv[1:]:{"memory":memory,"vram":vram,"threshold":transitions,"profile":operation_profiles,"scene":scene_cost}[job]()
-

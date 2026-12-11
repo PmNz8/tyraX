@@ -47,8 +47,9 @@ def edge(arm):
 
 def motion():
     import motion12
-    for arm,label in [("A13","nw-40-q1_10_1_3"),("B14","nw-40-q1_10_1_3"),("live","nw-40-q1_10_1_3")]+[
-            (arm,name+"-q1_10_1_3") for name in CASES for arm in ("A13x","B14x")]:
+    for arm,label in [("A13","nw-40-q1_10_1_3"),("B14","nw-40-q1_10_1_3"),("finalLive","nw-40-q1_10_1_3")]+[
+            (arm,name+"-q1_10_1_3") for name in CASES for arm in ("A13x","B14x","finalX")]+[
+            (arm,"interiorband-q1_10_1_3") for arm in ("interiorA","repairX","finalX")]:
         out=RESULTS/"motion"/arm/(label+".json")
         if not out.exists():motion12.test(arm,label)
 if __name__=="__main__":
@@ -59,4 +60,3 @@ if __name__=="__main__":
         elif job=="return":
             for a in ("eastReturnA","eastReturnB"):edge(a)
         elif job=="motion":motion()
-

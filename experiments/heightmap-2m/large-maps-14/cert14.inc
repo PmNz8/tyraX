@@ -44,4 +44,3 @@
         saveMask(key,possible,gap);
         return possible;
     }
-

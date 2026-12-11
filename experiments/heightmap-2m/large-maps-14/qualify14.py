@@ -69,7 +69,8 @@ def one(job):
 
 def eligible():
     out=[]
-    for arm in sorted(ARMS):
+    selected=os.environ.get("H14_OBSERVE_ARMS")
+    for arm in sorted(set(selected.split(",")) if selected else ARMS):
         for p in (RESULTS/arm).glob("*/summary.json"):
             folder=p.parent;l=folder.name
             if (l.endswith("_1006") or l=="disc" or not (folder/"host.json").exists() or not (folder/"H6.bin.gz").exists()
@@ -93,4 +94,3 @@ def main(watch,workers):
         if not watch or (WORK/"optics-done").exists() and not eligible():return
         time.sleep(8)
 if __name__=="__main__":main("--watch" in sys.argv,int(os.environ.get("H14_WORKERS","2")))
-

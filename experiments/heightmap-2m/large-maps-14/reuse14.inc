@@ -18,4 +18,3 @@ const I ri=e==8?(i%9)*9+j%9:81+slot*4+(i&1)*2+(j&1);
             }
             last={key,shape,frame,beginTriangle,0};
         }
-

@@ -32,4 +32,3 @@ def apply(files):
         s.cam.eye=cam.eye;s.clip.y=float(cam.eye);""")
     game=change(game,"cam.eye,a.h,a.yaw,a.pitch,a.vx","cam.eye,a.h,a.yaw,cam.pitch/rad,a.vx")
     files["game.cpp"]=game.encode()
-

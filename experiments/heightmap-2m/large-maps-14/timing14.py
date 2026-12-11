@@ -71,4 +71,3 @@ if __name__=="__main__":
             if rec:
                 v=rec["groups"]["visible"]["service"];s=rec["groups"]["sustained"]
                 print(arm,label,v["n"],round(v["p95"],3),v["over"],v["streak"],"sustained",s["service"].get("over"),s["pack"].get("mean"),flush=True)
-

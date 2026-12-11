@@ -44,4 +44,3 @@ def seed():
     save(RESULTS/"seed-provenance14.json",dict(parent="f2cb2ccb255dea3be03b9dcbaf32a60c6991e3f4",runs=runs))
     print("Verified and indexed",len(runs),"archived observer runs.",flush=True)
 if __name__=="__main__":seed()
-

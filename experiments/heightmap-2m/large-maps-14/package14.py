@@ -41,7 +41,8 @@ def record():
         runs[arm+"/"+label]=dict(elf=info["elf"],iso=info["disc"],profile=info["profile"],config=info["config"],
             receipt=digest(p),files={f.name:digest(f) for f in p.parent.iterdir() if f.is_file()})
     index=dict(stage=14,parent=PARENT,archive=digest(RESULTS/"source.zip"),builds=builds,runs=runs,
-        disc=load(WORK/"candidate.json"),inputs=load(RESULTS/"pin14.json"))
+        disc=load(WORK/"candidate-final.json"),interimDisc=load(WORK/"candidate.json"),
+        selected="finalPlay",diagnostic="finalLive",inputs=load(RESULTS/"pin14.json"))
     save(RESULTS/"SOURCES.json",index)
     return index
 
@@ -49,7 +50,7 @@ def runtime():
     index=record();parent=ROOT/"Etap13/praca/rebuild13.zip"
     source_receipt=load(PREV/"results/replay13.json")
     assert digest(parent)==source_receipt["runtime"]
-    dst=WORK/"rebuild14.zip";hashes={}
+    dst=WORK/"rebuild-final14.zip";hashes={}
     with zipfile.ZipFile(parent) as old,zipfile.ZipFile(dst,"w") as out:
         previous=json.loads(old.read("PACKAGE.json"))
         def add(key,data):
@@ -66,20 +67,20 @@ def runtime():
         add("large-maps-14/results/SOURCES.json",encode(dict(index,runs={})))
         add("large-maps-14/results/source.zip",(RESULTS/"source.zip").read_bytes())
         add("large-maps-14/results/pin14.json",(RESULTS/"pin14.json").read_bytes())
-        add("candidate.json",(WORK/"candidate.json").read_bytes())
-        zwrite(out,"PACKAGE.json",encode(dict(stage=14,files=hashes,elf=index["builds"]["play"]["elf"],disc=index["disc"]["sha256"])))
+        add("candidate.json",(WORK/"candidate-final.json").read_bytes())
+        zwrite(out,"PACKAGE.json",encode(dict(stage=14,files=hashes,elf=index["builds"]["finalPlay"]["elf"],disc=index["disc"]["sha256"])))
     print("Runtime archive",dst.stat().st_size,digest(dst),flush=True)
 
 def release():
-    for src,suffix in ((WORK/"candidate.iso","_DVD.iso"),(WORK/"candidate.json","_DVD.json"),
-                       (WORK/"builds/play/H6.elf","_PLAY.elf"),(ROOT/(TAG+"_instrukcja.md"),"_instrukcja.md")):
+    for src,suffix in ((WORK/"candidate-final.iso","_DVD.iso"),(WORK/"candidate-final.json","_DVD.json"),
+                       (WORK/"builds/finalPlay/H6.elf","_PLAY.elf"),(ROOT/(TAG+"_instrukcja.md"),"_instrukcja.md")):
         dest=OUT/(TAG+suffix);copyfile(src,dest)
         if dest.suffix in (".iso",".elf"):
             dest.with_suffix(dest.suffix+".sha256").write_text(digest(dest)+"  "+dest.name+"\n",encoding="ascii")
 
 def evidence():
     index=record();release()
-    files={"odtworzenie.zip":WORK/"rebuild14.zip"}
+    files={"odtworzenie.zip":WORK/"rebuild-final14.zip"}
     for p in D.rglob("*"):
         if p.is_file() and "__pycache__" not in p.parts:files["large-maps-14/"+p.relative_to(D).as_posix()]=p
     for p in RESULTS.rglob("*"):
@@ -95,7 +96,7 @@ def evidence():
             zipinfo.compress_type=zipfile.ZIP_STORED if p.suffix in (".gz",".zip",".mp4",".png") else zipfile.ZIP_DEFLATED
             with z.open(zipinfo,"w",force_zip64=p.stat().st_size>=2**31) as dest,p.open("rb") as src:
                 shutil.copyfileobj(src,dest,4<<20)
-        zwrite(z,"PACKAGE.json",encode(dict(stage=14,files=hashes,elf=index["builds"]["play"]["elf"],disc=index["disc"]["sha256"])))
+        zwrite(z,"PACKAGE.json",encode(dict(stage=14,files=hashes,elf=index["builds"]["finalPlay"]["elf"],disc=index["disc"]["sha256"])))
     with zipfile.ZipFile(archive) as z:
         for key,h in hashes.items():
             with z.open(key) as stream:assert hashlib.file_digest(stream,"sha256").hexdigest()==h,key
@@ -103,4 +104,3 @@ def evidence():
     print("Analysis ZIP",len(hashes),archive.stat().st_size,digest(archive),flush=True)
 if __name__=="__main__":
     for job in sys.argv[1:]:{"record":record,"runtime":runtime,"release":release,"evidence":evidence}[job]()
-

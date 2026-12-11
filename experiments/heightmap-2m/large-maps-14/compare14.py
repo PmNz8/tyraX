@@ -105,4 +105,3 @@ if __name__=="__main__":
         if job=="archive":archive()
         elif job=="nw":save(RESULTS/"repeats14.json",{f"{a}/{s}":repeated(a,s) for a in ("terrainA","terrainB") for s in (20,40)})
         elif job=="all":comparisons()
-

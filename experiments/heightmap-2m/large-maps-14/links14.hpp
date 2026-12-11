@@ -31,4 +31,3 @@ bool omittedNeighbour(I owner,I side) const {
     I other=neighbours[owner][side];
     return other>=0 && rank[remap[other]]>=take;
 }
-

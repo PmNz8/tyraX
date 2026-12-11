@@ -61,4 +61,3 @@ def run(group):
 if __name__=="__main__":
     for group in sys.argv[1:]:
         print("BEGIN",group,flush=True);run(group);print("DONE",group,flush=True)
-

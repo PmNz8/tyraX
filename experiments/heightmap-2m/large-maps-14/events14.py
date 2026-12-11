@@ -45,7 +45,7 @@ def journeys():
     save(RESULTS/"journeys14.json",out)
 def scene():
     out={}
-    for arm in ("A13","B14","B14x","live","liveX"):
+    for arm in ("A13","B14","B14x","finalLive","finalX","repairX"):
         for path in (RESULTS/arm).glob("*/summary.json"):
             label=path.parent.name;cfg=load(path.parent/"run.json")["config"].split()
             if int(cfg[7])!=3 or int(cfg[9]):continue
@@ -62,7 +62,7 @@ def scene():
 
 def gs():
     data={};worst={}
-    for arm in ("A13","B14","terrainA","terrainB","A13x","B14x","live","liveX","eastReturnA","eastReturnB"):
+    for arm in ("A13","B14","terrainA","terrainB","A13x","B14x","finalLive","finalX","repairX","interiorA","eastReturnA","eastReturnB"):
         for p in (RESULTS/"contexts14"/arm).glob("*.json.gz"):
             label=p.name[:-8]
             if label.endswith("_1006"):continue
@@ -76,7 +76,7 @@ def gs():
                 key=arm+"/"+stage
                 if key not in worst or r["align"]>worst[key]["peak"]["align"]:worst[key]=dict(label=label,peak=r,context=ev["frames"])
     for key,record in worst.items():
-        arm=key.split("/")[0];peer={"B14":"A13","terrainB":"terrainA","live":"B14","B14x":"A13x","liveX":"B14x","eastReturnB":"eastReturnA"}.get(arm)
+        arm=key.split("/")[0];peer={"B14":"A13","terrainB":"terrainA","finalLive":"B14","B14x":"A13x","finalX":"repairX","repairX":"B14x","eastReturnB":"eastReturnA"}.get(arm)
         if not peer:continue
         folder=RESULTS/peer/record["label"]
         if not (folder/"H6.bin.gz").exists():continue
@@ -89,13 +89,13 @@ def gs():
     save(RESULTS/"gs-events14.json",dict(thresholdMs=2,perRun=data,worst=worst))
 def schedule():
     events=[];incomplete=[]
-    for root in (WORK,WORK/"fresh-run"):
+    for root in (WORK,WORK/"fresh-final-run"):
         for p in (root/"runs").glob("*/*/emulog.txt"):
             arm,label=p.parent.parts[-2:];meta=root/"results"/arm/label/"host.json"
             if not meta.exists():incomplete.append(str(p.relative_to(WORK)));continue
             h=load(meta);r=load(meta.parent/"run.json")
             events.append(dict(job=("fresh/" if root!=WORK else "")+arm+"/"+label,start=h["start"],finish=h["finish"],profile=r["profile"],disc=r["disc"]))
-    for p in (WORK/"fresh-run/results").glob("optical-flight.json"):
+    for p in (WORK/"fresh-final-run/results").glob("optical-flight.json"):
         rec=load(p);events.append(dict(job="fresh/ordinary-controller",start=rec["start"],finish=rec["finish"],profile=rec["profile"],disc=rec["disc"]))
     events.sort(key=lambda e:e["start"])
     overlap=[(a["job"],b["job"]) for a,b in zip(events,events[1:]) if b["start"]<a["finish"]]
@@ -103,4 +103,3 @@ def schedule():
     save(RESULTS/"schedule14.json",dict(count=len(events),overlaps=overlap,incomplete=incomplete,events=events))
 if __name__=="__main__":
     for job in sys.argv[1:]:{"overhead":overhead,"journeys":journeys,"scene":scene,"gs":gs,"schedule":schedule}[job]()
-

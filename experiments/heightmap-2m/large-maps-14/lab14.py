@@ -58,4 +58,3 @@ if __name__ == "__main__":
     for job in sys.argv[1:]:
         if job == "pin": pin()
         else: launch(*job.split(":"))
-

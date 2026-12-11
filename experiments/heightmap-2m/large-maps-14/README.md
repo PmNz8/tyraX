@@ -1,5 +1,7 @@
 # Budgeted terrain packing on the 32 km DVD map
 
+The [qualification report](RESULTS.md) covers the selected release, remaining 10 ms overruns, high-view detail, animated dragon contact and reproduction. Use the [resume procedure](RESUME.md) to rebuild the playable DVD or inspect a recorded trial.
+
 Stage 14 starts at the archive commit f2cb2ccb255dea3be03b9dcbaf32a60c6991e3f4 of draft PR 21. A13 uses the archived B13 executable for each historical scenario. Both arms use the B13 disc for paired measurement. The baseline terrain-only NW and original east route run before candidate selection.
 
 The two new threshold routes begin at (1000,18727) and (998,1006), fly across the 1024 m decision boundary, climb from 60 m to 84 m and descend, cross pitch hysteresis in both directions and orbit the stationary pilot. The unused approach and turning routes start at (278,302) and (158,34). Their inputs are frozen in tour14.hpp before selection. The new route numbers exist only in the extended diagnostic controls and finalists. Ordinary inputs use the original controller.
@@ -21,4 +23,3 @@ The [screening receipts](results/screen14.json) retain the four pressure populat
 The moving side and corner threshold routes exposed five and nine G95 misses on both A13 and the unchanged-camera B14. At 84.29 m and 61.52° the interior plan had dropped to 168 slots just beyond the 1024 m zone. The 48-square observations attributed the misses to LOD spacing. The follow-up screens a projected footprint everywhere against a finite overlap set by the far ground-ray distance at the existing 60° field of view. These two threshold routes are now tuning inputs. The separate approach and turning routes retain their original definitions.
 
 Both corrections passed the 170 recorded-camera screening poses. The finite overlap passed 33 of 45 additional side and interior poses. Applying the existing high-view rule throughout the map passed all 45 and removes the 1024 m transition entirely. It is the selected repair for the integrated qualification. A further EE holdout crosses height and pitch thresholds at (20137,15259), with an initial heading of −33.75°. This location was frozen before observing its EE result. The ordinary pilot, steep-view height threshold, M1 and hard submission cap retain their existing settings.
-

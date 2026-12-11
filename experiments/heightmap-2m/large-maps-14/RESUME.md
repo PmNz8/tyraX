@@ -16,8 +16,8 @@ On another machine, point H2SRC to the directory containing gen/H2-32768.f32, pa
 In a newly extracted private runtime, this is the release build and mastering procedure. Use a short fresh work directory.
 
 ~~~powershell
-py -3.14 -B ../large-maps-12/restore12.py play "$env:H2WORK/builds/play" --source ./results
-py -3.14 -B ../large-maps-12/restore12.py live "$env:H2WORK/builds/live" --source ./results
+py -3.14 -B ../large-maps-12/restore12.py finalPlay "$env:H2WORK/builds/play" --source ./results
+py -3.14 -B ../large-maps-12/restore12.py finalLive "$env:H2WORK/builds/live" --source ./results
 py -3.14 -B ../large-maps-6/disc6.py "$env:H2SRC" "$env:H2WORK/writer" "$env:H2WORK/builds/play/H6.elf" "$env:H2WORK/candidate.iso"
 $env:H2ISO="$env:H2WORK/candidate.iso"
 py -3.14 -B lab14.py play:disc live:nw-40-fresh_10_1_3
@@ -26,11 +26,14 @@ py -3.14 -B ../large-maps-13/dvd13.py
 
 The normal controller driver waits for the titled game window and the guest speed acknowledgement. It captures the guest coordinates, entry panel and page state during the flight. The separate optical timing and witness runs mount the same DVD while loading the specified instrumented ELF. Their run.json receipts identify the profile, application, image, ELF and HostFS setting.
 
+The original extended A13x/B14x comparison preserves the five/nine high-view failures. finalmatrix14.py repair isolates the selector correction (repairX), then enables the integrated contact and camera changes (finalX). Its interiorband scenario is a new post-selection holdout. The historical integrated arm is finalLive, and the final memory arms are finalPlay and finalBare. The earlier play/live research binaries identify the pre-repair trial.
+
 The new builds use build14.py with arm, strategy, logger, render, dragon and route arguments separated by a colon. Strategy 0 is the B13 algorithm with extra routes or profiling when requested. Strategy 5 is the finalist. Logger 0 is the minimal release, 1 records timings and 2 checks the emitted geometry. Use historical for unchanged controls, extended for frozen route IDs 50–53, return for the sparse east circuit and profile for the separate traversal counters. Individual source manifests are authoritative for every exploratory revision.
 
-matrix14.py runs the nw, edges, fresh, state, short, long, witness, integrated, memory and film groups sequentially. Feed completed receipts to qualify14.py for the original ray oracle and emitted-stream comparison, timing14.py for per-phase and pressure populations, and extra14.py for exact cameras, motion and the real 256-step east return. The independent offline threshold sweep is sweep14.py. dragon14.py evaluates every animated vertex in every recorded visible landing, walking and flying pose. films14.py encodes the actual optical GS excerpts. Source and pose hashes, raw intervals, quality denominators, ready and M1 statistics travel with the analysis.
+Run `matrix14.py nw edges fresh state short witness long` for the historical-camera comparisons and `finalmatrix14.py repair profile integrated memory high-memory film` for the final selector, actor and release. Run only one optical driver at a time. The extended minimal high-view measurements use the recovery and global-recovery route sets, logger 0, on the same images as their normal minimal counterparts. Build minHighA, minHighFinal, bareHighA and bareHighFinal from the source receipts when reproducing those measurements. The private analysis records each optical start and finish.
+
+Feed completed receipts to qualify14.py for the ray oracle and emitted-stream comparison, timing14.py for per-phase and pressure populations, and extra14.py for exact cameras, moving surfaces and the 256-step east return. Use sweep14.py final for the stateful thresholds. dragon14.py accepts arm:label arguments and evaluates every animated vertex in each recorded visible pose, including landing and walking. films14.py encodes the actual optical GS excerpts. travel14.py computes controller admission and travelled distance. Run compare14.py all, resources14.py memory vram threshold scene, events14.py overhead journeys scene gs schedule and decision14.py profile decision after the independent replay. public14.py final and package14.py evidence export the final receipts and verify each private archive member.
 
 The runner reuses completed matching receipts and validates ELF, ISO and profile. Interrupted attempts should be preserved separately before retrying incomplete labels in a fresh scratch directory. The private rebuild archive is checked member-by-member. replay14.py prepare and run compare the rebuilt binaries and entire optical image and verify ordinary controller input on the rebuilt DVD.
 
 seed14.py can accelerate independent offline scoring with the 48 previously verified stage 13 observer runs. It verifies their raw traces, ray records and quality receipts against the private archive manifest. Reuse requires equality of the floating-point camera, contact samples, actual and selected triangle counts, cap, ordered keys and morph phases, planned cut and optical page set. Actual ordered XYZ witnesses always go through a fresh reconstruction. Omit the seed to repeat the independent oracle from scratch. compare14.py reports exact-pose matches and separate over-budget episodes. resources14.py aggregates the entire qualified VRAM campaign and the minimal process high-water marks. A separate profile build also counts visibility-certificate checks, hits and topology rebuilds.
-

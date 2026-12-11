@@ -46,4 +46,3 @@ def screen_all():
         g=[r for r in out if r["site"]==site]
         print(site,len(g),{m:(sum(r[m]["good"]*100>=95*r[m]["hits"] for r in g),min(r[m]["score"] for r in g)) for m in libs},flush=True)
 if __name__=="__main__":screen_all()
-

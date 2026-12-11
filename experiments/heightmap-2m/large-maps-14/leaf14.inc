@@ -21,4 +21,3 @@ const I w=includedRatio(adjacentSlot(slot,e,i,j,0));
                 if(collapse&8)t.grid[20+v]=.5f*(h[4*row+v-1]+h[4*row+v+1]);
             }
         }
-

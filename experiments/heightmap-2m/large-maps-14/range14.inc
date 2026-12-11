@@ -36,4 +36,3 @@ void range(I e,I i,I j,I first,I owner=-1,I planes=15,bool inside=false){
         I key=e==8?(i%9)*9+j%9:81+slot*4+(i&1)*2+(j&1);
         s.masks[key]=65536|mask;
     }else mask=s.visibility(e,i,j,slot,X,Z,size,lo,hi,row);
-

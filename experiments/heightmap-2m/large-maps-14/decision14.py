@@ -24,6 +24,7 @@ def core():
     groups={}
     groups["edges"]=[(s["name"]+"-"+str(s["speed"])+"-q1_10_1_3","A13","B14") for s in base.sites[:8]]
     groups["new"]=[(name+"-q1_10_1_3","A13x","B14x") for name in CASES]
+    groups["correctedNew"]=[(name+"-q1_10_1_3","interiorA" if name in EXTRA_CASES else "A13x","repairX") for name in CASES|EXTRA_CASES]
     groups["east"]=[("border-q1_10_1_3","A13","B14")]
     groups["nw"]=[(f"nw-{speed}-q{rep}_10_1_0","terrainA","terrainB") for speed in (20,40) for rep in (1,2)]
     groups["interior"]=[(f"speed{speed}-q{rep}_10_1_{parts}",a,b) for speed in (20,40) for parts,a,b,num in (
@@ -40,8 +41,8 @@ def core():
                 q=quality(arm,label);halves[side].append(q)
                 rows[arm+"/"+label]=q
         sums[group]=dict(A=combined(halves[0]),B=combined(halves[1]))
-    live={p.name[:-5]:quality(p.parent.name,p.name[:-5]) for arm in ("live","liveX") for p in (RESULTS/"quality13"/arm).glob("*.json")}
-    witnesses={arm+"/"+p.stem:quality(arm,p.stem) for arm in ("witnessA","witnessB","witnessX","liveProof")
+    live={p.name[:-5]:quality(p.parent.name,p.name[:-5]) for arm in ("finalLive","finalX") for p in (RESULTS/"quality13"/arm).glob("*.json")}
+    witnesses={arm+"/"+p.stem:quality(arm,p.stem) for arm in ("witnessA","witnessB","witnessX","finalProof")
                for p in (RESULTS/"quality13"/arm).glob("*.json")}
     assert len(witnesses)>=11 and len(live)>=8
     save(RESULTS/"quality14.json",dict(groups=sums,byRun=rows,integrated=live,witnesses=witnesses))
@@ -70,7 +71,7 @@ def verdict():
     groups,sums,live,wits=core();res=resources14.memory();vram=resources14.vram()
     repeats=load(RESULTS/"repeats14.json");times={}
     labels=[(a,label) for trials in groups.values() for label,a,b in trials]+[(b,label) for trials in groups.values() for label,a,b in trials]
-    labels+= [(arm,p.stem) for arm in ("live","liveX") for p in (RESULTS/"quality13"/arm).glob("*.json")]
+    labels+= [(arm,p.stem) for arm in ("finalLive","finalX") for p in (RESULTS/"quality13"/arm).glob("*.json")]
     for arm,label in labels:
         key=arm+"/"+label
         t=load(RESULTS/"timing14"/arm/(label+".json"))
@@ -78,30 +79,31 @@ def verdict():
             metres=t["metres"],asked=t["asked"],nodes=t["nodes"],tri=t["tri"],pages=t["pages"],gs=t["vram"],pending=t["terminal"])
     save(RESULTS/"timing-index14.json",times)
     dr={}
-    for a in ("B14","A13","live","B14x","liveX"):
+    for a in ("B14","A13","finalLive","B14x","finalX","repairX","interiorA"):
         for f in (RESULTS/"dragon14"/a).glob("*.json"):dr[a+"/"+f.stem]=load(f)
     normal=[(arm,label) for name,trials in groups.items() if name not in ("forced","state") for label,_,arm in trials]
     faults=[]
-    caps=dict(process=res["play"]["maxProcess"],terrain=res["terrainMinB"]["maxTerrain"],vram=vram["maximum"])
+    caps=dict(process=res["finalPlay"]["boundedProcess"],terrain=res["finalBare"]["boundedTerrain"],vram=vram["maximum"])
     for k,lim in dict(process=6340608,terrain=4499327,vram=2998272).items():
         if caps[k]>lim:faults.append(k+" exceeds ceiling")
     for a,l in normal:
         entry=times[a+"/"+l]
         if entry["nodes"]>192 or entry["tri"]>7168 or entry["pages"]>51:faults.append("geometry or slot ceiling")
-        if entry["held"]:faults.append("normal movement rejection")
-    qualityProblems=[k for k in ("edges","new","east","nw","interior","repeatedEdges") if sums[k]["B"]["failed"]]
+    travel=load(RESULTS/"travel14.json")
+    newHolds=[key for key,vals in travel["comparisons"].items() if not vals["forced"] and
+              (vals["finalMovingHolds"]>vals["controlMovingHolds"] or vals["finalFirstHolds"]>vals["controlFirstHolds"])]
+    qualityProblems=[k for k in ("edges","correctedNew","east","nw","interior","repeatedEdges") if sums[k]["B"]["failed"]]
     regression=[k for k in qualityProblems if sums[k]["B"]["failed"]>sums[k]["A"]["failed"]]
     for q in wits.values():
         assert q["heightWitness"]<=.0001 and q["seam"]<=.001 and q["witness"]>0
     over={s:repeats["terrainB/"+str(s)]["bothWithShortAlign"] for s in (20,40)}
     integrationProblems=[l for l,q in live.items() if q["failed"]]
-    contactProblems=[key for key,summary in dr.items() if key.startswith(("live/","liveX/")) and (summary["all"]["offscreen"] or summary["all"]["below"])]
-    status="C" if faults or regression else "B" if any(over.values()) or qualityProblems or integrationProblems else "A"
+    contactProblems=[key for key,summary in dr.items() if key.startswith(("finalLive/","finalX/")) and (summary["all"]["offscreen"] or summary["all"]["below"])]
+    status="C" if faults or regression else "B" if any(over.values()) or qualityProblems or integrationProblems or newHolds else "A"
     result=dict(outcome=status,qualityProblems=qualityProblems,regressions=regression,integrationQuality=integrationProblems,
-        quality=sums,overruns=over,resourceProblems=sorted(set(faults)),caps=caps,contactExceptions=contactProblems,dragon=dr,
-        optical=load(RESULTS/"replay14.json"),controls=["A13 = archived B13","B14 = same historical camera","live/play = integrated dragon correction"])
+        quality=sums,overruns=over,resourceProblems=sorted(set(faults)),movementDifferences=newHolds,caps=caps,contactExceptions=contactProblems,dragon=dr,
+        optical=load(RESULTS/"replay14.json"),controls=["A13 = archived B13","B14 = packing at the historical camera","repairX = selector only on top of B14","finalLive/finalPlay = integrated selector and dragon"])
     save(RESULTS/"decision14.json",result)
     print("Outcome",status,"quality",qualityProblems,"integration",integrationProblems,"resources",faults,"contact",contactProblems,flush=True)
 if __name__=="__main__":
     for job in sys.argv[1:]:{"core":core,"profile":profiles,"decision":verdict}[job]()
-

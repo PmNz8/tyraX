@@ -53,6 +53,5 @@ def compare():
         delta=np.abs(x-y);results.append([a*6,b*6,int(np.any(delta,axis=2).sum()),float(delta.mean())])
     save(RESULTS/"films14/paired.json",dict(matched=len(common),identical=sum(r[2]==0 for r in results),frames=sorted(results)))
 if __name__=="__main__":
-    for arm in ("A13","B14","live"):encode(arm,"nw-40-film_10_1_3_1006")
-    encode("liveX","cornerband-film_10_1_3_1006");compare()
-
+    for arm in ("A13","B14","finalLive"):encode(arm,"nw-40-film_10_1_3_1006")
+    encode("finalX","cornerband-film_10_1_3_1006");compare()

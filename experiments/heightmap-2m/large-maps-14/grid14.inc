@@ -30,4 +30,3 @@
             if constexpr(Stats){perLevel[e]+=m.sent-before;m.extra+=m.sent-before-2*__builtin_popcount(visibleCells);}
             return;
         }
-

@@ -128,4 +128,3 @@ if __name__=="__main__":
     for job in sys.argv[1:]:
         arm,v,logger,render,contact,routes=job.split(":")
         build(arm,int(v),int(logger),int(render),int(contact),routes)
-

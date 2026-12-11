@@ -19,4 +19,3 @@ def apply(data,mode="overlap"):
             offsetZ=I(std::round((weight*reach)*std::sin(yaw*rad)));
             cap+=I(std::round(weight*(f.units-cap)));"""
     return change(picker,old,new).encode()
-

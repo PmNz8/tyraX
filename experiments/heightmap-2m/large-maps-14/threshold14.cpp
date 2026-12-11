@@ -12,4 +12,3 @@ extern "C" __declspec(dllexport) int sweep(double x,double z,double h,double yaw
     int values[]={picker.x,picker.z,picker.h,picker.tilt,picker.dir,picker.cap,picker.offsetX,picker.offsetZ};
     std::copy_n(values,8,state);return picker.count;
 }
-

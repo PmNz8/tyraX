@@ -29,4 +29,3 @@ def apply(files):
         game=change(game,"U(heap.uordblks),U(heap.fordblks),U(heap.arena)};","s.linkTicks,s.rangeUpdates,s.certHits};")
         game=change(game,"seq,packets,qwords,wait,unknown,","seq,packets,qwords,s.certTests,s.classifyCalls,")
     files["game.cpp"]=game.encode()
-
