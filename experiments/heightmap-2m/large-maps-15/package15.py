@@ -39,7 +39,8 @@ def master():
     subprocess.run([sys.executable,"-B",D.parent/"large-maps-6/disc6.py",os.environ["H2SRC"],WORK/"writer",
         WORK/"builds/minB/H6.elf",WORK/"candidate.iso"],check=True)
     actual=load(WORK/"candidate.json");old=load(RESULTS/"pin15.json")["disc"]
-    for k in ("PAGES.BIN","SYSTEM.CNF","PAGES.SHA"):assert actual["files"][k]["sha256"]==old["files"][k]["sha256"]
+    assert set(actual["files"])==set(old["files"])
+    for k in actual["files"].keys()-{"TYRAX.ELF"}:assert actual["files"][k]["sha256"]==old["files"][k]["sha256"]
     assert actual["files"]["TYRAX.ELF"]["sha256"]==digest(WORK/"builds/minB/H6.elf")
 
 def runtime():
