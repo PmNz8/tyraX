@@ -1,0 +1,8 @@
+# Budgeted terrain packing on the 32 km DVD map
+
+Stage 14 starts at the archive commit f2cb2ccb255dea3be03b9dcbaf32a60c6991e3f4 of draft PR 21. A13 uses the archived B13 executable for each historical scenario. Both arms use the B13 disc for paired measurement. The baseline terrain-only NW and original east route run before candidate selection.
+
+The two new threshold routes begin at (1000,18727) and (998,1006), fly across the 1024 m decision boundary, climb from 60 m to 84 m and descend, cross pitch hysteresis in both directions and orbit the stationary pilot. The unused approach and turning routes start at (278,302) and (158,34). Their inputs are frozen in tour14.hpp before selection. The new route numbers exist only in the extended diagnostic controls and finalists. Ordinary inputs use the original controller.
+
+The paired historical comparison retains the same camera and actor controls. Experiments on the dragon are qualified separately. The ceiling remains 192 active nodes, 51 pages and 7168 triangles. A measured partial result is an acceptable outcome.
+
