@@ -19,7 +19,8 @@ def gs():
             local=next((v for v in eventHost["samples"]+[eventHost["worst"]] if v["k"]==j),{})
             others=[v for k,v in matched.items() if k!=key and v["sameGeometry"] and v["sameTriangles"]]
             events.append(dict(id=key,k=j,service=x["service"],clear=x["clear"],request=x["request"],finish=x["finishWait"],align=x["align"],drain=x["drain"],
-               end=x["end"],interval=x["interval"],pack=x["pack"],issued=x["start"]!=NONE,installed=x["done"]!=NONE,inflight=x["inflight"],tri=x["tri"],
+               end=x["end"],interval=x["interval"],pack=x["pack"],issued=x["start"]!=NONE,installed=x["done"]!=NONE,dvdInFlight=x["busy"]!=NONE,
+               vifPendingAtDrain=x["inflight"],tri=x["tri"],
                matchedOtherStarts=len(others),peerAlignMs=[v["align"] for v in others],EEms=h["eeMs"] if h else None,busMs=h["busMs"] if h else None,
                polls=h["polls"] if h else None,GIFsent=h["sent"] if h else None,at1ms=h["one"] if h and h["eeMs"]>=1 else None,
                at5ms=h["five"] if h and h["eeMs"]>=5 else None,ready=h["ready"] if h else None,hostMarker=local.get("nearestHostMarker"),

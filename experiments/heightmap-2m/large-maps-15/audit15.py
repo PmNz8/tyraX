@@ -23,9 +23,13 @@ def schedule():
     h=load(OUT/"praca/fresh-run/results/minB/disc/host.json")
     old.append(dict(id="screening/boot",start=h["start"],finish=h["finish"]))
     r=screening["standalone"];old.append(dict(id="screening/flight-driver-stopped",start=r["start"],finish=r["finish"]))
-    both=sorted(old+events,key=lambda r:r["start"])
+    interrupted=[]
+    for p in (RESULTS/"interrupted15").glob("*/host.json"):
+        host=load(p)
+        interrupted.append(dict(id="interrupted/"+p.parent.name,start=host["start"],finish=host["finish"],reason=load(p.parent/"reason.json")))
+    both=sorted(old+events+interrupted,key=lambda r:r["start"])
     combined=[(a["id"],b["id"]) for a,b in zip(both,both[1:]) if a["finish"]>b["start"]]
     save(RESULTS/"schedule15.json",dict(completed=len(events),incomplete=broken,overlaps=overlaps,runs=events,
-         screeningWithTimes=len(old),withoutFullHostReceipt=screening["uncollected"],acrossBothWithKnownTimes=combined))
+         screeningWithTimes=len(old),interruptedBeforeQualification=interrupted,withoutFullHostReceipt=screening["uncollected"],acrossBothWithKnownTimes=combined))
     assert not overlaps and not combined and {e["profile"] for e in events}=={load(RESULTS/"pin15.json")["profile"]}
 if __name__=="__main__":schedule()

@@ -10,7 +10,7 @@ D=Path(__file__).resolve().parent
 PARENT=D.parent/"large-maps-14"
 sys.path.insert(0,str(PARENT))
 import lab14 as prior
-from lab14 import WORK,RESULTS,MS,GAME,NONE,read,load,save,digest,np,launch
+from lab14 import WORK,RESULTS,MS,GAME,NONE,read,load,save,digest,np
 from lab14 import base
 TAG="TyraX_H2_duze_mapy_etap15"
 FINAL_SELECTOR="pitch55"
@@ -36,6 +36,10 @@ def config(label,witness=False):
     stride=197 if "-w197" in first else 71
     return " ".join(map(str,(route,7168,1,count,0,stride if witness else 0,chase,parts,policy,camera[0] if camera else 0)))
 base.old.cfg=config
+
+def launch(arm,*labels):
+    import bootstrap15
+    bootstrap15.launch(prior.launch,WORK,RESULTS,arm,labels)
 
 def pin():
     index=load(PARENT/"results/SOURCES.json")

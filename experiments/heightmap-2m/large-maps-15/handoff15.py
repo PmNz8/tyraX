@@ -40,6 +40,8 @@ def detail(add,table,v):
     m=states["B15/pressure_10_1_0"];startup=states["B15/start-entry_10_1_3"]
     add(f"Kontrolowana presja użyła limitów {m['caps']} i zarejestrowała {m['capViolation']} przekroczeń przywracanego limitu. Pierwsza prezentacja na zimnym starcie B15 w tym teście nastąpiła po {startup['mainFirstFlipMs']:.3f} ms licznika EE. Start, odsłonięcie, faktycznie zaakceptowany ruch i stan odczytu przy ponownej relokacji są opisane osobno w results/state15.json.")
     add("## Rozstrzygnięcie diagnostyki GS")
+    stopped=load(RESULTS/"schedule15.json").get("interruptedBeforeQualification",[])
+    if stopped:add(f"Osobno zapisano {len(stopped)} przerwany start emulatora w tej kampanii. PCSX2 wstrzymał maszynę przed uruchomieniem programu gościa. Nowy proces ukończył tę samą próbę z tym samym ELF, DVD i profilem. Przerwany start dał zero klatek pomiarowych i ma własne logi w results/interrupted15.")
     rows=[]
     for name,c in sorted(e["cells"].items()):
         rows.append([name,c["starts"],c["frames"],c["overBudget"],c["lost"],c["over2msFinish"],ms(c["maxFinish"]),ms(c["maxService"])])
@@ -49,6 +51,9 @@ def detail(add,table,v):
         r=max(late,key=lambda x:x["service"])
         add(f"Najdłuższa widoczna obsługa wystąpiła w {r['id']}, krok {r['k']}. Pełne {r['service']:.3f} ms obejmowało {r['pack']:.3f} ms pakowania i {r['drain']:.3f} ms wcześniejszego opróżnienia. Czyszczenie stanu zajęło {r['clear']:.3f} ms, wysłanie FINISH {r['request']:.3f} ms, a oczekiwanie po żądaniu {r['finish']:.3f} ms. W tym kroku wydanie odczytu DVD miało wartość {int(r['issued'])}, a instalacja {int(r['installed'])}.")
         if r["EEms"] is not None:add(f"Pętla FINISH obejmowała {r['polls']} odczytów CSR. Licznik EE pokazał {r['EEms']:.3f} ms, a licznik magistrali {r['busMs']:.3f} ms. Liczba pozostałych startów o tym samym cięciu i liczbie trójkątów wyniosła {r['matchedOtherStarts']}.")
+        for sample in ("at1ms","at5ms"):
+            obs=r[sample]
+            if obs:add(f"{'Po 1 ms' if sample=='at1ms' else 'Po 5 ms'} sonda zapisała FINISH={int(obs['done'])}, słowa w FIFO GIF={obs['gifWords']}, słowa w VIF1={obs['vifWords']}, aktywną ścieżkę GIF={obs['activePath']} i aktywne DMA VIF1={int(obs['vifDma'])}.")
     else:
         add("W ośmiu startach sond żaden widoczny krok nie przekroczył okresu prezentacji. Pięć historycznych pauz A14 miało tylko łączny pomiar align3D, więc dostępny zapis nie pozwala retrospektywnie przypisać ich do konkretnej fazy FINISH.")
     nfinish=sum(v["over2msFinish"] for v in e["cells"].values())

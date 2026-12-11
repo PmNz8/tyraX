@@ -8,6 +8,11 @@ from package13 import copyfile
 
 def controller():
     fresh=WORK/"fresh-run";kit=WORK/"fresh-kit"
+    previous=RESULTS/"controller15.json"
+    if previous.exists() and (RESULTS/"standalone/emulog.txt").exists():
+        r=load(previous)
+        assert r["disc"]==digest(fresh/"candidate.iso") and r["elf"]==digest(fresh/"builds/minB/H6.elf")
+        if r["complete"]:return
     env=dict(os.environ,H2WORK=str(fresh),H9_RESULTS=str(fresh/"results"),H2HOST=str(kit/"host"),
              H9_MEDIA=str(kit/"media"),H2ISO=str(fresh/"candidate.iso"))
     subprocess.run([sys.executable,"-B",D/"input15.py"],env=env,cwd=D,check=True)
