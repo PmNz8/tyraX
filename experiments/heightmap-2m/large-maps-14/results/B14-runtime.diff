@@ -1,0 +1,196 @@
+--- A13/budget.hpp
++++ B14/budget.hpp
+@@ -12,0 +13 @@
++        s.useCertificates=s.stableAngle>=2;
+@@ -76,0 +78 @@
++        s.startView(s.cam);
+--- A13/prefix.hpp
++++ B14/prefix.hpp
+@@ -18 +18 @@
+-    I t=s.at(e,i,j),end=t<0?s.n+1:1+s.rank[s.remap[t]];
++    I t=s.childSlot(owner,e,i,j),end=t<0?s.n+1:1+s.rank[s.remap[t]];
+@@ -29,2 +29,3 @@
+-    if(mask){
+-        add(first,end,2*__builtin_popcount(mask));
++if(mask){
++        const bool full=mask==65535;
++        add(first,end,full?32:2*__builtin_popcount(mask));
+@@ -32,5 +33,8 @@
+-            auto edge=[&](I x,I z,U side){
+-                if(mask&side)add(std::max(first,splitAt(e,x,z)),end,__builtin_popcount(mask&side));
+-            };
+-            edge(i-1,j,0x1111);edge(i+1,j,0x8888);
+-            edge(i,j-1,0x000f);edge(i,j+1,0xf000);
++            constexpr U sides[]={0x1111,0x8888,0x000f,0xf000};
++            for(I side=0;side<4;++side){
++                U bits=mask&sides[side];
++                if(!bits)continue;
++                I other=s.adjacentSlot(owner,e,i,j,side);
++                if(other>=0)add(std::max(first,1+I(s.rank[s.remap[other]])),end,
++                                full?4:__builtin_popcount(bits));
++            }
+--- A13/surface.hpp
++++ B14/surface.hpp
+@@ -81,0 +82,33 @@
++// Indexed by stable grid slot. Rebuild only when the published membership changes.
++std::int16_t children[Max][4];
++void linkChildren(){
++    for(auto& child:children) std::fill_n(child,4,std::int16_t(-1));
++    for(I k=0;k<n;++k){
++        const auto& t=nodes[k];
++        if(t.e==8) continue;
++        I parent=at(t.e+1,t.i/2,t.j/2);
++        assert(parent>=0);
++        children[parent][(t.i&1)*2+(t.j&1)]=positions[k];
++    }
++}
++I childSlot(I owner,I e,I i,I j){
++    return owner<0?at(e,i,j):children[owner][(i&1)*2+(j&1)];
++}
++I adjacentSlot(I owner,I e,I i,I j,I side){
++    constexpr int di[]={-1,1,0,0},dj[]={0,0,-1,1};
++    if(owner<0) return at(e,i+di[side],j+dj[side]);
++    const bool crosses=side<2?(i&1)==side:(j&1)==side-2;
++    if(crosses){
++        I other=neighbours[owner][side];
++        if(other<0||other==owner) return -1;
++        owner=other;
++    }
++    return children[owner][((i+di[side])&1)*2+((j+dj[side])&1)];
++}
++I includedRatio(I slot) const {
++    return slot>=0 && !emergency && rank[remap[slot]]<take?2:1;
++}
++bool omittedNeighbour(I owner,I side) const {
++    I other=neighbours[owner][side];
++    return other>=0 && rank[remap[other]]>=take;
++}
+@@ -179 +212 @@
+-        if(!sameSet)linkEdges();
++        if(!sameSet){linkEdges();linkChildren();}
+@@ -516 +549,2 @@
+-        I k=nodeAt(e,i,j);
++        I child=childSlot(source,e,i,j);
++        I k=includedRatio(child)>1?remap[child]:-1;
+@@ -569,26 +603,23 @@
+-        bool direct=(H10_FLAGS&1)&&take>=n&&tile!=0;
+-        const float* heights=direct?h:t.grid;I pitch=direct?row:5;
+-        if(!counting&&!direct)for(I z=0;z<5;z++)for(I x=0;x<5;x++){
+-            I px=4*(i%f)+x,pz=4*(j%f)+z;
+-            t.grid[z*5+x]=h[z*row+x];
+-#if !H5_FAST || !defined_ee
+-            t.mask[z*5+x]=!g||(g->ph[0]==cam.duration&&
+-               ((px%f==0&&pz%f==0)||weight(*g,px,pz,4*f)==cam.duration));
+-#endif
+-            // Only odd edge vertices lose a neighbour on a prefix cut.
+-            // A finer child cannot meet this edge without the removed support.
+-            if(take<n&&g&&((px^pz)&1)){
+-                I a=i/2,b=j/2,r=0;
+-                if(px==0||px==8){a+=px?1:-1;r=row;}
+-                else if(pz==0||pz==8){b+=pz?1:-1;r=1;}
+-                if(r&&at(e+1,a,b)>=0&&nodeAt(e+1,a,b)<0){
+-                    auto ptr=h+z*row+x;
+-                    t.grid[z*5+x]=.5f*(ptr[-r]+ptr[r]);
+-                    t.mask[z*5+x]=0;if constexpr(Stats)++extras[16];
+-                }
+-            }
+-#if H5_FAST && H5_VALIDATE
+-            if(cam.all==2)assert(t.grid[z*5+x]>=lo[z*row+x]&&t.grid[z*5+x]<=hi[z*row+x]);
+-#endif
+-        }
+-        const I w=ratio(e,i-1,j),east=ratio(e,i+1,j),north=ratio(e,i,j-1),south=ratio(e,i,j+1);
++const I w=includedRatio(adjacentSlot(slot,e,i,j,0));
++        const I east=includedRatio(adjacentSlot(slot,e,i,j,1));
++        const I north=includedRatio(adjacentSlot(slot,e,i,j,2));
++        const I south=includedRatio(adjacentSlot(slot,e,i,j,3));
++        unsigned collapse=0;
++        if(take<n && g){
++            const I sx=i&1,sz=2+(j&1);
++            if(omittedNeighbour(slot,sx)) collapse|=1u<<sx;
++            if(omittedNeighbour(slot,sz)) collapse|=1u<<sz;
++        }
++        const bool direct=tile!=0 && !collapse;
++        const float* heights=direct?h:t.grid;
++        I pitch=direct?row:5;
++        if(!counting&&!direct){
++            for(I z=0;z<5;++z)std::copy_n(h+z*row,5,t.grid+5*z);
++            // Only the two odd vertices on each removed outer edge change.
++            for(I v=1;v<4;v+=2){
++                if(collapse&1)t.grid[5*v]=.5f*(h[(v-1)*row]+h[(v+1)*row]);
++                if(collapse&2)t.grid[5*v+4]=.5f*(h[(v-1)*row+4]+h[(v+1)*row+4]);
++                if(collapse&4)t.grid[v]=.5f*(h[v-1]+h[v+1]);
++                if(collapse&8)t.grid[20+v]=.5f*(h[4*row+v-1]+h[4*row+v+1]);
++            }
++        }
+--- A13/visibility.hpp
++++ B14/visibility.hpp
+@@ -25,0 +26 @@
++    for(I c=0;c<4;++c)certificate[slot*4+c].travel=0;
+@@ -74,0 +76,46 @@
++// Conservative reuse of vertical masks between translations at exactly the
++    // same orientation. The current tile must independently pass the full XZ test.
++    struct Certificate {U epoch,mask;float x,y,z,travel;};
++    Certificate certificate[4*Max]{};
++    U viewEpoch=0;
++    I stableAngle=0;
++    bool useCertificates=false;
++    double previousViewYaw=0,previousViewPitch=0;
++    void startView(const Camera& c){
++        if(c.reset||previousViewYaw!=c.yaw||previousViewPitch!=c.pitch){++viewEpoch;stableAngle=0;}
++        else ++stableAngle;
++        previousViewYaw=c.yaw;previousViewPitch=c.pitch;
++        useCertificates=false;
++    }
++    void saveMask(I key,U mask,float gap){
++        // Each stored plane normal has every coefficient < 2. A translation
++        // changes its intercept by less than twice the L1 distance. The 1/8 m
++        // guard also covers classify's float and exact-fallback bands.
++        if(key>=0)certificate[key]={viewEpoch,mask,clip.x,clip.y,clip.z,std::max(0.f,(gap-.125f)*.5f)};
++    }
++    U certify(I active,float gap,I key,I X,I Z,I size,const float* lo,const float* hi,I row){
++        U possible=65535,certain=65535;
++        for(I j=0;j<4;++j)if(active&(1<<j)){
++            const auto p=clip.p[j];const float* heights=p.y<0?lo:hi;
++            float dx[5],prev[5]{};
++            for(I u=0;u<5;++u)dx[u]=p.x*(float(X+u*size)-clip.x);
++            for(I v=0;v<5;++v){
++                float dz=p.z*(float(Z+v*size)-clip.z),cur[5];
++                for(I u=0;u<5;++u)cur[u]=dx[u]+dz+p.y*(heights[v*row+u]-clip.y);
++                if(v)for(I u=0;u<4;++u){
++                    float upper=std::max(std::max(prev[u],prev[u+1]),std::max(cur[u],cur[u+1]));
++                    U bit=1u<<((v-1)*4+u);
++                    if(upper < -band)possible&=~bit;
++                    if(upper <= band)certain&=~bit;
++                    gap=std::min(gap,std::abs(upper));
++                }
++                std::copy_n(cur,5,prev);
++            }
++        }
++        for(U maybe=possible&~certain;maybe;maybe&=maybe-1){
++            I t=__builtin_ctz(maybe),u=t&3,v=t>>2,k=v*row+u;
++            if(!intersects(X+u*size,Z+v*size,size,lo+k,hi+k,row)) possible&=~(1u<<t);
++        }
++        saveMask(key,possible,gap);
++        return possible;
++    }
+@@ -82,0 +130,7 @@
++    const bool certifyTile=useCertificates && key>=0 && zone>0 && cam.all==2;
++    float gap=1e9f;
++    if(certifyTile){
++        const auto& c=certificate[key];
++        if(c.epoch==viewEpoch && std::abs(c.x-clip.x)+std::abs(c.y-clip.y)+std::abs(c.z-clip.z)<c.travel)
++            return c.mask;
++    }
+@@ -101 +155,2 @@
+-            if(mid+ext+p.y*(p.y<0?low:high) < -band)return 0;
++            float upper=mid+ext+p.y*(p.y<0?low:high);
++            if(upper < -band){if(certifyTile)saveMask(key,0,-upper);return 0;}
+@@ -103,3 +158,5 @@
+-        }
+-    }
+-    if(!active&&zone>0)return 65535;
++            else if(certifyTile)gap=std::min(gap,mid-ext+p.y*(p.y<0?high:low));
++        }
++    }
++    if(!active&&zone>0){if(certifyTile)saveMask(key,65535,gap);return 65535;}
++    if(certifyTile)return certify(active,gap,key,X,Z,size,lo,hi,row);

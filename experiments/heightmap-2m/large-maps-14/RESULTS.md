@@ -1,0 +1,70 @@
+# Stage 14 qualification
+
+**Outcome B, partial success.** Use the integrated playable DVD for further emulator trials. Its remaining limits are repeatable terrain overruns, 17 high-interior detail misses and visible synchronization stalls on the rebuilt image. B13 remains the playback reference. The terrain-only comparison uses the original stage 13 camera, actor and pilot. The integrated scene has its own measurements. [Machine-readable decision](results/decision14.json).
+
+## Terrain time on the nominal EE
+
+Each row is a new DVD comparison. “Over” counts service times above 10 ms after the entry panel opens. The last column uses the entire requested series, including time behind the panel. The A13 control is the preserved B13 executable.
+
+| NW speed and repetition | Visible over / frames, A13 | Visible over / frames, B14 | Visible P95, A13 → B14 (ms) | Longest over, A13 → B14 | Whole-series P95, A13 → B14 (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 20 m/s · 1 | 805 / 6,537 | 194 / 6,538 | 10.874 → 9.704 | 29 → 17 | 10.874 → 9.713 |
+| 20 m/s · 2 | 816 / 6,538 | 210 / 6,537 | 10.877 → 9.727 | 33 → 13 | 10.880 → 9.733 |
+| 40 m/s · 1 | 421 / 3,938 | 210 / 3,937 | 11.168 → 10.042 | 84 → 13 | 11.167 → 10.047 |
+| 40 m/s · 2 | 423 / 3,938 | 225 / 3,938 | 11.186 → 10.089 | 91 → 17 | 11.185 → 10.110 |
+
+The paired repeats still exceeded 10 ms at the same moving or stationary poses with at most 0.25 ms of GS alignment in both trials. The 20 m/s count dropped from 525 to 142, and the 40 m/s count from 209 to 157. Pooled visible counts fell from 1,621 to 404 at 20 m/s and from 844 to 435 at 40 m/s. The four complete candidate series contain 201/6,600, 216/6,600, 215/4,000 and 232/4,000 overruns respectively. Mean service under sustained pressure fell from 10.62–10.65 to 9.45–9.46 ms at 20 m/s and from 11.04–11.07 to 9.91–9.98 ms at 40 m/s. All visible updates, including rejected movement requests, remain in the timing populations.
+
+On the separately instrumented NW40 path, sustained pressure cost 2.93 ms in the prefix index, 2.64 ms in emission and 0.19 ms in ordering on A13. B14 took 2.63, 1.85 and 0.18 ms respectively. Both walked about 473 ranges and 321 leaves and packed once. Direct child/edge lookup and cheaper sampling reduce the cost per visit. Translation certificates reused an average of 176 masks in 231 eligible tests. Link construction averaged 0.106 ms including unchanged frames and peaked at 0.203 ms. The nominal timing includes construction, refresh, emission and synchronization. The seven prefix tests, contact-first order, safe DMA drain and GS FINISH retain their original semantics. [Paired repeats](results/repeats14.json), [profile](results/profile-comparison14.json), [full distributions and work](results/pooled14.json).
+
+The NW40 screening counts were 416 visible overruns for A13, 242 for direct links and leaf reads, 304 with packet retention, 438 with a shared tile vertex grid, 236 with subtree bounds, and 221 with visibility certificates. Packet validation and grid expansion cost more than the work they saved on this route. The smaller gain from subtree bounds did not justify selecting it over certificates. An orientation change, allocation or publication invalidates the relevant candidate state. The horizontal clip and exact fallback remain active. [Variant measurements](results/screen14.json).
+
+## Terrain quality and viewing thresholds
+
+The eight historical boundary routes gave both control and candidate 31,052/31,052 G95 passes and the same 57,471,777/57,516,125 good ray hits. The worst image retained 98.91%. The original east route passed 943/943. The eight saved cameras were also evaluated at their historical coordinates, including the final 1,234/1,235 at 48 × 48 and 11,103/11,106 at 144 × 144. The full scene kept its 16.683 ms presentation period on all eight routes. The separate repeated side and corner are north and northwest. [Fixed cameras](results/fixed14/B14.json), [hardest routes](results/hardest14.json), [quality by run and population](results/quality14.json).
+
+The stateful sweep of the B13 selector passed all 168 poses, but on EE the moving side missed G95 five times and the moving corner nine times, for both A13 and B14. Above 72 m at steep pitch the old 1,024 m cutoff cut the target from 192 to 168 nodes. The missing detail was already on disc and resident. Extending the same view-centred allocation to the interior repaired both moving routes (824/824 and 815/815). A finite overlap passed 33/45 additional screening poses and the selected rule passed 45/45. Both repairs passed the 170 poses drawn from the exposed faults. Those two routes subsequently served as tuning inputs. The earlier, independently frozen approach and turn passed 1,437/1,437 and 1,251/1,251 assessed images. The final stateful sweep passed 252/252 positions, in both directions. [Footprint screen](results/footprint-screen14.json), [stateful thresholds](results/threshold-final14.json).
+
+A third, post-selection interior test exposed a residual limitation at 84.29 m and 61.52° pitch. A13 missed 242 of 924 assessed images. The final release missed 17 of 924, with a longest streak of 10 and worst score 2,157/2,304 (93.62%). On those frames, 192 nodes were active, 19 pages were resident, no page was pending and the triangle cap was inactive. The failed images had 2,177 LOD-spacing and 87 geometry misses. The selected repair improves this case but cannot guarantee G95 at every high interior view.
+
+Full-phase M1 coverage remains a separate measurement from visible geometry. The cut and current M1 weights are recorded on every short update. Long circuits record every time, input and optical event, with sampled cuts and dense boundary windows. The 48 × 48 independent oracle checks spacing and master hits, 144 × 144 samples check selected hard frames, and emitted-stream witnesses validate ordered XZ and height. Height and seam tolerances remain 0.0001 m and 0.001 m. The analysis archive retains raw rays, actual triangle witnesses and fixed-world movement between successive cuts. [Quality, M1 and witness totals](results/quality14.json).
+
+## Dragon contact and camera
+
+The historical chase camera raised its eye to avoid terrain without re-aiming at the dragon. Low flight also estimated support without checking the full posed model at the 5 m flight height. B14 keeps that historical camera for the terrain comparison. The integrated release uses all 287 animated vertices near ground, a 1 mm support allowance and a slope-dependent landing rotation. A terrain-raised chase eye now adjusts the rendered pitch within the original controller bounds. Scale, FOV, all four clips and the 568-triangle asset are preserved.
+
+At NW40 both historical-camera arms reproduced 38 penetrations (up to 0.571 m) and nine partly offscreen poses among 3,793 flying updates. The integrated build had zero of either at the same flight-height input, including a separate 25 landing-transition and 119 walking updates. All 119 walking poses had support within 5 mm. The independent solver found 13 raw sub-millimetre negatives, worst −0.831 mm, below the 3 mm comparison tolerance at world coordinates up to 32 km. The negative values are retained. The independent turn and orbit test reached the controller pitch limits and evaluated the full projected extent. [NW40 contact](results/dragon14/finalLive/nw-40-q1_10_1_3.json), [stationary orbit and threshold crossings](results/threshold-EE14/finalX/turncut.json), [separate scene costs](results/scene-cost14.json).
+
+## Memory, movement and optical streaming
+
+| Peak bytes | A13 | Integrated release | Ceiling | Release margin |
+| --- | ---: | ---: | ---: | ---: |
+| Loaded process, peak heap and reserved stack | 6,275,072 | 6,311,936 | 6,340,608 | 28,672 |
+| Terrain including the shared reserve once | 4,126,437 | 4,157,493 | 4,499,327 | 341,834 |
+| GS VRAM | 2,998,272 | 2,998,272 | 2,998,272 | 0 |
+
+The playable program had 5,412,684 loaded bytes, 768,180 peak heap bytes and a 131,072-byte stack reservation. The greatest heap while old and new sets coexisted was 759,988 bytes. The terrain measurement includes the original 1,710,638-byte shared reserve. Command-extended minimal high-view measurements also fit when transferring absolute heap and growth since readiness onto the release layout. All scenarios retained the original map, 2 m LOD0, 4,096 m range, triangle cap, 192 nodes and 51 page slots. The scene's 170 anchors and 16 submissions within 170 m are preserved. [Memory runs and layout](results/memory14.json), [all VRAM peaks](results/vram14.json), [scene measurements](results/scene14.json).
+
+Both arms travelled 6,464 m at each speed. Actual median speeds were 20 and 40 m/s. Each ordinary circuit issued 3,508,224 padded bytes, installed 182 pages, discarded three stale completions and reread 65 distinct evicted pages on the way back. The two east-edge circuits also travelled 6,464 m. Eight local page IDs were evicted and then installed again near that edge. Both arms passed 256/256 consecutive scored frames at the end of the east stop, before leaving it. The timing, controller and IO series cover all 19,732/19,733 updates at 20 m/s on the main A13/B14 circuit. The independent geometry checks there used 575/574 sampled cuts. On east B14 the split was 10,409 updates and 819 cuts. All terminal queues drained. [Journey and IO windows](results/journeys14.json), [east return](results/east14/eastReturnB.json).
+
+On the short and long scripted interior runs, both arms rejected one initial movement request at step 180 with reason 16 and subsequently completed the journey. Visible holds also recurred on explicit relocation. The candidate added no initial or subsequent movement rejections to any normal paired comparison. Forced fault and artificial budget-pressure cases are listed separately. Making the high interior footprint more detailed increased padded reads in that additional test from 401,408 to 438,272 bytes and useful installations from 19 to 21, with two stale completions on either arm. [Movement admissions](results/travel14.json), [per-run IO](results/streaming.csv).
+
+All 658 aligned GS readbacks from the historical-camera NW film had identical RGB pixels, including 457 moving poses. Each of the three 84-frame NW excerpts includes 51 moving images and 16 under triangle pressure. The fourth film covers the high-view corner crossing. All 18 fixed-world movement traces stayed within one projected pixel, with an overall maximum of 0.4002 px on the sampled lattice. The 13 emitted-stream runs checked 1,676,956 actual triangles. Maximum height disagreement was 0.0000611 m and maximum seam error was 0.0000306 m. [Paired film samples](results/films14/paired.json), [NW surface motion](results/motion/finalLive/nw-40-q1_10_1_3.json), [integrated GS preview](results/live-nw.png).
+
+## Release reproduction
+
+The ordinary DVD boot disabled HostFS and loaded TYRAX.ELF from the release image. The mapped controller selected 40 m/s, reached the east boundary, parked at (32,676.06, 7,601.86) for three guest markers and returned to X = 32,281.44. The guest initially stopped responding to a held direction at Z = 12,975.23. Releasing and re-pressing the same mapped key on the test window restored movement by the next marker. Both edges and the stationary interval are retained. The independent NW observer passed 3,937/3,937 visible frames, including 256/256 in the final window. Physical console and handheld analogue input remain untested. [Standalone boot and controller trail](results/replay14.json), [input re-delivery](results/pad-redelivery-optical-flight.json).
+
+Two nominal full-scene NW runs of the rebuilt diagnostic ELF on the release DVD exceeded 16.683 ms on 1/3,937 and 4/3,937 visible updates and lost two and six presentation periods. Their peak post-drain GS alignment was 43.235 ms at step 2,268 and 38.845 ms at step 2,803. At those exact poses the other release run waited only 0.078 and 0.119 ms respectively, with the same cut, plan and triangle count. All five incidents occurred with an idle optical drive, no page installation and 1.68–5.14 ms of packing. This build times the whole align3D call together. The original A13 ELF on the release DVD and the integrated ELF repeated on the archived DVD had zero visible overruns and lost periods. The stalls occurred at different poses in both trials on the target combination. Their lower-level cause remains open. All 172 emulator launches were serial. [Same-camera crossover and raw contexts](results/freshGS14.json), [campaign GS events](results/gs-events14.json), [launch schedule](results/schedule14.json).
+
+The unchanged terrain master, DVD pages and model input are identified by their hashes and lengths. The archive commit for A13 is `f2cb2ccb255dea3be03b9dcbaf32a60c6991e3f4`. Its measured B13 source is `96e22b72aecbd952e3b7125770e64ca72ea2e2e4`. The stage 14 final binaries were built from `e701e94b`; the later commits add verification and reporting. The independent release rebuild matched both ELF hashes and the entire 1,486,065,664-byte ISO.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Integrated playable ELF | `9ecd8f4bd160b14754a0b2e5381c53f17780a4cc84a609b9a94873cca6d6fc62` |
+| Integrated full-scene timing ELF | `9c644c0637a5aeff89bdee7cdf689251123e799b15a2a9a4a86586627e918031` |
+| Standalone release DVD | `f254d0d92a5c6d91f5ccae7c0852e0a3763b85b074fc688ce1b016218fc1f796` |
+| Original B13 comparison DVD | `11a7748584692b219457e87f3b2a434dc50384b3570b7f87fef55d84c5eb707a` |
+| Nominal PCSX2 profile | `28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b` |
+
+The per-run manifests record the source generation, logger configuration, immutable inputs, optical image and nominal profile. The private analysis archive includes the portable rebuild kit, raw traces, film excerpts and detailed reductions. [Resume instructions](RESUME.md), [complete source inventory](results/SOURCES.json), [route totals](results/routes.csv), [all timing populations](results/phases.csv).
