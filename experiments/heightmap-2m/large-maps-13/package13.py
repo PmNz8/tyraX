@@ -56,7 +56,7 @@ def runtime():
     for rel in ("B/build.json","terrain12/build.json","pin.json","source.zip","SOURCES.json"):
         add("large-maps-12/results/"+rel,BASE/"results"/rel)
     for p in D.iterdir():
-        if p.is_file() and p.suffix in (".hpp",".cpp",".py",".json",".md"):
+        if p.is_file() and p.name!="RESULTS.md" and p.suffix in (".hpp",".cpp",".py",".json",".md"):
             add("large-maps-13/"+p.name,p)
     for n in ("source.zip","pin13.json"):add("large-maps-13/results/"+n,RESULTS/n)
     # This runtime is sealed before the campaign ends. Its manifest describes builds only.

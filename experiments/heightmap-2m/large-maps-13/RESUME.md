@@ -27,3 +27,5 @@ py -3.14 -B dvd13.py
 `stream13.py endpoints` compares all unique DVD boundary pages at every level with the master. `sampler13.py` compiles the original point sampler and checks the four exact endpoint combinations, neighbouring fractional samples, page boundaries and clamped out-of-world requests. Use `offline13.py geometry stream scene movement` for the post-run independent reductions.
 
 `incidents13.py` retains each over-budget step, long presentation interval and align over 2 ms with the preceding/following candidate steps and a control match. It records when the poses differ. The raw traces retain timings for every phase and all optical decisions.
+
+`deliver13.py` joins these reductions into the boundary CSV and the qualification summary. The public `results/runtime.diff` is the production C++ difference between the pinned A12 and B13 headers. The private evidence archive carries the complete per-update records, replay runtime and GS material.
