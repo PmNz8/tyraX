@@ -57,6 +57,11 @@ def detail(add,table,v):
     else:
         add("W ośmiu startach sond żaden widoczny krok nie przekroczył okresu prezentacji. Pięć historycznych pauz A14 miało tylko łączny pomiar align3D, więc dostępny zapis nie pozwala retrospektywnie przypisać ich do konkretnej fazy FINISH.")
     nfinish=sum(v["over2msFinish"] for v in e["cells"].values())
+    if late:
+        rows=[[r["id"],r["k"],ms(r["finish"]),ms(r["service"]),int(r["dvdInFlight"]),r["tri"],
+               f"{min(r['peerAlignMs']):.3f}–{max(r['peerAlignMs']):.3f}" if r["peerAlignMs"] else "—"] for r in late]
+        table(["Przekroczenie","Krok","Czekanie po FINISH ms","Obsługa ms","DVD w toku","Trójkąty","Align w innych startach przy zgodnym cięciu ms"],rows)
+        add("Przekroczenia okresu wystąpiły na dwóch różnych obrazach. Każde miało szybkie odpowiedniki na tej samej kamerze i przy tej samej opublikowanej geometrii. Obie zamiany kodu i DVD przeszły dwie próby bez widocznego przekroczenia. Rozkład rzadkich zdarzeń nie rozstrzyga, czy układ danych na nośniku wpływa pośrednio na pauzę w innych klatkach.")
     add(f"W całej macierzy liczba widocznych oczekiwań FINISH ponad 2 ms wyniosła {nfinish}. Największa różnica dwóch zegarów gościa na zapisanych próbach to {e['largestDualClockDifference']:.6f} ms. Zebrano {sum(y['samples'] for y in e['hostSampling'])} próbek czasu hosta. Znacznik hosta odnosi się do dostarczenia linii logu. Nie pozwala określić czasu pracy konkretnego układu GS na fizycznej konsoli. Wszystkie konteksty, porównania tej samej kamery, stany DMA i odczyty CSR są w results/gs15.json i results/fences.")
     add("## Przytrzymanie klawisza i ruch")
     rows=[]
