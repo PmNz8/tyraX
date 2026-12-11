@@ -1,0 +1,80 @@
+--- A12/picker.hpp
++++ B13/picker.hpp
+@@ -28,6 +28,7 @@
+ };
+ struct Planner {
+     Footprint f{};
++    I offsetX=0,offsetZ=0;
+     I model=0,tilt=-1,alt=0,mode=2;
+     Mark plan[Max],active[Max],next[Max];
+     Bucket chosen,updated,present;
+@@ -62,6 +63,7 @@
+         I s=4<<e,dx=s*i+s/2-x,dz=s*j+s/2-z;
+         I a=std::max(0,std::abs(dx)-s/2),b=std::max(0,std::abs(dz)-s/2);
+         if(a*a+b*b>f.r*f.r)return;
++        dx-=offsetX;dz-=offsetZ;
+         I dot=X[dir]*dx+Z[dir]*dz,cross=std::abs(X[dir]*dz-Z[dir]*dx);
+         I bias=f.belt?(std::abs(dot)>=cross?1:f.bias):
+                      (dot>=cross?1:dot>0?std::max(1,f.bias/2):f.bias);
+@@ -136,9 +138,15 @@
+         tilt=nextTilt;
+         x=a;z=b;dir=d;h=I(H);count=size=0;
+         chosen.clear();
+-        I margin=std::min({x-f.u,z-f.v,f.u+f.n-1-x,f.v+f.n-1-z});
+-        I width=2*(f.r/1024)+1,safe=(f.limit-32*width*width)/112;
+-        cap=std::min(f.units,safe+std::max(0,margin-96)*std::max(0,f.units-safe)/384);
++        // The submitted cover is bounded by Budget using its actual projected cost.
++        cap=f.units;
++        if(h<64){
++            // Count the part of a 512 m local neighbourhood inside the finite world.
++            // Keep a minimum for inward views. Interior plans retain all available slots.
++            I spanX=256+std::min({256,x-f.u,f.u+f.n-1-x});
++            I spanZ=256+std::min({256,z-f.v,f.v+f.n-1-z});
++            cap=std::min(cap,80+(f.units-80)*spanX*spanZ/(512*512));
++        }
+         alt=h;
+         if(model&&tilt>=4){
+             alt=h*(13-tilt)/10;
+@@ -148,6 +156,16 @@
+                 alt=h*(12-tilt)/10;
+                 if(h>=80)cap=std::min(cap,192-(tilt-4)*12);
+             }
++        }
++        offsetX=offsetZ=0;
++        if(h>=72&&tilt>=5&&std::min({x-f.u,z-f.v,f.u+f.n-1-x,f.v+f.n-1-z})<=1024){
++            // Project the centre ray onto the local horizontal plane. Protect
++            // the overhead budget with the same exact emitted triangle cap.
++            constexpr double rad=.017453292519943295;
++            double reach=0.4*std::min(96.,h/std::tan(std::max(45.,pitch)*rad));
++            offsetX=I(std::round(reach*std::cos(yaw*rad)));
++            offsetZ=I(std::round(reach*std::sin(yaw*rad)));
++            cap=f.units;
+         }
+         for(I i=std::max(f.u/1024,(x-f.r)/1024);i<std::min((f.u+f.n)/1024,(x+f.r)/1024+1);i++)
+             for(I j=std::max(f.v/1024,(z-f.r)/1024);j<std::min((f.v+f.n)/1024,(z+f.r)/1024+1);j++)push(8,i,j);
+--- A12/budget.hpp
++++ B13/budget.hpp
+@@ -76,10 +76,22 @@
+     void submit(bool protect){
+         auto& m=s.m;auto* x=s.extras;
+ #if H5_INDEX
+-        if(protect&&s.cam.cap<7168){indexed();return;}
++        static bool overflowLast=false;
++        if(protect&&(s.cam.cap<7168||overflowLast)){
++            indexed();
++            overflowLast=s.cam.cap==7168&&s.extras[7]!=0;
++            return;
++        }
+ #endif
+         s.pack();x[11]=1;
+         if(!m.overflow)return;
++        overflowLast=s.cam.cap==7168;
++        if(protect&&overflowLast){
++            // The first saturated full cover has already been packed once.
++            // Compute costs for this publication and emit its fitting prefix once.
++            indexed();
++            return;
++        }
+         x[7]=m.sent;x[8]=m.overflow;x[9]=m.stored;x[10]=m.cellTests;
+         I lo=0,hi=s.n;
+         if(protect){

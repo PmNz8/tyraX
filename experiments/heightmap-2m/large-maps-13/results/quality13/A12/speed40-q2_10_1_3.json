@@ -1,0 +1,388 @@
+{
+  "M1": {
+    "allShown": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 1766,
+        "lod": 6209,
+        "phase": 180,
+        "source": 4
+      },
+      "correct": 2588966,
+      "failed": 881,
+      "hits": 2770524,
+      "longest": 272,
+      "na": 0,
+      "passed": 395,
+      "worst": [
+        678,
+        1946,
+        2304
+      ]
+    },
+    "last256": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 0,
+        "lod": 38,
+        "phase": 0,
+        "source": 0
+      },
+      "correct": 568691,
+      "failed": 36,
+      "hits": 589824,
+      "longest": 7,
+      "na": 0,
+      "passed": 220,
+      "worst": [
+        1111,
+        2156,
+        2304
+      ]
+    },
+    "moving": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 1765,
+        "lod": 6209,
+        "phase": 179,
+        "source": 4
+      },
+      "correct": 2427614,
+      "failed": 880,
+      "hits": 2604114,
+      "longest": 272,
+      "na": 0,
+      "passed": 306,
+      "worst": [
+        678,
+        1946,
+        2304
+      ]
+    },
+    "panel": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 168,
+        "lod": 8948,
+        "phase": 164,
+        "source": 89340
+      },
+      "correct": 44928,
+      "failed": 88,
+      "hits": 168251,
+      "longest": 88,
+      "na": 0,
+      "passed": 3,
+      "worst": [
+        15,
+        8,
+        1849
+      ]
+    },
+    "preparation": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 168,
+        "lod": 8948,
+        "phase": 164,
+        "source": 89340
+      },
+      "correct": 204594,
+      "failed": 88,
+      "hits": 332812,
+      "longest": 88,
+      "na": 0,
+      "passed": 92,
+      "worst": [
+        15,
+        8,
+        1849
+      ]
+    },
+    "shown": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 1766,
+        "lod": 6209,
+        "phase": 180,
+        "source": 4
+      },
+      "correct": 2429300,
+      "failed": 881,
+      "hits": 2605963,
+      "longest": 272,
+      "na": 0,
+      "passed": 306,
+      "worst": [
+        678,
+        1946,
+        2304
+      ]
+    },
+    "still": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 1,
+        "lod": 0,
+        "phase": 1,
+        "source": 0
+      },
+      "correct": 1686,
+      "failed": 1,
+      "hits": 1849,
+      "longest": 1,
+      "na": 0,
+      "passed": 0,
+      "worst": [
+        180,
+        1686,
+        1849
+      ]
+    }
+  },
+  "deadlines": {
+    "0": [
+      0.0,
+      0
+    ],
+    "91": [
+      2172.699832492405,
+      121
+    ]
+  },
+  "deep": [
+    {
+      "causes": [
+        16358,
+        0,
+        0,
+        0,
+        19
+      ],
+      "events": [
+        0,
+        0
+      ],
+      "extra": 5,
+      "full": 308,
+      "good": 308,
+      "hits": 16685,
+      "holes": 32,
+      "k": 0,
+      "seam": 0.0,
+      "sources": []
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        1,
+        28
+      ],
+      "events": [
+        91
+      ],
+      "extra": 5,
+      "full": 16240,
+      "good": 16655,
+      "hits": 16684,
+      "holes": 28,
+      "k": 91,
+      "seam": 3.0517578125e-05,
+      "sources": []
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        1,
+        28
+      ],
+      "events": [
+        91
+      ],
+      "extra": 5,
+      "full": 16240,
+      "good": 16655,
+      "hits": 16684,
+      "holes": 28,
+      "k": 121,
+      "seam": 3.0517578125e-05,
+      "sources": []
+    }
+  ],
+  "entry": [
+    {
+      "accepted": [
+        181,
+        3690.833007812499
+      ],
+      "external500ms": {
+        "atOrAfter": {
+          "active": 0,
+          "full": 34,
+          "good": 34,
+          "hits": 1849,
+          "k": 0,
+          "mainMs": 671.1449042426216,
+          "panel": true,
+          "planned": 192,
+          "progress": 0,
+          "sinceRequestMs": 671.1449042426216,
+          "slots": 0
+        },
+        "prior": null,
+        "step30": {
+          "active": 83,
+          "full": 138,
+          "good": 467,
+          "hits": 1849,
+          "k": 30,
+          "mainMs": 1171.6462809244792,
+          "panel": true,
+          "planned": 192,
+          "progress": 3,
+          "sinceRequestMs": 1171.6462809244792,
+          "slots": 7
+        }
+      },
+      "firstG95": [
+        77,
+        1955.7643873426655
+      ],
+      "ready": [
+        23,
+        1054.862535264757
+      ],
+      "requestMainMs": 0.0,
+      "reveal": [
+        91,
+        2189.3315463595927
+      ],
+      "start": 0
+    }
+  ],
+  "frames": {
+    "allShown": {
+      "badCauses": {},
+      "correct": 2761450,
+      "failed": 0,
+      "hits": 2770524,
+      "longest": 0,
+      "na": 0,
+      "passed": 1276,
+      "worst": [
+        440,
+        1898,
+        1956
+      ]
+    },
+    "last256": {
+      "badCauses": {},
+      "correct": 589618,
+      "failed": 0,
+      "hits": 589824,
+      "longest": 0,
+      "na": 0,
+      "passed": 256,
+      "worst": [
+        1203,
+        2298,
+        2304
+      ]
+    },
+    "moving": {
+      "badCauses": {},
+      "correct": 2595220,
+      "failed": 0,
+      "hits": 2604114,
+      "longest": 0,
+      "na": 0,
+      "passed": 1186,
+      "worst": [
+        440,
+        1898,
+        1956
+      ]
+    },
+    "panel": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 146,
+        "lod": 8948,
+        "phase": 164,
+        "source": 89244
+      },
+      "correct": 69625,
+      "failed": 77,
+      "hits": 168251,
+      "longest": 77,
+      "na": 0,
+      "passed": 14,
+      "worst": [
+        0,
+        34,
+        1849
+      ]
+    },
+    "preparation": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 146,
+        "lod": 8948,
+        "phase": 164,
+        "source": 89244
+      },
+      "correct": 234008,
+      "failed": 77,
+      "hits": 332812,
+      "longest": 77,
+      "na": 0,
+      "passed": 103,
+      "worst": [
+        0,
+        34,
+        1849
+      ]
+    },
+    "shown": {
+      "badCauses": {},
+      "correct": 2597067,
+      "failed": 0,
+      "hits": 2605963,
+      "longest": 0,
+      "na": 0,
+      "passed": 1187,
+      "worst": [
+        440,
+        1898,
+        1956
+      ]
+    },
+    "still": {
+      "badCauses": {},
+      "correct": 1847,
+      "failed": 0,
+      "hits": 1849,
+      "longest": 0,
+      "na": 0,
+      "passed": 1,
+      "worst": [
+        180,
+        1847,
+        1849
+      ]
+    }
+  },
+  "maxContact": 3.2235551543635665e-06,
+  "maxHeightWitness": 0.0,
+  "maxSeam": 3.0517578125e-05,
+  "observed": 1367,
+  "recorded": 1367,
+  "schema": 2,
+  "source": "0167fdfbd338523fae73a002c4f744954fd8372244f6087956239cef5b91f98c",
+  "witnessTriangles": 0
+}

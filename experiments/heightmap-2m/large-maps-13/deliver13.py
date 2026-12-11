@@ -84,7 +84,7 @@ def output():
         iso=load(WORK/"candidate.json")["sha256"],profile=load(RESULTS/"play/disc/run.json")["profile"])
     save(RESULTS/"qualification13.json",out)
     with (RESULTS/"edges.csv").open("w",encoding="utf-8",newline="") as stream:
-        writer=csv.writer(stream)
+        writer=csv.writer(stream,lineterminator="\n")
         writer.writerow("site arm passed scored empty longestBelow phasePassed meanMs medianMs p95Ms p99Ms maxMs overBudget longestOver lostPeriods nodes triangles slots opticalReads opticalBytes rejected movementMetres meanTriangles meanVifSubmissions maxVifSubmissions meanTerrainBags".split())
         for name,group in {"border-q":original,**edge}.items():
             for arm,x in group.items():

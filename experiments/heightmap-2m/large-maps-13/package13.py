@@ -104,12 +104,16 @@ def evidence():
     for f in D.iterdir():
         if f.is_file() and f.suffix in (".md",".py",".hpp",".cpp",".json"):
             files["large-maps-13/"+f.name]=f
+    for f in (D/"results").rglob("*"):
+        if f.is_file():files["large-maps-13/"+f.relative_to(D).as_posix()]=f
     for f in RESULTS.rglob("*"):
         if f.is_file():files["results/"+f.relative_to(RESULTS).as_posix()]=f
     for f in OUT.iterdir():
         if f.is_file() and f.suffix not in (".zip",".iso") and "_ANALIZA" not in f.name:files["wydanie/"+f.name]=f
     for f in (OUT/(TAG+"_GS")).iterdir():
-        if f.is_file():files["GS/"+f.name]=f
+        if f.is_file():
+            files["GS/"+f.name]=f
+            files["wydanie/"+TAG+"_GS/"+f.name]=f
     dst=OUT/(TAG+"_ANALIZA.zip")
     hashes={}
     with zipfile.ZipFile(dst,"w",allowZip64=True) as z:
