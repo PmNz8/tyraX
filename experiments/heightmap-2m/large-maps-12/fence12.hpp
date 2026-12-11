@@ -6,7 +6,7 @@ using U=unsigned;
 struct State { U cpu,bus,gif,vif,dma,csr; };
 struct Sample { U frame,polls,batches,largestGap,waitTicks; State sent,quarter,one,five,ready; };
 static Sample saved[160];
-static U used,overflow,slowest,total,overQuarter,overOne,overFive;
+static U used,overflow,slowest,total,overQuarter,overOne,overFive,lastWait;
 inline State sample(){
     return {tx::stamp(),U(GetTimerSystemTime()),*R_EE_GIF_STAT,*R_EE_VIF1_STAT,*R_EE_D1_CHCR,U(*GS_REG_CSR)};
 }
@@ -27,6 +27,7 @@ inline void observe(Tyra::RendererCoreSync& fence,U frame){
     s.ready=sample();
     s.largestGap=std::max(s.largestGap,s.ready.cpu-last);
     s.waitTicks=s.ready.cpu-s.sent.cpu;
+    lastWait=s.waitTicks;
     ++total;overQuarter+=s.waitTicks>=73728;overOne+=s.waitTicks>=294912;overFive+=s.waitTicks>=1474560;
     // Keep an unconditional periodic control, all >=1 ms until capacity, and
     // an independent worst sample even if the bounded detailed table fills.

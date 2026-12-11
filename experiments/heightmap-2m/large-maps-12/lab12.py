@@ -34,6 +34,9 @@ def configuration(label, witness=False):
     if key in routes:
         return " ".join(map(str,[routes[key],7168,1,1000,0,23 if witness else 0,
                                  chase,parts,policy,camera[0] if camera else 0]))
+    if key in ("journey","keyboard","revisit"):
+        route,n,prep={"journey":(18,11800,180),"keyboard":(27,1280,0),"revisit":(28,1140,0)}[key]
+        return " ".join(map(str,[route,7168,1,n,prep,23 if witness else 0,chase,parts,policy,0]))
     return lab.config(label,witness)
 old.cfg = configuration
 

@@ -141,7 +141,7 @@ int main(){
                   &chase,&parts,&policy,&photos)!=10)fail(20,0);
         fclose(f);
     }
-    if(route>26||limit>7168||limit<3000||texture>1||prepare>2000||frames>60000||chase>1||parts>3||policy>10||
+    if(route>28||limit>7168||limit<3000||texture>1||prepare>2000||frames>60000||chase>1||parts>3||policy>10||
        inputEnd-input<66564||(parts&&!chase))fail(21,0);
     printf("H6 boot route=%u limit=%u tex=%u steps=%u prepare=%u check=%u\n",route,limit,texture,frames,prepare,H5_VALIDATE);
 #if H10_FLAGS & 512
@@ -152,7 +152,7 @@ int main(){
     U mount=stamp()-m0;
     printf("H6 mounted DVD type=%d pages=%u\n",sceCdGetDiskType(),media.dvd.lba);
     media.index();a.chase=chase;a.start(route);
-    if(route>=24){
+    if(route>=24&&route<=26){
         constexpr double sites[][3]={{19328,13248,24},{9600,23936,-52},{32608,7488,175}};
         const auto& site=sites[route-24];
         a.x=site[0];a.z=site[1];a.heading=a.yaw=site[2];a.h=5;a.pitch=18;
@@ -199,6 +199,13 @@ int main(){
     U played=0;
     Entry arrival;
     I commandStep=0;
+#if H12_FENCE==2
+    // The supplementary 40 m/s run shares the sparse long-turn record layout.
+    const bool journey=route==18;
+    I atTurn=0,parked=0;
+    if(journey){a.course=false;a.fast=false;}
+#endif
+    if(route==27){a.start(0);a.chase=true;}
     if(H11_ENTRY&&chase)arrival.reset();
     for(U k=0;!route||k<frames+prepare;k++){
         if(owned)fail(9,k);
@@ -209,7 +216,35 @@ int main(){
         double dt=(!k||fixed||(route>=7&&route<=10))?1001./60000.:double(step)/294912000.;
         double old=a.h;
         bool jump=false;
-        if(route>=24)a.qualification(arrival.pending?-1:commandStep++,dt);
+        if(route==28){
+            // Return to the original location after filling and evicting optical pages.
+            if(i==220||i==440||i==660||i==880){
+                constexpr double sites[][2]={{19328,13248},{9600,23936},{32608,7488},{19449.5,13324.25}};
+                const auto& site=sites[i/220-1];
+                a.x=site[0];a.z=site[1];a.previous=NAN;a.admitted=false;jump=true;
+            }
+            a.vx=a.vz=0;
+        }
+        else if(route==27){
+            if(arrival.pending)pad.update();else a.manual(dt);
+        }
+        else if(route>=24)a.qualification(arrival.pending?-1:commandStep++,dt);
+#if H12_FENCE==2
+        else if(journey){
+            if(i<0){a.vx=a.vz=0;}
+            else{
+                if(!a.legs&&a.x>=19449.5+3072)a.legs=1;
+                else if(a.legs==1&&atTurn>=470&&a.x<=19449.5)a.legs=2;
+                else if(a.legs==2&&a.x>=19449.5+320)a.legs=3;
+                if(a.legs==1)++atTurn;
+                if(a.legs==3)++parked;
+                double f=a.legs==3?0.:a.legs!=1?1.:atTurn<=125?0.:atTurn<=212?.7:atTurn<470?0.:-1.;
+                double turn=a.legs==1&&atTurn<93?1.:a.legs==2&&a.yaw>1.?-1.:0.;
+                a.drive(dt,f,0,turn,0,atTurn==5||atTurn==235,i==121,true,
+                        i<21?-1:atTurn>235&&atTurn<320?1:0);
+            }
+        }
+#endif
         else if(!route&&arrival.pending)pad.update();
         else jump=a.control(route==10?4:route,i,dt);
         if(jump&&H11_ENTRY&&chase)arrival.reset();
@@ -312,6 +347,9 @@ int main(){
         Contact foot;
         bool staging=arrival.pending;
         foot.apply(a,s,media,p,footEye,dt,boost,staging);
+#if H12_FENCE==2
+        if(journey)a.distance+=foot.moved;
+#endif
         if(staging){
             if(arrival.ready(p,foot,shot.px,shot.pz))arrival.pending=false;
             retained=U(arrival.pending)|(U(foot.safe)<<1)|4|(arrival.progress<<8);
@@ -371,6 +409,13 @@ int main(){
         owned=false;
         tx::finish();
         U flip=stamp(),interval=flip-lastFlip;lastFlip=flip;
+#if H12_FENCE>=2
+        if(k%120==0||fence12::lastWait>=294912)
+            printf("H12 mark k=%u ticks=%u wait=%u\n",k,flip,fence12::lastWait);
+#endif
+        if(route==27&&k%24==0)
+            printf("H12 input k=%u panel=%u pad=%u fast=%u fly=%u h=%.2f x=%.2f z=%.2f yaw=%.2f\n",
+                   k,arrival.pending,pad.isConnected(),a.fast,a.fly,a.h,a.x,a.z,a.yaw);
         if(!k&&!route)printf("H10 mainToFlip=%u flags=%d limit=%d\n",flip-entry,H10_FLAGS,H10_OBJECTS);
         U crc=check(k,n,before);
         if constexpr(Stats)if(scene.verify(k)!=scene.signature)fail(50,k);
@@ -424,6 +469,9 @@ int main(){
         summary.recordCycles+=stamp()-recording;
         if(i>=0)++played;
         if(a.course&&a.distance>=a.finishDistance())break;
+#if H12_FENCE==2
+        if(journey&&parked>=180)break;
+#endif
     }
     measure(5);
     auto& q=tx::pipe.core.qbufferRenderer;
@@ -437,7 +485,11 @@ int main(){
     if(validation)fclose(validation);
     if(capture)fclose(capture);
 #if H7_LOG==1 || H7_LOG==2
-    if(a.course)std::memcpy(reportBuffer+16,&played,4);
+    if(a.course
+#if H12_FENCE==2
+       ||journey
+#endif
+       )std::memcpy(reportBuffer+16,&played,4);
     if(fwrite(reportBuffer,1,usedBytes,logFile)!=usedBytes)fail(42,usedBytes);
     printf("H6 deferred %u bytes after last flip\n",usedBytes);
 #endif
