@@ -6,3 +6,5 @@ The two new threshold routes begin at (1000,18727) and (998,1006), fly across th
 
 The paired historical comparison retains the same camera and actor controls. Experiments on the dragon are qualified separately. The ceiling remains 192 active nodes, 51 pages and 7168 triangles. A measured partial result is an acceptable outcome.
 
+The first candidate reuses published parent and adjacent slot identities, classifies the two exposed child edges once per leaf and reads interior height grids directly on prefix cuts. The second additionally retains previously emitted triangles when the leaf ID, mask, stitches, collapsed edges, height update, bank and unwritten byte interval all agree. Both retain the exact seven-step prefix search and its contact-first rank.
+

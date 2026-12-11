@@ -1,0 +1,86 @@
+"""Build from the exact per-file B13 manifest; keep archived and extended controls distinct."""
+import hashlib
+import subprocess
+import sys
+from lab14 import *
+import build13
+from build13 import change
+import eastreturn13
+
+def replace(files,name,fn):
+    files[name]=fn(files[name].decode()).encode()
+
+def include(name):
+    return (D/name).read_text().rstrip()+"\n"
+
+def sources(variant, logger, render, contact, routes):
+    baseline,pre,files=build13.source(11,logger,render)
+    historical=load(PREV/"results/SOURCES.json")["builds"][
+        ("play" if logger==0 else "proof" if logger==2 else "B13") if render else
+        ("terrainMinB" if not logger else "terrainTimeB")]
+    for name,value in files.items():
+        assert hashlib.sha256(value).hexdigest()==historical["source"][name],name
+    if routes=="extended":
+        files["tour14.hpp"]=include("tour14.hpp").encode()
+        game=files["game.cpp"].decode()
+        game=change(game,'#include "edge13.hpp"','#include "edge13.hpp"\n#include "tour14.hpp"')
+        game=change(game,"route>49","route>53")
+        game=change(game,"    if(route>=30)tour.start","    SweepTour sweep;\n    if(route>=50)sweep.start(a,route);\n    else if(route>=30)tour.start")
+        game=change(game,"        if(route>=30)tour.update","        if(route>=50)sweep.update(a,route,arrival.pending,dt);\n        else if(route>=30)tour.update")
+        files["game.cpp"]=game.encode()
+    if routes=="return": files["pilot.hpp"]=eastreturn13.driver(files["pilot.hpp"])
+    if variant:
+        surface=files["surface.hpp"].decode()
+        surface=change(surface,"    void linkEdges(){",include("links14.hpp")+"    void linkEdges(){")
+        surface=change(surface,"if(!sameSet)linkEdges();","if(!sameSet){linkEdges();linkChildren();}")
+        surface=change(surface,"        I k=nodeAt(e,i,j);\n        if(k>=0){",
+            "        I child=childSlot(source,e,i,j);\n        I k=includedRatio(child)>1?remap[child]:-1;\n        if(k>=0){")
+        start=surface.index("        bool direct=(H10_FLAGS")
+        end=surface.index("#if H10_FLAGS & 128",start)
+        surface=surface[:start]+include("leaf14.inc")+surface[end:]
+        prefix=files["prefix.hpp"].decode()
+        prefix=change(prefix,"I t=s.at(e,i,j),end=", "I t=s.childSlot(owner,e,i,j),end=")
+        a=prefix.index("    if(mask){");b=prefix.index("    if(t>=0)",a)
+        files["prefix.hpp"]=(prefix[:a]+include("prefix14.inc")+prefix[b:]).encode()
+        if variant>=2:
+            surface=change(surface,"    I complete=0,reusedTriangles=0;", "    I complete=0,reusedTriangles=0;")
+            surface=change(surface,"    double dx=0","    struct SavedLeaf {U key,shape; I frame,offset,count;};\n    SavedLeaf previousLeaf[81+4*Max]{};\n    Record* previousBank=nullptr;\n    bool permitRead=false;\n    double dx=0")
+            surface=change(surface,"        if(c.reset){","        permitRead=!c.reset;\n        if(c.reset){\n            for(auto& entry:previousLeaf)entry.frame=-1;\n        }\n        if(c.reset){")
+            surface=change(surface,"        if constexpr(Stats)m.stored+=32",include("reuse14.inc")+"        if constexpr(Stats)m.stored+=32")
+            surface=change(surface,"        if(full)last.count=m.sent-last.offset;\n#endif","        if(full)last.count=m.sent-last.offset;\n#endif\n        if(cacheable)last.count=m.sent-beginTriangle;")
+            surface=change(surface,"        if constexpr(!Stats)return;\n        m.packets=", "        previousBank=stream;permitRead=false;\n        if constexpr(!Stats)return;\n        m.packets=")
+        files["surface.hpp"]=surface.encode()
+    if contact:
+        import contact14
+        contact14.apply(files)
+    return baseline,pre,files
+
+def build(arm, variant, logger, render, contact=0, routes="historical"):
+    dest=WORK/"builds"/arm
+    if (dest/"build.json").exists():raise FileExistsError(dest)
+    folder=WORK/"build"/arm
+    src=folder/"src";(src/"ee").mkdir(parents=True,exist_ok=True)
+    b,pre,files=sources(variant,logger,render,contact,routes)
+    for name,data in files.items():(src/name).write_bytes(data)
+    shutil.copyfile(src/"game.cpp",src/"h5.cpp")
+    media=Path(os.environ["H9_MEDIA"])
+    data=(build13.OLD/"media/base.f32").read_bytes()+bytes(60)
+    if render:data+=(media/"scene.bin").read_bytes()+(media/"anchor170.f32").read_bytes()
+    assert hashlib.sha256(data).hexdigest()==load(PREV/"results/SOURCES.json")["builds"]["B13" if render else "terrainTimeB"]["input"]
+    (src/"ee/replay.bin").write_bytes(data)
+    native=build13.native
+    native.D=src;native.SOURCES=sorted(files)
+    dest.mkdir(parents=True,exist_ok=True)
+    rec=native.build(folder,12,3,int(logger==2),dest/"H6.elf")
+    rec.update({k:b[k] for k in ("variant","opt","policy","options","objects","entry","links","fence")})
+    rec.update(logger=logger,render=render,preamble=pre,edgeStrategy=11,budgetVariant=variant,dragonFix=contact,
+        routes=routes,anchors=b["anchors"] if render else None,scene=b["scene"] if render else None,
+        revision=subprocess.check_output(["git","rev-parse","HEAD"],cwd=D,text=True).strip())
+    save(dest/"build.json",rec);save(dest/"map.json",build13.layout(folder));base.lab.keep(arm)
+    print(arm,rec["elf"],flush=True)
+
+if __name__=="__main__":
+    for job in sys.argv[1:]:
+        arm,v,logger,render,contact,routes=job.split(":")
+        build(arm,int(v),int(logger),int(render),int(contact),routes)
+
