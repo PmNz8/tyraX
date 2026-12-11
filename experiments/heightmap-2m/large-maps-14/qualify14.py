@@ -77,14 +77,15 @@ def eligible():
             if "-pre_" in l or "-overhead_" in l:
                 if arm!="A13" and arm!="A13x":continue
             out.append((arm,l))
-    return out
+    return sorted(out,key=lambda item:(item[1].split("-")[0] not in CASES,
+        item[0] not in ("witnessB","liveProof","B14","terrainB","live"),item[1],item[0]))
 
 def main(watch,workers):
     with sqlite3.connect(WORK/"ray-cache.sqlite") as db:
         db.execute("pragma journal_mode=WAL")
         db.execute("create table if not exists rays(key blob primary key,data text) without rowid")
     while True:
-        work=eligible()
+        work=eligible()[:2*workers]
         if work:
             with ProcessPoolExecutor(min(workers,len(work))) as pool:
                 tasks={pool.submit(one,job):job for job in work}

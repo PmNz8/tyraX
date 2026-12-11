@@ -1,0 +1,90 @@
+{
+  "A13": {
+    "commit": "96e22b72aecbd952e3b7125770e64ca72ea2e2e4",
+    "elf": "831d7a462d906d4f44fdf73b96f42327340d1814a9f4625852e988ac98500e59",
+    "input": "51a245ddc53c8733ddc08e28c4845659bb5b0840b74de5b9d817448ae606f8eb",
+    "layout": "f319e3863175febe0c6bd423da6b10ccc2f6b4d6b8a79103e723b3c9bf38a3d5",
+    "receipt": "56b1c7da5b592620695bcdad244eb71900b4bf32221ea335b48f7bc682e7b3ce"
+  },
+  "anchor170": {
+    "bytes": 680,
+    "path": "E:\\TyraX-PR20-restore\\kit\\media\\anchor170.f32",
+    "sha256": "23a78ee305bc49ff1c44ef68f2c83cc268572b55308897345901f2ea9e813ac9"
+  },
+  "disc": {
+    "bytes": 1486051328,
+    "files": {
+      "META/PAGES.SHA": {
+        "bytes": 77,
+        "lba": 725610,
+        "sha256": "b4dbba617330fc8e0e68454c4c4c4141ca6897da94aae74000bb58f7c3d22d52"
+      },
+      "PAGES.BIN": {
+        "bytes": 1481896960,
+        "lba": 2027,
+        "sha256": "71c601cc6003f5c6039c0eeb359004c668495a75e0507ba258714783b32d6c23"
+      },
+      "SYSTEM.CNF": {
+        "bytes": 41,
+        "lba": 261,
+        "sha256": "c63709b594ad87508f49676d932445ead54a1be3294a457f2f3adfdc7255bff0"
+      },
+      "TYRAX.ELF": {
+        "bytes": 3613180,
+        "lba": 262,
+        "sha256": "cbeb618ac744f19c652922ac4836031a691588dbb36d57a3359bcb461899995a"
+      }
+    },
+    "sha256": "11a7748584692b219457e87f3b2a434dc50384b3570b7f87fef55d84c5eb707a"
+  },
+  "eastReturnA": {
+    "commit": "adf87ef8a06051eaa829b1b337cbbbd05bde2a82",
+    "elf": "063c9f580e9383ef8fa8c436138a4a035c69b27c35c8e70735e255445c7de7dd",
+    "input": "51a245ddc53c8733ddc08e28c4845659bb5b0840b74de5b9d817448ae606f8eb",
+    "layout": "5dbb20923477a53b354c05ffd4ad7a4f8bf78c95b23ead3d5b1fa0efd846c5ba",
+    "receipt": "0935a49c076eb68b731ebd5ce1e2cdd5bd54c68568e41cee5df316eb387342d0"
+  },
+  "master": {
+    "bytes": 1073872900,
+    "path": "E:\\TyraX-PR20-restore\\inputs\\gen\\H2-32768.f32",
+    "sha256": "f97cef5719a653f206956fadfe1631c2507497cd18fd4f5c7c96a8cd8ff74a30"
+  },
+  "minimalA": {
+    "commit": "96e22b72aecbd952e3b7125770e64ca72ea2e2e4",
+    "elf": "cbeb618ac744f19c652922ac4836031a691588dbb36d57a3359bcb461899995a",
+    "input": "51a245ddc53c8733ddc08e28c4845659bb5b0840b74de5b9d817448ae606f8eb",
+    "layout": "d0bcc16a61fb26070025026d2d6a10136110d05512e70b7d30f8b76fa4ef0211",
+    "receipt": "d0d374d66154bd1da3386025f88a28d2f97b3e953b9d733fa711c390b904cdf3"
+  },
+  "pages": {
+    "bytes": 1481896960,
+    "path": "E:\\TyraX-PR20-restore\\inputs\\pages64.bin",
+    "sha256": "71c601cc6003f5c6039c0eeb359004c668495a75e0507ba258714783b32d6c23"
+  },
+  "scene": {
+    "bytes": 873240,
+    "path": "E:\\TyraX-PR20-restore\\kit\\media\\scene.bin",
+    "sha256": "0ea70f6f87e9dd99f9d7f7e685852ba2482af74981b575bf1844fd847d12b19b"
+  },
+  "terrainA": {
+    "commit": "96e22b72aecbd952e3b7125770e64ca72ea2e2e4",
+    "elf": "d817f94eaaaee77116cc8d0a93245262fb2b2870f7f95a9ac810df155a7f848c",
+    "input": "c424f8fb40ebebc46db7a1cc748117dccfab2df76ac607de1e7fef6c4e03f85e",
+    "layout": "649d02ee40d5dbac79ebe99d3298d27a70adc08375d9a1a10b64ac79867c572d",
+    "receipt": "59f889d7c177abccfffa5e8accfe12493a4917c447e386afe16a2514b225bb6e"
+  },
+  "terrainMinA": {
+    "commit": "96e22b72aecbd952e3b7125770e64ca72ea2e2e4",
+    "elf": "0d0ec04c0e965bef47648c9ff26a86a98fd3fa885465862d862e027d168b7644",
+    "input": "c424f8fb40ebebc46db7a1cc748117dccfab2df76ac607de1e7fef6c4e03f85e",
+    "layout": "c9a8251287a40b86e623d8aa19916d4b8607910c1e6ded1e41b0ca35c323b216",
+    "receipt": "1a916b0364118aa78633649993c85c5e4426eb14a90ef40cab4cab0956c95d09"
+  },
+  "witnessA": {
+    "commit": "96e22b72aecbd952e3b7125770e64ca72ea2e2e4",
+    "elf": "c5e6d61199c627bc1d66c7f9d5c0aef813f3ae38b2af00cdbc4a6a38c0d687fb",
+    "input": "51a245ddc53c8733ddc08e28c4845659bb5b0840b74de5b9d817448ae606f8eb",
+    "layout": "9ff799d83ff37f43936b59d96259f0e28951680799dd841651b8e42dd9d28244",
+    "receipt": "d12b77ca832a72c5913a1d8ef1ed20b3b146ef319c9d0b415bb1c3290a1e70e6"
+  }
+}

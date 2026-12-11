@@ -16,3 +16,5 @@ The fifth candidate reuses vertical visibility only while the identical view ori
 
 The NW40 screen selected strategy 5 for qualification. The 3,937 visible frames included 221 over 10 ms and its mean sustained pack was 4.667 ms. The archived control replay had 416/3,938 and 5.750 ms. Strategy 1 had 242/3,938, strategy 2 had 304/3,938, strategy 3 had 438/3,938 and strategy 4 had 236/3,937. The finalist keys its view epoch from the final submitted camera, including the optional terrain-induced change in pitch. The full optical matrix is in matrix14.py.
 
+The [screening receipts](results/screen14.json) retain the four pressure populations. The diagnostic [baseline profile](results/profile14.json) averaged 473 range visits, 321 emitted leaves and one final pack during sustained NW40 pressure. The [stateful offline sweep](results/threshold-offline14.json) met G95 on all 168 poses. The original population reducer reproduces the [stage 13 reference counts](results/archival-counter14.json).
+
