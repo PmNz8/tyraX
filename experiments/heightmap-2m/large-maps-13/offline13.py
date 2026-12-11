@@ -66,6 +66,8 @@ if __name__=="__main__":
     for group in sys.argv[1:]:
         if group=="hardest":hardest();continue
         work=list(jobs(group))
+        names={site["name"] for site in sites[:8]}
+        work.sort(key=lambda job:(job[1]!="B13",job[2].split("-")[0] not in names,job[2]))
         with ProcessPoolExecutor(min(int(os.environ.get("H13_WORKERS","5")),len(work))) as pool:
             running={pool.submit(execute,job):job for job in work};failed=[]
             for task in as_completed(running):
