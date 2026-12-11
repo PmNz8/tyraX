@@ -32,7 +32,8 @@ def trace(arm,name):
             nodes=[((l+2)<<24)|((x>>(l+4))<<12)|(z>>(l+4)) for l in range(level+1)]
             pages=[bank(v) for v in nodes]
             selected=[u for u in nodes if u in plan];published=[u for u in nodes if u in active]
-            if not any(p in resident for p in pages):
+            if limit[iy,ix]>=256:state="baseResident"
+            elif not any(p in resident for p in pages):
                 state="reading" if r["busy"] in pages else "queued" if requested.intersection(pages) else "outsideDemand"
             elif not selected:state="sourceResidentNoSplit"
             elif not published:state="selectedNotPublished"

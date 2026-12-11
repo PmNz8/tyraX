@@ -24,3 +24,5 @@ py -3.14 -B dvd13.py
 
 `raysources13.py ARM LABEL` joins each missing reference hit in the original eight frames to exact split identities, phase, DVD requests, current residency, past installation and eviction. `films13.py` exports short excerpts from time-stamped GS readbacks. `package13.py` archives the measured source files by SHA-256 and checks every member of the private evidence package.
 
+`stream13.py endpoints` compares all unique DVD boundary pages at every level with the master. `sampler13.py` compiles the original point sampler and checks the four exact endpoint combinations, neighbouring fractional samples, page boundaries and clamped out-of-world requests. Use `offline13.py geometry stream scene movement` for the post-run independent reductions.
+
