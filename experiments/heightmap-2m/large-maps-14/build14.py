@@ -60,6 +60,27 @@ def sources(variant, logger, render, contact, routes):
             prefix=change(prefix,"2*j+b,end,t);","2*j+b,end,t,planes,inside);")
             prefix=change(prefix,"    std::fill_n(delta","    s.refreshBounds();\n    std::fill_n(delta")
             files["prefix.hpp"]=prefix.encode()
+        if variant==5:
+            vis=files["visibility.hpp"].decode()
+            vis=change(vis,"    for(I i=0;i<2;i++)for(I j=0;j<2;j++){","    for(I c=0;c<4;++c)certificate[slot*4+c].travel=0;\n    for(I i=0;i<2;i++)for(I j=0;j<2;j++){")
+            vis=change(vis,"U classify(I X",include("cert14.inc")+"U classify(I X")
+            vis=change(vis,"    I active=0;","""    const bool certifyTile=useCertificates && key>=0 && zone>0 && cam.all==2;
+    float gap=1e9f;
+    if(certifyTile){
+        const auto& c=certificate[key];
+        if(c.epoch==viewEpoch && std::abs(c.x-clip.x)+std::abs(c.y-clip.y)+std::abs(c.z-clip.z)<c.travel)
+            return c.mask;
+    }
+    I active=0;""")
+            vis=change(vis,"            if(mid+ext+p.y*(p.y<0?low:high) < -band)return 0;","""            float upper=mid+ext+p.y*(p.y<0?low:high);
+            if(upper < -band){if(certifyTile)saveMask(key,0,-upper);return 0;}""")
+            vis=change(vis,"<=band)active|=1<<j;","<=band)active|=1<<j;\n            else if(certifyTile)gap=std::min(gap,mid-ext+p.y*(p.y<0?high:low));")
+            vis=change(vis,"    if(!active&&zone>0)return 65535;","""    if(!active&&zone>0){if(certifyTile)saveMask(key,65535,gap);return 65535;}
+    if(certifyTile)return certify(active,gap,key,X,Z,size,lo,hi,row);""")
+            files["visibility.hpp"]=vis.encode()
+            surface=change(surface,"        cam=c;m={};","        startView(c);\n        cam=c;m={};")
+            budget=files["budget.hpp"].decode()
+            files["budget.hpp"]=change(budget,"        order();indexCosts();","        s.useCertificates=s.stableAngle>=2;\n        order();indexCosts();").encode()
         files["surface.hpp"]=surface.encode()
     if routes=="profile":
         import profile14

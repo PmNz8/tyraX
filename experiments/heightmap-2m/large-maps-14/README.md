@@ -12,3 +12,5 @@ The third emitter expands shared tile vertices once per visible tile. A separate
 
 The fourth candidate forms conservative vertical bounds for the full published subtree after baking. A membership change invalidates them. Prefix traversal can exclude the entire subtree or pass a fully contained frustum plane down to every child. Root samples and parent envelopes are included when checking the split itself.
 
+The fifth candidate reuses vertical visibility only while the identical view orientation and an explicit translation margin certify every plane sign. It repeats the horizontal test and invalidates newly baked slots. The threshold sweep uses the real persistent selector in both directions. The dragon reducer reconstructs all 287 animated vertices through the transition and walking phases.
+
