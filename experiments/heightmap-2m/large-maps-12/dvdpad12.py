@@ -38,6 +38,6 @@ def exercise():
     save(out/"session.json",dict(run=rec,markers=cal,scene=events,windows=keyboard.windows,edges=keyboard.edges,
         host=dict(start=wall,finish=time.time(),systemCpuPct=cpu,logical=psutil.cpu_count(),memoryAvailable=psutil.virtual_memory().available)))
     lines=(work/"emulog.txt").read_text(errors="replace").splitlines()
-    (out/"guest.txt").write_text("\n".join(s for s in lines if "H6 play" in s or "H9 " in s)+"\n",encoding="utf-8")
+    (out/"guest.txt").write_text("\n".join(s for s in lines if "H6 play" in s or "H9 " in s)+"\n",encoding="utf-8",newline="\n")
     print("DVD keyboard targets",keyboard.windows,"edges",len(keyboard.edges),cal[-2:],flush=True)
 if __name__=="__main__":exercise()

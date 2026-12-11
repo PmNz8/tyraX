@@ -5,6 +5,17 @@ from collections import Counter
 import numpy as np
 
 def tests():
+    from offline12 import jobs
+    for group in ("geometry","surfaces","actors","entries"):
+        for action,arm,*parts in jobs(group):
+            name=parts[-1]
+            if action=="observe":
+                needed=["common"] if parts[0].startswith("vs-") else ["observer","quality"]
+            else:
+                needed={"camera":["camera","placement"],"motion":["motion"],"entry":["entry"]}[action]
+            for kind in needed:
+                ext=".json.gz" if kind in ("common","quality") else ".json"
+                assert (RESULTS/kind/arm/(name+ext)).is_file(),(group,kind,arm,name)
     stock=load(RESULTS/"pin.json");assert stock["backup"]==REPORT_REV and stock["base"]==BASE_REV
     schedule=load(RESULTS/"schedule.json");measured={(r["arm"],r["label"]) for r in schedule}
     assert [r["start"] for r in schedule]==sorted(r["start"] for r in schedule)
@@ -86,6 +97,15 @@ def tests():
             independent=sum(abs(x["yaw"]-x["heading"])>10 and x["moved"]>0 for x in r),
             peakHeight=max(x["h"] for x in r),holds=audit["controlled"]["withheld"],legs=t["legs"])
     assert (RESULTS/"interactive-disc/session.json").exists()
+    controls=load(RESULTS/"controls.json")
+    assert controls["B/keyboard-mapped_10_1_3"]["firstMoved"]==controls["B/keyboard-mapped_10_1_3"]["firstWorld"]+1
+    for arm,label in [("play","shortreturn_10_1_3"),("terrain12","shortreturn_10_1_0")]:
+        r=controls[arm+"/"+label]
+        assert r["evictions"]>0 and r["endMetres"]<32 and not r["pending"]
+    border=load(RESULTS/"border.json")
+    for arm in ("B","sourceA"):
+        case=entrances[arm+"/border-q_10_1_3"][0]
+        assert case["missing"]==border[arm]["groups"]["visibleMiss"]["frames"]
     save(RESULTS/"checks.json",dict(historical=hist,observers=terrain,entries=entrances,placement=placement,camera=camera,
          ram=mem["play"]["maxProcess"],terrainRam=mem["terrain12"]["maxTerrain"],gs=gs,stress=stress,journey=journey,
          limits=limits,runs=len(measured)))

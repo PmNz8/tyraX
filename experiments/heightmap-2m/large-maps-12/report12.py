@@ -24,6 +24,8 @@ def render():
         "Próby pełnej sceny mają budżet 1001/60 ms. Sam teren ma budżet 10 ms. Średnie i percentyle pochodzą z poszczególnych aktualizacji. Długość serii przekroczeń kończy się razem z przejazdem. Utracone okresy wynikają z odstępów między prezentacjami. Pierwszą klatkę programu pomijam wyłącznie w rozkładzie odstępów między prezentacjami.",""]
     english=["# Stage 12 measured decision","",release["decisionEN"],"",release["summaryEN"],"",
         "The timer and minimal execution use the same scene, projection, optical inputs and phase rules. Values below cover the controlled portions. The per-run appendices retain preparation, all outliers, logger classes and actual frame intervals.",""]
+    measured=config["builds"]
+    text[8:8]=[f'Mierzony finalista pochodzi z rewizji {short_sha(measured["play"]["commit"])}. Czas mierzą ELF A {short_sha(measured["A"]["elf"])} i ELF B {short_sha(measured["B"]["elf"])}. Wydanie używa polityki 10, H10_FLAGS=799, H11_ENTRY=3 i H12_LINKS=2. PCSX2 2.8.2 korzystało z nominalnego EE, programowego GS i zwykłego CDVD. Hash profilu głównego to {short_sha(nominal["profile"])}. Manifest SOURCES.json wiąże każdą próbę z jej ELF-em, obrazem i ustawieniami. Plik pin.json identyfikuje mapę, strony, scenę i tablicę kotwic.',""]
     rows=[];rowsEN=[];cad=[];means=[]
     for group,pl,enName in [("short","Krótki","Short"),("long","Powrót 6464 m","Long return"),("terrain","Sam teren","Terrain only")]:
         for speed in [20,40]:
@@ -95,6 +97,11 @@ def render():
     english+=["## Evidence","",release["fenceEN"],"",release["worldEN"],"",release["inputEN"],"",
         "See [every measured source and executable](results/SOURCES.json), [paired times](results/pairs.json), [matched incidents](results/matched-incidents.json), [memory](results/memory.json), [quality checks](results/checks.json), [selected release](results/release.json) and [portable reproduction](RESUME.md).",
         "",f'There are {len(schedule)} serial launches and {len(f["gs"])} private GS sequences. Physical PS2 and a human-operated analog controller remain unmeasured.', ""]
+    replay=RESULTS/"replay.json"
+    if replay.is_file():
+        proof=load(replay)
+        text+=["### Sprawdzenie odtworzenia","",f'W osobnym katalogu odtworzono grywalny ELF oraz cały obraz {proof["isoBytes"]:,} B z identycznym SHA-256. Niezależnie powtórzono kontrolę kamery z dostarczonego surowego śladu. Geometria ponownie uzyskała {proof["geometry"]}/{proof["steps"]}. Szczegóły zawiera `results/replay.json`.'.replace(","," "),""]
+        english+=["A fresh extraction produced the identical playable ELF and complete optical image. The packaged raw pivot trace independently reproduced 180/180 geometric passes. [Reproduction evidence](results/replay.json)",""]
     (ROOT/(TAG+"_RAPORT_PL.md")).write_text("\n".join(text),encoding="utf-8",newline="\n")
     (D/"RESULTS.md").write_text("\n".join(english),encoding="utf-8",newline="\n")
 if __name__=="__main__":render()

@@ -51,7 +51,8 @@ def inspect(arm,name):
         if extent>1 or depth.min()<=0:outside.append([r["i"],r["pitch"],extent])
         worst=max(worst,extent);minDepth=min(minDepth,float(depth.min()))
     doc=dict(frames=dict(counts),outOfFrame=outside,withinPad=sum(-10<=a[1]<=65 for a in outside),
-        maxImageFraction=worst,minDepth=minDepth,maxRootMetres=peakRoot,minFlyingClearance=minFlightClear,
+        maxImageFraction=worst,minDepth=minDepth if math.isfinite(minDepth) else None,maxRootMetres=peakRoot,
+        minFlyingClearance=minFlightClear if math.isfinite(minFlightClear) else None,
         maxFootError=maxGroundError,sites=sorted(visibleSites))
     save(RESULTS/"camera"/arm/(name+".json"),doc)
     if visibleSites:placement((arm,name))

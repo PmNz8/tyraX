@@ -4,6 +4,19 @@ import zipfile,argparse
 from pathlib import PurePosixPath
 
 TAG="TyraX_H2_duze_mapy_etap12"
+def deliver():
+    disc=load(WORK/"candidate.json");elf=load(RESULTS/"play/build.json")["elf"]
+    assert disc["files"]["TYRAX.ELF"]["sha256"]==elf
+    for source,suffix,expected in [(WORK/"candidate.iso","_DVD.iso",disc["sha256"]),
+            (WORK/"builds/play/H6.elf","_PLAY.elf",elf)]:
+        target=ROOT/(TAG+suffix)
+        if not target.exists():shutil.copyfile(source,target)
+        assert digest(target)==expected
+        target.with_suffix(target.suffix+".sha256").write_text(f"{expected}  {target.name}\n",encoding="ascii")
+    meta=ROOT/(TAG+"_DVD.json")
+    if not meta.exists():shutil.copyfile(WORK/"candidate.json",meta)
+    assert load(meta)==disc
+
 SAMPLES={"A":{"speed40-1_10_1_3","long40-1_10_1_3","reserve_10_0_0","blind_10_1_3"},
     "B":{"speed20-1_10_1_3","speed40-1_10_1_3","long20-1_10_1_3","long40-1_10_1_3",
          "reserve_10_0_0","pivot_10_1_3","blind_10_1_3","start_10_1_3","border-q_10_1_3",
@@ -89,6 +102,7 @@ def check(path):
 
 if __name__=="__main__":
     cmd=sys.argv[1]
-    if cmd=="public":public()
+    if cmd=="deliver":deliver()
+    elif cmd=="public":public()
     elif cmd=="kit":kit(Path(sys.argv[2]))
     else:check(Path(sys.argv[2]))
