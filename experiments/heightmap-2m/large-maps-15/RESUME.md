@@ -1,12 +1,12 @@
 # Resume stage 15
 
-The archived stage 14 repository and private ANALIZA archive retain the reference binaries, runtime and input hashes. Use PR20-env.ps1 with a separate Etap15/praca work directory, set H2ISO to the final stage 14 ISO and PYTHONPATH to the independent observer input directory. Run lab15.py pin, then lab15.py A14:nw-40-pre_10_1_3 A14x:interiorband-pre_10_1_3. Each optical receipt identifies the actual executable, profile and image. Keep the two optical drivers serial. The original FP32 master is required by the ray observer.
+The archived stage 14 repository and private ANALIZA archive retain the reference binaries, runtime and input hashes. Use PR20-env.ps1 with a separate Etap15/kwalifikacja work directory, set H2ISO to the final stage 14 ISO and PYTHONPATH to the independent observer input directory. Run lab15.py pin, then lab15.py A14:nw-40-pre_10_1_3 A14x:interiorband-pre_10_1_3. Each optical receipt identifies the actual executable, profile and image. Keep the two optical drivers serial. The original FP32 master is required by the ray observer.
 
 If interrupted, preserve completed run receipts and raw inputs. Continue from the named source commit. Independent host scoring can run concurrently with a single optical driver.
 
 ## Rebuild the selected release
 
-The public PR stacks on PR 22. Commit 68ebd688 freezes the held-out scenarios. The release and measurement build receipts identify 9e6fe727. The private analysis archive provides odtworzenie.zip, the generated source archive, build receipts, runtime code, base grid, scene and 170 anchors. Supply the matching toolchain and PCSX2 BIOS. On this workstation the persistent recovery root is E:/TyraX-PR20-restore. The independent 1,073,872,900-byte H2-32768.f32 master is under inputs/gen and the 1,481,896,960-byte pages64.bin is under inputs. pin15.json records their digests. Both DVD manifests specify the actual sector of PAGES.BIN. Its byte extent can restore the page file. The observer separately opens the original FP32 master.
+The public PR stacks on PR 22. Commit 68ebd688 freezes the first held-out scenarios. Commit 724e9bb8 freezes the second independent flight, highbank. The constant 0.55 candidate was withdrawn after its projected surface jumped by 3.28 pixels. Its recordings are identified separately under screening15; the final build ramps from 0.40 to 0.55 over pitch 57–61 degrees. The release and measurement build receipts identify 6ae84a1b. The private analysis archive provides odtworzenie.zip, the generated source archive, build receipts, runtime code, base grid, scene and 170 anchors. Supply the matching toolchain and PCSX2 BIOS. On this workstation the persistent recovery root is E:/TyraX-PR20-restore. The independent 1,073,872,900-byte H2-32768.f32 master is under inputs/gen and the 1,481,896,960-byte pages64.bin is under inputs. pin15.json records their digests. Both DVD manifests specify the actual sector of PAGES.BIN. Its byte extent can restore the page file. The observer separately opens the original FP32 master.
 
 Extract odtworzenie.zip to a clean directory such as F:/CD/PS2_ALT/Etap15-kit and enter its large-maps-15 directory. Use a new work directory for the following commands. The preserved SDK and VU libraries, compiler, emulator and flat-file media are identified in the receipts and runtime manifest.
 
@@ -22,7 +22,7 @@ py -3.14 -B ../large-maps-6/disc6.py $env:H2SRC "$env:H2WORK/writer" "$env:H2WOR
 py -3.14 -B input15.py
 ~~~
 
-The independently reproduced play ELF has SHA-256 00ffc901f48422ddeb7a03caf70f2db4c34b607131c3090b2fa32ff2a209073a. The timed full ELF has SHA-256 c2c9ffe1d1031bff67344e30d5a77f6d5c3b0d78d0bd4bfafb625e1b8b163f65. The mastered DVD has SHA-256 4abd6d94bd4499265652e514080ab7b63d1062491fe299a0ab8a6844d1d0bd4b. The nominal profile has SHA-256 28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b.
+The independently reproduced play ELF has SHA-256 7d1cadca08751077ecb3646ac51650de7e2b5229feedbeae85007b9bc95dc648. The timed full ELF has SHA-256 ff788de2284cfa2bb107574316163b9b97bd312799592f4127732f1e61f0ea33. The mastered DVD has SHA-256 95872d5580cc7c9e141a1e9a64d806e90b20aa114272817e19e2346a4ba6608b. The nominal profile has SHA-256 28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b.
 
 ## Replay measurements
 

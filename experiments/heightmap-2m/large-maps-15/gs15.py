@@ -17,7 +17,7 @@ def run():
     for arm in ("releaseDisc1","releaseDisc2"):
         path=OLD/"fresh-final-run/results/live"/("nw-40-fresh_10_1_3" if arm.endswith("1") else "nw-40-fresh2_10_1_3")
         _,_,rs=read(path);historical[arm]=[brief(r) for r in rs if not r["screen"]&1 and r["service"]>MS*GAME]
-    for arm in ("gsA","gsB"):
+    for arm in ("gsHostA","gsHostB"):
         for i in (0,1):
             for rep in (1,2):
                 label=f"nw-40-d{i}-r{rep}_10_1_3";folder=RESULTS/arm/label
@@ -59,7 +59,7 @@ def run():
             result[other]=dict(k=k,sameGeometry=g==geometry,sameTriangles=t==tri,align=align,service=service)
         peers.append(dict(source=arm,k=j,peers=result))
     overhead={}
-    for a,b in (("A14","gsA"),("B15","gsB")):
+    for a,b in (("A14","gsHostA"),("B15","gsHostB")):
         label="speed40-overhead_10_1_3"
         t={arm:timing14.reduce(arm,label)["groups"]["visible"]["service"] for arm in (a,b)}
         overhead[a]=dict(aligned=compare14.aligned(a,b,label),timing=t)

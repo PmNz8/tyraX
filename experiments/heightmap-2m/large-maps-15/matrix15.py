@@ -57,13 +57,13 @@ def run(group):
         ref=Path(os.environ["H2ISO"])
         discs=(ref,WORK/"candidate.iso")
         for rep in (1,2):
-            seq=[("gsA",0),("gsB",1),("gsB",0),("gsA",1)]
+            seq=[("gsHostA",0),("gsHostB",1),("gsHostB",0),("gsHostA",1)]
             for arm,idx in (seq if rep==1 else reversed(seq)):
                 base.old.MEDIA=discs[idx]
                 launch(arm,f"nw-40-d{idx}-r{rep}_10_1_3")
         base.old.MEDIA=ref
-        pair("speed40-overhead_10_1_3","A14","gsA")
-        pair("speed40-overhead_10_1_3","B15","gsB",True)
+        pair("speed40-overhead_10_1_3","A14","gsHostA")
+        pair("speed40-overhead_10_1_3","B15","gsHostB",True)
     if group=="film":
         for arm in ("A14","B15"):launch(arm,"nw-40-film_10_1_3_1006")
         for arm in ("A14x","bx15"):launch(arm,"cornerband-film_10_1_3_1006")
