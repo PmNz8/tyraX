@@ -1,0 +1,318 @@
+--- a/budget.hpp
++++ b/budget.hpp
+@@ -41,13 +41,12 @@
+         s.pack();assert(!s.m.overflow&&s.m.sent==delta[lo]);
+     }
+ #endif
+-    void visit(U id){
+-        I slot=s.at(level(id),ix(id),iz(id));
++    void visit(U id){visitSlot(s.at(level(id),ix(id),iz(id)));}
++    void visitSlot(I slot){
+         if(slot<0)return;
+         I k=s.remap[slot];
+         if(s.rank[k]!=Max)return;
+-        U parents[3];I length=p.deps(id,parents);
+-        for(I i=0;i<length;i++)visit(parents[i]);
++        for(auto parent:s.support15[slot])if(parent>=0)visitSlot(parent);
+         s.rank[k]=next++;
+     }
+     void order(){
+@@ -70,7 +69,7 @@
+         s.extras[14]=next;
+         for(I k=0;k<p.count;k++)visit(p.plan[k].k);
+         for(I k=0;k<s.n;k++){
+-            const Node& a=s.nodes[k];visit(code(a.e,a.i,a.j));
++            visitSlot(s.positions[k]);
+         }
+         assert(next==s.n);
+     }
+--- a/game.cpp
++++ b/game.cpp
+@@ -433,6 +433,17 @@
+         if(k%120==0||fence12::lastWait>=294912)
+             printf("H12 mark k=%u ticks=%u wait=%u\n",k,flip,fence12::lastWait);
+ #endif
++if(!route&&k%20==0){
++            const auto& held=pad.getPressed();
++            const auto left=pad.getLeftJoyPad(),right=pad.getRightJoyPad();
++            const U buttons=(!!held.DpadUp)|((!!held.DpadDown)<<1)|((!!held.DpadLeft)<<2)|
++                ((!!held.DpadRight)<<3)|((!!held.L1)<<4)|((!!held.R1)<<5)|((!!held.L2)<<6)|
++                ((!!held.Triangle)<<7)|((!!held.Square)<<8);
++            printf("H15 pad k=%u ok=%u bits=%u axes=%u,%u,%u,%u fly=%u fast=%u panel=%u reason=%u asked=%.4f moved=%.4f pos=%.3f,%.3f h=%.3f yaw=%.2f pages=%d busy=%u\n",
++                k,pad.isConnected(),buttons,left.h,left.v,right.h,right.v,a.fly,a.fast,arrival.pending,
++                foot.reason,foot.asked,foot.moved,a.x,a.z,a.h,a.yaw,media.n,media.pending);
++        }
++
+         if(route==27&&k%24==0)
+             printf("H12 input k=%u panel=%u pad=%u fast=%u fly=%u h=%.2f x=%.2f z=%.2f yaw=%.2f\n",
+                    k,arrival.pending,pad.isConnected(),a.fast,a.fly,a.h,a.x,a.z,a.yaw);
+--- a/picker.hpp
++++ b/picker.hpp
+@@ -162,7 +162,8 @@
+             // Project the centre ray onto the local horizontal plane. Protect
+             // the overhead budget with the same exact emitted triangle cap.
+             constexpr double rad=.017453292519943295;
+-            double reach=0.4*std::min(96.,h/std::tan(std::max(45.,pitch)*rad));
++            const double lead15=.4+.15*std::clamp((pitch-57.)*.25,0.,1.);
++            double reach=lead15*std::min(96.,h/std::tan(std::max(45.,pitch)*rad));
+             offsetX=I(std::round(reach*std::cos(yaw*rad)));
+             offsetZ=I(std::round(reach*std::sin(yaw*rad)));
+             cap=f.units;
+--- a/prefix.hpp
++++ b/prefix.hpp
+@@ -14,7 +14,8 @@
+ void range(I e,I i,I j,I first,I owner=-1){
+     if constexpr(Stats)++s.extras[18];
+     I size=1<<e,X=i*size*4,Z=j*size*4;
+-    if(s.cam.all!=1&&s.horizontal(float(X)-s.clip.x+size*2,float(Z)-s.clip.z+size*2,size*2)<0)return;
++    I zone=s.cam.all==1?1:s.horizontal(float(X)-s.clip.x+size*2,float(Z)-s.clip.z+size*2,size*2);
++    if(zone<0)return;
+     I t=s.childSlot(owner,e,i,j),end=t<0?s.n+1:1+s.rank[s.remap[t]];
+     assert(first<end);
+     I row=129,slot=-1;
+@@ -25,7 +26,7 @@
+         auto& g=s.grids[slot];I k=4*((j&1)*9+(i&1));
+         lo=g.lo.data()+k;hi=g.hi.data()+k;
+     }
+-    U mask=s.visibility(e,i,j,slot,X,Z,size,lo,hi,row);
++    U mask=s.visibility(e,i,j,slot,X,Z,size,lo,hi,row,zone);
+ if(mask){
+         const bool full=mask==65535;
+         add(first,end,full?32:2*__builtin_popcount(mask));
+--- a/surface.hpp
++++ b/surface.hpp
+@@ -69,6 +69,11 @@
+     Camera cam{};Metrics m{};
+     Index table;
+     Grid grids[Max];
++    struct Span15 {U key,shape,pass;std::uint16_t offset,count;};
++    Span15 spans15[81+4*Max]{};
++    U pass15=0;
++    bool valid15=false;
++    Record* bank15=nullptr;
+     I remap[Max],frame=0,n=0;
+     I desc[9]{},asc[9]{};
+     const Node* nodes=nullptr;
+@@ -81,13 +86,19 @@
+     std::int16_t neighbours[Max][4];
+ // Indexed by stable grid slot. Rebuild only when the published membership changes.
+ std::int16_t children[Max][4];
++std::int16_t support15[Max][3];
+ void linkChildren(){
+     for(auto& child:children) std::fill_n(child,4,std::int16_t(-1));
+     for(I k=0;k<n;++k){
+         const auto& t=nodes[k];
++        auto* dep=support15[positions[k]];
++        dep[0]=dep[1]=dep[2]=-1;
+         if(t.e==8) continue;
+         I parent=at(t.e+1,t.i/2,t.j/2);
+         assert(parent>=0);
++        dep[0]=parent;
++        dep[1]=at(t.e+1,t.i/2+((t.i&1)?1:-1),t.j/2);
++        dep[2]=at(t.e+1,t.i/2,t.j/2+((t.j&1)?1:-1));
+         children[parent][(t.i&1)*2+(t.j&1)]=positions[k];
+     }
+ }
+@@ -157,6 +168,7 @@
+         bool sameSet=!c.reset&&count==n&&cam.u==c.u&&cam.v==c.v&&cam.n==c.n;
+ #endif
+         cam=c;m={};n=count;nodes=data;base=b;output=tiles;stream=bank;
++        valid15=!c.reset&&bank15==bank;bank15=bank;
+         emergency=false;take=Max;counting=false;std::fill(extras,extras+22,0);
+         std::fill(perLevel,perLevel+9,0);
+         std::fill(asc,asc+9,0);
+@@ -533,9 +545,13 @@
+     void face(Point a,Point b,Point c,I nx,I nz){
+         if(nx==1&&nz==1){H6_SPAN(SimpleFace);triangle(a,b,c);return;}
+         H6_SPAN(SplitFace);
+-        Point first=mix(a,c,1,nz);
+-        for(I u=0;u<nx;u++)triangle(mix(a,b,u,nx),mix(a,b,u+1,nx),first);
+-        for(I v=1;v<nz;v++)triangle(mix(a,c,v,nz),b,mix(a,c,v+1,nz));
++        // Published grids are dyadic. Keep the original edge interpolation and winding.
++        const Point first=mix(a,c,1,nz);
++        if(nx==2){
++            const auto middle=mix(a,b,1,2);
++            triangle(a,middle,first);triangle(middle,mix(a,b,1,1),first);
++        }else triangle(a,mix(a,b,1,1),first);
++        if(nz==2)triangle(first,b,mix(a,c,1,1));
+     }
+     I ratio(I e,I i,I j){
+         H6_SPAN(Adjacency);
+@@ -638,9 +654,35 @@
+             last={id,shape,frame,m.sent,0};
+         }
+ #endif
++// The only reusable bytes are the complete, untouched span at its original
++        // destination. A lower, disjoint write cursor cannot have overwritten it.
++        const I slot15=e==8?(i%9)*9+j%9:81+slot*4+(i&1)*2+(j&1);
++        auto& span15=spans15[slot15];
++        const I start15=m.sent;
++        const U key15=code(e,i,j);
++        const U shape15=visibleCells|(collapse<<16)|U((w-1)<<20|(east-1)<<21|(north-1)<<22|(south-1)<<23);
++        if(!counting){
++            const bool dirty=g&&(g->touched&(1u<<((j&1)*2+(i&1))));
++            if(valid15&&!dirty&&span15.pass==pass15-1&&span15.key==key15&&span15.shape==shape15
++               &&span15.count&&span15.offset==start15&&start15+span15.count<=cam.cap){
++                span15.pass=pass15;m.sent+=span15.count;
++                if constexpr(Stats){
++                    const I extra=span15.count-2*__builtin_popcount(visibleCells);
++                    m.extra+=extra;perLevel[e]+=span15.count;
++                    m.stored+=32+4*(w+east+north+south-4);
++                }
++                return;
++            }
++            span15={key15,shape15,pass15,std::uint16_t(start15),0};
++        }
++
+         if constexpr(Stats)m.stored+=32+4*(w+east+north+south-4);
+ #if !H5_FAST
+         if(!visible(X,Z,4*s)){if constexpr(Stats)m.rejected+=16;return;}
++#endif
++#if H5_DIRECT && (H8_OPT & 1)
++        alignas(16) float x15[5];
++        for(I u=0;u<5;++u)x15[u]=float(X+u*s-16384);
+ #endif
+         for(I z=0;z<4;z++)for(I x=0;x<4;x++){
+ #if H5_DIRECT && (H8_OPT & 1)
+@@ -648,20 +690,76 @@
+             // vertices. Expand it once, in the original anti-diagonal order.
+             if(!x&&!counting&&(w|east)==1&&(z!=0||north==1)&&(z!=3||south==1)
+                &&((visibleCells>>(4*z))&15)==15&&m.sent+8<=cam.cap){
+-                alignas(16) Record pair[10];
+-                for(I v=0;v<2;v++)for(I u=0;u<5;u++)
+-                    pair[5*v+u].set(X+u*s-16384,heights[pitch*(z+v)+u],Z+(z+v)*s-16384,1);
++
++                const float* upper=heights+z*pitch;
++                const float* lower=upper+pitch;
++                const float z0=float(Z+z*s-16384),z1=float(Z+(z+1)*s-16384);
++                U bits0,bits1;__builtin_memcpy(&bits0,&z0,4);__builtin_memcpy(&bits1,&z1,4);
++                const std::uint64_t one=std::uint64_t(0x3f800000u)<<32;
++                const auto zw0=one|bits0,zw1=one|bits1;
+                 auto* dst=stream+m.sent*3;
+                 asm volatile(
+-                    "lq $8,0(%0)\n\t" "lq $9,16(%0)\n\t" "lq $10,80(%0)\n\t" "lq $11,96(%0)\n\t"
+-                    "sq $8,0(%1)\n\t" "sq $9,16(%1)\n\t" "sq $10,32(%1)\n\t" "sq $11,48(%1)\n\t" "sq $10,64(%1)\n\t" "sq $9,80(%1)\n\t"
+-                    "lq $8,32(%0)\n\t" "lq $10,112(%0)\n\t"
+-                    "sq $9,96(%1)\n\t" "sq $8,112(%1)\n\t" "sq $11,128(%1)\n\t" "sq $10,144(%1)\n\t" "sq $11,160(%1)\n\t" "sq $8,176(%1)\n\t"
+-                    "lq $9,48(%0)\n\t" "lq $11,128(%0)\n\t"
+-                    "sq $8,192(%1)\n\t" "sq $9,208(%1)\n\t" "sq $10,224(%1)\n\t" "sq $11,240(%1)\n\t" "sq $10,256(%1)\n\t" "sq $9,272(%1)\n\t"
+-                    "lq $8,64(%0)\n\t" "lq $10,144(%0)\n\t"
+-                    "sq $9,288(%1)\n\t" "sq $8,304(%1)\n\t" "sq $11,320(%1)\n\t" "sq $10,336(%1)\n\t" "sq $11,352(%1)\n\t" "sq $8,368(%1)\n\t"
+-                    : : "r"(pair),"r"(dst) : "$8","$9","$10","$11","memory");
++                    "lw $12,0(%[x])\n\t"
++                    "lw $8,0(%[upper])\n\t"
++                    "lw $9,0(%[lower])\n\t"
++                    "pextlw $8,$8,$12\n\t"
++                    "pextlw $9,$9,$12\n\t"
++                    "pcpyld $8,%[zw0],$8\n\t"
++                    "pcpyld $9,%[zw1],$9\n\t"
++                    "lw $12,4(%[x])\n\t"
++                    "lw $10,4(%[upper])\n\t"
++                    "lw $11,4(%[lower])\n\t"
++                    "pextlw $10,$10,$12\n\t"
++                    "pextlw $11,$11,$12\n\t"
++                    "pcpyld $10,%[zw0],$10\n\t"
++                    "pcpyld $11,%[zw1],$11\n\t"
++                    "sq $8,0(%[dst])\n\t"
++                    "sq $10,16(%[dst])\n\t"
++                    "sq $9,32(%[dst])\n\t"
++                    "sq $11,48(%[dst])\n\t"
++                    "sq $9,64(%[dst])\n\t"
++                    "sq $10,80(%[dst])\n\t"
++                    "lw $12,8(%[x])\n\t"
++                    "lw $8,8(%[upper])\n\t"
++                    "lw $9,8(%[lower])\n\t"
++                    "pextlw $8,$8,$12\n\t"
++                    "pextlw $9,$9,$12\n\t"
++                    "pcpyld $8,%[zw0],$8\n\t"
++                    "pcpyld $9,%[zw1],$9\n\t"
++                    "sq $10,96(%[dst])\n\t"
++                    "sq $8,112(%[dst])\n\t"
++                    "sq $11,128(%[dst])\n\t"
++                    "sq $9,144(%[dst])\n\t"
++                    "sq $11,160(%[dst])\n\t"
++                    "sq $8,176(%[dst])\n\t"
++                    "lw $12,12(%[x])\n\t"
++                    "lw $10,12(%[upper])\n\t"
++                    "lw $11,12(%[lower])\n\t"
++                    "pextlw $10,$10,$12\n\t"
++                    "pextlw $11,$11,$12\n\t"
++                    "pcpyld $10,%[zw0],$10\n\t"
++                    "pcpyld $11,%[zw1],$11\n\t"
++                    "sq $8,192(%[dst])\n\t"
++                    "sq $10,208(%[dst])\n\t"
++                    "sq $9,224(%[dst])\n\t"
++                    "sq $11,240(%[dst])\n\t"
++                    "sq $9,256(%[dst])\n\t"
++                    "sq $10,272(%[dst])\n\t"
++                    "lw $12,16(%[x])\n\t"
++                    "lw $8,16(%[upper])\n\t"
++                    "lw $9,16(%[lower])\n\t"
++                    "pextlw $8,$8,$12\n\t"
++                    "pextlw $9,$9,$12\n\t"
++                    "pcpyld $8,%[zw0],$8\n\t"
++                    "pcpyld $9,%[zw1],$9\n\t"
++                    "sq $10,288(%[dst])\n\t"
++                    "sq $8,304(%[dst])\n\t"
++                    "sq $11,320(%[dst])\n\t"
++                    "sq $9,336(%[dst])\n\t"
++                    "sq $11,352(%[dst])\n\t"
++                    "sq $8,368(%[dst])\n\t"
++                    : : [x]"r"(x15),[upper]"r"(upper),[lower]"r"(lower),[zw0]"r"(zw0),[zw1]"r"(zw1),[dst]"r"(dst)
++                    : "$8","$9","$10","$11","$12","memory");
+                 m.sent+=8;
+                 if constexpr(Stats)perLevel[e]+=8;
+                 break;
+@@ -701,6 +799,7 @@
+ #if H10_FLAGS & 128
+         if(full)last.count=m.sent-last.offset;
+ #endif
++        if(!counting&&!m.overflow)span15.count=std::uint16_t(m.sent-start15);
+     }
+     void rewind(){
+ #if H5_FAST
+@@ -710,9 +809,11 @@
+         std::fill_n(perLevel,9,0);
+     }
+     void pack(){
++        ++pass15;
+         H6_SPAN(Emit);
+         for(I i=std::max(cam.u/1024,(I(cam.x)-cam.r)/1024);i<std::min((cam.u+cam.n)/1024,(I(cam.x)+cam.r)/1024+1);i++)
+             for(I j=std::max(cam.v/1024,(I(cam.z)-cam.r)/1024);j<std::min((cam.v+cam.n)/1024,(I(cam.z)+cam.r)/1024+1);j++)emit(8,i,j);
++        valid15=false;
+         if constexpr(!Stats)return;
+         m.packets=(m.sent+31)/32;
+         m.tri2=perLevel[1];m.tri4=perLevel[2];m.tri8=perLevel[3];m.tri16=perLevel[4];
+--- a/visibility.hpp
++++ b/visibility.hpp
+@@ -119,11 +119,11 @@
+         saveMask(key,possible,gap);
+         return possible;
+     }
+-U classify(I X,I Z,I size,const float* lo,const float* hi,I row,I key){
++U classify(I X,I Z,I size,const float* lo,const float* hi,I row,I key,I zone){
+     H6_SPAN(Classify);
+     if(cam.all==1)return 65535;
+     float h=2*size,x=float(X)-clip.x+h,z=float(Z)-clip.z+h;
+-    I zone=horizontal(x,z,h);
++    if(zone==-2)zone=horizontal(x,z,h);
+     if(zone<0)return 0;
+     // The horizontal sector rejects leaves before fetching any heights.
+     // The local vertical interval uses all 25 pairs of bounds.
+@@ -225,14 +225,14 @@
+     }
+     return bits;
+ }
+-U visibility(I e,I i,I j,I slot,I X,I Z,I size,const float* lo,const float* hi,I row){
++U visibility(I e,I i,I j,I slot,I X,I Z,I size,const float* lo,const float* hi,I row,I zone=-2){
+     if(cam.all==1)return 65535;
+ #if H5_REUSE
+     I idx=e==8?(i%9)*9+j%9:81+slot*4+(i&1)*2+(j&1);
+     U& entry=masks[idx];
+     if(entry){if constexpr(Stats)++extras[19];return entry&65535u;}
+ #endif
+-    U bits=classify(X,Z,size,lo,hi,row,slot<0?-1:slot*4+(i&1)*2+(j&1));
++    U bits=classify(X,Z,size,lo,hi,row,slot<0?-1:slot*4+(i&1)*2+(j&1),zone);
+ #if H5_REUSE
+     entry=65536|bits;
+ #endif

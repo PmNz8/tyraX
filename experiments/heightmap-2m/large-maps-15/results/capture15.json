@@ -1,0 +1,338 @@
+{
+  "builds": {
+    "filmA": {
+      "control": "A14",
+      "new": "d71e2559b2df0d4c56fce7408bebb14bbbb6b326826b4375ebe94c4150610bd5",
+      "old": "e3f53fda39e8e7b71faca7d1fa54ff12367bd3b9441cd10bfbb9fa1c7143801b",
+      "onlyChangedFile": "game.cpp",
+      "stagingBytes": 28672
+    },
+    "filmAX": {
+      "control": "ax15",
+      "new": "182d1b5a20c6d9d6d221925e4d767927ea40ec5ded7c8aa0345b4872ac402004",
+      "old": "2f4edded9cbb316626fd9eb691c4e55723a97e6583c494791ca98ef1cadee7df",
+      "onlyChangedFile": "game.cpp",
+      "stagingBytes": 28672
+    },
+    "filmB": {
+      "control": "B15",
+      "new": "d71e2559b2df0d4c56fce7408bebb14bbbb6b326826b4375ebe94c4150610bd5",
+      "old": "e3f53fda39e8e7b71faca7d1fa54ff12367bd3b9441cd10bfbb9fa1c7143801b",
+      "onlyChangedFile": "game.cpp",
+      "stagingBytes": 28672
+    },
+    "filmBX": {
+      "control": "bx15",
+      "new": "182d1b5a20c6d9d6d221925e4d767927ea40ec5ded7c8aa0345b4872ac402004",
+      "old": "2f4edded9cbb316626fd9eb691c4e55723a97e6583c494791ca98ef1cadee7df",
+      "onlyChangedFile": "game.cpp",
+      "stagingBytes": 28672
+    }
+  },
+  "cause": "Guest readback overwrote the first 28,672 bytes of the positions bank used across updates. A private aligned readback band restores every comparable GS frame.",
+  "controls": {
+    "cornerband-film_10_1_3_1006": {
+      "identical": 71,
+      "moving": 23,
+      "pairs": 71
+    },
+    "nw-40-film_10_1_3_1006": {
+      "identical": 658,
+      "moving": 457,
+      "pairs": 658
+    }
+  },
+  "interior": {
+    "identical": 190,
+    "moving": 49,
+    "pairs": 190
+  },
+  "native": {
+    "minA": {
+      "comparison": "Native captures use independent times. Nearest film steps are approximate RGB matches at 64 square, with resized aspect.",
+      "disc": "f254d0d92a5c6d91f5ccae7c0852e0a3763b85b074fc688ce1b016218fc1f796",
+      "elf": "9ecd8f4bd160b14754a0b2e5381c53f17780a4cc84a609b9a94873cca6d6fc62",
+      "frames": [
+        {
+          "file": "capture-00.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 0.058024088541666664,
+          "nearestFilmStep": 0,
+          "width": 640
+        },
+        {
+          "file": "capture-01.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 0.2533365885416667,
+          "nearestFilmStep": 198,
+          "width": 640
+        },
+        {
+          "file": "capture-02.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 10.707600911458334,
+          "nearestFilmStep": 414,
+          "width": 640
+        },
+        {
+          "file": "capture-03.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 0.22265625,
+          "nearestFilmStep": 606,
+          "width": 640
+        },
+        {
+          "file": "capture-04.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 10.705810546875,
+          "nearestFilmStep": 816,
+          "width": 640
+        },
+        {
+          "file": "capture-05.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 12.377115885416666,
+          "nearestFilmStep": 1032,
+          "width": 640
+        },
+        {
+          "file": "capture-06.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 0.19156901041666666,
+          "nearestFilmStep": 1248,
+          "width": 640
+        },
+        {
+          "file": "capture-07.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 0.7020670572916666,
+          "nearestFilmStep": 1410,
+          "width": 640
+        },
+        {
+          "file": "capture-08.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 0.3031412760416667,
+          "nearestFilmStep": 1512,
+          "width": 640
+        },
+        {
+          "file": "capture-09.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 2.8999837239583335,
+          "nearestFilmStep": 1698,
+          "width": 640
+        },
+        {
+          "file": "capture-10.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 11.942138671875,
+          "nearestFilmStep": 1896,
+          "width": 640
+        },
+        {
+          "file": "capture-11.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 0.2516276041666667,
+          "nearestFilmStep": 2100,
+          "width": 640
+        },
+        {
+          "file": "capture-12.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 4.156819661458333,
+          "nearestFilmStep": 2298,
+          "width": 640
+        },
+        {
+          "file": "capture-13.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 5.2421875,
+          "nearestFilmStep": 2484,
+          "width": 640
+        },
+        {
+          "file": "capture-14.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 5.935709635416667,
+          "nearestFilmStep": 2688,
+          "width": 640
+        },
+        {
+          "file": "capture-15.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 6.484781901041667,
+          "nearestFilmStep": 2868,
+          "width": 640
+        },
+        {
+          "file": "capture-16.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 4.594075520833333,
+          "nearestFilmStep": 3042,
+          "width": 640
+        },
+        {
+          "file": "capture-17.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 5.689697265625,
+          "nearestFilmStep": 3222,
+          "width": 640
+        },
+        {
+          "file": "capture-18.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 0.3646647135416667,
+          "nearestFilmStep": 3420,
+          "width": 640
+        },
+        {
+          "file": "capture-19.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 0.780517578125,
+          "nearestFilmStep": 3966,
+          "width": 640
+        },
+        {
+          "file": "capture-20.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 0.5745442708333334,
+          "nearestFilmStep": 3948,
+          "width": 640
+        }
+      ],
+      "guestPhotography": 0,
+      "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+      "samples": 21
+    },
+    "minB": {
+      "comparison": "Native captures use independent times. Nearest film steps are approximate RGB matches at 64 square, with resized aspect.",
+      "disc": "95872d5580cc7c9e141a1e9a64d806e90b20aa114272817e19e2346a4ba6608b",
+      "elf": "7d1cadca08751077ecb3646ac51650de7e2b5229feedbeae85007b9bc95dc648",
+      "frames": [
+        {
+          "file": "capture-00.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 0.058024088541666664,
+          "nearestFilmStep": 0,
+          "width": 640
+        },
+        {
+          "file": "capture-01.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 11.638509114583334,
+          "nearestFilmStep": 246,
+          "width": 640
+        },
+        {
+          "file": "capture-02.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 8.571695963541666,
+          "nearestFilmStep": 492,
+          "width": 640
+        },
+        {
+          "file": "capture-03.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 12.209554036458334,
+          "nearestFilmStep": 738,
+          "width": 640
+        },
+        {
+          "file": "capture-04.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 13.170003255208334,
+          "nearestFilmStep": 1050,
+          "width": 640
+        },
+        {
+          "file": "capture-05.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 0.16341145833333334,
+          "nearestFilmStep": 1224,
+          "width": 640
+        },
+        {
+          "file": "capture-06.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 0.2994791666666667,
+          "nearestFilmStep": 1422,
+          "width": 640
+        },
+        {
+          "file": "capture-07.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 4.368326822916667,
+          "nearestFilmStep": 1698,
+          "width": 640
+        },
+        {
+          "file": "capture-08.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 5.386393229166667,
+          "nearestFilmStep": 1956,
+          "width": 640
+        },
+        {
+          "file": "capture-09.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 12.315104166666666,
+          "nearestFilmStep": 2184,
+          "width": 640
+        },
+        {
+          "file": "capture-10.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 5.1259765625,
+          "nearestFilmStep": 2430,
+          "width": 640
+        },
+        {
+          "file": "capture-11.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 6.460530598958333,
+          "nearestFilmStep": 2658,
+          "width": 640
+        },
+        {
+          "file": "capture-12.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 4.7138671875,
+          "nearestFilmStep": 2892,
+          "width": 640
+        },
+        {
+          "file": "capture-13.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 3.9066569010416665,
+          "nearestFilmStep": 3120,
+          "width": 640
+        },
+        {
+          "file": "capture-14.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 6.518961588541667,
+          "nearestFilmStep": 3342,
+          "width": 640
+        },
+        {
+          "file": "capture-15.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 0.76513671875,
+          "nearestFilmStep": 3978,
+          "width": 640
+        },
+        {
+          "file": "capture-16.png",
+          "height": 427,
+          "meanAbsoluteRGB64": 0.5564778645833334,
+          "nearestFilmStep": 3588,
+          "width": 640
+        }
+      ],
+      "guestPhotography": 0,
+      "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+      "samples": 17
+    }
+  }
+}
