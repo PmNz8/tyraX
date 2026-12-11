@@ -1,0 +1,4951 @@
+{
+  "VRAM": 2998272,
+  "controller": {
+    "complete": true,
+    "edges": 28,
+    "maxX": 32562.487,
+    "minZ": 7639.232,
+    "samples": 1475,
+    "stalls": [
+      {
+        "k": 5360,
+        "phase": "north",
+        "record": 268
+      }
+    ]
+  },
+  "dragons": {
+    "A14": {
+      "all": {
+        "below": 0,
+        "belowZero": 13,
+        "grounded": 478,
+        "minClearance": -0.0008310216746849619,
+        "offscreen": 0,
+        "poses": 6962,
+        "vertices": 1998094,
+        "worstFrame": 0.8623501438714337
+      },
+      "flying": {
+        "below": 0,
+        "belowZero": 13,
+        "grounded": 38,
+        "minClearance": -0.0008310216746849619,
+        "offscreen": 0,
+        "poses": 6422,
+        "vertices": 1843114,
+        "worstFrame": 0.8623501438714337
+      },
+      "transition": {
+        "below": 0,
+        "belowZero": 0,
+        "grounded": 0,
+        "minClearance": 0.06758232997913183,
+        "offscreen": 0,
+        "poses": 100,
+        "vertices": 28700,
+        "worstFrame": 0.8167373024888759
+      },
+      "walking": {
+        "below": 0,
+        "belowZero": 0,
+        "grounded": 440,
+        "minClearance": 0.00020039079504385882,
+        "offscreen": 0,
+        "poses": 440,
+        "vertices": 126280,
+        "worstFrame": 0.7268790645173471
+      }
+    },
+    "B15": {
+      "all": {
+        "below": 0,
+        "belowZero": 13,
+        "grounded": 478,
+        "minClearance": -0.0008310216746849619,
+        "offscreen": 0,
+        "poses": 6962,
+        "vertices": 1998094,
+        "worstFrame": 0.8623501438714337
+      },
+      "flying": {
+        "below": 0,
+        "belowZero": 13,
+        "grounded": 38,
+        "minClearance": -0.0008310216746849619,
+        "offscreen": 0,
+        "poses": 6422,
+        "vertices": 1843114,
+        "worstFrame": 0.8623501438714337
+      },
+      "transition": {
+        "below": 0,
+        "belowZero": 0,
+        "grounded": 0,
+        "minClearance": 0.06758232997913183,
+        "offscreen": 0,
+        "poses": 100,
+        "vertices": 28700,
+        "worstFrame": 0.8167373024888759
+      },
+      "walking": {
+        "below": 0,
+        "belowZero": 0,
+        "grounded": 440,
+        "minClearance": 0.00020039079504385882,
+        "offscreen": 0,
+        "poses": 440,
+        "vertices": 126280,
+        "worstFrame": 0.7268790645173471
+      }
+    }
+  },
+  "gs": {
+    "gsHostA/nw-40-d0-r1_10_1_3": {
+      "exposure": 3941,
+      "late": 1,
+      "lost": 1,
+      "maxAlign": 18.580061170789932,
+      "waitOver2": 3
+    },
+    "gsHostA/nw-40-d0-r2_10_1_3": {
+      "exposure": 3941,
+      "late": 0,
+      "lost": 0,
+      "maxAlign": 2.2362772623697915,
+      "waitOver2": 1
+    },
+    "gsHostA/nw-40-d1-r1_10_1_3": {
+      "exposure": 3941,
+      "late": 0,
+      "lost": 0,
+      "maxAlign": 1.5011054144965277,
+      "waitOver2": 0
+    },
+    "gsHostA/nw-40-d1-r2_10_1_3": {
+      "exposure": 3941,
+      "late": 0,
+      "lost": 0,
+      "maxAlign": 6.153357611762153,
+      "waitOver2": 1
+    },
+    "gsHostB/nw-40-d0-r1_10_1_3": {
+      "exposure": 3941,
+      "late": 0,
+      "lost": 0,
+      "maxAlign": 1.4080844455295138,
+      "waitOver2": 0
+    },
+    "gsHostB/nw-40-d0-r2_10_1_3": {
+      "exposure": 3941,
+      "late": 0,
+      "lost": 0,
+      "maxAlign": 1.6304287380642362,
+      "waitOver2": 0
+    },
+    "gsHostB/nw-40-d1-r1_10_1_3": {
+      "exposure": 3941,
+      "late": 0,
+      "lost": 0,
+      "maxAlign": 1.2910359700520833,
+      "waitOver2": 0
+    },
+    "gsHostB/nw-40-d1-r2_10_1_3": {
+      "exposure": 3941,
+      "late": 1,
+      "lost": 1,
+      "maxAlign": 23.203067355685764,
+      "waitOver2": 2
+    }
+  },
+  "maxNodes": 192,
+  "maxPages": 51,
+  "maxTriangles": 7168,
+  "motion": {
+    "A14": {
+      "maxPixels": 0.39485655904887895,
+      "overPixel": 0,
+      "samples": 424848
+    },
+    "A14x": {
+      "maxPixels": 0.17697274599111962,
+      "overPixel": 0,
+      "samples": 570832
+    },
+    "B15": {
+      "maxPixels": 0.39485655904887895,
+      "overPixel": 0,
+      "samples": 424848
+    },
+    "ax15": {
+      "maxPixels": 0.34748678651717885,
+      "overPixel": 0,
+      "samples": 551965
+    },
+    "bx15": {
+      "maxPixels": 0.36461520917671403,
+      "overPixel": 0,
+      "samples": 1122653
+    }
+  },
+  "process": {
+    "A14": 6311936,
+    "B15": 6340608,
+    "cap": 6340608
+  },
+  "quality": {
+    "A14/NW": {
+      "M1": {
+        "correct": 40698968,
+        "failed": 1654,
+        "hits": 41493820,
+        "maxStreak": 61,
+        "na": 0,
+        "passed": 19296,
+        "worstPct": 81.15577889447236
+      },
+      "geometry": {
+        "correct": 41425274,
+        "failed": 0,
+        "hits": 41493820,
+        "maxStreak": 0,
+        "na": 0,
+        "passed": 20950,
+        "worstPct": 98.90929965556832
+      },
+      "samples": {
+        "terrainA/nw-20-q1_10_1_0": {
+          "M1": {
+            "badCauses": {
+              "budget": 12,
+              "geometry": 3582,
+              "lod": 1,
+              "phase": 190,
+              "source": 0
+            },
+            "correct": 12750966,
+            "failed": 440,
+            "hits": 12988703,
+            "longest": 61,
+            "na": 0,
+            "passed": 6097,
+            "worst": [
+              3233,
+              323,
+              398
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 12967499,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                64,
+                1739.0807257758247
+              ],
+              "firstG95": [
+                43,
+                1388.7300550672744
+              ],
+              "ready": [
+                26,
+                1105.112748887804
+              ],
+              "reveal": [
+                63,
+                1722.3973727756077
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            98.90929965556832,
+            99.07834101382488,
+            99.35476298652128,
+            99.85590778097983,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 12988703,
+          "last256": {
+            "badCauses": {},
+            "correct": 531200,
+            "failed": 0,
+            "hits": 532736,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              6344,
+              2075,
+              2081
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 6537,
+          "scoredCuts": 6600,
+          "seam": 3.0517578125e-05,
+          "updates": 6600,
+          "witness": 0,
+          "worst": [
+            4132,
+            1723,
+            1742
+          ]
+        },
+        "terrainA/nw-20-q2_10_1_0": {
+          "M1": {
+            "badCauses": {
+              "budget": 12,
+              "geometry": 3582,
+              "lod": 1,
+              "phase": 190,
+              "source": 0
+            },
+            "correct": 12750966,
+            "failed": 440,
+            "hits": 12988703,
+            "longest": 61,
+            "na": 0,
+            "passed": 6097,
+            "worst": [
+              3233,
+              323,
+              398
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 12967499,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                64,
+                1739.0807257758247
+              ],
+              "firstG95": [
+                43,
+                1388.7300550672744
+              ],
+              "ready": [
+                26,
+                1105.112748887804
+              ],
+              "reveal": [
+                63,
+                1722.3973727756077
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            98.90929965556832,
+            99.07834101382488,
+            99.35476298652128,
+            99.85590778097983,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 12988703,
+          "last256": {
+            "badCauses": {},
+            "correct": 531200,
+            "failed": 0,
+            "hits": 532736,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              6344,
+              2075,
+              2081
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 6537,
+          "scoredCuts": 6600,
+          "seam": 3.0517578125e-05,
+          "updates": 6600,
+          "witness": 0,
+          "worst": [
+            4132,
+            1723,
+            1742
+          ]
+        },
+        "terrainA/nw-40-q1_10_1_0": {
+          "M1": {
+            "badCauses": {
+              "budget": 3,
+              "geometry": 3125,
+              "lod": 6,
+              "phase": 190,
+              "source": 0
+            },
+            "correct": 7598518,
+            "failed": 387,
+            "hits": 7758207,
+            "longest": 47,
+            "na": 0,
+            "passed": 3551,
+            "worst": [
+              1789,
+              514,
+              604
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 7745138,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                63,
+                1739.0807223849827
+              ],
+              "firstG95": [
+                42,
+                1388.7300550672742
+              ],
+              "ready": [
+                26,
+                1121.7960883246526
+              ],
+              "reveal": [
+                62,
+                1722.3973659939236
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            98.91117478510029,
+            99.1159844235987,
+            99.41072480848557,
+            99.84059511158343,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 7758207,
+          "last256": {
+            "badCauses": {},
+            "correct": 531200,
+            "failed": 0,
+            "hits": 532736,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              3744,
+              2075,
+              2081
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 3938,
+          "scoredCuts": 4000,
+          "seam": 3.0517578125e-05,
+          "updates": 4000,
+          "witness": 0,
+          "worst": [
+            2473,
+            1726,
+            1745
+          ]
+        },
+        "terrainA/nw-40-q2_10_1_0": {
+          "M1": {
+            "badCauses": {
+              "budget": 3,
+              "geometry": 3125,
+              "lod": 6,
+              "phase": 190,
+              "source": 0
+            },
+            "correct": 7598518,
+            "failed": 387,
+            "hits": 7758207,
+            "longest": 47,
+            "na": 0,
+            "passed": 3551,
+            "worst": [
+              1789,
+              514,
+              604
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 7745138,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                63,
+                1739.0807223849827
+              ],
+              "firstG95": [
+                42,
+                1388.7300550672742
+              ],
+              "ready": [
+                26,
+                1121.7960883246526
+              ],
+              "reveal": [
+                62,
+                1722.3973659939236
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            98.91117478510029,
+            99.1159844235987,
+            99.41072480848557,
+            99.84059511158343,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 7758207,
+          "last256": {
+            "badCauses": {},
+            "correct": 531200,
+            "failed": 0,
+            "hits": 532736,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              3744,
+              2075,
+              2081
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 3938,
+          "scoredCuts": 4000,
+          "seam": 3.0517578125e-05,
+          "updates": 4000,
+          "witness": 0,
+          "worst": [
+            2473,
+            1726,
+            1745
+          ]
+        }
+      }
+    },
+    "A14/boundaries": {
+      "M1": {
+        "correct": 55989480,
+        "failed": 4837,
+        "hits": 57558589,
+        "maxStreak": 405,
+        "na": 135,
+        "passed": 26215,
+        "worstPct": 0.0
+      },
+      "geometry": {
+        "correct": 57514328,
+        "failed": 0,
+        "hits": 57558589,
+        "maxStreak": 0,
+        "na": 135,
+        "passed": 31052,
+        "worstPct": 98.91117478510029
+      },
+      "samples": {
+        "A14/east-40-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 176,
+              "lod": 50,
+              "phase": 49,
+              "source": 0
+            },
+            "correct": 6138530,
+            "failed": 177,
+            "hits": 6261041,
+            "longest": 33,
+            "na": 0,
+            "passed": 3127,
+            "worst": [
+              1711,
+              1901,
+              2207
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 6257055,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                77,
+                1955.6884697808164
+              ],
+              "firstG95": [
+                53,
+                1555.287777370877
+              ],
+              "ready": [
+                35,
+                1254.987013075087
+              ],
+              "reveal": [
+                76,
+                1939.0051303439675
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.63669391462307,
+            99.76288845139219,
+            99.81859410430839,
+            99.95407577254991,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 6261041,
+          "last256": {
+            "badCauses": {},
+            "correct": 563456,
+            "failed": 0,
+            "hits": 564480,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              3124,
+              2201,
+              2205
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 3304,
+          "scoredCuts": 3380,
+          "seam": 3.0517578125e-05,
+          "updates": 3380,
+          "witness": 0,
+          "worst": [
+            2949,
+            2194,
+            2202
+          ]
+        },
+        "A14/ne-40-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 3,
+              "geometry": 127,
+              "lod": 2,
+              "phase": 29,
+              "source": 0
+            },
+            "correct": 7148777,
+            "failed": 83,
+            "hits": 7228452,
+            "longest": 12,
+            "na": 0,
+            "passed": 3854,
+            "worst": [
+              2173,
+              1460,
+              1603
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 7225443,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                64,
+                1738.804161919488
+              ],
+              "firstG95": [
+                42,
+                1371.7703009711372
+              ],
+              "ready": [
+                27,
+                1121.519958496094
+              ],
+              "reveal": [
+                63,
+                1722.120812310113
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.50124688279301,
+            99.75416070665916,
+            99.85237516985835,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 7228452,
+          "last256": {
+            "badCauses": {},
+            "correct": 458752,
+            "failed": 0,
+            "hits": 459264,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              3744,
+              1792,
+              1794
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 3937,
+          "scoredCuts": 4000,
+          "seam": 3.0517578125e-05,
+          "updates": 4000,
+          "witness": 0,
+          "worst": [
+            2253,
+            1596,
+            1604
+          ]
+        },
+        "A14/north-20-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 91,
+              "lod": 0,
+              "phase": 18,
+              "source": 0
+            },
+            "correct": 11172724,
+            "failed": 356,
+            "hits": 11436046,
+            "longest": 26,
+            "na": 0,
+            "passed": 5174,
+            "worst": [
+              2269,
+              2020,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 11434274,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                71,
+                1855.5886942545576
+              ],
+              "firstG95": [
+                61,
+                1688.7550930447053
+              ],
+              "ready": [
+                27,
+                1121.520219590929
+              ],
+              "reveal": [
+                70,
+                1838.9053446451826
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.6923076923077,
+            99.81481481481481,
+            99.89440337909187,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 11436046,
+          "last256": {
+            "badCauses": {},
+            "correct": 589824,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              5344,
+              2304,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 5530,
+          "scoredCuts": 5600,
+          "seam": 3.0517578125e-05,
+          "updates": 5600,
+          "witness": 0,
+          "worst": [
+            324,
+            1944,
+            1950
+          ]
+        },
+        "A14/nw-40-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 3,
+              "geometry": 3125,
+              "lod": 6,
+              "phase": 190,
+              "source": 0
+            },
+            "correct": 7596478,
+            "failed": 387,
+            "hits": 7756126,
+            "longest": 47,
+            "na": 0,
+            "passed": 3550,
+            "worst": [
+              1790,
+              514,
+              604
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 7743063,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                64,
+                1738.8046875000002
+              ],
+              "firstG95": [
+                43,
+                1388.4540506998699
+              ],
+              "ready": [
+                26,
+                1104.8367648654512
+              ],
+              "reveal": [
+                63,
+                1722.1213378906252
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            98.91117478510029,
+            99.11573108993448,
+            99.41072480848557,
+            99.84059511158343,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 7756126,
+          "last256": {
+            "badCauses": {},
+            "correct": 531200,
+            "failed": 0,
+            "hits": 532736,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              3744,
+              2075,
+              2081
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 3937,
+          "scoredCuts": 4000,
+          "seam": 3.0517578125e-05,
+          "updates": 4000,
+          "witness": 0,
+          "worst": [
+            2474,
+            1726,
+            1745
+          ]
+        },
+        "A14/se-40-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 255,
+              "lod": 0,
+              "phase": 41,
+              "source": 0
+            },
+            "correct": 5836544,
+            "failed": 1234,
+            "hits": 6063792,
+            "longest": 251,
+            "na": 24,
+            "passed": 2679,
+            "worst": [
+              1696,
+              1417,
+              1766
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 6060340,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                64,
+                1738.8053215874565
+              ],
+              "firstG95": [
+                44,
+                1405.1379428439668
+              ],
+              "ready": [
+                30,
+                1171.5705396864148
+              ],
+              "reveal": [
+                63,
+                1722.1219584147134
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.56927494615937,
+            99.77596981874846,
+            99.84544049459042,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 6063792,
+          "last256": {
+            "badCauses": {},
+            "correct": 496128,
+            "failed": 0,
+            "hits": 496896,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              3744,
+              1938,
+              1941
+            ]
+          },
+          "longest": 0,
+          "na": 24,
+          "passed": 3913,
+          "scoredCuts": 4000,
+          "seam": 3.0517578125e-05,
+          "updates": 4000,
+          "witness": 0,
+          "worst": [
+            2081,
+            1387,
+            1393
+          ]
+        },
+        "A14/south-40-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 2665,
+              "lod": 94,
+              "phase": 545,
+              "source": 0
+            },
+            "correct": 4989764,
+            "failed": 2140,
+            "hits": 5397469,
+            "longest": 405,
+            "na": 111,
+            "passed": 1054,
+            "worst": [
+              1471,
+              0,
+              4
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 5392014,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                76,
+                1939.0053439670148
+              ],
+              "firstG95": [
+                54,
+                1571.971483018664
+              ],
+              "ready": [
+                7,
+                787.8529357910159
+              ],
+              "reveal": [
+                75,
+                1922.3219841851137
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.57527135441246,
+            99.70526391101899,
+            99.7545409916544,
+            99.90272373540856,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 5397469,
+          "last256": {
+            "badCauses": {},
+            "correct": 525824,
+            "failed": 0,
+            "hits": 526336,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              3124,
+              2054,
+              2056
+            ]
+          },
+          "longest": 0,
+          "na": 111,
+          "passed": 3194,
+          "scoredCuts": 3380,
+          "seam": 3.0517578125e-05,
+          "updates": 3380,
+          "witness": 0,
+          "worst": [
+            1713,
+            2110,
+            2119
+          ]
+        },
+        "A14/sw-40-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 3,
+              "geometry": 365,
+              "lod": 8,
+              "phase": 61,
+              "source": 0
+            },
+            "correct": 7109304,
+            "failed": 221,
+            "hits": 7247977,
+            "longest": 31,
+            "na": 0,
+            "passed": 3715,
+            "worst": [
+              2154,
+              1277,
+              1497
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 7247033,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                65,
+                1755.4884033203127
+              ],
+              "firstG95": [
+                55,
+                1588.6549072265627
+              ],
+              "ready": [
+                28,
+                1138.203565809462
+              ],
+              "reveal": [
+                64,
+                1738.8050503200957
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.26931106471817,
+            99.72779570906214,
+            99.92651110774949,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 7247977,
+          "last256": {
+            "badCauses": {},
+            "correct": 478208,
+            "failed": 0,
+            "hits": 478208,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              3744,
+              1868,
+              1868
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 3936,
+          "scoredCuts": 4000,
+          "seam": 3.0517578125e-05,
+          "updates": 4000,
+          "witness": 0,
+          "worst": [
+            2266,
+            1902,
+            1916
+          ]
+        },
+        "A14/west-40-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 366,
+              "lod": 4,
+              "phase": 340,
+              "source": 0
+            },
+            "correct": 5997359,
+            "failed": 239,
+            "hits": 6167686,
+            "longest": 58,
+            "na": 0,
+            "passed": 3062,
+            "worst": [
+              2084,
+              1471,
+              1742
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 6155106,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                80,
+                2005.7389526367185
+              ],
+              "firstG95": [
+                56,
+                1605.3379211425781
+              ],
+              "ready": [
+                37,
+                1288.3538818359377
+              ],
+              "reveal": [
+                79,
+                1989.0555962456594
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.16492693110648,
+            99.36974789915966,
+            99.42708333333333,
+            99.90262901655306,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 6167686,
+          "last256": {
+            "badCauses": {},
+            "correct": 488704,
+            "failed": 0,
+            "hits": 491520,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              3124,
+              1909,
+              1920
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 3301,
+          "scoredCuts": 3380,
+          "seam": 3.0517578125e-05,
+          "updates": 3380,
+          "witness": 0,
+          "worst": [
+            2929,
+            1900,
+            1916
+          ]
+        }
+      }
+    },
+    "A14/east": {
+      "M1": {
+        "correct": 1778245,
+        "failed": 138,
+        "hits": 1825928,
+        "maxStreak": 60,
+        "na": 0,
+        "passed": 805,
+        "worstPct": 87.84781374219193
+      },
+      "geometry": {
+        "correct": 1825252,
+        "failed": 0,
+        "hits": 1825928,
+        "maxStreak": 0,
+        "na": 0,
+        "passed": 943,
+        "worstPct": 99.47698744769875
+      },
+      "samples": {
+        "A14/border-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 168,
+              "lod": 0,
+              "phase": 119,
+              "source": 0
+            },
+            "correct": 1778245,
+            "failed": 138,
+            "hits": 1825928,
+            "longest": 60,
+            "na": 0,
+            "passed": 805,
+            "worst": [
+              731,
+              1547,
+              1761
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 1825252,
+          "deep": 18,
+          "entry": [
+            {
+              "accepted": [
+                58,
+                1638.7056545681426
+              ],
+              "firstG95": [
+                43,
+                1388.4548882378472
+              ],
+              "ready": [
+                28,
+                1138.2040235731338
+              ],
+              "reveal": [
+                57,
+                1622.022169325087
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.47698744769875,
+            99.63293130571579,
+            99.80330362142284,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 1825928,
+          "last256": {
+            "badCauses": {},
+            "correct": 319010,
+            "failed": 0,
+            "hits": 319191,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              745,
+              1451,
+              1454
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 943,
+          "scoredCuts": 1000,
+          "seam": 3.0517578125e-05,
+          "updates": 1000,
+          "witness": 0,
+          "worst": [
+            708,
+            1902,
+            1912
+          ]
+        }
+      }
+    },
+    "A14/high": {
+      "M1": {
+        "correct": 18146714,
+        "failed": 3879,
+        "hits": 19120890,
+        "maxStreak": 354,
+        "na": 0,
+        "passed": 5302,
+        "worstPct": 66.75347222222223
+      },
+      "geometry": {
+        "correct": 19077872,
+        "failed": 17,
+        "hits": 19120890,
+        "maxStreak": 10,
+        "na": 0,
+        "passed": 9164,
+        "worstPct": 93.61979166666667
+      },
+      "samples": {
+        "A14x/approach-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 5,
+              "lod": 0,
+              "phase": 1,
+              "source": 0
+            },
+            "correct": 2290922,
+            "failed": 17,
+            "hits": 2313240,
+            "longest": 8,
+            "na": 0,
+            "passed": 1420,
+            "worst": [
+              669,
+              588,
+              664
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 2313148,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                64,
+                1738.8038465711809
+              ],
+              "firstG95": [
+                36,
+                1271.669620090061
+              ],
+              "ready": [
+                28,
+                1138.2027316623266
+              ],
+              "reveal": [
+                63,
+                1722.1204935709638
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.70845481049562,
+            99.84593502873074,
+            99.92102289383944,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 2313240,
+          "last256": {
+            "badCauses": {},
+            "correct": 328192,
+            "failed": 0,
+            "hits": 328192,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              1244,
+              1282,
+              1282
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 1437,
+          "scoredCuts": 1500,
+          "seam": 3.0517578125e-05,
+          "updates": 1500,
+          "witness": 0,
+          "worst": [
+            656,
+            342,
+            343
+          ]
+        },
+        "A14x/cornerband-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 0,
+              "lod": 588,
+              "phase": 0,
+              "source": 0
+            },
+            "correct": 1752385,
+            "failed": 431,
+            "hits": 1877760,
+            "longest": 83,
+            "na": 0,
+            "passed": 384,
+            "worst": [
+              144,
+              1538,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 1877077,
+          "deep": 20,
+          "entry": [
+            {
+              "accepted": [
+                86,
+                2105.8380499945747
+              ],
+              "firstG95": [
+                61,
+                1688.7537773980034
+              ],
+              "ready": [
+                18,
+                971.3690761990017
+              ],
+              "reveal": [
+                85,
+                2089.1546393500435
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.00173611111111,
+            99.18142361111111,
+            99.82638888888889,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 1877760,
+          "last256": {
+            "badCauses": {},
+            "correct": 589801,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              662,
+              2299,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 815,
+          "scoredCuts": 900,
+          "seam": 3.0517578125e-05,
+          "updates": 900,
+          "witness": 0,
+          "worst": [
+            195,
+            2281,
+            2304
+          ]
+        },
+        "A14x/interiorband-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 126,
+              "geometry": 2644,
+              "lod": 16509,
+              "phase": 28,
+              "source": 1282
+            },
+            "correct": 1965490,
+            "failed": 638,
+            "hits": 2126448,
+            "longest": 354,
+            "na": 0,
+            "passed": 286,
+            "worst": [
+              413,
+              1771,
+              2304
+            ]
+          },
+          "badCauses": {
+            "budget": 0,
+            "geometry": 87,
+            "lod": 2177,
+            "phase": 0,
+            "source": 0
+          },
+          "contact": 0.0,
+          "correct": 2104652,
+          "deep": 22,
+          "entry": [
+            {
+              "accepted": [
+                77,
+                1955.6885308159722
+              ],
+              "firstG95": [
+                60,
+                1672.0711602105034
+              ],
+              "ready": [
+                38,
+                1305.0367363823784
+              ],
+              "reveal": [
+                76,
+                1939.0051133897568
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 17,
+          "geomPct": [
+            93.61979166666667,
+            94.24739583333333,
+            96.62109375,
+            99.609375,
+            99.82638888888889,
+            99.95659722222223
+          ],
+          "heightWitness": 0.0,
+          "hits": 2126448,
+          "last256": {
+            "badCauses": {},
+            "correct": 588800,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              744,
+              2300,
+              2304
+            ]
+          },
+          "longest": 10,
+          "na": 0,
+          "passed": 907,
+          "scoredCuts": 1000,
+          "seam": 3.0517578125e-05,
+          "updates": 1000,
+          "witness": 0,
+          "worst": [
+            197,
+            2157,
+            2304
+          ]
+        },
+        "A14x/sideband-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 188,
+              "lod": 129,
+              "phase": 0,
+              "source": 0
+            },
+            "correct": 1781951,
+            "failed": 405,
+            "hits": 1897997,
+            "longest": 65,
+            "na": 0,
+            "passed": 419,
+            "worst": [
+              133,
+              1544,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 1897281,
+          "deep": 20,
+          "entry": [
+            {
+              "accepted": [
+                77,
+                1955.6878967285156
+              ],
+              "firstG95": [
+                49,
+                1488.553649902344
+              ],
+              "ready": [
+                42,
+                1371.7698974609377
+              ],
+              "reveal": [
+                76,
+                1939.0045471191406
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.69618055555556,
+            99.82638888888889,
+            99.86979166666667,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 1897997,
+          "last256": {
+            "badCauses": {},
+            "correct": 589333,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              664,
+              2299,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 824,
+          "scoredCuts": 900,
+          "seam": 3.0517578125e-05,
+          "updates": 900,
+          "witness": 0,
+          "worst": [
+            132,
+            2297,
+            2304
+          ]
+        },
+        "A14x/turncut-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 303,
+              "lod": 0,
+              "phase": 84,
+              "source": 0
+            },
+            "correct": 1839873,
+            "failed": 81,
+            "hits": 1850725,
+            "longest": 58,
+            "na": 0,
+            "passed": 1170,
+            "worst": [
+              760,
+              480,
+              634
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 1850276,
+          "deep": 19,
+          "entry": [
+            {
+              "accepted": [
+                50,
+                1505.23725382487
+              ],
+              "firstG95": [
+                33,
+                1221.6195712619358
+              ],
+              "ready": [
+                28,
+                1138.2027418348525
+              ],
+              "reveal": [
+                49,
+                1488.5539076063371
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            97.43589743589743,
+            98.421347614896,
+            99.4916494490358,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 1850725,
+          "last256": {
+            "badCauses": {},
+            "correct": 274432,
+            "failed": 0,
+            "hits": 274432,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              1044,
+              1072,
+              1072
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 1251,
+          "scoredCuts": 1300,
+          "seam": 3.0517578125e-05,
+          "updates": 1300,
+          "witness": 0,
+          "worst": [
+            754,
+            646,
+            663
+          ]
+        },
+        "ax15/highbank-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 0,
+              "lod": 2525,
+              "phase": 0,
+              "source": 17
+            },
+            "correct": 2055913,
+            "failed": 596,
+            "hits": 2211840,
+            "longest": 101,
+            "na": 0,
+            "passed": 364,
+            "worst": [
+              503,
+              1568,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 2208480,
+          "deep": 23,
+          "entry": [
+            {
+              "accepted": [
+                81,
+                2039.1058892144094
+              ],
+              "firstG95": [
+                70,
+                1855.5884772406682
+              ],
+              "ready": [
+                32,
+                1221.6200561523438
+              ],
+              "reveal": [
+                80,
+                2022.4225158691404
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            97.56944444444444,
+            98.35069444444444,
+            99.43576388888889,
+            99.91319444444444,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 2211840,
+          "last256": {
+            "badCauses": {},
+            "correct": 589261,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              811,
+              2299,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 960,
+          "scoredCuts": 1040,
+          "seam": 3.0517578125e-05,
+          "updates": 1040,
+          "witness": 0,
+          "worst": [
+            136,
+            2248,
+            2304
+          ]
+        },
+        "ax15/highorbit-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 102,
+              "geometry": 352,
+              "lod": 7266,
+              "phase": 2,
+              "source": 0
+            },
+            "correct": 2261679,
+            "failed": 829,
+            "hits": 2430720,
+            "longest": 275,
+            "na": 0,
+            "passed": 226,
+            "worst": [
+              611,
+              1634,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 2422435,
+          "deep": 25,
+          "entry": [
+            {
+              "accepted": [
+                96,
+                2272.672712537977
+              ],
+              "firstG95": [
+                73,
+                1888.9552341037324
+              ],
+              "ready": [
+                37,
+                1288.3537122938367
+              ],
+              "reveal": [
+                95,
+                2255.989332411024
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            97.30902777777777,
+            97.43923611111111,
+            97.82986111111111,
+            99.95659722222223,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 2430720,
+          "last256": {
+            "badCauses": {},
+            "correct": 589568,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              894,
+              2303,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 1055,
+          "scoredCuts": 1150,
+          "seam": 3.0517578125e-05,
+          "updates": 1150,
+          "witness": 0,
+          "worst": [
+            303,
+            2242,
+            2304
+          ]
+        },
+        "ax15/inlandarc-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 0,
+              "lod": 1566,
+              "phase": 0,
+              "source": 32
+            },
+            "correct": 2159566,
+            "failed": 444,
+            "hits": 2285568,
+            "longest": 75,
+            "na": 0,
+            "passed": 548,
+            "worst": [
+              110,
+              1762,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 2283318,
+          "deep": 24,
+          "entry": [
+            {
+              "accepted": [
+                89,
+                2155.8884718153213
+              ],
+              "firstG95": [
+                73,
+                1888.9545559353298
+              ],
+              "ready": [
+                46,
+                1438.5035976833767
+              ],
+              "reveal": [
+                88,
+                2139.205101860894
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            98.13368055555556,
+            98.78081597222223,
+            99.47916666666667,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 2285568,
+          "last256": {
+            "badCauses": {},
+            "correct": 589811,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              831,
+              2300,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 992,
+          "scoredCuts": 1080,
+          "seam": 3.0517578125e-05,
+          "updates": 1080,
+          "witness": 0,
+          "worst": [
+            520,
+            2261,
+            2304
+          ]
+        },
+        "ax15/reverseband-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 1565,
+              "lod": 3600,
+              "phase": 0,
+              "source": 5
+            },
+            "correct": 2038935,
+            "failed": 438,
+            "hits": 2126592,
+            "longest": 295,
+            "na": 0,
+            "passed": 485,
+            "worst": [
+              595,
+              1943,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 2121205,
+          "deep": 22,
+          "entry": [
+            {
+              "accepted": [
+                78,
+                1972.3714192708335
+              ],
+              "firstG95": [
+                68,
+                1805.5377536349827
+              ],
+              "ready": [
+                45,
+                1421.820254855686
+              ],
+              "reveal": [
+                77,
+                1955.6880018446182
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.04513888888889,
+            99.26215277777777,
+            99.26215277777777,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 2126592,
+          "last256": {
+            "badCauses": {},
+            "correct": 585472,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              744,
+              2287,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 923,
+          "scoredCuts": 1000,
+          "seam": 3.0517578125e-05,
+          "updates": 1000,
+          "witness": 0,
+          "worst": [
+            689,
+            2282,
+            2304
+          ]
+        }
+      }
+    },
+    "A14/regular": {
+      "M1": {
+        "correct": 14749854,
+        "failed": 4162,
+        "hits": 15627904,
+        "maxStreak": 272,
+        "na": 0,
+        "passed": 2956,
+        "worstPct": 82.89930555555556
+      },
+      "geometry": {
+        "correct": 15577610,
+        "failed": 0,
+        "hits": 15627904,
+        "maxStreak": 0,
+        "na": 0,
+        "passed": 7118,
+        "worstPct": 97.03476482617587
+      },
+      "samples": {
+        "A14/speed20-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 2602,
+              "lod": 8614,
+              "phase": 235,
+              "source": 4
+            },
+            "correct": 4945627,
+            "failed": 1200,
+            "hits": 5207989,
+            "longest": 116,
+            "na": 0,
+            "passed": 1172,
+            "worst": [
+              1156,
+              1910,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 3.2235551543635665e-06,
+          "correct": 5191738,
+          "deep": 3,
+          "entry": [
+            {
+              "accepted": [
+                181,
+                3690.757765028211
+              ],
+              "firstG95": [
+                77,
+                1955.6891276041663
+              ],
+              "ready": [
+                23,
+                1054.7872789171006
+              ],
+              "reveal": [
+                91,
+                2189.256300184462
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            97.03476482617587,
+            98.71081047453787,
+            99.03957351229074,
+            99.78378378378379,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 5207989,
+          "last256": {
+            "badCauses": {},
+            "correct": 589662,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              2388,
+              2301,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 2372,
+          "scoredCuts": 2552,
+          "seam": 3.0517578125e-05,
+          "updates": 2552,
+          "witness": 0,
+          "worst": [
+            699,
+            1898,
+            1956
+          ]
+        },
+        "A14/speed20-q2_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 2602,
+              "lod": 8614,
+              "phase": 235,
+              "source": 4
+            },
+            "correct": 4945627,
+            "failed": 1200,
+            "hits": 5207989,
+            "longest": 116,
+            "na": 0,
+            "passed": 1172,
+            "worst": [
+              1156,
+              1910,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 3.2235551543635665e-06,
+          "correct": 5191738,
+          "deep": 3,
+          "entry": [
+            {
+              "accepted": [
+                181,
+                3690.7577650282115
+              ],
+              "firstG95": [
+                77,
+                1955.6891276041663
+              ],
+              "ready": [
+                23,
+                1054.7872789171006
+              ],
+              "reveal": [
+                91,
+                2189.256300184462
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            97.03476482617587,
+            98.71081047453787,
+            99.03957351229074,
+            99.78378378378379,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 5207989,
+          "last256": {
+            "badCauses": {},
+            "correct": 589662,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              2388,
+              2301,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 2372,
+          "scoredCuts": 2552,
+          "seam": 3.0517578125e-05,
+          "updates": 2552,
+          "witness": 0,
+          "worst": [
+            699,
+            1898,
+            1956
+          ]
+        },
+        "A14/speed40-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 1766,
+              "lod": 6209,
+              "phase": 180,
+              "source": 4
+            },
+            "correct": 2429300,
+            "failed": 881,
+            "hits": 2605963,
+            "longest": 272,
+            "na": 0,
+            "passed": 306,
+            "worst": [
+              678,
+              1946,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 3.2235551543635665e-06,
+          "correct": 2597067,
+          "deep": 3,
+          "entry": [
+            {
+              "accepted": [
+                181,
+                3690.757765028211
+              ],
+              "firstG95": [
+                77,
+                1955.6891276041663
+              ],
+              "ready": [
+                23,
+                1054.7872789171006
+              ],
+              "reveal": [
+                91,
+                2189.256300184462
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            97.03476482617587,
+            98.3232328974382,
+            98.95833333333333,
+            99.78298611111111,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 2605963,
+          "last256": {
+            "badCauses": {},
+            "correct": 589618,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              1203,
+              2298,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 1187,
+          "scoredCuts": 1367,
+          "seam": 3.0517578125e-05,
+          "updates": 1367,
+          "witness": 0,
+          "worst": [
+            440,
+            1898,
+            1956
+          ]
+        },
+        "A14/speed40-q2_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 1766,
+              "lod": 6209,
+              "phase": 180,
+              "source": 4
+            },
+            "correct": 2429300,
+            "failed": 881,
+            "hits": 2605963,
+            "longest": 272,
+            "na": 0,
+            "passed": 306,
+            "worst": [
+              678,
+              1946,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 3.2235551543635665e-06,
+          "correct": 2597067,
+          "deep": 3,
+          "entry": [
+            {
+              "accepted": [
+                181,
+                3690.757765028211
+              ],
+              "firstG95": [
+                77,
+                1955.6891276041663
+              ],
+              "ready": [
+                23,
+                1054.7872789171006
+              ],
+              "reveal": [
+                91,
+                2189.256300184462
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            97.03476482617587,
+            98.3232328974382,
+            98.95833333333333,
+            99.78298611111111,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 2605963,
+          "last256": {
+            "badCauses": {},
+            "correct": 589618,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              1203,
+              2298,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 1187,
+          "scoredCuts": 1367,
+          "seam": 3.0517578125e-05,
+          "updates": 1367,
+          "witness": 0,
+          "worst": [
+            440,
+            1898,
+            1956
+          ]
+        }
+      }
+    },
+    "B15/NW": {
+      "M1": {
+        "correct": 40698968,
+        "failed": 1654,
+        "hits": 41493820,
+        "maxStreak": 61,
+        "na": 0,
+        "passed": 19296,
+        "worstPct": 81.15577889447236
+      },
+      "geometry": {
+        "correct": 41425274,
+        "failed": 0,
+        "hits": 41493820,
+        "maxStreak": 0,
+        "na": 0,
+        "passed": 20950,
+        "worstPct": 98.90929965556832
+      },
+      "samples": {
+        "terrainB/nw-20-q1_10_1_0": {
+          "M1": {
+            "badCauses": {
+              "budget": 12,
+              "geometry": 3582,
+              "lod": 1,
+              "phase": 190,
+              "source": 0
+            },
+            "correct": 12753006,
+            "failed": 440,
+            "hits": 12990784,
+            "longest": 61,
+            "na": 0,
+            "passed": 6098,
+            "worst": [
+              3232,
+              323,
+              398
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 12969574,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                63,
+                1739.0257839626731
+              ],
+              "firstG95": [
+                42,
+                1388.675120035807
+              ],
+              "ready": [
+                26,
+                1121.7411600748694
+              ],
+              "reveal": [
+                62,
+                1722.3424377441402
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            98.90929965556832,
+            99.07834101382488,
+            99.35478191731032,
+            99.85590778097983,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 12990784,
+          "last256": {
+            "badCauses": {},
+            "correct": 531200,
+            "failed": 0,
+            "hits": 532736,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              6344,
+              2075,
+              2081
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 6538,
+          "scoredCuts": 6600,
+          "seam": 3.0517578125e-05,
+          "updates": 6600,
+          "witness": 0,
+          "worst": [
+            4131,
+            1723,
+            1742
+          ]
+        },
+        "terrainB/nw-20-q2_10_1_0": {
+          "M1": {
+            "badCauses": {
+              "budget": 12,
+              "geometry": 3582,
+              "lod": 1,
+              "phase": 190,
+              "source": 0
+            },
+            "correct": 12750966,
+            "failed": 440,
+            "hits": 12988703,
+            "longest": 61,
+            "na": 0,
+            "passed": 6097,
+            "worst": [
+              3233,
+              323,
+              398
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 12967499,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                64,
+                1739.0257873535154
+              ],
+              "firstG95": [
+                43,
+                1388.6751200358071
+              ],
+              "ready": [
+                26,
+                1105.0578138563365
+              ],
+              "reveal": [
+                63,
+                1722.3424377441404
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            98.90929965556832,
+            99.07834101382488,
+            99.35476298652128,
+            99.85590778097983,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 12988703,
+          "last256": {
+            "badCauses": {},
+            "correct": 531200,
+            "failed": 0,
+            "hits": 532736,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              6344,
+              2075,
+              2081
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 6537,
+          "scoredCuts": 6600,
+          "seam": 3.0517578125e-05,
+          "updates": 6600,
+          "witness": 0,
+          "worst": [
+            4132,
+            1723,
+            1742
+          ]
+        },
+        "terrainB/nw-40-q1_10_1_0": {
+          "M1": {
+            "badCauses": {
+              "budget": 3,
+              "geometry": 3125,
+              "lod": 6,
+              "phase": 190,
+              "source": 0
+            },
+            "correct": 7598518,
+            "failed": 387,
+            "hits": 7758207,
+            "longest": 47,
+            "na": 0,
+            "passed": 3551,
+            "worst": [
+              1789,
+              514,
+              604
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 7745138,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                63,
+                1739.0257839626731
+              ],
+              "firstG95": [
+                42,
+                1388.675120035807
+              ],
+              "ready": [
+                26,
+                1121.7411600748694
+              ],
+              "reveal": [
+                62,
+                1722.3424377441402
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            98.91117478510029,
+            99.1159844235987,
+            99.41072480848557,
+            99.84059511158343,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 7758207,
+          "last256": {
+            "badCauses": {},
+            "correct": 531200,
+            "failed": 0,
+            "hits": 532736,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              3744,
+              2075,
+              2081
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 3938,
+          "scoredCuts": 4000,
+          "seam": 3.0517578125e-05,
+          "updates": 4000,
+          "witness": 0,
+          "worst": [
+            2473,
+            1726,
+            1745
+          ]
+        },
+        "terrainB/nw-40-q2_10_1_0": {
+          "M1": {
+            "badCauses": {
+              "budget": 3,
+              "geometry": 3125,
+              "lod": 6,
+              "phase": 190,
+              "source": 0
+            },
+            "correct": 7596478,
+            "failed": 387,
+            "hits": 7756126,
+            "longest": 47,
+            "na": 0,
+            "passed": 3550,
+            "worst": [
+              1790,
+              514,
+              604
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 7743063,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                64,
+                1739.0257839626734
+              ],
+              "firstG95": [
+                43,
+                1388.6751200358071
+              ],
+              "ready": [
+                26,
+                1105.0578138563365
+              ],
+              "reveal": [
+                63,
+                1722.3424377441404
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            98.91117478510029,
+            99.11573108993448,
+            99.41072480848557,
+            99.84059511158343,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 7756126,
+          "last256": {
+            "badCauses": {},
+            "correct": 531200,
+            "failed": 0,
+            "hits": 532736,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              3744,
+              2075,
+              2081
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 3937,
+          "scoredCuts": 4000,
+          "seam": 3.0517578125e-05,
+          "updates": 4000,
+          "witness": 0,
+          "worst": [
+            2474,
+            1726,
+            1745
+          ]
+        }
+      }
+    },
+    "B15/boundaries": {
+      "M1": {
+        "correct": 55989480,
+        "failed": 4837,
+        "hits": 57558589,
+        "maxStreak": 405,
+        "na": 135,
+        "passed": 26215,
+        "worstPct": 0.0
+      },
+      "geometry": {
+        "correct": 57514328,
+        "failed": 0,
+        "hits": 57558589,
+        "maxStreak": 0,
+        "na": 135,
+        "passed": 31052,
+        "worstPct": 98.91117478510029
+      },
+      "samples": {
+        "B15/east-40-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 176,
+              "lod": 50,
+              "phase": 49,
+              "source": 0
+            },
+            "correct": 6138530,
+            "failed": 177,
+            "hits": 6261041,
+            "longest": 33,
+            "na": 0,
+            "passed": 3127,
+            "worst": [
+              1711,
+              1901,
+              2207
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 6257055,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                77,
+                1955.6330973307292
+              ],
+              "firstG95": [
+                53,
+                1555.2324015299478
+              ],
+              "ready": [
+                35,
+                1254.931637234158
+              ],
+              "reveal": [
+                76,
+                1938.9497511121963
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.63669391462307,
+            99.76288845139219,
+            99.81859410430839,
+            99.95407577254991,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 6261041,
+          "last256": {
+            "badCauses": {},
+            "correct": 563456,
+            "failed": 0,
+            "hits": 564480,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              3124,
+              2201,
+              2205
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 3304,
+          "scoredCuts": 3380,
+          "seam": 3.0517578125e-05,
+          "updates": 3380,
+          "witness": 0,
+          "worst": [
+            2949,
+            2194,
+            2202
+          ]
+        },
+        "B15/ne-40-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 3,
+              "geometry": 127,
+              "lod": 2,
+              "phase": 29,
+              "source": 0
+            },
+            "correct": 7148777,
+            "failed": 83,
+            "hits": 7228452,
+            "longest": 12,
+            "na": 0,
+            "passed": 3854,
+            "worst": [
+              2173,
+              1460,
+              1603
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 7225443,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                64,
+                1738.748779296875
+              ],
+              "firstG95": [
+                42,
+                1371.7149251302083
+              ],
+              "ready": [
+                27,
+                1121.4645860460068
+              ],
+              "reveal": [
+                63,
+                1722.065433078342
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.50124688279301,
+            99.75416070665916,
+            99.85237516985835,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 7228452,
+          "last256": {
+            "badCauses": {},
+            "correct": 458752,
+            "failed": 0,
+            "hits": 459264,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              3744,
+              1792,
+              1794
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 3937,
+          "scoredCuts": 4000,
+          "seam": 3.0517578125e-05,
+          "updates": 4000,
+          "witness": 0,
+          "worst": [
+            2253,
+            1596,
+            1604
+          ]
+        },
+        "B15/north-20-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 91,
+              "lod": 0,
+              "phase": 18,
+              "source": 0
+            },
+            "correct": 11172724,
+            "failed": 356,
+            "hits": 11436046,
+            "longest": 26,
+            "na": 0,
+            "passed": 5174,
+            "worst": [
+              2269,
+              2020,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 11434274,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                71,
+                1855.5333251953123
+              ],
+              "firstG95": [
+                61,
+                1688.6997205946177
+              ],
+              "ready": [
+                27,
+                1121.4648471408418
+              ],
+              "reveal": [
+                70,
+                1838.8499688042532
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.6923076923077,
+            99.81481481481481,
+            99.89440337909187,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 11436046,
+          "last256": {
+            "badCauses": {},
+            "correct": 589824,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              5344,
+              2304,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 5530,
+          "scoredCuts": 5600,
+          "seam": 3.0517578125e-05,
+          "updates": 5600,
+          "witness": 0,
+          "worst": [
+            324,
+            1944,
+            1950
+          ]
+        },
+        "B15/nw-40-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 3,
+              "geometry": 3125,
+              "lod": 6,
+              "phase": 190,
+              "source": 0
+            },
+            "correct": 7596478,
+            "failed": 387,
+            "hits": 7756126,
+            "longest": 47,
+            "na": 0,
+            "passed": 3550,
+            "worst": [
+              1790,
+              514,
+              604
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 7743063,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                64,
+                1738.7493116590717
+              ],
+              "firstG95": [
+                43,
+                1388.3986884223095
+              ],
+              "ready": [
+                26,
+                1104.781392415365
+              ],
+              "reveal": [
+                63,
+                1722.0659552680127
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            98.91117478510029,
+            99.11573108993448,
+            99.41072480848557,
+            99.84059511158343,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 7756126,
+          "last256": {
+            "badCauses": {},
+            "correct": 531200,
+            "failed": 0,
+            "hits": 532736,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              3744,
+              2075,
+              2081
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 3937,
+          "scoredCuts": 4000,
+          "seam": 3.0517578125e-05,
+          "updates": 4000,
+          "witness": 0,
+          "worst": [
+            2474,
+            1726,
+            1745
+          ]
+        },
+        "B15/se-40-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 255,
+              "lod": 0,
+              "phase": 41,
+              "source": 0
+            },
+            "correct": 5836544,
+            "failed": 1234,
+            "hits": 6063792,
+            "longest": 251,
+            "na": 24,
+            "passed": 2679,
+            "worst": [
+              1696,
+              1417,
+              1766
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 6060340,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                64,
+                1738.7499355740017
+              ],
+              "firstG95": [
+                44,
+                1405.0825568305122
+              ],
+              "ready": [
+                30,
+                1171.5151536729602
+              ],
+              "reveal": [
+                63,
+                1722.0665927463108
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.56927494615937,
+            99.77596981874846,
+            99.84544049459042,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 6063792,
+          "last256": {
+            "badCauses": {},
+            "correct": 496128,
+            "failed": 0,
+            "hits": 496896,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              3744,
+              1938,
+              1941
+            ]
+          },
+          "longest": 0,
+          "na": 24,
+          "passed": 3913,
+          "scoredCuts": 4000,
+          "seam": 3.0517578125e-05,
+          "updates": 4000,
+          "witness": 0,
+          "worst": [
+            2081,
+            1387,
+            1393
+          ]
+        },
+        "B15/south-40-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 2665,
+              "lod": 94,
+              "phase": 545,
+              "source": 0
+            },
+            "correct": 4989764,
+            "failed": 2140,
+            "hits": 5397469,
+            "longest": 405,
+            "na": 111,
+            "passed": 1054,
+            "worst": [
+              1471,
+              0,
+              4
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 5392014,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                76,
+                1938.9499749077693
+              ],
+              "firstG95": [
+                54,
+                1571.9161173502605
+              ],
+              "ready": [
+                7,
+                787.7975667317708
+              ],
+              "reveal": [
+                75,
+                1922.2666185167102
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.57527135441246,
+            99.70526391101899,
+            99.7545409916544,
+            99.90272373540856,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 5397469,
+          "last256": {
+            "badCauses": {},
+            "correct": 525824,
+            "failed": 0,
+            "hits": 526336,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              3124,
+              2054,
+              2056
+            ]
+          },
+          "longest": 0,
+          "na": 111,
+          "passed": 3194,
+          "scoredCuts": 3380,
+          "seam": 3.0517578125e-05,
+          "updates": 3380,
+          "witness": 0,
+          "worst": [
+            1713,
+            2110,
+            2119
+          ]
+        },
+        "B15/sw-40-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 3,
+              "geometry": 365,
+              "lod": 8,
+              "phase": 61,
+              "source": 0
+            },
+            "correct": 7109304,
+            "failed": 221,
+            "hits": 7247977,
+            "longest": 31,
+            "na": 0,
+            "passed": 3715,
+            "worst": [
+              2154,
+              1277,
+              1497
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 7247033,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                65,
+                1755.4330206976992
+              ],
+              "firstG95": [
+                55,
+                1588.5995381673174
+              ],
+              "ready": [
+                28,
+                1138.1482001410589
+              ],
+              "reveal": [
+                64,
+                1738.7496846516924
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.26931106471817,
+            99.72779570906214,
+            99.92651110774949,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 7247977,
+          "last256": {
+            "badCauses": {},
+            "correct": 478208,
+            "failed": 0,
+            "hits": 478208,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              3744,
+              1868,
+              1868
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 3936,
+          "scoredCuts": 4000,
+          "seam": 3.0517578125e-05,
+          "updates": 4000,
+          "witness": 0,
+          "worst": [
+            2266,
+            1902,
+            1916
+          ]
+        },
+        "B15/west-40-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 366,
+              "lod": 4,
+              "phase": 340,
+              "source": 0
+            },
+            "correct": 5997359,
+            "failed": 239,
+            "hits": 6167686,
+            "longest": 58,
+            "na": 0,
+            "passed": 3062,
+            "worst": [
+              2084,
+              1471,
+              1742
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 6155106,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                80,
+                2005.6835700141057
+              ],
+              "firstG95": [
+                56,
+                1605.282558865017
+              ],
+              "ready": [
+                37,
+                1288.2984958224824
+              ],
+              "reveal": [
+                79,
+                1989.0002237955728
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.16492693110648,
+            99.36974789915966,
+            99.42708333333333,
+            99.90262901655306,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 6167686,
+          "last256": {
+            "badCauses": {},
+            "correct": 488704,
+            "failed": 0,
+            "hits": 491520,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              3124,
+              1909,
+              1920
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 3301,
+          "scoredCuts": 3380,
+          "seam": 3.0517578125e-05,
+          "updates": 3380,
+          "witness": 0,
+          "worst": [
+            2929,
+            1900,
+            1916
+          ]
+        }
+      }
+    },
+    "B15/east": {
+      "M1": {
+        "correct": 1778245,
+        "failed": 138,
+        "hits": 1825928,
+        "maxStreak": 60,
+        "na": 0,
+        "passed": 805,
+        "worstPct": 87.84781374219193
+      },
+      "geometry": {
+        "correct": 1825252,
+        "failed": 0,
+        "hits": 1825928,
+        "maxStreak": 0,
+        "na": 0,
+        "passed": 943,
+        "worstPct": 99.47698744769875
+      },
+      "samples": {
+        "B15/border-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 168,
+              "lod": 0,
+              "phase": 119,
+              "source": 0
+            },
+            "correct": 1778245,
+            "failed": 138,
+            "hits": 1825928,
+            "longest": 60,
+            "na": 0,
+            "passed": 805,
+            "worst": [
+              731,
+              1547,
+              1761
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 1825252,
+          "deep": 18,
+          "entry": [
+            {
+              "accepted": [
+                58,
+                1638.650288899739
+              ],
+              "firstG95": [
+                43,
+                1388.3995225694443
+              ],
+              "ready": [
+                28,
+                1138.1486511230466
+              ],
+              "reveal": [
+                57,
+                1621.9667934841575
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.47698744769875,
+            99.63293130571579,
+            99.80330362142284,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 1825928,
+          "last256": {
+            "badCauses": {},
+            "correct": 319010,
+            "failed": 0,
+            "hits": 319191,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              745,
+              1451,
+              1454
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 943,
+          "scoredCuts": 1000,
+          "seam": 3.0517578125e-05,
+          "updates": 1000,
+          "witness": 0,
+          "worst": [
+            708,
+            1902,
+            1912
+          ]
+        }
+      }
+    },
+    "B15/high": {
+      "M1": {
+        "correct": 18160818,
+        "failed": 3767,
+        "hits": 19118586,
+        "maxStreak": 354,
+        "na": 0,
+        "passed": 5413,
+        "worstPct": 66.75347222222223
+      },
+      "geometry": {
+        "correct": 19083547,
+        "failed": 0,
+        "hits": 19118586,
+        "maxStreak": 0,
+        "na": 0,
+        "passed": 9180,
+        "worstPct": 95.22569444444444
+      },
+      "samples": {
+        "bx15/approach-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 5,
+              "lod": 0,
+              "phase": 1,
+              "source": 0
+            },
+            "correct": 2290922,
+            "failed": 17,
+            "hits": 2313240,
+            "longest": 8,
+            "na": 0,
+            "passed": 1420,
+            "worst": [
+              669,
+              588,
+              664
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 2313148,
+          "deep": 17,
+          "entry": [
+            {
+              "accepted": [
+                64,
+                1738.7491929796006
+              ],
+              "firstG95": [
+                36,
+                1271.6149495442708
+              ],
+              "ready": [
+                28,
+                1138.1480712890625
+              ],
+              "reveal": [
+                63,
+                1722.0658433702256
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.70845481049562,
+            99.84593502873074,
+            99.92102289383944,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 2313240,
+          "last256": {
+            "badCauses": {},
+            "correct": 328192,
+            "failed": 0,
+            "hits": 328192,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              1244,
+              1282,
+              1282
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 1437,
+          "scoredCuts": 1500,
+          "seam": 3.0517578125e-05,
+          "updates": 1500,
+          "witness": 0,
+          "worst": [
+            656,
+            342,
+            343
+          ]
+        },
+        "bx15/cornerband-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 0,
+              "lod": 327,
+              "phase": 0,
+              "source": 0
+            },
+            "correct": 1754165,
+            "failed": 420,
+            "hits": 1877760,
+            "longest": 83,
+            "na": 0,
+            "passed": 395,
+            "worst": [
+              144,
+              1538,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 1877402,
+          "deep": 20,
+          "entry": [
+            {
+              "accepted": [
+                86,
+                2105.783396402995
+              ],
+              "firstG95": [
+                61,
+                1688.6991204155818
+              ],
+              "ready": [
+                18,
+                971.3144192165801
+              ],
+              "reveal": [
+                85,
+                2089.0999789767798
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.30555555555556,
+            99.56597222222223,
+            99.86979166666667,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 1877760,
+          "last256": {
+            "badCauses": {},
+            "correct": 589801,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              662,
+              2299,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 815,
+          "scoredCuts": 900,
+          "seam": 3.0517578125e-05,
+          "updates": 900,
+          "witness": 0,
+          "worst": [
+            186,
+            2288,
+            2304
+          ]
+        },
+        "bx15/highbank-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 0,
+              "lod": 1647,
+              "phase": 0,
+              "source": 0
+            },
+            "correct": 2055385,
+            "failed": 591,
+            "hits": 2209536,
+            "longest": 101,
+            "na": 0,
+            "passed": 368,
+            "worst": [
+              504,
+              1568,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 2207241,
+          "deep": 23,
+          "entry": [
+            {
+              "accepted": [
+                82,
+                2039.050496419271
+              ],
+              "firstG95": [
+                71,
+                1855.5330742730036
+              ],
+              "ready": [
+                32,
+                1204.8813069661458
+              ],
+              "reveal": [
+                81,
+                2022.36711968316
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            98.48090277777777,
+            98.85329861111111,
+            99.609375,
+            99.91319444444444,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 2209536,
+          "last256": {
+            "badCauses": {},
+            "correct": 589261,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              812,
+              2299,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 959,
+          "scoredCuts": 1040,
+          "seam": 3.0517578125e-05,
+          "updates": 1040,
+          "witness": 0,
+          "worst": [
+            141,
+            2269,
+            2304
+          ]
+        },
+        "bx15/highorbit-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 102,
+              "geometry": 348,
+              "lod": 3568,
+              "phase": 1,
+              "source": 0
+            },
+            "correct": 2268279,
+            "failed": 798,
+            "hits": 2430720,
+            "longest": 275,
+            "na": 0,
+            "passed": 257,
+            "worst": [
+              611,
+              1567,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 2426482,
+          "deep": 25,
+          "entry": [
+            {
+              "accepted": [
+                96,
+                2272.6173095703125
+              ],
+              "firstG95": [
+                73,
+                1888.8998379177517
+              ],
+              "ready": [
+                37,
+                1288.29832288954
+              ],
+              "reveal": [
+                95,
+                2255.9339430067275
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            97.52604166666667,
+            97.80989583333333,
+            98.95833333333333,
+            99.95659722222223,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 2430720,
+          "last256": {
+            "badCauses": {},
+            "correct": 589568,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              894,
+              2303,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 1055,
+          "scoredCuts": 1150,
+          "seam": 3.0517578125e-05,
+          "updates": 1150,
+          "witness": 0,
+          "worst": [
+            263,
+            2247,
+            2304
+          ]
+        },
+        "bx15/inlandarc-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 0,
+              "lod": 1289,
+              "phase": 0,
+              "source": 32
+            },
+            "correct": 2162406,
+            "failed": 403,
+            "hits": 2285568,
+            "longest": 54,
+            "na": 0,
+            "passed": 589,
+            "worst": [
+              528,
+              1745,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 2283778,
+          "deep": 24,
+          "entry": [
+            {
+              "accepted": [
+                89,
+                2155.8330756293403
+              ],
+              "firstG95": [
+                73,
+                1888.8991529676648
+              ],
+              "ready": [
+                46,
+                1438.4482014973958
+              ],
+              "reveal": [
+                88,
+                2139.1497022840713
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            98.13368055555556,
+            98.78081597222223,
+            99.56597222222223,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 2285568,
+          "last256": {
+            "badCauses": {},
+            "correct": 589811,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              831,
+              2300,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 992,
+          "scoredCuts": 1080,
+          "seam": 3.0517578125e-05,
+          "updates": 1080,
+          "witness": 0,
+          "worst": [
+            520,
+            2261,
+            2304
+          ]
+        },
+        "bx15/interiorband-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 126,
+              "geometry": 2644,
+              "lod": 15603,
+              "phase": 27,
+              "source": 116
+            },
+            "correct": 1967065,
+            "failed": 638,
+            "hits": 2126448,
+            "longest": 354,
+            "na": 0,
+            "passed": 286,
+            "worst": [
+              413,
+              1771,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 2106725,
+          "deep": 22,
+          "entry": [
+            {
+              "accepted": [
+                77,
+                1955.6338670518664
+              ],
+              "firstG95": [
+                60,
+                1672.0165066189236
+              ],
+              "ready": [
+                38,
+                1304.9820827907986
+              ],
+              "reveal": [
+                76,
+                1938.9504665798613
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            95.22569444444444,
+            95.79991319444444,
+            97.30902777777777,
+            99.609375,
+            99.82638888888889,
+            99.95659722222223
+          ],
+          "heightWitness": 0.0,
+          "hits": 2126448,
+          "last256": {
+            "badCauses": {},
+            "correct": 588800,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              744,
+              2300,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 924,
+          "scoredCuts": 1000,
+          "seam": 3.0517578125e-05,
+          "updates": 1000,
+          "witness": 0,
+          "worst": [
+            186,
+            2194,
+            2304
+          ]
+        },
+        "bx15/reverseband-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 1565,
+              "lod": 3600,
+              "phase": 0,
+              "source": 5
+            },
+            "correct": 2040562,
+            "failed": 431,
+            "hits": 2126592,
+            "longest": 295,
+            "na": 0,
+            "passed": 492,
+            "worst": [
+              595,
+              1943,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 2121214,
+          "deep": 22,
+          "entry": [
+            {
+              "accepted": [
+                78,
+                1972.3160196940105
+              ],
+              "firstG95": [
+                68,
+                1805.482360839844
+              ],
+              "ready": [
+                45,
+                1421.764851888021
+              ],
+              "reveal": [
+                77,
+                1955.6326192220054
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.04513888888889,
+            99.26215277777777,
+            99.26215277777777,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 2126592,
+          "last256": {
+            "badCauses": {},
+            "correct": 585472,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              744,
+              2287,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 923,
+          "scoredCuts": 1000,
+          "seam": 3.0517578125e-05,
+          "updates": 1000,
+          "witness": 0,
+          "worst": [
+            689,
+            2282,
+            2304
+          ]
+        },
+        "bx15/sideband-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 188,
+              "lod": 129,
+              "phase": 0,
+              "source": 0
+            },
+            "correct": 1782161,
+            "failed": 388,
+            "hits": 1897997,
+            "longest": 80,
+            "na": 0,
+            "passed": 436,
+            "worst": [
+              133,
+              1544,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 1897281,
+          "deep": 20,
+          "entry": [
+            {
+              "accepted": [
+                77,
+                1955.6332465277776
+              ],
+              "firstG95": [
+                49,
+                1488.4989895290796
+              ],
+              "ready": [
+                42,
+                1371.7152336968315
+              ],
+              "reveal": [
+                76,
+                1938.9498969184026
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            99.69618055555556,
+            99.82638888888889,
+            99.86979166666667,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 1897997,
+          "last256": {
+            "badCauses": {},
+            "correct": 589333,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              664,
+              2299,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 824,
+          "scoredCuts": 900,
+          "seam": 3.0517578125e-05,
+          "updates": 900,
+          "witness": 0,
+          "worst": [
+            132,
+            2297,
+            2304
+          ]
+        },
+        "bx15/turncut-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 303,
+              "lod": 0,
+              "phase": 84,
+              "source": 0
+            },
+            "correct": 1839873,
+            "failed": 81,
+            "hits": 1850725,
+            "longest": 58,
+            "na": 0,
+            "passed": 1170,
+            "worst": [
+              760,
+              480,
+              634
+            ]
+          },
+          "badCauses": {},
+          "contact": 0.0,
+          "correct": 1850276,
+          "deep": 19,
+          "entry": [
+            {
+              "accepted": [
+                50,
+                1505.1825968424478
+              ],
+              "firstG95": [
+                33,
+                1221.5649108886719
+              ],
+              "ready": [
+                28,
+                1138.1480746799045
+              ],
+              "reveal": [
+                49,
+                1488.4992540147568
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            97.43589743589743,
+            98.421347614896,
+            99.4916494490358,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 1850725,
+          "last256": {
+            "badCauses": {},
+            "correct": 274432,
+            "failed": 0,
+            "hits": 274432,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              1044,
+              1072,
+              1072
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 1251,
+          "scoredCuts": 1300,
+          "seam": 3.0517578125e-05,
+          "updates": 1300,
+          "witness": 0,
+          "worst": [
+            754,
+            646,
+            663
+          ]
+        }
+      }
+    },
+    "B15/regular": {
+      "M1": {
+        "correct": 14749854,
+        "failed": 4162,
+        "hits": 15627904,
+        "maxStreak": 272,
+        "na": 0,
+        "passed": 2956,
+        "worstPct": 82.89930555555556
+      },
+      "geometry": {
+        "correct": 15577610,
+        "failed": 0,
+        "hits": 15627904,
+        "maxStreak": 0,
+        "na": 0,
+        "passed": 7118,
+        "worstPct": 97.03476482617587
+      },
+      "samples": {
+        "B15/speed20-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 2602,
+              "lod": 8614,
+              "phase": 235,
+              "source": 4
+            },
+            "correct": 4945627,
+            "failed": 1200,
+            "hits": 5207989,
+            "longest": 116,
+            "na": 0,
+            "passed": 1172,
+            "worst": [
+              1156,
+              1910,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 3.2235551543635665e-06,
+          "correct": 5191738,
+          "deep": 3,
+          "entry": [
+            {
+              "accepted": [
+                181,
+                3690.702392578123
+              ],
+              "firstG95": [
+                77,
+                1955.6337619357637
+              ],
+              "ready": [
+                23,
+                1054.7319098578557
+              ],
+              "reveal": [
+                91,
+                2189.200927734375
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            97.03476482617587,
+            98.71081047453787,
+            99.03957351229074,
+            99.78378378378379,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 5207989,
+          "last256": {
+            "badCauses": {},
+            "correct": 589662,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              2388,
+              2301,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 2372,
+          "scoredCuts": 2552,
+          "seam": 3.0517578125e-05,
+          "updates": 2552,
+          "witness": 0,
+          "worst": [
+            699,
+            1898,
+            1956
+          ]
+        },
+        "B15/speed20-q2_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 2602,
+              "lod": 8614,
+              "phase": 235,
+              "source": 4
+            },
+            "correct": 4945627,
+            "failed": 1200,
+            "hits": 5207989,
+            "longest": 116,
+            "na": 0,
+            "passed": 1172,
+            "worst": [
+              1156,
+              1910,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 3.2235551543635665e-06,
+          "correct": 5191738,
+          "deep": 3,
+          "entry": [
+            {
+              "accepted": [
+                181,
+                3690.702392578123
+              ],
+              "firstG95": [
+                77,
+                1955.6337619357637
+              ],
+              "ready": [
+                23,
+                1054.7319098578557
+              ],
+              "reveal": [
+                91,
+                2189.200927734375
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            97.03476482617587,
+            98.71081047453787,
+            99.03957351229074,
+            99.78378378378379,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 5207989,
+          "last256": {
+            "badCauses": {},
+            "correct": 589662,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              2388,
+              2301,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 2372,
+          "scoredCuts": 2552,
+          "seam": 3.0517578125e-05,
+          "updates": 2552,
+          "witness": 0,
+          "worst": [
+            699,
+            1898,
+            1956
+          ]
+        },
+        "B15/speed40-q1_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 1766,
+              "lod": 6209,
+              "phase": 180,
+              "source": 4
+            },
+            "correct": 2429300,
+            "failed": 881,
+            "hits": 2605963,
+            "longest": 272,
+            "na": 0,
+            "passed": 306,
+            "worst": [
+              678,
+              1946,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 3.2235551543635665e-06,
+          "correct": 2597067,
+          "deep": 3,
+          "entry": [
+            {
+              "accepted": [
+                181,
+                3690.702382405597
+              ],
+              "firstG95": [
+                77,
+                1955.6337619357637
+              ],
+              "ready": [
+                23,
+                1054.7319098578557
+              ],
+              "reveal": [
+                91,
+                2189.200927734375
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            97.03476482617587,
+            98.3232328974382,
+            98.95833333333333,
+            99.78298611111111,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 2605963,
+          "last256": {
+            "badCauses": {},
+            "correct": 589618,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              1203,
+              2298,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 1187,
+          "scoredCuts": 1367,
+          "seam": 3.0517578125e-05,
+          "updates": 1367,
+          "witness": 0,
+          "worst": [
+            440,
+            1898,
+            1956
+          ]
+        },
+        "B15/speed40-q2_10_1_3": {
+          "M1": {
+            "badCauses": {
+              "budget": 0,
+              "geometry": 1766,
+              "lod": 6209,
+              "phase": 180,
+              "source": 4
+            },
+            "correct": 2429300,
+            "failed": 881,
+            "hits": 2605963,
+            "longest": 272,
+            "na": 0,
+            "passed": 306,
+            "worst": [
+              678,
+              1946,
+              2304
+            ]
+          },
+          "badCauses": {},
+          "contact": 3.2235551543635665e-06,
+          "correct": 2597067,
+          "deep": 3,
+          "entry": [
+            {
+              "accepted": [
+                181,
+                3690.702382405597
+              ],
+              "firstG95": [
+                77,
+                1955.6337619357637
+              ],
+              "ready": [
+                23,
+                1054.7319098578557
+              ],
+              "reveal": [
+                91,
+                2189.200927734375
+              ],
+              "start": 0
+            }
+          ],
+          "failed": 0,
+          "geomPct": [
+            97.03476482617587,
+            98.3232328974382,
+            98.95833333333333,
+            99.78298611111111,
+            100.0,
+            100.0
+          ],
+          "heightWitness": 0.0,
+          "hits": 2605963,
+          "last256": {
+            "badCauses": {},
+            "correct": 589618,
+            "failed": 0,
+            "hits": 589824,
+            "longest": 0,
+            "na": 0,
+            "passed": 256,
+            "worst": [
+              1203,
+              2298,
+              2304
+            ]
+          },
+          "longest": 0,
+          "na": 0,
+          "passed": 1187,
+          "scoredCuts": 1367,
+          "seam": 3.0517578125e-05,
+          "updates": 1367,
+          "witness": 0,
+          "worst": [
+            440,
+            1898,
+            1956
+          ]
+        }
+      }
+    }
+  },
+  "terrainNW": {
+    "terrainA/20": {
+      "clear": {
+        "max": 17.487857394748264,
+        "mean": 5.687824570186554,
+        "n": 11200,
+        "over": 13
+      },
+      "enter": {
+        "max": 13.162312825520834,
+        "mean": 11.736611647832962,
+        "n": 70,
+        "over": 70
+      },
+      "exit": {
+        "max": 10.981496175130209,
+        "mean": 9.499017818390378,
+        "n": 70,
+        "over": 13
+      },
+      "series": {
+        "max": 17.487857394748264,
+        "mean": 6.24987859321363,
+        "n": 13200,
+        "over": 445
+      },
+      "sustained": {
+        "max": 11.863972981770834,
+        "mean": 9.487474957047771,
+        "n": 1734,
+        "over": 337
+      },
+      "visible": {
+        "max": 17.487857394748264,
+        "mean": 6.244562553483698,
+        "n": 13074,
+        "over": 433
+      }
+    },
+    "terrainA/40": {
+      "clear": {
+        "max": 9.888112386067709,
+        "mean": 5.999484829993224,
+        "n": 6996,
+        "over": 0
+      },
+      "enter": {
+        "max": 13.425038655598959,
+        "mean": 12.046682781643337,
+        "n": 32,
+        "over": 32
+      },
+      "exit": {
+        "max": 10.573601616753471,
+        "mean": 9.67226791381836,
+        "n": 32,
+        "over": 11
+      },
+      "series": {
+        "max": 17.184865315755207,
+        "mean": 6.459087702857123,
+        "n": 8000,
+        "over": 477
+      },
+      "sustained": {
+        "max": 11.517388237847221,
+        "mean": 9.979863650918267,
+        "n": 816,
+        "over": 419
+      },
+      "visible": {
+        "max": 13.425038655598959,
+        "mean": 6.451367576439394,
+        "n": 7876,
+        "over": 462
+      }
+    },
+    "terrainB/20": {
+      "clear": {
+        "max": 11.04078843858507,
+        "mean": 5.46498188874418,
+        "n": 11201,
+        "over": 13
+      },
+      "enter": {
+        "max": 13.45436265733507,
+        "mean": 11.352085658482142,
+        "n": 70,
+        "over": 70
+      },
+      "exit": {
+        "max": 10.634284125434029,
+        "mean": 9.144410584464907,
+        "n": 70,
+        "over": 6
+      },
+      "series": {
+        "max": 16.81961398654514,
+        "mean": 6.004137176616424,
+        "n": 13200,
+        "over": 227
+      },
+      "sustained": {
+        "max": 11.500569661458334,
+        "mean": 9.09128073761131,
+        "n": 1734,
+        "over": 126
+      },
+      "visible": {
+        "max": 13.45436265733507,
+        "mean": 5.997116456737888,
+        "n": 13075,
+        "over": 215
+      }
+    },
+    "terrainB/40": {
+      "clear": {
+        "max": 9.385779486762154,
+        "mean": 5.690182924365308,
+        "n": 6995,
+        "over": 0
+      },
+      "enter": {
+        "max": 12.535271538628471,
+        "mean": 11.620797263251411,
+        "n": 32,
+        "over": 32
+      },
+      "exit": {
+        "max": 9.97288343641493,
+        "mean": 9.272022989061142,
+        "n": 32,
+        "over": 0
+      },
+      "series": {
+        "max": 17.019758436414932,
+        "mean": 6.143393764919705,
+        "n": 8000,
+        "over": 232
+      },
+      "sustained": {
+        "max": 11.56960720486111,
+        "mean": 9.597197713415607,
+        "n": 816,
+        "over": 187
+      },
+      "visible": {
+        "max": 12.535271538628471,
+        "mean": 6.1336778588135195,
+        "n": 7875,
+        "over": 219
+      }
+    }
+  },
+  "terrainRAM": {
+    "A14": 4153649,
+    "B15": 4184813,
+    "cap": 4499327
+  }
+}

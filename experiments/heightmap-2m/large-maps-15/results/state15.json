@@ -1,0 +1,4524 @@
+{
+  "A14/blind-q1_10_1_3": {
+    "capViolation": 0,
+    "caps": [
+      7168
+    ],
+    "denied": 1,
+    "entry": [
+      {
+        "accepted": [
+          181,
+          3707.441131591798
+        ],
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 0,
+            "good": 0,
+            "hits": 2091,
+            "k": 0,
+            "mainMs": 687.7530042860243,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 687.7530042860243,
+            "slots": 0
+          },
+          "prior": null,
+          "step30": {
+            "active": 72,
+            "full": 0,
+            "good": 7,
+            "hits": 2251,
+            "k": 30,
+            "mainMs": 1188.2541775173609,
+            "panel": true,
+            "planned": 192,
+            "progress": 2,
+            "sinceRequestMs": 1188.2541775173609,
+            "slots": 7
+          }
+        },
+        "firstG95": [
+          70,
+          1855.5893249511716
+        ],
+        "ready": [
+          28,
+          1154.887488471137
+        ],
+        "requestMainMs": 0.0,
+        "reveal": [
+          79,
+          2005.7394714355466
+        ],
+        "start": 0
+      }
+    ],
+    "events": [
+      {
+        "asked": 0.0,
+        "busy": 680070,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 0,
+        "late": 0,
+        "missing": 17,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": null,
+        "previousRead": 4294967295,
+        "px": 21371.5,
+        "pz": 17252.25,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 680070,
+        "tri": 324,
+        "x": 21371.5,
+        "z": 17243.119857443566
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 79,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 21371.5,
+        "pz": 17252.25,
+        "reason": 0,
+        "resident": 17,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 5944,
+        "x": 21371.5,
+        "z": 17243.119857443566
+      }
+    ],
+    "io": {
+      "blocked": 0,
+      "busyFrames": 169,
+      "cancel": 0,
+      "installs": 36,
+      "invalid": 0,
+      "issues": 36,
+      "late": 0
+    },
+    "mainFirstFlipMs": 687.7530042860243,
+    "metres": 790.7920753004666,
+    "prepared": 180,
+    "terminal": {
+      "inFlight": false,
+      "missing": 0
+    },
+    "updates": 805,
+    "visible": 625
+  },
+  "A14/border-q1_10_1_3": {
+    "capViolation": 0,
+    "caps": [
+      7168
+    ],
+    "denied": 0,
+    "entry": [
+      {
+        "accepted": [
+          58,
+          1638.7056545681426
+        ],
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 15,
+            "good": 15,
+            "hits": 2190,
+            "k": 0,
+            "mainMs": 671.0694953070747,
+            "panel": true,
+            "planned": 170,
+            "progress": 0,
+            "sinceRequestMs": 671.0694953070747,
+            "slots": 0
+          },
+          "prior": null,
+          "step30": {
+            "active": 82,
+            "full": 0,
+            "good": 333,
+            "hits": 2194,
+            "k": 30,
+            "mainMs": 1171.5708991156685,
+            "panel": true,
+            "planned": 170,
+            "progress": 0,
+            "sinceRequestMs": 1171.5708991156685,
+            "slots": 7
+          }
+        },
+        "firstG95": [
+          43,
+          1388.4548882378472
+        ],
+        "ready": [
+          28,
+          1138.2040235731338
+        ],
+        "requestMainMs": 0.0,
+        "reveal": [
+          57,
+          1622.022169325087
+        ],
+        "start": 0
+      }
+    ],
+    "events": [
+      {
+        "asked": 0.0,
+        "busy": 1040442,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 0,
+        "late": 0,
+        "missing": 11,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": null,
+        "previousRead": 4294967295,
+        "px": 32608.0,
+        "pz": 7488.0,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 1040442,
+        "tri": 318,
+        "x": 32617.09539960754,
+        "z": 7487.204255644102
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 57,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 32608.0,
+        "pz": 7488.0,
+        "reason": 0,
+        "resident": 11,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6165,
+        "x": 32617.09539960754,
+        "z": 7487.204255644102
+      }
+    ],
+    "io": {
+      "blocked": 0,
+      "busyFrames": 94,
+      "cancel": 0,
+      "installs": 18,
+      "invalid": 0,
+      "issues": 18,
+      "late": 0
+    },
+    "mainFirstFlipMs": 671.0694953070747,
+    "metres": 291.6580333326158,
+    "prepared": 0,
+    "terminal": {
+      "inFlight": false,
+      "missing": 0
+    },
+    "updates": 1000,
+    "visible": 943
+  },
+  "A14/fault_10_1_3": {
+    "capViolation": 0,
+    "caps": [
+      7168
+    ],
+    "denied": 1,
+    "entry": [
+      {
+        "accepted": null,
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 0,
+            "good": 0,
+            "hits": 2304,
+            "k": 0,
+            "mainMs": 671.0694919162327,
+            "panel": true,
+            "planned": 140,
+            "progress": 0,
+            "sinceRequestMs": 671.0694919162327,
+            "slots": 0
+          },
+          "prior": null,
+          "step30": null
+        },
+        "firstG95": null,
+        "ready": null,
+        "requestMainMs": 0.0,
+        "reveal": null,
+        "start": 0
+      },
+      {
+        "accepted": [
+          331,
+          6193.260128445094
+        ],
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 31,
+            "good": 31,
+            "hits": 1785,
+            "k": 34,
+            "mainMs": 1238.3035990397136,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 517.1409844292535,
+            "slots": 0
+          },
+          "prior": {
+            "active": 0,
+            "full": 31,
+            "good": 31,
+            "hits": 1785,
+            "k": 33,
+            "mainMs": 1221.6202426486545,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 500.45762803819446,
+            "slots": 0
+          },
+          "step30": {
+            "active": 0,
+            "full": 31,
+            "good": 31,
+            "hits": 1785,
+            "k": 34,
+            "mainMs": 1238.3035990397136,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 517.1409844292535,
+            "slots": 0
+          }
+        },
+        "firstG95": [
+          294,
+          5575.976060655381
+        ],
+        "ready": [
+          86,
+          2105.8383110894097
+        ],
+        "requestMainMs": 721.1626146104601,
+        "reveal": [
+          330,
+          6176.5767856174025
+        ],
+        "start": 4
+      }
+    ],
+    "events": [
+      {
+        "asked": 0.06673333333310438,
+        "busy": 1040384,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 0,
+        "late": 0,
+        "missing": 10,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": null,
+        "previousRead": 4294967295,
+        "px": 32620.0,
+        "pz": 96.0,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 1040384,
+        "tri": 2,
+        "x": 32610.77188771899,
+        "z": 96.0
+      },
+      {
+        "asked": 0.0,
+        "busy": 1040384,
+        "cancel": 1,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 1,
+        "k": 4,
+        "late": 0,
+        "missing": 21,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 1040384,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 4294967295,
+        "tri": 318,
+        "x": 19440.27188771899,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.06673341200075811,
+        "busy": 618600,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 14,
+        "late": 1,
+        "missing": 21,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 1040384,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 618600,
+        "tri": 318,
+        "x": 19440.27188771899,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.06673335774758016,
+        "busy": 618600,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 1,
+        "jump": 0,
+        "k": 28,
+        "late": 0,
+        "missing": 21,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 618600,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 618600,
+        "tri": 318,
+        "x": 19440.27188771899,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.06673338487235014,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 330,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 16,
+        "resident": 21,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6531,
+        "x": 19440.27188771899,
+        "z": 13324.25
+      }
+    ],
+    "io": {
+      "blocked": 0,
+      "busyFrames": 322,
+      "cancel": 1,
+      "installs": 21,
+      "invalid": 1,
+      "issues": 23,
+      "late": 1
+    },
+    "mainFirstFlipMs": 671.0694919162327,
+    "metres": 6.606609551326983,
+    "prepared": 0,
+    "terminal": {
+      "inFlight": false,
+      "missing": 0
+    },
+    "updates": 430,
+    "visible": 100
+  },
+  "A14/pad_10_1_3": {
+    "capViolation": 0,
+    "caps": [
+      7168
+    ],
+    "denied": 1,
+    "entry": [
+      {
+        "accepted": [
+          181,
+          3690.7578158908423
+        ],
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 34,
+            "good": 34,
+            "hits": 1849,
+            "k": 0,
+            "mainMs": 671.0696546766493,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 671.0696546766493,
+            "slots": 0
+          },
+          "prior": null,
+          "step30": {
+            "active": 83,
+            "full": 138,
+            "good": 467,
+            "hits": 1849,
+            "k": 30,
+            "mainMs": 1171.5710347493489,
+            "panel": true,
+            "planned": 192,
+            "progress": 3,
+            "sinceRequestMs": 1171.5710347493489,
+            "slots": 7
+          }
+        },
+        "firstG95": [
+          77,
+          1955.6891276041665
+        ],
+        "ready": [
+          23,
+          1054.7872789171006
+        ],
+        "requestMainMs": 0.0,
+        "reveal": [
+          91,
+          2189.2562866210938
+        ],
+        "start": 0
+      }
+    ],
+    "events": [
+      {
+        "asked": 0.0,
+        "busy": 618600,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 0,
+        "late": 0,
+        "missing": 21,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": null,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 618600,
+        "tri": 318,
+        "x": 19440.369857443566,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 91,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 0,
+        "resident": 21,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6567,
+        "x": 19440.369857443566,
+        "z": 13324.25
+      }
+    ],
+    "io": {
+      "blocked": 0,
+      "busyFrames": 113,
+      "cancel": 0,
+      "installs": 27,
+      "invalid": 0,
+      "issues": 27,
+      "late": 0
+    },
+    "mainFirstFlipMs": 671.0696546766493,
+    "metres": 284.0838000000949,
+    "prepared": 180,
+    "terminal": {
+      "inFlight": false,
+      "missing": 0
+    },
+    "updates": 1000,
+    "visible": 820
+  },
+  "A14/pivot-q1_10_1_3": {
+    "capViolation": 0,
+    "caps": [
+      7168
+    ],
+    "denied": 0,
+    "entry": [
+      {
+        "accepted": null,
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 34,
+            "good": 34,
+            "hits": 1849,
+            "k": 0,
+            "mainMs": 671.0696546766493,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 671.0696546766493,
+            "slots": 0
+          },
+          "prior": null,
+          "step30": {
+            "active": 83,
+            "full": 138,
+            "good": 467,
+            "hits": 1849,
+            "k": 30,
+            "mainMs": 1171.5710279676648,
+            "panel": true,
+            "planned": 192,
+            "progress": 3,
+            "sinceRequestMs": 1171.5710279676648,
+            "slots": 7
+          }
+        },
+        "firstG95": [
+          77,
+          1955.6891276041667
+        ],
+        "ready": [
+          23,
+          1054.7872789171008
+        ],
+        "requestMainMs": 0.0,
+        "reveal": [
+          91,
+          2189.2562967936205
+        ],
+        "start": 0
+      }
+    ],
+    "events": [
+      {
+        "asked": 0.0,
+        "busy": 618600,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 0,
+        "late": 0,
+        "missing": 21,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": null,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 618600,
+        "tri": 318,
+        "x": 19440.369857443566,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 91,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 0,
+        "resident": 21,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6567,
+        "x": 19440.369857443566,
+        "z": 13324.25
+      }
+    ],
+    "io": {
+      "blocked": 0,
+      "busyFrames": 93,
+      "cancel": 0,
+      "installs": 23,
+      "invalid": 0,
+      "issues": 23,
+      "late": 0
+    },
+    "mainFirstFlipMs": 671.0696546766493,
+    "metres": 0.0,
+    "prepared": 180,
+    "terminal": {
+      "inFlight": false,
+      "missing": 0
+    },
+    "updates": 360,
+    "visible": 180
+  },
+  "A14/pressure_10_1_0": {
+    "capViolation": 0,
+    "caps": [
+      3000,
+      4500,
+      7168
+    ],
+    "denied": 0,
+    "entry": [
+      {
+        "accepted": [
+          180,
+          3690.756913926867
+        ],
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 31,
+            "good": 31,
+            "hits": 1785,
+            "k": 0,
+            "mainMs": 687.752671983507,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 687.752671983507,
+            "slots": 0
+          },
+          "prior": null,
+          "step30": {
+            "active": 83,
+            "full": 126,
+            "good": 395,
+            "hits": 1785,
+            "k": 30,
+            "mainMs": 1188.254048665365,
+            "panel": true,
+            "planned": 192,
+            "progress": 3,
+            "sinceRequestMs": 1188.254048665365,
+            "slots": 7
+          }
+        },
+        "firstG95": [
+          76,
+          1955.6885511610246
+        ],
+        "ready": [
+          22,
+          1054.7869432237414
+        ],
+        "requestMainMs": 0.0,
+        "reveal": [
+          90,
+          2189.2554592556426
+        ],
+        "start": 0
+      }
+    ],
+    "events": [
+      {
+        "asked": 0.0,
+        "busy": 618600,
+        "cancel": 0,
+        "cap": 4500,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 0,
+        "late": 0,
+        "missing": 21,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": null,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 618600,
+        "tri": 318,
+        "x": 19440.27188771899,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 4500,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 90,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 4500,
+        "previousCap": 4500,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 0,
+        "resident": 21,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 4387,
+        "x": 19440.27188771899,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.0667333170567872,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 3000,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 280,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0667333170567872,
+        "pressure": 3000,
+        "previousCap": 4500,
+        "previousRead": 4294967295,
+        "px": 19456.173349934896,
+        "pz": 13324.25,
+        "reason": 0,
+        "resident": 21,
+        "screen": 0,
+        "start": 4294967295,
+        "tri": 2987,
+        "x": 19446.945237653887,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 395,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 3000,
+        "previousRead": 4294967295,
+        "px": 19463.180360880528,
+        "pz": 13324.25,
+        "reason": 0,
+        "resident": 21,
+        "screen": 0,
+        "start": 4294967295,
+        "tri": 6508,
+        "x": 19453.95224859952,
+        "z": 13324.25
+      }
+    ],
+    "io": {
+      "blocked": 0,
+      "busyFrames": 95,
+      "cancel": 0,
+      "installs": 24,
+      "invalid": 0,
+      "issues": 24,
+      "late": 0
+    },
+    "mainFirstFlipMs": 687.752671983507,
+    "metres": 13.680360880527587,
+    "prepared": 180,
+    "terminal": {
+      "inFlight": false,
+      "missing": 0
+    },
+    "updates": 640,
+    "visible": 460
+  },
+  "A14/relocate_10_1_3": {
+    "capViolation": 0,
+    "caps": [
+      7168
+    ],
+    "denied": 2,
+    "entry": [
+      {
+        "accepted": null,
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 34,
+            "good": 34,
+            "hits": 1849,
+            "k": 0,
+            "mainMs": 671.0696546766493,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 671.0696546766493,
+            "slots": 0
+          },
+          "prior": null,
+          "step30": {
+            "active": 83,
+            "full": 138,
+            "good": 467,
+            "hits": 1849,
+            "k": 30,
+            "mainMs": 1171.571031358507,
+            "panel": true,
+            "planned": 192,
+            "progress": 3,
+            "sinceRequestMs": 1171.571031358507,
+            "slots": 7
+          }
+        },
+        "firstG95": [
+          77,
+          1955.6891276041665
+        ],
+        "ready": [
+          23,
+          1054.7872789171006
+        ],
+        "requestMainMs": 0.0,
+        "reveal": [
+          91,
+          2189.2562900119356
+        ],
+        "start": 0
+      },
+      {
+        "accepted": [
+          274,
+          5242.309387207035
+        ],
+        "external500ms": {
+          "atOrAfter": {
+            "active": 44,
+            "full": 292,
+            "good": 735,
+            "hits": 2270,
+            "k": 210,
+            "mainMs": 4174.574896918404,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 517.1301337348104,
+            "slots": 28
+          },
+          "prior": {
+            "active": 40,
+            "full": 292,
+            "good": 636,
+            "hits": 2270,
+            "k": 209,
+            "mainMs": 4157.891547309029,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 500.44678412543544,
+            "slots": 28
+          },
+          "step30": {
+            "active": 44,
+            "full": 292,
+            "good": 735,
+            "hits": 2270,
+            "k": 210,
+            "mainMs": 4174.574896918404,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 517.1301337348104,
+            "slots": 28
+          }
+        },
+        "firstG95": [
+          253,
+          4891.959048801003
+        ],
+        "ready": [
+          224,
+          4408.141859266495
+        ],
+        "requestMainMs": 3657.4447631835938,
+        "reveal": [
+          273,
+          5225.626047770186
+        ],
+        "start": 180
+      },
+      {
+        "accepted": null,
+        "external500ms": {
+          "atOrAfter": null,
+          "prior": {
+            "active": 189,
+            "full": 0,
+            "good": 0,
+            "hits": 2304,
+            "k": 423,
+            "mainMs": 7728.1285502115925,
+            "panel": true,
+            "planned": 140,
+            "progress": 0,
+            "sinceRequestMs": 66.67716471354197,
+            "slots": 44
+          },
+          "step30": null
+        },
+        "firstG95": null,
+        "ready": null,
+        "requestMainMs": 7661.4513854980505,
+        "reveal": null,
+        "start": 420
+      },
+      {
+        "accepted": [
+          503,
+          9062.796522352433
+        ],
+        "external500ms": {
+          "atOrAfter": {
+            "active": 58,
+            "full": 0,
+            "good": 3,
+            "hits": 2251,
+            "k": 454,
+            "mainMs": 8245.3123948839,
+            "panel": true,
+            "planned": 192,
+            "progress": 2,
+            "sinceRequestMs": 517.1333652072472,
+            "slots": 48
+          },
+          "prior": {
+            "active": 54,
+            "full": 0,
+            "good": 0,
+            "hits": 2251,
+            "k": 453,
+            "mainMs": 8228.629045274525,
+            "panel": true,
+            "planned": 192,
+            "progress": 2,
+            "sinceRequestMs": 500.45001559787215,
+            "slots": 47
+          },
+          "step30": {
+            "active": 58,
+            "full": 0,
+            "good": 3,
+            "hits": 2251,
+            "k": 454,
+            "mainMs": 8245.3123948839,
+            "panel": true,
+            "planned": 192,
+            "progress": 2,
+            "sinceRequestMs": 517.1333652072472,
+            "slots": 48
+          }
+        },
+        "firstG95": [
+          493,
+          8895.963029649525
+        ],
+        "ready": [
+          463,
+          8395.462537977433
+        ],
+        "requestMainMs": 7728.179029676653,
+        "reveal": [
+          502,
+          9046.113172743058
+        ],
+        "start": 424
+      }
+    ],
+    "events": [
+      {
+        "asked": 0.0,
+        "busy": 618600,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 0,
+        "late": 0,
+        "missing": 21,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": null,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 618600,
+        "tri": 318,
+        "x": 19440.369857443566,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 91,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 0,
+        "resident": 21,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6567,
+        "x": 19440.369857443566,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.0,
+        "busy": 491648,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 1,
+        "k": 180,
+        "late": 0,
+        "missing": 22,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 15377.0,
+        "pz": 16471.75,
+        "reason": 9,
+        "resident": 21,
+        "screen": 5,
+        "start": 491648,
+        "tri": 754,
+        "x": 15369.708343942639,
+        "z": 16477.244656953982
+      },
+      {
+        "asked": 0.33366666666575845,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 273,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 15377.0,
+        "pz": 16471.75,
+        "reason": 16,
+        "resident": 43,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6227,
+        "x": 15369.708343942639,
+        "z": 16477.244656953982
+      },
+      {
+        "asked": 0.0,
+        "busy": 1040384,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 1,
+        "k": 420,
+        "late": 0,
+        "missing": 10,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 32620.0,
+        "pz": 96.0,
+        "reason": 9,
+        "resident": 44,
+        "screen": 5,
+        "start": 1040384,
+        "tri": 2,
+        "x": 32610.869857443566,
+        "z": 96.0
+      },
+      {
+        "asked": 0.0,
+        "busy": 1040384,
+        "cancel": 1,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 1,
+        "k": 424,
+        "late": 0,
+        "missing": 13,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 1040384,
+        "px": 21371.5,
+        "pz": 17252.25,
+        "reason": 9,
+        "resident": 44,
+        "screen": 5,
+        "start": 4294967295,
+        "tri": 419,
+        "x": 21371.5,
+        "z": 17243.119857443566
+      },
+      {
+        "asked": 0.3336666666655219,
+        "busy": 680070,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 434,
+        "late": 1,
+        "missing": 13,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 1040384,
+        "px": 21371.5,
+        "pz": 17252.25,
+        "reason": 57,
+        "resident": 44,
+        "screen": 5,
+        "start": 680070,
+        "tri": 908,
+        "x": 21371.5,
+        "z": 17243.119857443566
+      },
+      {
+        "asked": 0.3336666666655219,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 502,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 21371.5,
+        "pz": 17252.25,
+        "reason": 16,
+        "resident": 51,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6091,
+        "x": 21371.5,
+        "z": 17243.119857443566
+      }
+    ],
+    "io": {
+      "blocked": 0,
+      "busyFrames": 260,
+      "cancel": 1,
+      "installs": 60,
+      "invalid": 0,
+      "issues": 61,
+      "late": 1
+    },
+    "mainFirstFlipMs": 671.0696546766493,
+    "metres": 147.81433333286074,
+    "prepared": 180,
+    "terminal": {
+      "inFlight": false,
+      "missing": 0
+    },
+    "updates": 800,
+    "visible": 445
+  },
+  "A14/reserve_10_0_0": {
+    "capViolation": 0,
+    "caps": [
+      7168
+    ],
+    "denied": 1,
+    "entry": [
+      {
+        "accepted": [
+          181,
+          3707.4405110677058
+        ],
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 9,
+            "good": 9,
+            "hits": 2237,
+            "k": 0,
+            "mainMs": 687.7526652018229,
+            "panel": false,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 687.7526652018229,
+            "slots": 0
+          },
+          "prior": null,
+          "step30": {
+            "active": 44,
+            "full": 47,
+            "good": 66,
+            "hits": 2237,
+            "k": 30,
+            "mainMs": 1188.2533128526475,
+            "panel": false,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 1188.2533128526475,
+            "slots": 7
+          }
+        },
+        "firstG95": [
+          84,
+          2089.1552293565537
+        ],
+        "ready": null,
+        "requestMainMs": 0.0,
+        "reveal": [
+          0,
+          687.7526652018229
+        ],
+        "start": 0
+      }
+    ],
+    "events": [
+      {
+        "asked": 0.0,
+        "busy": 491648,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 0,
+        "late": 0,
+        "missing": 24,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": null,
+        "previousRead": 4294967295,
+        "px": 15377.0,
+        "pz": 16471.75,
+        "reason": 9,
+        "resident": 0,
+        "screen": 0,
+        "start": 491648,
+        "tri": 318,
+        "x": 15377.0,
+        "z": 16471.75
+      },
+      {
+        "asked": 1.2678392198346997,
+        "busy": 4294967295,
+        "cancel": 1,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 221,
+        "late": 1,
+        "missing": 0,
+        "moved": 1.2678392198346997,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 495744,
+        "px": 15417.504889767622,
+        "pz": 16441.227376266637,
+        "reason": 0,
+        "resident": 25,
+        "screen": 0,
+        "start": 4294967295,
+        "tri": 6047,
+        "x": 15417.504889767622,
+        "z": 16441.227376266637
+      },
+      {
+        "asked": 1.268045898436468,
+        "busy": 67141639,
+        "cancel": 1,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 460,
+        "late": 0,
+        "missing": 0,
+        "moved": 1.268045898436468,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 67141639,
+        "px": 15659.52029854658,
+        "pz": 16258.85568479398,
+        "reason": 0,
+        "resident": 31,
+        "screen": 0,
+        "start": 4294967295,
+        "tri": 4678,
+        "x": 15659.52029854658,
+        "z": 16258.85568479398
+      },
+      {
+        "asked": 1.2678925645616967,
+        "busy": 67141639,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 462,
+        "late": 1,
+        "missing": 1,
+        "moved": 1.2678925645616967,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 67141639,
+        "px": 15661.545599550815,
+        "pz": 16257.329511019561,
+        "reason": 0,
+        "resident": 31,
+        "screen": 0,
+        "start": 67141639,
+        "tri": 4735,
+        "x": 15661.545599550815,
+        "z": 16257.329511019561
+      },
+      {
+        "asked": 1.2678722059457939,
+        "busy": 17027136,
+        "cancel": 1,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 647,
+        "late": 0,
+        "missing": 0,
+        "moved": 1.2678722059457939,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 17027136,
+        "px": 15707.696062433813,
+        "pz": 16293.29082505444,
+        "reason": 0,
+        "resident": 37,
+        "screen": 0,
+        "start": 4294967295,
+        "tri": 2711,
+        "x": 15707.696062433813,
+        "z": 16293.29082505444
+      },
+      {
+        "asked": 1.2679077690967602,
+        "busy": 17027136,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 653,
+        "late": 1,
+        "missing": 1,
+        "moved": 1.2679077690967602,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 17027136,
+        "px": 15701.620431709802,
+        "pz": 16297.869141193447,
+        "reason": 0,
+        "resident": 37,
+        "screen": 0,
+        "start": 17027136,
+        "tri": 2630,
+        "x": 15701.620431709802,
+        "z": 16297.869141193447
+      }
+    ],
+    "io": {
+      "blocked": 0,
+      "busyFrames": 224,
+      "cancel": 3,
+      "installs": 40,
+      "invalid": 0,
+      "issues": 43,
+      "late": 3
+    },
+    "mainFirstFlipMs": 687.7526652018229,
+    "metres": 892.9597445882139,
+    "prepared": 180,
+    "terminal": {
+      "inFlight": false,
+      "missing": 0
+    },
+    "updates": 980,
+    "visible": 800
+  },
+  "A14/revisit_10_1_3": {
+    "capViolation": 0,
+    "caps": [
+      7168
+    ],
+    "denied": 0,
+    "entry": [
+      {
+        "accepted": null,
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 34,
+            "good": 34,
+            "hits": 1849,
+            "k": 0,
+            "mainMs": 671.0696546766493,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 671.0696546766493,
+            "slots": 0
+          },
+          "prior": null,
+          "step30": {
+            "active": 83,
+            "full": 138,
+            "good": 467,
+            "hits": 1849,
+            "k": 30,
+            "mainMs": 1171.5710245768228,
+            "panel": true,
+            "planned": 192,
+            "progress": 3,
+            "sinceRequestMs": 1171.5710245768228,
+            "slots": 7
+          }
+        },
+        "firstG95": [
+          77,
+          1955.6891411675344
+        ],
+        "ready": [
+          23,
+          1054.7872789171006
+        ],
+        "requestMainMs": 0.0,
+        "reveal": [
+          91,
+          2189.256296793619
+        ],
+        "start": 0
+      },
+      {
+        "accepted": null,
+        "external500ms": {
+          "atOrAfter": {
+            "active": 192,
+            "full": 1767,
+            "good": 1825,
+            "hits": 1830,
+            "k": 249,
+            "mainMs": 4841.909179687495,
+            "panel": false,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 517.1291368272532,
+            "slots": 22
+          },
+          "prior": {
+            "active": 192,
+            "full": 1767,
+            "good": 1825,
+            "hits": 1830,
+            "k": 248,
+            "mainMs": 4825.225823296437,
+            "panel": false,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 500.4457804361946,
+            "slots": 22
+          },
+          "step30": {
+            "active": 192,
+            "full": 1767,
+            "good": 1825,
+            "hits": 1830,
+            "k": 250,
+            "mainMs": 4858.592525906029,
+            "panel": false,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 533.8124830457864,
+            "slots": 22
+          }
+        },
+        "firstG95": [
+          228,
+          4491.558763292099
+        ],
+        "ready": [
+          220,
+          4358.091946072048
+        ],
+        "requestMainMs": 4324.780042860242,
+        "reveal": [
+          243,
+          4741.809082031246
+        ],
+        "start": 220
+      },
+      {
+        "accepted": null,
+        "external500ms": {
+          "atOrAfter": {
+            "active": 48,
+            "full": 19,
+            "good": 577,
+            "hits": 1909,
+            "k": 470,
+            "mainMs": 8528.929131401908,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 517.1286248101123,
+            "slots": 29
+          },
+          "prior": {
+            "active": 48,
+            "full": 20,
+            "good": 532,
+            "hits": 1912,
+            "k": 469,
+            "mainMs": 8512.245771620008,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 500.4452650282119,
+            "slots": 29
+          },
+          "step30": {
+            "active": 48,
+            "full": 19,
+            "good": 577,
+            "hits": 1909,
+            "k": 470,
+            "mainMs": 8528.929131401908,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 517.1286248101123,
+            "slots": 29
+          }
+        },
+        "firstG95": [
+          505,
+          9112.846557617184
+        ],
+        "ready": [
+          472,
+          8562.295844184027
+        ],
+        "requestMainMs": 8011.800506591796,
+        "reveal": [
+          516,
+          9296.363413492834
+        ],
+        "start": 440
+      },
+      {
+        "accepted": null,
+        "external500ms": {
+          "atOrAfter": {
+            "active": 68,
+            "full": 0,
+            "good": 0,
+            "hits": 1633,
+            "k": 690,
+            "mainMs": 12199.266140407983,
+            "panel": true,
+            "planned": 170,
+            "progress": 0,
+            "sinceRequestMs": 517.1291402180996,
+            "slots": 45
+          },
+          "prior": {
+            "active": 60,
+            "full": 0,
+            "good": 0,
+            "hits": 1633,
+            "k": 689,
+            "mainMs": 12182.582797580291,
+            "panel": true,
+            "planned": 170,
+            "progress": 0,
+            "sinceRequestMs": 500.4457973904082,
+            "slots": 45
+          },
+          "step30": {
+            "active": 68,
+            "full": 0,
+            "good": 0,
+            "hits": 1633,
+            "k": 690,
+            "mainMs": 12199.266140407983,
+            "panel": true,
+            "planned": 170,
+            "progress": 0,
+            "sinceRequestMs": 517.1291402180996,
+            "slots": 45
+          }
+        },
+        "firstG95": [
+          707,
+          12482.883080376516
+        ],
+        "ready": [
+          688,
+          12165.971238878034
+        ],
+        "requestMainMs": 11682.137000189883,
+        "reveal": [
+          724,
+          12766.499915228946
+        ],
+        "start": 660
+      },
+      {
+        "accepted": null,
+        "external500ms": {
+          "atOrAfter": {
+            "active": 192,
+            "full": 1666,
+            "good": 1847,
+            "hits": 1849,
+            "k": 909,
+            "mainMs": 15869.60310194227,
+            "panel": false,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 517.1316596137167,
+            "slots": 50
+          },
+          "prior": {
+            "active": 192,
+            "full": 1583,
+            "good": 1847,
+            "hits": 1849,
+            "k": 908,
+            "mainMs": 15852.963446723086,
+            "panel": false,
+            "planned": 192,
+            "progress": 100,
+            "sinceRequestMs": 500.49200439453307,
+            "slots": 50
+          },
+          "step30": {
+            "active": 192,
+            "full": 1666,
+            "good": 1847,
+            "hits": 1849,
+            "k": 910,
+            "mainMs": 15886.286437988278,
+            "panel": false,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 533.8149956597244,
+            "slots": 50
+          }
+        },
+        "firstG95": [
+          896,
+          15636.036112467444
+        ],
+        "ready": [
+          884,
+          15435.835713704422
+        ],
+        "requestMainMs": 15352.471442328553,
+        "reveal": [
+          908,
+          15852.963446723086
+        ],
+        "start": 880
+      }
+    ],
+    "events": [
+      {
+        "asked": 0.0,
+        "busy": 618600,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 0,
+        "late": 0,
+        "missing": 21,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": null,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 618600,
+        "tri": 318,
+        "x": 19440.369857443566,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 91,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 0,
+        "resident": 21,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6567,
+        "x": 19440.369857443566,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.0,
+        "busy": 614503,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 1,
+        "k": 220,
+        "late": 0,
+        "missing": 1,
+        "moved": 0.0,
+        "pressure": 7168,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 19328.0,
+        "pz": 13248.0,
+        "reason": 0,
+        "resident": 21,
+        "screen": 7687,
+        "start": 614503,
+        "tri": 7120,
+        "x": 19318.869857443566,
+        "z": 13248.0
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 243,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 19328.0,
+        "pz": 13248.0,
+        "reason": 0,
+        "resident": 22,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6457,
+        "x": 19318.869857443566,
+        "z": 13248.0
+      },
+      {
+        "asked": 0.0,
+        "busy": 307387,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 1,
+        "k": 440,
+        "late": 0,
+        "missing": 16,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 9600.0,
+        "pz": 23936.0,
+        "reason": 9,
+        "resident": 22,
+        "screen": 5,
+        "start": 307387,
+        "tri": 328,
+        "x": 9590.869857443566,
+        "z": 23936.0
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 516,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 9600.0,
+        "pz": 23936.0,
+        "reason": 0,
+        "resident": 38,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6896,
+        "x": 9590.869857443566,
+        "z": 23936.0
+      },
+      {
+        "asked": 0.0,
+        "busy": 1040442,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 1,
+        "k": 660,
+        "late": 0,
+        "missing": 12,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 32608.0,
+        "pz": 7488.0,
+        "reason": 9,
+        "resident": 38,
+        "screen": 5,
+        "start": 1040442,
+        "tri": 4,
+        "x": 32598.869857443566,
+        "z": 7488.0
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 724,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 32608.0,
+        "pz": 7488.0,
+        "reason": 0,
+        "resident": 50,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 2847,
+        "x": 32598.869857443566,
+        "z": 7488.0
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 1,
+        "k": 880,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 10,
+        "resident": 50,
+        "screen": 5,
+        "start": 4294967295,
+        "tri": 617,
+        "x": 19440.369857443566,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 908,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 0,
+        "resident": 50,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6567,
+        "x": 19440.369857443566,
+        "z": 13324.25
+      }
+    ],
+    "io": {
+      "blocked": 0,
+      "busyFrames": 209,
+      "cancel": 0,
+      "installs": 50,
+      "invalid": 0,
+      "issues": 50,
+      "late": 0
+    },
+    "mainFirstFlipMs": 671.0696546766493,
+    "metres": 0.0,
+    "prepared": 0,
+    "terminal": {
+      "inFlight": false,
+      "missing": 0
+    },
+    "updates": 1140,
+    "visible": 858
+  },
+  "A14/start-entry_10_1_3": {
+    "capViolation": 0,
+    "caps": [
+      7168
+    ],
+    "denied": 1,
+    "entry": [
+      {
+        "accepted": [
+          92,
+          2205.939710828993
+        ],
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 31,
+            "good": 31,
+            "hits": 1785,
+            "k": 0,
+            "mainMs": 671.0696546766493,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 671.0696546766493,
+            "slots": 0
+          },
+          "prior": null,
+          "step30": {
+            "active": 83,
+            "full": 126,
+            "good": 394,
+            "hits": 1785,
+            "k": 30,
+            "mainMs": 1171.5710245768225,
+            "panel": true,
+            "planned": 192,
+            "progress": 3,
+            "sinceRequestMs": 1171.5710245768225,
+            "slots": 7
+          }
+        },
+        "firstG95": [
+          77,
+          1955.6892022026907
+        ],
+        "ready": [
+          23,
+          1054.7872789171006
+        ],
+        "requestMainMs": 0.0,
+        "reveal": [
+          91,
+          2189.256354437934
+        ],
+        "start": 0
+      }
+    ],
+    "events": [
+      {
+        "asked": 0.06673333333310438,
+        "busy": 618600,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 0,
+        "late": 0,
+        "missing": 21,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": null,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 618600,
+        "tri": 318,
+        "x": 19440.27188771899,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.06673341200075811,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 91,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 16,
+        "resident": 21,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6531,
+        "x": 19440.27188771899,
+        "z": 13324.25
+      }
+    ],
+    "io": {
+      "blocked": 0,
+      "busyFrames": 83,
+      "cancel": 0,
+      "installs": 21,
+      "invalid": 0,
+      "issues": 21,
+      "late": 0
+    },
+    "mainFirstFlipMs": 671.0696546766493,
+    "metres": 8.541876708972268,
+    "prepared": 0,
+    "terminal": {
+      "inFlight": false,
+      "missing": 0
+    },
+    "updates": 220,
+    "visible": 129
+  },
+  "B15/blind-q1_10_1_3": {
+    "capViolation": 0,
+    "caps": [
+      7168
+    ],
+    "denied": 1,
+    "entry": [
+      {
+        "accepted": [
+          181,
+          3707.3857591417104
+        ],
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 0,
+            "good": 0,
+            "hits": 2091,
+            "k": 0,
+            "mainMs": 687.6976284450955,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 687.6976284450955,
+            "slots": 0
+          },
+          "prior": null,
+          "step30": {
+            "active": 72,
+            "full": 0,
+            "good": 7,
+            "hits": 2251,
+            "k": 30,
+            "mainMs": 1188.198808458116,
+            "panel": true,
+            "planned": 192,
+            "progress": 2,
+            "sinceRequestMs": 1188.198808458116,
+            "slots": 7
+          }
+        },
+        "firstG95": [
+          70,
+          1855.5339592827688
+        ],
+        "ready": [
+          28,
+          1154.83211602105
+        ],
+        "requestMainMs": 0.0,
+        "reveal": [
+          79,
+          2005.6840955946177
+        ],
+        "start": 0
+      }
+    ],
+    "events": [
+      {
+        "asked": 0.0,
+        "busy": 680070,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 0,
+        "late": 0,
+        "missing": 17,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": null,
+        "previousRead": 4294967295,
+        "px": 21371.5,
+        "pz": 17252.25,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 680070,
+        "tri": 324,
+        "x": 21371.5,
+        "z": 17243.119857443566
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 79,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 21371.5,
+        "pz": 17252.25,
+        "reason": 0,
+        "resident": 17,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 5944,
+        "x": 21371.5,
+        "z": 17243.119857443566
+      }
+    ],
+    "io": {
+      "blocked": 0,
+      "busyFrames": 169,
+      "cancel": 0,
+      "installs": 36,
+      "invalid": 0,
+      "issues": 36,
+      "late": 0
+    },
+    "mainFirstFlipMs": 687.6976284450955,
+    "metres": 790.7920753004666,
+    "prepared": 180,
+    "terminal": {
+      "inFlight": false,
+      "missing": 0
+    },
+    "updates": 805,
+    "visible": 625
+  },
+  "B15/border-q1_10_1_3": {
+    "capViolation": 0,
+    "caps": [
+      7168
+    ],
+    "denied": 0,
+    "entry": [
+      {
+        "accepted": [
+          58,
+          1638.650288899739
+        ],
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 15,
+            "good": 15,
+            "hits": 2190,
+            "k": 0,
+            "mainMs": 671.0141296386719,
+            "panel": true,
+            "planned": 170,
+            "progress": 0,
+            "sinceRequestMs": 671.0141296386719,
+            "slots": 0
+          },
+          "prior": null,
+          "step30": {
+            "active": 82,
+            "full": 0,
+            "good": 333,
+            "hits": 2194,
+            "k": 30,
+            "mainMs": 1171.5155266655815,
+            "panel": true,
+            "planned": 170,
+            "progress": 0,
+            "sinceRequestMs": 1171.5155266655815,
+            "slots": 7
+          }
+        },
+        "firstG95": [
+          43,
+          1388.3995225694443
+        ],
+        "ready": [
+          28,
+          1138.1486511230466
+        ],
+        "requestMainMs": 0.0,
+        "reveal": [
+          57,
+          1621.9667934841575
+        ],
+        "start": 0
+      }
+    ],
+    "events": [
+      {
+        "asked": 0.0,
+        "busy": 1040442,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 0,
+        "late": 0,
+        "missing": 11,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": null,
+        "previousRead": 4294967295,
+        "px": 32608.0,
+        "pz": 7488.0,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 1040442,
+        "tri": 318,
+        "x": 32617.09539960754,
+        "z": 7487.204255644102
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 57,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 32608.0,
+        "pz": 7488.0,
+        "reason": 0,
+        "resident": 11,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6165,
+        "x": 32617.09539960754,
+        "z": 7487.204255644102
+      }
+    ],
+    "io": {
+      "blocked": 0,
+      "busyFrames": 94,
+      "cancel": 0,
+      "installs": 18,
+      "invalid": 0,
+      "issues": 18,
+      "late": 0
+    },
+    "mainFirstFlipMs": 671.0141296386719,
+    "metres": 291.6580333326158,
+    "prepared": 0,
+    "terminal": {
+      "inFlight": false,
+      "missing": 0
+    },
+    "updates": 1000,
+    "visible": 943
+  },
+  "B15/fault_10_1_3": {
+    "capViolation": 0,
+    "caps": [
+      7168
+    ],
+    "denied": 1,
+    "entry": [
+      {
+        "accepted": null,
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 0,
+            "good": 0,
+            "hits": 2304,
+            "k": 0,
+            "mainMs": 671.0141194661459,
+            "panel": true,
+            "planned": 140,
+            "progress": 0,
+            "sinceRequestMs": 671.0141194661459,
+            "slots": 0
+          },
+          "prior": null,
+          "step30": null
+        },
+        "firstG95": null,
+        "ready": null,
+        "requestMainMs": 0.0,
+        "reveal": null,
+        "start": 0
+      },
+      {
+        "accepted": [
+          331,
+          6193.2047627766915
+        ],
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 31,
+            "good": 31,
+            "hits": 1785,
+            "k": 34,
+            "mainMs": 1238.248226589627,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 517.1409878200955,
+            "slots": 0
+          },
+          "prior": {
+            "active": 0,
+            "full": 31,
+            "good": 31,
+            "hits": 1785,
+            "k": 33,
+            "mainMs": 1221.5648701985679,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 500.4576314290364,
+            "slots": 0
+          },
+          "step30": {
+            "active": 0,
+            "full": 31,
+            "good": 31,
+            "hits": 1785,
+            "k": 34,
+            "mainMs": 1238.248226589627,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 517.1409878200955,
+            "slots": 0
+          }
+        },
+        "firstG95": [
+          294,
+          5575.920684814453
+        ],
+        "ready": [
+          86,
+          2105.782942030165
+        ],
+        "requestMainMs": 721.1072387695315,
+        "reveal": [
+          330,
+          6176.521406385633
+        ],
+        "start": 4
+      }
+    ],
+    "events": [
+      {
+        "asked": 0.06673333333310438,
+        "busy": 1040384,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 0,
+        "late": 0,
+        "missing": 10,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": null,
+        "previousRead": 4294967295,
+        "px": 32620.0,
+        "pz": 96.0,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 1040384,
+        "tri": 2,
+        "x": 32610.77188771899,
+        "z": 96.0
+      },
+      {
+        "asked": 0.0,
+        "busy": 1040384,
+        "cancel": 1,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 1,
+        "k": 4,
+        "late": 0,
+        "missing": 21,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 1040384,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 4294967295,
+        "tri": 318,
+        "x": 19440.27188771899,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.06673339843837311,
+        "busy": 618600,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 14,
+        "late": 1,
+        "missing": 21,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 1040384,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 618600,
+        "tri": 318,
+        "x": 19440.27188771899,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.06673338487235014,
+        "busy": 618600,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 1,
+        "jump": 0,
+        "k": 28,
+        "late": 0,
+        "missing": 21,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 618600,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 618600,
+        "tri": 318,
+        "x": 19440.27188771899,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.06673343912916607,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 330,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 16,
+        "resident": 21,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6531,
+        "x": 19440.27188771899,
+        "z": 13324.25
+      }
+    ],
+    "io": {
+      "blocked": 0,
+      "busyFrames": 322,
+      "cancel": 1,
+      "installs": 21,
+      "invalid": 1,
+      "issues": 23,
+      "late": 1
+    },
+    "mainFirstFlipMs": 671.0141194661459,
+    "metres": 6.60660970052777,
+    "prepared": 0,
+    "terminal": {
+      "inFlight": false,
+      "missing": 0
+    },
+    "updates": 430,
+    "visible": 100
+  },
+  "B15/pad_10_1_3": {
+    "capViolation": 0,
+    "caps": [
+      7168
+    ],
+    "denied": 1,
+    "entry": [
+      {
+        "accepted": [
+          181,
+          3690.70245022244
+        ],
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 34,
+            "good": 34,
+            "hits": 1849,
+            "k": 0,
+            "mainMs": 671.0142890082466,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 671.0142890082466,
+            "slots": 0
+          },
+          "prior": null,
+          "step30": {
+            "active": 83,
+            "full": 138,
+            "good": 467,
+            "hits": 1849,
+            "k": 30,
+            "mainMs": 1171.5156589084202,
+            "panel": true,
+            "planned": 192,
+            "progress": 3,
+            "sinceRequestMs": 1171.5156589084202,
+            "slots": 7
+          }
+        },
+        "firstG95": [
+          77,
+          1955.633768717448
+        ],
+        "ready": [
+          23,
+          1054.731909857856
+        ],
+        "requestMainMs": 0.0,
+        "reveal": [
+          91,
+          2189.200927734375
+        ],
+        "start": 0
+      }
+    ],
+    "events": [
+      {
+        "asked": 0.0,
+        "busy": 618600,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 0,
+        "late": 0,
+        "missing": 21,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": null,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 618600,
+        "tri": 318,
+        "x": 19440.369857443566,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 91,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 0,
+        "resident": 21,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6567,
+        "x": 19440.369857443566,
+        "z": 13324.25
+      }
+    ],
+    "io": {
+      "blocked": 0,
+      "busyFrames": 113,
+      "cancel": 0,
+      "installs": 27,
+      "invalid": 0,
+      "issues": 27,
+      "late": 0
+    },
+    "mainFirstFlipMs": 671.0142890082466,
+    "metres": 284.0838000000949,
+    "prepared": 180,
+    "terminal": {
+      "inFlight": false,
+      "missing": 0
+    },
+    "updates": 1000,
+    "visible": 820
+  },
+  "B15/pivot-q1_10_1_3": {
+    "capViolation": 0,
+    "caps": [
+      7168
+    ],
+    "denied": 0,
+    "entry": [
+      {
+        "accepted": null,
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 34,
+            "good": 34,
+            "hits": 1849,
+            "k": 0,
+            "mainMs": 671.0142890082466,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 671.0142890082466,
+            "slots": 0
+          },
+          "prior": null,
+          "step30": {
+            "active": 83,
+            "full": 138,
+            "good": 467,
+            "hits": 1849,
+            "k": 30,
+            "mainMs": 1171.515652126736,
+            "panel": true,
+            "planned": 192,
+            "progress": 3,
+            "sinceRequestMs": 1171.515652126736,
+            "slots": 7
+          }
+        },
+        "firstG95": [
+          77,
+          1955.6337551540798
+        ],
+        "ready": [
+          23,
+          1054.731909857856
+        ],
+        "requestMainMs": 0.0,
+        "reveal": [
+          91,
+          2189.200927734375
+        ],
+        "start": 0
+      }
+    ],
+    "events": [
+      {
+        "asked": 0.0,
+        "busy": 618600,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 0,
+        "late": 0,
+        "missing": 21,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": null,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 618600,
+        "tri": 318,
+        "x": 19440.369857443566,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 91,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 0,
+        "resident": 21,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6567,
+        "x": 19440.369857443566,
+        "z": 13324.25
+      }
+    ],
+    "io": {
+      "blocked": 0,
+      "busyFrames": 93,
+      "cancel": 0,
+      "installs": 23,
+      "invalid": 0,
+      "issues": 23,
+      "late": 0
+    },
+    "mainFirstFlipMs": 671.0142890082466,
+    "metres": 0.0,
+    "prepared": 180,
+    "terminal": {
+      "inFlight": false,
+      "missing": 0
+    },
+    "updates": 360,
+    "visible": 180
+  },
+  "B15/pressure_10_1_0": {
+    "capViolation": 0,
+    "caps": [
+      3000,
+      4500,
+      7168
+    ],
+    "denied": 0,
+    "entry": [
+      {
+        "accepted": [
+          180,
+          3690.701538085941
+        ],
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 31,
+            "good": 31,
+            "hits": 1785,
+            "k": 0,
+            "mainMs": 687.6972961425781,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 687.6972961425781,
+            "slots": 0
+          },
+          "prior": null,
+          "step30": {
+            "active": 83,
+            "full": 126,
+            "good": 395,
+            "hits": 1785,
+            "k": 30,
+            "mainMs": 1188.1986728244358,
+            "panel": true,
+            "planned": 192,
+            "progress": 3,
+            "sinceRequestMs": 1188.1986728244358,
+            "slots": 7
+          }
+        },
+        "firstG95": [
+          76,
+          1955.6331922743057
+        ],
+        "ready": [
+          22,
+          1054.7315741644966
+        ],
+        "requestMainMs": 0.0,
+        "reveal": [
+          90,
+          2189.200086805556
+        ],
+        "start": 0
+      }
+    ],
+    "events": [
+      {
+        "asked": 0.0,
+        "busy": 618600,
+        "cancel": 0,
+        "cap": 4500,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 0,
+        "late": 0,
+        "missing": 21,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": null,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 618600,
+        "tri": 318,
+        "x": 19440.27188771899,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 4500,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 90,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 4500,
+        "previousCap": 4500,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 0,
+        "resident": 21,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 4387,
+        "x": 19440.27188771899,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.06673335774758016,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 3000,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 280,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.06673335774758016,
+        "pressure": 3000,
+        "previousCap": 4500,
+        "previousRead": 4294967295,
+        "px": 19456.173349880642,
+        "pz": 13324.25,
+        "reason": 0,
+        "resident": 21,
+        "screen": 0,
+        "start": 4294967295,
+        "tri": 2987,
+        "x": 19446.945237599633,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 395,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 3000,
+        "previousRead": 4294967295,
+        "px": 19463.18036089408,
+        "pz": 13324.25,
+        "reason": 0,
+        "resident": 21,
+        "screen": 0,
+        "start": 4294967295,
+        "tri": 6508,
+        "x": 19453.95224861307,
+        "z": 13324.25
+      }
+    ],
+    "io": {
+      "blocked": 0,
+      "busyFrames": 95,
+      "cancel": 0,
+      "installs": 24,
+      "invalid": 0,
+      "issues": 24,
+      "late": 0
+    },
+    "mainFirstFlipMs": 687.6972961425781,
+    "metres": 13.680360894079058,
+    "prepared": 180,
+    "terminal": {
+      "inFlight": false,
+      "missing": 0
+    },
+    "updates": 640,
+    "visible": 460
+  },
+  "B15/relocate_10_1_3": {
+    "capViolation": 0,
+    "caps": [
+      7168
+    ],
+    "denied": 2,
+    "entry": [
+      {
+        "accepted": null,
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 34,
+            "good": 34,
+            "hits": 1849,
+            "k": 0,
+            "mainMs": 671.0142890082466,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 671.0142890082466,
+            "slots": 0
+          },
+          "prior": null,
+          "step30": {
+            "active": 83,
+            "full": 138,
+            "good": 467,
+            "hits": 1849,
+            "k": 30,
+            "mainMs": 1171.5156555175784,
+            "panel": true,
+            "planned": 192,
+            "progress": 3,
+            "sinceRequestMs": 1171.5156555175784,
+            "slots": 7
+          }
+        },
+        "firstG95": [
+          77,
+          1955.633768717448
+        ],
+        "ready": [
+          23,
+          1054.731909857856
+        ],
+        "requestMainMs": 0.0,
+        "reveal": [
+          91,
+          2189.200927734375
+        ],
+        "start": 0
+      },
+      {
+        "accepted": [
+          274,
+          5242.254018147785
+        ],
+        "external500ms": {
+          "atOrAfter": {
+            "active": 44,
+            "full": 292,
+            "good": 735,
+            "hits": 2270,
+            "k": 210,
+            "mainMs": 4174.519521077475,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 517.1301269531241,
+            "slots": 28
+          },
+          "prior": {
+            "active": 40,
+            "full": 292,
+            "good": 636,
+            "hits": 2270,
+            "k": 209,
+            "mainMs": 4157.836168077258,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 500.4467739529073,
+            "slots": 28
+          },
+          "step30": {
+            "active": 44,
+            "full": 292,
+            "good": 735,
+            "hits": 2270,
+            "k": 210,
+            "mainMs": 4174.519521077475,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 517.1301269531241,
+            "slots": 28
+          }
+        },
+        "firstG95": [
+          253,
+          4891.903683132597
+        ],
+        "ready": [
+          224,
+          4408.086483425565
+        ],
+        "requestMainMs": 3657.3893941243505,
+        "reveal": [
+          273,
+          5225.57066853841
+        ],
+        "start": 180
+      },
+      {
+        "accepted": null,
+        "external500ms": {
+          "atOrAfter": null,
+          "prior": {
+            "active": 189,
+            "full": 0,
+            "good": 0,
+            "hits": 2304,
+            "k": 423,
+            "mainMs": 7728.073184543189,
+            "panel": true,
+            "planned": 140,
+            "progress": 0,
+            "sinceRequestMs": 66.6771714952256,
+            "slots": 44
+          },
+          "step30": null
+        },
+        "firstG95": null,
+        "ready": null,
+        "requestMainMs": 7661.396013047964,
+        "reveal": null,
+        "start": 420
+      },
+      {
+        "accepted": [
+          503,
+          9062.74115329319
+        ],
+        "external500ms": {
+          "atOrAfter": {
+            "active": 58,
+            "full": 0,
+            "good": 3,
+            "hits": 2251,
+            "k": 454,
+            "mainMs": 8245.257012261289,
+            "panel": true,
+            "planned": 192,
+            "progress": 2,
+            "sinceRequestMs": 517.133348253039,
+            "slots": 48
+          },
+          "prior": {
+            "active": 54,
+            "full": 0,
+            "good": 0,
+            "hits": 2251,
+            "k": 453,
+            "mainMs": 8228.57367282444,
+            "panel": true,
+            "planned": 192,
+            "progress": 2,
+            "sinceRequestMs": 500.45000881618944,
+            "slots": 47
+          },
+          "step30": {
+            "active": 58,
+            "full": 0,
+            "good": 3,
+            "hits": 2251,
+            "k": 454,
+            "mainMs": 8245.257012261289,
+            "panel": true,
+            "planned": 192,
+            "progress": 2,
+            "sinceRequestMs": 517.133348253039,
+            "slots": 48
+          }
+        },
+        "firstG95": [
+          493,
+          8895.907650417756
+        ],
+        "ready": [
+          463,
+          8395.407162136506
+        ],
+        "requestMainMs": 7728.12366400825,
+        "reveal": [
+          502,
+          9046.057793511289
+        ],
+        "start": 424
+      }
+    ],
+    "events": [
+      {
+        "asked": 0.0,
+        "busy": 618600,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 0,
+        "late": 0,
+        "missing": 21,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": null,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 618600,
+        "tri": 318,
+        "x": 19440.369857443566,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 91,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 0,
+        "resident": 21,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6567,
+        "x": 19440.369857443566,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.0,
+        "busy": 491648,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 1,
+        "k": 180,
+        "late": 0,
+        "missing": 22,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 15377.0,
+        "pz": 16471.75,
+        "reason": 9,
+        "resident": 21,
+        "screen": 5,
+        "start": 491648,
+        "tri": 754,
+        "x": 15369.708343942639,
+        "z": 16477.244656953982
+      },
+      {
+        "asked": 0.33366666666575845,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 273,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 15377.0,
+        "pz": 16471.75,
+        "reason": 16,
+        "resident": 43,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6227,
+        "x": 15369.708343942639,
+        "z": 16477.244656953982
+      },
+      {
+        "asked": 0.0,
+        "busy": 1040384,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 1,
+        "k": 420,
+        "late": 0,
+        "missing": 10,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 32620.0,
+        "pz": 96.0,
+        "reason": 9,
+        "resident": 44,
+        "screen": 5,
+        "start": 1040384,
+        "tri": 2,
+        "x": 32610.869857443566,
+        "z": 96.0
+      },
+      {
+        "asked": 0.0,
+        "busy": 1040384,
+        "cancel": 1,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 1,
+        "k": 424,
+        "late": 0,
+        "missing": 13,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 1040384,
+        "px": 21371.5,
+        "pz": 17252.25,
+        "reason": 9,
+        "resident": 44,
+        "screen": 5,
+        "start": 4294967295,
+        "tri": 419,
+        "x": 21371.5,
+        "z": 17243.119857443566
+      },
+      {
+        "asked": 0.3336666666655219,
+        "busy": 680070,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 434,
+        "late": 1,
+        "missing": 13,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 1040384,
+        "px": 21371.5,
+        "pz": 17252.25,
+        "reason": 57,
+        "resident": 44,
+        "screen": 5,
+        "start": 680070,
+        "tri": 908,
+        "x": 21371.5,
+        "z": 17243.119857443566
+      },
+      {
+        "asked": 0.3336666666655219,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 502,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 21371.5,
+        "pz": 17252.25,
+        "reason": 16,
+        "resident": 51,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6091,
+        "x": 21371.5,
+        "z": 17243.119857443566
+      }
+    ],
+    "io": {
+      "blocked": 0,
+      "busyFrames": 260,
+      "cancel": 1,
+      "installs": 60,
+      "invalid": 0,
+      "issues": 61,
+      "late": 1
+    },
+    "mainFirstFlipMs": 671.0142890082466,
+    "metres": 147.81433333286074,
+    "prepared": 180,
+    "terminal": {
+      "inFlight": false,
+      "missing": 0
+    },
+    "updates": 800,
+    "visible": 445
+  },
+  "B15/reserve_10_0_0": {
+    "capViolation": 0,
+    "caps": [
+      7168
+    ],
+    "denied": 1,
+    "entry": [
+      {
+        "accepted": [
+          181,
+          3707.3851250542534
+        ],
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 9,
+            "good": 9,
+            "hits": 2237,
+            "k": 0,
+            "mainMs": 687.6972859700521,
+            "panel": false,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 687.6972859700521,
+            "slots": 0
+          },
+          "prior": null,
+          "step30": {
+            "active": 44,
+            "full": 47,
+            "good": 66,
+            "hits": 2237,
+            "k": 30,
+            "mainMs": 1188.1979437934026,
+            "panel": false,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 1188.1979437934026,
+            "slots": 7
+          }
+        },
+        "firstG95": [
+          84,
+          2089.099846733941
+        ],
+        "ready": null,
+        "requestMainMs": 0.0,
+        "reveal": [
+          0,
+          687.6972859700521
+        ],
+        "start": 0
+      }
+    ],
+    "events": [
+      {
+        "asked": 0.0,
+        "busy": 491648,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 0,
+        "late": 0,
+        "missing": 24,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": null,
+        "previousRead": 4294967295,
+        "px": 15377.0,
+        "pz": 16471.75,
+        "reason": 9,
+        "resident": 0,
+        "screen": 0,
+        "start": 491648,
+        "tri": 318,
+        "x": 15377.0,
+        "z": 16471.75
+      },
+      {
+        "asked": 1.2678402506513813,
+        "busy": 4294967295,
+        "cancel": 1,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 221,
+        "late": 1,
+        "missing": 0,
+        "moved": 1.2678402506513813,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 495744,
+        "px": 15417.504890179245,
+        "pz": 16441.227375956452,
+        "reason": 0,
+        "resident": 25,
+        "screen": 0,
+        "start": 4294967295,
+        "tri": 6047,
+        "x": 15417.504890179245,
+        "z": 16441.227375956452
+      },
+      {
+        "asked": 1.2680373942054346,
+        "busy": 67141639,
+        "cancel": 1,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 460,
+        "late": 0,
+        "missing": 0,
+        "moved": 1.2680373942054346,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 67141639,
+        "px": 15659.520301016304,
+        "pz": 16258.855682932886,
+        "reason": 0,
+        "resident": 31,
+        "screen": 0,
+        "start": 4294967295,
+        "tri": 4678,
+        "x": 15659.520301016304,
+        "z": 16258.855682932886
+      },
+      {
+        "asked": 1.2679010687927301,
+        "busy": 67141639,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 462,
+        "late": 1,
+        "missing": 1,
+        "moved": 1.2679010687927301,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 67141639,
+        "px": 15661.545598727555,
+        "pz": 16257.32951163991,
+        "reason": 0,
+        "resident": 31,
+        "screen": 0,
+        "start": 67141639,
+        "tri": 4735,
+        "x": 15661.545598727555,
+        "z": 16257.32951163991
+      },
+      {
+        "asked": 1.2678781331380495,
+        "busy": 17027136,
+        "cancel": 1,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 647,
+        "late": 0,
+        "missing": 0,
+        "moved": 1.2678781331380495,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 17027136,
+        "px": 15707.69606422303,
+        "pz": 16293.290823383812,
+        "reason": 0,
+        "resident": 37,
+        "screen": 0,
+        "start": 4294967295,
+        "tri": 2711,
+        "x": 15707.69606422303,
+        "z": 16293.290823383812
+      },
+      {
+        "asked": 1.267910088433557,
+        "busy": 17027136,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 653,
+        "late": 1,
+        "missing": 1,
+        "moved": 1.267910088433557,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 17027136,
+        "px": 15701.620430617655,
+        "pz": 16297.869141694082,
+        "reason": 0,
+        "resident": 37,
+        "screen": 0,
+        "start": 17027136,
+        "tri": 2630,
+        "x": 15701.620430617655,
+        "z": 16297.869141694082
+      }
+    ],
+    "io": {
+      "blocked": 0,
+      "busyFrames": 224,
+      "cancel": 3,
+      "installs": 40,
+      "invalid": 0,
+      "issues": 43,
+      "late": 3
+    },
+    "mainFirstFlipMs": 687.6972859700521,
+    "metres": 892.9597404242731,
+    "prepared": 180,
+    "terminal": {
+      "inFlight": false,
+      "missing": 0
+    },
+    "updates": 980,
+    "visible": 800
+  },
+  "B15/revisit_10_1_3": {
+    "capViolation": 0,
+    "caps": [
+      7168
+    ],
+    "denied": 0,
+    "entry": [
+      {
+        "accepted": null,
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 34,
+            "good": 34,
+            "hits": 1849,
+            "k": 0,
+            "mainMs": 671.0142890082466,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 671.0142890082466,
+            "slots": 0
+          },
+          "prior": null,
+          "step30": {
+            "active": 83,
+            "full": 138,
+            "good": 467,
+            "hits": 1849,
+            "k": 30,
+            "mainMs": 1171.5156656901045,
+            "panel": true,
+            "planned": 192,
+            "progress": 3,
+            "sinceRequestMs": 1171.5156656901045,
+            "slots": 7
+          }
+        },
+        "firstG95": [
+          77,
+          1955.633768717448
+        ],
+        "ready": [
+          23,
+          1054.7319098578562
+        ],
+        "requestMainMs": 0.0,
+        "reveal": [
+          91,
+          2189.2009277343745
+        ],
+        "start": 0
+      },
+      {
+        "accepted": null,
+        "external500ms": {
+          "atOrAfter": {
+            "active": 192,
+            "full": 1767,
+            "good": 1825,
+            "hits": 1830,
+            "k": 249,
+            "mainMs": 4841.853797064888,
+            "panel": false,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 517.1291130913642,
+            "slots": 22
+          },
+          "prior": {
+            "active": 192,
+            "full": 1767,
+            "good": 1825,
+            "hits": 1830,
+            "k": 248,
+            "mainMs": 4825.170457628039,
+            "panel": false,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 500.4457736545155,
+            "slots": 22
+          },
+          "step30": {
+            "active": 192,
+            "full": 1767,
+            "good": 1825,
+            "hits": 1830,
+            "k": 250,
+            "mainMs": 4858.537153455946,
+            "panel": false,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 533.8124694824228,
+            "slots": 22
+          }
+        },
+        "firstG95": [
+          228,
+          4491.503397623698
+        ],
+        "ready": [
+          220,
+          4358.036583794487
+        ],
+        "requestMainMs": 4324.7246839735235,
+        "reveal": [
+          243,
+          4741.7537027994795
+        ],
+        "start": 220
+      },
+      {
+        "accepted": null,
+        "external500ms": {
+          "atOrAfter": {
+            "active": 48,
+            "full": 19,
+            "good": 577,
+            "hits": 1909,
+            "k": 470,
+            "mainMs": 8528.873755560982,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 517.1286248101142,
+            "slots": 29
+          },
+          "prior": {
+            "active": 48,
+            "full": 20,
+            "good": 532,
+            "hits": 1912,
+            "k": 469,
+            "mainMs": 8512.19040934245,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 500.445278591581,
+            "slots": 29
+          },
+          "step30": {
+            "active": 48,
+            "full": 19,
+            "good": 577,
+            "hits": 1909,
+            "k": 470,
+            "mainMs": 8528.873755560982,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 517.1286248101142,
+            "slots": 29
+          }
+        },
+        "firstG95": [
+          505,
+          9112.791185167103
+        ],
+        "ready": [
+          472,
+          8562.24046495226
+        ],
+        "requestMainMs": 8011.745130750868,
+        "reveal": [
+          516,
+          9296.30805121528
+        ],
+        "start": 440
+      },
+      {
+        "accepted": null,
+        "external500ms": {
+          "atOrAfter": {
+            "active": 68,
+            "full": 0,
+            "good": 0,
+            "hits": 1633,
+            "k": 690,
+            "mainMs": 12199.21076456706,
+            "panel": true,
+            "planned": 170,
+            "progress": 0,
+            "sinceRequestMs": 517.1291334364159,
+            "slots": 45
+          },
+          "prior": {
+            "active": 60,
+            "full": 0,
+            "good": 0,
+            "hits": 1633,
+            "k": 689,
+            "mainMs": 12182.52742513021,
+            "panel": true,
+            "planned": 170,
+            "progress": 0,
+            "sinceRequestMs": 500.4457939995664,
+            "slots": 45
+          },
+          "step30": {
+            "active": 68,
+            "full": 0,
+            "good": 0,
+            "hits": 1633,
+            "k": 690,
+            "mainMs": 12199.21076456706,
+            "panel": true,
+            "planned": 170,
+            "progress": 0,
+            "sinceRequestMs": 517.1291334364159,
+            "slots": 45
+          }
+        },
+        "firstG95": [
+          707,
+          12482.82771809896
+        ],
+        "ready": [
+          688,
+          12165.91585964627
+        ],
+        "requestMainMs": 11682.081631130644,
+        "reveal": [
+          724,
+          12766.444542778867
+        ],
+        "start": 660
+      },
+      {
+        "accepted": null,
+        "external500ms": {
+          "atOrAfter": {
+            "active": 192,
+            "full": 1666,
+            "good": 1847,
+            "hits": 1849,
+            "k": 909,
+            "mainMs": 15869.54771931967,
+            "panel": false,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 517.1316596137167,
+            "slots": 50
+          },
+          "prior": {
+            "active": 192,
+            "full": 1583,
+            "good": 1847,
+            "hits": 1849,
+            "k": 908,
+            "mainMs": 15852.908074273011,
+            "panel": false,
+            "planned": 192,
+            "progress": 100,
+            "sinceRequestMs": 500.4920145670585,
+            "slots": 50
+          },
+          "step30": {
+            "active": 192,
+            "full": 1666,
+            "good": 1847,
+            "hits": 1849,
+            "k": 910,
+            "mainMs": 15886.231068929044,
+            "panel": false,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 533.8150092230917,
+            "slots": 50
+          }
+        },
+        "firstG95": [
+          896,
+          15635.980750189894
+        ],
+        "ready": [
+          884,
+          15435.780341254347
+        ],
+        "requestMainMs": 15352.416059705953,
+        "reveal": [
+          908,
+          15852.908074273011
+        ],
+        "start": 880
+      }
+    ],
+    "events": [
+      {
+        "asked": 0.0,
+        "busy": 618600,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 0,
+        "late": 0,
+        "missing": 21,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": null,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 618600,
+        "tri": 318,
+        "x": 19440.369857443566,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 91,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 0,
+        "resident": 21,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6567,
+        "x": 19440.369857443566,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.0,
+        "busy": 614503,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 1,
+        "k": 220,
+        "late": 0,
+        "missing": 1,
+        "moved": 0.0,
+        "pressure": 7168,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 19328.0,
+        "pz": 13248.0,
+        "reason": 0,
+        "resident": 21,
+        "screen": 7687,
+        "start": 614503,
+        "tri": 7120,
+        "x": 19318.869857443566,
+        "z": 13248.0
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 243,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 19328.0,
+        "pz": 13248.0,
+        "reason": 0,
+        "resident": 22,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6457,
+        "x": 19318.869857443566,
+        "z": 13248.0
+      },
+      {
+        "asked": 0.0,
+        "busy": 307387,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 1,
+        "k": 440,
+        "late": 0,
+        "missing": 16,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 9600.0,
+        "pz": 23936.0,
+        "reason": 9,
+        "resident": 22,
+        "screen": 5,
+        "start": 307387,
+        "tri": 328,
+        "x": 9590.869857443566,
+        "z": 23936.0
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 516,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 9600.0,
+        "pz": 23936.0,
+        "reason": 0,
+        "resident": 38,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6896,
+        "x": 9590.869857443566,
+        "z": 23936.0
+      },
+      {
+        "asked": 0.0,
+        "busy": 1040442,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 1,
+        "k": 660,
+        "late": 0,
+        "missing": 12,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 32608.0,
+        "pz": 7488.0,
+        "reason": 9,
+        "resident": 38,
+        "screen": 5,
+        "start": 1040442,
+        "tri": 4,
+        "x": 32598.869857443566,
+        "z": 7488.0
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 724,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 32608.0,
+        "pz": 7488.0,
+        "reason": 0,
+        "resident": 50,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 2847,
+        "x": 32598.869857443566,
+        "z": 7488.0
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 1,
+        "k": 880,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 10,
+        "resident": 50,
+        "screen": 5,
+        "start": 4294967295,
+        "tri": 617,
+        "x": 19440.369857443566,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.0,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 908,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 0,
+        "resident": 50,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6567,
+        "x": 19440.369857443566,
+        "z": 13324.25
+      }
+    ],
+    "io": {
+      "blocked": 0,
+      "busyFrames": 209,
+      "cancel": 0,
+      "installs": 50,
+      "invalid": 0,
+      "issues": 50,
+      "late": 0
+    },
+    "mainFirstFlipMs": 671.0142890082466,
+    "metres": 0.0,
+    "prepared": 0,
+    "terminal": {
+      "inFlight": false,
+      "missing": 0
+    },
+    "updates": 1140,
+    "visible": 858
+  },
+  "B15/start-entry_10_1_3": {
+    "capViolation": 0,
+    "caps": [
+      7168
+    ],
+    "denied": 1,
+    "entry": [
+      {
+        "accepted": [
+          92,
+          2205.884338378906
+        ],
+        "external500ms": {
+          "atOrAfter": {
+            "active": 0,
+            "full": 31,
+            "good": 31,
+            "hits": 1785,
+            "k": 0,
+            "mainMs": 671.0142822265625,
+            "panel": true,
+            "planned": 192,
+            "progress": 0,
+            "sinceRequestMs": 671.0142822265625,
+            "slots": 0
+          },
+          "prior": null,
+          "step30": {
+            "active": 83,
+            "full": 126,
+            "good": 394,
+            "hits": 1785,
+            "k": 30,
+            "mainMs": 1171.515662299262,
+            "panel": true,
+            "planned": 192,
+            "progress": 3,
+            "sinceRequestMs": 1171.515662299262,
+            "slots": 7
+          }
+        },
+        "firstG95": [
+          77,
+          1955.6338229709204
+        ],
+        "ready": [
+          23,
+          1054.7319132486978
+        ],
+        "requestMainMs": 0.0,
+        "reveal": [
+          91,
+          2189.200978597005
+        ],
+        "start": 0
+      }
+    ],
+    "events": [
+      {
+        "asked": 0.06673333333310438,
+        "busy": 618600,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 0,
+        "late": 0,
+        "missing": 21,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": null,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 9,
+        "resident": 0,
+        "screen": 5,
+        "start": 618600,
+        "tri": 318,
+        "x": 19440.27188771899,
+        "z": 13324.25
+      },
+      {
+        "asked": 0.06673341200075811,
+        "busy": 4294967295,
+        "cancel": 0,
+        "cap": 7168,
+        "done": 4294967295,
+        "invalid": 0,
+        "jump": 0,
+        "k": 91,
+        "late": 0,
+        "missing": 0,
+        "moved": 0.0,
+        "pressure": 0,
+        "previousCap": 7168,
+        "previousRead": 4294967295,
+        "px": 19449.5,
+        "pz": 13324.25,
+        "reason": 16,
+        "resident": 21,
+        "screen": 25606,
+        "start": 4294967295,
+        "tri": 6531,
+        "x": 19440.27188771899,
+        "z": 13324.25
+      }
+    ],
+    "io": {
+      "blocked": 0,
+      "busyFrames": 83,
+      "cancel": 0,
+      "installs": 21,
+      "invalid": 0,
+      "issues": 21,
+      "late": 0
+    },
+    "mainFirstFlipMs": 671.0142822265625,
+    "metres": 8.541876776809659,
+    "prepared": 0,
+    "terminal": {
+      "inFlight": false,
+      "missing": 0
+    },
+    "updates": 220,
+    "visible": 129
+  }
+}

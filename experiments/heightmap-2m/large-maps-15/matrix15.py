@@ -65,8 +65,8 @@ def run(group):
         pair("speed40-overhead_10_1_3","A14","gsHostA")
         pair("speed40-overhead_10_1_3","B15","gsHostB",True)
     if group=="film":
-        for arm in ("A14","B15"):launch(arm,"nw-40-film_10_1_3_1006")
-        for arm in ("A14x","bx15"):launch(arm,"cornerband-film_10_1_3_1006")
+        for arm in ("filmA","filmB"):launch(arm,"nw-40-film_10_1_3_1006")
+        for arm in ("filmAX","filmBX"):launch(arm,"cornerband-film_10_1_3_1006")
 if __name__=="__main__":
     for group in sys.argv[1:]:
         print("Starting",group,flush=True);run(group)

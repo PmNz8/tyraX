@@ -34,12 +34,23 @@ def verify():
     nominal=load(RESULTS/"pin15.json")["profile"]
     assert all(v["profile"]==nominal for v in ss["runs"])
     released=load(D/"results/SOURCES.json");assert released["builds"]["minB"]["elf"]==repro["play"] and released["disc"]==manifest
+    for arm,suffix in (("B15","_POMIAR.elf"),("filmB","_ZAPIS_GS.elf")):
+        elf=OUT/(TAG+suffix);actual=digest(elf)
+        assert actual==released["builds"][arm]["elf"]==elf.with_suffix(".elf.sha256").read_text().split()[0]
+        if arm=="B15":assert actual==repro["diagnostic"]
+    cap=load(D/"results/capture15.json")
+    for x,count in ((cap["controls"]["nw-40-film_10_1_3_1006"],658),
+                    (cap["controls"]["cornerband-film_10_1_3_1006"],71),(cap["interior"],190)):
+        assert x["identical"]==x["pairs"]==count and x["moving"]>0
+    for arm in ("minA","minB"):
+        assert cap["native"][arm]["elf"]==released["builds"][arm]["elf"] and cap["native"][arm]["samples"]>0
     assert digest(D/"results/source.zip")==released["archive"]
     archive=OUT/(TAG+"_ANALIZA.zip")
     assert archive.with_suffix(".zip.sha256").read_text().split()[0]==digest(archive)
     with zipfile.ZipFile(archive) as z:
         names=set(z.namelist());assert {"PACKAGE.json","odtworzenie.zip","results/controller15.json","results/verdict15.json","results/summary-gs15.json","results/screening15/observations.json",
-            "results/screening15/standalone/first-attempt/controller15.json","wydanie/"+TAG+"_RAPORT_PL.md","large-maps-15/RESULTS.md"}<=names
+            "results/screening15/standalone/first-attempt/controller15.json","wydanie/"+TAG+"_RAPORT_PL.md","large-maps-15/RESULTS.md",
+            "results/A14-to-B15.patch","results/capture15.json","wydanie/"+TAG+"_ZAPIS_GS.elf","wydanie/"+TAG+"_POMIAR.elf"}<=names
         assert all(not x.lower().endswith((".iso",".f32")) for x in names)
     print("Verified qualified release, independent rebuild, actual route and pressure populations, diagnostic matrix, input and package.")
 if __name__=="__main__":verify()

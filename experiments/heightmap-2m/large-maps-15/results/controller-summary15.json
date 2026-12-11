@@ -1,0 +1,1387 @@
+{
+  "admission": [],
+  "complete": true,
+  "disc": "95872d5580cc7c9e141a1e9a64d806e90b20aa114272817e19e2346a4ba6608b",
+  "edges": 28,
+  "elf": "7d1cadca08751077ecb3646ac51650de7e2b5229feedbeae85007b9bc95dc648",
+  "focusStates": {
+    "(False, False)": 1214,
+    "(True, True)": 261
+  },
+  "groups": {
+    "climb": {
+      "accepted": 9,
+      "first": {
+        "asked": 0.6673,
+        "axes": [
+          127,
+          0,
+          127,
+          127
+        ],
+        "bits": 32,
+        "busy": 4294967295,
+        "fast": 1,
+        "fly": 1,
+        "h": 8.737,
+        "hostSeconds": 5.748740499999258,
+        "intended": [
+          "E",
+          "W"
+        ],
+        "k": 860,
+        "moved": 0.6673,
+        "ok": 1,
+        "pages": 21,
+        "panel": 0,
+        "phase": "climb",
+        "pos": [
+          19472.063,
+          13324.25
+        ],
+        "reason": 0,
+        "window": {
+          "active": 14419820,
+          "focus": 14419820,
+          "foreground": 14419820,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "held": 7,
+      "last": {
+        "asked": 0.6673,
+        "axes": [
+          127,
+          0,
+          127,
+          127
+        ],
+        "bits": 32,
+        "busy": 4294967295,
+        "fast": 1,
+        "fly": 1,
+        "h": 51.446,
+        "hostSeconds": 6.580685000000813,
+        "intended": [
+          "E",
+          "W"
+        ],
+        "k": 1020,
+        "moved": 0.6673,
+        "ok": 1,
+        "pages": 23,
+        "panel": 0,
+        "phase": "climb",
+        "pos": [
+          19578.837,
+          13324.25
+        ],
+        "reason": 0,
+        "window": {
+          "active": 14419820,
+          "focus": 14419820,
+          "foreground": 14419820,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "rawMatch": 7,
+      "samples": 9,
+      "stopped": 0
+    },
+    "east": {
+      "accepted": 964,
+      "first": {
+        "asked": 0.6673,
+        "axes": [
+          127,
+          0,
+          127,
+          127
+        ],
+        "bits": 0,
+        "busy": 4294967295,
+        "fast": 1,
+        "fly": 1,
+        "h": 52.247,
+        "hostSeconds": 53.660799600002065,
+        "intended": [
+          "W"
+        ],
+        "k": 9660,
+        "moved": 0.6673,
+        "ok": 1,
+        "pages": 51,
+        "panel": 0,
+        "phase": "east",
+        "pos": [
+          19590.849,
+          7639.232
+        ],
+        "reason": 0,
+        "window": {
+          "active": 0,
+          "focus": 0,
+          "foreground": 131696,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "held": 962,
+      "last": {
+        "asked": 0.6673,
+        "axes": [
+          127,
+          0,
+          127,
+          127
+        ],
+        "bits": 0,
+        "busy": 4294967295,
+        "fast": 1,
+        "fly": 1,
+        "h": 52.247,
+        "hostSeconds": 147.98183280000376,
+        "intended": [
+          "W"
+        ],
+        "k": 28920,
+        "moved": 0.6673,
+        "ok": 1,
+        "pages": 51,
+        "panel": 0,
+        "phase": "east",
+        "pos": [
+          32559.817,
+          7639.232
+        ],
+        "reason": 0,
+        "window": {
+          "active": 0,
+          "focus": 0,
+          "foreground": 131696,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "rawMatch": 962,
+      "samples": 964,
+      "stopped": 0
+    },
+    "fly-toggle": {
+      "accepted": 0,
+      "first": {
+        "asked": 0.0,
+        "axes": [
+          127,
+          127,
+          127,
+          127
+        ],
+        "bits": 384,
+        "busy": 4294967295,
+        "fast": 1,
+        "fly": 1,
+        "h": 5.0,
+        "hostSeconds": 5.412968000004184,
+        "intended": [
+          "I",
+          "J"
+        ],
+        "k": 800,
+        "moved": 0.0,
+        "ok": 1,
+        "pages": 21,
+        "panel": 0,
+        "phase": "fly-toggle",
+        "pos": [
+          19462.721,
+          13324.25
+        ],
+        "reason": 0,
+        "window": {
+          "active": 14419820,
+          "focus": 14419820,
+          "foreground": 14419820,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "held": 0,
+      "last": {
+        "asked": 0.0,
+        "axes": [
+          127,
+          127,
+          127,
+          127
+        ],
+        "bits": 384,
+        "busy": 4294967295,
+        "fast": 1,
+        "fly": 1,
+        "h": 5.0,
+        "hostSeconds": 5.645080300004338,
+        "intended": [
+          "I",
+          "J"
+        ],
+        "k": 840,
+        "moved": 0.0,
+        "ok": 1,
+        "pages": 21,
+        "panel": 0,
+        "phase": "fly-toggle",
+        "pos": [
+          19462.721,
+          13324.25
+        ],
+        "reason": 0,
+        "window": {
+          "active": 14419820,
+          "focus": 14419820,
+          "foreground": 14419820,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "rawMatch": 0,
+      "samples": 3,
+      "stopped": 3
+    },
+    "idle": {
+      "accepted": 0,
+      "first": {
+        "asked": 0.0,
+        "axes": [
+          127,
+          127,
+          127,
+          127
+        ],
+        "bits": 0,
+        "busy": 4294967295,
+        "fast": 0,
+        "fly": 1,
+        "h": 10.0,
+        "hostSeconds": 1.9003309000036097,
+        "intended": [],
+        "k": 100,
+        "moved": 0.0,
+        "ok": 1,
+        "pages": 21,
+        "panel": 0,
+        "phase": "idle",
+        "pos": [
+          19449.5,
+          13324.25
+        ],
+        "reason": 0,
+        "window": {
+          "active": 14419820,
+          "focus": 14419820,
+          "foreground": 14419820,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "held": 0,
+      "last": {
+        "asked": 0.0,
+        "axes": [
+          127,
+          127,
+          127,
+          127
+        ],
+        "bits": 0,
+        "busy": 4294967295,
+        "fast": 0,
+        "fly": 1,
+        "h": 10.0,
+        "hostSeconds": 2.21251960000518,
+        "intended": [],
+        "k": 160,
+        "moved": 0.0,
+        "ok": 1,
+        "pages": 21,
+        "panel": 0,
+        "phase": "idle",
+        "pos": [
+          19449.5,
+          13324.25
+        ],
+        "reason": 0,
+        "window": {
+          "active": 14419820,
+          "focus": 14419820,
+          "foreground": 14419820,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "rawMatch": 0,
+      "samples": 4,
+      "stopped": 4
+    },
+    "north": {
+      "accepted": 422,
+      "first": {
+        "asked": 0.6673,
+        "axes": [
+          0,
+          127,
+          127,
+          127
+        ],
+        "bits": 0,
+        "busy": 4294967295,
+        "fast": 1,
+        "fly": 1,
+        "h": 52.247,
+        "hostSeconds": 6.684823700001289,
+        "intended": [
+          "A"
+        ],
+        "k": 1040,
+        "moved": 0.6673,
+        "ok": 1,
+        "pages": 23,
+        "panel": 0,
+        "phase": "north",
+        "pos": [
+          19580.839,
+          13312.905
+        ],
+        "reason": 0,
+        "window": {
+          "active": 14419820,
+          "focus": 14419820,
+          "foreground": 14419820,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "held": 429,
+      "last": {
+        "asked": 0.6673,
+        "axes": [
+          0,
+          127,
+          127,
+          127
+        ],
+        "bits": 0,
+        "busy": 4294967295,
+        "fast": 1,
+        "fly": 1,
+        "h": 52.247,
+        "hostSeconds": 53.557798800000455,
+        "intended": [
+          "A"
+        ],
+        "k": 9640,
+        "moved": 0.6673,
+        "ok": 1,
+        "pages": 51,
+        "panel": 0,
+        "phase": "north",
+        "pos": [
+          19580.839,
+          7642.568
+        ],
+        "reason": 0,
+        "window": {
+          "active": 0,
+          "focus": 0,
+          "foreground": 131696,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "rawMatch": 420,
+      "samples": 431,
+      "stopped": 9
+    },
+    "park": {
+      "accepted": 0,
+      "first": {
+        "asked": 0.0,
+        "axes": [
+          127,
+          127,
+          127,
+          127
+        ],
+        "bits": 64,
+        "busy": 4294967295,
+        "fast": 1,
+        "fly": 1,
+        "h": 52.247,
+        "hostSeconds": 148.579455900006,
+        "intended": [
+          "1"
+        ],
+        "k": 29040,
+        "moved": 0.0,
+        "ok": 1,
+        "pages": 51,
+        "panel": 0,
+        "phase": "park",
+        "pos": [
+          32562.487,
+          7639.232
+        ],
+        "reason": 0,
+        "window": {
+          "active": 0,
+          "focus": 0,
+          "foreground": 131696,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 188.46
+      },
+      "held": 0,
+      "last": {
+        "asked": 0.0,
+        "axes": [
+          127,
+          127,
+          127,
+          127
+        ],
+        "bits": 64,
+        "busy": 4294967295,
+        "fast": 1,
+        "fly": 1,
+        "h": 52.247,
+        "hostSeconds": 150.08134730000165,
+        "intended": [
+          "1"
+        ],
+        "k": 29340,
+        "moved": 0.0,
+        "ok": 1,
+        "pages": 51,
+        "panel": 0,
+        "phase": "park",
+        "pos": [
+          32562.487,
+          7639.232
+        ],
+        "reason": 0,
+        "window": {
+          "active": 0,
+          "focus": 0,
+          "foreground": 131696,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 188.46
+      },
+      "rawMatch": 0,
+      "samples": 16,
+      "stopped": 16
+    },
+    "released": {
+      "accepted": 0,
+      "first": {
+        "asked": 0.0,
+        "axes": [
+          127,
+          127,
+          127,
+          127
+        ],
+        "bits": 0,
+        "busy": 4294967295,
+        "fast": 0,
+        "fly": 0,
+        "h": 2.0,
+        "hostSeconds": 3.5640482000017073,
+        "intended": [],
+        "k": 440,
+        "moved": 0.0,
+        "ok": 1,
+        "pages": 21,
+        "panel": 0,
+        "phase": "released",
+        "pos": [
+          19463.047,
+          13324.25
+        ],
+        "reason": 0,
+        "window": {
+          "active": 14419820,
+          "focus": 14419820,
+          "foreground": 14419820,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "held": 0,
+      "last": {
+        "asked": 0.0,
+        "axes": [
+          127,
+          127,
+          127,
+          127
+        ],
+        "bits": 0,
+        "busy": 4294967295,
+        "fast": 0,
+        "fly": 0,
+        "h": 2.0,
+        "hostSeconds": 3.874631099999533,
+        "intended": [],
+        "k": 500,
+        "moved": 0.0,
+        "ok": 1,
+        "pages": 21,
+        "panel": 0,
+        "phase": "released",
+        "pos": [
+          19463.047,
+          13324.25
+        ],
+        "reason": 0,
+        "window": {
+          "active": 14419820,
+          "focus": 14419820,
+          "foreground": 14419820,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "rawMatch": 0,
+      "samples": 4,
+      "stopped": 4
+    },
+    "return": {
+      "accepted": 7,
+      "first": {
+        "asked": 0.6621,
+        "axes": [
+          127,
+          255,
+          127,
+          127
+        ],
+        "bits": 64,
+        "busy": 4294967295,
+        "fast": 1,
+        "fly": 1,
+        "h": 52.247,
+        "hostSeconds": 150.18538640000043,
+        "intended": [
+          "1",
+          "S"
+        ],
+        "k": 29360,
+        "moved": 0.6621,
+        "ok": 1,
+        "pages": 51,
+        "panel": 0,
+        "phase": "return",
+        "pos": [
+          32550.568,
+          7639.232
+        ],
+        "reason": 0,
+        "window": {
+          "active": 0,
+          "focus": 0,
+          "foreground": 131696,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 188.46
+      },
+      "held": 5,
+      "last": {
+        "asked": 0.6621,
+        "axes": [
+          127,
+          255,
+          127,
+          127
+        ],
+        "bits": 64,
+        "busy": 4294967295,
+        "fast": 1,
+        "fly": 1,
+        "h": 52.247,
+        "hostSeconds": 150.77879600000597,
+        "intended": [
+          "1",
+          "S"
+        ],
+        "k": 29480,
+        "moved": 0.6621,
+        "ok": 1,
+        "pages": 51,
+        "panel": 0,
+        "phase": "return",
+        "pos": [
+          32471.114,
+          7639.232
+        ],
+        "reason": 0,
+        "window": {
+          "active": 0,
+          "focus": 0,
+          "foreground": 131696,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 188.46
+      },
+      "rawMatch": 5,
+      "samples": 7,
+      "stopped": 0
+    },
+    "reverse": {
+      "accepted": 7,
+      "first": {
+        "asked": 0.0662,
+        "axes": [
+          127,
+          255,
+          127,
+          127
+        ],
+        "bits": 0,
+        "busy": 4294967295,
+        "fast": 0,
+        "fly": 0,
+        "h": 2.0,
+        "hostSeconds": 4.661865800000669,
+        "intended": [
+          "S"
+        ],
+        "k": 660,
+        "moved": 0.0662,
+        "ok": 1,
+        "pages": 21,
+        "panel": 0,
+        "phase": "reverse",
+        "pos": [
+          19470.931,
+          13324.25
+        ],
+        "reason": 0,
+        "window": {
+          "active": 14419820,
+          "focus": 14419820,
+          "foreground": 14419820,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "held": 5,
+      "last": {
+        "asked": 0.0662,
+        "axes": [
+          127,
+          255,
+          127,
+          127
+        ],
+        "bits": 0,
+        "busy": 4294967295,
+        "fast": 0,
+        "fly": 0,
+        "h": 2.0,
+        "hostSeconds": 5.309782700001961,
+        "intended": [
+          "S"
+        ],
+        "k": 780,
+        "moved": 0.0662,
+        "ok": 1,
+        "pages": 21,
+        "panel": 0,
+        "phase": "reverse",
+        "pos": [
+          19462.985,
+          13324.25
+        ],
+        "reason": 0,
+        "window": {
+          "active": 14419820,
+          "focus": 14419820,
+          "foreground": 14419820,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "rawMatch": 5,
+      "samples": 7,
+      "stopped": 0
+    },
+    "turn": {
+      "accepted": 0,
+      "first": {
+        "asked": 0.0,
+        "axes": [
+          127,
+          127,
+          255,
+          127
+        ],
+        "bits": 64,
+        "busy": 4294967295,
+        "fast": 1,
+        "fly": 1,
+        "h": 52.247,
+        "hostSeconds": 148.08535820000543,
+        "intended": [
+          "1",
+          "H"
+        ],
+        "k": 28940,
+        "moved": 0.0,
+        "ok": 1,
+        "pages": 51,
+        "panel": 0,
+        "phase": "turn",
+        "pos": [
+          32562.487,
+          7639.232
+        ],
+        "reason": 0,
+        "window": {
+          "active": 0,
+          "focus": 0,
+          "foreground": 131696,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 30.46
+      },
+      "held": 0,
+      "last": {
+        "asked": 0.0,
+        "axes": [
+          127,
+          127,
+          255,
+          127
+        ],
+        "bits": 64,
+        "busy": 4294967295,
+        "fast": 1,
+        "fly": 1,
+        "h": 52.247,
+        "hostSeconds": 148.4753720000008,
+        "intended": [
+          "1",
+          "H"
+        ],
+        "k": 29020,
+        "moved": 0.0,
+        "ok": 1,
+        "pages": 51,
+        "panel": 0,
+        "phase": "turn",
+        "pos": [
+          32562.487,
+          7639.232
+        ],
+        "reason": 0,
+        "window": {
+          "active": 0,
+          "focus": 0,
+          "foreground": 131696,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 182.75
+      },
+      "rawMatch": 0,
+      "samples": 5,
+      "stopped": 5
+    },
+    "wait": {
+      "accepted": 0,
+      "first": {
+        "asked": 0.0,
+        "axes": [
+          127,
+          127,
+          127,
+          127
+        ],
+        "bits": 0,
+        "busy": 618600,
+        "fast": 0,
+        "fly": 1,
+        "h": 10.0,
+        "hostSeconds": 1.4063270000042394,
+        "intended": [],
+        "k": 0,
+        "moved": 0.0,
+        "ok": 1,
+        "pages": 0,
+        "panel": 1,
+        "phase": "wait",
+        "pos": [
+          19449.5,
+          13324.25
+        ],
+        "reason": 9,
+        "window": {
+          "active": 14419820,
+          "focus": 14419820,
+          "foreground": 14419820,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "held": 0,
+      "last": {
+        "asked": 0.0,
+        "axes": [
+          127,
+          127,
+          127,
+          127
+        ],
+        "bits": 0,
+        "busy": 4294967295,
+        "fast": 0,
+        "fly": 1,
+        "h": 10.0,
+        "hostSeconds": 1.7960410000014235,
+        "intended": [],
+        "k": 80,
+        "moved": 0.0,
+        "ok": 1,
+        "pages": 21,
+        "panel": 0,
+        "phase": "wait",
+        "pos": [
+          19449.5,
+          13324.25
+        ],
+        "reason": 0,
+        "window": {
+          "active": 14419820,
+          "focus": 14419820,
+          "foreground": 14419820,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "rawMatch": 0,
+      "samples": 5,
+      "stopped": 5
+    },
+    "walk": {
+      "accepted": 10,
+      "first": {
+        "asked": 0.0667,
+        "axes": [
+          127,
+          0,
+          127,
+          127
+        ],
+        "bits": 0,
+        "busy": 4294967295,
+        "fast": 0,
+        "fly": 0,
+        "h": 2.0,
+        "hostSeconds": 2.6035649000041303,
+        "intended": [
+          "W"
+        ],
+        "k": 240,
+        "moved": 0.0667,
+        "ok": 1,
+        "pages": 21,
+        "panel": 0,
+        "phase": "walk",
+        "pos": [
+          19450.568,
+          13324.25
+        ],
+        "reason": 0,
+        "window": {
+          "active": 14419820,
+          "focus": 14419820,
+          "foreground": 14419820,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "held": 8,
+      "last": {
+        "asked": 0.0667,
+        "axes": [
+          127,
+          0,
+          127,
+          127
+        ],
+        "bits": 0,
+        "busy": 4294967295,
+        "fast": 0,
+        "fly": 0,
+        "h": 2.0,
+        "hostSeconds": 3.4863270000059856,
+        "intended": [
+          "W"
+        ],
+        "k": 420,
+        "moved": 0.0667,
+        "ok": 1,
+        "pages": 21,
+        "panel": 0,
+        "phase": "walk",
+        "pos": [
+          19462.58,
+          13324.25
+        ],
+        "reason": 0,
+        "window": {
+          "active": 14419820,
+          "focus": 14419820,
+          "foreground": 14419820,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "rawMatch": 8,
+      "samples": 10,
+      "stopped": 0
+    },
+    "walk-repress": {
+      "accepted": 7,
+      "first": {
+        "asked": 0.0667,
+        "axes": [
+          127,
+          0,
+          127,
+          127
+        ],
+        "bits": 0,
+        "busy": 4294967295,
+        "fast": 0,
+        "fly": 0,
+        "h": 2.0,
+        "hostSeconds": 3.9524929000035627,
+        "intended": [
+          "W"
+        ],
+        "k": 520,
+        "moved": 0.0667,
+        "ok": 1,
+        "pages": 21,
+        "panel": 0,
+        "phase": "walk-repress",
+        "pos": [
+          19463.981,
+          13324.25
+        ],
+        "reason": 0,
+        "window": {
+          "active": 14419820,
+          "focus": 14419820,
+          "foreground": 14419820,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "held": 5,
+      "last": {
+        "asked": 0.0667,
+        "axes": [
+          127,
+          0,
+          127,
+          127
+        ],
+        "bits": 0,
+        "busy": 4294967295,
+        "fast": 0,
+        "fly": 0,
+        "h": 2.0,
+        "hostSeconds": 4.524274499999592,
+        "intended": [
+          "W"
+        ],
+        "k": 640,
+        "moved": 0.0667,
+        "ok": 1,
+        "pages": 21,
+        "panel": 0,
+        "phase": "walk-repress",
+        "pos": [
+          19471.989,
+          13324.25
+        ],
+        "reason": 0,
+        "window": {
+          "active": 14419820,
+          "focus": 14419820,
+          "foreground": 14419820,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "rawMatch": 5,
+      "samples": 7,
+      "stopped": 0
+    },
+    "walk-toggle": {
+      "accepted": 0,
+      "first": {
+        "asked": 0.0,
+        "axes": [
+          127,
+          127,
+          127,
+          127
+        ],
+        "bits": 128,
+        "busy": 4294967295,
+        "fast": 0,
+        "fly": 0,
+        "h": 6.263,
+        "hostSeconds": 2.316523800000141,
+        "intended": [
+          "I"
+        ],
+        "k": 180,
+        "moved": 0.0,
+        "ok": 1,
+        "pages": 21,
+        "panel": 0,
+        "phase": "walk-toggle",
+        "pos": [
+          19449.5,
+          13324.25
+        ],
+        "reason": 0,
+        "window": {
+          "active": 14419820,
+          "focus": 14419820,
+          "foreground": 14419820,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "held": 0,
+      "last": {
+        "asked": 0.0,
+        "axes": [
+          127,
+          127,
+          127,
+          127
+        ],
+        "bits": 128,
+        "busy": 4294967295,
+        "fast": 0,
+        "fly": 0,
+        "h": 2.0,
+        "hostSeconds": 2.498758599998837,
+        "intended": [
+          "I"
+        ],
+        "k": 220,
+        "moved": 0.0,
+        "ok": 1,
+        "pages": 21,
+        "panel": 0,
+        "phase": "walk-toggle",
+        "pos": [
+          19449.5,
+          13324.25
+        ],
+        "reason": 0,
+        "window": {
+          "active": 14419820,
+          "focus": 14419820,
+          "foreground": 14419820,
+          "minimized": false,
+          "target": 14419820,
+          "targetValid": true
+        },
+        "yaw": 0.0
+      },
+      "rawMatch": 0,
+      "samples": 3,
+      "stopped": 3
+    }
+  },
+  "maxX": 32562.487,
+  "minZ": 7639.232,
+  "padPresent": 1475,
+  "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+  "rawMismatches": [
+    {
+      "asked": 0.0,
+      "axes": [
+        127,
+        127,
+        127,
+        127
+      ],
+      "expected": "A",
+      "k": 5220,
+      "moved": 0.0,
+      "panel": 0,
+      "phase": "north",
+      "window": {
+        "active": 0,
+        "focus": 0,
+        "foreground": 131696,
+        "minimized": false,
+        "target": 14419820,
+        "targetValid": true
+      }
+    },
+    {
+      "asked": 0.0,
+      "axes": [
+        127,
+        127,
+        127,
+        127
+      ],
+      "expected": "A",
+      "k": 5240,
+      "moved": 0.0,
+      "panel": 0,
+      "phase": "north",
+      "window": {
+        "active": 0,
+        "focus": 0,
+        "foreground": 131696,
+        "minimized": false,
+        "target": 14419820,
+        "targetValid": true
+      }
+    },
+    {
+      "asked": 0.0,
+      "axes": [
+        127,
+        127,
+        127,
+        127
+      ],
+      "expected": "A",
+      "k": 5260,
+      "moved": 0.0,
+      "panel": 0,
+      "phase": "north",
+      "window": {
+        "active": 0,
+        "focus": 0,
+        "foreground": 131696,
+        "minimized": false,
+        "target": 14419820,
+        "targetValid": true
+      }
+    },
+    {
+      "asked": 0.0,
+      "axes": [
+        127,
+        127,
+        127,
+        127
+      ],
+      "expected": "A",
+      "k": 5280,
+      "moved": 0.0,
+      "panel": 0,
+      "phase": "north",
+      "window": {
+        "active": 0,
+        "focus": 0,
+        "foreground": 131696,
+        "minimized": false,
+        "target": 14419820,
+        "targetValid": true
+      }
+    },
+    {
+      "asked": 0.0,
+      "axes": [
+        127,
+        127,
+        127,
+        127
+      ],
+      "expected": "A",
+      "k": 5300,
+      "moved": 0.0,
+      "panel": 0,
+      "phase": "north",
+      "window": {
+        "active": 0,
+        "focus": 0,
+        "foreground": 131696,
+        "minimized": false,
+        "target": 14419820,
+        "targetValid": true
+      }
+    },
+    {
+      "asked": 0.0,
+      "axes": [
+        127,
+        127,
+        127,
+        127
+      ],
+      "expected": "A",
+      "k": 5320,
+      "moved": 0.0,
+      "panel": 0,
+      "phase": "north",
+      "window": {
+        "active": 0,
+        "focus": 0,
+        "foreground": 131696,
+        "minimized": false,
+        "target": 14419820,
+        "targetValid": true
+      }
+    },
+    {
+      "asked": 0.0,
+      "axes": [
+        127,
+        127,
+        127,
+        127
+      ],
+      "expected": "A",
+      "k": 5340,
+      "moved": 0.0,
+      "panel": 0,
+      "phase": "north",
+      "window": {
+        "active": 0,
+        "focus": 0,
+        "foreground": 131696,
+        "minimized": false,
+        "target": 14419820,
+        "targetValid": true
+      }
+    },
+    {
+      "asked": 0.0,
+      "axes": [
+        127,
+        127,
+        127,
+        127
+      ],
+      "expected": "A",
+      "k": 5360,
+      "moved": 0.0,
+      "panel": 0,
+      "phase": "north",
+      "window": {
+        "active": 0,
+        "focus": 0,
+        "foreground": 131696,
+        "minimized": false,
+        "target": 14419820,
+        "targetValid": true
+      }
+    },
+    {
+      "asked": 0.0,
+      "axes": [
+        127,
+        127,
+        127,
+        127
+      ],
+      "expected": "A",
+      "k": 5380,
+      "moved": 0.0,
+      "panel": 0,
+      "phase": "north",
+      "window": {
+        "active": 0,
+        "focus": 0,
+        "foreground": 131696,
+        "minimized": false,
+        "target": 14419820,
+        "targetValid": true
+      }
+    }
+  ],
+  "samples": 1475,
+  "stalls": [
+    {
+      "k": 5360,
+      "phase": "north",
+      "record": 268
+    }
+  ],
+  "walkFly": [
+    0,
+    1
+  ]
+}

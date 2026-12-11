@@ -2,6 +2,7 @@
 from hashlib import sha256
 from lab15 import *
 import films14
+from package13 import copyfile
 
 def compare(left,right,l):
     recordings=[];index=[]
@@ -23,9 +24,20 @@ def compare(left,right,l):
     return dict(pairs=len(matches),moving=sum(x[-1] for x in matches),identical=sum(x[2]==0 for x in matches),frames=sorted(matches))
 
 def run():
-    films14.OUT=OUT;films14.TAG=TAG;paired={}
-    for left,right,l in (("A14","B15","nw-40-film_10_1_3_1006"),("A14x","bx15","cornerband-film_10_1_3_1006")):
-        for a in (left,right):films14.encode(a,l)
-        paired[l]=compare(left,right,l)
+    import time
+    while not (WORK/"clean-film15").exists():time.sleep(2)
+    films14.OUT=WORK/"film-variants";films14.TAG=TAG;paired={};controls={}
+    for left,right,oldA,oldB,l in (("filmA","filmB","A14","B15","nw-40-film_10_1_3_1006"),("filmAX","filmBX","A14x","bx15","cornerband-film_10_1_3_1006")):
+        for a,release in ((left,oldA),(right,oldB)):
+            films14.encode(a,l)
+            for suffix in (".mp4",".png"):
+                name="-"+l.split("-")[0]+suffix
+                dest=OUT/(TAG+"_GS")/(release+name)
+                if dest.exists() and not (RESULTS/"withdrawn-capture15"/dest.name).exists():copyfile(dest,RESULTS/"withdrawn-capture15"/dest.name)
+                copyfile(films14.OUT/(TAG+"_GS")/(a+name),dest)
+        paired[l]=compare(left,right,l);paired[l]["arms"]=[left,right]
+        if all((WORK/"runs"/a/l/"elf/H6.gs").is_file() for a in (oldA,oldB)):
+            controls[l]=dict(original=compare(oldA,oldB,l),referenceWithPrivateScratch=compare(oldA,left,l),candidateWithPrivateScratch=compare(oldB,right,l))
+    save(RESULTS/"readback-controls15.json",controls)
     save(RESULTS/"films15.json",paired)
 if __name__=="__main__":run()

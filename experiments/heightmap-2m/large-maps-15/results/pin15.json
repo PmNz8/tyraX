@@ -1,0 +1,85 @@
+{
+  "assets": {
+    "anchor170": {
+      "bytes": 680,
+      "path": "E:\\TyraX-PR20-restore\\kit\\media\\anchor170.f32",
+      "sha256": "23a78ee305bc49ff1c44ef68f2c83cc268572b55308897345901f2ea9e813ac9"
+    },
+    "master": {
+      "bytes": 1073872900,
+      "path": "E:\\TyraX-PR20-restore\\inputs\\gen\\H2-32768.f32",
+      "sha256": "f97cef5719a653f206956fadfe1631c2507497cd18fd4f5c7c96a8cd8ff74a30"
+    },
+    "pages": {
+      "bytes": 1481896960,
+      "path": "E:\\TyraX-PR20-restore\\inputs\\pages64.bin",
+      "sha256": "71c601cc6003f5c6039c0eeb359004c668495a75e0507ba258714783b32d6c23"
+    },
+    "scene": {
+      "bytes": 873240,
+      "path": "E:\\TyraX-PR20-restore\\kit\\media\\scene.bin",
+      "sha256": "0ea70f6f87e9dd99f9d7f7e685852ba2482af74981b575bf1844fd847d12b19b"
+    }
+  },
+  "controls": {
+    "A14": {
+      "elf": "9c644c0637a5aeff89bdee7cdf689251123e799b15a2a9a4a86586627e918031",
+      "original": "finalLive",
+      "receipt": "6fd92abfc0e91f38d29ce1f9b51abe1815e7bbd3d82f49f3cc77f36ef38f1cb8",
+      "revision": "e701e94b168a0c3bbd5d3e08f6e977c90543ec00"
+    },
+    "A14x": {
+      "elf": "d69bed3264b3d3671de183f17f21e59e5cccd03c0c49da1f07a08f9be6171217",
+      "original": "finalX",
+      "receipt": "1066f770cc044b53514557fd7b7fc292ba626171d88ef4cd75b7b61da7ebc0f5",
+      "revision": "e701e94b168a0c3bbd5d3e08f6e977c90543ec00"
+    },
+    "bareA": {
+      "elf": "45b26acaa0051539d5d7358e4de81f858448f9f6c12e837e42cc86f65ed6fd93",
+      "original": "finalBare",
+      "receipt": "7669c1048114f6aa292db02420fd29c2d0324fd4c42c6659d7c3969521728cef",
+      "revision": "e701e94b168a0c3bbd5d3e08f6e977c90543ec00"
+    },
+    "minA": {
+      "elf": "9ecd8f4bd160b14754a0b2e5381c53f17780a4cc84a609b9a94873cca6d6fc62",
+      "original": "finalPlay",
+      "receipt": "aa91e07feda97664de538f99ebabb981d74ad4740f128f562b8b70f98986e75d",
+      "revision": "e701e94b168a0c3bbd5d3e08f6e977c90543ec00"
+    },
+    "proofA": {
+      "elf": "e32cc2400843fcc2cf628f3fa7c863f52d4ecb9b8e4cc87694153106e2d7567b",
+      "original": "finalProof",
+      "receipt": "6fce75db5ff00b7010f99c307664f3707964469361ec6de6ca5e7c84062da354",
+      "revision": "e701e94b168a0c3bbd5d3e08f6e977c90543ec00"
+    }
+  },
+  "disc": {
+    "bytes": 1486065664,
+    "files": {
+      "META/PAGES.SHA": {
+        "bytes": 77,
+        "lba": 725617,
+        "sha256": "b4dbba617330fc8e0e68454c4c4c4141ca6897da94aae74000bb58f7c3d22d52"
+      },
+      "PAGES.BIN": {
+        "bytes": 1481896960,
+        "lba": 2034,
+        "sha256": "71c601cc6003f5c6039c0eeb359004c668495a75e0507ba258714783b32d6c23"
+      },
+      "SYSTEM.CNF": {
+        "bytes": 41,
+        "lba": 261,
+        "sha256": "c63709b594ad87508f49676d932445ead54a1be3294a457f2f3adfdc7255bff0"
+      },
+      "TYRAX.ELF": {
+        "bytes": 3627964,
+        "lba": 262,
+        "sha256": "9ecd8f4bd160b14754a0b2e5381c53f17780a4cc84a609b9a94873cca6d6fc62"
+      }
+    },
+    "sha256": "f254d0d92a5c6d91f5ccae7c0852e0a3763b85b074fc688ce1b016218fc1f796"
+  },
+  "measured": "e701e94b168a0c3bbd5d3e08f6e977c90543ec00",
+  "parent": "ec969bd2ab136deafa4488b982b0f68a48a1c4c8",
+  "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b"
+}

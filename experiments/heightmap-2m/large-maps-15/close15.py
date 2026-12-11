@@ -16,6 +16,8 @@ def main():
     for a,l in (("bareA","nw-40-mem_10_1_0"),("bareA","start-mem_10_1_0")):launch(a,l)
     matrix15.pair("start-entry_10_1_3","A14","B15")
     (WORK/"last-optical15").write_text("Completed supplementary archived minimal terrain and entry controls.\n")
+    import recapture15,native_picture15
+    recapture15.acquire();native_picture15.run()
     # The original watcher has stopped at optics-done. Completed receipts remain idempotent.
     call("observe15.py")
     call("inspect15.py","side","profile","matched")
@@ -28,6 +30,7 @@ def main():
     call("diagnosis15.py","gs","input")
     call("films15.py")
     call("detail15.py","film")
+    call("capture_proof15.py")
     call("audit15.py")
     call("package15.py","record")
     call("handoff15.py")
