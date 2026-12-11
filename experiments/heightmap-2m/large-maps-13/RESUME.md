@@ -30,9 +30,13 @@ py -3.14 -B dvd13.py
 
 `results/schedule13.json` orders the emulator receipts by host start and finish. The independent manual-input DVD check also has a wall-clock interval, covering the emulator or the entire input driver.
 
+`entrycost13.py` sums every timed phase spent behind the entry panel, splitting superseded requests. Its visible work totals include VIF packets, qwords, terrain bags, nodes and submitted triangles.
+
 `deliver13.py` joins these reductions into the boundary CSV and the qualification summary. The public `results/runtime.diff` is the production C++ difference between the pinned A12 and B13 headers. The private evidence archive carries the complete per-update records, replay runtime and GS material.
 
 `replay13.py prepare` seals and extracts the runtime to a fresh directory, rebuilds the two measured ELFs and compares every byte of the mastered DVD. `replay13.py run` boots the disc, performs a normal pad flight to the east side and repeats the independent original border observation on the rebuilt diagnostic ELF using the same optical image.
+
+The DVD input driver binds to the titled TYRAX.ELF render window after reveal and waits for the guest to acknowledge 40 m/s. The private evidence includes a first-attempt receipt in which the initial Qt startup window received the input.
 
 The entry receipt uses the guest time from `main` for the first 500.5 ms deadline and the new request time for each later relocation. It records both bracketing presentations, the 30th update, the independent numerator and denominator, phase progress and actual publication.
 

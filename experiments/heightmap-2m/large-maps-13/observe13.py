@@ -74,8 +74,8 @@ def run(arm,name,force=False):
         r["fromMainMs"]=startMs
         if r["done"]!=NONE:slots[r["slot"]]=q.triple(r["done"])
         panel=bool(r["screen"]&1)
-        if r["screen"]&4:check_latch(r)
         if "active" not in r:continue
+        if r["screen"]&4:check_latch(r)
         if r["jump"] or (k==0 or r["legs"]!=prevPhase or panel!=lastPanel):
             events.append(k)
         if name.startswith("border") and k in (49,95,215,395,485,755,845,999): events.append(k)
@@ -128,7 +128,7 @@ def run(arm,name,force=False):
         after=[row for row in part if row["fromMainMs"]-origin>=500.5]
         def first(fn):
             r=next((x for x in part if fn(x)),None)
-            return None if r is None or r["k"] not in byk else [r["k"],byk[r["k"]]["elapsed"]]
+            return None if r is None else [r["k"],r["fromMainMs"]]
         stages.append(dict(start=lo,ready=first(lambda r:bool(r["screen"]&2)),reveal=first(lambda r:not r["screen"]&1),
             firstG95=first(lambda r:r["k"] in byk and byk[r["k"]]["hits"] and byk[r["k"]]["good"]*100>=95*byk[r["k"]]["hits"]),
             accepted=first(lambda r:r["moved"]>0),requestMainMs=origin,

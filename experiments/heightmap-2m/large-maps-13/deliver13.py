@@ -5,6 +5,12 @@ import gzip
 import json
 from lab13 import *
 import pairs12
+import entrycost13
+from functools import lru_cache
+
+@lru_cache(maxsize=1)
+def entry_costs():
+    return load(RESULTS/"entry-costs13.json")
 
 def result(arm,label):
     directory=RESULTS/arm/label
@@ -17,12 +23,16 @@ def result(arm,label):
     return dict(arm=arm,label=label,shown=g["passed"]+g["failed"],passes=g["passed"],na=g["na"],worst=g["worst"],streak=g["longest"],
         last256=q["frames"]["last256"],fullPhase=m["passed"],fullPhaseWorst=m["worst"],entry=q["entry"],maxSeam=q["maxSeam"],
         time=timing,lost=al["clocks"]["lostPeriods"],nodes=al["peaks"]["nodes"],tri=al["peaks"]["tri"],pages=al["peaks"]["slots"],
+        visibleWork=entry_costs()[arm+"/"+label]["work"],
         reads=st.get("stats",{}).get("issues",0),bytes=st.get("bytesIssued"),terminus=al["terminal"],reread=au["media"]["differentReread"],
         rejected=al["demand"]["rejected"],metres=al["demand"]["motion"],peakVram=al["full"]["work"]["bytesGS"]["max"],
         siteDrawsMax=al["full"]["work"]["submitted"]["max"],actors=al["full"]["work"]["actors"]["max"])
 
 def output():
+    if not (RESULTS/"entry-costs13.json").exists():entrycost13.main()
     schedule=[]
+    first=RESULTS/"reproduction/first-schedule.json"
+    if first.exists():schedule.extend(load(first))
     for root,role in ((RESULTS,"qualification"),(WORK/"replay-run/results","fresh")):
         for path in root.glob("*/*/host.json"):
             host=load(path)
@@ -75,10 +85,11 @@ def output():
     save(RESULTS/"qualification13.json",out)
     with (RESULTS/"edges.csv").open("w",encoding="utf-8",newline="") as stream:
         writer=csv.writer(stream)
-        writer.writerow("site arm passed scored empty longestBelow phasePassed meanMs medianMs p95Ms p99Ms maxMs overBudget longestOver lostPeriods nodes triangles slots opticalReads opticalBytes rejected movementMetres".split())
+        writer.writerow("site arm passed scored empty longestBelow phasePassed meanMs medianMs p95Ms p99Ms maxMs overBudget longestOver lostPeriods nodes triangles slots opticalReads opticalBytes rejected movementMetres meanTriangles meanPackets maxPackets meanTerrainBags".split())
         for name,group in {"border-q":original,**edge}.items():
             for arm,x in group.items():
                 t=x["time"]
                 writer.writerow([name,arm,x["passes"],x["shown"],x["na"],x["streak"],x["fullPhase"],*[t[k] for k in ("mean","median","p95","p99","maximum","over","streak")],
-                    x["lost"],x["nodes"],x["tri"],x["pages"],x["reads"],x["bytes"],x["rejected"],x["metres"]])
+                    x["lost"],x["nodes"],x["tri"],x["pages"],x["reads"],x["bytes"],x["rejected"],x["metres"],x["visibleWork"]["tri"]["mean"],
+                    x["visibleWork"]["packets"]["mean"],x["visibleWork"]["packets"]["maximum"],x["visibleWork"]["terrainBags"]["mean"]])
 if __name__=="__main__":output()

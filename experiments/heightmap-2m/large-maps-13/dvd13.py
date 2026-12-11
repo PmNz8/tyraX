@@ -31,7 +31,7 @@ def drive():
     assert digest(exe)==record["application"]
     log=test/"emulog.txt"
     cmd=[str(exe),"-batch","-nogui","-nofullscreen","-datapath",str(data),"-logfile",str(log),"-fastboot","-unlimited",str(image)]
-    keyboard=Keyboard();markers=[];stage="start";pressed=None;panel=True;pos=0;fragment=b"";stable=0
+    keyboard=Keyboard();markers=[];stage="start";panel=True;pos=0;fragment=b"";stable=0;speed=20
     wall_start=time.time()
     start=time.monotonic();last_k=0;done=False;stage_at=0;seconds_per_frame=.004
     si=subprocess.STARTUPINFO();si.dwFlags|=subprocess.STARTF_USESHOWWINDOW;si.wShowWindow=0
@@ -45,6 +45,7 @@ def drive():
                 for line in lines:
                     item=line.decode(errors="replace")
                     if "H9 reveal frame=" in item:panel=False
+                    if "H9 clip=" in item and (profile:=re.search(r"speed=(\d+)",item)):speed=int(profile[1])
                     match=re.search(r"H6 play frame=(\d+) pad=(\d+) pos=([-\d.]+),([-\d.]+) pages=(\d+) active=(\d+) tri=(\d+) wait=(\d+)",item)
                     if not match:continue
                     k,pad,x,z,pages,n,tri,wait=map(float,match.groups())
@@ -57,11 +58,19 @@ def drive():
                         stable+=1
                         if stable>=3:stage="return";stage_at=now
                     if stage=="return" and x<32480:done=True
-            if panel:keys=set()
-            elif stage=="start":keys={"J"};stage_at=now;stage="fast"
+            if panel:
+                time.sleep(.015)
+                continue
+            if not keyboard.windows:
+                keyboard.windows=[window for window in keyboard.find(proc.pid) if "tyrax.elf" in window[2].casefold()]
+                if not keyboard.windows:
+                    time.sleep(.015)
+                    continue
+            if stage=="start":keys={"J"};stage_at=now;stage="fast"
             elif stage=="fast":
-                keys={"J"}
-                if now-stage_at>.1:stage="north"
+                keys={"J"} if now-stage_at<.18 else set()
+                if speed==40:stage="north"
+                if now-stage_at>40:raise RuntimeError("The DVD did not acknowledge the speed change")
             elif stage=="north":keys={"A"}
             elif stage=="east":keys={"W"}
             elif stage=="turn":
@@ -69,11 +78,11 @@ def drive():
                 if now-stage_at>=94*seconds_per_frame:stage="park"
             elif stage=="park":keys={"1"}
             else:keys={"1","S"}
-            if keyboard.windows or keyboard.find(proc.pid):keyboard.apply(proc.pid,last_k,panel,None,keys)
+            keyboard.apply(proc.pid,last_k,panel,None,keys)
             time.sleep(.015)
     finally:
         if proc.poll() is None:
-            keyboard.apply(proc.pid,last_k,False,None,set())
+            if keyboard.windows:keyboard.apply(proc.pid,last_k,False,None,set())
             proc.terminate();proc.wait(timeout=15)
         qualified=done and stable>=3 and any(m["stage"]=="park" and m["x"]>=32550 and abs(m["z"]-7488)<250 and m["tri"]>0 for m in markers)
         result=dict(complete=qualified,attempt=attempt,profile=record["profile"],disc=record["disc"],elf=record["elf"],hostfs=False,
