@@ -40,11 +40,11 @@ def slow():
     from screen15 import library
     import screen13
     from routes import ground
-    sim=q.host(base.lab.SRC,base.lab.HOST);lib=library("lead55",True);records=[]
-    for d in (1,-1):
+    sim=q.host(base.lab.SRC,base.lab.HOST);lib=library(FINAL_SELECTOR,True);records=[]
+    for band,d in ((52,1),(52,-1),(56,1),(56,-1)):
         lib.resetSweep(9)
         for degrees in (np.linspace(14,32,73) if d==1 else np.linspace(32,14,73)):
-            yaw=float(degrees);pitch=52+(yaw-14)*.3;h=78+(yaw-14)*.22
+            yaw=float(degrees);pitch=band+(yaw-14)*.35;h=78+(yaw-14)*.22
             x=17632.+.25*math.sin(math.radians(yaw));z=14172.
             plan=np.empty((192,2),"<u4");state=np.empty(8,"i4")
             n=lib.sweep(x,z,h,yaw,pitch,plan.ctypes.data,state.ctypes.data)
@@ -89,17 +89,16 @@ def prof():
             out[arm][state]={"n":len(g)}|{k:float(np.mean([r[f] for r in g]))/(MS if k.endswith("Ms") else 1) for k,f in fields.items()} if g else {"n":0}
     save(RESULTS/"profile15.json",out)
 def aligned():
-    out={}
-    for arm in ("costT","earlyT","fastT"):
-        for l in ("nw-40-pilot_10_1_0","speed40-pilot_10_1_0"):
-            out[arm+"/"+l]=compare14.aligned("terrainA",arm,l)
+    screening=load(RESULTS/"screening15/matched15.json")
+    out={k:v for k,v in screening.items() if k.split("/")[0] in ("costT","earlyT","fastT")}
+    out["selectorFlat"]=screening["selector"]
+    out["routeOverhead"]=screening["routeOverhead"]
     for parts,a,b in ((0,"terrainA","terrainB"),(3,"A14","B15")):
         for path in (RESULTS/b).glob("*/summary.json"):
             l=path.parent.name
             if (RESULTS/a/l/"H6.bin.gz").exists() and "-film_" not in l:out[b+"/"+l]=compare14.aligned(a,b,l)
-    out["selector"]=compare14.aligned("A14x","pick55","interiorband-pre_10_1_3","interiorband-tune_10_1_3")
+    out["selector"]=compare14.aligned("A14x","selectorB","interiorband-q1_10_1_3","interiorband-selection_10_1_3")
     out["integration"]=compare14.aligned("A14x","bx15","interiorband-q1_10_1_3")
-    out["routeOverhead"]=compare14.aligned("A14x","ax15","interiorband-overhead_10_1_3")
     for a in ("terrainA","terrainB"):
         for v in (20,40):out[f"repeat/{a}/{v}"]=compare14.repeated(a,v)
     save(RESULTS/"matched15.json",out)

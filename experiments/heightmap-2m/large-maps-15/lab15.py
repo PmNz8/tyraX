@@ -13,6 +13,7 @@ import lab14 as prior
 from lab14 import WORK,RESULTS,MS,GAME,NONE,read,load,save,digest,np,launch
 from lab14 import base
 TAG="TyraX_H2_duze_mapy_etap15"
+FINAL_SELECTOR="pitch55"
 OUT=WORK.parent
 ROOT=Path(os.environ["H2ROOT"])
 OLD=ROOT/"Etap14/praca"

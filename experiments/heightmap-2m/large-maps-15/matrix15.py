@@ -29,7 +29,7 @@ def run(group):
                 for v in ((20,40) if rep==1 else (40,20)):
                     pair(f"speed{v}-q{rep}_10_1_{parts}",a,b,(rep==2)^(v==40))
     if group=="high":
-        for i,name in enumerate(("interiorband","reverseband","sideband","cornerband","approach","turncut","inlandarc","highorbit")):
+        for i,name in enumerate(("interiorband","reverseband","sideband","cornerband","approach","turncut","inlandarc","highorbit","highbank")):
             a="A14x" if name in prior.CASES or name=="interiorband" else "ax15"
             pair(name+"-q1_10_1_3",a,"bx15",i%2)
     if group=="edges":
@@ -44,14 +44,14 @@ def run(group):
         for v in (20,40):pair(f"long{v}-q1_10_1_3","longA","longB",v==40)
         pair("long40-east_10_1_3","returnA","returnB")
     if group=="proof":
-        for i,name in enumerate(("nw-40","pressure","border","pad","relocate","interiorband","reverseband","highorbit","cornerband")):
+        for i,name in enumerate(("nw-40","pressure","border","pad","relocate","interiorband","reverseband","highorbit","cornerband","highbank")):
             label=name+"-w_10_1_"+("0" if name=="pressure" else "3")
             if name in CASES:pair(label,"proofAX","proofBX",i%2)
             else:pair(label,"proofA","proofB",i%2)
     if group=="memory":
         sites=load(RESULTS/"hardest15.json")["selected"]
         for parts,a,b,ax,bx in ((3,"minA","minB","minAX","minBX"),(0,"bareAI","bareB","bareAX","bareBX")):
-            for i,name in enumerate(("start","relocate","pressure",*sites,"long40","interiorband","highorbit")):
+            for i,name in enumerate(("start","relocate","pressure",*sites,"long40","interiorband","highorbit","highbank")):
                 pair(f"{name}-mem_10_1_{parts}",ax if name in CASES else a,bx if name in CASES else b,i%2)
     if group=="gs":
         ref=Path(os.environ["H2ISO"])
@@ -62,7 +62,8 @@ def run(group):
                 base.old.MEDIA=discs[idx]
                 launch(arm,f"nw-40-d{idx}-r{rep}_10_1_3")
         base.old.MEDIA=ref
-        pair("speed40-overhead_10_1_3","B15","gsB")
+        pair("speed40-overhead_10_1_3","A14","gsA")
+        pair("speed40-overhead_10_1_3","B15","gsB",True)
     if group=="film":
         for arm in ("A14","B15"):launch(arm,"nw-40-film_10_1_3_1006")
         for arm in ("A14x","bx15"):launch(arm,"cornerband-film_10_1_3_1006")
