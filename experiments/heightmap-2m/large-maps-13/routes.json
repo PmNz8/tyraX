@@ -1,0 +1,25 @@
+{
+  "sides": [
+    {"name":"west","origin":[0,12186],"axes":[1,0,0,1],"speed":40,"height":5},
+    {"name":"east","origin":[32768,20261],"axes":[-1,0,0,-1],"speed":40,"height":5},
+    {"name":"south","origin":[17948,32768],"axes":[0,-1,1,0],"speed":40,"height":52},
+    {"name":"north","origin":[9346,0],"axes":[0,1,-1,0],"speed":20,"height":5,"holdout":true}
+  ],
+  "corners": [
+    {"name":"sw","origin":[0,32768],"axes":[1,0,0,-1],"speed":40,"height":5},
+    {"name":"se","origin":[32768,32768],"axes":[-1,0,0,-1],"speed":40,"height":40},
+    {"name":"nw","origin":[0,0],"axes":[1,0,0,1],"speed":40,"height":5},
+    {"name":"ne","origin":[32768,0],"axes":[-1,0,0,1],"speed":40,"height":5,"holdout":true}
+  ],
+  "reserve": [
+    {"name":"west2","origin":[0,24431],"axes":[1,0,0,-1],"speed":40,"height":17},
+    {"name":"ne2","origin":[32768,0],"axes":[0,1,-1,0],"speed":40,"height":28}
+  ],
+  "sideWaypoints":[[624,0],[19,0],[19,84],[18,-48],[624,0]],
+  "cornerWaypoints":[[618,637],[17,54],[62,17],[12,39],[618,637]],
+  "reserveCornerWaypoints":[[637,607],[53,23],[16,73],[42,13],[637,607]],
+  "offlineMargins":[8,64,94.99,95,95.99,96,96.99,97,98.99,99,159.99,160,319.99,320,478.99,479,479.99,480,481,640],
+  "stationaryUpdates":320,
+  "timeoutUpdates":{"side40":3380,"corner40":4000,"side20":5600,"corner20":6600},
+  "policy":"Freeze before screening. North and northeast including their approach coordinates stay unseen until the finalist. Reserve locations are separate and only opened if a holdout is used to tune. Side convention follows increasing world Z toward south. New edge routes use a fixed real-time input schedule and the ordinary movement/contact handler."
+}
