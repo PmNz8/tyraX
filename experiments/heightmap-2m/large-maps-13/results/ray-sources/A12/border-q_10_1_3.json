@@ -1,0 +1,1123 @@
+[
+  {
+    "correct": 1929,
+    "examples": {
+      "baseResident": {
+        "allow": 256,
+        "busy": 4294967295,
+        "lastEviction": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastInstall": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          20,
+          17
+        ],
+        "lastIssue": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          17,
+          14
+        ],
+        "metres": [
+          29110,
+          6727
+        ],
+        "node": [
+          41005476,
+          54055122,
+          68968553,
+          84815924,
+          101126170,
+          117669901,
+          134332422
+        ],
+        "planned": [],
+        "published": [],
+        "queued": [
+          83914753,
+          100675584
+        ],
+        "ray": [
+          38,
+          0
+        ],
+        "resident": [
+          83914753,
+          100675584
+        ],
+        "shownStep": 256.0,
+        "source": [
+          929844,
+          17240090,
+          33783821,
+          50446342,
+          67166211,
+          83914753,
+          100675584
+        ]
+      },
+      "geometryOrSpacing": {
+        "allow": 128,
+        "busy": 4294967295,
+        "lastEviction": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastInstall": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          20,
+          17
+        ],
+        "lastIssue": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          17,
+          14
+        ],
+        "metres": [
+          29698,
+          7393
+        ],
+        "node": [
+          41157070,
+          54132967,
+          69009523,
+          84836409,
+          101138460,
+          117678094,
+          134336519
+        ],
+        "planned": [
+          134336519
+        ],
+        "published": [
+          [
+            134336519,
+            16
+          ]
+        ],
+        "queued": [
+          83914753,
+          100675584
+        ],
+        "ray": [
+          29,
+          3
+        ],
+        "resident": [
+          83914753,
+          100675584
+        ],
+        "shownStep": -128.0,
+        "source": [
+          950329,
+          17252380,
+          33792014,
+          50450439,
+          67166211,
+          83914753,
+          100675584
+        ]
+      },
+      "sourceResidentNoSplit": {
+        "allow": 8,
+        "busy": 4294967295,
+        "lastEviction": [
+          null,
+          null,
+          null
+        ],
+        "lastInstall": [
+          null,
+          null,
+          33
+        ],
+        "lastIssue": [
+          null,
+          null,
+          26
+        ],
+        "metres": [
+          32480,
+          7571
+        ],
+        "node": [
+          41869785,
+          54489324,
+          69185654
+        ],
+        "planned": [],
+        "published": [],
+        "queued": [
+          33812494
+        ],
+        "ray": [
+          0,
+          0
+        ],
+        "resident": [
+          33812494
+        ],
+        "shownStep": 16.0,
+        "source": [
+          1036347,
+          17293341,
+          33812494
+        ]
+      }
+    },
+    "hits": 2194,
+    "k": 49,
+    "states": {
+      "baseResident": 7,
+      "geometryOrSpacing": 1,
+      "sourceResidentNoSplit": 257
+    }
+  },
+  {
+    "correct": 2096,
+    "examples": {
+      "outsideDemand": {
+        "allow": 16,
+        "busy": 4294967295,
+        "lastEviction": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastInstall": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastIssue": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "metres": [
+          32440,
+          7146
+        ],
+        "node": [
+          41857470,
+          54481119,
+          69181551,
+          84922423
+        ],
+        "planned": [],
+        "published": [],
+        "queued": [],
+        "ray": [
+          10,
+          5
+        ],
+        "resident": [],
+        "shownStep": 32.0,
+        "source": [
+          1036343,
+          17293339,
+          33812493,
+          50458630
+        ]
+      },
+      "sourceResidentNoSplit": {
+        "allow": 32,
+        "busy": 4294967295,
+        "lastEviction": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastInstall": [
+          null,
+          null,
+          null,
+          null,
+          23
+        ],
+        "lastIssue": [
+          null,
+          null,
+          null,
+          null,
+          20
+        ],
+        "metres": [
+          32178,
+          6860
+        ],
+        "node": [
+          41791916,
+          54448342,
+          69165163,
+          84914229,
+          101175322
+        ],
+        "planned": [],
+        "published": [],
+        "queued": [
+          67170307
+        ],
+        "ray": [
+          0,
+          0
+        ],
+        "resident": [
+          67170307
+        ],
+        "shownStep": 64.0,
+        "source": [
+          1028149,
+          17289242,
+          33808397,
+          50458630,
+          67170307
+        ]
+      }
+    },
+    "hits": 2290,
+    "k": 95,
+    "states": {
+      "outsideDemand": 54,
+      "sourceResidentNoSplit": 140
+    }
+  },
+  {
+    "correct": 2088,
+    "examples": {
+      "outsideDemand": {
+        "allow": 16,
+        "busy": 4294967295,
+        "lastEviction": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastInstall": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastIssue": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "metres": [
+          32544,
+          7116
+        ],
+        "node": [
+          41886140,
+          54497502,
+          69189743,
+          84926519
+        ],
+        "planned": [],
+        "published": [],
+        "queued": [],
+        "ray": [
+          11,
+          5
+        ],
+        "resident": [],
+        "shownStep": 32.0,
+        "source": [
+          1040439,
+          17297435,
+          33812493,
+          50458630
+        ]
+      },
+      "sourceResidentNoSplit": {
+        "allow": 32,
+        "busy": 4294967295,
+        "lastEviction": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastInstall": [
+          null,
+          null,
+          null,
+          null,
+          23
+        ],
+        "lastIssue": [
+          null,
+          null,
+          null,
+          null,
+          20
+        ],
+        "metres": [
+          32382,
+          6756
+        ],
+        "node": [
+          41841062,
+          54472915,
+          69177449,
+          84918324,
+          101179418
+        ],
+        "planned": [],
+        "published": [],
+        "queued": [
+          67170307
+        ],
+        "ray": [
+          0,
+          0
+        ],
+        "resident": [
+          67170307
+        ],
+        "shownStep": 64.0,
+        "source": [
+          1032244,
+          17293338,
+          33812493,
+          50458630,
+          67170307
+        ]
+      }
+    },
+    "hits": 2204,
+    "k": 215,
+    "states": {
+      "outsideDemand": 51,
+      "sourceResidentNoSplit": 65
+    }
+  },
+  {
+    "correct": 2203,
+    "examples": {
+      "geometryOrSpacing": {
+        "allow": 8,
+        "busy": 4294967295,
+        "lastEviction": [
+          null,
+          null,
+          null
+        ],
+        "lastInstall": [
+          null,
+          226,
+          33
+        ],
+        "lastIssue": [
+          null,
+          223,
+          26
+        ],
+        "metres": [
+          32380,
+          7592
+        ],
+        "node": [
+          41841114,
+          54472941,
+          69177462
+        ],
+        "planned": [
+          69177462
+        ],
+        "published": [
+          [
+            69177462,
+            16
+          ]
+        ],
+        "queued": [
+          17293341,
+          33812494
+        ],
+        "ray": [
+          26,
+          2
+        ],
+        "resident": [
+          17293341,
+          33812494
+        ],
+        "shownStep": 8.0,
+        "source": [
+          1032251,
+          17293341,
+          33812494
+        ]
+      },
+      "sourceResidentNoSplit": {
+        "allow": 8,
+        "busy": 4294967295,
+        "lastEviction": [
+          null,
+          null,
+          null
+        ],
+        "lastInstall": [
+          null,
+          226,
+          33
+        ],
+        "lastIssue": [
+          null,
+          223,
+          26
+        ],
+        "metres": [
+          32319,
+          7556
+        ],
+        "node": [
+          41824728,
+          54464748,
+          69173366
+        ],
+        "planned": [],
+        "published": [],
+        "queued": [
+          17293341,
+          33812494
+        ],
+        "ray": [
+          47,
+          7
+        ],
+        "resident": [
+          17293341,
+          33812494
+        ],
+        "shownStep": 16.0,
+        "source": [
+          1032251,
+          17293341,
+          33812494
+        ]
+      }
+    },
+    "hits": 2205,
+    "k": 395,
+    "states": {
+      "geometryOrSpacing": 1,
+      "sourceResidentNoSplit": 1
+    }
+  },
+  {
+    "correct": 2245,
+    "examples": {},
+    "hits": 2245,
+    "k": 485,
+    "states": {}
+  },
+  {
+    "correct": 1192,
+    "examples": {
+      "baseResident": {
+        "allow": 256,
+        "busy": 4294967295,
+        "lastEviction": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastInstall": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          17
+        ],
+        "lastIssue": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          14
+        ],
+        "metres": [
+          32522,
+          3912
+        ],
+        "node": [
+          41877748,
+          54493306,
+          69189693,
+          84926494,
+          101183503,
+          117698567,
+          134344707
+        ],
+        "planned": [],
+        "published": [],
+        "queued": [
+          100675584
+        ],
+        "ray": [
+          0,
+          9
+        ],
+        "resident": [
+          100675584
+        ],
+        "shownStep": 256.0,
+        "source": [
+          1040414,
+          17297423,
+          33812487,
+          50458627,
+          67170305,
+          83914752,
+          100675584
+        ]
+      },
+      "outsideDemand": {
+        "allow": 16,
+        "busy": 4294967295,
+        "lastEviction": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastInstall": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastIssue": [
+          null,
+          null,
+          null,
+          723
+        ],
+        "metres": [
+          32596,
+          7108
+        ],
+        "node": [
+          41898428,
+          54501598,
+          69193839,
+          84926519
+        ],
+        "planned": [],
+        "published": [],
+        "queued": [],
+        "ray": [
+          7,
+          24
+        ],
+        "resident": [],
+        "shownStep": 32.0,
+        "source": [
+          1040439,
+          17297435,
+          33812493,
+          50458630
+        ]
+      },
+      "sourceResidentNoSplit": {
+        "allow": 128,
+        "busy": 4294967295,
+        "lastEviction": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastInstall": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          20,
+          17
+        ],
+        "lastIssue": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          17,
+          14
+        ],
+        "metres": [
+          32627,
+          4446
+        ],
+        "node": [
+          41906453,
+          54505610,
+          69193797,
+          84926498,
+          101183505,
+          117698568,
+          134344708
+        ],
+        "planned": [],
+        "published": [],
+        "queued": [
+          83914753,
+          100675584
+        ],
+        "ray": [
+          2,
+          11
+        ],
+        "resident": [
+          83914753,
+          100675584
+        ],
+        "shownStep": 256.0,
+        "source": [
+          1040418,
+          17297425,
+          33812488,
+          50458628,
+          67170306,
+          83914753,
+          100675584
+        ]
+      }
+    },
+    "hits": 1273,
+    "k": 755,
+    "states": {
+      "baseResident": 1,
+      "outsideDemand": 29,
+      "sourceResidentNoSplit": 51
+    }
+  },
+  {
+    "correct": 1111,
+    "examples": {
+      "geometryOrSpacing": {
+        "allow": 16,
+        "busy": 4294967295,
+        "lastEviction": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastInstall": [
+          null,
+          84,
+          33,
+          26
+        ],
+        "lastIssue": [
+          null,
+          81,
+          26,
+          23
+        ],
+        "metres": [
+          32760,
+          7364
+        ],
+        "node": [
+          41939404,
+          54522086,
+          69202035,
+          84930617
+        ],
+        "planned": [
+          84930617
+        ],
+        "published": [
+          [
+            84930617,
+            16
+          ]
+        ],
+        "queued": [
+          17297436,
+          33812494,
+          50458631
+        ],
+        "ray": [
+          43,
+          25
+        ],
+        "resident": [
+          17297436,
+          33812494,
+          50458631
+        ],
+        "shownStep": 16.0,
+        "source": [
+          1044537,
+          17297436,
+          33812494,
+          50458631
+        ]
+      },
+      "outsideDemand": {
+        "allow": 16,
+        "busy": 4294967295,
+        "lastEviction": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastInstall": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastIssue": [
+          null,
+          null,
+          null,
+          723
+        ],
+        "metres": [
+          32619,
+          7102
+        ],
+        "node": [
+          41902523,
+          54505693,
+          69193838,
+          84926519
+        ],
+        "planned": [],
+        "published": [],
+        "queued": [],
+        "ray": [
+          5,
+          24
+        ],
+        "resident": [],
+        "shownStep": 32.0,
+        "source": [
+          1040439,
+          17297435,
+          33812493,
+          50458630
+        ]
+      },
+      "sourceResidentNoSplit": {
+        "allow": 128,
+        "busy": 4294967295,
+        "lastEviction": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastInstall": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          20,
+          17
+        ],
+        "lastIssue": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          17,
+          14
+        ],
+        "metres": [
+          32609,
+          4441
+        ],
+        "node": [
+          41902357,
+          54505610,
+          69193797,
+          84926498,
+          101183505,
+          117698568,
+          134344708
+        ],
+        "planned": [],
+        "published": [],
+        "queued": [
+          83914753,
+          100675584
+        ],
+        "ray": [
+          1,
+          11
+        ],
+        "resident": [
+          83914753,
+          100675584
+        ],
+        "shownStep": 256.0,
+        "source": [
+          1040418,
+          17297425,
+          33812488,
+          50458628,
+          67170306,
+          83914753,
+          100675584
+        ]
+      }
+    },
+    "hits": 1235,
+    "k": 845,
+    "states": {
+      "geometryOrSpacing": 1,
+      "outsideDemand": 31,
+      "sourceResidentNoSplit": 92
+    }
+  },
+  {
+    "correct": 1111,
+    "examples": {
+      "geometryOrSpacing": {
+        "allow": 16,
+        "busy": 4294967295,
+        "lastEviction": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastInstall": [
+          null,
+          84,
+          33,
+          26
+        ],
+        "lastIssue": [
+          null,
+          81,
+          26,
+          23
+        ],
+        "metres": [
+          32760,
+          7364
+        ],
+        "node": [
+          41939404,
+          54522086,
+          69202035,
+          84930617
+        ],
+        "planned": [
+          84930617
+        ],
+        "published": [
+          [
+            84930617,
+            16
+          ]
+        ],
+        "queued": [
+          17297436,
+          33812494,
+          50458631
+        ],
+        "ray": [
+          43,
+          25
+        ],
+        "resident": [
+          17297436,
+          33812494,
+          50458631
+        ],
+        "shownStep": 16.0,
+        "source": [
+          1044537,
+          17297436,
+          33812494,
+          50458631
+        ]
+      },
+      "outsideDemand": {
+        "allow": 16,
+        "busy": 4294967295,
+        "lastEviction": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastInstall": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastIssue": [
+          null,
+          null,
+          null,
+          723
+        ],
+        "metres": [
+          32619,
+          7102
+        ],
+        "node": [
+          41902523,
+          54505693,
+          69193838,
+          84926519
+        ],
+        "planned": [],
+        "published": [],
+        "queued": [],
+        "ray": [
+          5,
+          24
+        ],
+        "resident": [],
+        "shownStep": 32.0,
+        "source": [
+          1040439,
+          17297435,
+          33812493,
+          50458630
+        ]
+      },
+      "sourceResidentNoSplit": {
+        "allow": 128,
+        "busy": 4294967295,
+        "lastEviction": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "lastInstall": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          20,
+          17
+        ],
+        "lastIssue": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          17,
+          14
+        ],
+        "metres": [
+          32609,
+          4441
+        ],
+        "node": [
+          41902357,
+          54505610,
+          69193797,
+          84926498,
+          101183505,
+          117698568,
+          134344708
+        ],
+        "planned": [],
+        "published": [],
+        "queued": [
+          83914753,
+          100675584
+        ],
+        "ray": [
+          1,
+          11
+        ],
+        "resident": [
+          83914753,
+          100675584
+        ],
+        "shownStep": 256.0,
+        "source": [
+          1040418,
+          17297425,
+          33812488,
+          50458628,
+          67170306,
+          83914753,
+          100675584
+        ]
+      }
+    },
+    "hits": 1235,
+    "k": 999,
+    "states": {
+      "geometryOrSpacing": 1,
+      "outsideDemand": 31,
+      "sourceResidentNoSplit": 92
+    }
+  }
+]

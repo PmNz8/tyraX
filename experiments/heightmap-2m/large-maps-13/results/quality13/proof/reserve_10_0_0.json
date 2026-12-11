@@ -1,0 +1,1578 @@
+{
+  "M1": {
+    "allShown": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 330,
+        "lod": 95633,
+        "phase": 685,
+        "source": 32934
+      },
+      "correct": 1755723,
+      "failed": 719,
+      "hits": 2239197,
+      "longest": 631,
+      "na": 0,
+      "passed": 261,
+      "worst": [
+        0,
+        9,
+        2237
+      ]
+    },
+    "last256": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 0,
+        "lod": 120,
+        "phase": 0,
+        "source": 0
+      },
+      "correct": 531249,
+      "failed": 116,
+      "hits": 587808,
+      "longest": 116,
+      "na": 0,
+      "passed": 140,
+      "worst": [
+        740,
+        1664,
+        2304
+      ]
+    },
+    "moving": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 218,
+        "lod": 4085,
+        "phase": 18,
+        "source": 55
+      },
+      "correct": 1514591,
+      "failed": 631,
+      "hits": 1834356,
+      "longest": 631,
+      "na": 0,
+      "passed": 168,
+      "worst": [
+        568,
+        1303,
+        2304
+      ]
+    },
+    "panel": {
+      "badCauses": {},
+      "correct": 0,
+      "failed": 0,
+      "hits": 0,
+      "longest": 0,
+      "na": 0,
+      "passed": 0,
+      "worst": null
+    },
+    "preparation": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 112,
+        "lod": 91548,
+        "phase": 667,
+        "source": 32879
+      },
+      "correct": 239000,
+      "failed": 88,
+      "hits": 402660,
+      "longest": 88,
+      "na": 0,
+      "passed": 92,
+      "worst": [
+        0,
+        9,
+        2237
+      ]
+    },
+    "shown": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 218,
+        "lod": 4085,
+        "phase": 18,
+        "source": 55
+      },
+      "correct": 1516723,
+      "failed": 631,
+      "hits": 1836537,
+      "longest": 631,
+      "na": 0,
+      "passed": 169,
+      "worst": [
+        568,
+        1303,
+        2304
+      ]
+    },
+    "still": {
+      "badCauses": {},
+      "correct": 2132,
+      "failed": 0,
+      "hits": 2181,
+      "longest": 0,
+      "na": 0,
+      "passed": 1,
+      "worst": [
+        180,
+        2132,
+        2181
+      ]
+    }
+  },
+  "deadlines": {
+    "0": [
+      0.0,
+      0
+    ]
+  },
+  "deep": [
+    {
+      "causes": [
+        20051,
+        0,
+        0,
+        0,
+        22
+      ],
+      "events": [
+        0,
+        0
+      ],
+      "extra": 0,
+      "full": 75,
+      "good": 75,
+      "hits": 20148,
+      "holes": 136,
+      "k": 0,
+      "seam": 0.0,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 0.0,
+        "pairs": 3816,
+        "triangles": 2592
+      }
+    },
+    {
+      "causes": [
+        4019,
+        15476,
+        0,
+        37,
+        21
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 442,
+      "good": 597,
+      "hits": 20150,
+      "holes": 132,
+      "k": 23,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 6.67572021484375e-06,
+        "pairs": 10476,
+        "triangles": 7032
+      }
+    },
+    {
+      "causes": [
+        4014,
+        15481,
+        0,
+        37,
+        21
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 442,
+      "good": 597,
+      "hits": 20150,
+      "holes": 132,
+      "k": 46,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 6.67572021484375e-06,
+        "pairs": 13248,
+        "triangles": 8880
+      }
+    },
+    {
+      "causes": [
+        606,
+        0,
+        0,
+        270,
+        19
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 14682,
+      "good": 19255,
+      "hits": 20150,
+      "holes": 115,
+      "k": 69,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 28332,
+        "triangles": 18936
+      }
+    },
+    {
+      "causes": [
+        0,
+        5,
+        0,
+        2,
+        48
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 19756,
+      "good": 20095,
+      "hits": 20150,
+      "holes": 48,
+      "k": 92,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32460,
+        "triangles": 21688
+      }
+    },
+    {
+      "causes": [
+        0,
+        5,
+        0,
+        2,
+        48
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 19756,
+      "good": 20095,
+      "hits": 20150,
+      "holes": 48,
+      "k": 115,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32460,
+        "triangles": 21688
+      }
+    },
+    {
+      "causes": [
+        0,
+        5,
+        0,
+        2,
+        48
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 19756,
+      "good": 20095,
+      "hits": 20150,
+      "holes": 48,
+      "k": 138,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32460,
+        "triangles": 21688
+      }
+    },
+    {
+      "causes": [
+        0,
+        5,
+        0,
+        2,
+        48
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 19756,
+      "good": 20095,
+      "hits": 20150,
+      "holes": 48,
+      "k": 161,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32460,
+        "triangles": 21688
+      }
+    },
+    {
+      "causes": [
+        0,
+        5,
+        0,
+        1,
+        54
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 19238,
+      "good": 19566,
+      "hits": 19626,
+      "holes": 55,
+      "k": 180,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32460,
+        "triangles": 21688
+      }
+    },
+    {
+      "causes": [
+        0,
+        8,
+        0,
+        2,
+        57
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 19248,
+      "good": 19571,
+      "hits": 19638,
+      "holes": 57,
+      "k": 184,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32460,
+        "triangles": 21688
+      }
+    },
+    {
+      "causes": [
+        0,
+        285,
+        0,
+        1,
+        52
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 18846,
+      "good": 19448,
+      "hits": 19786,
+      "holes": 51,
+      "k": 207,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32448,
+        "triangles": 21680
+      }
+    },
+    {
+      "causes": [
+        0,
+        371,
+        0,
+        1,
+        45
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 18346,
+      "good": 19389,
+      "hits": 19806,
+      "holes": 44,
+      "k": 210,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32472,
+        "triangles": 21696
+      }
+    },
+    {
+      "causes": [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 14978,
+      "good": 20733,
+      "hits": 20736,
+      "holes": 0,
+      "k": 230,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32172,
+        "triangles": 21496
+      }
+    },
+    {
+      "causes": [
+        0,
+        16,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 16811,
+      "good": 20720,
+      "hits": 20736,
+      "holes": 0,
+      "k": 253,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32472,
+        "triangles": 21696
+      }
+    },
+    {
+      "causes": [
+        0,
+        22,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 17247,
+      "good": 20714,
+      "hits": 20736,
+      "holes": 0,
+      "k": 276,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32448,
+        "triangles": 21680
+      }
+    },
+    {
+      "causes": [
+        0,
+        43,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 14993,
+      "good": 20693,
+      "hits": 20736,
+      "holes": 0,
+      "k": 299,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32460,
+        "triangles": 21688
+      }
+    },
+    {
+      "causes": [
+        0,
+        65,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 15904,
+      "good": 20671,
+      "hits": 20736,
+      "holes": 0,
+      "k": 322,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32496,
+        "triangles": 21712
+      }
+    },
+    {
+      "causes": [
+        0,
+        104,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 17607,
+      "good": 20632,
+      "hits": 20736,
+      "holes": 0,
+      "k": 345,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32448,
+        "triangles": 21680
+      }
+    },
+    {
+      "causes": [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 17538,
+      "good": 20733,
+      "hits": 20736,
+      "holes": 0,
+      "k": 368,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32484,
+        "triangles": 21704
+      }
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 16473,
+      "good": 20736,
+      "hits": 20736,
+      "holes": 0,
+      "k": 391,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32436,
+        "triangles": 21672
+      }
+    },
+    {
+      "causes": [
+        0,
+        9,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 16102,
+      "good": 20727,
+      "hits": 20736,
+      "holes": 0,
+      "k": 395,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32424,
+        "triangles": 21664
+      }
+    },
+    {
+      "causes": [
+        0,
+        9,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 16269,
+      "good": 20727,
+      "hits": 20736,
+      "holes": 0,
+      "k": 414,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32460,
+        "triangles": 21688
+      }
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 16227,
+      "good": 20736,
+      "hits": 20736,
+      "holes": 0,
+      "k": 425,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32448,
+        "triangles": 21680
+      }
+    },
+    {
+      "causes": [
+        0,
+        33,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 15488,
+      "good": 20703,
+      "hits": 20736,
+      "holes": 0,
+      "k": 437,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32448,
+        "triangles": 21680
+      }
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 16371,
+      "good": 20736,
+      "hits": 20736,
+      "holes": 0,
+      "k": 460,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32472,
+        "triangles": 21696
+      }
+    },
+    {
+      "causes": [
+        0,
+        65,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 16472,
+      "good": 20671,
+      "hits": 20736,
+      "holes": 0,
+      "k": 483,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32460,
+        "triangles": 21688
+      }
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 17329,
+      "good": 20736,
+      "hits": 20736,
+      "holes": 0,
+      "k": 506,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32472,
+        "triangles": 21696
+      }
+    },
+    {
+      "causes": [
+        0,
+        40,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 17455,
+      "good": 20696,
+      "hits": 20736,
+      "holes": 0,
+      "k": 525,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32484,
+        "triangles": 21704
+      }
+    },
+    {
+      "causes": [
+        0,
+        81,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 16988,
+      "good": 20655,
+      "hits": 20736,
+      "holes": 0,
+      "k": 529,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32460,
+        "triangles": 21688
+      }
+    },
+    {
+      "causes": [
+        0,
+        256,
+        0,
+        9,
+        18
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 13425,
+      "good": 20453,
+      "hits": 20736,
+      "holes": 0,
+      "k": 552,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32436,
+        "triangles": 21672
+      }
+    },
+    {
+      "causes": [
+        0,
+        175,
+        0,
+        1,
+        44
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 13696,
+      "good": 20516,
+      "hits": 20736,
+      "holes": 0,
+      "k": 555,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32460,
+        "triangles": 21688
+      }
+    },
+    {
+      "causes": [
+        0,
+        338,
+        0,
+        0,
+        38
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 13962,
+      "good": 20360,
+      "hits": 20736,
+      "holes": 0,
+      "k": 575,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32472,
+        "triangles": 21696
+      }
+    },
+    {
+      "causes": [
+        0,
+        133,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 16768,
+      "good": 20603,
+      "hits": 20736,
+      "holes": 0,
+      "k": 598,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32460,
+        "triangles": 21688
+      }
+    },
+    {
+      "causes": [
+        0,
+        44,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 16924,
+      "good": 20692,
+      "hits": 20736,
+      "holes": 0,
+      "k": 621,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32448,
+        "triangles": 21680
+      }
+    },
+    {
+      "causes": [
+        0,
+        27,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 16380,
+      "good": 20709,
+      "hits": 20736,
+      "holes": 0,
+      "k": 644,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32460,
+        "triangles": 21688
+      }
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 16792,
+      "good": 20736,
+      "hits": 20736,
+      "holes": 0,
+      "k": 667,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32448,
+        "triangles": 21680
+      }
+    },
+    {
+      "causes": [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 15694,
+      "good": 20733,
+      "hits": 20736,
+      "holes": 0,
+      "k": 690,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32484,
+        "triangles": 21704
+      }
+    },
+    {
+      "causes": [
+        0,
+        47,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 16970,
+      "good": 20689,
+      "hits": 20736,
+      "holes": 0,
+      "k": 713,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32484,
+        "triangles": 21704
+      }
+    },
+    {
+      "causes": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 16298,
+      "good": 20731,
+      "hits": 20736,
+      "holes": 0,
+      "k": 736,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32496,
+        "triangles": 21712
+      }
+    },
+    {
+      "causes": [
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 16937,
+      "good": 20732,
+      "hits": 20736,
+      "holes": 0,
+      "k": 759,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32460,
+        "triangles": 21688
+      }
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 15909,
+      "good": 20736,
+      "hits": 20736,
+      "holes": 0,
+      "k": 782,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32472,
+        "triangles": 21696
+      }
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 17846,
+      "good": 20736,
+      "hits": 20736,
+      "holes": 0,
+      "k": 805,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32472,
+        "triangles": 21696
+      }
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 17594,
+      "good": 20736,
+      "hits": 20736,
+      "holes": 0,
+      "k": 828,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32448,
+        "triangles": 21680
+      }
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 20028,
+      "good": 20736,
+      "hits": 20736,
+      "holes": 0,
+      "k": 851,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32484,
+        "triangles": 21704
+      }
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 20613,
+      "good": 20736,
+      "hits": 20736,
+      "holes": 0,
+      "k": 874,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32460,
+        "triangles": 21688
+      }
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 20594,
+      "good": 20628,
+      "hits": 20631,
+      "holes": 3,
+      "k": 880,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32460,
+        "triangles": 21688
+      }
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 20521,
+      "good": 20587,
+      "hits": 20592,
+      "holes": 5,
+      "k": 897,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32436,
+        "triangles": 21672
+      }
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        6
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 20487,
+      "good": 20566,
+      "hits": 20572,
+      "holes": 6,
+      "k": 910,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32436,
+        "triangles": 21672
+      }
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        9
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 20450,
+      "good": 20552,
+      "hits": 20561,
+      "holes": 9,
+      "k": 920,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32436,
+        "triangles": 21672
+      }
+    },
+    {
+      "causes": [
+        0,
+        4,
+        0,
+        0,
+        9
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 20390,
+      "good": 20525,
+      "hits": 20538,
+      "holes": 9,
+      "k": 943,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32448,
+        "triangles": 21680
+      }
+    },
+    {
+      "causes": [
+        0,
+        8,
+        0,
+        0,
+        10
+      ],
+      "events": [],
+      "extra": 0,
+      "full": 20395,
+      "good": 20504,
+      "hits": 20522,
+      "holes": 10,
+      "k": 966,
+      "seam": 3.0517578125e-05,
+      "sources": [],
+      "topology": {
+        "areaError": 0.0,
+        "boundary": 144,
+        "maxY": 7.62939453125e-06,
+        "pairs": 32448,
+        "triangles": 21680
+      }
+    }
+  ],
+  "entry": [
+    {
+      "accepted": [
+        181,
+        6210.004109700525
+      ],
+      "external500ms": {
+        "atOrAfter": {
+          "active": 0,
+          "full": 9,
+          "good": 9,
+          "hits": 2237,
+          "k": 0,
+          "mainMs": 687.8138326009115,
+          "panel": false,
+          "planned": 192,
+          "progress": 0,
+          "sinceRequestMs": 687.8138326009115,
+          "slots": 0
+        },
+        "prior": null,
+        "step30": {
+          "active": 52,
+          "full": 47,
+          "good": 66,
+          "hits": 2237,
+          "k": 30,
+          "mainMs": 1288.414581298828,
+          "panel": false,
+          "planned": 192,
+          "progress": 0,
+          "sinceRequestMs": 1288.414581298828,
+          "slots": 9
+        }
+      },
+      "firstG95": [
+        67,
+        2189.316487630208
+      ],
+      "ready": null,
+      "requestMainMs": 0.0,
+      "reveal": [
+        0,
+        687.8138326009115
+      ],
+      "start": 0
+    }
+  ],
+  "frames": {
+    "allShown": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 67,
+        "lod": 91548,
+        "phase": 445,
+        "source": 32501
+      },
+      "correct": 2108819,
+      "failed": 67,
+      "hits": 2239197,
+      "longest": 67,
+      "na": 0,
+      "passed": 913,
+      "worst": [
+        0,
+        9,
+        2237
+      ]
+    },
+    "last256": {
+      "badCauses": {},
+      "correct": 587686,
+      "failed": 0,
+      "hits": 587808,
+      "longest": 0,
+      "na": 0,
+      "passed": 256,
+      "worst": [
+        729,
+        2288,
+        2304
+      ]
+    },
+    "moving": {
+      "badCauses": {},
+      "correct": 1829562,
+      "failed": 0,
+      "hits": 1834356,
+      "longest": 0,
+      "na": 0,
+      "passed": 799,
+      "worst": [
+        216,
+        2144,
+        2210
+      ]
+    },
+    "panel": {
+      "badCauses": {},
+      "correct": 0,
+      "failed": 0,
+      "hits": 0,
+      "longest": 0,
+      "na": 0,
+      "passed": 0,
+      "worst": null
+    },
+    "preparation": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 67,
+        "lod": 91548,
+        "phase": 445,
+        "source": 32501
+      },
+      "correct": 277086,
+      "failed": 67,
+      "hits": 402660,
+      "longest": 67,
+      "na": 0,
+      "passed": 113,
+      "worst": [
+        0,
+        9,
+        2237
+      ]
+    },
+    "shown": {
+      "badCauses": {},
+      "correct": 1831733,
+      "failed": 0,
+      "hits": 1836537,
+      "longest": 0,
+      "na": 0,
+      "passed": 800,
+      "worst": [
+        216,
+        2144,
+        2210
+      ]
+    },
+    "still": {
+      "badCauses": {},
+      "correct": 2171,
+      "failed": 0,
+      "hits": 2181,
+      "longest": 0,
+      "na": 0,
+      "passed": 1,
+      "worst": [
+        180,
+        2171,
+        2181
+      ]
+    }
+  },
+  "maxContact": 0.0,
+  "maxHeightWitness": 6.103515625e-05,
+  "maxSeam": 3.0517578125e-05,
+  "observed": 980,
+  "recorded": 980,
+  "schema": 2,
+  "source": "006c9e0a5452149213475778f673d3686150392721450ebebcdb954940361cdf",
+  "witnessTriangles": 203262
+}

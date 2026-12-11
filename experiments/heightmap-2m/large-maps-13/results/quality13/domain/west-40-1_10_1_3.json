@@ -1,0 +1,864 @@
+{
+  "M1": {
+    "last256": {
+      "badCauses": {},
+      "correct": 479488,
+      "failed": 0,
+      "hits": 491520,
+      "longest": 0,
+      "na": 0,
+      "passed": 256,
+      "worst": [
+        3124,
+        1873,
+        1920
+      ]
+    },
+    "moving": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 341,
+        "lod": 4,
+        "phase": 205,
+        "source": 0
+      },
+      "correct": 4019664,
+      "failed": 188,
+      "hits": 4147057,
+      "longest": 58,
+      "na": 0,
+      "passed": 1998,
+      "worst": [
+        2082,
+        1471,
+        1742
+      ]
+    },
+    "panel": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 29,
+        "lod": 53316,
+        "phase": 93,
+        "source": 6148
+      },
+      "correct": 37082,
+      "failed": 64,
+      "hits": 115376,
+      "longest": 64,
+      "na": 0,
+      "passed": 13,
+      "worst": [
+        0,
+        0,
+        253
+      ]
+    },
+    "phase0": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 42,
+        "lod": 4,
+        "phase": 14,
+        "source": 0
+      },
+      "correct": 1827336,
+      "failed": 46,
+      "hits": 1875894,
+      "longest": 8,
+      "na": 0,
+      "passed": 862,
+      "worst": [
+        296,
+        1943,
+        2093
+      ]
+    },
+    "phase1": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 12,
+        "lod": 0,
+        "phase": 69,
+        "source": 0
+      },
+      "correct": 644871,
+      "failed": 26,
+      "hits": 658206,
+      "longest": 24,
+      "na": 0,
+      "passed": 344,
+      "worst": [
+        1072,
+        1598,
+        1758
+      ]
+    },
+    "phase2": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 6,
+        "lod": 0,
+        "phase": 31,
+        "source": 0
+      },
+      "correct": 353121,
+      "failed": 16,
+      "hits": 357626,
+      "longest": 14,
+      "na": 0,
+      "passed": 199,
+      "worst": [
+        1362,
+        1548,
+        1755
+      ]
+    },
+    "phase3": {
+      "badCauses": {},
+      "correct": 215163,
+      "failed": 0,
+      "hits": 216694,
+      "longest": 0,
+      "na": 0,
+      "passed": 127,
+      "worst": [
+        1645,
+        1913,
+        1960
+      ]
+    },
+    "phase4": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 7,
+        "lod": 0,
+        "phase": 35,
+        "source": 0
+      },
+      "correct": 272350,
+      "failed": 9,
+      "hits": 279690,
+      "longest": 7,
+      "na": 0,
+      "passed": 146,
+      "worst": [
+        1740,
+        1613,
+        1770
+      ]
+    },
+    "phase5": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 28,
+        "lod": 0,
+        "phase": 72,
+        "source": 0
+      },
+      "correct": 284556,
+      "failed": 34,
+      "hits": 294989,
+      "longest": 31,
+      "na": 0,
+      "passed": 169,
+      "worst": [
+        1860,
+        1545,
+        1798
+      ]
+    },
+    "phase6": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 271,
+        "lod": 0,
+        "phase": 119,
+        "source": 0
+      },
+      "correct": 1630269,
+      "failed": 108,
+      "hits": 1695467,
+      "longest": 58,
+      "na": 0,
+      "passed": 804,
+      "worst": [
+        2082,
+        1471,
+        1742
+      ]
+    },
+    "phase7": {
+      "badCauses": {},
+      "correct": 773439,
+      "failed": 0,
+      "hits": 792960,
+      "longest": 0,
+      "na": 0,
+      "passed": 413,
+      "worst": [
+        2967,
+        1857,
+        1920
+      ]
+    },
+    "shown": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 366,
+        "lod": 4,
+        "phase": 340,
+        "source": 0
+      },
+      "correct": 6001105,
+      "failed": 239,
+      "hits": 6171526,
+      "longest": 58,
+      "na": 0,
+      "passed": 3064,
+      "worst": [
+        2082,
+        1471,
+        1742
+      ]
+    },
+    "still": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 25,
+        "lod": 0,
+        "phase": 135,
+        "source": 0
+      },
+      "correct": 1981441,
+      "failed": 51,
+      "hits": 2024469,
+      "longest": 24,
+      "na": 0,
+      "passed": 1066,
+      "worst": [
+        1362,
+        1548,
+        1755
+      ]
+    }
+  },
+  "deadlines": {
+    "0": [
+      654.4514872233074,
+      27
+    ],
+    "77": [
+      1972.540910508898,
+      107
+    ],
+    "985": [
+      17121.007093641492,
+      1015
+    ],
+    "1355": [
+      23293.826961941177,
+      1384
+    ],
+    "1570": [
+      26930.799767388227,
+      1600
+    ],
+    "1697": [
+      29049.59946695962,
+      1727
+    ],
+    "1852": [
+      31635.50386216905,
+      1881
+    ],
+    "2055": [
+      35038.93034193254,
+      2084
+    ],
+    "2967": [
+      50587.812266032,
+      2997
+    ]
+  },
+  "deep": [
+    {
+      "causes": [
+        2281,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        0
+      ],
+      "extra": 18455,
+      "full": 0,
+      "good": 0,
+      "hits": 2281,
+      "holes": 1677,
+      "k": 0,
+      "seam": 0.0,
+      "sources": []
+    },
+    {
+      "causes": [
+        1206,
+        16434,
+        0,
+        133,
+        0
+      ],
+      "events": [
+        0
+      ],
+      "extra": 3,
+      "full": 0,
+      "good": 843,
+      "hits": 18616,
+      "holes": 56,
+      "k": 27,
+      "seam": 3.0517578125e-05,
+      "sources": []
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        21
+      ],
+      "events": [
+        77
+      ],
+      "extra": 1,
+      "full": 18239,
+      "good": 18410,
+      "hits": 18431,
+      "holes": 21,
+      "k": 77,
+      "seam": 3.0517578125e-05,
+      "sources": []
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        2,
+        13
+      ],
+      "events": [
+        77
+      ],
+      "extra": 5,
+      "full": 18193,
+      "good": 18464,
+      "hits": 18479,
+      "holes": 15,
+      "k": 107,
+      "seam": 3.0517578125e-05,
+      "sources": []
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        985
+      ],
+      "extra": 0,
+      "full": 12149,
+      "good": 12149,
+      "hits": 12149,
+      "holes": 0,
+      "k": 985,
+      "seam": 3.0517578125e-05,
+      "sources": []
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        985
+      ],
+      "extra": 0,
+      "full": 16330,
+      "good": 16347,
+      "hits": 16347,
+      "holes": 0,
+      "k": 1015,
+      "seam": 3.0517578125e-05,
+      "sources": []
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        10,
+        14
+      ],
+      "events": [
+        1355
+      ],
+      "extra": 12,
+      "full": 15674,
+      "good": 15940,
+      "hits": 15964,
+      "holes": 23,
+      "k": 1355,
+      "seam": 3.0517578125e-05,
+      "sources": []
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        2,
+        10
+      ],
+      "events": [
+        1355
+      ],
+      "extra": 0,
+      "full": 16572,
+      "good": 17235,
+      "hits": 17247,
+      "holes": 12,
+      "k": 1384,
+      "seam": 3.0517578125e-05,
+      "sources": []
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "events": [
+        1570
+      ],
+      "extra": 2,
+      "full": 12402,
+      "good": 12470,
+      "hits": 12471,
+      "holes": 1,
+      "k": 1570,
+      "seam": 3.0517578125e-05,
+      "sources": []
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        1570
+      ],
+      "extra": 0,
+      "full": 11425,
+      "good": 11425,
+      "hits": 11425,
+      "holes": 0,
+      "k": 1600,
+      "seam": 3.0517578125e-05,
+      "sources": []
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        6
+      ],
+      "events": [
+        1697
+      ],
+      "extra": 1,
+      "full": 18653,
+      "good": 18855,
+      "hits": 18861,
+      "holes": 6,
+      "k": 1697,
+      "seam": 3.0517578125e-05,
+      "sources": []
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        11,
+        5
+      ],
+      "events": [
+        1697
+      ],
+      "extra": 1,
+      "full": 15500,
+      "good": 16066,
+      "hits": 16082,
+      "holes": 15,
+      "k": 1727,
+      "seam": 3.0517578125e-05,
+      "sources": []
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        11,
+        66
+      ],
+      "events": [
+        1852
+      ],
+      "extra": 14,
+      "full": 15302,
+      "good": 15713,
+      "hits": 15790,
+      "holes": 41,
+      "k": 1852,
+      "seam": 3.0517578125e-05,
+      "sources": []
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        4,
+        5
+      ],
+      "events": [
+        1852
+      ],
+      "extra": 22,
+      "full": 13445,
+      "good": 14931,
+      "hits": 14940,
+      "holes": 7,
+      "k": 1881,
+      "seam": 3.0517578125e-05,
+      "sources": []
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": [
+        2055
+      ],
+      "extra": 1,
+      "full": 10832,
+      "good": 11150,
+      "hits": 11150,
+      "holes": 0,
+      "k": 2055,
+      "seam": 3.0517578125e-05,
+      "sources": []
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        28,
+        2
+      ],
+      "events": [
+        2055
+      ],
+      "extra": 10,
+      "full": 13620,
+      "good": 15865,
+      "hits": 15895,
+      "holes": 24,
+      "k": 2084,
+      "seam": 3.0517578125e-05,
+      "sources": []
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        9,
+        70
+      ],
+      "events": [
+        2967
+      ],
+      "extra": 8,
+      "full": 16779,
+      "good": 17190,
+      "hits": 17269,
+      "holes": 57,
+      "k": 2967,
+      "seam": 3.0517578125e-05,
+      "sources": []
+    },
+    {
+      "causes": [
+        0,
+        0,
+        0,
+        9,
+        70
+      ],
+      "events": [
+        2967
+      ],
+      "extra": 8,
+      "full": 16904,
+      "good": 17190,
+      "hits": 17269,
+      "holes": 57,
+      "k": 2997,
+      "seam": 3.0517578125e-05,
+      "sources": []
+    }
+  ],
+  "entry": [
+    {
+      "accepted": [
+        78,
+        2005.8099127875437
+      ],
+      "firstG95": [
+        54,
+        1605.408884684245
+      ],
+      "ready": [
+        35,
+        1288.4248318142363
+      ],
+      "reveal": [
+        77,
+        1989.1265597873266
+      ],
+      "start": 0
+    }
+  ],
+  "frames": {
+    "last256": {
+      "badCauses": {},
+      "correct": 488704,
+      "failed": 0,
+      "hits": 491520,
+      "longest": 0,
+      "na": 0,
+      "passed": 256,
+      "worst": [
+        3124,
+        1909,
+        1920
+      ]
+    },
+    "moving": {
+      "badCauses": {},
+      "correct": 4140020,
+      "failed": 0,
+      "hits": 4147057,
+      "longest": 0,
+      "na": 0,
+      "passed": 2186,
+      "worst": [
+        2927,
+        1900,
+        1916
+      ]
+    },
+    "panel": {
+      "badCauses": {
+        "budget": 0,
+        "geometry": 19,
+        "lod": 53288,
+        "phase": 93,
+        "source": 6148
+      },
+      "correct": 55777,
+      "failed": 54,
+      "hits": 115376,
+      "longest": 54,
+      "na": 0,
+      "passed": 23,
+      "worst": [
+        0,
+        0,
+        253
+      ]
+    },
+    "phase0": {
+      "badCauses": {},
+      "correct": 1874810,
+      "failed": 0,
+      "hits": 1875894,
+      "longest": 0,
+      "na": 0,
+      "passed": 908,
+      "worst": [
+        123,
+        2053,
+        2060
+      ]
+    },
+    "phase1": {
+      "badCauses": {},
+      "correct": 657807,
+      "failed": 0,
+      "hits": 658206,
+      "longest": 0,
+      "na": 0,
+      "passed": 370,
+      "worst": [
+        1076,
+        1764,
+        1772
+      ]
+    },
+    "phase2": {
+      "badCauses": {},
+      "correct": 357499,
+      "failed": 0,
+      "hits": 357626,
+      "longest": 0,
+      "na": 0,
+      "passed": 215,
+      "worst": [
+        1356,
+        1767,
+        1772
+      ]
+    },
+    "phase3": {
+      "badCauses": {},
+      "correct": 216680,
+      "failed": 0,
+      "hits": 216694,
+      "longest": 0,
+      "na": 0,
+      "passed": 127,
+      "worst": [
+        1650,
+        2027,
+        2029
+      ]
+    },
+    "phase4": {
+      "badCauses": {},
+      "correct": 278942,
+      "failed": 0,
+      "hits": 279690,
+      "longest": 0,
+      "na": 0,
+      "passed": 155,
+      "worst": [
+        1837,
+        1746,
+        1755
+      ]
+    },
+    "phase5": {
+      "badCauses": {},
+      "correct": 294821,
+      "failed": 0,
+      "hits": 294989,
+      "longest": 0,
+      "na": 0,
+      "passed": 203,
+      "worst": [
+        1853,
+        1748,
+        1756
+      ]
+    },
+    "phase6": {
+      "badCauses": {},
+      "correct": 1689948,
+      "failed": 0,
+      "hits": 1695467,
+      "longest": 0,
+      "na": 0,
+      "passed": 912,
+      "worst": [
+        2927,
+        1900,
+        1916
+      ]
+    },
+    "phase7": {
+      "badCauses": {},
+      "correct": 788417,
+      "failed": 0,
+      "hits": 792960,
+      "longest": 0,
+      "na": 0,
+      "passed": 413,
+      "worst": [
+        2967,
+        1909,
+        1920
+      ]
+    },
+    "shown": {
+      "badCauses": {},
+      "correct": 6158924,
+      "failed": 0,
+      "hits": 6171526,
+      "longest": 0,
+      "na": 0,
+      "passed": 3303,
+      "worst": [
+        2927,
+        1900,
+        1916
+      ]
+    },
+    "still": {
+      "badCauses": {},
+      "correct": 2018904,
+      "failed": 0,
+      "hits": 2024469,
+      "longest": 0,
+      "na": 0,
+      "passed": 1117,
+      "worst": [
+        2967,
+        1909,
+        1920
+      ]
+    }
+  },
+  "maxContact": 0.0,
+  "maxHeightWitness": 0.0,
+  "maxSeam": 3.0517578125e-05,
+  "observed": 3380,
+  "recorded": 3380,
+  "source": "757e465af30249a877214d12ca0a60505beaaac1314d71c238796d32e2941920",
+  "witnessTriangles": 0
+}

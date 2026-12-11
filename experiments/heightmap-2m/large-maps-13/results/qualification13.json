@@ -1,0 +1,6389 @@
+{
+  "builds": {
+    "A12": "6ac815ea51a3a3c5e5e7d88d09ed5ef1d93a73b8187be27b8fd2630258e47f44",
+    "A12r": "1a241142a2158eedfb6c81b56f3d87ec6fb7baf476ab7b15e0edbb5e2fd91dd6",
+    "B13": "831d7a462d906d4f44fdf73b96f42327340d1814a9f4625852e988ac98500e59",
+    "minimalA": "b13e4d698fb984b41c0dc94b6676e8c36cbf72cf0cededf95561fff684926140",
+    "play": "cbeb618ac744f19c652922ac4836031a691588dbb36d57a3359bcb461899995a",
+    "proof": "c5e6d61199c627bc1d66c7f9d5c0aef813f3ae38b2af00cdbc4a6a38c0d687fb",
+    "terrainMinA": "290558ed8ec214dd25b5b48da266fc54b5e24fa02603d3a1eb612a1579dac7c9",
+    "terrainMinB": "0d0ec04c0e965bef47648c9ff26a86a98fd3fa885465862d862e027d168b7644",
+    "terrainTimeA": "0fe8ca83ea60c646101688731c31defaa475d75c154bb01c0651c65bcca5bbca",
+    "terrainTimeB": "d817f94eaaaee77116cc8d0a93245262fb2b2870f7f95a9ac810df155a7f848c"
+  },
+  "edges": {
+    "east": {
+      "A12r": {
+        "actors": 568,
+        "arm": "A12r",
+        "bytes": 503808,
+        "entry": [
+          {
+            "accepted": [
+              77,
+              1955.7594333224824
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 2022,
+                "k": 0,
+                "mainMs": 671.1404588487413,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.1404588487413,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 56,
+                "full": 0,
+                "good": 0,
+                "hits": 2107,
+                "k": 30,
+                "mainMs": 1171.6409640842012,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 1171.6409640842012,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              53,
+              1555.358727349175
+            ],
+            "ready": [
+              35,
+              1255.0579867892793
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              76,
+              1939.0760803222654
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 1681,
+        "fullPhaseWorst": [
+          1690,
+          730,
+          1437
+        ],
+        "label": "east-40-q1_10_1_3",
+        "last256": {
+          "badCauses": {},
+          "correct": 563456,
+          "failed": 0,
+          "hits": 564480,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            3124,
+            2201,
+            2205
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1434.240397176084,
+        "na": 0,
+        "nodes": 192,
+        "pages": 27,
+        "passes": 2792,
+        "peakVram": 2736128,
+        "reads": 27,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 3304,
+        "siteDrawsMax": 0,
+        "streak": 123,
+        "terminus": [
+          32144.0,
+          20261.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 10.482618543836805,
+          "mean": 4.973353018772227,
+          "median": 4.435333251953125,
+          "n": 3304,
+          "over": 0,
+          "p95": 8.37796156141493,
+          "p99": 9.040994296603731,
+          "streak": 0
+        },
+        "tri": 6903,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 107.31900726392251,
+            "total": 354582
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 19,
+            "mean": 9.816585956416464,
+            "total": 32434
+          },
+          "terrainBags": {
+            "maximum": 17,
+            "mean": 7.817191283292979,
+            "total": 25828
+          },
+          "tri": {
+            "maximum": 6903,
+            "mean": 3072.5075665859563,
+            "total": 10151565
+          }
+        },
+        "worst": [
+          1695,
+          818,
+          1426
+        ]
+      },
+      "B13": {
+        "actors": 568,
+        "arm": "B13",
+        "bytes": 598016,
+        "entry": [
+          {
+            "accepted": [
+              77,
+              1955.7594570583767
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 2022,
+                "k": 0,
+                "mainMs": 671.1404859754774,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.1404859754774,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 56,
+                "full": 0,
+                "good": 0,
+                "hits": 2107,
+                "k": 30,
+                "mainMs": 1171.6409912109375,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 1171.6409912109375,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              53,
+              1555.3587646484373
+            ],
+            "ready": [
+              35,
+              1255.0580003526475
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              76,
+              1939.0761176215278
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 3127,
+        "fullPhaseWorst": [
+          1711,
+          1901,
+          2207
+        ],
+        "label": "east-40-q1_10_1_3",
+        "last256": {
+          "badCauses": {},
+          "correct": 563456,
+          "failed": 0,
+          "hits": 564480,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            3124,
+            2201,
+            2205
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1434.240397176084,
+        "na": 0,
+        "nodes": 192,
+        "pages": 32,
+        "passes": 3304,
+        "peakVram": 2736128,
+        "reads": 32,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 3304,
+        "siteDrawsMax": 0,
+        "streak": 0,
+        "terminus": [
+          32144.0,
+          20261.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 14.06667751736111,
+          "mean": 6.571978970564337,
+          "median": 6.590638902452257,
+          "n": 3304,
+          "over": 0,
+          "p95": 8.895471360948351,
+          "p99": 9.470237698025173,
+          "streak": 0
+        },
+        "tri": 7167,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 171.31688861985472,
+            "total": 566031
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 20,
+            "mean": 13.239709443099274,
+            "total": 43744
+          },
+          "terrainBags": {
+            "maximum": 18,
+            "mean": 11.240314769975788,
+            "total": 37138
+          },
+          "tri": {
+            "maximum": 7167,
+            "mean": 4510.153147699758,
+            "total": 14901546
+          }
+        },
+        "worst": [
+          2949,
+          2194,
+          2202
+        ]
+      }
+    },
+    "ne": {
+      "A12r": {
+        "actors": 568,
+        "arm": "A12r",
+        "bytes": 638976,
+        "entry": [
+          {
+            "accepted": [
+              64,
+              1738.8751254611543
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 2304,
+                "k": 0,
+                "mainMs": 671.1404656304253,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.1404656304253,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 96,
+                "full": 0,
+                "good": 0,
+                "hits": 2304,
+                "k": 30,
+                "mainMs": 1171.6409674750432,
+                "panel": true,
+                "planned": 192,
+                "progress": 18,
+                "sinceRequestMs": 1171.6409674750432,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              42,
+              1371.8412611219617
+            ],
+            "ready": [
+              27,
+              1121.5909186469182
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              63,
+              1722.1917656792532
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 2717,
+        "fullPhaseWorst": [
+          2180,
+          994,
+          1678
+        ],
+        "label": "ne-40-q1_10_1_3",
+        "last256": {
+          "badCauses": {},
+          "correct": 458752,
+          "failed": 0,
+          "hits": 459264,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            3744,
+            1792,
+            1794
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1803.220576926037,
+        "na": 0,
+        "nodes": 192,
+        "pages": 31,
+        "passes": 3043,
+        "peakVram": 2736128,
+        "reads": 34,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 3937,
+        "siteDrawsMax": 0,
+        "streak": 324,
+        "terminus": [
+          32150.0,
+          637.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 8.968248155381945,
+          "mean": 4.6736306853215375,
+          "median": 4.233334011501736,
+          "n": 3937,
+          "over": 0,
+          "p95": 7.786456298828125,
+          "p99": 8.248515353732639,
+          "streak": 0
+        },
+        "tri": 6220,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 113.95808991617983,
+            "total": 448653
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 17,
+            "mean": 8.898145796291592,
+            "total": 35032
+          },
+          "terrainBags": {
+            "maximum": 15,
+            "mean": 6.91236982473965,
+            "total": 27214
+          },
+          "tri": {
+            "maximum": 6220,
+            "mean": 2670.6141732283463,
+            "total": 10514208
+          }
+        },
+        "worst": [
+          2177,
+          1234,
+          1648
+        ]
+      },
+      "B13": {
+        "actors": 568,
+        "arm": "B13",
+        "bytes": 581632,
+        "entry": [
+          {
+            "accepted": [
+              64,
+              1738.8751390245222
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 2304,
+                "k": 0,
+                "mainMs": 671.1404791937935,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.1404791937935,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 96,
+                "full": 0,
+                "good": 0,
+                "hits": 2304,
+                "k": 30,
+                "mainMs": 1171.6409844292534,
+                "panel": true,
+                "planned": 192,
+                "progress": 18,
+                "sinceRequestMs": 1171.6409844292534,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              42,
+              1371.8412916395398
+            ],
+            "ready": [
+              27,
+              1121.5909423828125
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              63,
+              1722.1917961968313
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 3854,
+        "fullPhaseWorst": [
+          2173,
+          1460,
+          1603
+        ],
+        "label": "ne-40-q1_10_1_3",
+        "last256": {
+          "badCauses": {},
+          "correct": 458752,
+          "failed": 0,
+          "hits": 459264,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            3744,
+            1792,
+            1794
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1803.220576926037,
+        "na": 0,
+        "nodes": 192,
+        "pages": 31,
+        "passes": 3937,
+        "peakVram": 2736128,
+        "reads": 31,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 3937,
+        "siteDrawsMax": 0,
+        "streak": 0,
+        "terminus": [
+          32150.0,
+          637.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 13.086669921875,
+          "mean": 5.862633540608607,
+          "median": 6.277157253689236,
+          "n": 3937,
+          "over": 0,
+          "p95": 8.063435194227429,
+          "p99": 11.018725585937498,
+          "streak": 0
+        },
+        "tri": 7168,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 165.24536449072897,
+            "total": 650571
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 20,
+            "mean": 11.416560833121666,
+            "total": 44947
+          },
+          "terrainBags": {
+            "maximum": 18,
+            "mean": 9.431546863093725,
+            "total": 37132
+          },
+          "tri": {
+            "maximum": 7168,
+            "mean": 3732.6408432816866,
+            "total": 14695407
+          }
+        },
+        "worst": [
+          2253,
+          1596,
+          1604
+        ]
+      }
+    },
+    "north": {
+      "A12r": {
+        "actors": 568,
+        "arm": "A12r",
+        "bytes": 942080,
+        "entry": [
+          {
+            "accepted": [
+              71,
+              1855.659661187066
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 1831,
+                "k": 0,
+                "mainMs": 671.1404520670573,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.1404520670573,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 79,
+                "full": 0,
+                "good": 292,
+                "hits": 1862,
+                "k": 30,
+                "mainMs": 1171.6412285698782,
+                "panel": true,
+                "planned": 192,
+                "progress": 1,
+                "sinceRequestMs": 1171.6412285698782,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              61,
+              1688.8260667588975
+            ],
+            "ready": [
+              27,
+              1121.5911865234373
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              70,
+              1838.976318359375
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 2547,
+        "fullPhaseWorst": [
+          3516,
+          821,
+          2304
+        ],
+        "label": "north-20-q1_10_1_3",
+        "last256": {
+          "badCauses": {},
+          "correct": 589824,
+          "failed": 0,
+          "hits": 589824,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            5344,
+            2304,
+            2304
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1434.240397176084,
+        "na": 0,
+        "nodes": 192,
+        "pages": 28,
+        "passes": 3726,
+        "peakVram": 2736128,
+        "reads": 50,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 5530,
+        "siteDrawsMax": 0,
+        "streak": 644,
+        "terminus": [
+          9346.0,
+          624.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 11.59145779079861,
+          "mean": 5.244964469003706,
+          "median": 5.009707980685764,
+          "n": 5530,
+          "over": 0,
+          "p95": 8.938076273600261,
+          "p99": 10.285707397460937,
+          "streak": 0
+        },
+        "tri": 5563,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 112.34810126582279,
+            "total": 621285
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 16,
+            "mean": 9.462748643761302,
+            "total": 52329
+          },
+          "terrainBags": {
+            "maximum": 14,
+            "mean": 7.463652802893309,
+            "total": 41274
+          },
+          "tri": {
+            "maximum": 5563,
+            "mean": 2930.5994575045206,
+            "total": 16206215
+          }
+        },
+        "worst": [
+          3508,
+          1389,
+          2304
+        ]
+      },
+      "B13": {
+        "actors": 568,
+        "arm": "B13",
+        "bytes": 978944,
+        "entry": [
+          {
+            "accepted": [
+              71,
+              1855.6596815321177
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 1831,
+                "k": 0,
+                "mainMs": 671.1404758029514,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.1404758029514,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 79,
+                "full": 0,
+                "good": 292,
+                "hits": 1862,
+                "k": 30,
+                "mainMs": 1171.6412624782988,
+                "panel": true,
+                "planned": 192,
+                "progress": 1,
+                "sinceRequestMs": 1171.6412624782988,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              61,
+              1688.8260803222654
+            ],
+            "ready": [
+              27,
+              1121.5912034776477
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              70,
+              1838.9763319227427
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 5174,
+        "fullPhaseWorst": [
+          2269,
+          2020,
+          2304
+        ],
+        "label": "north-20-q1_10_1_3",
+        "last256": {
+          "badCauses": {},
+          "correct": 589824,
+          "failed": 0,
+          "hits": 589824,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            5344,
+            2304,
+            2304
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1434.240397176084,
+        "na": 0,
+        "nodes": 192,
+        "pages": 31,
+        "passes": 5530,
+        "peakVram": 2736128,
+        "reads": 52,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 5530,
+        "siteDrawsMax": 0,
+        "streak": 0,
+        "terminus": [
+          9346.0,
+          624.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 11.663272433810764,
+          "mean": 6.835293764892726,
+          "median": 6.559834798177084,
+          "n": 5530,
+          "over": 0,
+          "p95": 9.410665045844183,
+          "p99": 10.760343424479167,
+          "streak": 0
+        },
+        "tri": 7073,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 174.6385171790235,
+            "total": 965751
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 19,
+            "mean": 13.185352622061483,
+            "total": 72915
+          },
+          "terrainBags": {
+            "maximum": 17,
+            "mean": 11.185895117540687,
+            "total": 61858
+          },
+          "tri": {
+            "maximum": 7073,
+            "mean": 4483.230198915009,
+            "total": 24792263
+          }
+        },
+        "worst": [
+          324,
+          1944,
+          1950
+        ]
+      }
+    },
+    "nw": {
+      "A12r": {
+        "actors": 568,
+        "arm": "A12r",
+        "bytes": 577536,
+        "entry": [
+          {
+            "accepted": [
+              64,
+              1738.8756510416667
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 2196,
+                "k": 0,
+                "mainMs": 671.1404622395834,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.1404622395834,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 96,
+                "full": 66,
+                "good": 230,
+                "hits": 2227,
+                "k": 30,
+                "mainMs": 1171.6412116156687,
+                "panel": true,
+                "planned": 192,
+                "progress": 18,
+                "sinceRequestMs": 1171.6412116156687,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              43,
+              1388.5250278049048
+            ],
+            "ready": [
+              26,
+              1104.9077317979604
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              63,
+              1722.1922946506077
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 2422,
+        "fullPhaseWorst": [
+          1786,
+          124,
+          417
+        ],
+        "label": "nw-40-q1_10_1_3",
+        "last256": {
+          "badCauses": {},
+          "correct": 531200,
+          "failed": 0,
+          "hits": 532736,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            3744,
+            2075,
+            2081
+          ]
+        },
+        "lost": 10,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1803.220576926037,
+        "na": 0,
+        "nodes": 192,
+        "pages": 30,
+        "passes": 2929,
+        "peakVram": 2736128,
+        "reads": 31,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 3937,
+        "siteDrawsMax": 0,
+        "streak": 411,
+        "terminus": [
+          618.0,
+          637.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 19.989932590060764,
+          "mean": 5.253055957392297,
+          "median": 4.877438015407986,
+          "n": 3937,
+          "over": 10,
+          "p95": 8.519971381293402,
+          "p99": 9.109752061631944,
+          "streak": 4
+        },
+        "tri": 7160,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 113.91871983743968,
+            "total": 448498
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 20,
+            "mean": 10.35483870967742,
+            "total": 40767
+          },
+          "terrainBags": {
+            "maximum": 18,
+            "mean": 8.359156718313436,
+            "total": 32910
+          },
+          "tri": {
+            "maximum": 7160,
+            "mean": 3308.97205994412,
+            "total": 13027423
+          }
+        },
+        "worst": [
+          1744,
+          195,
+          489
+        ]
+      },
+      "B13": {
+        "actors": 568,
+        "arm": "B13",
+        "bytes": 632832,
+        "entry": [
+          {
+            "accepted": [
+              64,
+              1738.8756713867185
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 2196,
+                "k": 0,
+                "mainMs": 671.1404791937935,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.1404791937935,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 96,
+                "full": 66,
+                "good": 230,
+                "hits": 2227,
+                "k": 30,
+                "mainMs": 1171.6412421332466,
+                "panel": true,
+                "planned": 192,
+                "progress": 18,
+                "sinceRequestMs": 1171.6412421332466,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              43,
+              1388.5250447591145
+            ],
+            "ready": [
+              26,
+              1104.9077453613281
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              63,
+              1722.1923251681856
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 3546,
+        "fullPhaseWorst": [
+          1790,
+          184,
+          269
+        ],
+        "label": "nw-40-q1_10_1_3",
+        "last256": {
+          "badCauses": {},
+          "correct": 531200,
+          "failed": 0,
+          "hits": 532736,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            3744,
+            2075,
+            2081
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1803.220576926037,
+        "na": 0,
+        "nodes": 192,
+        "pages": 31,
+        "passes": 3937,
+        "peakVram": 2736128,
+        "reads": 34,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 3937,
+        "siteDrawsMax": 0,
+        "streak": 0,
+        "terminus": [
+          618.0,
+          637.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 14.197950575086805,
+          "mean": 6.869425230936236,
+          "median": 6.5054931640625,
+          "n": 3937,
+          "over": 0,
+          "p95": 11.522384982638888,
+          "p99": 12.17853054470486,
+          "streak": 0
+        },
+        "tri": 7168,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 165.20980441960884,
+            "total": 650431
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 20,
+            "mean": 13.391922783845567,
+            "total": 52724
+          },
+          "terrainBags": {
+            "maximum": 18,
+            "mean": 11.45720091440183,
+            "total": 45107
+          },
+          "tri": {
+            "maximum": 7168,
+            "mean": 4619.106934213868,
+            "total": 18185424
+          }
+        },
+        "worst": [
+          2474,
+          1726,
+          1745
+        ]
+      }
+    },
+    "se": {
+      "A12r": {
+        "actors": 568,
+        "arm": "A12r",
+        "bytes": 632832,
+        "entry": [
+          {
+            "accepted": [
+              64,
+              1738.8762715657545
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 1270,
+                "k": 0,
+                "mainMs": 671.1404656304253,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.1404656304253,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 80,
+                "full": 0,
+                "good": 558,
+                "hits": 1235,
+                "k": 30,
+                "mainMs": 1171.641489664713,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 1171.641489664713,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              44,
+              1405.2088996039488
+            ],
+            "ready": [
+              30,
+              1171.641489664713
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              63,
+              1722.1929355197476
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 1397,
+        "fullPhaseWorst": [
+          1322,
+          0,
+          21
+        ],
+        "label": "se-40-q1_10_1_3",
+        "last256": {
+          "badCauses": {},
+          "correct": 496128,
+          "failed": 0,
+          "hits": 496896,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            3744,
+            1938,
+            1941
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1803.220576926031,
+        "na": 24,
+        "nodes": 192,
+        "pages": 30,
+        "passes": 2830,
+        "peakVram": 2736128,
+        "reads": 34,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 3913,
+        "siteDrawsMax": 0,
+        "streak": 419,
+        "terminus": [
+          32150.0,
+          32131.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 13.39089626736111,
+          "mean": 5.16636937586348,
+          "median": 5.165452745225695,
+          "n": 3937,
+          "over": 0,
+          "p95": 8.259812418619791,
+          "p99": 8.882367757161457,
+          "streak": 0
+        },
+        "tri": 7071,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 113.91871983743968,
+            "total": 448498
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 19,
+            "mean": 10.741681483362967,
+            "total": 42290
+          },
+          "terrainBags": {
+            "maximum": 17,
+            "mean": 8.747015494030988,
+            "total": 34437
+          },
+          "tri": {
+            "maximum": 7071,
+            "mean": 3458.1795783591565,
+            "total": 13614853
+          }
+        },
+        "worst": [
+          1185,
+          428,
+          757
+        ]
+      },
+      "B13": {
+        "actors": 568,
+        "arm": "B13",
+        "bytes": 595968,
+        "entry": [
+          {
+            "accepted": [
+              64,
+              1738.876302083333
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 1270,
+                "k": 0,
+                "mainMs": 671.1404791937935,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.1404791937935,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 80,
+                "full": 0,
+                "good": 558,
+                "hits": 1235,
+                "k": 30,
+                "mainMs": 1171.6415134006072,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 1171.6415134006072,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              44,
+              1405.2089165581592
+            ],
+            "ready": [
+              30,
+              1171.6415134006072
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              63,
+              1722.192959255642
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 2679,
+        "fullPhaseWorst": [
+          1696,
+          1417,
+          1766
+        ],
+        "label": "se-40-q1_10_1_3",
+        "last256": {
+          "badCauses": {},
+          "correct": 496128,
+          "failed": 0,
+          "hits": 496896,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            3744,
+            1938,
+            1941
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1803.220576926031,
+        "na": 24,
+        "nodes": 192,
+        "pages": 31,
+        "passes": 3913,
+        "peakVram": 2736128,
+        "reads": 32,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 3913,
+        "siteDrawsMax": 0,
+        "streak": 0,
+        "terminus": [
+          32150.0,
+          32131.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 14.99554443359375,
+          "mean": 6.55226223836101,
+          "median": 6.976511637369792,
+          "n": 3937,
+          "over": 0,
+          "p95": 8.692659505208333,
+          "p99": 9.177422281901038,
+          "streak": 0
+        },
+        "tri": 7168,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 165.0243840487681,
+            "total": 649701
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 20,
+            "mean": 14.03251206502413,
+            "total": 55246
+          },
+          "terrainBags": {
+            "maximum": 18,
+            "mean": 12.036576073152146,
+            "total": 47388
+          },
+          "tri": {
+            "maximum": 7168,
+            "mean": 4864.829311658624,
+            "total": 19152833
+          }
+        },
+        "worst": [
+          2081,
+          1387,
+          1393
+        ]
+      }
+    },
+    "south": {
+      "A12r": {
+        "actors": 568,
+        "arm": "A12r",
+        "bytes": 567296,
+        "entry": [
+          {
+            "accepted": [
+              76,
+              1939.076297336154
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 1632,
+                "k": 0,
+                "mainMs": 671.1404520670573,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.1404520670573,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 77,
+                "full": 0,
+                "good": 452,
+                "hits": 1632,
+                "k": 30,
+                "mainMs": 1171.6412285698786,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 1171.6412285698786,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              54,
+              1572.0424567328557
+            ],
+            "ready": [
+              7,
+              787.9239061143663
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              75,
+              1922.3929578993052
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 602,
+        "fullPhaseWorst": [
+          904,
+          0,
+          528
+        ],
+        "label": "south-40-q1_10_1_3",
+        "last256": {
+          "badCauses": {},
+          "correct": 525824,
+          "failed": 0,
+          "hits": 526336,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            3124,
+            2054,
+            2056
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1434.240397176084,
+        "na": 111,
+        "nodes": 192,
+        "pages": 30,
+        "passes": 1510,
+        "peakVram": 2736128,
+        "reads": 30,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 3194,
+        "siteDrawsMax": 0,
+        "streak": 837,
+        "terminus": [
+          17948.0,
+          32144.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 10.294226752387154,
+          "mean": 4.577280502845148,
+          "median": 3.8982103135850696,
+          "n": 3305,
+          "over": 0,
+          "p95": 7.902762179904514,
+          "p99": 8.594606119791667,
+          "streak": 0
+        },
+        "tri": 7016,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 107.23812405446293,
+            "total": 354422
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 19,
+            "mean": 9.637518910741301,
+            "total": 31852
+          },
+          "terrainBags": {
+            "maximum": 17,
+            "mean": 7.637518910741301,
+            "total": 25242
+          },
+          "tri": {
+            "maximum": 7016,
+            "mean": 2972.4372163388803,
+            "total": 9823905
+          }
+        },
+        "worst": [
+          904,
+          0,
+          528
+        ]
+      },
+      "B13": {
+        "actors": 568,
+        "arm": "B13",
+        "bytes": 641024,
+        "entry": [
+          {
+            "accepted": [
+              76,
+              1939.0763312445747
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 1632,
+                "k": 0,
+                "mainMs": 671.1404791937935,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.1404791937935,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 77,
+                "full": 0,
+                "good": 452,
+                "hits": 1632,
+                "k": 30,
+                "mainMs": 1171.6412489149309,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 1171.6412489149309,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              54,
+              1572.042483859592
+            ],
+            "ready": [
+              7,
+              787.9239230685764
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              75,
+              1922.3929816351997
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 1054,
+        "fullPhaseWorst": [
+          1471,
+          0,
+          4
+        ],
+        "label": "south-40-q1_10_1_3",
+        "last256": {
+          "badCauses": {},
+          "correct": 525824,
+          "failed": 0,
+          "hits": 526336,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            3124,
+            2054,
+            2056
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1434.240397176084,
+        "na": 111,
+        "nodes": 192,
+        "pages": 33,
+        "passes": 3194,
+        "peakVram": 2736128,
+        "reads": 34,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 3194,
+        "siteDrawsMax": 0,
+        "streak": 0,
+        "terminus": [
+          17948.0,
+          32144.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 15.423187255859375,
+          "mean": 6.286223861481446,
+          "median": 6.516137017144097,
+          "n": 3305,
+          "over": 0,
+          "p95": 8.439156765407985,
+          "p99": 8.924774441189236,
+          "streak": 0
+        },
+        "tri": 7146,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 171.2980332829047,
+            "total": 566140
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 20,
+            "mean": 13.769742813918306,
+            "total": 45509
+          },
+          "terrainBags": {
+            "maximum": 18,
+            "mean": 11.769742813918306,
+            "total": 38899
+          },
+          "tri": {
+            "maximum": 7146,
+            "mean": 4723.737670196671,
+            "total": 15611953
+          }
+        },
+        "worst": [
+          1713,
+          2110,
+          2119
+        ]
+      }
+    },
+    "sw": {
+      "A12r": {
+        "actors": 568,
+        "arm": "A12r",
+        "bytes": 598016,
+        "entry": [
+          {
+            "accepted": [
+              65,
+              1755.5593702528206
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 2304,
+                "k": 0,
+                "mainMs": 671.1404588487413,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.1404588487413,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 79,
+                "full": 0,
+                "good": 285,
+                "hits": 2304,
+                "k": 30,
+                "mainMs": 1171.641238742404,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 1171.641238742404,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              55,
+              1588.7258741590706
+            ],
+            "ready": [
+              28,
+              1138.274539523654
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              64,
+              1738.8760206434456
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 2578,
+        "fullPhaseWorst": [
+          2162,
+          923,
+          1865
+        ],
+        "label": "sw-40-q1_10_1_3",
+        "last256": {
+          "badCauses": {},
+          "correct": 478208,
+          "failed": 0,
+          "hits": 478208,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            3744,
+            1868,
+            1868
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1803.2205769260313,
+        "na": 0,
+        "nodes": 192,
+        "pages": 31,
+        "passes": 3114,
+        "peakVram": 2736128,
+        "reads": 32,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 3936,
+        "siteDrawsMax": 0,
+        "streak": 330,
+        "terminus": [
+          618.0,
+          32131.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 8.691897922092014,
+          "mean": 4.853625693833816,
+          "median": 4.52360365125868,
+          "n": 3936,
+          "over": 0,
+          "p95": 7.678988138834635,
+          "p99": 8.124493238661024,
+          "streak": 0
+        },
+        "tri": 6110,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 113.96595528455285,
+            "total": 448570
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 17,
+            "mean": 9.411077235772357,
+            "total": 37042
+          },
+          "terrainBags": {
+            "maximum": 15,
+            "mean": 7.411331300813008,
+            "total": 29171
+          },
+          "tri": {
+            "maximum": 6110,
+            "mean": 2932.787093495935,
+            "total": 11543450
+          }
+        },
+        "worst": [
+          2259,
+          1261,
+          1951
+        ]
+      },
+      "B13": {
+        "actors": 568,
+        "arm": "B13",
+        "bytes": 598016,
+        "entry": [
+          {
+            "accepted": [
+              65,
+              1755.5593804253476
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 2304,
+                "k": 0,
+                "mainMs": 671.1404758029514,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.1404758029514,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 79,
+                "full": 0,
+                "good": 285,
+                "hits": 2304,
+                "k": 30,
+                "mainMs": 1171.641255696615,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 1171.641255696615,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              55,
+              1588.7258945041237
+            ],
+            "ready": [
+              28,
+              1138.274553087023
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              64,
+              1738.8760308159726
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 3715,
+        "fullPhaseWorst": [
+          2154,
+          1277,
+          1497
+        ],
+        "label": "sw-40-q1_10_1_3",
+        "last256": {
+          "badCauses": {},
+          "correct": 478208,
+          "failed": 0,
+          "hits": 478208,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            3744,
+            1868,
+            1868
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1803.2205769260313,
+        "na": 0,
+        "nodes": 192,
+        "pages": 31,
+        "passes": 3936,
+        "peakVram": 2736128,
+        "reads": 32,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 3936,
+        "siteDrawsMax": 0,
+        "streak": 0,
+        "terminus": [
+          618.0,
+          32131.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 12.650322808159721,
+          "mean": 6.025482095892405,
+          "median": 6.246103922526041,
+          "n": 3936,
+          "over": 0,
+          "p95": 7.955687628851997,
+          "p99": 11.010651143391929,
+          "streak": 0
+        },
+        "tri": 7166,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 165.2378048780488,
+            "total": 650376
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 20,
+            "mean": 11.829268292682928,
+            "total": 46560
+          },
+          "terrainBags": {
+            "maximum": 18,
+            "mean": 9.830538617886178,
+            "total": 38693
+          },
+          "tri": {
+            "maximum": 7166,
+            "mean": 3956.1364329268295,
+            "total": 15571353
+          }
+        },
+        "worst": [
+          2266,
+          1902,
+          1916
+        ]
+      }
+    },
+    "west": {
+      "A12r": {
+        "actors": 568,
+        "arm": "A12r",
+        "bytes": 559104,
+        "entry": [
+          {
+            "accepted": [
+              80,
+              2005.8099127875432
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 253,
+                "k": 0,
+                "mainMs": 671.1404520670573,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.1404520670573,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 62,
+                "full": 0,
+                "good": 106,
+                "hits": 2058,
+                "k": 30,
+                "mainMs": 1171.641123453776,
+                "panel": true,
+                "planned": 192,
+                "progress": 1,
+                "sinceRequestMs": 1171.641123453776,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              56,
+              1605.4088948567705
+            ],
+            "ready": [
+              37,
+              1288.424841986762
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              79,
+              1989.1265597873262
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 1345,
+        "fullPhaseWorst": [
+          874,
+          872,
+          2062
+        ],
+        "label": "west-40-q1_10_1_3",
+        "last256": {
+          "badCauses": {},
+          "correct": 488704,
+          "failed": 0,
+          "hits": 491520,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            3124,
+            1909,
+            1920
+          ]
+        },
+        "lost": 34,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1434.240397176084,
+        "na": 0,
+        "nodes": 192,
+        "pages": 29,
+        "passes": 2027,
+        "peakVram": 2736128,
+        "reads": 30,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 3301,
+        "siteDrawsMax": 0,
+        "streak": 642,
+        "terminus": [
+          624.0,
+          12186.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 20.2646484375,
+          "mean": 5.245347286074007,
+          "median": 4.487219916449653,
+          "n": 3301,
+          "over": 34,
+          "p95": 8.53586154513889,
+          "p99": 18.457197401258682,
+          "streak": 15
+        },
+        "tri": 7166,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 107.21781278400485,
+            "total": 353926
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 20,
+            "mean": 10.621023932141775,
+            "total": 35060
+          },
+          "terrainBags": {
+            "maximum": 18,
+            "mean": 8.621629809148743,
+            "total": 28460
+          },
+          "tri": {
+            "maximum": 7166,
+            "mean": 3375.0363526204183,
+            "total": 11140995
+          }
+        },
+        "worst": [
+          2175,
+          1191,
+          1818
+        ]
+      },
+      "B13": {
+        "actors": 568,
+        "arm": "B13",
+        "bytes": 577536,
+        "entry": [
+          {
+            "accepted": [
+              80,
+              2005.8099365234373
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 253,
+                "k": 0,
+                "mainMs": 671.1404825846354,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.1404825846354,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 62,
+                "full": 0,
+                "good": 106,
+                "hits": 2058,
+                "k": 30,
+                "mainMs": 1171.641150580512,
+                "panel": true,
+                "planned": 192,
+                "progress": 1,
+                "sinceRequestMs": 1171.641150580512,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              56,
+              1605.4089084201387
+            ],
+            "ready": [
+              37,
+              1288.424869113498
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              79,
+              1989.1265869140623
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 3062,
+        "fullPhaseWorst": [
+          2084,
+          1471,
+          1742
+        ],
+        "label": "west-40-q1_10_1_3",
+        "last256": {
+          "badCauses": {},
+          "correct": 488704,
+          "failed": 0,
+          "hits": 491520,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            3124,
+            1909,
+            1920
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1434.240397176084,
+        "na": 0,
+        "nodes": 192,
+        "pages": 31,
+        "passes": 3301,
+        "peakVram": 2736128,
+        "reads": 31,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 3301,
+        "siteDrawsMax": 0,
+        "streak": 0,
+        "terminus": [
+          624.0,
+          12186.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 14.158945719401041,
+          "mean": 7.020575656047909,
+          "median": 7.053534613715278,
+          "n": 3301,
+          "over": 0,
+          "p95": 9.256832546657986,
+          "p99": 11.875162760416666,
+          "streak": 0
+        },
+        "tri": 7168,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 171.5737655255983,
+            "total": 566365
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 20,
+            "mean": 14.928506513177824,
+            "total": 49279
+          },
+          "terrainBags": {
+            "maximum": 18,
+            "mean": 12.929112390184793,
+            "total": 42679
+          },
+          "tri": {
+            "maximum": 7168,
+            "mean": 5228.820963344441,
+            "total": 17260338
+          }
+        },
+        "worst": [
+          2929,
+          1900,
+          1916
+        ]
+      }
+    }
+  },
+  "iso": "11a7748584692b219457e87f3b2a434dc50384b3570b7f87fef55d84c5eb707a",
+  "native": {
+    "contact": 0.0,
+    "height": 6.103515625e-05,
+    "highResolutionSteps": 435,
+    "seam": 3.0517578125e-05,
+    "steps": 360,
+    "triangles": 1724583
+  },
+  "original": {
+    "A12": {
+      "actors": 568,
+      "arm": "A12",
+      "bytes": 280576,
+      "entry": [
+        {
+          "accepted": [
+            50,
+            1505.3130289713545
+          ],
+          "external500ms": {
+            "atOrAfter": {
+              "active": 0,
+              "full": 15,
+              "good": 15,
+              "hits": 2190,
+              "k": 0,
+              "mainMs": 671.1447482638889,
+              "panel": true,
+              "planned": 64,
+              "progress": 0,
+              "sinceRequestMs": 671.1447482638889,
+              "slots": 0
+            },
+            "prior": null,
+            "step30": {
+              "active": 32,
+              "full": 16,
+              "good": 201,
+              "hits": 2194,
+              "k": 30,
+              "mainMs": 1171.6456807454429,
+              "panel": true,
+              "planned": 64,
+              "progress": 0,
+              "sinceRequestMs": 1171.6456807454429,
+              "slots": 6
+            }
+          },
+          "firstG95": [
+            238,
+            4641.782762315538
+          ],
+          "ready": [
+            29,
+            1154.9623311360679
+          ],
+          "requestMainMs": 0.0,
+          "reveal": [
+            49,
+            1488.6296691894534
+          ],
+          "start": 0
+        }
+      ],
+      "fullPhase": 323,
+      "fullPhaseWorst": [
+        721,
+        1344,
+        1798
+      ],
+      "label": "border-qf_10_1_3",
+      "last256": {
+        "badCauses": {
+          "budget": 0,
+          "geometry": 186,
+          "lod": 22474,
+          "phase": 0,
+          "source": 7845
+        },
+        "correct": 287458,
+        "failed": 256,
+        "hits": 317963,
+        "longest": 256,
+        "na": 0,
+        "passed": 0,
+        "worst": [
+          801,
+          1122,
+          1251
+        ]
+      },
+      "lost": 0,
+      "maxSeam": 3.0517578125e-05,
+      "metres": 291.6580333326158,
+      "na": 0,
+      "nodes": 126,
+      "pages": 13,
+      "passes": 462,
+      "peakVram": 2736128,
+      "reads": 15,
+      "rejected": 0,
+      "reread": 0,
+      "shown": 951,
+      "siteDrawsMax": 0,
+      "streak": 256,
+      "terminus": [
+        32600.93089100972,
+        7477.111077602206,
+        0,
+        4294967295
+      ],
+      "time": {
+        "maximum": 7.23313734266493,
+        "mean": 4.992039229995472,
+        "median": 5.204976399739583,
+        "n": 951,
+        "over": 0,
+        "p95": 6.629094441731771,
+        "p99": 6.877671983506945,
+        "streak": 0
+      },
+      "tri": 4581,
+      "visibleWork": {
+        "n": {
+          "maximum": 126,
+          "mean": 95.85909568874868,
+          "total": 91162
+        },
+        "objectBags": {
+          "maximum": 0,
+          "mean": 0.0,
+          "total": 0
+        },
+        "packets": {
+          "maximum": 0,
+          "mean": 0.0,
+          "total": 0
+        },
+        "qwords": {
+          "maximum": 0,
+          "mean": 0.0,
+          "total": 0
+        },
+        "seq": {
+          "maximum": 13,
+          "mean": 10.198738170347003,
+          "total": 9699
+        },
+        "terrainBags": {
+          "maximum": 11,
+          "mean": 8.199789695057834,
+          "total": 7798
+        },
+        "tri": {
+          "maximum": 4581,
+          "mean": 3210.6750788643535,
+          "total": 3053352
+        }
+      },
+      "worst": [
+        56,
+        1976,
+        2304
+      ]
+    },
+    "B13": {
+      "actors": 568,
+      "arm": "B13",
+      "bytes": 335872,
+      "entry": [
+        {
+          "accepted": [
+            58,
+            1638.776641845703
+          ],
+          "external500ms": {
+            "atOrAfter": {
+              "active": 0,
+              "full": 15,
+              "good": 15,
+              "hits": 2190,
+              "k": 0,
+              "mainMs": 671.1404859754774,
+              "panel": true,
+              "planned": 170,
+              "progress": 0,
+              "sinceRequestMs": 671.1404859754774,
+              "slots": 0
+            },
+            "prior": null,
+            "step30": {
+              "active": 82,
+              "full": 0,
+              "good": 333,
+              "hits": 2194,
+              "k": 30,
+              "mainMs": 1171.641893174913,
+              "panel": true,
+              "planned": 170,
+              "progress": 0,
+              "sinceRequestMs": 1171.641893174913,
+              "slots": 7
+            }
+          },
+          "firstG95": [
+            43,
+            1388.5258721245657
+          ],
+          "ready": [
+            28,
+            1138.2750176323784
+          ],
+          "requestMainMs": 0.0,
+          "reveal": [
+            57,
+            1622.0931566026472
+          ],
+          "start": 0
+        }
+      ],
+      "fullPhase": 805,
+      "fullPhaseWorst": [
+        731,
+        1547,
+        1761
+      ],
+      "label": "border-qf_10_1_3",
+      "last256": {
+        "badCauses": {},
+        "correct": 319010,
+        "failed": 0,
+        "hits": 319191,
+        "longest": 0,
+        "na": 0,
+        "passed": 256,
+        "worst": [
+          745,
+          1451,
+          1454
+        ]
+      },
+      "lost": 0,
+      "maxSeam": 3.0517578125e-05,
+      "metres": 291.6580333326158,
+      "na": 0,
+      "nodes": 192,
+      "pages": 18,
+      "passes": 943,
+      "peakVram": 2736128,
+      "reads": 18,
+      "rejected": 0,
+      "reread": 0,
+      "shown": 943,
+      "siteDrawsMax": 0,
+      "streak": 0,
+      "terminus": [
+        32600.93089100972,
+        7477.111077602206,
+        0,
+        4294967295
+      ],
+      "time": {
+        "maximum": 14.0279541015625,
+        "mean": 7.309111229168507,
+        "median": 7.424519856770833,
+        "n": 943,
+        "over": 0,
+        "p95": 9.514093695746528,
+        "p99": 11.002097642686671,
+        "streak": 0
+      },
+      "tri": 7161,
+      "visibleWork": {
+        "n": {
+          "maximum": 192,
+          "mean": 185.23011664899258,
+          "total": 174672
+        },
+        "objectBags": {
+          "maximum": 0,
+          "mean": 0.0,
+          "total": 0
+        },
+        "packets": {
+          "maximum": 0,
+          "mean": 0.0,
+          "total": 0
+        },
+        "qwords": {
+          "maximum": 0,
+          "mean": 0.0,
+          "total": 0
+        },
+        "seq": {
+          "maximum": 20,
+          "mean": 15.650053022269352,
+          "total": 14758
+        },
+        "terrainBags": {
+          "maximum": 18,
+          "mean": 13.652173913043478,
+          "total": 12874
+        },
+        "tri": {
+          "maximum": 7161,
+          "mean": 5537.373276776246,
+          "total": 5221743
+        }
+      },
+      "worst": [
+        708,
+        1902,
+        1912
+      ]
+    }
+  },
+  "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+  "repeats": {
+    "corner": {
+      "A12r": {
+        "actors": 568,
+        "arm": "A12r",
+        "bytes": 577536,
+        "entry": [
+          {
+            "accepted": [
+              64,
+              1738.8756510416667
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 2196,
+                "k": 0,
+                "mainMs": 671.1404622395834,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.1404622395834,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 96,
+                "full": 66,
+                "good": 230,
+                "hits": 2227,
+                "k": 30,
+                "mainMs": 1171.6412116156687,
+                "panel": true,
+                "planned": 192,
+                "progress": 18,
+                "sinceRequestMs": 1171.6412116156687,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              43,
+              1388.5250278049048
+            ],
+            "ready": [
+              26,
+              1104.9077317979604
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              63,
+              1722.1922946506077
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 2422,
+        "fullPhaseWorst": [
+          1786,
+          124,
+          417
+        ],
+        "label": "nw-40-q2_10_1_3",
+        "last256": {
+          "badCauses": {},
+          "correct": 531200,
+          "failed": 0,
+          "hits": 532736,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            3744,
+            2075,
+            2081
+          ]
+        },
+        "lost": 10,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1803.220576926037,
+        "na": 0,
+        "nodes": 192,
+        "pages": 30,
+        "passes": 2929,
+        "peakVram": 2736128,
+        "reads": 31,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 3937,
+        "siteDrawsMax": 0,
+        "streak": 411,
+        "terminus": [
+          618.0,
+          637.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 19.989932590060764,
+          "mean": 5.260838113791841,
+          "median": 4.907728407118055,
+          "n": 3937,
+          "over": 10,
+          "p95": 8.521231418185764,
+          "p99": 9.126600748697914,
+          "streak": 4
+        },
+        "tri": 7160,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 113.91871983743968,
+            "total": 448498
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 20,
+            "mean": 10.35483870967742,
+            "total": 40767
+          },
+          "terrainBags": {
+            "maximum": 18,
+            "mean": 8.359156718313436,
+            "total": 32910
+          },
+          "tri": {
+            "maximum": 7160,
+            "mean": 3308.97205994412,
+            "total": 13027423
+          }
+        },
+        "worst": [
+          1744,
+          195,
+          489
+        ]
+      },
+      "B13": {
+        "actors": 568,
+        "arm": "B13",
+        "bytes": 632832,
+        "entry": [
+          {
+            "accepted": [
+              64,
+              1738.8756713867185
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 2196,
+                "k": 0,
+                "mainMs": 671.1404791937935,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.1404791937935,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 96,
+                "full": 66,
+                "good": 230,
+                "hits": 2227,
+                "k": 30,
+                "mainMs": 1171.6412421332466,
+                "panel": true,
+                "planned": 192,
+                "progress": 18,
+                "sinceRequestMs": 1171.6412421332466,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              43,
+              1388.5250447591145
+            ],
+            "ready": [
+              26,
+              1104.9077453613281
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              63,
+              1722.1923251681856
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 3546,
+        "fullPhaseWorst": [
+          1790,
+          184,
+          269
+        ],
+        "label": "nw-40-q2_10_1_3",
+        "last256": {
+          "badCauses": {},
+          "correct": 531200,
+          "failed": 0,
+          "hits": 532736,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            3744,
+            2075,
+            2081
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1803.220576926037,
+        "na": 0,
+        "nodes": 192,
+        "pages": 31,
+        "passes": 3937,
+        "peakVram": 2736128,
+        "reads": 34,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 3937,
+        "siteDrawsMax": 0,
+        "streak": 0,
+        "terminus": [
+          618.0,
+          637.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 14.25215318467882,
+          "mean": 6.883268782277853,
+          "median": 6.509813096788195,
+          "n": 3937,
+          "over": 0,
+          "p95": 11.526121012369792,
+          "p99": 12.171327718098958,
+          "streak": 0
+        },
+        "tri": 7168,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 165.20980441960884,
+            "total": 650431
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 20,
+            "mean": 13.391922783845567,
+            "total": 52724
+          },
+          "terrainBags": {
+            "maximum": 18,
+            "mean": 11.45720091440183,
+            "total": 45107
+          },
+          "tri": {
+            "maximum": 7168,
+            "mean": 4619.106934213868,
+            "total": 18185424
+          }
+        },
+        "worst": [
+          2474,
+          1726,
+          1745
+        ]
+      }
+    },
+    "side": {
+      "A12r": {
+        "actors": 568,
+        "arm": "A12r",
+        "bytes": 942080,
+        "entry": [
+          {
+            "accepted": [
+              71,
+              1855.659661187066
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 1831,
+                "k": 0,
+                "mainMs": 671.1404520670573,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.1404520670573,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 79,
+                "full": 0,
+                "good": 292,
+                "hits": 1862,
+                "k": 30,
+                "mainMs": 1171.6412285698782,
+                "panel": true,
+                "planned": 192,
+                "progress": 1,
+                "sinceRequestMs": 1171.6412285698782,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              61,
+              1688.8260667588975
+            ],
+            "ready": [
+              27,
+              1121.5911865234373
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              70,
+              1838.976318359375
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 2547,
+        "fullPhaseWorst": [
+          3516,
+          821,
+          2304
+        ],
+        "label": "north-20-q2_10_1_3",
+        "last256": {
+          "badCauses": {},
+          "correct": 589824,
+          "failed": 0,
+          "hits": 589824,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            5344,
+            2304,
+            2304
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1434.240397176084,
+        "na": 0,
+        "nodes": 192,
+        "pages": 28,
+        "passes": 3726,
+        "peakVram": 2736128,
+        "reads": 50,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 5530,
+        "siteDrawsMax": 0,
+        "streak": 644,
+        "terminus": [
+          9346.0,
+          624.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 11.596628824869791,
+          "mean": 5.24618472328669,
+          "median": 5.01362779405382,
+          "n": 5530,
+          "over": 0,
+          "p95": 8.943968031141495,
+          "p99": 10.220758158365886,
+          "streak": 0
+        },
+        "tri": 5563,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 112.34810126582279,
+            "total": 621285
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 16,
+            "mean": 9.462748643761302,
+            "total": 52329
+          },
+          "terrainBags": {
+            "maximum": 14,
+            "mean": 7.463652802893309,
+            "total": 41274
+          },
+          "tri": {
+            "maximum": 5563,
+            "mean": 2930.5994575045206,
+            "total": 16206215
+          }
+        },
+        "worst": [
+          3508,
+          1389,
+          2304
+        ]
+      },
+      "B13": {
+        "actors": 568,
+        "arm": "B13",
+        "bytes": 978944,
+        "entry": [
+          {
+            "accepted": [
+              71,
+              1855.6596815321177
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 1831,
+                "k": 0,
+                "mainMs": 671.1404758029514,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.1404758029514,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 79,
+                "full": 0,
+                "good": 292,
+                "hits": 1862,
+                "k": 30,
+                "mainMs": 1171.6412624782988,
+                "panel": true,
+                "planned": 192,
+                "progress": 1,
+                "sinceRequestMs": 1171.6412624782988,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              61,
+              1688.8260803222654
+            ],
+            "ready": [
+              27,
+              1121.5912034776477
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              70,
+              1838.9763319227427
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 5174,
+        "fullPhaseWorst": [
+          2269,
+          2020,
+          2304
+        ],
+        "label": "north-20-q2_10_1_3",
+        "last256": {
+          "badCauses": {},
+          "correct": 589824,
+          "failed": 0,
+          "hits": 589824,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            5344,
+            2304,
+            2304
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1434.240397176084,
+        "na": 0,
+        "nodes": 192,
+        "pages": 31,
+        "passes": 5530,
+        "peakVram": 2736128,
+        "reads": 52,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 5530,
+        "siteDrawsMax": 0,
+        "streak": 0,
+        "terminus": [
+          9346.0,
+          624.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 11.70274183485243,
+          "mean": 6.826039616832154,
+          "median": 6.558612399631077,
+          "n": 5530,
+          "over": 0,
+          "p95": 9.400313483344185,
+          "p99": 10.755146891276043,
+          "streak": 0
+        },
+        "tri": 7073,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 174.6385171790235,
+            "total": 965751
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 19,
+            "mean": 13.185352622061483,
+            "total": 72915
+          },
+          "terrainBags": {
+            "maximum": 17,
+            "mean": 11.185895117540687,
+            "total": 61858
+          },
+          "tri": {
+            "maximum": 7073,
+            "mean": 4483.230198915009,
+            "total": 24792263
+          }
+        },
+        "worst": [
+          324,
+          1944,
+          1950
+        ]
+      }
+    }
+  },
+  "scene": {
+    "clearance": -0.5709506329027363,
+    "clipped": 9,
+    "foot": 0.0008169263662693993,
+    "placements": {
+      "blind-qf_10_1_3": {
+        "exposedPoints": 0,
+        "footprintSamples": 58782,
+        "frames": 805,
+        "reentries": 17,
+        "selectionErrors": [],
+        "visible": {
+          "above": 0.13701128587126732,
+          "adjacent": {
+            "n": 4546,
+            "over10cm": 0,
+            "peak": [
+              0.0,
+              624,
+              142
+            ]
+          },
+          "below": 0.22864645346999168,
+          "bottomWorst": [
+            -2.7176082702353597,
+            405,
+            158
+          ],
+          "closeError": [
+            0.015332654118537903,
+            550,
+            145,
+            57.44227945512157
+          ],
+          "deepest": 1.1363766667200252,
+          "exposed": 0,
+          "maxError": [
+            0.22864645346999168,
+            465,
+            151,
+            147.08838785352847
+          ],
+          "n": 4586,
+          "net": 0.0,
+          "over25cm": 0,
+          "perSite": [
+            {
+              "first": -101,
+              "id": 140,
+              "last": 571,
+              "maxError": 0.001336313784122467,
+              "minDistance": 18.900759388963653,
+              "n": 212,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -101,
+              "id": 139,
+              "last": 528,
+              "maxError": 0.031178951263427734,
+              "minDistance": 23.661889469725313,
+              "n": 143,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -101,
+              "id": 143,
+              "last": 504,
+              "maxError": 0.145726066082716,
+              "minDistance": 20.88153932909104,
+              "n": 174,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -101,
+              "id": 144,
+              "last": 546,
+              "maxError": 0.03555455058813095,
+              "minDistance": 23.743777012208124,
+              "n": 249,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -101,
+              "id": 145,
+              "last": 588,
+              "maxError": 0.05370210111141205,
+              "minDistance": 33.150390702397154,
+              "n": 258,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -101,
+              "id": 148,
+              "last": 525,
+              "maxError": 0.07432679086923599,
+              "minDistance": 23.66392318614473,
+              "n": 271,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -101,
+              "id": 147,
+              "last": 480,
+              "maxError": 0.13701128587126732,
+              "minDistance": 23.910527162428394,
+              "n": 202,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -101,
+              "id": 149,
+              "last": 565,
+              "maxError": 0.008985735476016998,
+              "minDistance": 33.880982893413595,
+              "n": 281,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -101,
+              "id": 151,
+              "last": 465,
+              "maxError": 0.22864645346999168,
+              "minDistance": 18.721375948856764,
+              "n": 242,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -101,
+              "id": 152,
+              "last": 496,
+              "maxError": 0.041359588503837585,
+              "minDistance": 23.207062453311874,
+              "n": 300,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -101,
+              "id": 153,
+              "last": 541,
+              "maxError": 0.02529001235961914,
+              "minDistance": 26.622083367830083,
+              "n": 313,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 10,
+              "id": 154,
+              "last": 545,
+              "maxError": 0.03785882145166397,
+              "minDistance": 24.424013376033805,
+              "n": 148,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 11,
+              "id": 155,
+              "last": 515,
+              "maxError": 0.10872300714254379,
+              "minDistance": 26.073105449421973,
+              "n": 226,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 33,
+              "id": 156,
+              "last": 520,
+              "maxError": 0.012419372797012329,
+              "minDistance": 20.521204133614024,
+              "n": 157,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 77,
+              "id": 157,
+              "last": 220,
+              "maxError": 0.03136282414197922,
+              "minDistance": 18.749855535065056,
+              "n": 144,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 78,
+              "id": 158,
+              "last": 405,
+              "maxError": 0.058263011276721954,
+              "minDistance": 18.535160275046692,
+              "n": 190,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 102,
+              "id": 160,
+              "last": 383,
+              "maxError": 0.05940590798854828,
+              "minDistance": 21.06162188460599,
+              "n": 163,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 103,
+              "id": 159,
+              "last": 245,
+              "maxError": 0.09498326480388641,
+              "minDistance": 26.247627862058636,
+              "n": 143,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 114,
+              "id": 161,
+              "last": 414,
+              "maxError": 0.0663706511259079,
+              "minDistance": 28.119140693285267,
+              "n": 209,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 429,
+              "id": 150,
+              "last": 569,
+              "maxError": 0.005228541791439056,
+              "minDistance": 27.03111717489856,
+              "n": 141,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 458,
+              "id": 146,
+              "last": 601,
+              "maxError": 0.0055220723152160645,
+              "minDistance": 17.46124303526904,
+              "n": 144,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 484,
+              "id": 142,
+              "last": 624,
+              "maxError": 0.022906646132469177,
+              "minDistance": 16.42051763191709,
+              "n": 141,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 484,
+              "id": 141,
+              "last": 618,
+              "maxError": 0.0016733556985855103,
+              "minDistance": 31.90373281419621,
+              "n": 135,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            }
+          ],
+          "returnsOrGaps": {
+            "n": 17,
+            "over10cm": 0,
+            "peak": [
+              0.0,
+              522,
+              139,
+              34
+            ]
+          },
+          "sites": 23,
+          "span": 0.0,
+          "surface": {
+            "n": 4546,
+            "over10cm": 0,
+            "peak": [
+              0.011128369718790054,
+              440,
+              151
+            ]
+          },
+          "travel": 0.0
+        }
+      },
+      "border-qf_10_1_3": {
+        "exposedPoints": 0,
+        "footprintSamples": 0,
+        "frames": 1000,
+        "reentries": 0,
+        "selectionErrors": [],
+        "visible": {
+          "n": 0
+        }
+      },
+      "east-40-q1_10_1_3": {
+        "exposedPoints": 0,
+        "footprintSamples": 0,
+        "frames": 3380,
+        "reentries": 0,
+        "selectionErrors": [],
+        "visible": {
+          "n": 0
+        }
+      },
+      "ne-40-q1_10_1_3": {
+        "exposedPoints": 0,
+        "footprintSamples": 0,
+        "frames": 4000,
+        "reentries": 0,
+        "selectionErrors": [],
+        "visible": {
+          "n": 0
+        }
+      },
+      "north-20-q1_10_1_3": {
+        "exposedPoints": 0,
+        "footprintSamples": 0,
+        "frames": 5600,
+        "reentries": 0,
+        "selectionErrors": [],
+        "visible": {
+          "n": 0
+        }
+      },
+      "nw-40-q1_10_1_3": {
+        "exposedPoints": 0,
+        "footprintSamples": 0,
+        "frames": 4000,
+        "reentries": 0,
+        "selectionErrors": [],
+        "visible": {
+          "n": 0
+        }
+      },
+      "pad_10_1_3": {
+        "exposedPoints": 0,
+        "footprintSamples": 167848,
+        "frames": 1000,
+        "reentries": 50,
+        "selectionErrors": [],
+        "visible": {
+          "above": 0.14552731812000275,
+          "adjacent": {
+            "n": 13038,
+            "over10cm": 0,
+            "peak": [
+              0.0,
+              819,
+              22
+            ]
+          },
+          "below": 0.11332216951996088,
+          "bottomWorst": [
+            -2.1140911048278213,
+            257,
+            2
+          ],
+          "closeError": [
+            0.008758440613746643,
+            237,
+            3,
+            56.27781018430939
+          ],
+          "deepest": 1.7089929599314928,
+          "exposed": 0,
+          "maxError": [
+            0.14552731812000275,
+            600,
+            32,
+            157.04730658313792
+          ],
+          "n": 13126,
+          "net": 0.0,
+          "over25cm": 0,
+          "perSite": [
+            {
+              "first": -89,
+              "id": 0,
+              "last": 234,
+              "maxError": 0.0014451071619987488,
+              "minDistance": 19.330778169315984,
+              "n": 239,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 1,
+              "last": 247,
+              "maxError": 0.02224743366241455,
+              "minDistance": 21.540178644391126,
+              "n": 309,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 3,
+              "last": 819,
+              "maxError": 0.008758440613746643,
+              "minDistance": 9.173384612491683,
+              "n": 432,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 4,
+              "last": 819,
+              "maxError": 0.001062873750925064,
+              "minDistance": 20.21130176807155,
+              "n": 453,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 6,
+              "last": 819,
+              "maxError": 0.0018396973609924316,
+              "minDistance": 11.00935494924356,
+              "n": 494,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 7,
+              "last": 819,
+              "maxError": 0.0032244380563497543,
+              "minDistance": 21.310753663387256,
+              "n": 542,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 8,
+              "last": 273,
+              "maxError": 0.029144996777176857,
+              "minDistance": 85.90969363104485,
+              "n": 297,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 10,
+              "last": 819,
+              "maxError": 0.011260651051998138,
+              "minDistance": 21.902428539718837,
+              "n": 545,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 9,
+              "last": 819,
+              "maxError": 0.0020123273134231567,
+              "minDistance": 12.191228466648413,
+              "n": 533,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 11,
+              "last": 819,
+              "maxError": 0.0076341768726706505,
+              "minDistance": 61.69686225256445,
+              "n": 482,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 12,
+              "last": 819,
+              "maxError": 0.016856718808412552,
+              "minDistance": 84.78473468459487,
+              "n": 414,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 15,
+              "last": 819,
+              "maxError": 0.007440393790602684,
+              "minDistance": 18.950994778369918,
+              "n": 673,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 14,
+              "last": 819,
+              "maxError": 0.0054395683109760284,
+              "minDistance": 19.960413872257988,
+              "n": 768,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 25,
+              "id": 16,
+              "last": 819,
+              "maxError": 0.002354709431529045,
+              "minDistance": 65.45001520142092,
+              "n": 408,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 28,
+              "id": 13,
+              "last": 282,
+              "maxError": 0.046116835437715054,
+              "minDistance": 124.50171879214207,
+              "n": 122,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 29,
+              "id": 17,
+              "last": 819,
+              "maxError": 0.01817917823791504,
+              "minDistance": 83.43841732094154,
+              "n": 359,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 102,
+              "id": 19,
+              "last": 819,
+              "maxError": 0.04933005478233099,
+              "minDistance": 32.31354803335492,
+              "n": 581,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 105,
+              "id": 20,
+              "last": 819,
+              "maxError": 0.02084894385188818,
+              "minDistance": 34.37915905032836,
+              "n": 590,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 135,
+              "id": 5,
+              "last": 263,
+              "maxError": 0.0033430885523557663,
+              "minDistance": 82.6679989441425,
+              "n": 124,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 142,
+              "id": 21,
+              "last": 819,
+              "maxError": 0.022569172084331512,
+              "minDistance": 66.76925935621328,
+              "n": 361,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 143,
+              "id": 18,
+              "last": 290,
+              "maxError": 0.015635084360837936,
+              "minDistance": 122.68915329709306,
+              "n": 66,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 148,
+              "id": 2,
+              "last": 257,
+              "maxError": 0.0288185253739357,
+              "minDistance": 88.77650848856987,
+              "n": 110,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 156,
+              "id": 22,
+              "last": 819,
+              "maxError": 0.05704011209309101,
+              "minDistance": 94.68391583751347,
+              "n": 293,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 251,
+              "id": 23,
+              "last": 710,
+              "maxError": 0.012929416261613369,
+              "minDistance": 127.30473247566533,
+              "n": 79,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 256,
+              "id": 28,
+              "last": 635,
+              "maxError": 0.051232810597866774,
+              "minDistance": 148.4329202895495,
+              "n": 33,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 260,
+              "id": 27,
+              "last": 650,
+              "maxError": 0.007585318759083748,
+              "minDistance": 101.7762053234474,
+              "n": 173,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 266,
+              "id": 26,
+              "last": 659,
+              "maxError": 0.006652943789958954,
+              "minDistance": 84.941425488724,
+              "n": 394,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 271,
+              "id": 25,
+              "last": 714,
+              "maxError": 0.058163427747786045,
+              "minDistance": 66.19925998385105,
+              "n": 444,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 282,
+              "id": 24,
+              "last": 717,
+              "maxError": 0.043187543749809265,
+              "minDistance": 63.91755524723704,
+              "n": 436,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 291,
+              "id": 30,
+              "last": 646,
+              "maxError": 0.03971966076642275,
+              "minDistance": 97.19150316381635,
+              "n": 356,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 292,
+              "id": 29,
+              "last": 637,
+              "maxError": 0.04048326797783375,
+              "minDistance": 100.7597770454427,
+              "n": 346,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 294,
+              "id": 31,
+              "last": 613,
+              "maxError": 0.027620894834399223,
+              "minDistance": 116.74666343011596,
+              "n": 320,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 300,
+              "id": 32,
+              "last": 600,
+              "maxError": 0.14552731812000275,
+              "minDistance": 124.76095661869819,
+              "n": 301,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 302,
+              "id": 35,
+              "last": 593,
+              "maxError": 0.06239865720272064,
+              "minDistance": 133.3928883700812,
+              "n": 292,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 305,
+              "id": 34,
+              "last": 578,
+              "maxError": 0.033295005559921265,
+              "minDistance": 134.85616417126985,
+              "n": 274,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 309,
+              "id": 33,
+              "last": 577,
+              "maxError": 0.11332216951996088,
+              "minDistance": 159.53275396103007,
+              "n": 14,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 312,
+              "id": 36,
+              "last": 566,
+              "maxError": 0.022700782865285873,
+              "minDistance": 148.23807650931226,
+              "n": 255,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 333,
+              "id": 37,
+              "last": 546,
+              "maxError": 0.006033186800777912,
+              "minDistance": 155.37856687332936,
+              "n": 214,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            }
+          ],
+          "returnsOrGaps": {
+            "n": 50,
+            "over10cm": 0,
+            "peak": [
+              0.0,
+              718,
+              12,
+              285
+            ]
+          },
+          "sites": 38,
+          "span": 0.0,
+          "surface": {
+            "n": 13038,
+            "over10cm": 0,
+            "peak": [
+              0.010654211044311523,
+              134,
+              13
+            ]
+          },
+          "travel": 0.0
+        }
+      },
+      "revisit_10_1_3": {
+        "exposedPoints": 0,
+        "footprintSamples": 61338,
+        "frames": 1140,
+        "reentries": 14,
+        "selectionErrors": [],
+        "visible": {
+          "above": 0.0076341768726706505,
+          "adjacent": {
+            "n": 4863,
+            "over10cm": 0,
+            "peak": [
+              0.0,
+              1139,
+              15
+            ]
+          },
+          "below": 0.029144996777176857,
+          "bottomWorst": [
+            -2.1496824864298105,
+            1139,
+            7
+          ],
+          "closeError": [
+            6.109476089477539e-06,
+            1139,
+            0,
+            27.70754400134956
+          ],
+          "deepest": 1.7089929599314928,
+          "exposed": 0,
+          "maxError": [
+            0.029144996777176857,
+            1139,
+            8,
+            124.97808939004834
+          ],
+          "n": 4890,
+          "net": 0.0,
+          "over25cm": 0,
+          "perSite": [
+            {
+              "first": 91,
+              "id": 0,
+              "last": 1139,
+              "maxError": 0.007236063480377197,
+              "minDistance": 27.70754400134956,
+              "n": 558,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 91,
+              "id": 1,
+              "last": 1139,
+              "maxError": 1.2293457984924316e-06,
+              "minDistance": 35.287408812149685,
+              "n": 361,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 91,
+              "id": 3,
+              "last": 1139,
+              "maxError": 2.3990869522094727e-06,
+              "minDistance": 64.33076489970107,
+              "n": 361,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 91,
+              "id": 4,
+              "last": 1139,
+              "maxError": 2.16066837310791e-06,
+              "minDistance": 66.30426361103638,
+              "n": 361,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 91,
+              "id": 6,
+              "last": 1139,
+              "maxError": 0.0018396973609924316,
+              "minDistance": 96.5341126247473,
+              "n": 361,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 91,
+              "id": 7,
+              "last": 1139,
+              "maxError": 0.0032244380563497543,
+              "minDistance": 98.45417537283214,
+              "n": 361,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 91,
+              "id": 8,
+              "last": 1139,
+              "maxError": 0.029144996777176857,
+              "minDistance": 124.97808939004834,
+              "n": 361,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 91,
+              "id": 10,
+              "last": 1139,
+              "maxError": 0.009258199483156204,
+              "minDistance": 126.79556883067593,
+              "n": 361,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 91,
+              "id": 9,
+              "last": 1139,
+              "maxError": 0.0006735511124134064,
+              "minDistance": 137.0559623563241,
+              "n": 361,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 91,
+              "id": 11,
+              "last": 1139,
+              "maxError": 0.0076341768726706505,
+              "minDistance": 141.49234366238338,
+              "n": 361,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 91,
+              "id": 12,
+              "last": 1139,
+              "maxError": 0.016856718808412552,
+              "minDistance": 155.64757620133142,
+              "n": 361,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 91,
+              "id": 15,
+              "last": 1139,
+              "maxError": 0.007440393790602684,
+              "minDistance": 161.43569203196813,
+              "n": 361,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 91,
+              "id": 14,
+              "last": 1139,
+              "maxError": 0.0054395683109760284,
+              "minDistance": 166.2332004227044,
+              "n": 361,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            }
+          ],
+          "returnsOrGaps": {
+            "n": 14,
+            "over10cm": 0,
+            "peak": [
+              0.0,
+              908,
+              15,
+              219
+            ]
+          },
+          "sites": 13,
+          "span": 0.0,
+          "surface": {
+            "n": 4863,
+            "over10cm": 0,
+            "peak": [
+              0.0,
+              1139,
+              15
+            ]
+          },
+          "travel": 0.0
+        }
+      },
+      "ridge-qf_10_1_3": {
+        "exposedPoints": 0,
+        "footprintSamples": 0,
+        "frames": 1000,
+        "reentries": 0,
+        "selectionErrors": [],
+        "visible": {
+          "n": 0
+        }
+      },
+      "se-40-q1_10_1_3": {
+        "exposedPoints": 0,
+        "footprintSamples": 0,
+        "frames": 4000,
+        "reentries": 0,
+        "selectionErrors": [],
+        "visible": {
+          "n": 0
+        }
+      },
+      "slope-qf_10_1_3": {
+        "exposedPoints": 0,
+        "footprintSamples": 54081,
+        "frames": 1000,
+        "reentries": 6,
+        "selectionErrors": [],
+        "visible": {
+          "above": 0.06747666746377945,
+          "adjacent": {
+            "n": 4159,
+            "over10cm": 0,
+            "peak": [
+              0.0,
+              752,
+              2
+            ]
+          },
+          "below": 0.029144996777176857,
+          "bottomWorst": [
+            -2.0937983286567032,
+            263,
+            2
+          ],
+          "closeError": [
+            0.003875553607940674,
+            363,
+            1,
+            59.44725201659145
+          ],
+          "deepest": 1.7119526625610888,
+          "exposed": 0,
+          "maxError": [
+            0.06747666746377945,
+            263,
+            2,
+            166.17899052498626
+          ],
+          "n": 4178,
+          "net": 0.0,
+          "over25cm": 0,
+          "perSite": [
+            {
+              "first": 80,
+              "id": 0,
+              "last": 737,
+              "maxError": 0.007236063480377197,
+              "minDistance": 20.570474075104894,
+              "n": 489,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 104,
+              "id": 1,
+              "last": 745,
+              "maxError": 0.024918142706155777,
+              "minDistance": 29.460643906567558,
+              "n": 422,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 263,
+              "id": 2,
+              "last": 752,
+              "maxError": 0.06747666746377945,
+              "minDistance": 121.80467896660465,
+              "n": 97,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 275,
+              "id": 4,
+              "last": 738,
+              "maxError": 0.0022967932745814323,
+              "minDistance": 57.78299613993181,
+              "n": 464,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 282,
+              "id": 3,
+              "last": 730,
+              "maxError": 0.017514348030090332,
+              "minDistance": 54.72248613408959,
+              "n": 449,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 285,
+              "id": 6,
+              "last": 727,
+              "maxError": 0.0018396973609924316,
+              "minDistance": 86.8260645275263,
+              "n": 443,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 287,
+              "id": 7,
+              "last": 734,
+              "maxError": 0.010495968163013458,
+              "minDistance": 89.48504415661884,
+              "n": 448,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 291,
+              "id": 5,
+              "last": 747,
+              "maxError": 0.0037555787712335587,
+              "minDistance": 135.56354436456547,
+              "n": 74,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 331,
+              "id": 10,
+              "last": 707,
+              "maxError": 0.009258199483156204,
+              "minDistance": 117.64930352970003,
+              "n": 377,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 339,
+              "id": 9,
+              "last": 701,
+              "maxError": 0.0020123273134231567,
+              "minDistance": 127.34913759710687,
+              "n": 363,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 383,
+              "id": 15,
+              "last": 658,
+              "maxError": 0.007440393790602684,
+              "minDistance": 152.10927269233116,
+              "n": 276,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 388,
+              "id": 14,
+              "last": 654,
+              "maxError": 0.0054395683109760284,
+              "minDistance": 156.53138304274503,
+              "n": 267,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 696,
+              "id": 8,
+              "last": 704,
+              "maxError": 0.029144996777176857,
+              "minDistance": 163.15415205065057,
+              "n": 9,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            }
+          ],
+          "returnsOrGaps": {
+            "n": 6,
+            "over10cm": 0,
+            "peak": [
+              0.0,
+              705,
+              2,
+              311
+            ]
+          },
+          "sites": 13,
+          "span": 0.0,
+          "surface": {
+            "n": 4159,
+            "over10cm": 0,
+            "peak": [
+              0.011045977473258972,
+              265,
+              2
+            ]
+          },
+          "travel": 0.0
+        }
+      },
+      "south-40-q1_10_1_3": {
+        "exposedPoints": 0,
+        "footprintSamples": 0,
+        "frames": 3380,
+        "reentries": 0,
+        "selectionErrors": [],
+        "visible": {
+          "n": 0
+        }
+      },
+      "speed40-q1_10_1_3": {
+        "exposedPoints": 0,
+        "footprintSamples": 173852,
+        "frames": 1367,
+        "reentries": 36,
+        "selectionErrors": [],
+        "visible": {
+          "above": 0.14552731812000275,
+          "adjacent": {
+            "n": 13311,
+            "over10cm": 0,
+            "peak": [
+              0.0,
+              1186,
+              2
+            ]
+          },
+          "below": 0.11332216951996088,
+          "bottomWorst": [
+            -2.1140911048278213,
+            979,
+            2
+          ],
+          "closeError": [
+            0.027620894834399223,
+            405,
+            31,
+            59.00426171732795
+          ],
+          "deepest": 1.7089929599314928,
+          "exposed": 0,
+          "maxError": [
+            0.14552731812000275,
+            659,
+            32,
+            96.7721345294078
+          ],
+          "n": 13386,
+          "net": 0.0,
+          "over25cm": 0,
+          "perSite": [
+            {
+              "first": -89,
+              "id": 0,
+              "last": 1023,
+              "maxError": 0.03227856010198593,
+              "minDistance": 19.33081823157243,
+              "n": 168,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 1,
+              "last": 1092,
+              "maxError": 0.024918142706155777,
+              "minDistance": 21.540178644391467,
+              "n": 303,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 3,
+              "last": 963,
+              "maxError": 0.04339114297181368,
+              "minDistance": 18.242636309815314,
+              "n": 235,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 4,
+              "last": 1036,
+              "maxError": 0.0022967932745814323,
+              "minDistance": 20.11150876859038,
+              "n": 352,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 6,
+              "last": 925,
+              "maxError": 0.0066663906909525394,
+              "minDistance": 15.130136329004934,
+              "n": 297,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 7,
+              "last": 989,
+              "maxError": 0.010495968163013458,
+              "minDistance": 21.309584255404125,
+              "n": 383,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 8,
+              "last": 1091,
+              "maxError": 0.029144996777176857,
+              "minDistance": 15.559595014151554,
+              "n": 394,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 10,
+              "last": 947,
+              "maxError": 0.011690415441989899,
+              "minDistance": 21.900612469249936,
+              "n": 411,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 9,
+              "last": 874,
+              "maxError": 0.08507798239588737,
+              "minDistance": 19.09149800200986,
+              "n": 335,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 11,
+              "last": 1007,
+              "maxError": 0.0076341768726706505,
+              "minDistance": 40.79450583157892,
+              "n": 427,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 12,
+              "last": 1033,
+              "maxError": 0.016856718808412552,
+              "minDistance": 16.903664434422907,
+              "n": 440,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 15,
+              "last": 903,
+              "maxError": 0.007440393790602684,
+              "minDistance": 18.95085518326456,
+              "n": 485,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": -89,
+              "id": 14,
+              "last": 840,
+              "maxError": 0.10612738505005836,
+              "minDistance": 19.960558351014367,
+              "n": 369,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 13,
+              "id": 16,
+              "last": 957,
+              "maxError": 0.002354709431529045,
+              "minDistance": 37.143346625853326,
+              "n": 380,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 15,
+              "id": 13,
+              "last": 1038,
+              "maxError": 0.046116835437715054,
+              "minDistance": 22.09962385493591,
+              "n": 235,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 15,
+              "id": 17,
+              "last": 993,
+              "maxError": 0.01817917823791504,
+              "minDistance": 18.761189954463642,
+              "n": 367,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 52,
+              "id": 19,
+              "last": 796,
+              "maxError": 0.07742277439683676,
+              "minDistance": 15.940684954937716,
+              "n": 301,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 53,
+              "id": 20,
+              "last": 854,
+              "maxError": 0.037531301379203796,
+              "minDistance": 18.70083524415343,
+              "n": 431,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 63,
+              "id": 18,
+              "last": 984,
+              "maxError": 0.041999757289886475,
+              "minDistance": 19.019531775877663,
+              "n": 269,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 66,
+              "id": 21,
+              "last": 914,
+              "maxError": 0.023864935152232647,
+              "minDistance": 37.63032813928665,
+              "n": 466,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 92,
+              "id": 22,
+              "last": 927,
+              "maxError": 0.04354115203022957,
+              "minDistance": 19.592387832717822,
+              "n": 423,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 114,
+              "id": 24,
+              "last": 744,
+              "maxError": 0.043187543749809265,
+              "minDistance": 16.691089063704183,
+              "n": 309,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 115,
+              "id": 25,
+              "last": 822,
+              "maxError": 0.058163427747786045,
+              "minDistance": 23.309836532014913,
+              "n": 413,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 117,
+              "id": 23,
+              "last": 938,
+              "maxError": 0.012929416261613369,
+              "minDistance": 15.711583744373192,
+              "n": 306,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 144,
+              "id": 26,
+              "last": 862,
+              "maxError": 0.007293052971363068,
+              "minDistance": 42.88990595731432,
+              "n": 437,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 153,
+              "id": 27,
+              "last": 884,
+              "maxError": 0.007585318759083748,
+              "minDistance": 15.139822981533944,
+              "n": 371,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 157,
+              "id": 30,
+              "last": 770,
+              "maxError": 0.03971966076642275,
+              "minDistance": 21.61082331814343,
+              "n": 361,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 165,
+              "id": 29,
+              "last": 431,
+              "maxError": 0.04048326797783375,
+              "minDistance": 15.19382240922682,
+              "n": 267,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 168,
+              "id": 28,
+              "last": 882,
+              "maxError": 0.051232810597866774,
+              "minDistance": 20.960359904199226,
+              "n": 297,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 190,
+              "id": 31,
+              "last": 820,
+              "maxError": 0.027620894834399223,
+              "minDistance": 37.20021328623232,
+              "n": 405,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 203,
+              "id": 32,
+              "last": 830,
+              "maxError": 0.14552731812000275,
+              "minDistance": 13.509838363922249,
+              "n": 358,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 210,
+              "id": 35,
+              "last": 722,
+              "maxError": 0.06239865720272064,
+              "minDistance": 25.21212164293515,
+              "n": 300,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 225,
+              "id": 34,
+              "last": 481,
+              "maxError": 0.033295005559921265,
+              "minDistance": 17.712504852746935,
+              "n": 257,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 226,
+              "id": 33,
+              "last": 835,
+              "maxError": 0.11332216951996088,
+              "minDistance": 20.650528264712452,
+              "n": 254,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 237,
+              "id": 36,
+              "last": 768,
+              "maxError": 0.022700782865285873,
+              "minDistance": 35.34138281007226,
+              "n": 401,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 263,
+              "id": 37,
+              "last": 768,
+              "maxError": 0.006033186800777912,
+              "minDistance": 19.622212222460337,
+              "n": 362,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 278,
+              "id": 38,
+              "last": 767,
+              "maxError": 0.03689242899417877,
+              "minDistance": 18.171540927148097,
+              "n": 277,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 877,
+              "id": 5,
+              "last": 1151,
+              "maxError": 0.0037555787712335587,
+              "minDistance": 18.549928605118623,
+              "n": 275,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            },
+            {
+              "first": 922,
+              "id": 2,
+              "last": 1186,
+              "maxError": 0.0288185253739357,
+              "minDistance": 19.002558325713128,
+              "n": 265,
+              "net": 0.0,
+              "span": 0.0,
+              "travel": 0.0
+            }
+          ],
+          "returnsOrGaps": {
+            "n": 36,
+            "over10cm": 0,
+            "peak": [
+              0.0,
+              997,
+              0,
+              51
+            ]
+          },
+          "sites": 39,
+          "span": 0.0,
+          "surface": {
+            "n": 13311,
+            "over10cm": 0,
+            "peak": [
+              0.023229350335896015,
+              649,
+              21
+            ]
+          },
+          "travel": 0.0
+        }
+      },
+      "sw-40-q1_10_1_3": {
+        "exposedPoints": 0,
+        "footprintSamples": 0,
+        "frames": 4000,
+        "reentries": 0,
+        "selectionErrors": [],
+        "visible": {
+          "n": 0
+        }
+      },
+      "west-40-q1_10_1_3": {
+        "exposedPoints": 0,
+        "footprintSamples": 0,
+        "frames": 3380,
+        "reentries": 0,
+        "selectionErrors": [],
+        "visible": {
+          "n": 0
+        }
+      }
+    }
+  },
+  "terrain": {
+    "nw-20-q1_10_1_0": {
+      "terrainTimeA": {
+        "actors": 0,
+        "arm": "terrainTimeA",
+        "bytes": 614400,
+        "entry": [
+          {
+            "accepted": [
+              63,
+              1739.1359727647566
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 2196,
+                "k": 0,
+                "mainMs": 671.4007500542534,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.4007500542534,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 96,
+                "full": 66,
+                "good": 230,
+                "hits": 2227,
+                "k": 30,
+                "mainMs": 1188.5848524305554,
+                "panel": true,
+                "planned": 192,
+                "progress": 18,
+                "sinceRequestMs": 1188.5848524305554,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              42,
+              1388.7853088378904
+            ],
+            "ready": [
+              26,
+              1121.851355658637
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              62,
+              1722.4526197645396
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 4365,
+        "fullPhaseWorst": [
+          3040,
+          124,
+          417
+        ],
+        "label": "nw-20-q1_10_1_0",
+        "last256": {
+          "badCauses": {},
+          "correct": 531200,
+          "failed": 0,
+          "hits": 532736,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            6344,
+            2075,
+            2081
+          ]
+        },
+        "lost": 29,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1803.220576926037,
+        "na": 0,
+        "nodes": 192,
+        "pages": 30,
+        "passes": 5000,
+        "peakVram": 0,
+        "reads": 33,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 6538,
+        "siteDrawsMax": 0,
+        "streak": 819,
+        "terminus": [
+          618.0,
+          637.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 19.083692762586807,
+          "mean": 4.6533802559275195,
+          "median": 4.257169935438368,
+          "n": 6538,
+          "over": 30,
+          "p95": 7.901554531521267,
+          "p99": 8.469501003689237,
+          "streak": 17
+        },
+        "tri": 7166,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 114.39798103395533,
+            "total": 747934
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 18,
+            "mean": 8.109513612725603,
+            "total": 53020
+          },
+          "terrainBags": {
+            "maximum": 18,
+            "mean": 8.11486693178342,
+            "total": 53055
+          },
+          "tri": {
+            "maximum": 7166,
+            "mean": 3202.306056898134,
+            "total": 20936677
+          }
+        },
+        "worst": [
+          2998,
+          195,
+          489
+        ]
+      },
+      "terrainTimeB": {
+        "actors": 0,
+        "arm": "terrainTimeB",
+        "bytes": 651264,
+        "entry": [
+          {
+            "accepted": [
+              62,
+              1739.135915120443
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 2196,
+                "k": 0,
+                "mainMs": 671.4006924099392,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.4006924099392,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 100,
+                "full": 66,
+                "good": 230,
+                "hits": 2227,
+                "k": 30,
+                "mainMs": 1205.2681443956167,
+                "panel": true,
+                "planned": 192,
+                "progress": 18,
+                "sinceRequestMs": 1205.2681443956167,
+                "slots": 8
+              }
+            },
+            "firstG95": [
+              41,
+              1388.7852478027348
+            ],
+            "ready": [
+              26,
+              1138.5346408420141
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              61,
+              1722.4525722927522
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 6090,
+        "fullPhaseWorst": [
+          3043,
+          184,
+          269
+        ],
+        "label": "nw-20-q1_10_1_0",
+        "last256": {
+          "badCauses": {},
+          "correct": 531200,
+          "failed": 0,
+          "hits": 532736,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            6344,
+            2075,
+            2081
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1803.220576926037,
+        "na": 0,
+        "nodes": 192,
+        "pages": 31,
+        "passes": 6539,
+        "peakVram": 0,
+        "reads": 35,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 6539,
+        "siteDrawsMax": 0,
+        "streak": 0,
+        "terminus": [
+          618.0,
+          637.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 13.748192681206596,
+          "mean": 6.326643423982182,
+          "median": 6.002644856770833,
+          "n": 6539,
+          "over": 813,
+          "p95": 10.851311916775172,
+          "p99": 11.580000406901041,
+          "streak": 34
+        },
+        "tri": 7168,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 167.77718305551306,
+            "total": 1097095
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 18,
+            "mean": 11.16332772595198,
+            "total": 72997
+          },
+          "terrainBags": {
+            "maximum": 18,
+            "mean": 11.239792017128002,
+            "total": 73497
+          },
+          "tri": {
+            "maximum": 7168,
+            "mean": 4523.522862823062,
+            "total": 29579316
+          }
+        },
+        "worst": [
+          4130,
+          1723,
+          1742
+        ]
+      }
+    },
+    "nw-20-q2_10_1_0": {
+      "terrainTimeA": {
+        "actors": 0,
+        "arm": "terrainTimeA",
+        "bytes": 614400,
+        "entry": [
+          {
+            "accepted": [
+              63,
+              1739.1359727647566
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 2196,
+                "k": 0,
+                "mainMs": 671.4007500542534,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.4007500542534,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 96,
+                "full": 66,
+                "good": 230,
+                "hits": 2227,
+                "k": 30,
+                "mainMs": 1188.5848524305554,
+                "panel": true,
+                "planned": 192,
+                "progress": 18,
+                "sinceRequestMs": 1188.5848524305554,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              42,
+              1388.7853088378904
+            ],
+            "ready": [
+              26,
+              1121.851355658637
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              62,
+              1722.4526197645396
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 4365,
+        "fullPhaseWorst": [
+          3040,
+          124,
+          417
+        ],
+        "label": "nw-20-q2_10_1_0",
+        "last256": {
+          "badCauses": {},
+          "correct": 531200,
+          "failed": 0,
+          "hits": 532736,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            6344,
+            2075,
+            2081
+          ]
+        },
+        "lost": 31,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1803.220576926037,
+        "na": 0,
+        "nodes": 192,
+        "pages": 30,
+        "passes": 5000,
+        "peakVram": 0,
+        "reads": 33,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 6538,
+        "siteDrawsMax": 0,
+        "streak": 819,
+        "terminus": [
+          618.0,
+          637.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 29.634301079644096,
+          "mean": 4.652029203503928,
+          "median": 4.226230197482639,
+          "n": 6538,
+          "over": 33,
+          "p95": 7.8812001546223955,
+          "p99": 8.497969597710505,
+          "streak": 17
+        },
+        "tri": 7166,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 114.39798103395533,
+            "total": 747934
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 18,
+            "mean": 8.109513612725603,
+            "total": 53020
+          },
+          "terrainBags": {
+            "maximum": 18,
+            "mean": 8.11486693178342,
+            "total": 53055
+          },
+          "tri": {
+            "maximum": 7166,
+            "mean": 3202.306056898134,
+            "total": 20936677
+          }
+        },
+        "worst": [
+          2998,
+          195,
+          489
+        ]
+      },
+      "terrainTimeB": {
+        "actors": 0,
+        "arm": "terrainTimeB",
+        "bytes": 651264,
+        "entry": [
+          {
+            "accepted": [
+              63,
+              1739.1359151204429
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 2196,
+                "k": 0,
+                "mainMs": 671.4006924099392,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.4006924099392,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 96,
+                "full": 66,
+                "good": 230,
+                "hits": 2227,
+                "k": 30,
+                "mainMs": 1188.5847880045576,
+                "panel": true,
+                "planned": 192,
+                "progress": 18,
+                "sinceRequestMs": 1188.5847880045576,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              42,
+              1388.7852478027346
+            ],
+            "ready": [
+              26,
+              1121.851287841797
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              62,
+              1722.452575683594
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 6089,
+        "fullPhaseWorst": [
+          3044,
+          184,
+          269
+        ],
+        "label": "nw-20-q2_10_1_0",
+        "last256": {
+          "badCauses": {},
+          "correct": 531200,
+          "failed": 0,
+          "hits": 532736,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            6344,
+            2075,
+            2081
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1803.220576926037,
+        "na": 0,
+        "nodes": 192,
+        "pages": 31,
+        "passes": 6538,
+        "peakVram": 0,
+        "reads": 35,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 6538,
+        "siteDrawsMax": 0,
+        "streak": 0,
+        "terminus": [
+          618.0,
+          637.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 13.78976101345486,
+          "mean": 6.3287016547458395,
+          "median": 6.004725138346354,
+          "n": 6538,
+          "over": 819,
+          "p95": 10.86228993733724,
+          "p99": 11.582066413031685,
+          "streak": 34
+        },
+        "tri": 7168,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 167.77347812786786,
+            "total": 1096903
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 18,
+            "mean": 11.162587947384521,
+            "total": 72981
+          },
+          "terrainBags": {
+            "maximum": 18,
+            "mean": 11.239063933924747,
+            "total": 73481
+          },
+          "tri": {
+            "maximum": 7168,
+            "mean": 4523.221168553075,
+            "total": 29572820
+          }
+        },
+        "worst": [
+          4131,
+          1723,
+          1742
+        ]
+      }
+    },
+    "nw-40-q1_10_1_0": {
+      "terrainTimeA": {
+        "actors": 0,
+        "arm": "terrainTimeA",
+        "bytes": 577536,
+        "entry": [
+          {
+            "accepted": [
+              63,
+              1739.1359795464407
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 2196,
+                "k": 0,
+                "mainMs": 671.4007500542534,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.4007500542534,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 96,
+                "full": 66,
+                "good": 230,
+                "hits": 2227,
+                "k": 30,
+                "mainMs": 1188.5848524305554,
+                "panel": true,
+                "planned": 192,
+                "progress": 18,
+                "sinceRequestMs": 1188.5848524305554,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              42,
+              1388.7853088378904
+            ],
+            "ready": [
+              26,
+              1121.851355658637
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              62,
+              1722.4526197645396
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 2423,
+        "fullPhaseWorst": [
+          1785,
+          124,
+          417
+        ],
+        "label": "nw-40-q1_10_1_0",
+        "last256": {
+          "badCauses": {},
+          "correct": 531200,
+          "failed": 0,
+          "hits": 532736,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            3744,
+            2075,
+            2081
+          ]
+        },
+        "lost": 10,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1803.220576926037,
+        "na": 0,
+        "nodes": 192,
+        "pages": 30,
+        "passes": 2930,
+        "peakVram": 0,
+        "reads": 31,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 3938,
+        "siteDrawsMax": 0,
+        "streak": 411,
+        "terminus": [
+          618.0,
+          637.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 19.333173963758682,
+          "mean": 4.8371393830046605,
+          "median": 4.527320014105903,
+          "n": 3938,
+          "over": 10,
+          "p95": 8.132777065700953,
+          "p99": 8.729163343641495,
+          "streak": 4
+        },
+        "tri": 7160,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 113.93854748603351,
+            "total": 448690
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 18,
+            "mean": 8.356780091416963,
+            "total": 32909
+          },
+          "terrainBags": {
+            "maximum": 18,
+            "mean": 8.361097003555104,
+            "total": 32926
+          },
+          "tri": {
+            "maximum": 7160,
+            "mean": 3309.7813610970034,
+            "total": 13033919
+          }
+        },
+        "worst": [
+          1743,
+          195,
+          489
+        ]
+      },
+      "terrainTimeB": {
+        "actors": 0,
+        "arm": "terrainTimeB",
+        "bytes": 632832,
+        "entry": [
+          {
+            "accepted": [
+              63,
+              1739.135921902127
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 2196,
+                "k": 0,
+                "mainMs": 671.4006924099392,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.4006924099392,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 96,
+                "full": 66,
+                "good": 230,
+                "hits": 2227,
+                "k": 30,
+                "mainMs": 1188.5848015679258,
+                "panel": true,
+                "planned": 192,
+                "progress": 18,
+                "sinceRequestMs": 1188.5848015679258,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              42,
+              1388.7852478027346
+            ],
+            "ready": [
+              26,
+              1121.851287841797
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              62,
+              1722.452575683594
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 3547,
+        "fullPhaseWorst": [
+          1789,
+          184,
+          269
+        ],
+        "label": "nw-40-q1_10_1_0",
+        "last256": {
+          "badCauses": {},
+          "correct": 531200,
+          "failed": 0,
+          "hits": 532736,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            3744,
+            2075,
+            2081
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1803.220576926037,
+        "na": 0,
+        "nodes": 192,
+        "pages": 31,
+        "passes": 3938,
+        "peakVram": 0,
+        "reads": 34,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 3938,
+        "siteDrawsMax": 0,
+        "streak": 0,
+        "terminus": [
+          618.0,
+          637.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 13.760111490885416,
+          "mean": 6.468344895122996,
+          "median": 6.060972425672743,
+          "n": 3938,
+          "over": 424,
+          "p95": 11.169639587402342,
+          "p99": 11.796980116102432,
+          "streak": 157
+        },
+        "tri": 7168,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 165.21660741493145,
+            "total": 650623
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 18,
+            "mean": 11.393092940578974,
+            "total": 44866
+          },
+          "terrainBags": {
+            "maximum": 18,
+            "mean": 11.458354494667343,
+            "total": 45123
+          },
+          "tri": {
+            "maximum": 7168,
+            "mean": 4619.583544946673,
+            "total": 18191920
+          }
+        },
+        "worst": [
+          2473,
+          1726,
+          1745
+        ]
+      }
+    },
+    "nw-40-q2_10_1_0": {
+      "terrainTimeA": {
+        "actors": 0,
+        "arm": "terrainTimeA",
+        "bytes": 577536,
+        "entry": [
+          {
+            "accepted": [
+              63,
+              1739.1359795464407
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 2196,
+                "k": 0,
+                "mainMs": 671.4007500542534,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.4007500542534,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 96,
+                "full": 66,
+                "good": 230,
+                "hits": 2227,
+                "k": 30,
+                "mainMs": 1188.5848524305554,
+                "panel": true,
+                "planned": 192,
+                "progress": 18,
+                "sinceRequestMs": 1188.5848524305554,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              42,
+              1388.7853088378904
+            ],
+            "ready": [
+              26,
+              1121.851355658637
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              62,
+              1722.4526197645396
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 2423,
+        "fullPhaseWorst": [
+          1785,
+          124,
+          417
+        ],
+        "label": "nw-40-q2_10_1_0",
+        "last256": {
+          "badCauses": {},
+          "correct": 531200,
+          "failed": 0,
+          "hits": 532736,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            3744,
+            2075,
+            2081
+          ]
+        },
+        "lost": 10,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1803.220576926037,
+        "na": 0,
+        "nodes": 192,
+        "pages": 30,
+        "passes": 2930,
+        "peakVram": 0,
+        "reads": 31,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 3938,
+        "siteDrawsMax": 0,
+        "streak": 411,
+        "terminus": [
+          618.0,
+          637.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 19.364793565538193,
+          "mean": 4.840113906597729,
+          "median": 4.538892957899305,
+          "n": 3938,
+          "over": 10,
+          "p95": 8.15664350721571,
+          "p99": 8.742548828125,
+          "streak": 4
+        },
+        "tri": 7160,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 113.93854748603351,
+            "total": 448690
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 18,
+            "mean": 8.356780091416963,
+            "total": 32909
+          },
+          "terrainBags": {
+            "maximum": 18,
+            "mean": 8.361097003555104,
+            "total": 32926
+          },
+          "tri": {
+            "maximum": 7160,
+            "mean": 3309.7813610970034,
+            "total": 13033919
+          }
+        },
+        "worst": [
+          1743,
+          195,
+          489
+        ]
+      },
+      "terrainTimeB": {
+        "actors": 0,
+        "arm": "terrainTimeB",
+        "bytes": 632832,
+        "entry": [
+          {
+            "accepted": [
+              63,
+              1739.135921902127
+            ],
+            "external500ms": {
+              "atOrAfter": {
+                "active": 0,
+                "full": 0,
+                "good": 0,
+                "hits": 2196,
+                "k": 0,
+                "mainMs": 671.4006924099392,
+                "panel": true,
+                "planned": 192,
+                "progress": 0,
+                "sinceRequestMs": 671.4006924099392,
+                "slots": 0
+              },
+              "prior": null,
+              "step30": {
+                "active": 96,
+                "full": 66,
+                "good": 230,
+                "hits": 2227,
+                "k": 30,
+                "mainMs": 1188.5848015679258,
+                "panel": true,
+                "planned": 192,
+                "progress": 18,
+                "sinceRequestMs": 1188.5848015679258,
+                "slots": 7
+              }
+            },
+            "firstG95": [
+              42,
+              1388.7852478027346
+            ],
+            "ready": [
+              26,
+              1121.851287841797
+            ],
+            "requestMainMs": 0.0,
+            "reveal": [
+              62,
+              1722.452575683594
+            ],
+            "start": 0
+          }
+        ],
+        "fullPhase": 3547,
+        "fullPhaseWorst": [
+          1789,
+          184,
+          269
+        ],
+        "label": "nw-40-q2_10_1_0",
+        "last256": {
+          "badCauses": {},
+          "correct": 531200,
+          "failed": 0,
+          "hits": 532736,
+          "longest": 0,
+          "na": 0,
+          "passed": 256,
+          "worst": [
+            3744,
+            2075,
+            2081
+          ]
+        },
+        "lost": 0,
+        "maxSeam": 3.0517578125e-05,
+        "metres": 1803.220576926037,
+        "na": 0,
+        "nodes": 192,
+        "pages": 31,
+        "passes": 3938,
+        "peakVram": 0,
+        "reads": 34,
+        "rejected": 0,
+        "reread": 0,
+        "shown": 3938,
+        "siteDrawsMax": 0,
+        "streak": 0,
+        "terminus": [
+          618.0,
+          637.0,
+          0,
+          4294967295
+        ],
+        "time": {
+          "maximum": 13.892066107855904,
+          "mean": 6.463176376198977,
+          "median": 6.074252658420139,
+          "n": 3938,
+          "over": 420,
+          "p95": 11.15579003228081,
+          "p99": 11.808058878580729,
+          "streak": 91
+        },
+        "tri": 7168,
+        "visibleWork": {
+          "n": {
+            "maximum": 192,
+            "mean": 165.21660741493145,
+            "total": 650623
+          },
+          "objectBags": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "packets": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "qwords": {
+            "maximum": 0,
+            "mean": 0.0,
+            "total": 0
+          },
+          "seq": {
+            "maximum": 18,
+            "mean": 11.393092940578974,
+            "total": 44866
+          },
+          "terrainBags": {
+            "maximum": 18,
+            "mean": 11.458354494667343,
+            "total": 45123
+          },
+          "tri": {
+            "maximum": 7168,
+            "mean": 4619.583544946673,
+            "total": 18191920
+          }
+        },
+        "worst": [
+          2473,
+          1726,
+          1745
+        ]
+      }
+    }
+  }
+}
