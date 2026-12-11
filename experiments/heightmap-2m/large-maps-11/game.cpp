@@ -355,7 +355,17 @@ int main(){
 #endif
         [[maybe_unused]] U released=stamp();
         if(parts)scene.release();
+#if H7_LOG==1
+        // The lean timing program has no validation CRC. Record the panel
+        // separately without adding a timer read to steady-state play.
+        if(arrival.pending){
+            U releasedModels=stamp();
+            arrival.panel();
+            scene.signature=stamp()-releasedModels;
+        }else scene.signature=0;
+#else
         if(arrival.pending)arrival.panel();
+#endif
         U finished=stamp();
         owned=false;
         tx::finish();

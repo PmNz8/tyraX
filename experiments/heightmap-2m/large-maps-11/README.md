@@ -6,6 +6,10 @@ The original disc reached frame 900. A fresh short run at 40 m/s took 7.965 ms o
 
 ## Screening
 
+The final panel shows four colours at step 23, including both the H2 mark and the filled portion of the bar. The standard release (7f2676f1) reached frame 900 from its own DVD and revealed the world at step 85. The cold timed run passed 143/220 including the hidden surface and all 129 visible updates. A superseded optical completion was discarded in the relocation case. All six observed entry windows on the selected path had zero visible geometry failures in the initial check.
+
+The timing-only meter uses the validation signature word, otherwise zero, for panel ticks in four separate entry checks. Subtract these ticks once from the inclusive last release when separating panel work. In the normal timing builds the last span includes the panel. The steady course, ordinary release and geometric witness code do not acquire a new timer read. Use live for the standard paired tests and reserve meter for the breakdown.
+
 The initial 220-step controls showed continuous geometry from step 108 in stage 10, 96 with the local gate and 77 with the optical sweep. The first panel test showed only its background in GS memory. Use explicit untextured GS sprites and check the whole progress bar before freezing the build. Retain the sweep for qualification, subject to stability and contact tests.
 
 Compare an explicit local gate plus immutable map samples (entry 1) with the same gate and a coarse-to-fine optical sweep after the first contact page (entry 3). The optional programs share the original camera, 2 m grid, terrain phases, animation and unmodified scene package. Derive a separate point table from the pinned height field for the existing building centres. Check clearance against the actual cut before accepting the result.
