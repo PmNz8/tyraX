@@ -46,8 +46,8 @@ def source(strategy,logger,render):
         scale={3:1.,4:.4,5:.65,6:.80,7:.2}.get(strategy,.4)
         picker=change(picker,"std::min(96.,h/std::tan(std::max(45.,pitch)*rad))",
             f"{scale}*std::min(96.,h/std::tan(std::max(45.,pitch)*rad))")
-        if strategy in (8,9,10):
-            floor={8:80,9:112,10:136}[strategy]
+        if strategy in (8,9,10,11):
+            floor={8:80,9:112,10:136,11:80}[strategy]
             picker=change(picker,"        alt=h;",f"""        if(h<64){{
             // Count the part of a 512 m local neighbourhood inside the finite world.
             // Keep a minimum for inward views. Interior plans retain all available slots.
@@ -68,6 +68,16 @@ def source(strategy,logger,render):
             return;
         }""")
         budget=change(budget,"        if(!m.overflow)return;","        if(!m.overflow)return;\n        overflowLast=s.cam.cap==7168;")
+        if strategy==11:
+            budget=change(budget,"        overflowLast=s.cam.cap==7168;",
+                """        overflowLast=s.cam.cap==7168;
+        if(protect&&overflowLast){
+            // The first saturated full cover has already been packed once.
+            // Compute costs for this publication and emit its fitting prefix once.
+            s.reusedTriangles=0;
+            indexed();
+            return;
+        }""")
         files["budget.hpp"]=budget.encode()
     game=files["game.cpp"].decode()
     game=change(game,'#include "pilot.hpp"','#include "pilot.hpp"\n#include "edge13.hpp"')
