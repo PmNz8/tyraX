@@ -42,14 +42,19 @@ def sources(variant, logger, render, contact, routes):
         prefix=change(prefix,"I t=s.at(e,i,j),end=", "I t=s.childSlot(owner,e,i,j),end=")
         a=prefix.index("    if(mask){");b=prefix.index("    if(t>=0)",a)
         files["prefix.hpp"]=(prefix[:a]+include("prefix14.inc")+prefix[b:]).encode()
-        if variant>=2:
-            surface=change(surface,"    I complete=0,reusedTriangles=0;", "    I complete=0,reusedTriangles=0;")
+        if variant==2:
             surface=change(surface,"    double dx=0","    struct SavedLeaf {U key,shape; I frame,offset,count;};\n    SavedLeaf previousLeaf[81+4*Max]{};\n    Record* previousBank=nullptr;\n    bool permitRead=false;\n    double dx=0")
             surface=change(surface,"        if(c.reset){","        permitRead=!c.reset;\n        if(c.reset){\n            for(auto& entry:previousLeaf)entry.frame=-1;\n        }\n        if(c.reset){")
             surface=change(surface,"        if constexpr(Stats)m.stored+=32",include("reuse14.inc")+"        if constexpr(Stats)m.stored+=32")
             surface=change(surface,"        if(full)last.count=m.sent-last.offset;\n#endif","        if(full)last.count=m.sent-last.offset;\n#endif\n        if(cacheable)last.count=m.sent-beginTriangle;")
             surface=change(surface,"        if constexpr(!Stats)return;\n        m.packets=", "        previousBank=stream;permitRead=false;\n        if constexpr(!Stats)return;\n        m.packets=")
+        if variant>=3:
+            marker="        for(I z=0;z<4;z++)for(I x=0;x<4;x++){\n#if H5_DIRECT"
+            surface=change(surface,marker,include("grid14.inc")+marker)
         files["surface.hpp"]=surface.encode()
+    if routes=="profile":
+        import profile14
+        profile14.apply(files)
     if contact:
         import contact14
         contact14.apply(files)

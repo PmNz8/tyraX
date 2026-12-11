@@ -8,3 +8,5 @@ The paired historical comparison retains the same camera and actor controls. Exp
 
 The first candidate reuses published parent and adjacent slot identities, classifies the two exposed child edges once per leaf and reads interior height grids directly on prefix cuts. The second additionally retains previously emitted triangles when the leaf ID, mask, stitches, collapsed edges, height update, bank and unwritten byte interval all agree. Both retain the exact seven-step prefix search and its contact-first rank.
 
+The third emitter expands shared tile vertices once per visible tile. A separate profile build records the inclusive order, index and emission cycles, range and leaf visits and pack calls without entering the timing qualification. The optional contact experiment enforces support under all 287 posed vertices during low flight and landing and re-aims the chase view if terrain raises the eye. Historical timing pairs disable that experiment.
+
