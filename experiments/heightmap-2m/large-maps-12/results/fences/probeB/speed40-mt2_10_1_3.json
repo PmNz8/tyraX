@@ -1,0 +1,659 @@
+{
+  "counts": {
+    "dropped": 0,
+    "overFive": 2,
+    "overOne": 2,
+    "overQuarter": 164,
+    "saved": 4,
+    "total": 1367
+  },
+  "guestPlay": {
+    "align": {
+      "maximum": 0.4746670193142361,
+      "mean": 0.14505843309207678,
+      "median": 0.1142001681857639,
+      "n": 1187,
+      "over": 0,
+      "p95": 0.32169698079427084,
+      "p99": 0.3792173258463546,
+      "streak": 0
+    },
+    "clear": {
+      "maximum": 0.000152587890625,
+      "mean": 0.000152587890625,
+      "median": 0.000152587890625,
+      "n": 1187,
+      "over": 0,
+      "p95": 0.000152587890625,
+      "p99": 0.000152587890625,
+      "streak": 0
+    },
+    "end": {
+      "maximum": 10.747450086805555,
+      "mean": 8.976525894903482,
+      "median": 8.971181233723959,
+      "n": 1187,
+      "over": 1187,
+      "p95": 9.973715888129341,
+      "p99": 10.355594482421878,
+      "streak": 1187
+    },
+    "finishWait": {
+      "maximum": 0.4649658203125,
+      "mean": 0.13535723409034067,
+      "median": 0.10449896918402778,
+      "n": 1187,
+      "over": 0,
+      "p95": 0.31199578179253473,
+      "p99": 0.3695161268446185,
+      "streak": 0
+    },
+    "interval": {
+      "maximum": 16.72547064887153,
+      "mean": 16.68334909232158,
+      "median": 16.683349609375,
+      "n": 1187,
+      "over": 1187,
+      "p95": 16.683363172743057,
+      "p99": 16.713079562717013,
+      "streak": 1187
+    },
+    "request": {
+      "maximum": 0.009548611111111112,
+      "mean": 0.009548611111111112,
+      "median": 0.009548611111111112,
+      "n": 1187,
+      "over": 0,
+      "p95": 0.009548611111111112,
+      "p99": 0.009548611111111112,
+      "streak": 0
+    },
+    "service": {
+      "maximum": 10.221045600043404,
+      "mean": 7.652097972515291,
+      "median": 7.65583970811632,
+      "n": 1187,
+      "over": 1187,
+      "p95": 8.632677205403645,
+      "p99": 9.312005072699655,
+      "streak": 1187
+    }
+  },
+  "host": {
+    "callbackMaxMs": 31.13359999952081,
+    "callbackSumMs": 4657.392699995398,
+    "markers": 13,
+    "sampleIntervalsMs": {
+      "maximum": 46.95999999967171,
+      "mean": 37.58753820754447,
+      "median": 36.99955000047339,
+      "n": 212,
+      "over": 0,
+      "p95": 43.743044999882834,
+      "p99": 46.04158699969048,
+      "streak": 0
+    },
+    "samples": 213
+  },
+  "samples": [
+    {
+      "batches": 1164,
+      "busMs": 6.645833333333333,
+      "eeMs": 6.64717271592882,
+      "five": {
+        "activePath": 0,
+        "bus": 106183424,
+        "cpu": 249066969,
+        "csr": 1427857412,
+        "dma": 1879048389,
+        "done": false,
+        "gif": 0,
+        "gifWords": 0,
+        "vif": 192,
+        "vifDma": false,
+        "vifWords": 0
+      },
+      "guest": {
+        "actor": 568,
+        "clearMs": 0.000152587890625,
+        "drainMs": 0.00543212890625,
+        "endMs": 3.930911593967014,
+        "inflight": 1,
+        "installed": 4294967295,
+        "intervalMs": 16.689571804470486,
+        "io": 618600,
+        "issued": 5,
+        "materials": 3,
+        "objects": 636,
+        "published": 0,
+        "requestMs": 0.009548611111111112,
+        "serviceMs": 12.758199055989584,
+        "step": -180,
+        "tri": 318,
+        "waitMs": 6.648718939887153
+      },
+      "hostSamplesAtLogDelivery": [
+        [
+          2.0110758000000715,
+          {
+            "15708": 875.0
+          }
+        ],
+        [
+          2.0531221999999616,
+          {
+            "15708": 921.875,
+            "16168": 875.0
+          }
+        ],
+        [
+          2.0971554999996442,
+          {
+            "15708": 968.75,
+            "16168": 906.25
+          }
+        ]
+      ],
+      "k": 0,
+      "longestGap": 1789,
+      "nearestHostMarker": [
+        0,
+        2.0531221999999616,
+        1.9398
+      ],
+      "one": {
+        "activePath": 0,
+        "bus": 105593600,
+        "cpu": 247887375,
+        "csr": 1427857412,
+        "dma": 1879048389,
+        "done": false,
+        "gif": 0,
+        "gifWords": 0,
+        "vif": 192,
+        "vifDma": false,
+        "vifWords": 0
+      },
+      "polls": 149055,
+      "quarter": {
+        "activePath": 0,
+        "bus": 105482496,
+        "cpu": 247665392,
+        "csr": 1427857412,
+        "dma": 1879048389,
+        "done": false,
+        "gif": 0,
+        "gifWords": 0,
+        "vif": 192,
+        "vifDma": false,
+        "vifWords": 0
+      },
+      "ready": {
+        "activePath": 0,
+        "bus": 106425600,
+        "cpu": 249551723,
+        "csr": 1427857414,
+        "dma": 1879048389,
+        "done": true,
+        "gif": 0,
+        "gifWords": 0,
+        "vif": 192,
+        "vifDma": false,
+        "vifWords": 0
+      },
+      "sent": {
+        "activePath": 0,
+        "bus": 105445632,
+        "cpu": 247591392,
+        "csr": 1427857408,
+        "dma": 1879048389,
+        "done": false,
+        "gif": 0,
+        "gifWords": 0,
+        "vif": 192,
+        "vifDma": false,
+        "vifWords": 0
+      },
+      "ticks": 1960331
+    },
+    {
+      "batches": 1112,
+      "busMs": 6.352430555555555,
+      "eeMs": 6.352878146701389,
+      "five": {
+        "activePath": 0,
+        "bus": 138305280,
+        "cpu": 313310711,
+        "csr": 1427857412,
+        "dma": 1879048389,
+        "done": false,
+        "gif": 0,
+        "gifWords": 0,
+        "vif": 192,
+        "vifDma": false,
+        "vifWords": 0
+      },
+      "guest": {
+        "actor": 568,
+        "clearMs": 0.000152587890625,
+        "drainMs": 0.00543212890625,
+        "endMs": 3.2674391004774304,
+        "inflight": 1,
+        "installed": 100671489,
+        "intervalMs": 16.68350558810764,
+        "io": 83906563,
+        "issued": 6,
+        "materials": 3,
+        "objects": 636,
+        "published": 12,
+        "requestMs": 0.009548611111111112,
+        "serviceMs": 13.37060546875,
+        "step": -172,
+        "tri": 563,
+        "waitMs": 6.354088677300347
+      },
+      "hostSamplesAtLogDelivery": [
+        [
+          2.0531221999999616,
+          {
+            "15708": 921.875,
+            "16168": 875.0
+          }
+        ],
+        [
+          2.0971554999996442,
+          {
+            "15708": 968.75,
+            "16168": 906.25
+          }
+        ],
+        [
+          2.1403230999994776,
+          {
+            "10568": 31.25,
+            "14380": 31.25,
+            "15708": 1000.0,
+            "2880": 15.625
+          }
+        ]
+      ],
+      "k": 8,
+      "longestGap": 1788,
+      "nearestHostMarker": [
+        8,
+        2.0971554999996442,
+        1.9831
+      ],
+      "one": {
+        "activePath": 0,
+        "bus": 137715456,
+        "cpu": 312131118,
+        "csr": 1427857412,
+        "dma": 1879048389,
+        "done": false,
+        "gif": 0,
+        "gifWords": 0,
+        "vif": 192,
+        "vifDma": false,
+        "vifWords": 0
+      },
+      "polls": 142443,
+      "quarter": {
+        "activePath": 0,
+        "bus": 137604352,
+        "cpu": 311909136,
+        "csr": 1427857412,
+        "dma": 1879048389,
+        "done": false,
+        "gif": 0,
+        "gifWords": 0,
+        "vif": 192,
+        "vifDma": false,
+        "vifWords": 0
+      },
+      "ready": {
+        "activePath": 0,
+        "bus": 138504192,
+        "cpu": 313708677,
+        "csr": 1427857414,
+        "dma": 1879048389,
+        "done": true,
+        "gif": 0,
+        "gifWords": 0,
+        "vif": 192,
+        "vifDma": false,
+        "vifWords": 0
+      },
+      "sent": {
+        "activePath": 0,
+        "bus": 137567488,
+        "cpu": 311835137,
+        "csr": 1427857412,
+        "dma": 1879048389,
+        "done": false,
+        "gif": 0,
+        "gifWords": 0,
+        "vif": 192,
+        "vifDma": false,
+        "vifWords": 0
+      },
+      "ticks": 1873540
+    },
+    {
+      "batches": 28,
+      "busMs": 0.16145833333333334,
+      "eeMs": 0.161712646484375,
+      "five": {
+        "activePath": 0,
+        "bus": 0,
+        "cpu": 0,
+        "csr": 0,
+        "dma": 0,
+        "done": false,
+        "gif": 0,
+        "gifWords": 0,
+        "vif": 0,
+        "vifDma": false,
+        "vifWords": 0
+      },
+      "guest": {
+        "actor": 568,
+        "clearMs": 0.000152587890625,
+        "drainMs": 0.00543212890625,
+        "endMs": 8.967383490668404,
+        "inflight": 1,
+        "installed": 4294967295,
+        "intervalMs": 16.68334282769097,
+        "io": 4294967295,
+        "issued": 18,
+        "materials": 3,
+        "objects": 662,
+        "published": 0,
+        "requestMs": 0.009548611111111112,
+        "serviceMs": 7.662146674262153,
+        "step": 320,
+        "tri": 5696,
+        "waitMs": 0.1629062228732639
+      },
+      "k": 500,
+      "longestGap": 1788,
+      "nearestHostMarker": [
+        480,
+        4.279170499999964,
+        4.1632
+      ],
+      "one": {
+        "activePath": 0,
+        "bus": 0,
+        "cpu": 0,
+        "csr": 0,
+        "dma": 0,
+        "done": false,
+        "gif": 0,
+        "gifWords": 0,
+        "vif": 0,
+        "vifDma": false,
+        "vifWords": 0
+      },
+      "polls": 3626,
+      "quarter": {
+        "activePath": 0,
+        "bus": 0,
+        "cpu": 0,
+        "csr": 0,
+        "dma": 0,
+        "done": false,
+        "gif": 0,
+        "gifWords": 0,
+        "vif": 0,
+        "vifDma": false,
+        "vifWords": 0
+      },
+      "ready": {
+        "activePath": 0,
+        "bus": 1350469632,
+        "cpu": 2737639643,
+        "csr": 1427857414,
+        "dma": 1879048389,
+        "done": true,
+        "gif": 0,
+        "gifWords": 0,
+        "vif": 64,
+        "vifDma": false,
+        "vifWords": 0
+      },
+      "sent": {
+        "activePath": 0,
+        "bus": 1350445824,
+        "cpu": 2737591952,
+        "csr": 1427857408,
+        "dma": 1879048389,
+        "done": false,
+        "gif": 0,
+        "gifWords": 0,
+        "vif": 64,
+        "vifDma": false,
+        "vifWords": 0
+      },
+      "ticks": 47691
+    },
+    {
+      "batches": 13,
+      "busMs": 0.0763888888888889,
+      "eeMs": 0.07543267144097222,
+      "five": {
+        "activePath": 0,
+        "bus": 0,
+        "cpu": 0,
+        "csr": 0,
+        "dma": 0,
+        "done": false,
+        "gif": 0,
+        "gifWords": 0,
+        "vif": 0,
+        "vifDma": false,
+        "vifWords": 0
+      },
+      "guest": {
+        "actor": 568,
+        "clearMs": 0.000152587890625,
+        "drainMs": 0.00543212890625,
+        "endMs": 9.60703870985243,
+        "inflight": 1,
+        "installed": 4294967295,
+        "intervalMs": 16.68335639105903,
+        "io": 4294967295,
+        "issued": 13,
+        "materials": 3,
+        "objects": 762,
+        "published": 1,
+        "requestMs": 0.009548611111111112,
+        "serviceMs": 7.023057725694445,
+        "step": 820,
+        "tri": 3616,
+        "waitMs": 0.0766262478298611
+      },
+      "k": 1000,
+      "longestGap": 1788,
+      "nearestHostMarker": [
+        960,
+        6.3211906999995335,
+        6.2217
+      ],
+      "one": {
+        "activePath": 0,
+        "bus": 0,
+        "cpu": 0,
+        "csr": 0,
+        "dma": 0,
+        "done": false,
+        "gif": 0,
+        "gifWords": 0,
+        "vif": 0,
+        "vifDma": false,
+        "vifWords": 0
+      },
+      "polls": 1686,
+      "quarter": {
+        "activePath": 0,
+        "bus": 0,
+        "cpu": 0,
+        "csr": 0,
+        "dma": 0,
+        "done": false,
+        "gif": 0,
+        "gifWords": 0,
+        "vif": 0,
+        "vifDma": false,
+        "vifWords": 0
+      },
+      "ready": {
+        "activePath": 0,
+        "bus": 2580408064,
+        "cpu": 902548937,
+        "csr": 1427857414,
+        "dma": 1879048389,
+        "done": true,
+        "gif": 0,
+        "gifWords": 0,
+        "vif": 64,
+        "vifDma": false,
+        "vifWords": 0
+      },
+      "sent": {
+        "activePath": 0,
+        "bus": 2580396800,
+        "cpu": 902526691,
+        "csr": 1427857408,
+        "dma": 1879048389,
+        "done": false,
+        "gif": 0,
+        "gifWords": 0,
+        "vif": 64,
+        "vifDma": false,
+        "vifWords": 0
+      },
+      "ticks": 22246
+    }
+  ],
+  "worst": {
+    "batches": 1164,
+    "busMs": 6.645833333333333,
+    "eeMs": 6.64717271592882,
+    "five": {
+      "activePath": 0,
+      "bus": 106183424,
+      "cpu": 249066969,
+      "csr": 1427857412,
+      "dma": 1879048389,
+      "done": false,
+      "gif": 0,
+      "gifWords": 0,
+      "vif": 192,
+      "vifDma": false,
+      "vifWords": 0
+    },
+    "guest": {
+      "actor": 568,
+      "clearMs": 0.000152587890625,
+      "drainMs": 0.00543212890625,
+      "endMs": 3.930911593967014,
+      "inflight": 1,
+      "installed": 4294967295,
+      "intervalMs": 16.689571804470486,
+      "io": 618600,
+      "issued": 5,
+      "materials": 3,
+      "objects": 636,
+      "published": 0,
+      "requestMs": 0.009548611111111112,
+      "serviceMs": 12.758199055989584,
+      "step": -180,
+      "tri": 318,
+      "waitMs": 6.648718939887153
+    },
+    "hostSamplesAtLogDelivery": [
+      [
+        2.0110758000000715,
+        {
+          "15708": 875.0
+        }
+      ],
+      [
+        2.0531221999999616,
+        {
+          "15708": 921.875,
+          "16168": 875.0
+        }
+      ],
+      [
+        2.0971554999996442,
+        {
+          "15708": 968.75,
+          "16168": 906.25
+        }
+      ]
+    ],
+    "k": 0,
+    "longestGap": 1789,
+    "nearestHostMarker": [
+      0,
+      2.0531221999999616,
+      1.9398
+    ],
+    "one": {
+      "activePath": 0,
+      "bus": 105593600,
+      "cpu": 247887375,
+      "csr": 1427857412,
+      "dma": 1879048389,
+      "done": false,
+      "gif": 0,
+      "gifWords": 0,
+      "vif": 192,
+      "vifDma": false,
+      "vifWords": 0
+    },
+    "polls": 149055,
+    "quarter": {
+      "activePath": 0,
+      "bus": 105482496,
+      "cpu": 247665392,
+      "csr": 1427857412,
+      "dma": 1879048389,
+      "done": false,
+      "gif": 0,
+      "gifWords": 0,
+      "vif": 192,
+      "vifDma": false,
+      "vifWords": 0
+    },
+    "ready": {
+      "activePath": 0,
+      "bus": 106425600,
+      "cpu": 249551723,
+      "csr": 1427857414,
+      "dma": 1879048389,
+      "done": true,
+      "gif": 0,
+      "gifWords": 0,
+      "vif": 192,
+      "vifDma": false,
+      "vifWords": 0
+    },
+    "sent": {
+      "activePath": 0,
+      "bus": 105445632,
+      "cpu": 247591392,
+      "csr": 1427857408,
+      "dma": 1879048389,
+      "done": false,
+      "gif": 0,
+      "gifWords": 0,
+      "vif": 192,
+      "vifDma": false,
+      "vifWords": 0
+    },
+    "ticks": 1960331
+  }
+}

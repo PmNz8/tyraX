@@ -1,0 +1,2086 @@
+{
+  "source": "881947be4eb8bad56ffc0408a8a2f543f572a9f7d773ad2aa06a5cfdd7a16c0a",
+  "windows": [
+    {
+      "accepted": null,
+      "all": {
+        "fullPhase": 132,
+        "geometric": 143,
+        "maxEye": {
+          "peak": [
+            0.05119675397872925,
+            28
+          ],
+          "span": 0.5203745365142822,
+          "travel": 0.6899968385696411
+        },
+        "maxRoot": {
+          "peak": [
+            0.0511932373046875,
+            29
+          ],
+          "span": 0.5203704833984375,
+          "travel": 0.69000244140625
+        },
+        "maxSurface": {
+          "peak": [
+            0.05119675397872925,
+            28
+          ],
+          "span": 0.5203745365142822,
+          "travel": 0.6899968385696411
+        },
+        "n": 220
+      },
+      "enabled": {
+        "actor": 139.80010986328125,
+        "atMs": 2206.0148925781264,
+        "eye": 143.80668063867526,
+        "i": 92,
+        "k": 92,
+        "local": null,
+        "mainMs": 2206.0148925781264,
+        "npages": 21,
+        "objects": 13,
+        "progress": 0,
+        "source": 129.80011749267578,
+        "surface": 129.80011749267578
+      },
+      "externalDeadline": {
+        "atOrAfter": {
+          "geom": false,
+          "i": 0,
+          "k": 0,
+          "ms": 671.1449042426216,
+          "panel": true,
+          "phase": false,
+          "sites": 13
+        },
+        "prior": null,
+        "step30": {
+          "geom": false,
+          "i": 30,
+          "k": 30,
+          "ms": 1171.6462809244792,
+          "panel": true,
+          "phase": false,
+          "sites": 13
+        }
+      },
+      "first": {
+        "actor": 139.44937133789062,
+        "atMs": 671.1449042426216,
+        "eye": 143.45592840421634,
+        "i": 0,
+        "k": 0,
+        "local": [
+          120,
+          0
+        ],
+        "mainMs": 671.1449042426216,
+        "npages": 0,
+        "objects": 13,
+        "progress": 0,
+        "source": null,
+        "surface": 129.44936525821686
+      },
+      "firstCompleteDemand": {
+        "actor": 139.80010986328125,
+        "atMs": 2055.864752875435,
+        "eye": 143.80668063867526,
+        "i": 83,
+        "k": 83,
+        "local": [
+          120,
+          85
+        ],
+        "mainMs": 2055.864752875435,
+        "npages": 21,
+        "objects": 13,
+        "progress": 70,
+        "source": 129.80011749267578,
+        "surface": 129.80011749267578
+      },
+      "firstContact": {
+        "actor": 139.56288146972656,
+        "atMs": 1054.862531873915,
+        "eye": 143.56944637406306,
+        "i": 23,
+        "k": 23,
+        "local": [
+          120,
+          0
+        ],
+        "mainMs": 1054.862531873915,
+        "npages": 5,
+        "objects": 13,
+        "progress": 0,
+        "source": 129.80011749267578,
+        "surface": 129.56288322806358
+      },
+      "firstGeometry": {
+        "actor": 139.8003387451172,
+        "atMs": 1955.7643839518237,
+        "eye": 143.80690189111667,
+        "i": 77,
+        "k": 77,
+        "local": [
+          120,
+          78
+        ],
+        "mainMs": 1955.7643839518237,
+        "npages": 19,
+        "objects": 13,
+        "progress": 65,
+        "source": 129.80011749267578,
+        "surface": 129.8003387451172
+      },
+      "firstHeight": {
+        "actor": 139.44937133789062,
+        "atMs": 787.9283582899305,
+        "eye": 143.45592840421634,
+        "i": 7,
+        "k": 7,
+        "local": [
+          120,
+          0
+        ],
+        "mainMs": 787.9283582899305,
+        "npages": 1,
+        "objects": 13,
+        "progress": 0,
+        "source": 129.80011749267578,
+        "surface": 129.44936525821686
+      },
+      "firstInstalled": {
+        "geom": false,
+        "i": 7,
+        "ioBoundsMs": [
+          771.344248453776,
+          772.0565321180555
+        ],
+        "k": 7,
+        "ms": 787.9283582899305,
+        "panel": true,
+        "phase": false,
+        "sites": 13
+      },
+      "firstObjects": {
+        "actor": 139.80010986328125,
+        "atMs": 2189.331546359593,
+        "eye": 143.80668063867526,
+        "i": 91,
+        "k": 91,
+        "local": [
+          120,
+          120
+        ],
+        "mainMs": 2189.331546359593,
+        "npages": 21,
+        "objects": 13,
+        "progress": 100,
+        "source": 129.80011749267578,
+        "surface": 129.80011749267578
+      },
+      "firstPhase": {
+        "actor": 139.80010986328125,
+        "atMs": 2139.2815043131523,
+        "eye": 143.80668063867526,
+        "i": 88,
+        "k": 88,
+        "local": [
+          120,
+          112
+        ],
+        "mainMs": 2139.2815043131523,
+        "npages": 21,
+        "objects": 13,
+        "progress": 93,
+        "source": 129.80011749267578,
+        "surface": 129.80011749267578
+      },
+      "firstRequest": null,
+      "firstWorld": {
+        "actor": 139.80010986328125,
+        "atMs": 2189.331546359593,
+        "eye": 143.80668063867526,
+        "i": 91,
+        "k": 91,
+        "local": [
+          120,
+          120
+        ],
+        "mainMs": 2189.331546359593,
+        "npages": 21,
+        "objects": 13,
+        "progress": 100,
+        "source": 129.80011749267578,
+        "surface": 129.80011749267578
+      },
+      "hidden": 91,
+      "holds": [],
+      "intervalToFirstMs": 16.6895751953125,
+      "lateCompletions": 0,
+      "maxAppliedOverCurrentCommand": 0,
+      "maxCommandDistance": 0,
+      "preparation": {
+        "elapsed": 1518.192867702908,
+        "interval": {
+          "maximum": 16.683546278211807,
+          "mean": 16.68336991675106,
+          "n": 90,
+          "over": 0,
+          "p95": 16.68349880642361,
+          "p99": 16.683516099717885,
+          "pct": 0.0,
+          "streak": 0
+        },
+        "lost": 0,
+        "objects": {
+          "max": 13,
+          "mean": 13,
+          "min": 13
+        },
+        "service": {
+          "maximum": 13.153876410590279,
+          "mean": 8.147986331702151,
+          "n": 91,
+          "over": 0,
+          "p95": 11.961778428819445,
+          "p99": 13.060230170355903,
+          "pct": 0.0,
+          "streak": 0
+        },
+        "triangles": {
+          "max": 6567,
+          "mean": 3411.043956043956,
+          "min": 318
+        }
+      },
+      "requestMs": 0,
+      "shown": {
+        "fullPhase": 129,
+        "geometric": 129,
+        "maxEye": {
+          "peak": [
+            0.0,
+            219
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxRoot": {
+          "peak": [
+            0.0,
+            219
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxSurface": {
+          "peak": [
+            0.0,
+            219
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "n": 129
+      },
+      "stableGeometry": {
+        "actor": 139.8003387451172,
+        "atMs": 1955.7643839518237,
+        "eye": 143.80690189111667,
+        "i": 77,
+        "k": 77,
+        "local": [
+          120,
+          78
+        ],
+        "mainMs": 1955.7643839518237,
+        "npages": 19,
+        "objects": 13,
+        "progress": 65,
+        "source": 129.80011749267578,
+        "surface": 129.8003387451172
+      },
+      "stablePhase": {
+        "actor": 139.80010986328125,
+        "atMs": 2139.2815043131523,
+        "eye": 143.80668063867526,
+        "i": 88,
+        "k": 88,
+        "local": [
+          120,
+          112
+        ],
+        "mainMs": 2139.2815043131523,
+        "npages": 21,
+        "objects": 13,
+        "progress": 93,
+        "source": 129.80011749267578,
+        "surface": 129.80011749267578
+      },
+      "stableUntilMove": {
+        "actor": 139.80010986328125,
+        "atMs": 2139.2815043131523,
+        "eye": 143.80668063867526,
+        "i": 88,
+        "k": 88,
+        "local": [
+          120,
+          112
+        ],
+        "mainMs": 2139.2815043131523,
+        "npages": 21,
+        "objects": 13,
+        "progress": 93,
+        "source": 129.80011749267578,
+        "surface": 129.80011749267578
+      },
+      "stationary": {
+        "fullPhase": 132,
+        "geometric": 143,
+        "maxEye": {
+          "peak": [
+            0.05119675397872925,
+            28
+          ],
+          "span": 0.5203745365142822,
+          "travel": 0.6899968385696411
+        },
+        "maxRoot": {
+          "peak": [
+            0.0511932373046875,
+            29
+          ],
+          "span": 0.5203704833984375,
+          "travel": 0.69000244140625
+        },
+        "maxSurface": {
+          "peak": [
+            0.05119675397872925,
+            28
+          ],
+          "span": 0.5203745365142822,
+          "travel": 0.6899968385696411
+        },
+        "n": 220
+      },
+      "visibleStationary": {
+        "fullPhase": 129,
+        "geometric": 129,
+        "maxEye": {
+          "peak": [
+            0.0,
+            219
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxRoot": {
+          "peak": [
+            0.0,
+            219
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxSurface": {
+          "peak": [
+            0.0,
+            219
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "n": 129
+      },
+      "world": {
+        "elapsed": 2152.152092827691,
+        "interval": {
+          "maximum": 16.683363172743057,
+          "mean": 16.683349556803805,
+          "n": 129,
+          "over": 0,
+          "p95": 16.683359781901043,
+          "p99": 16.683363172743057,
+          "pct": 0.0,
+          "streak": 0
+        },
+        "lost": 0,
+        "objects": {
+          "max": 13,
+          "mean": 13,
+          "min": 13
+        },
+        "service": {
+          "maximum": 9.590861002604166,
+          "mean": 7.1536967485347365,
+          "n": 129,
+          "over": 0,
+          "p95": 7.24613783094618,
+          "p99": 7.293047417534722,
+          "pct": 0.0,
+          "streak": 0
+        },
+        "triangles": {
+          "max": 6567,
+          "mean": 6567,
+          "min": 6567
+        }
+      }
+    },
+    {
+      "accepted": null,
+      "all": {
+        "fullPhase": 198,
+        "geometric": 212,
+        "maxEye": {
+          "peak": [
+            0.0,
+            439
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxRoot": {
+          "peak": [
+            0.0,
+            439
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxSurface": {
+          "peak": [
+            0.0,
+            439
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "n": 220
+      },
+      "enabled": {
+        "actor": 192.9600830078125,
+        "atMs": 533.8149244520391,
+        "eye": 196.96664615381198,
+        "i": 244,
+        "k": 244,
+        "local": null,
+        "mainMs": 4858.667778862845,
+        "npages": 22,
+        "objects": 1,
+        "progress": 0,
+        "source": 182.9600830078125,
+        "surface": 182.9600830078125
+      },
+      "externalDeadline": {
+        "atOrAfter": {
+          "geom": true,
+          "i": 243,
+          "k": 243,
+          "ms": 517.1315748426641,
+          "panel": false,
+          "phase": true,
+          "sites": 1
+        },
+        "prior": {
+          "geom": true,
+          "i": 242,
+          "k": 242,
+          "ms": 500.4482150607628,
+          "panel": true,
+          "phase": true,
+          "sites": 1
+        },
+        "step30": {
+          "geom": true,
+          "i": 250,
+          "k": 250,
+          "ms": 633.9150119357637,
+          "panel": false,
+          "phase": true,
+          "sites": 1
+        }
+      },
+      "first": {
+        "actor": 192.9600830078125,
+        "atMs": 33.314354790582,
+        "eye": 196.96664615381198,
+        "i": 220,
+        "k": 220,
+        "local": [
+          133,
+          41
+        ],
+        "mainMs": 4358.167209201388,
+        "npages": 21,
+        "objects": 1,
+        "progress": 30,
+        "source": 182.9600830078125,
+        "surface": 182.9600830078125
+      },
+      "firstCompleteDemand": {
+        "actor": 192.9600830078125,
+        "atMs": 100.047753228082,
+        "eye": 196.96664615381198,
+        "i": 222,
+        "k": 222,
+        "local": [
+          133,
+          41
+        ],
+        "mainMs": 4424.900607638888,
+        "npages": 22,
+        "objects": 1,
+        "progress": 30,
+        "source": 182.9600830078125,
+        "surface": 182.9600830078125
+      },
+      "firstContact": {
+        "actor": 192.9600830078125,
+        "atMs": 33.314354790582,
+        "eye": 196.96664615381198,
+        "i": 220,
+        "k": 220,
+        "local": [
+          133,
+          41
+        ],
+        "mainMs": 4358.167209201388,
+        "npages": 21,
+        "objects": 1,
+        "progress": 30,
+        "source": 182.9600830078125,
+        "surface": 182.9600830078125
+      },
+      "firstGeometry": {
+        "actor": 192.9600830078125,
+        "atMs": 266.8812561035147,
+        "eye": 196.96664615381198,
+        "i": 228,
+        "k": 228,
+        "local": [
+          133,
+          41
+        ],
+        "mainMs": 4591.7341105143205,
+        "npages": 22,
+        "objects": 1,
+        "progress": 30,
+        "source": 182.9600830078125,
+        "surface": 182.9600830078125
+      },
+      "firstHeight": {
+        "actor": 192.9600830078125,
+        "atMs": 33.314354790582,
+        "eye": 196.96664615381198,
+        "i": 220,
+        "k": 220,
+        "local": [
+          133,
+          41
+        ],
+        "mainMs": 4358.167209201388,
+        "npages": 21,
+        "objects": 1,
+        "progress": 30,
+        "source": 182.9600830078125,
+        "surface": 182.9600830078125
+      },
+      "firstInstalled": {
+        "geom": false,
+        "i": 222,
+        "ioBoundsMs": [
+          66.78409830729248,
+          67.45124647352512
+        ],
+        "k": 222,
+        "ms": 100.047753228082,
+        "panel": true,
+        "phase": false,
+        "sites": 1
+      },
+      "firstObjects": {
+        "actor": 192.9600830078125,
+        "atMs": 517.1315748426641,
+        "eye": 196.96664615381198,
+        "i": 243,
+        "k": 243,
+        "local": [
+          133,
+          133
+        ],
+        "mainMs": 4841.98442925347,
+        "npages": 22,
+        "objects": 1,
+        "progress": 100,
+        "source": 182.9600830078125,
+        "surface": 182.9600830078125
+      },
+      "firstPhase": {
+        "actor": 192.9600830078125,
+        "atMs": 500.4482150607628,
+        "eye": 196.96664615381198,
+        "i": 242,
+        "k": 242,
+        "local": [
+          133,
+          127
+        ],
+        "mainMs": 4825.301069471569,
+        "npages": 22,
+        "objects": 1,
+        "progress": 95,
+        "source": 182.9600830078125,
+        "surface": 182.9600830078125
+      },
+      "firstRequest": null,
+      "firstWorld": {
+        "actor": 192.9600830078125,
+        "atMs": 517.1315748426641,
+        "eye": 196.96664615381198,
+        "i": 243,
+        "k": 243,
+        "local": [
+          133,
+          133
+        ],
+        "mainMs": 4841.98442925347,
+        "npages": 22,
+        "objects": 1,
+        "progress": 100,
+        "source": 182.9600830078125,
+        "surface": 182.9600830078125
+      },
+      "hidden": 23,
+      "holds": [],
+      "intervalToFirstMs": null,
+      "lateCompletions": 0,
+      "maxAppliedOverCurrentCommand": 0,
+      "maxCommandDistance": 0,
+      "preparation": {
+        "elapsed": 500.5007798936632,
+        "interval": {
+          "maximum": 33.366919623480904,
+          "mean": 21.76090347363753,
+          "n": 23,
+          "over": 7,
+          "p95": 33.366705661349826,
+          "p99": 33.36687262641059,
+          "pct": 30.434782608695656,
+          "streak": 7
+        },
+        "lost": 7,
+        "objects": {
+          "max": 1,
+          "mean": 1,
+          "min": 1
+        },
+        "service": {
+          "maximum": 25.76614040798611,
+          "mean": 15.852926208201234,
+          "n": 23,
+          "over": 7,
+          "p95": 25.195375230577255,
+          "p99": 25.65249030219184,
+          "pct": 30.434782608695656,
+          "streak": 7
+        },
+        "triangles": {
+          "max": 7120,
+          "mean": 6454.260869565217,
+          "min": 4875
+        }
+      },
+      "requestMs": 4324.852854410806,
+      "shown": {
+        "fullPhase": 197,
+        "geometric": 197,
+        "maxEye": {
+          "peak": [
+            0.0,
+            439
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxRoot": {
+          "peak": [
+            0.0,
+            439
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxSurface": {
+          "peak": [
+            0.0,
+            439
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "n": 197
+      },
+      "stableGeometry": {
+        "actor": 192.9600830078125,
+        "atMs": 266.8812561035147,
+        "eye": 196.96664615381198,
+        "i": 228,
+        "k": 228,
+        "local": [
+          133,
+          41
+        ],
+        "mainMs": 4591.7341105143205,
+        "npages": 22,
+        "objects": 1,
+        "progress": 30,
+        "source": 182.9600830078125,
+        "surface": 182.9600830078125
+      },
+      "stablePhase": {
+        "actor": 192.9600830078125,
+        "atMs": 500.4482150607628,
+        "eye": 196.96664615381198,
+        "i": 242,
+        "k": 242,
+        "local": [
+          133,
+          127
+        ],
+        "mainMs": 4825.301069471569,
+        "npages": 22,
+        "objects": 1,
+        "progress": 95,
+        "source": 182.9600830078125,
+        "surface": 182.9600830078125
+      },
+      "stableUntilMove": {
+        "actor": 192.9600830078125,
+        "atMs": 500.4482150607628,
+        "eye": 196.96664615381198,
+        "i": 242,
+        "k": 242,
+        "local": [
+          133,
+          127
+        ],
+        "mainMs": 4825.301069471569,
+        "npages": 22,
+        "objects": 1,
+        "progress": 95,
+        "source": 182.9600830078125,
+        "surface": 182.9600830078125
+      },
+      "stationary": {
+        "fullPhase": 198,
+        "geometric": 212,
+        "maxEye": {
+          "peak": [
+            0.0,
+            439
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxRoot": {
+          "peak": [
+            0.0,
+            439
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxSurface": {
+          "peak": [
+            0.0,
+            439
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "n": 220
+      },
+      "visibleStationary": {
+        "fullPhase": 197,
+        "geometric": 197,
+        "maxEye": {
+          "peak": [
+            0.0,
+            439
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxRoot": {
+          "peak": [
+            0.0,
+            439
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxSurface": {
+          "peak": [
+            0.0,
+            439
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "n": 197
+      },
+      "world": {
+        "elapsed": 3286.6194424099394,
+        "interval": {
+          "maximum": 16.71627468532986,
+          "mean": 16.683347423400708,
+          "n": 197,
+          "over": 0,
+          "p95": 16.683360460069444,
+          "p99": 16.715028483072917,
+          "pct": 0.0,
+          "streak": 0
+        },
+        "lost": 0,
+        "objects": {
+          "max": 1,
+          "mean": 1,
+          "min": 1
+        },
+        "service": {
+          "maximum": 9.270853678385416,
+          "mean": 6.764114749949327,
+          "n": 197,
+          "over": 0,
+          "p95": 6.8760314941406255,
+          "p99": 6.943333062065972,
+          "pct": 0.0,
+          "streak": 0
+        },
+        "triangles": {
+          "max": 6457,
+          "mean": 6457,
+          "min": 6457
+        }
+      }
+    },
+    {
+      "accepted": null,
+      "all": {
+        "fullPhase": 147,
+        "geometric": 155,
+        "maxEye": {
+          "peak": [
+            2.499267578125,
+            469
+          ],
+          "span": 39.98786163330078,
+          "travel": 39.98786163330078
+        },
+        "maxRoot": {
+          "peak": [
+            2.499267578125,
+            469
+          ],
+          "span": 39.98785400390625,
+          "travel": 39.98785400390625
+        },
+        "maxSurface": {
+          "peak": [
+            2.499267578125,
+            469
+          ],
+          "span": 39.98786163330078,
+          "travel": 39.98786163330078
+        },
+        "n": 220
+      },
+      "enabled": {
+        "actor": 334.9225769042969,
+        "atMs": 1301.2486979166715,
+        "eye": 338.9291400502964,
+        "i": 517,
+        "k": 517,
+        "local": null,
+        "mainMs": 9413.222123887808,
+        "npages": 38,
+        "objects": 0,
+        "progress": 0,
+        "source": 324.9225769042969,
+        "surface": 324.9225769042969
+      },
+      "externalDeadline": {
+        "atOrAfter": {
+          "geom": false,
+          "i": 470,
+          "k": 470,
+          "ms": 517.1310526529942,
+          "panel": true,
+          "phase": false,
+          "sites": 0
+        },
+        "prior": {
+          "geom": false,
+          "i": 469,
+          "k": 469,
+          "ms": 500.447706434461,
+          "panel": true,
+          "phase": false,
+          "sites": 0
+        },
+        "step30": {
+          "geom": false,
+          "i": 470,
+          "k": 470,
+          "ms": 517.1310526529942,
+          "panel": true,
+          "phase": false,
+          "sites": 0
+        }
+      },
+      "first": {
+        "actor": 294.9347229003906,
+        "atMs": 16.6304931640625,
+        "eye": 298.9412784169956,
+        "i": 440,
+        "k": 440,
+        "local": [
+          129,
+          0
+        ],
+        "mainMs": 8128.603919135199,
+        "npages": 22,
+        "objects": 0,
+        "progress": 0,
+        "source": null,
+        "surface": 284.9347152709961
+      },
+      "firstCompleteDemand": {
+        "actor": 334.9225769042969,
+        "atMs": 1151.0985514322965,
+        "eye": 338.9291400502964,
+        "i": 508,
+        "k": 508,
+        "local": [
+          129,
+          96
+        ],
+        "mainMs": 9263.071977403433,
+        "npages": 38,
+        "objects": 0,
+        "progress": 74,
+        "source": 324.9225769042969,
+        "surface": 324.9225769042969
+      },
+      "firstContact": {
+        "actor": 334.9225769042969,
+        "atMs": 550.4977688259551,
+        "eye": 338.9291400502964,
+        "i": 472,
+        "k": 472,
+        "local": [
+          129,
+          1
+        ],
+        "mainMs": 8662.471194797092,
+        "npages": 30,
+        "objects": 0,
+        "progress": 0,
+        "source": 324.9225769042969,
+        "surface": 324.9225769042969
+      },
+      "firstGeometry": {
+        "actor": 334.9225769042969,
+        "atMs": 1101.0484822591206,
+        "eye": 338.9291400502964,
+        "i": 505,
+        "k": 505,
+        "local": [
+          129,
+          90
+        ],
+        "mainMs": 9213.021908230257,
+        "npages": 37,
+        "objects": 0,
+        "progress": 69,
+        "source": 324.9225769042969,
+        "surface": 324.9225769042969
+      },
+      "firstHeight": {
+        "actor": 294.9347229003906,
+        "atMs": 133.4139438205275,
+        "eye": 298.9412784169956,
+        "i": 447,
+        "k": 447,
+        "local": [
+          129,
+          0
+        ],
+        "mainMs": 8245.387369791664,
+        "npages": 23,
+        "objects": 0,
+        "progress": 0,
+        "source": 324.9225769042969,
+        "surface": 284.9347152709961
+      },
+      "firstInstalled": {
+        "geom": false,
+        "i": 447,
+        "ioBoundsMs": [
+          116.83581203884407,
+          117.58485243055414
+        ],
+        "k": 447,
+        "ms": 133.4139438205275,
+        "panel": true,
+        "phase": false,
+        "sites": 0
+      },
+      "firstObjects": null,
+      "firstPhase": {
+        "actor": 334.9225769042969,
+        "atMs": 1234.515289306646,
+        "eye": 338.9291400502964,
+        "i": 513,
+        "k": 513,
+        "local": [
+          129,
+          117
+        ],
+        "mainMs": 9346.488715277783,
+        "npages": 38,
+        "objects": 0,
+        "progress": 90,
+        "source": 324.9225769042969,
+        "surface": 324.9225769042969
+      },
+      "firstRequest": null,
+      "firstWorld": {
+        "actor": 334.9225769042969,
+        "atMs": 1284.5653449164547,
+        "eye": 338.9291400502964,
+        "i": 516,
+        "k": 516,
+        "local": [
+          129,
+          129
+        ],
+        "mainMs": 9396.538770887591,
+        "npages": 38,
+        "objects": 0,
+        "progress": 100,
+        "source": 324.9225769042969,
+        "surface": 324.9225769042969
+      },
+      "hidden": 76,
+      "holds": [],
+      "intervalToFirstMs": null,
+      "lateCompletions": 0,
+      "maxAppliedOverCurrentCommand": 0,
+      "maxCommandDistance": 0,
+      "preparation": {
+        "elapsed": 1267.9349127875435,
+        "interval": {
+          "maximum": 16.755811903211807,
+          "mean": 16.683354115625573,
+          "n": 76,
+          "over": 0,
+          "p95": 16.69145965576172,
+          "p99": 16.75095706515842,
+          "pct": 0.0,
+          "streak": 0
+        },
+        "lost": 0,
+        "objects": {
+          "max": 0,
+          "mean": 0,
+          "min": 0
+        },
+        "service": {
+          "maximum": 13.384755452473959,
+          "mean": 8.410713374266152,
+          "n": 76,
+          "over": 0,
+          "p95": 11.627293056911892,
+          "p99": 13.054728190104168,
+          "pct": 0.0,
+          "streak": 0
+        },
+        "triangles": {
+          "max": 6896,
+          "mean": 3117.4473684210525,
+          "min": 328
+        }
+      },
+      "requestMs": 8111.973425971137,
+      "shown": {
+        "fullPhase": 144,
+        "geometric": 144,
+        "maxEye": {
+          "peak": [
+            0.0,
+            659
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxRoot": {
+          "peak": [
+            0.0,
+            659
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxSurface": {
+          "peak": [
+            0.0,
+            659
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "n": 144
+      },
+      "stableGeometry": {
+        "actor": 334.9225769042969,
+        "atMs": 1101.0484822591206,
+        "eye": 338.9291400502964,
+        "i": 505,
+        "k": 505,
+        "local": [
+          129,
+          90
+        ],
+        "mainMs": 9213.021908230257,
+        "npages": 37,
+        "objects": 0,
+        "progress": 69,
+        "source": 324.9225769042969,
+        "surface": 324.9225769042969
+      },
+      "stablePhase": {
+        "actor": 334.9225769042969,
+        "atMs": 1234.515289306646,
+        "eye": 338.9291400502964,
+        "i": 513,
+        "k": 513,
+        "local": [
+          129,
+          117
+        ],
+        "mainMs": 9346.488715277783,
+        "npages": 38,
+        "objects": 0,
+        "progress": 90,
+        "source": 324.9225769042969,
+        "surface": 324.9225769042969
+      },
+      "stableUntilMove": {
+        "actor": 334.9225769042969,
+        "atMs": 1234.515289306646,
+        "eye": 338.9291400502964,
+        "i": 513,
+        "k": 513,
+        "local": [
+          129,
+          117
+        ],
+        "mainMs": 9346.488715277783,
+        "npages": 38,
+        "objects": 0,
+        "progress": 90,
+        "source": 324.9225769042969,
+        "surface": 324.9225769042969
+      },
+      "stationary": {
+        "fullPhase": 147,
+        "geometric": 155,
+        "maxEye": {
+          "peak": [
+            2.499267578125,
+            469
+          ],
+          "span": 39.98786163330078,
+          "travel": 39.98786163330078
+        },
+        "maxRoot": {
+          "peak": [
+            2.499267578125,
+            469
+          ],
+          "span": 39.98785400390625,
+          "travel": 39.98785400390625
+        },
+        "maxSurface": {
+          "peak": [
+            2.499267578125,
+            469
+          ],
+          "span": 39.98786163330078,
+          "travel": 39.98786163330078
+        },
+        "n": 220
+      },
+      "visibleStationary": {
+        "fullPhase": 144,
+        "geometric": 144,
+        "maxEye": {
+          "peak": [
+            0.0,
+            659
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxRoot": {
+          "peak": [
+            0.0,
+            659
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxSurface": {
+          "peak": [
+            0.0,
+            659
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "n": 144
+      },
+      "world": {
+        "elapsed": 2402.402340359158,
+        "interval": {
+          "maximum": 16.683363172743057,
+          "mean": 16.683349585827486,
+          "n": 144,
+          "over": 0,
+          "p95": 16.683363172743057,
+          "p99": 16.683363172743057,
+          "pct": 0.0,
+          "streak": 0
+        },
+        "lost": 0,
+        "objects": {
+          "max": 0,
+          "mean": 0,
+          "min": 0
+        },
+        "service": {
+          "maximum": 9.816518147786459,
+          "mean": 7.1983553333047,
+          "n": 144,
+          "over": 0,
+          "p95": 7.323012288411459,
+          "p99": 7.368616366916233,
+          "pct": 0.0,
+          "streak": 0
+        },
+        "triangles": {
+          "max": 6896,
+          "mean": 6896,
+          "min": 6896
+        }
+      }
+    },
+    {
+      "accepted": null,
+      "all": {
+        "fullPhase": 0,
+        "geometric": 179,
+        "maxEye": {
+          "peak": [
+            0.11028242111206055,
+            677
+          ],
+          "span": 1.4915709495544434,
+          "travel": 1.554551601409912
+        },
+        "maxRoot": {
+          "peak": [
+            0.11028289794921875,
+            678
+          ],
+          "span": 1.4915695190429688,
+          "travel": 1.5545501708984375
+        },
+        "maxSurface": {
+          "peak": [
+            0.11028242111206055,
+            677
+          ],
+          "span": 1.4915709495544434,
+          "travel": 1.554551601409912
+        },
+        "n": 220
+      },
+      "enabled": {
+        "actor": 76.45582580566406,
+        "atMs": 867.4819268120664,
+        "eye": 80.46238895166356,
+        "i": 711,
+        "k": 711,
+        "local": null,
+        "mainMs": 12649.791839599615,
+        "npages": 46,
+        "objects": 0,
+        "progress": 0,
+        "source": 66.45582580566406,
+        "surface": 66.45582580566406
+      },
+      "externalDeadline": {
+        "atOrAfter": {
+          "geom": false,
+          "i": 690,
+          "k": 690,
+          "ms": 517.1315816243496,
+          "panel": true,
+          "phase": false,
+          "sites": 0
+        },
+        "prior": {
+          "geom": false,
+          "i": 689,
+          "k": 689,
+          "ms": 500.44822862413275,
+          "panel": true,
+          "phase": false,
+          "sites": 0
+        },
+        "step30": {
+          "geom": false,
+          "i": 690,
+          "k": 690,
+          "ms": 517.1315816243496,
+          "panel": true,
+          "phase": false,
+          "sites": 0
+        }
+      },
+      "first": {
+        "actor": 77.88441467285156,
+        "atMs": 16.631198459201187,
+        "eye": 81.89097924936253,
+        "i": 660,
+        "k": 660,
+        "local": [
+          54,
+          0
+        ],
+        "mainMs": 11798.94111124675,
+        "npages": 38,
+        "objects": 0,
+        "progress": 0,
+        "source": null,
+        "surface": 67.88441610336304
+      },
+      "firstCompleteDemand": {
+        "actor": 76.45582580566406,
+        "atMs": 683.9650811089414,
+        "eye": 80.46238895166356,
+        "i": 700,
+        "k": 700,
+        "local": [
+          54,
+          17
+        ],
+        "mainMs": 12466.27499389649,
+        "npages": 46,
+        "objects": 0,
+        "progress": 31,
+        "source": 66.45582580566406,
+        "surface": 66.45582580566406
+      },
+      "firstContact": {
+        "actor": 76.66070556640625,
+        "atMs": 500.44822862413275,
+        "eye": 80.66726871240574,
+        "i": 689,
+        "k": 689,
+        "local": [
+          54,
+          0
+        ],
+        "mainMs": 12282.758141411681,
+        "npages": 44,
+        "objects": 0,
+        "progress": 0,
+        "source": 66.45582580566406,
+        "surface": 66.66070556640625
+      },
+      "firstGeometry": {
+        "actor": 76.45582580566406,
+        "atMs": 700.6484273274746,
+        "eye": 80.46238895166356,
+        "i": 701,
+        "k": 701,
+        "local": [
+          54,
+          29
+        ],
+        "mainMs": 12482.958340115023,
+        "npages": 46,
+        "objects": 0,
+        "progress": 53,
+        "source": 66.45582580566406,
+        "surface": 66.45582580566406
+      },
+      "firstHeight": {
+        "actor": 77.88441467285156,
+        "atMs": 133.41463894314256,
+        "eye": 81.89097924936253,
+        "i": 667,
+        "k": 667,
+        "local": [
+          54,
+          0
+        ],
+        "mainMs": 11915.724551730691,
+        "npages": 39,
+        "objects": 0,
+        "progress": 0,
+        "source": 66.45582580566406,
+        "surface": 67.88441610336304
+      },
+      "firstInstalled": {
+        "geom": false,
+        "i": 667,
+        "ioBoundsMs": [
+          116.82567003038174,
+          117.54097493489563
+        ],
+        "k": 667,
+        "ms": 133.41463894314256,
+        "panel": true,
+        "phase": false,
+        "sites": 0
+      },
+      "firstObjects": null,
+      "firstPhase": null,
+      "firstRequest": null,
+      "firstWorld": {
+        "actor": 76.45582580566406,
+        "atMs": 850.7985738118496,
+        "eye": 80.46238895166356,
+        "i": 710,
+        "k": 710,
+        "local": [
+          54,
+          54
+        ],
+        "mainMs": 12633.108486599398,
+        "npages": 46,
+        "objects": 0,
+        "progress": 100,
+        "source": 66.45582580566406,
+        "surface": 66.45582580566406
+      },
+      "hidden": 50,
+      "holds": [],
+      "intervalToFirstMs": null,
+      "lateCompletions": 0,
+      "maxAppliedOverCurrentCommand": 0,
+      "maxCommandDistance": 0,
+      "preparation": {
+        "elapsed": 834.1673685709635,
+        "interval": {
+          "maximum": 16.755082872178818,
+          "mean": 16.683347371419273,
+          "n": 50,
+          "over": 0,
+          "p95": 16.683359781901043,
+          "p99": 16.719940219455296,
+          "pct": 0.0,
+          "streak": 0
+        },
+        "lost": 0,
+        "objects": {
+          "max": 0,
+          "mean": 0,
+          "min": 0
+        },
+        "service": {
+          "maximum": 9.006368001302084,
+          "mean": 4.145928005642362,
+          "n": 50,
+          "over": 0,
+          "p95": 8.61277347140842,
+          "p99": 8.839955885145399,
+          "pct": 0.0,
+          "streak": 0
+        },
+        "triangles": {
+          "max": 1494,
+          "mean": 396.6,
+          "min": 4
+        }
+      },
+      "requestMs": 11782.309912787548,
+      "shown": {
+        "fullPhase": 0,
+        "geometric": 170,
+        "maxEye": {
+          "peak": [
+            0.0,
+            879
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxRoot": {
+          "peak": [
+            0.0,
+            879
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxSurface": {
+          "peak": [
+            0.0,
+            879
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "n": 170
+      },
+      "stableGeometry": {
+        "actor": 76.45582580566406,
+        "atMs": 700.6484273274746,
+        "eye": 80.46238895166356,
+        "i": 701,
+        "k": 701,
+        "local": [
+          54,
+          29
+        ],
+        "mainMs": 12482.958340115023,
+        "npages": 46,
+        "objects": 0,
+        "progress": 53,
+        "source": 66.45582580566406,
+        "surface": 66.45582580566406
+      },
+      "stablePhase": null,
+      "stableUntilMove": null,
+      "stationary": {
+        "fullPhase": 0,
+        "geometric": 179,
+        "maxEye": {
+          "peak": [
+            0.11028242111206055,
+            677
+          ],
+          "span": 1.4915709495544434,
+          "travel": 1.554551601409912
+        },
+        "maxRoot": {
+          "peak": [
+            0.11028289794921875,
+            678
+          ],
+          "span": 1.4915695190429688,
+          "travel": 1.5545501708984375
+        },
+        "maxSurface": {
+          "peak": [
+            0.11028242111206055,
+            677
+          ],
+          "span": 1.4915709495544434,
+          "travel": 1.554551601409912
+        },
+        "n": 220
+      },
+      "visibleStationary": {
+        "fullPhase": 0,
+        "geometric": 170,
+        "maxEye": {
+          "peak": [
+            0.0,
+            879
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxRoot": {
+          "peak": [
+            0.0,
+            879
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxSurface": {
+          "peak": [
+            0.0,
+            879
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "n": 170
+      },
+      "world": {
+        "elapsed": 2836.168908013238,
+        "interval": {
+          "maximum": 16.714928521050346,
+          "mean": 16.683346517724924,
+          "n": 170,
+          "over": 0,
+          "p95": 16.683363172743057,
+          "p99": 16.71377902560764,
+          "pct": 0.0,
+          "streak": 0
+        },
+        "lost": 0,
+        "objects": {
+          "max": 0,
+          "mean": 0,
+          "min": 0
+        },
+        "service": {
+          "maximum": 3.3305562337239585,
+          "mean": 2.487186327167586,
+          "n": 170,
+          "over": 0,
+          "p95": 2.5949598524305553,
+          "p99": 2.6509911092122396,
+          "pct": 0.0,
+          "streak": 0
+        },
+        "triangles": {
+          "max": 1494,
+          "mean": 1494,
+          "min": 1494
+        }
+      }
+    },
+    {
+      "accepted": null,
+      "all": {
+        "fullPhase": 231,
+        "geometric": 247,
+        "maxEye": {
+          "peak": [
+            0.021936416625976562,
+            895
+          ],
+          "span": 0.31360775232315063,
+          "travel": 0.31360775232315063
+        },
+        "maxRoot": {
+          "peak": [
+            0.0219268798828125,
+            895
+          ],
+          "span": 0.3135986328125,
+          "travel": 0.3135986328125
+        },
+        "maxSurface": {
+          "peak": [
+            0.021936416625976562,
+            895
+          ],
+          "span": 0.31360775232315063,
+          "travel": 0.31360775232315063
+        },
+        "n": 260
+      },
+      "enabled": {
+        "actor": 139.80010986328125,
+        "atMs": 450.40846761067587,
+        "eye": 143.80668063867526,
+        "i": 904,
+        "k": 904,
+        "local": null,
+        "mainMs": 15903.045128716369,
+        "npages": 46,
+        "objects": 13,
+        "progress": 0,
+        "source": 129.80011749267578,
+        "surface": 129.80011749267578
+      },
+      "externalDeadline": {
+        "atOrAfter": {
+          "geom": true,
+          "i": 908,
+          "k": 908,
+          "ms": 517.209279378254,
+          "panel": false,
+          "phase": false,
+          "sites": 13
+        },
+        "prior": {
+          "geom": true,
+          "i": 907,
+          "k": 907,
+          "ms": 500.45851643880087,
+          "panel": false,
+          "phase": false,
+          "sites": 13
+        },
+        "step30": {
+          "geom": true,
+          "i": 910,
+          "k": 910,
+          "ms": 550.5084228515625,
+          "panel": false,
+          "phase": true,
+          "sites": 13
+        }
+      },
+      "first": {
+        "actor": 139.48651123046875,
+        "atMs": 16.640896267361313,
+        "eye": 143.4930728863521,
+        "i": 880,
+        "k": 880,
+        "local": [
+          120,
+          0
+        ],
+        "mainMs": 15469.277557373054,
+        "npages": 46,
+        "objects": 13,
+        "progress": 0,
+        "source": 129.80011749267578,
+        "surface": 129.48650974035263
+      },
+      "firstCompleteDemand": {
+        "actor": 139.48651123046875,
+        "atMs": 16.640896267361313,
+        "eye": 143.4930728863521,
+        "i": 880,
+        "k": 880,
+        "local": [
+          120,
+          0
+        ],
+        "mainMs": 15469.277557373054,
+        "npages": 46,
+        "objects": 13,
+        "progress": 0,
+        "source": 129.80011749267578,
+        "surface": 129.48650974035263
+      },
+      "firstContact": {
+        "actor": 139.55897521972656,
+        "atMs": 83.37434895833394,
+        "eye": 143.5655364583774,
+        "i": 884,
+        "k": 884,
+        "local": [
+          120,
+          0
+        ],
+        "mainMs": 15536.011010064027,
+        "npages": 46,
+        "objects": 13,
+        "progress": 0,
+        "source": 129.80011749267578,
+        "surface": 129.55897331237793
+      },
+      "firstGeometry": {
+        "actor": 139.7562713623047,
+        "atMs": 233.52481757269743,
+        "eye": 143.7628364156528,
+        "i": 893,
+        "k": 893,
+        "local": [
+          120,
+          0
+        ],
+        "mainMs": 15686.16147867839,
+        "npages": 46,
+        "objects": 13,
+        "progress": 0,
+        "source": 129.80011749267578,
+        "surface": 129.75627326965332
+      },
+      "firstHeight": {
+        "actor": 139.48651123046875,
+        "atMs": 16.640896267361313,
+        "eye": 143.4930728863521,
+        "i": 880,
+        "k": 880,
+        "local": [
+          120,
+          0
+        ],
+        "mainMs": 15469.277557373054,
+        "npages": 46,
+        "objects": 13,
+        "progress": 0,
+        "source": 129.80011749267578,
+        "surface": 129.48650974035263
+      },
+      "firstInstalled": null,
+      "firstObjects": {
+        "actor": 139.80010986328125,
+        "atMs": 433.7251213921427,
+        "eye": 143.80668063867526,
+        "i": 903,
+        "k": 903,
+        "local": [
+          120,
+          120
+        ],
+        "mainMs": 15886.361782497836,
+        "npages": 46,
+        "objects": 13,
+        "progress": 100,
+        "source": 129.80011749267578,
+        "surface": 129.80011749267578
+      },
+      "firstPhase": {
+        "actor": 139.80010986328125,
+        "atMs": 533.8250834147129,
+        "eye": 143.80668063867526,
+        "i": 909,
+        "k": 909,
+        "local": null,
+        "mainMs": 15986.461744520406,
+        "npages": 46,
+        "objects": 13,
+        "progress": 0,
+        "source": 129.80011749267578,
+        "surface": 129.80011749267578
+      },
+      "firstRequest": null,
+      "firstWorld": {
+        "actor": 139.80010986328125,
+        "atMs": 433.7251213921427,
+        "eye": 143.80668063867526,
+        "i": 903,
+        "k": 903,
+        "local": [
+          120,
+          120
+        ],
+        "mainMs": 15886.361782497836,
+        "npages": 46,
+        "objects": 13,
+        "progress": 100,
+        "source": 129.80011749267578,
+        "surface": 129.80011749267578
+      },
+      "hidden": 23,
+      "holds": [],
+      "intervalToFirstMs": null,
+      "lateCompletions": 0,
+      "maxAppliedOverCurrentCommand": 0,
+      "maxCommandDistance": 0,
+      "preparation": {
+        "elapsed": 417.08438449435766,
+        "interval": {
+          "maximum": 33.36676364474826,
+          "mean": 18.134103673667724,
+          "n": 23,
+          "over": 2,
+          "p95": 31.698426649305535,
+          "p99": 33.36676066080729,
+          "pct": 8.695652173913043,
+          "streak": 2
+        },
+        "lost": 2,
+        "objects": {
+          "max": 13,
+          "mean": 13,
+          "min": 13
+        },
+        "service": {
+          "maximum": 17.561553955078125,
+          "mean": 13.433319386652704,
+          "n": 23,
+          "over": 2,
+          "p95": 17.115223185221353,
+          "p99": 17.480589938693576,
+          "pct": 8.695652173913043,
+          "streak": 2
+        },
+        "triangles": {
+          "max": 6567,
+          "mean": 4358.782608695652,
+          "min": 617
+        }
+      },
+      "requestMs": 15452.636661105693,
+      "shown": {
+        "fullPhase": 231,
+        "geometric": 237,
+        "maxEye": {
+          "peak": [
+            0.0,
+            1139
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxRoot": {
+          "peak": [
+            0.0,
+            1139
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxSurface": {
+          "peak": [
+            0.0,
+            1139
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "n": 237
+      },
+      "stableGeometry": {
+        "actor": 139.7562713623047,
+        "atMs": 233.52481757269743,
+        "eye": 143.7628364156528,
+        "i": 893,
+        "k": 893,
+        "local": [
+          120,
+          0
+        ],
+        "mainMs": 15686.16147867839,
+        "npages": 46,
+        "objects": 13,
+        "progress": 0,
+        "source": 129.80011749267578,
+        "surface": 129.75627326965332
+      },
+      "stablePhase": {
+        "actor": 139.80010986328125,
+        "atMs": 533.8250834147129,
+        "eye": 143.80668063867526,
+        "i": 909,
+        "k": 909,
+        "local": null,
+        "mainMs": 15986.461744520406,
+        "npages": 46,
+        "objects": 13,
+        "progress": 0,
+        "source": 129.80011749267578,
+        "surface": 129.80011749267578
+      },
+      "stableUntilMove": {
+        "actor": 139.80010986328125,
+        "atMs": 533.8250834147129,
+        "eye": 143.80668063867526,
+        "i": 909,
+        "k": 909,
+        "local": null,
+        "mainMs": 15986.461744520406,
+        "npages": 46,
+        "objects": 13,
+        "progress": 0,
+        "source": 129.80011749267578,
+        "surface": 129.80011749267578
+      },
+      "stationary": {
+        "fullPhase": 231,
+        "geometric": 247,
+        "maxEye": {
+          "peak": [
+            0.021936416625976562,
+            895
+          ],
+          "span": 0.31360775232315063,
+          "travel": 0.31360775232315063
+        },
+        "maxRoot": {
+          "peak": [
+            0.0219268798828125,
+            895
+          ],
+          "span": 0.3135986328125,
+          "travel": 0.3135986328125
+        },
+        "maxSurface": {
+          "peak": [
+            0.021936416625976562,
+            895
+          ],
+          "span": 0.31360775232315063,
+          "travel": 0.31360775232315063
+        },
+        "n": 260
+      },
+      "visibleStationary": {
+        "fullPhase": 231,
+        "geometric": 237,
+        "maxEye": {
+          "peak": [
+            0.0,
+            1139
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxRoot": {
+          "peak": [
+            0.0,
+            1139
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "maxSurface": {
+          "peak": [
+            0.0,
+            1139
+          ],
+          "span": 0.0,
+          "travel": 0.0
+        },
+        "n": 237
+      },
+      "world": {
+        "elapsed": 3953.9822828504775,
+        "interval": {
+          "maximum": 16.750762939453125,
+          "mean": 16.68346954789231,
+          "n": 237,
+          "over": 0,
+          "p95": 16.683360460069444,
+          "p99": 16.713992919921875,
+          "pct": 0.0,
+          "streak": 0
+        },
+        "lost": 0,
+        "objects": {
+          "max": 13,
+          "mean": 13,
+          "min": 13
+        },
+        "service": {
+          "maximum": 10.41915554470486,
+          "mean": 7.16986607633395,
+          "n": 237,
+          "over": 0,
+          "p95": 7.298044162326389,
+          "p99": 7.726118164062499,
+          "pct": 0.0,
+          "streak": 0
+        },
+        "triangles": {
+          "max": 6567,
+          "mean": 6567,
+          "min": 6567
+        }
+      }
+    }
+  ]
+}
