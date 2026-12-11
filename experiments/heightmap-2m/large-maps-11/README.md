@@ -12,6 +12,10 @@ The original disc reached frame 900. A fresh short run at 40 m/s took 7.965 ms o
 
 ## Screening
 
+Two paired loops per profile completed without a late controlled frame. The short pairs still had late frames on both profiles. The final bounded test asks whether the rare, long outer span occurs in clear, submission or the FINISH wait itself. Run one additional pair per profile with the original barrier split and no additional sync. Keep it separate from the primary exposure. The same compiler options and full flight length allow a timing overhead check. Do not retry until a spike appears.
+
+The [timing reducer](results11.py) records launch order and end-to-end clocks, with the original 10 ms budget for terrain and 1001/60 ms for the full scene. The minimal memory calculation in memory11.py includes the allocator's high water mark and the full stack. film11.py checks the progress screen on every sampled GS readback. A separate instance-colour pass measures the first surviving pixels and their return, outside the timing runs. Use restore11.py for isolated, hash-checked builds and release11.py for the local review kit.
+
 The final panel shows four colours at step 23, including both the H2 mark and the filled portion of the bar. The standard release (7f2676f1) reached frame 900 from its own DVD and revealed the world at step 85. The cold timed run passed 143/220 including the hidden surface and all 129 visible updates. A superseded optical completion was discarded in the relocation case. All six observed entry windows on the selected path had zero visible geometry failures in the initial check.
 
 The timing-only meter uses the validation signature word, otherwise zero, for panel ticks in four separate entry checks. Subtract these ticks once from the inclusive last release when separating panel work. In the normal timing builds the last span includes the panel. The steady course, ordinary release and geometric witness code do not acquire a new timer read. Use live for the standard paired tests and reserve meter for the breakdown.

@@ -46,7 +46,7 @@ def execute(step):
         for j,key in enumerate(['start','mix','blind','speed40']):
             both(key+'_10_1_3',bool(j%2),('original','play'))
         jobs(['play:relocate_10_1_3:pad_10_1_3:hover_10_1_3',
-              'terrain:speed20_10_1_0:speed40_10_1_0',
+              'bare:speed20_10_1_0','terrain:speed20_10_1_0:speed40_10_1_0','bare:speed40_10_1_0',
               'memory:relocate_10_1_3:mix_10_1_3'])
     elif step=='witness':
         jobs(['before:mix_10_1_3:speed40_10_1_3',
@@ -55,6 +55,9 @@ def execute(step):
         for a,b in [('more','full'),('oldmore','big')]:
             both('speed40_10_1_3',False,(a,b))
             both('pivot_10_1_3',True,(a,b))
+    elif step=='pixels':
+        for a in ('oldids','colours'):
+            jobs([a+':blind_10_1_3_1002:speed40_10_1_3_4:start_10_1_3_1'])
     elif step=='films':
         for a in ['base','live']:
             jobs([a+':start_10_1_3_1:blind_10_1_3_1002:mix_10_1_3_2:speed40_10_1_3_4'])
