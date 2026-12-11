@@ -3,10 +3,10 @@ from build13 import change
 from lab15 import D
 
 def apply(files,mode):
-    assert mode in ("links","span","combined","early")
+    assert mode in ("links","span","combined","early","fast")
     s=files["surface.hpp"].decode()
     b=files["budget.hpp"].decode()
-    if mode in ("links","combined","early"):
+    if mode in ("links","combined","early","fast"):
         # Resolve the closed parent / two edge-owner dependencies once per membership.
         anchor="void linkChildren(){"
         s=change(s,anchor,"std::int16_t support15[Max][3];\n"+anchor)
@@ -32,7 +32,7 @@ def apply(files,mode):
                     "    I zone=s.cam.all==1?1:s.horizontal(float(X)-s.clip.x+size*2,float(Z)-s.clip.z+size*2,size*2);\n    if(zone<0)return;")
         pref=change(pref,"X,Z,size,lo,hi,row);","X,Z,size,lo,hi,row,zone);")
         files["visibility.hpp"]=v.encode();files["prefix.hpp"]=pref.encode()
-    if mode in ("span","combined","early"):
+    if mode in ("span","combined","early","fast"):
         s=change(s,"    I remap[Max],frame=0,n=0;","""    struct Span15 {U key,shape,pass;std::uint16_t offset,count;};
     Span15 spans15[81+4*Max]{};
     U pass15=0;
@@ -48,4 +48,7 @@ def apply(files,mode):
     if mode=="early":
         b=change(b,"        if(!m.overflow)return;","        if(!m.overflow){overflowLast=s.cam.cap==7168&&m.sent>=7040;return;}")
         b=change(b,"overflowLast=s.cam.cap==7168&&s.extras[7]!=0;","overflowLast=s.cam.cap==7168&&(s.extras[7]!=0||s.m.sent>=7040);")
+    if mode=="fast":
+        import row15
+        s=row15.apply(s)
     files["surface.hpp"]=s.encode();files["budget.hpp"]=b.encode()
