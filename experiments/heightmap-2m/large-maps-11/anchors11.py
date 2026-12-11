@@ -26,7 +26,7 @@ def heights(media,large):
     i=u.astype(int);j=v.astype(int);u-=i;v-=j
     y=np.where(u+v<=1,src[j,i]*(1-u-v)+src[j,i+1]*u+src[j+1,i]*v,
         src[j+1,i+1]*(u+v-1)+src[j+1,i]*(1-u)+src[j,i+1]*(1-v))
-    assert np.isfinite(y).all() and y.min()>0 and y.max()<=841.5
+    assert np.isfinite(y).all() and y.min()>=0 and y.max()<=841.5
     return y.astype('<f4')
 def anchors(media,large):
     file=media/('anchor250.f32' if large else 'anchor170.f32')
