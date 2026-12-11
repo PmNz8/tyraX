@@ -20,6 +20,10 @@ def sources(variant, logger, render, contact, routes):
         ("terrainMinB" if not logger else "terrainTimeB")]
     for name,value in files.items():
         assert hashlib.sha256(value).hexdigest()==historical["source"][name],name
+    if routes.startswith("overlap-"):
+        import footprint14
+        files["picker.hpp"]=footprint14.apply(files["picker.hpp"])
+        routes=routes.removeprefix("overlap-")
     if routes=="extended":
         files["tour14.hpp"]=include("tour14.hpp").encode()
         game=files["game.cpp"].decode()

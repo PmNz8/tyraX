@@ -18,3 +18,5 @@ The NW40 screen selected strategy 5 for qualification. The 3,937 visible frames 
 
 The [screening receipts](results/screen14.json) retain the four pressure populations. The diagnostic [baseline profile](results/profile14.json) averaged 473 range visits, 321 emitted leaves and one final pack during sustained NW40 pressure. The [stateful offline sweep](results/threshold-offline14.json) met G95 on all 168 poses. The original population reducer reproduces the [stage 13 reference counts](results/archival-counter14.json).
 
+The moving side and corner threshold routes exposed five and nine G95 misses on both A13 and the unchanged-camera B14. At 84.29 m and 61.52° the interior plan had dropped to 168 slots just beyond the 1024 m zone. The 48-square observations attributed the misses to LOD spacing. The follow-up screens a projected footprint everywhere against a finite overlap set by the far ground-ray distance at the existing 60° field of view. These two threshold routes are now tuning inputs. The separate approach and turning routes retain their original definitions.
+
