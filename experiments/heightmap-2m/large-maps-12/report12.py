@@ -102,6 +102,8 @@ def render():
         proof=load(replay)
         text+=["### Sprawdzenie odtworzenia","",f'W osobnym katalogu odtworzono grywalny ELF oraz cały obraz {proof["isoBytes"]:,} B z identycznym SHA-256. Niezależnie powtórzono kontrolę kamery z dostarczonego surowego śladu. Geometria ponownie uzyskała {proof["geometry"]}/{proof["steps"]}. Szczegóły zawiera `results/replay.json`.'.replace(","," "),""]
         english+=["A fresh extraction produced the identical playable ELF and complete optical image. The packaged raw pivot trace independently reproduced 180/180 geometric passes. [Reproduction evidence](results/replay.json)",""]
+    if "draft" in release:
+        text+=["Źródła, ślady i instrukcję odtworzenia opublikowano na osobnej gałęzi opartej na drafcie etapu 11. [Draft PR etapu 12]("+release["draft"]+")",""]
     (ROOT/(TAG+"_RAPORT_PL.md")).write_text("\n".join(text),encoding="utf-8",newline="\n")
     (D/"RESULTS.md").write_text("\n".join(english),encoding="utf-8",newline="\n")
 if __name__=="__main__":render()

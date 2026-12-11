@@ -10,6 +10,8 @@ The host monitor timestamps log delivery and reads thread CPU counters after the
 
 The mapped input produced movement in both the detailed guest and the unmodified standalone DVD. The shortreturn route holds the mapped stick at 40 m/s, stops to orbit, flies back to its starting area and parks. It measures the minimal full and terrain-only processes directly over optical evictions. controls12.py reduces guest positions, edge delivery, evictions and the return distance from those sessions.
 
+The short relocation-only revisit installed 46 pages in the 51-slot cache and evicted zero. The driven short return recorded 31 evictions in each minimal program. The main 6464 m returns recorded 131 evictions each. The campaign evidence and measured build references are available in [draft PR 20](https://github.com/PmNz8/tyraX/pull/20).
+
 The observer uses the stage 11 ray denominators and renders the terrain below all other scene layers. The external deadline for startup is relative to main and can precede the first sample. Motion measurements compare both cuts at a single world position with the same camera. Camera reconstruction covers the 287 animated vertices. The measured strip of terrain, diagnostic flip times and silent GS sequences are distinct records.
 
 ## Portable replay
