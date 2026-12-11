@@ -34,6 +34,8 @@ py -3.14 -B dvd13.py
 
 The entry receipt uses the guest time from `main` for the first 500.5 ms deadline and the new request time for each later relocation. It records both bracketing presentations, the 30th update, the independent numerator and denominator, phase progress and actual publication.
 
+`eastreturn13.py build run report` repeats the 6,464 m circuit from (32608, 7488), flying into the interior and back. Its diagnostic driver changes only the journey coordinates, headings and return dwell. The last 256 stationary cuts are fully recorded. The local reread test requires the same page ID on an actual optical installation close to this border on both visits and a recorded eviction before reversal.
+
 `decision13.py` compares repeated service misses at equal world pose and isolates those with align waits at most 0.25 ms in both passes. Its memory limits are fixed byte ceilings. Its long-return examples require an actual eviction before the first reversal and another optical transfer of that ID after the turn.
 
 The private `results/films13/*.rgba.gz` files retain the exact 448 × 448 RGBA buffers for every frame in the delivered excerpts, in the order of the recorded step indices. The adjacent JSON includes the SHA-256 of both the compressed file and the original RGBA bytes.

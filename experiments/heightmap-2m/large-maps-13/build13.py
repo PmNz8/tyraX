@@ -102,7 +102,7 @@ def source(strategy,logger,render):
     files["sites13.hpp"]=("\n".join(lines)+"\n").encode()
     return baseline,pre,files
 
-def build(arm,strategy,logger,render):
+def build(arm,strategy,logger,render,route_transform=None):
     dest=WORK/"builds"/arm
     folder=WORK/"build"/arm
     if (dest/"build.json").exists():
@@ -110,6 +110,8 @@ def build(arm,strategy,logger,render):
     src=folder/"src"
     (src/"ee").mkdir(parents=True,exist_ok=True)
     b,pre,files=source(strategy,logger,render)
+    if route_transform:
+        files["pilot.hpp"]=route_transform(files["pilot.hpp"])
     for k,data in files.items():(src/k).write_bytes(data)
     shutil.copyfile(src/"game.cpp",src/"h5.cpp")
     media=Path(os.environ["H9_MEDIA"])

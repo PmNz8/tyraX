@@ -9,7 +9,7 @@ from lab13 import *
 def publish():
     target=D/"results";target.mkdir(exist_ok=True)
     for name in ("pin13.json","source.zip","SOURCES.json","edges.csv","hardest.json","pooled13.json","memory13.json",
-        "qualification13.json","incident-index.json","historical13.json","extension13.json","endpoints.json","sampler13.json","empty13.json","replay13.json",
+        "qualification13.json","incident-index.json","historical13.json","extension13.json","endpoints.json","sampler13.json","empty13.json","replay13.json","east-return13.json",
         "decision13.json","screen-east-012.json","screen-open-012.json","screen-open-3.json","screen-steep-4567.json","screen-open-48910.json","screen-holdout-11.json"):
         copyfile(RESULTS/name,target/name)
     for sub in ("matched13","ray-sources","quality13","films13","motion"):
