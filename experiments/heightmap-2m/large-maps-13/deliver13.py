@@ -85,11 +85,11 @@ def output():
     save(RESULTS/"qualification13.json",out)
     with (RESULTS/"edges.csv").open("w",encoding="utf-8",newline="") as stream:
         writer=csv.writer(stream)
-        writer.writerow("site arm passed scored empty longestBelow phasePassed meanMs medianMs p95Ms p99Ms maxMs overBudget longestOver lostPeriods nodes triangles slots opticalReads opticalBytes rejected movementMetres meanTriangles meanPackets maxPackets meanTerrainBags".split())
+        writer.writerow("site arm passed scored empty longestBelow phasePassed meanMs medianMs p95Ms p99Ms maxMs overBudget longestOver lostPeriods nodes triangles slots opticalReads opticalBytes rejected movementMetres meanTriangles meanVifSubmissions maxVifSubmissions meanTerrainBags".split())
         for name,group in {"border-q":original,**edge}.items():
             for arm,x in group.items():
                 t=x["time"]
                 writer.writerow([name,arm,x["passes"],x["shown"],x["na"],x["streak"],x["fullPhase"],*[t[k] for k in ("mean","median","p95","p99","maximum","over","streak")],
                     x["lost"],x["nodes"],x["tri"],x["pages"],x["reads"],x["bytes"],x["rejected"],x["metres"],x["visibleWork"]["tri"]["mean"],
-                    x["visibleWork"]["packets"]["mean"],x["visibleWork"]["packets"]["maximum"],x["visibleWork"]["terrainBags"]["mean"]])
+                    x["visibleWork"]["seq"]["mean"],x["visibleWork"]["seq"]["maximum"],x["visibleWork"]["terrainBags"]["mean"]])
 if __name__=="__main__":output()

@@ -26,7 +26,7 @@ def jobs(which):
                 yield "camera",arm,label
         if which=="movement" and arm=="B13" and label.startswith(("border-qf","speed40-q1")):
             yield "motion",arm,label
-        if which=="stream" and (route>=30 or route in (17,18,21,26,28,3)):
+        if which=="stream":
             yield "stream",arm,label
     if which=="movement":
         hardest=load(RESULTS/"hardest.json")

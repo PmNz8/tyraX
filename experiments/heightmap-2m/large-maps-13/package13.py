@@ -101,8 +101,11 @@ def release():
 def evidence():
     index=record();release()
     files={"odtworzenie.zip":WORK/"rebuild13.zip"}
+    for f in D.iterdir():
+        if f.is_file() and f.suffix in (".md",".py",".hpp",".cpp",".json"):
+            files["large-maps-13/"+f.name]=f
     for f in RESULTS.rglob("*"):
-        if f.is_file() and f.name not in ("source.zip",):files["results/"+f.relative_to(RESULTS).as_posix()]=f
+        if f.is_file():files["results/"+f.relative_to(RESULTS).as_posix()]=f
     for f in OUT.iterdir():
         if f.is_file() and f.suffix not in (".zip",".iso") and "_ANALIZA" not in f.name:files["wydanie/"+f.name]=f
     for f in (OUT/(TAG+"_GS")).iterdir():

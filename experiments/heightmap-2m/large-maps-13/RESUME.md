@@ -30,7 +30,7 @@ py -3.14 -B dvd13.py
 
 `results/schedule13.json` orders the emulator receipts by host start and finish. The independent manual-input DVD check also has a wall-clock interval, covering the emulator or the entire input driver.
 
-`entrycost13.py` sums every timed phase spent behind the entry panel, splitting superseded requests. Its visible work totals include VIF packets, qwords, terrain bags, nodes and submitted triangles.
+`entrycost13.py` sums every timed phase spent behind the entry panel, splitting superseded requests. Its visible work totals include the VIF1 submission sequence, terrain bags, nodes and submitted triangles. The optional packet-hook and qword counters are inactive in the nominal ELF.
 
 `deliver13.py` joins these reductions into the boundary CSV and the qualification summary. The public `results/runtime.diff` is the production C++ difference between the pinned A12 and B13 headers. The private evidence archive carries the complete per-update records, replay runtime and GS material.
 
@@ -45,3 +45,5 @@ The entry receipt uses the guest time from `main` for the first 500.5 ms deadlin
 `decision13.py` compares repeated service misses at equal world pose and isolates those with align waits at most 0.25 ms in both passes. Its memory limits are fixed byte ceilings. Its long-return examples require an actual eviction before the first reversal and another optical transfer of that ID after the turn.
 
 The private `results/films13/*.rgba.gz` files retain the exact 448 × 448 RGBA buffers for every frame in the delivered excerpts, in the order of the recorded step indices. The adjacent JSON includes the SHA-256 of both the compressed file and the original RGBA bytes.
+
+`dragon13.py` compares the animated flying vertices with the actual emitted surface and the screen rectangle in the two paired northwest passes. It records negative clearance and out-of-frame steps individually.
