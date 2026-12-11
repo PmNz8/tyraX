@@ -11,6 +11,10 @@ def marks(name,m,rows):
               if reveal+1+off+35 < len(rows)})
     if tag=="journey":
         return [r["i"] for k,r in enumerate(rows) if k and r["i"]>=0 and r["legs"]!=rows[k-1]["legs"]]+[0]
+    if tag=="revisit":return [0,220,440,660,880]
+    if tag=="keyboard":
+        return [r["i"] for k,r in enumerate(rows) if k>0 and
+                (r["clip"]!=rows[k-1]["clip"] or bool(r["screen"]&1)!=bool(rows[k-1]["screen"]&1))]+[0]
     return oldmarks(name,m,rows)
 previous.observer.marks=marks
 

@@ -91,18 +91,28 @@ def launch(arm, *labels):
             assert expected["files"]["TYRAX.ELF"]["sha256"] == info["elf"]
         if not (folder/"run.json").exists():
             if not (scratch/"run.json").exists():
-                old.run(WORK/"builds"/arm/"H6.elf", scratch, image, config,
-                        timeout=560 if label.startswith("long") else 210)
+                if info.get("fence",0)>=2 or label.startswith("keyboard"):
+                    import host12
+                    host12.run(WORK/"builds"/arm/"H6.elf",scratch,image,config,
+                               single="nomtvu" in label,keyboard=label.startswith("keyboard"))
+                else:
+                    old.run(WORK/"builds"/arm/"H6.elf", scratch, image, config,
+                            timeout=560 if label.startswith("long") else 210)
             else:
                 assert (scratch/"elf/H6.done").exists() or (label=="disc" and "H6 play frame=900 " in (scratch/"emulog.txt").read_text(errors="replace")), ("incomplete",scratch)
             old.collect(scratch,folder)
             shutil.copyfile(scratch/"host.json",folder/"host.json")
             if info.get("fence"):
                 shutil.copyfile(scratch/"elf/H12.fence", folder/"H12.fence")
+            if (scratch/"threads.json.gz").exists():
+                shutil.copyfile(scratch/"threads.json.gz",folder/"threads.json.gz")
         record = load(folder/"run.json")
         assert record["elf"] == info["elf"] and record["disc"] == expected["sha256"] and record["config"] == config
         reference = load(PREV/"results/live/speed40-1_10_1_3/run.json")
-        for key in ["bios","application","profile","gs","cpu","speed"]:
+        if "nomtvu" in label:
+            assert record["speed"]==dict(reference["speed"],vuThread="false")
+            assert record["profile"]==digest(WORK/"profiles/single-vu/benchmark-profile.ini")
+        for key in (["bios","application","gs","cpu"] if "nomtvu" in label else ["bios","application","profile","gs","cpu","speed"]):
             assert record[key] == reference[key], (key,arm,label)
         print("OK",arm,label,flush=True)
 

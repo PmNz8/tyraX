@@ -24,7 +24,7 @@ def group(name):
                 "pressure_10_1_3","fault_10_1_3","relocate_10_1_3"]):
             pair(label,bool(k%2))
         for k,site in enumerate(["slope","ridge","border"]):
-            pair(site+"_10_1_3",bool(k%2),("sourceA","B"))
+            pair(site+"-q_10_1_3",bool(k%2),("sourceA","B"))
     elif name=="memory":
         for arm in ["play","terrain12"]:
             parts=3 if arm=="play" else 0
