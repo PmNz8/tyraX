@@ -7,6 +7,15 @@ def apply(files):
     s=change(s,"        I tile=counting?0:m.tiles;","        ++leavesVisited;\n        I tile=counting?0:m.tiles;")
     s=change(s,"        H6_SPAN(Emit);","        H6_SPAN(Emit); U beginEmit=tick14();++packCalls;")
     s=change(s,"        if constexpr(!Stats)return;\n        m.packets=", "        emitTicks+=tick14()-beginEmit;\n        if constexpr(!Stats)return;\n        m.packets=")
+    if "Certificate certificate" in files["visibility.hpp"].decode():
+        s=change(s,"U orderTicks=0","U linkTicks=0,rangeUpdates=0,certTests=0,certHits=0,classifyCalls=0;\n    U orderTicks=0")
+        s=change(s,"        orderTicks=indexTicks=", "        linkTicks=rangeUpdates=certTests=certHits=classifyCalls=0;\n        orderTicks=indexTicks=")
+        s=change(s,"linkEdges();linkChildren();","U t14=tick14();linkEdges();linkChildren();linkTicks+=tick14()-t14;")
+        vis=files["visibility.hpp"].decode()
+        vis=change(vis,"void setRanges(I slot,const Grid& g){","void setRanges(I slot,const Grid& g){\n    ++rangeUpdates;")
+        vis=change(vis,"    if(certifyTile){\n        const auto& c=", "    ++classifyCalls;\n    if(certifyTile){\n        ++certTests;\n        const auto& c=")
+        vis=change(vis,"            return c.mask;","            {++certHits;return c.mask;}")
+        files["visibility.hpp"]=vis.encode()
     files["surface.hpp"]=s.encode()
     b=files["budget.hpp"].decode()
     b=change(b,"        order();indexCosts();","        U t=s.tick14(); order();U u=s.tick14();indexCosts();s.indexTicks+=s.tick14()-u;s.orderTicks+=u-t;")
@@ -16,5 +25,8 @@ def apply(files):
     game=change(game,"U(s.m.cellTests),U(s.extras[12]),U(s.m.newGrid),U(s.m.changed),U(s.m.edges),",
         "s.orderTicks,s.indexTicks,s.emitTicks,s.rangesVisited,s.leavesVisited,")
     game=change(game,"U(s.m.extra),U(s.m.vertices),","U(s.m.extra),s.packCalls,")
+    if "certHits" in s:
+        game=change(game,"U(heap.uordblks),U(heap.fordblks),U(heap.arena)};","s.linkTicks,s.rangeUpdates,s.certHits};")
+        game=change(game,"seq,packets,qwords,wait,unknown,","seq,packets,qwords,s.certTests,s.classifyCalls,")
     files["game.cpp"]=game.encode()
 
