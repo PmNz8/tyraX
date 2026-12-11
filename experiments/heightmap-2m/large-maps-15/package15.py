@@ -84,7 +84,8 @@ def reproduce():
 
 def release():
     for src,suffix in ((WORK/"candidate.iso","_DVD.iso"),(WORK/"candidate.json","_DVD.json"),
-                       (WORK/"builds/minB/H6.elf","_PLAY.elf"),(ROOT/(TAG+"_instrukcja.md"),"_instrukcja.md")):
+                       (WORK/"builds/minB/H6.elf","_PLAY.elf"),(WORK/"builds/B15/H6.elf","_POMIAR.elf"),
+                       (ROOT/(TAG+"_instrukcja.md"),"_instrukcja.md")):
         dest=OUT/(TAG+suffix);copyfile(src,dest)
         if dest.suffix in (".iso",".elf"):dest.with_suffix(dest.suffix+".sha256").write_text(digest(dest)+"  "+dest.name+"\n",encoding="ascii")
 
