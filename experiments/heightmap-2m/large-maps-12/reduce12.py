@@ -148,6 +148,8 @@ def allocation():
 
 def main():
     report=[one(p) for p in sorted(RESULTS.glob("*/*/run.json"))]
+    manual=RESULTS/"interactive-disc/session.json"
+    if manual.exists():report.append(dict(arm="play",label="dvd-keyboard",kind="interactive-disc",**load(manual)["host"]))
     report.sort(key=lambda x:x["start"])
     for a,b in zip(report,report[1:]):assert a["finish"]<=b["start"],(a["label"],b["label"])
     save(RESULTS/"schedule.json",report)

@@ -32,13 +32,14 @@ class Keyboard:
             return True
         self.api.EnumWindows(visit,0)
         return found
-    def apply(self,pid,k,screen,release):
+    def apply(self,pid,k,screen,release,keys=None):
         if not self.windows:self.windows=self.find(pid)
         if not self.windows:return
         # The 24-step guest markers are sampled on the host. Judge the actual
         # response from the guest trace, including the observed delay.
         j=k-release if release is not None else -1
-        if screen:keys=set("WIJ" if k<48 else "W")
+        if keys is not None:pass
+        elif screen:keys=set("WIJ" if k<48 else "W")
         elif j<72:keys=set("WQ")
         elif j<120:keys=set()
         elif j<144:keys=set("WJ")
@@ -59,7 +60,7 @@ class Keyboard:
                 self.edges.append([k,key,down,hwnd,bool(ok)])
         self.pressed=keys
 
-def run(elf,work,image,config,single=False,keyboard=False):
+def run(elf,work,image,config,single=False,keyboard=False,shortreturn=False):
     origin=guest6.D
     if single:
         profile=origin/"benchmark-profile.ini";data=profile.read_bytes()
@@ -69,9 +70,9 @@ def run(elf,work,image,config,single=False,keyboard=False):
         (guest6.D/"benchmark-profile.ini").write_bytes(data.replace(b"vuThread = true",b"vuThread = false"))
     monitor=Keyboard() if keyboard else None
     stamps=[];markers=[];cpu=[];wall=time.time();begin=time.perf_counter()
-    last={};pos=0;remainder=b"";cost=[];process=None;release=None;startOfGuest=None
+    last={};pos=0;remainder=b"";cost=[];process=None;release=None;startOfGuest=None;turn=None;returned=None
     def observe(proc,folder):
-        nonlocal last,pos,remainder,process,release,startOfGuest
+        nonlocal last,pos,remainder,process,release,startOfGuest,turn,returned
         a=time.perf_counter()
         if process is None:
             process=psutil.Process(proc.pid);startOfGuest=process.create_time()
@@ -92,7 +93,18 @@ def run(elf,work,image,config,single=False,keyboard=False):
                 if monitor and (match:=re.search(r"H12 input k=(\d+) panel=(\d+)",s)):
                     k,screen=map(int,match.groups())
                     if not screen and release is None:release=k
-                    monitor.apply(proc.pid,k,screen,release)
+                    keys=None
+                    if shortreturn:
+                        x=float(re.search(r" x=([-\d.]+)",s)[1])
+                        j=k-release if release is not None else -1
+                        if turn is None and x>=19449.5+1450:turn=k
+                        if turn is not None and x<=19449.5:returned=k
+                        if screen or returned is not None:keys=set()
+                        elif j<24:keys=set("1WJ")
+                        elif turn is None:keys=set("1W")
+                        elif k-turn<190:keys=set("1H")
+                        else:keys=set("1S")
+                    monitor.apply(proc.pid,k,screen,release,keys)
         cost.append((time.perf_counter()-a)*1000)
     try:
         guest6.run(elf,work,image,config,timeout=560,observe=observe)

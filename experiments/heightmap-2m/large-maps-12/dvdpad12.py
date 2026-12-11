@@ -3,15 +3,18 @@ from lab12 import *
 from host12 import Keyboard
 import guest6
 import re,time
+import psutil
 
 def exercise():
     work=WORK/"runs/play/dvd-keyboard";out=RESULTS/"interactive-disc"
     assert not work.exists()
     keyboard=Keyboard();pos=0;partial=b"";cal=[];release=None;events=[]
-    start=time.perf_counter();last=-1
+    start=time.perf_counter();wall=time.time();last=-1;cpu=[]
+    psutil.cpu_percent()
     def step(proc,folder):
         nonlocal pos,partial,release,last
         now=time.perf_counter()-start
+        if len(cpu)<int(now):cpu.append(psutil.cpu_percent())
         log=work/"emulog.txt"
         if log.exists():
             with log.open("rb") as f:f.seek(pos);b=f.read();pos=f.tell()
@@ -32,7 +35,8 @@ def exercise():
     guest6.run(WORK/"builds/play/H6.elf",work,old.MEDIA,"disc",observe=step,timeout=160)
     out.mkdir(parents=True,exist_ok=True)
     rec=load(work/"run.json");assert not rec["hostfs"] and "-elf" not in rec["flags"]
-    save(out/"session.json",dict(run=rec,markers=cal,scene=events,windows=keyboard.windows,edges=keyboard.edges))
+    save(out/"session.json",dict(run=rec,markers=cal,scene=events,windows=keyboard.windows,edges=keyboard.edges,
+        host=dict(start=wall,finish=time.time(),systemCpuPct=cpu,logical=psutil.cpu_count(),memoryAvailable=psutil.virtual_memory().available)))
     lines=(work/"emulog.txt").read_text(errors="replace").splitlines()
     (out/"guest.txt").write_text("\n".join(s for s in lines if "H6 play" in s or "H9 " in s)+"\n",encoding="utf-8")
     print("DVD keyboard targets",keyboard.windows,"edges",len(keyboard.edges),cal[-2:],flush=True)

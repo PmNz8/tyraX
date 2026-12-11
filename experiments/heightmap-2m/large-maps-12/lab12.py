@@ -8,7 +8,7 @@ import sys
 
 D = Path(__file__).resolve().parent
 PREV = D.parent / "large-maps-11"
-ROOT = Path(os.environ.get("H2ROOT", D.parents[3]))
+ROOT = Path(os.environ.get("H2ROOT") or (D.parents[3] if len(D.parents)>3 else D.parent))
 WORK = Path(os.environ.get("H2WORK", ROOT / "LargeMap-12"))
 RESULTS = Path(os.environ.get("H9_RESULTS", WORK / "results"))
 DVD = Path(os.environ.get("H2ISO", ROOT / "TyraX_H2_duze_mapy_etap11_DVD.iso"))
@@ -34,8 +34,9 @@ def configuration(label, witness=False):
     if key in routes:
         return " ".join(map(str,[routes[key],7168,1,1000,0,23 if witness else 0,
                                  chase,parts,policy,camera[0] if camera else 0]))
-    if key in ("journey","keyboard","revisit"):
-        route,n,prep={"journey":(18,11800,180),"keyboard":(27,1280,0),"revisit":(28,1140,0)}[key]
+    if key in ("journey","keyboard","revisit","shortreturn"):
+        route,n,prep={"journey":(18,11800,180),"keyboard":(27,1280,0),"revisit":(28,1140,0),
+                      "shortreturn":(27,5400,0)}[key]
         return " ".join(map(str,[route,7168,1,n,prep,23 if witness else 0,chase,parts,policy,0]))
     return lab.config(label,witness)
 old.cfg = configuration
@@ -91,10 +92,11 @@ def launch(arm, *labels):
             assert expected["files"]["TYRAX.ELF"]["sha256"] == info["elf"]
         if not (folder/"run.json").exists():
             if not (scratch/"run.json").exists():
-                if info.get("fence",0)>=2 or label.startswith("keyboard"):
+                if info.get("fence",0)>=2 or label.startswith(("keyboard","shortreturn")):
                     import host12
                     host12.run(WORK/"builds"/arm/"H6.elf",scratch,image,config,
-                               single="nomtvu" in label,keyboard=label.startswith("keyboard"))
+                               single="nomtvu" in label,keyboard=label.startswith(("keyboard","shortreturn")),
+                               shortreturn=label.startswith("shortreturn"))
                 else:
                     old.run(WORK/"builds"/arm/"H6.elf", scratch, image, config,
                             timeout=560 if label.startswith("long") else 210)
