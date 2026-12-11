@@ -71,6 +71,7 @@ def run(arm,name,force=False):
     for r in rows:
         k=r["k"]
         if k:startMs+=r["interval"]/MS
+        r["fromMainMs"]=startMs
         if r["done"]!=NONE:slots[r["slot"]]=q.triple(r["done"])
         panel=bool(r["screen"]&1)
         if r["screen"]&4:check_latch(r)
@@ -91,7 +92,7 @@ def run(arm,name,force=False):
         if not same:image=score(sim,r,48,True)
         since=[e for e in events if 0<=k-e<=36]
         for event in since:
-            if k==event:windows[event]=[startMs-r["whole"]/MS,None]
+            if k==event:windows[event]=[0. if event==0 else startMs-r["whole"]/MS,None]
         due=[e for e in since if windows[e][1] is None and startMs-windows[e][0]>=500.5]
         for e in due:windows[e][1]=k
         if k in events or due or r["witness"]:
@@ -116,12 +117,23 @@ def run(arm,name,force=False):
     stages=[]
     for lo,hi in zip(sorted({0,*[r["k"] for r in rows if r["jump"]]}),[r["k"] for r in rows if r["jump"] and r["k"]]+[len(rows)]):
         part=rows[lo:hi]
+        origin=0. if not lo else part[0]["fromMainMs"]-part[0]["whole"]/MS
+        def capture(row):
+            if row is None:return None
+            k=row["k"];im=byk.get(k,{})
+            return dict(k=k,mainMs=row["fromMainMs"],sinceRequestMs=row["fromMainMs"]-origin,panel=bool(row["screen"]&1),
+                good=im.get("good"),hits=im.get("hits"),full=im.get("full"),progress=row["screen"]>>8,
+                active=row["n"],planned=row["count"],slots=row["resident"])
+        before=[row for row in part if row["fromMainMs"]-origin<500.5]
+        after=[row for row in part if row["fromMainMs"]-origin>=500.5]
         def first(fn):
             r=next((x for x in part if fn(x)),None)
             return None if r is None or r["k"] not in byk else [r["k"],byk[r["k"]]["elapsed"]]
         stages.append(dict(start=lo,ready=first(lambda r:bool(r["screen"]&2)),reveal=first(lambda r:not r["screen"]&1),
             firstG95=first(lambda r:r["k"] in byk and byk[r["k"]]["hits"] and byk[r["k"]]["good"]*100>=95*byk[r["k"]]["hits"]),
-            accepted=first(lambda r:r["moved"]>0)))
+            accepted=first(lambda r:r["moved"]>0),requestMainMs=origin,
+            external500ms=dict(prior=capture(before[-1] if before else None),atOrAfter=capture(after[0] if after else None),
+                step30=capture(part[30] if len(part)>30 else None))))
     out.write_bytes(gzip.compress(json.dumps(observations,separators=(",",":")).encode(),compresslevel=5,mtime=0))
     doc=dict(source=digest(folder/"H6.bin.gz"),recorded=len(rows),observed=len(observations),frames={g:summarize(a) for g,a in groups.items()},
         M1={g:summarize(a,"full") for g,a in groups.items()},deadlines=windows,deep=deep,entry=stages,
