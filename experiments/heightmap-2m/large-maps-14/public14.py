@@ -8,6 +8,7 @@ PUBLIC=D/"results"
 
 def screening():
     import timing14
+    import compare14
     labels={"terrainA":"nw-40-pre_10_1_0",**{a:"nw-40-screen_10_1_0" for a in ("direct","retain","grid","bounds","certified")}}
     data={}
     for arm,label in labels.items():
@@ -15,6 +16,9 @@ def screening():
         rec=load(RESULTS/arm/"build.json")
         data[arm]=dict(elf=rec["elf"],revision=rec["revision"],source=t["source"],visible=t["groups"]["visible"]["service"],
             counts={s:t["groups"][s]["service"] for s in timing14.STATES},pack={s:t["groups"][s]["pack"] for s in timing14.STATES})
+        sizes=load(RESULTS/arm/"map.json")["sizes"]
+        data[arm]["profiledLayout"]={k:sizes[k] for k in ("bss","loaded")}
+        if arm!="terrainA":data[arm]["aligned"]=compare14.aligned("terrainA",arm,labels["terrainA"],label)
     save(RESULTS/"screen14.json",data)
     for name in ("pin14.json","fixed-input14.json","archival-counter14.json","threshold-offline14.json","screen14.json","profile14.json"):
         pkg.copyfile(RESULTS/name,PUBLIC/name)
@@ -24,8 +28,9 @@ def publish():
            "profile-comparison14.json","threshold-offline14.json","memory14.json","vram14.json","quality14.json","paired14.json",
            "pooled14.json","repeats14.json","timing-index14.json","scene-cost14.json","replay14.json","decision14.json","gs-events14.json",
            "schedule14.json","scene14.json","journeys14.json","overhead14.json","seed-provenance14.json","travel14.json","affected14.json",
-           "footprint-screen14.json","threshold-final14.json")
+           "footprint-screen14.json","threshold-final14.json","freshGS14.json")
     for name in names:pkg.copyfile(RESULTS/name,PUBLIC/name)
+    for path in RESULTS.glob("pad-redelivery-*.json"):pkg.copyfile(path,PUBLIC/path.name)
     for arm in index["builds"]:
         for name in ("build.json","map.json"):pkg.copyfile(RESULTS/arm/name,PUBLIC/arm/name)
     for directory in ("threshold-EE14","east14","fixed14","motion","dragon14","films14"):

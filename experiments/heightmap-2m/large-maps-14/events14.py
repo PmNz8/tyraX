@@ -67,25 +67,39 @@ def gs():
             label=p.name[:-8]
             if label.endswith("_1006"):continue
             path=RESULTS/arm/label;groups=defaultdict(list)
-            for ev in json.loads(gzip.decompress(p.read_bytes())):
+            traces=json.loads(gzip.decompress(p.read_bytes()))
+            events=[]
+            for ev in traces:
                 r=next(r for r in ev["frames"] if r["k"]==ev["k"])
-                if r["align"]>2:groups[ev["section"]].append((r,ev))
+                if r["align"]>2:events.append((r,ev))
+            if events:
+                _,_,rows=read(path);jumps=[r["k"] for r in rows if r["jump"] and r["k"]]
+            for r,ev in events:
+                k=r["k"];latest=max((j for j in jumps if j<=k),default=0)
+                stage=("firstUpdate" if not k else "preparation" if ev["section"]=="preparation" else
+                       ("relocationPanel" if latest else "initialPanel") if r["screen"]&1 else
+                       "visibleMovement" if rows[k]["moved"] else "visibleStationary")
+                r=dict(r,phase=stage,lastRelocation=latest or None)
+                groups[stage].append((r,ev))
             for stage,events in groups.items():
                 r,ev=max(events,key=lambda e:e[0]["align"])
                 data[arm+"/"+label+"/"+stage]=dict(count=len(events),peak=r)
                 key=arm+"/"+stage
                 if key not in worst or r["align"]>worst[key]["peak"]["align"]:worst[key]=dict(label=label,peak=r,context=ev["frames"])
     for key,record in worst.items():
-        arm=key.split("/")[0];peer={"B14":"A13","terrainB":"terrainA","finalLive":"B14","B14x":"A13x","finalX":"repairX","repairX":"B14x","eastReturnB":"eastReturnA"}.get(arm)
-        if not peer:continue
-        folder=RESULTS/peer/record["label"]
-        if not (folder/"H6.bin.gz").exists():continue
-        _,_,rs=read(folder);p=record["peak"]
-        hits=[r for r in rs if all(abs(r[k]-p[k])<=.0001 for k in ("x","z","eye","yaw","pitch","h"))]
-        if hits:
-            r=min(hits,key=lambda r:abs(r["k"]-p["k"]))
-            record["matchedControl"]={k:r[k] for k in ("k","tri","done","legs","screen")}|{k:r[k]/MS for k in ("align","pack","service")}
-        else:record["matchedControl"]=None
+        arm=key.split("/")[0];label=record["label"];p=record["peak"]
+        peer={"B14":"A13","terrainB":"terrainA","finalLive":"B14","B14x":"A13x","finalX":"repairX","repairX":"B14x","eastReturnB":"eastReturnA"}.get(arm)
+        repeat=label.replace("-q1_","-q2_") if "-q1_" in label else label.replace("-q2_","-q1_")
+        for field,target,trial in (("matchedControl",peer,label),("matchedRepeat",arm,repeat)):
+            if not target or (target,trial)==(arm,label):continue
+            folder=RESULTS/target/trial
+            if not (folder/"H6.bin.gz").exists():continue
+            _,_,rs=read(folder)
+            hits=[r for r in rs if r["legs"]==p["legs"] and all(abs(r[k]-p[k])<=.0001 for k in ("x","z","eye","yaw","pitch","h"))]
+            record[field]=None
+            if hits:
+                r=min(hits,key=lambda r:abs(r["k"]-p["k"]))
+                record[field]=dict(arm=target,label=trial)|{k:r[k] for k in ("k","tri","done","legs","screen")}|{k:r[k]/MS for k in ("align","pack","service")}
     save(RESULTS/"gs-events14.json",dict(thresholdMs=2,perRun=data,worst=worst))
 def schedule():
     events=[];incomplete=[]

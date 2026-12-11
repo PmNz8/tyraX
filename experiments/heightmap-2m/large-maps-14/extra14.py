@@ -38,6 +38,7 @@ def edge(arm):
     stream=stream13.audit(arm,name);turn=next(r["k"] for r in rows if r["legs"]==1)
     back=[r for r in rows if r["legs"]==1 and abs(r["px"]-32608.)<.001 and not r["moved"] and not r["screen"]&1]
     assert len(back)>=340 and all(r["k"] in byk for r in back)
+    assert [r["k"] for r in back[-256:]]==list(range(back[-1]["k"]-255,back[-1]["k"]+1))
     local={r["done"] for r in rows[:turn] if r["done"]!=NONE and r["px"]>=32128.}
     reread=[x for x in stream["reread"] if x[0] in local and x[1]<turn<x[2] and rows[x[3]]["px"]>=32128.]
     assert reread and not stream["terminal"]["missing"] and not stream["terminal"]["inFlight"]

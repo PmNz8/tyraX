@@ -15,6 +15,8 @@ On another machine, point H2SRC to the directory containing gen/H2-32768.f32, pa
 
 In a newly extracted private runtime, this is the release build and mastering procedure. Use a short fresh work directory.
 
+The outer analysis archive contains the final reporting and comparison scripts. For analysis on another machine, overlay its `large-maps-14` directory on the extracted runtime and use the outer `results` directory as H9_RESULTS. The nested runtime alone contains everything unique to rebuilding the two release binaries. Each optional historical or screening arm can be restored with the same restore12.py command, using its manifest key as both first argument and build directory name.
+
 ~~~powershell
 py -3.14 -B ../large-maps-12/restore12.py finalPlay "$env:H2WORK/builds/play" --source ./results
 py -3.14 -B ../large-maps-12/restore12.py finalLive "$env:H2WORK/builds/live" --source ./results
@@ -25,6 +27,12 @@ py -3.14 -B ../large-maps-13/dvd13.py
 ~~~
 
 The normal controller driver waits for the titled game window and the guest speed acknowledgement. It captures the guest coordinates, entry panel and page state during the flight. The separate optical timing and witness runs mount the same DVD while loading the specified instrumented ELF. Their run.json receipts identify the profile, application, image, ELF and HostFS setting.
+
+Use `freshgs14.py cross` after the two fresh NW observations to reproduce the unchanged A13 diagnostic on the release DVD and the integrated diagnostic on the archived DVD in the same fresh runtime. H2ISO in the outer environment points to the archived B13 DVD.
+
+On this workstation a held mapped direction stopped producing movement during the independent ordinary-controller run. Running `pad14.py` from the outer analysis scripts while dvd13.py was active released and re-pressed the same key on the exact game window. The receipt gives the stationary coordinates, key edges and next observed movement. The optional helper is scoped to the fresh release ISO and its own PCSX2 data directory. After completing that trip, `freshgs14.py run` repeats the hard NW diagnostic on the same rebuilt DVD and compares the large visible synchronization event with both trials at the same camera.
+
+The service budget is 10 ms for terrain alone and 1001/60 ms for the full scene. The `lost` column in phases.csv comes from intervals between presentations and is shared by the timers in that frame population. Visible counts include every post-reveal update in the requested series. Zero-denominator ray images remain N/A. A geometry score, the first ready plan and meeting the same percentage with fully morphed samples are separate fields.
 
 The original extended A13x/B14x comparison preserves the five/nine high-view failures. finalmatrix14.py repair isolates the selector correction (repairX), then enables the integrated contact and camera changes (finalX). Its interiorband scenario is a new post-selection holdout. The historical integrated arm is finalLive, and the final memory arms are finalPlay and finalBare. The earlier play/live research binaries identify the pre-repair trial.
 

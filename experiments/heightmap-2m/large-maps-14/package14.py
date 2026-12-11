@@ -85,6 +85,9 @@ def evidence():
         if p.is_file() and "__pycache__" not in p.parts:files["large-maps-14/"+p.relative_to(D).as_posix()]=p
     for p in RESULTS.rglob("*"):
         if p.is_file():files["results/"+p.relative_to(RESULTS).as_posix()]=p
+    for name in load(RESULTS/"schedule14.json")["incomplete"]:
+        p=WORK/name
+        if p.is_file():files["incomplete/"+p.relative_to(WORK).as_posix()]=p
     for p in OUT.iterdir():
         if p.is_file() and p.suffix not in (".iso",".zip") and "_ANALIZA" not in p.name:files["wydanie/"+p.name]=p
     for p in (OUT/(TAG+"_GS")).glob("*"):files["wydanie/"+TAG+"_GS/"+p.name]=p

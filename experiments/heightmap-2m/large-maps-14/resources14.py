@@ -28,8 +28,15 @@ def memory():
         # heap to the true release layout, retaining alignment and the full stack.
         original=results[actual]
         sample=next(iter(original["runs"].values()))
-        high=max(r["heap"] for r in results[extended]["runs"].values())
+        extended_runs=results[extended]["runs"].values()
+        high=max(r["heap"] for r in extended_runs)
+        # A different linked image can move the allocator's initial page.
+        # Bound both the absolute heap and growth relative to a ready release.
+        growth=max(r["heap"]-r["readyHeap"] for r in extended_runs)
+        ready=max(r["readyHeap"] for r in original["runs"].values())
         original["extendedPeakHeap"]=high
+        original["extendedGrowth"]=growth
+        high=max(high,ready+growth)
         original["boundedProcess"]=max(original["maxProcess"],sample["loaded"]+131072+high)
         if "terrain" in sample:
             original["boundedTerrain"]=max(original["maxTerrain"],sample["terrain"]-sample["heap"]+high)
@@ -40,7 +47,8 @@ def vram():
     cases={"terrainA","terrainB","A13","B14","A13x","B14x","witnessA","witnessB","witnessX","live","liveX",
            "liveProof","eastReturnA","eastReturnB","minimalA","terrainMinA","terrainMinB","play",
            "finalLive","finalX","repairX","interiorA","finalPlay","finalBare","finalProof","minHighA","minHighFinal","bareHighA","bareHighFinal"}
-    for arm in cases:
+    all_arms=cases | {p.parent.parent.name for p in RESULTS.glob("*/*/run.json") if (RESULTS/p.parent.parent.name/"build.json").exists()}
+    for arm in all_arms:
         for folder in (RESULTS/arm).glob("*"):
             if not (folder/"run.json").exists():continue
             log=(folder/"guest.txt").read_text()
@@ -54,12 +62,17 @@ def vram():
     fresh=WORK/"fresh-final-run/results/play/disc/guest.txt"
     if fresh.exists():
         values["rebuilt/play/disc"]=max(map(int,re.findall(r"(?:vram|gs)=(\d+)",fresh.read_text())))
-    for arm in ("live","play"):
+    for path in (WORK/"fresh-final-run").glob("optical-flight*/emulog.txt"):
+        samples=re.findall(r"(?:vram|gs)=(\d+)",path.read_text(errors="replace"))
+        if samples:values["rebuilt/"+path.parent.name]=max(map(int,samples))
+    for arm in ("live","play","A13"):
         for folder in (WORK/"fresh-final-run/results"/arm).glob("*/summary.json"):
             _,_,rows=read(folder.parent)
             if rows:values["rebuilt/"+arm+"/"+folder.parent.name]=max(r["bytesGS"] for r in rows)
     maxval=max(values.values())
-    result=dict(maximum=maxval,limit=2998272,count=len(values),at=[k for k,v in sorted(values.items()) if v==maxval],runs=values)
+    qualified={k:v for k,v in values.items() if k.split("/")[0] in cases or k.startswith("rebuilt/")}
+    result=dict(maximum=maxval,qualificationMaximum=max(qualified.values()),qualificationCount=len(qualified),limit=2998272,
+                count=len(values),at=[k for k,v in sorted(values.items()) if v==maxval],runs=values)
     save(RESULTS/"vram14.json",result);return result
 
 def transitions():

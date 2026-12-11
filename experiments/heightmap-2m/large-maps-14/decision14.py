@@ -14,7 +14,8 @@ def quality(arm,label):
     dist=[100*r["good"]/r["hits"] for r in rows if not r["panel"] and r["hits"] and r["k"]>=prep]
     return dict(**shown,geomPct=[float(np.percentile(dist,i)) for i in (0,1,5,50,95,100)] if dist else [],
         scoredCuts=report["observed"],updates=report["recorded"],M1=report["M1"]["shown"],
-        last256=report["frames"]["last256"],deep=len(report["deep"]),witness=report["witnessTriangles"],
+        last256=report["frames"]["last256"],entry=[{k:s[k] for k in ("start","ready","reveal","firstG95","accepted")} for s in report["entry"]],
+        deep=len(report["deep"]),witness=report["witnessTriangles"],
         heightWitness=report["maxHeightWitness"],seam=report["maxSeam"],contact=report["maxContact"])
 def combined(items):
     return {k:sum(r[k] for r in items) for k in ("passed","failed","na","hits","correct")} | {
@@ -102,7 +103,8 @@ def verdict():
     status="C" if faults or regression else "B" if any(over.values()) or qualityProblems or integrationProblems or newHolds else "A"
     result=dict(outcome=status,qualityProblems=qualityProblems,regressions=regression,integrationQuality=integrationProblems,
         quality=sums,overruns=over,resourceProblems=sorted(set(faults)),movementDifferences=newHolds,caps=caps,contactExceptions=contactProblems,dragon=dr,
-        optical=load(RESULTS/"replay14.json"),controls=["A13 = archived B13","B14 = packing at the historical camera","repairX = selector only on top of B14","finalLive/finalPlay = integrated selector and dragon"])
+        optical=load(RESULTS/"replay14.json"),freshDVDTiming=load(RESULTS/"freshGS14.json")["runs"],
+        controls=["A13 = archived B13","B14 = packing at the historical camera","repairX = selector only on top of B14","finalLive/finalPlay = integrated selector and dragon"])
     save(RESULTS/"decision14.json",result)
     print("Outcome",status,"quality",qualityProblems,"integration",integrationProblems,"resources",faults,"contact",contactProblems,flush=True)
 if __name__=="__main__":

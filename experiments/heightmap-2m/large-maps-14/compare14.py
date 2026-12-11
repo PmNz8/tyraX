@@ -5,10 +5,10 @@ import json
 from lab14 import *
 import timing14
 
-def aligned(left,right,label):
+def aligned(left,right,label,right_label=None):
     seen=[]
-    for arm in (left,right):
-        m,_,rows=read(RESULTS/arm/label)
+    for arm,run_label in ((left,label),(right,right_label or label)):
+        m,_,rows=read(RESULTS/arm/run_label)
         seen.append((m,[r for r in rows[m["prepare"]:] if not r["screen"]&1]))
     a,b=(r for _,r in seen);lookup=defaultdict(deque)
     def key(r):return tuple(round(r[k],4) for k in ("px","pz","yaw","pitch","h"))+(r["legs"],)

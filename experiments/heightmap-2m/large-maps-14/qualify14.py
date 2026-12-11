@@ -73,8 +73,9 @@ def eligible():
     for arm in sorted(set(selected.split(",")) if selected else ARMS):
         for p in (RESULTS/arm).glob("*/summary.json"):
             folder=p.parent;l=folder.name
-            if (l.endswith("_1006") or l=="disc" or not (folder/"host.json").exists() or not (folder/"H6.bin.gz").exists()
-                or (RESULTS/"timing14"/arm/(l+".json")).exists() and (RESULTS/"stream13"/arm/(l+".json")).exists()):continue
+            if ("-film_" in l or l=="disc" or not (folder/"host.json").exists() or not (folder/"H6.bin.gz").exists()
+                or all((RESULTS/part/arm/(l+".json")).exists() for part in ("timing14","stream13","quality13"))
+                and (RESULTS/"rays"/arm/(l+".json.gz")).exists()):continue
             if "-pre_" in l or "-overhead_" in l:
                 if arm!="A13" and arm!="A13x":continue
             out.append((arm,l))
@@ -91,6 +92,7 @@ def main(watch,workers):
             with ProcessPoolExecutor(min(workers,len(work))) as pool:
                 tasks={pool.submit(one,job):job for job in work}
                 for task in as_completed(tasks):task.result()
-        if not watch or (WORK/"optics-done").exists() and not eligible():return
-        time.sleep(8)
+        if not eligible():
+            if not watch or (WORK/"optics-done").exists():return
+            time.sleep(8)
 if __name__=="__main__":main("--watch" in sys.argv,int(os.environ.get("H14_WORKERS","2")))
