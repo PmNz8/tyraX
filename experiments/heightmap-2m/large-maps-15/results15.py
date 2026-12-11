@@ -68,7 +68,9 @@ def journey(a,l):
                               slot=slot,generation=generation,bytes=rs[issue]["bytes"],xAtInstall=rs[done]["px"],zAtInstall=rs[done]["pz"],
                               endExclusive=end))
     transfers.sort(key=lambda t:(l.startswith("long40-east") and t["xAtInstall"]<32128.,t["firstObservedDemand"] is None,t["issued"]))
+    withDemand=next((t for t in transfers if t["firstObservedDemand"] is not None),None)
     transfers=transfers[:8]
+    if withDemand is not None and withDemand not in transfers:transfers.append(withDemand)
     visible=[r for r in g if not r["screen"]&1];speeds=[r["moved"]/r["dt"] for r in visible if r["moved"] and r["dt"]]
     final=g[-256:]
     assert len(final)==256 and all(not r["moved"] and "active" in r for r in final)

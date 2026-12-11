@@ -27,9 +27,14 @@ def schedule():
     for p in (RESULTS/"interrupted15").glob("*/host.json"):
         host=load(p)
         interrupted.append(dict(id="interrupted/"+p.parent.name,start=host["start"],finish=host["finish"],reason=load(p.parent/"reason.json")))
-    both=sorted(old+events+interrupted,key=lambda r:r["start"])
+    incompleteTrace=[]
+    for p in (RESULTS/"interrupted-trace15").glob("*/host.json"):
+        host=load(p)
+        incompleteTrace.append(dict(id="incomplete-trace/"+p.parent.name,start=host["start"],finish=host["finish"],reason=load(p.parent/"reason.json")))
+    both=sorted(old+events+interrupted+incompleteTrace,key=lambda r:r["start"])
     combined=[(a["id"],b["id"]) for a,b in zip(both,both[1:]) if a["finish"]>b["start"]]
     save(RESULTS/"schedule15.json",dict(completed=len(events),incomplete=broken,overlaps=overlaps,runs=events,
-         screeningWithTimes=len(old),interruptedBeforeQualification=interrupted,withoutFullHostReceipt=screening["uncollected"],acrossBothWithKnownTimes=combined))
+         screeningWithTimes=len(old),interruptedBeforeQualification=interrupted,incompleteGuestTraces=incompleteTrace,
+         withoutFullHostReceipt=screening["uncollected"],acrossBothWithKnownTimes=combined))
     assert not overlaps and not combined and {e["profile"] for e in events}=={load(RESULTS/"pin15.json")["profile"]}
 if __name__=="__main__":schedule()

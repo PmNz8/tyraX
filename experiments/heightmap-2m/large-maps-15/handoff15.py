@@ -16,6 +16,13 @@ def detail(add,table,v):
     delta=load(RESULTS/"comparison15.json");e=load(RESULTS/"summary-gs15.json");i=load(RESULTS/"input-outcome15.json")
     extra=load(RESULTS/"screening15/observations.json");safe=load(RESULTS/"screening15"/"motion-dense15"/"pitchX"/"interiorband-tune_10_1_3.json")
     add("## Ruch powierzchni i przydział stron")
+    fixed={a:load(RESULTS/"fixed14"/(a+".json")) for a in ("A14","B15")}
+    eastQ=load(RESULTS/"quality13/B15/border-q1_10_1_3.json")
+    rows=[]
+    for a,b in zip(fixed["A14"],fixed["B15"]):
+        rows.append([b["frozen"],b["actual"],f"{a['r48']['good']}/{a['r48']['hits']}",f"{b['r48']['good']}/{b['r48']['hits']}",f"{a['r144']['good']}/{a['r144']['hits']}",f"{b['r144']['good']}/{b['r144']['hits']}"])
+    table(["Dawna kamera wschodnia","Krok B15","48² A14","48² B15","144² A14","144² B15"],rows)
+    add(f"Na pierwotnej trasie wschodniej B15 odsłonił teren w kroku {eastQ['entry'][0]['reveal'][0]}. Końcowy postój zaliczył {eastQ['frames']['last256']['passed']}/256 widocznych ocen.")
     mrows=[]
     for name in CASES:
         d=load(RESULTS/"paired-motion15"/(name+".json"))
@@ -32,6 +39,11 @@ def detail(add,table,v):
                      f"{b['supply']['seenInPublishedCut']}/{b['supply']['installations']}"])
     table(["Widok","Zmiany planu A → B","Trójkąty średnio","Wybór ms","Pakowanie ms","B odczytu A → B","Instalacje użyte B"],rows)
     add("Publikacja oznacza obecność w aktywnym cięciu w czasie życia tej generacji strony. Ta miara pokrywa każdą aktualizację krótkich tras. W długim locie jest dolną granicą zarejestrowanych publikacji. Czas pierwszego żądania, odczyt, instalacja oraz pierwsza obserwowana publikacja konkretnych stron występują w results/journeys15.json i results/stream13.")
+    for arm in ("returnA","returnB"):
+        jj=load(RESULTS/"journeys15.json")[arm+"/long40-east_10_1_3"]
+        row=next((x for x in jj["examples"] if x["firstObservedDemand"] is not None),None)
+        if row:add(f"{arm}, powrót na wschód. Stronę {row['page']} usunięto w {row['eviction']}. Pierwsze zapisane ponowne zapotrzebowanie to {row['firstObservedDemand']}, rozpoczęcie odczytu {row['issued']}, instalacja {row['installed']}, a pierwsza obserwowana publikacja {row['firstObservedPublication']}. Strona trafiła do slotu {row['slot']} w generacji {row['generation']}.")
+    add("Pierwszy zapis wydłużonej trasy A14 przy 20 m/s przekroczył 14 MiB odroczonego bufora diagnostycznego po zapisaniu 14 679 756 B. W obu kompilacjach pomiarowych długiej trasy powiększono bufor do 16 MiB. Powtórzono kontrolę narzutu i komplet lotów. Pamięć minimalnego wydania jest mierzona oddzielnie. Niepełny ślad ma własne potwierdzenie błędu 41 w results/interrupted-trace15.")
     states=load(RESULTS/"state15.json");strows=[]
     for l in ("start-entry_10_1_3","relocate_10_1_3","revisit_10_1_3","pressure_10_1_0","reserve_10_0_0","fault_10_1_3","pad_10_1_3","pivot-q1_10_1_3","border-q1_10_1_3"):
         a,b=(states[key+"/"+l] for key in ("A14","B15"))
