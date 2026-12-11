@@ -75,7 +75,7 @@ def memory():
 
 def pools():
     groups=defaultdict(list)
-    for arm in ("A12","B13","terrainTimeA","terrainTimeB"):
+    for arm in ("A12","A12r","B13","terrainTimeA","terrainTimeB"):
         for p in (RESULTS/arm).glob("*/run.json"):
             name=p.parent.name;head=name.split("_")[0]
             if not any(head.endswith("-q"+str(k)) for k in (1,2,3)):continue

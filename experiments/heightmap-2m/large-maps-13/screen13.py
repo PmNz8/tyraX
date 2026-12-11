@@ -78,6 +78,16 @@ def screen(group,strategies):
     sim=q.host(Path(os.environ["H2SRC"]),Path(os.environ["H2HOST"]))
     sim.obs.reference=lru_cache(maxsize=8)(sim.obs.reference)
     dlls={v:select_library(v) for v in strategies}
+    if group=="empty":
+        from observe13 import summarize
+        x,z=8.,12186.
+        pose=dict(px=x,pz=z,x=x+9.6*math.cos(math.radians(10)),z=z,eye=ground(sim.obs.src,x,z)+96,
+            nx=x,nz=z,h=96.,pitch=-10.,yaw=180.,vx=0.,vz=0.)
+        image=assessment(sim,pose,select(dlls[strategies[0]],pose,0))
+        counted=summarize([dict(k=0,**image)])
+        assert image["hits"]==0 and counted["na"]==1 and not counted["passed"] and not counted["failed"]
+        save(RESULTS/"empty13.json",dict(pose=pose,score=image,classification=counted))
+        return
     m,_,rows=read(RESULTS/"A12/border-q_10_1_3")
     points=[dict(rows[k],name="border-q",frame=k) for k in (49,95,215,395,485,755,845,999)] if group=="east" else broad(sim,group=="holdout")
     out=[]
