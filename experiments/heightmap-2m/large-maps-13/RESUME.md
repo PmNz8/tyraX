@@ -35,3 +35,5 @@ py -3.14 -B dvd13.py
 The entry receipt uses the guest time from `main` for the first 500.5 ms deadline and the new request time for each later relocation. It records both bracketing presentations, the 30th update, the independent numerator and denominator, phase progress and actual publication.
 
 `decision13.py` compares repeated service misses at equal world pose and isolates those with align waits at most 0.25 ms in both passes. Its memory limits are fixed byte ceilings. Its long-return examples require an actual eviction before the first reversal and another optical transfer of that ID after the turn.
+
+The private `results/films13/*.rgba.gz` files retain the exact 448 × 448 RGBA buffers for every frame in the delivered excerpts, in the order of the recorded step indices. The adjacent JSON includes the SHA-256 of both the compressed file and the original RGBA bytes.

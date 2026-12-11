@@ -1,5 +1,7 @@
 """Encode excerpts from actual post-flip 448-square GS buffers at their guest cadence."""
 import json
+import gzip
+import hashlib
 from pathlib import Path
 import subprocess
 from PIL import Image
@@ -35,7 +37,14 @@ def encode(label):
     sheet=Image.new("RGB",(448*3,448))
     for j,i in enumerate(indices):sheet.paste(Image.fromarray(np.ascontiguousarray(frames[i,:,:,:3])),(448*j,0))
     preview=folder/(name+".png");sheet.save(preview)
-    data=dict(source=digest(src),movie=digest(movie),preview=digest(preview),cadence=info,previewSteps=[recorded[i]["k"] for i in indices],
+    excerpt=RESULTS/"films13"/(name+".rgba.gz")
+    excerpt.parent.mkdir(exist_ok=True,parents=True)
+    raw=hashlib.sha256()
+    with excerpt.open("wb") as file,gzip.GzipFile(fileobj=file,mode="wb",mtime=0,compresslevel=3) as stream:
+        for i in selections:
+            data=frames[i].tobytes();raw.update(data);stream.write(data)
+    data=dict(source=digest(src),movie=digest(movie),preview=digest(preview),rawExcerpt=raw.hexdigest(),
+        compressedExcerpt=digest(excerpt),cadence=info,previewSteps=[recorded[i]["k"] for i in indices],
         steps=[recorded[i]["k"] for i in selections],starts=starts,bytes=src.stat().st_size)
     save(RESULTS/"films13"/(name+".json"),data)
 if __name__=="__main__":
