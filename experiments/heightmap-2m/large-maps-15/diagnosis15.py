@@ -38,9 +38,24 @@ def input_result():
         segments[phase]=dict(samples=len(g),first=g[0]["k"],last=g[-1]["k"],fromPos=g[0]["pos"],toPos=g[-1]["pos"],rawMatch=groups[phase]["rawMatch"],
              held=groups[phase]["held"],minY=min(r["h"] for r in g),maxY=max(r["h"] for r in g),minYaw=min(r["yaw"] for r in g),maxYaw=max(r["yaw"] for r in g))
     loss=[m for m in s["rawMismatches"] if m["phase"] in ("east","north")]
+    episodes=[]
+    for stall in s["stalls"]:
+        ix=stall["record"]
+        def neutral(r):return r["ok"] and not r["panel"] and not r["asked"] and not r["moved"] and all(abs(v-127)<=2 for v in r["axes"])
+        start=ix
+        while start>0 and neutral(rows[start-1]) and rows[start-1]["intended"]==rows[ix]["intended"]:start-=1
+        end=ix+1
+        while end<len(rows) and neutral(rows[end]) and rows[end]["intended"]==rows[ix]["intended"]:end+=1
+        def window(r):
+            w=r["window"];return dict(target=w["target"],targetIsFocus=w["focus"]==w["target"],targetIsForeground=w["foreground"]==w["target"],targetValid=w["targetValid"])
+        first,last=rows[start],rows[end-1];prev=rows[max(0,start-1)];recovery=rows[end] if end<len(rows) else None
+        episodes.append(dict(firstNeutral=first["k"],lastNeutral=last["k"],count=end-start,expected=first["intended"],afterGood=prev["k"],beforeAxes=prev["axes"],neutralAxes=first["axes"],
+             deviceAndPanel=[first["ok"],first["panel"]],requested=first["asked"],admitted=first["moved"],samePosition=first["pos"]==last["pos"],
+             previousFocus=window(prev),duringFocus=window(first),explicitEdge=stall["k"],firstRecovered=recovery["k"] if recovery else None,
+             recoveredAxes=recovery["axes"] if recovery else None,recoveredDistance=recovery["moved"] if recovery else None))
     held=sum(r["held"] for r in groups.values());ok=sum(r["rawMatch"] for r in groups.values())
     save(RESULTS/"input-outcome15.json",dict(completed=s["complete"],completeHolds=held,matchingHolds=ok,stalls=s["stalls"],rawMismatches=s["rawMismatches"],
-       enRouteMismatch=loss,otherAdmission=s["admission"],segments=segments,firstWithdrawnAttempt=load(RESULTS/"screening15/observations.json")["standalone"],
+       enRouteMismatch=loss,episodes=episodes,otherAdmission=s["admission"],segments=segments,firstWithdrawnAttempt=load(RESULTS/"screening15/observations.json")["standalone"],
        titleMatched=all(r["window"]["targetValid"] for r in rows if r["window"]),focusOutcomes=s["focusStates"],
        hostDelivery="Window-directed Qt keyboard edges with the PCSX2 keyboard mapping. Any explicit repeat is recorded.",testing="PCSX2 nominal, ordinary DVD boot without HostFS or ELF override"))
 if __name__=="__main__":

@@ -62,8 +62,11 @@ def side():
     for arm in ("A14","B15"):
         extra14.original(arm)
         for case in ("pad_10_1_3","slope-q1_10_1_3","ridge-q1_10_1_3","pivot-q1_10_1_3","nw-40-q1_10_1_3"):
-            dragon14.inspect(arm,case)
-    for arm in ("A14","B15"):motion12.test(arm,"nw-40-q1_10_1_3")
+            summary=RESULTS/"dragon14"/arm/(case+".json")
+            if not (summary.exists() and summary.with_suffix(".json.gz").exists()):
+                dragon14.inspect(arm,case)
+    for arm in ("A14","B15"):
+        if not (RESULTS/"motion"/arm/"nw-40-q1_10_1_3.json").exists():motion12.test(arm,"nw-40-q1_10_1_3")
 
 def high():
     import motion12
