@@ -17,11 +17,13 @@ def selector(data,mode):
 
 def prepare(execution,selection,routes,gs,pad):
     def sources(variant,logger,render,contact,unused):
+        film=routes.startswith("film-")
+        routeMode=routes.removeprefix("film-")
         route14={"ordinary":"historical","extended":"recovery","return":"return","profile":"profile",
-                 "long-stop":"historical","long-log":"historical","return-stop":"return"}[routes]
-        if logger==2 and routes=="ordinary":route14="recovery"
+                 "long-stop":"historical","long-log":"historical","return-stop":"return"}[routeMode]
+        if logger==2 and routeMode=="ordinary":route14="recovery"
         b,pre,f=original(5,logger,render,1,"global-"+route14)
-        if routes=="ordinary" and (render or not logger):
+        if routeMode=="ordinary" and (render or not logger):
             key=("finalPlay" if not logger else "finalProof" if logger==2 else "finalLive") if render else "finalBare"
             expected=load(lab.PARENT/"results/SOURCES.json")["builds"][key]["source"]
             import hashlib
@@ -32,6 +34,9 @@ def prepare(execution,selection,routes,gs,pad):
             import execution15
             execution15.apply(f,execution)
         game=f["game.cpp"].decode()
+        if film:
+            assert logger in (1,2)
+            game=change(game,"#if (H10_FLAGS & 128) && (H7_LOG==1 || H7_LOG==2)","#if H7_LOG==1 || H7_LOG==2")
         if routes=="long-log":
             game=change(game,"reportBuffer[14*1024*1024]","reportBuffer[16*1024*1024]")
         if routes in ("long-stop","return-stop","long-log"):
@@ -41,7 +46,7 @@ def prepare(execution,selection,routes,gs,pad):
         }else jump=a.control(route==10?4:route,i,dt);""")
             game=change(game,"        if(a.course&&a.distance>=a.finishDistance())break;",
                 "        if(a.course&&a.distance>=a.finishDistance()&&(!a.loop||++finalStop15>=321))break;")
-        if routes=="extended":
+        if routeMode=="extended":
             f["routes15.hpp"]=(D/"routes15.hpp").read_bytes()
             game=change(game,'#include "tour14.hpp"','#include "tour14.hpp"\n#include "routes15.hpp"')
             game=change(game,"route>54","route>58")
