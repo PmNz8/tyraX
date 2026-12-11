@@ -9,6 +9,9 @@ original=build14.sources
 
 def selector(data,mode):
     if mode=="base":return data
+    if mode in ("pitch55","late55"):
+        high="std::clamp((pitch-57.)*.25,0.,1.)" if mode=="pitch55" else "std::clamp((pitch-58.)/3.,0.,1.)*std::clamp((h-80.)*.25,0.,1.)"
+        return change(data.decode(),"double reach=0.4*","const double lead15=.4+.15*"+high+";\n            double reach=lead15*").encode()
     leads={"lead55":".55","lead60":".60","lead65":".65","lead80":".80","lead100":"1.0","lead120":"1.2"}
     return change(data.decode(),"double reach=0.4*","double reach="+leads[mode]+"*").encode()
 
@@ -39,7 +42,7 @@ def prepare(execution,selection,routes,gs,pad):
         if routes=="extended":
             f["routes15.hpp"]=(D/"routes15.hpp").read_bytes()
             game=change(game,'#include "tour14.hpp"','#include "tour14.hpp"\n#include "routes15.hpp"')
-            game=change(game,"route>54","route>57")
+            game=change(game,"route>54","route>58")
             game=change(game,"    if(route>=50)sweep.start","    Stage15Tour stage15;\n    if(route>=55)stage15.start(a,route);\n    else if(route>=50)sweep.start")
             game=change(game,"        if(route>=50)sweep.update","        if(route>=55)stage15.update(a,route,arrival.pending,dt);\n        else if(route>=50)sweep.update")
         if gs:

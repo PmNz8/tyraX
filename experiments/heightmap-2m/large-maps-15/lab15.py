@@ -16,7 +16,7 @@ TAG="TyraX_H2_duze_mapy_etap15"
 OUT=WORK.parent
 ROOT=Path(os.environ["H2ROOT"])
 OLD=ROOT/"Etap14/praca"
-CASES=dict(prior.CASES,**prior.EXTRA_CASES,reverseband=(55,1000),inlandarc=(56,1080),highorbit=(57,1150))
+CASES=dict(prior.CASES,**prior.EXTRA_CASES,reverseband=(55,1000),inlandarc=(56,1080),highorbit=(57,1150),highbank=(58,1040))
 CONTROL={"A14":"finalLive","minA":"finalPlay","bareA":"finalBare","A14x":"finalX","proofA":"finalProof"}
 HEAD14="ec969bd2ab136deafa4488b982b0f68a48a1c4c8"
 

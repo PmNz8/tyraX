@@ -56,7 +56,9 @@ def slow():
 
 def side():
     import extra14,motion12,dragon14
-    extra14.freeze()
+    fixed=PARENT/"results/fixed-input14.json"
+    assert digest(fixed)==digest(OLD/"results/fixed-input14.json")
+    (RESULTS/"fixed-input14.json").write_bytes(fixed.read_bytes())
     for arm in ("A14","B15"):
         extra14.original(arm)
         for case in ("pad_10_1_3","slope-q1_10_1_3","ridge-q1_10_1_3","pivot-q1_10_1_3","nw-40-q1_10_1_3"):

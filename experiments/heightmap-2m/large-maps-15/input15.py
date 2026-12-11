@@ -79,8 +79,8 @@ def run():
                     new,keys="north",{"A"}
                     if item["pos"][1]<=7650:new,keys="east",{"W"}
                 elif phase=="east":new,keys=("turn",{"1","H"}) if item["pos"][0]>=32550 else ("east",{"W"})
-                elif phase=="turn":new,keys=("park",set()) if k-phase_at>=100 else ("turn",{"1","H"})
-                elif phase=="park":new,keys=("return",{"1","S"}) if k-phase_at>=320 else ("park",set())
+                elif phase=="turn":new,keys=("park",{"1"}) if k-phase_at>=100 else ("turn",{"1","H"})
+                elif phase=="park":new,keys=("return",{"1","S"}) if k-phase_at>=320 else ("park",{"1"})
                 else:
                     new,keys="return",{"1","S"}
                     if item["pos"][0]<32480 and k-phase_at>=100:new,keys="end",set();complete=True
