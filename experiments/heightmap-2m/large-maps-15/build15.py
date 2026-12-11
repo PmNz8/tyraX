@@ -47,7 +47,8 @@ def prepare(execution,selection,routes,gs,pad):
             game=change(game,"        if(route>=50)sweep.update","        if(route>=55)stage15.update(a,route,arrival.pending,dt);\n        else if(route>=50)sweep.update")
         if gs:
             f["config.hpp"]=change(f["config.hpp"].decode(),"#define H10_FLAGS 799","#define H10_FLAGS 831").encode()
-            if gs==2:f["config.hpp"]=change(f["config.hpp"].decode(),"#define H12_FENCE 0","#define H12_FENCE 1").encode()
+            if gs>=2:f["config.hpp"]=change(f["config.hpp"].decode(),"#define H12_FENCE 0","#define H12_FENCE 1").encode()
+            if gs==3:game=change(game,"#if H12_FENCE>=2\n        if(k%120==0", "#if H12_FENCE\n        if(k%120==0")
         if pad:
             probe=(D/"pad15.inc").read_text()
             game=change(game,"        if(route==27&&k%24==0)",probe+"\n        if(route==27&&k%24==0)")
@@ -64,7 +65,7 @@ def build(spec):
     finally:build14.sources,base.lab.keep=old,keep
     path=WORK/"builds"/arm/"build.json"
     rec=load(path)
-    if int(gs)==2:rec["fence"]=1
+    if int(gs)>=2:rec["fence"]=int(gs)-1
     rec.update(stage15=dict(execution=execution,selection=selection,routes=routes,gs=int(gs),pad=int(pad)))
     save(path,rec);base.lab.keep(arm)
 if __name__=="__main__":

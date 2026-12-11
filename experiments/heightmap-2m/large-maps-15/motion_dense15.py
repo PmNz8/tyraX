@@ -4,10 +4,11 @@ from motion12 import project
 from support10 import sample
 from quality7 import q
 
-def evaluate(arm,label,mode="dense"):
+def evaluate(arm,label,mode="dense",steps=None):
     _,_,rows=read(RESULTS/arm/label);sim=q.host(base.lab.SRC,base.lab.HOST)
     size=48 if mode=="wide" else 144
-    keys=set(range(134,157))|set(range(169,201)) if mode=="dense" else {r["k"] for i,r in enumerate(rows) if i and not (r["screen"]&1 or rows[i-1]["screen"]&1 or r["jump"])}
+    visible={r["k"] for i,r in enumerate(rows) if i and not (r["screen"]&1 or rows[i-1]["screen"]&1 or r["jump"])}
+    keys=set(steps)&visible if steps is not None else (set(range(134,157))|set(range(169,201)) if mode=="dense" else visible)
     slots={};previous=None;out=[]
     for r in rows:
         k=r["k"]
@@ -32,6 +33,7 @@ def evaluate(arm,label,mode="dense"):
                             distance=float(img["reference"].ravel()[valid][keep][j]),kept=r["kept"],pressure=r["pressure"]))
         previous=current.copy()
     save(RESULTS/("motion-"+mode+"15")/arm/(label+".json"),out)
-    print(arm,sum(r["overPixel"] for r in out),max(r["maxPixels"] for r in out),flush=True)
+    if out: print(arm,label,mode,sum(r["overPixel"] for r in out),max(r["maxPixels"] for r in out),flush=True)
+    return out
 if __name__=="__main__":
     for job in sys.argv[1:]:evaluate(*job.split(":"))
