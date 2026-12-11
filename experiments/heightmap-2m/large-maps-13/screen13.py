@@ -74,12 +74,6 @@ def broad(sim,held):
                 yield dict(name=site["name"],margin=margin,offset=offset,px=x,pz=z,x=cx,z=cz,h=h,pitch=p,yaw=yaw,
                     eye=eye,nx=x,nz=z,vx=0,vz=0,model=0 if margin<384 else 9)
 
-def sampler(sim):
-    # DVD pages consist of a 65 by 65 grid with shared end samples and padding to sectors.
-    from pathlib import Path
-    info=load(Path(os.environ["H2SRC"])/"pages.json")
-    return info
-
 def screen(group,strategies):
     sim=q.host(Path(os.environ["H2SRC"]),Path(os.environ["H2HOST"]))
     sim.obs.reference=lru_cache(maxsize=8)(sim.obs.reference)

@@ -6,6 +6,9 @@ def pair(label,arms,reverse=False):
     for arm in arms[::-1] if reverse else arms:
         lab12.launch(arm,label)
 
+def recorded_speed(site):
+    return site+"-"+str(next(s["speed"] for s in sites if s["name"]==site))
+
 def group(name):
     if name in ("short","terrain","long"):
         repeats=3 if name=="short" else 2
@@ -40,16 +43,16 @@ def group(name):
     elif name.startswith("memory="):
         west,corner=name.split("=")[1].split(",")
         for parts,arms in ((3,("minimalA","play")),(0,("terrainMinA","terrainMinB"))):
-            for i,case in enumerate(("start","relocate","revisit",west+"-40",corner+"-40","long40","border")):
+            for i,case in enumerate(("start","relocate","revisit",recorded_speed(west),recorded_speed(corner),"long40","border")):
                 pair(f"{case}-mem_10_1_{parts}",arms,bool(i%2))
     elif name.startswith("witness="):
         west,corner=name.split("=")[1].split(",")
-        for case in ("border-qf",west+"-40-proof",corner+"-40-proof","revisit","reserve","pressure","relocate","speed40"):
+        for case in ("border-qf",recorded_speed(west)+"-proof",recorded_speed(corner)+"-proof","revisit","reserve","pressure","relocate","speed40"):
             parts,cam=(0,0) if case in ("pressure","reserve") else (3,1)
             lab12.launch("proof",f"{case}_10_{cam}_{parts}")
     elif name.startswith("film="):
         west,corner=name.split("=")[1].split(",")
-        for case in ("border-qf",west+"-40-film",corner+"-40-film"):
+        for case in ("border-qf",recorded_speed(west)+"-film",recorded_speed(corner)+"-film"):
             # Every sixth update. The normal timer sets are separate from readback.
             lab12.launch("B13",f"{case}_10_1_3_1006")
     else:raise ValueError(name)

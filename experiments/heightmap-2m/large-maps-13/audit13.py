@@ -8,6 +8,22 @@ import reduce12
 from metrics7 import bank
 
 MINIMAL={"minimalA","play","terrainMinA","terrainMinB"}
+base_category=reduce12.category
+def category(arm,label,info):
+    if arm in MINIMAL and label!="disc":return "minimal"
+    if arm in ("split","slopeModel","indexed","domain","domainMid","projected"):return "exploration"
+    return base_category(arm,label,info)
+reduce12.category=category
+def clocks(groups):
+    scene=next(r["parts"] for g in groups for r in g)
+    limit=GAME if scene else 10.
+    out={}
+    for field,threshold in (("service",limit),("end",GAME),("whole",GAME),("interval",1.5*GAME)):
+        series=[[r[field]/MS for r in g if field!="interval" or r["k"]>0] for g in groups]
+        out[field]=reduce12.dist(series,threshold)
+    periods=[[max(0,round(r["interval"]/MS/GAME)-1) for r in g if r["k"]] for g in groups]
+    out["lostPeriods"]=sum(x for group in periods for x in group)
+    return out
 def audit(path):
     arm,label=path.parent.parts[-2:]
     if label=="disc":return
@@ -28,7 +44,7 @@ def audit(path):
             slots=max(r["resident"] for r in rows),minEye=min(r["eye"]-r["visible"] for r in rows)),
         phases={},demand=dict(motion=sum(r["moved"] for r in rows),asked=sum(r["asked"] for r in rows),
             rejected=sum(r["asked"]>0 and not r["moved"] for r in visible),maxHeld=reduce12.holds(visible) if visible else []),
-        full=reduce12.stats([visible]))
+        full=reduce12.stats([visible]),clocks=clocks([visible]) if visible else None)
     for ph,group in periods.items():
         moving=[r for r in group if r["asked"]>.00001]
         entry["phases"][ph]=dict(n=len(group),asked=sum(r["asked"] for r in group),moved=sum(r["moved"] for r in group),
@@ -70,8 +86,8 @@ def pools():
         for path in sorted(paths):
             m,_,rows=read(path)
             sets.append(rows[m["prepare"]:])
-        out["/".join(group)]=dict(labels=[p.name for p in sorted(paths)],all=reduce12.stats(sets),
-            perRun=[reduce12.stats([a]) for a in sets])
+        out["/".join(group)]=dict(labels=[p.name for p in sorted(paths)],all=reduce12.stats(sets),clocks=clocks(sets),
+            perRun=[dict(reduce12.stats([a]),clocks=clocks([a])) for a in sets])
     save(RESULTS/"pooled13.json",out)
 
 if __name__=="__main__":

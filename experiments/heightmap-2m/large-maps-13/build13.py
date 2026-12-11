@@ -1,5 +1,6 @@
 """Compile generated programs from the byte-identified stage 12 translation unit."""
 import hashlib
+from pathlib import Path
 import shutil
 import subprocess
 from zipfile import ZipFile
@@ -110,7 +111,7 @@ def build(arm,strategy,logger,render):
     b,pre,files=source(strategy,logger,render)
     for k,data in files.items():(src/k).write_bytes(data)
     shutil.copyfile(src/"game.cpp",src/"h5.cpp")
-    media=D.__class__(os.environ["H9_MEDIA"])
+    media=Path(os.environ["H9_MEDIA"])
     data=(OLD/"media/base.f32").read_bytes()+bytes(60)
     if render:data+=(media/"scene.bin").read_bytes()+(media/"anchor170.f32").read_bytes()
     assert hashlib.sha256(data).hexdigest()==load(BASE/"results"/("B" if render else "terrain12")/"build.json")["input"]
