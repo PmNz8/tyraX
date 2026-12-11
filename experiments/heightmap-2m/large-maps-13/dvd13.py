@@ -14,6 +14,10 @@ def drive():
     image=Path(os.environ["H2ISO"])
     assert digest(image)==record["disc"]
     test=WORK/"optical-flight"
+    attempt=1
+    while test.exists():
+        attempt+=1
+        test=WORK/f"optical-flight-{attempt}"
     test.mkdir(parents=True,exist_ok=False)
     data=test/"data"
     shutil.copytree(boot/"data",data)
@@ -70,10 +74,11 @@ def drive():
         if proc.poll() is None:
             keyboard.apply(proc.pid,last_k,False,None,set())
             proc.terminate();proc.wait(timeout=15)
-        result=dict(complete=done,profile=record["profile"],disc=record["disc"],elf=record["elf"],hostfs=False,
+        qualified=done and stable>=3 and any(m["stage"]=="park" and m["x"]>=32550 and abs(m["z"]-7488)<250 and m["tri"]>0 for m in markers)
+        result=dict(complete=qualified,attempt=attempt,profile=record["profile"],disc=record["disc"],elf=record["elf"],hostfs=False,
             flags=record["flags"],markers=markers,keys=keyboard.edges,windows=keyboard.windows,wallSeconds=time.monotonic()-start)
         save(RESULTS/"optical-flight.json",result)
-    assert done and stable>=3 and any(m["stage"]=="park" and m["x"]>=32550 and abs(m["z"]-7488)<250 and m["tri"]>0 for m in markers),markers[-4:]
+    assert qualified,markers[-4:]
     print("Verified optical controller flight",len(markers),markers[-1],flush=True)
 
 if __name__=="__main__":drive()

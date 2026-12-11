@@ -41,6 +41,15 @@ def run():
     record=dict(runtime=digest(WORK/"rebuild13.zip"),elf=digest(work/"builds/play/H6.elf"),
         diagnostic=digest(work/"builds/B13/H6.elf"),disc=load(work/"candidate.json"),
         boot=direct,flight=ride,observer=obs["frames"]["shown"],nativeDVD=True)
+    receipts=RESULTS/"reproduction"
+    for label,relative in (("boot","play/disc"),("east","B13/border-qf_10_1_3")):
+        for name in ("run.json","emulog.txt","H6.bin.gz","H6.done","host.json"):
+            src=work/"results"/relative/name
+            if not src.is_file():src=work/"runs"/relative/name
+            if src.is_file():package13.copyfile(src,receipts/(label+"-"+name))
+    attempt=ride.get("attempt",1)
+    folder="optical-flight" if attempt==1 else f"optical-flight-{attempt}"
+    package13.copyfile(work/folder/"emulog.txt",receipts/"controller-emulog.txt")
     save(RESULTS/"replay13.json",record)
     print("Fresh DVD east test",record["observer"],flush=True)
 
