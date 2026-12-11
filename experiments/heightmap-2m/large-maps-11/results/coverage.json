@@ -1,0 +1,919 @@
+{
+  "commonCamera": {
+    "blind-new_10_1_3": {
+      "all": {
+        "geometry": 735,
+        "minPercent": 0.0,
+        "n": 805,
+        "phase": 180
+      },
+      "controlled": {
+        "geometry": 625,
+        "minPercent": 99.15,
+        "n": 625,
+        "phase": 78
+      },
+      "shown": {
+        "geometry": 726,
+        "minPercent": 99.15,
+        "n": 726,
+        "phase": 179
+      }
+    },
+    "hover_10_1_3": {
+      "all": {
+        "geometry": 246,
+        "minPercent": 1.839,
+        "n": 320,
+        "phase": 43
+      },
+      "controlled": {
+        "geometry": 246,
+        "minPercent": 1.839,
+        "n": 320,
+        "phase": 43
+      },
+      "shown": {
+        "geometry": 234,
+        "minPercent": 97.251,
+        "n": 234,
+        "phase": 40
+      }
+    },
+    "relocate_10_1_3": {
+      "all": {
+        "geometry": 576,
+        "minPercent": 0.0,
+        "n": 800,
+        "phase": 410
+      },
+      "controlled": {
+        "geometry": 473,
+        "minPercent": 0.0,
+        "n": 620,
+        "phase": 318
+      },
+      "shown": {
+        "geometry": 534,
+        "minPercent": 98.953,
+        "n": 534,
+        "phase": 402
+      }
+    },
+    "start-new_10_1_3": {
+      "all": {
+        "geometry": 143,
+        "minPercent": 1.737,
+        "n": 220,
+        "phase": 132
+      },
+      "controlled": {
+        "geometry": 143,
+        "minPercent": 1.737,
+        "n": 220,
+        "phase": 132
+      },
+      "shown": {
+        "geometry": 129,
+        "minPercent": 99.776,
+        "n": 129,
+        "phase": 129
+      }
+    }
+  },
+  "opened": {
+    "blind-new_10_1_3/-180": {
+      "n": 726,
+      "world": -101
+    },
+    "hover_10_1_3/0": {
+      "n": 234,
+      "world": 86
+    },
+    "pad_10_1_3/-180": {
+      "n": 909,
+      "world": -89
+    },
+    "relocate_10_1_3/-180": {
+      "n": 89,
+      "world": -89
+    },
+    "relocate_10_1_3/0": {
+      "n": 147,
+      "world": 93
+    },
+    "relocate_10_1_3/244": {
+      "n": 298,
+      "world": 322
+    },
+    "start-new_10_1_3/0": {
+      "n": 129,
+      "world": 91
+    }
+  },
+  "terrain": {
+    "base/blind-new_10_1_3": {
+      "geometry": 625,
+      "n": 625,
+      "native": 0,
+      "phase": 78,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 625,
+      "witnesses": 0,
+      "y": 0
+    },
+    "base/blind_10_1_3": {
+      "geometry": 625,
+      "n": 625,
+      "native": 0,
+      "phase": 78,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 625,
+      "witnesses": 0,
+      "y": 0
+    },
+    "base/diagonal_10_0_0": {
+      "geometry": 800,
+      "n": 800,
+      "native": 0,
+      "phase": 213,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 800,
+      "witnesses": 0,
+      "y": 0
+    },
+    "base/fault_10_1_3": {
+      "geometry": 122,
+      "n": 430,
+      "native": 0,
+      "phase": 107,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 430,
+      "witnesses": 0,
+      "y": 0
+    },
+    "base/flight_10_0_0": {
+      "geometry": 800,
+      "n": 800,
+      "native": 0,
+      "phase": 150,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 800,
+      "witnesses": 0,
+      "y": 0
+    },
+    "base/long20-1_10_1_3": {
+      "geometry": 523,
+      "n": 523,
+      "native": 0,
+      "phase": 241,
+      "scope": "route",
+      "seam": 3.0517578125e-05,
+      "total": 19555,
+      "witnesses": 0,
+      "y": 0
+    },
+    "base/long20-2_10_1_3": {
+      "geometry": 523,
+      "n": 523,
+      "native": 0,
+      "phase": 241,
+      "scope": "route",
+      "seam": 3.0517578125e-05,
+      "total": 19555,
+      "witnesses": 0,
+      "y": 0
+    },
+    "base/long40-1_10_1_3": {
+      "geometry": 489,
+      "n": 489,
+      "native": 0,
+      "phase": 143,
+      "scope": "route",
+      "seam": 3.0517578125e-05,
+      "total": 9869,
+      "witnesses": 0,
+      "y": 0
+    },
+    "base/long40-2_10_1_3": {
+      "geometry": 489,
+      "n": 489,
+      "native": 0,
+      "phase": 143,
+      "scope": "route",
+      "seam": 3.0517578125e-05,
+      "total": 9869,
+      "witnesses": 0,
+      "y": 0
+    },
+    "base/mix_10_1_3": {
+      "geometry": 540,
+      "n": 540,
+      "native": 0,
+      "phase": 267,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 540,
+      "witnesses": 0,
+      "y": 0
+    },
+    "base/pivot_10_0_0": {
+      "geometry": 180,
+      "n": 180,
+      "native": 0,
+      "phase": 120,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 180,
+      "witnesses": 0,
+      "y": 0
+    },
+    "base/pivot_10_1_3": {
+      "geometry": 180,
+      "n": 180,
+      "native": 0,
+      "phase": 112,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 180,
+      "witnesses": 0,
+      "y": 0
+    },
+    "base/pressure_10_1_3": {
+      "geometry": 345,
+      "n": 460,
+      "native": 0,
+      "phase": 140,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 460,
+      "witnesses": 0,
+      "y": 0
+    },
+    "base/reserve_10_0_0": {
+      "geometry": 800,
+      "n": 800,
+      "native": 0,
+      "phase": 206,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 800,
+      "witnesses": 0,
+      "y": 0
+    },
+    "base/speed20-1_10_1_3": {
+      "geometry": 2372,
+      "n": 2372,
+      "native": 0,
+      "phase": 1172,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 2372,
+      "witnesses": 0,
+      "y": 0
+    },
+    "base/speed20_10_1_0": {
+      "geometry": 2372,
+      "n": 2372,
+      "native": 0,
+      "phase": 1172,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 2372,
+      "witnesses": 0,
+      "y": 0
+    },
+    "base/speed40-1_10_1_3": {
+      "geometry": 1187,
+      "n": 1187,
+      "native": 0,
+      "phase": 306,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 1187,
+      "witnesses": 0,
+      "y": 0
+    },
+    "base/speed40-check_10_1_3": {
+      "geometry": 1187,
+      "n": 1187,
+      "native": 0,
+      "phase": 306,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 1187,
+      "witnesses": 0,
+      "y": 0
+    },
+    "base/speed40_10_1_0": {
+      "geometry": 1187,
+      "n": 1187,
+      "native": 0,
+      "phase": 306,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 1187,
+      "witnesses": 0,
+      "y": 0
+    },
+    "base/start-new_10_1_3": {
+      "geometry": 112,
+      "n": 220,
+      "native": 0,
+      "phase": 97,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 220,
+      "witnesses": 0,
+      "y": 0
+    },
+    "base/start_10_1_3": {
+      "geometry": 112,
+      "n": 220,
+      "native": 0,
+      "phase": 97,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 220,
+      "witnesses": 0,
+      "y": 0
+    },
+    "before/blind_10_1_3": {
+      "geometry": 63,
+      "n": 63,
+      "native": 243284,
+      "phase": 11,
+      "scope": "sites",
+      "seam": 3.0517578125e-05,
+      "total": 625,
+      "witnesses": 41,
+      "y": 6.103515625e-05
+    },
+    "before/mix_10_1_3": {
+      "geometry": 76,
+      "n": 76,
+      "native": 226026,
+      "phase": 33,
+      "scope": "sites",
+      "seam": 3.0517578125e-05,
+      "total": 540,
+      "witnesses": 38,
+      "y": 6.103515625e-05
+    },
+    "before/speed40_10_1_3": {
+      "geometry": 89,
+      "n": 89,
+      "native": 353578,
+      "phase": 18,
+      "scope": "sites",
+      "seam": 3.0517578125e-05,
+      "total": 1187,
+      "witnesses": 68,
+      "y": 6.103515625e-05
+    },
+    "before/start_10_1_3": {
+      "geometry": 13,
+      "n": 18,
+      "native": 66949,
+      "phase": 12,
+      "scope": "sites",
+      "seam": 3.0517578125e-05,
+      "total": 220,
+      "witnesses": 12,
+      "y": 3.0517578125e-05
+    },
+    "full/pivot_10_1_3": {
+      "geometry": 180,
+      "n": 180,
+      "native": 0,
+      "phase": 112,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 180,
+      "witnesses": 0,
+      "y": 0
+    },
+    "full/speed40_10_1_3": {
+      "geometry": 1187,
+      "n": 1187,
+      "native": 0,
+      "phase": 306,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 1187,
+      "witnesses": 0,
+      "y": 0
+    },
+    "gate/blind_10_1_3": {
+      "geometry": 625,
+      "n": 625,
+      "native": 0,
+      "phase": 78,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 625,
+      "witnesses": 0,
+      "y": 0
+    },
+    "gate/start_10_1_3": {
+      "geometry": 124,
+      "n": 220,
+      "native": 0,
+      "phase": 109,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 220,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/blind-new_10_1_3": {
+      "geometry": 625,
+      "n": 625,
+      "native": 0,
+      "phase": 78,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 625,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/diagonal_10_0_0": {
+      "geometry": 800,
+      "n": 800,
+      "native": 0,
+      "phase": 213,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 800,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/fault_10_1_3": {
+      "geometry": 136,
+      "n": 430,
+      "native": 0,
+      "phase": 128,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 430,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/flight_10_0_0": {
+      "geometry": 800,
+      "n": 800,
+      "native": 0,
+      "phase": 150,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 800,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/hover_10_1_3": {
+      "geometry": 246,
+      "n": 320,
+      "native": 0,
+      "phase": 80,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 320,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/long20-1_10_1_3": {
+      "geometry": 523,
+      "n": 523,
+      "native": 0,
+      "phase": 242,
+      "scope": "route",
+      "seam": 3.0517578125e-05,
+      "total": 19555,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/long20-2_10_1_3": {
+      "geometry": 523,
+      "n": 523,
+      "native": 0,
+      "phase": 242,
+      "scope": "route",
+      "seam": 3.0517578125e-05,
+      "total": 19555,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/long40-1_10_1_3": {
+      "geometry": 489,
+      "n": 489,
+      "native": 0,
+      "phase": 143,
+      "scope": "route",
+      "seam": 3.0517578125e-05,
+      "total": 9869,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/long40-2_10_1_3": {
+      "geometry": 489,
+      "n": 489,
+      "native": 0,
+      "phase": 143,
+      "scope": "route",
+      "seam": 3.0517578125e-05,
+      "total": 9869,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/mix_10_1_3": {
+      "geometry": 540,
+      "n": 540,
+      "native": 0,
+      "phase": 267,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 540,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/pad_10_1_3": {
+      "geometry": 820,
+      "n": 820,
+      "native": 0,
+      "phase": 493,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 820,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/pivot_10_0_0": {
+      "geometry": 180,
+      "n": 180,
+      "native": 0,
+      "phase": 120,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 180,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/pivot_10_1_3": {
+      "geometry": 180,
+      "n": 180,
+      "native": 0,
+      "phase": 112,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 180,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/pressure_10_1_3": {
+      "geometry": 345,
+      "n": 460,
+      "native": 0,
+      "phase": 140,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 460,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/relocate_10_1_3": {
+      "geometry": 474,
+      "n": 620,
+      "native": 0,
+      "phase": 373,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 620,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/reserve_10_0_0": {
+      "geometry": 800,
+      "n": 800,
+      "native": 0,
+      "phase": 206,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 800,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/speed20-1_10_1_3": {
+      "geometry": 2372,
+      "n": 2372,
+      "native": 0,
+      "phase": 1172,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 2372,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/speed20_10_1_0": {
+      "geometry": 2372,
+      "n": 2372,
+      "native": 0,
+      "phase": 1172,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 2372,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/speed40-1_10_1_3": {
+      "geometry": 1187,
+      "n": 1187,
+      "native": 0,
+      "phase": 306,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 1187,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/speed40_10_1_0": {
+      "geometry": 1187,
+      "n": 1187,
+      "native": 0,
+      "phase": 306,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 1187,
+      "witnesses": 0,
+      "y": 0
+    },
+    "live/start-new_10_1_3": {
+      "geometry": 143,
+      "n": 220,
+      "native": 0,
+      "phase": 134,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 220,
+      "witnesses": 0,
+      "y": 0
+    },
+    "more/pivot_10_1_3": {
+      "geometry": 180,
+      "n": 180,
+      "native": 0,
+      "phase": 112,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 180,
+      "witnesses": 0,
+      "y": 0
+    },
+    "more/speed40_10_1_3": {
+      "geometry": 1187,
+      "n": 1187,
+      "native": 0,
+      "phase": 306,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 1187,
+      "witnesses": 0,
+      "y": 0
+    },
+    "proof/blind_10_1_3": {
+      "geometry": 63,
+      "n": 63,
+      "native": 243246,
+      "phase": 11,
+      "scope": "sites",
+      "seam": 3.0517578125e-05,
+      "total": 625,
+      "witnesses": 41,
+      "y": 6.103515625e-05
+    },
+    "proof/fault_10_1_3": {
+      "geometry": 11,
+      "n": 41,
+      "native": 87069,
+      "phase": 10,
+      "scope": "sites",
+      "seam": 3.0517578125e-05,
+      "total": 430,
+      "witnesses": 23,
+      "y": 3.0517578125e-05
+    },
+    "proof/mix_10_1_3": {
+      "geometry": 76,
+      "n": 76,
+      "native": 226987,
+      "phase": 33,
+      "scope": "sites",
+      "seam": 3.0517578125e-05,
+      "total": 540,
+      "witnesses": 38,
+      "y": 6.103515625e-05
+    },
+    "proof/pad_10_1_3": {
+      "geometry": 99,
+      "n": 99,
+      "native": 296362,
+      "phase": 62,
+      "scope": "sites",
+      "seam": 3.0517578125e-05,
+      "total": 820,
+      "witnesses": 52,
+      "y": 6.103515625e-05
+    },
+    "proof/pivot_10_1_3": {
+      "geometry": 20,
+      "n": 20,
+      "native": 102129,
+      "phase": 10,
+      "scope": "sites",
+      "seam": 3.0517578125e-05,
+      "total": 180,
+      "witnesses": 18,
+      "y": 6.103515625e-05
+    },
+    "proof/pressure_10_1_3": {
+      "geometry": 36,
+      "n": 45,
+      "native": 131389,
+      "phase": 16,
+      "scope": "sites",
+      "seam": 3.0517578125e-05,
+      "total": 460,
+      "witnesses": 34,
+      "y": 6.103515625e-05
+    },
+    "proof/relocate_10_1_3": {
+      "geometry": 33,
+      "n": 49,
+      "native": 213640,
+      "phase": 28,
+      "scope": "sites",
+      "seam": 3.0517578125e-05,
+      "total": 620,
+      "witnesses": 41,
+      "y": 6.103515625e-05
+    },
+    "proof/speed20_10_1_3": {
+      "geometry": 138,
+      "n": 138,
+      "native": 608338,
+      "phase": 61,
+      "scope": "sites",
+      "seam": 3.0517578125e-05,
+      "total": 2372,
+      "witnesses": 119,
+      "y": 6.103515625e-05
+    },
+    "proof/speed40_10_1_3": {
+      "geometry": 89,
+      "n": 89,
+      "native": 354541,
+      "phase": 18,
+      "scope": "sites",
+      "seam": 3.0517578125e-05,
+      "total": 1187,
+      "witnesses": 68,
+      "y": 6.103515625e-05
+    },
+    "proof/start_10_1_3": {
+      "geometry": 14,
+      "n": 18,
+      "native": 68817,
+      "phase": 13,
+      "scope": "sites",
+      "seam": 3.0517578125e-05,
+      "total": 220,
+      "witnesses": 12,
+      "y": 3.0517578125e-05
+    },
+    "script/hover_10_1_3": {
+      "geometry": 234,
+      "n": 320,
+      "native": 0,
+      "phase": 49,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 320,
+      "witnesses": 0,
+      "y": 0
+    },
+    "script/pad_10_1_3": {
+      "geometry": 820,
+      "n": 820,
+      "native": 0,
+      "phase": 493,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 820,
+      "witnesses": 0,
+      "y": 0
+    },
+    "script/relocate_10_1_3": {
+      "geometry": 470,
+      "n": 620,
+      "native": 0,
+      "phase": 371,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 620,
+      "witnesses": 0,
+      "y": 0
+    },
+    "sweep/blind_10_1_3": {
+      "geometry": 625,
+      "n": 625,
+      "native": 0,
+      "phase": 78,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 625,
+      "witnesses": 0,
+      "y": 0
+    },
+    "sweep/hover_10_1_3": {
+      "geometry": 246,
+      "n": 320,
+      "native": 0,
+      "phase": 80,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 320,
+      "witnesses": 0,
+      "y": 0
+    },
+    "sweep/relocate_10_1_3": {
+      "geometry": 474,
+      "n": 620,
+      "native": 0,
+      "phase": 373,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 620,
+      "witnesses": 0,
+      "y": 0
+    },
+    "sweep/start_10_1_3": {
+      "geometry": 143,
+      "n": 220,
+      "native": 0,
+      "phase": 134,
+      "scope": "dense",
+      "seam": 3.0517578125e-05,
+      "total": 220,
+      "witnesses": 0,
+      "y": 0
+    },
+    "tracedA/long20-3_10_1_3": {
+      "geometry": 523,
+      "n": 523,
+      "native": 0,
+      "phase": 241,
+      "scope": "route",
+      "seam": 3.0517578125e-05,
+      "total": 19555,
+      "witnesses": 0,
+      "y": 0
+    },
+    "tracedA/long40-3_10_1_3": {
+      "geometry": 489,
+      "n": 489,
+      "native": 0,
+      "phase": 143,
+      "scope": "route",
+      "seam": 3.0517578125e-05,
+      "total": 9869,
+      "witnesses": 0,
+      "y": 0
+    },
+    "tracedB/long20-3_10_1_3": {
+      "geometry": 523,
+      "n": 523,
+      "native": 0,
+      "phase": 242,
+      "scope": "route",
+      "seam": 3.0517578125e-05,
+      "total": 19555,
+      "witnesses": 0,
+      "y": 0
+    },
+    "tracedB/long40-3_10_1_3": {
+      "geometry": 489,
+      "n": 489,
+      "native": 0,
+      "phase": 143,
+      "scope": "route",
+      "seam": 3.0517578125e-05,
+      "total": 9869,
+      "witnesses": 0,
+      "y": 0
+    }
+  }
+}
