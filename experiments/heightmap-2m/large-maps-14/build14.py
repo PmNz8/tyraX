@@ -20,15 +20,21 @@ def sources(variant, logger, render, contact, routes):
         ("terrainMinB" if not logger else "terrainTimeB")]
     for name,value in files.items():
         assert hashlib.sha256(value).hexdigest()==historical["source"][name],name
-    if routes.startswith("overlap-"):
+    if routes.startswith(("global-","overlap-")):
         import footprint14
-        files["picker.hpp"]=footprint14.apply(files["picker.hpp"])
-        routes=routes.removeprefix("overlap-")
-    if routes=="extended":
-        files["tour14.hpp"]=include("tour14.hpp").encode()
+        mode,routes=routes.split("-",1)
+        files["picker.hpp"]=footprint14.apply(files["picker.hpp"],mode)
+    if routes in ("extended","recovery"):
+        tour=include("tour14.hpp")
+        if routes=="recovery":
+            tour=change(tour,"278.,158.","278.,158.,20137.")
+            tour=change(tour,"302.,34.","302.,34.,15259.")
+            tour=change(tour,"route==50?0.","route==54?-33.75:route==50?0.")
+            tour=tour.replace("route<=51","(route<=51||route==54)")
+        files["tour14.hpp"]=tour.encode()
         game=files["game.cpp"].decode()
         game=change(game,'#include "edge13.hpp"','#include "edge13.hpp"\n#include "tour14.hpp"')
-        game=change(game,"route>49","route>53")
+        game=change(game,"route>49","route>54" if routes=="recovery" else "route>53")
         game=change(game,"    if(route>=30)tour.start","    SweepTour sweep;\n    if(route>=50)sweep.start(a,route);\n    else if(route>=30)tour.start")
         game=change(game,"        if(route>=30)tour.update","        if(route>=50)sweep.update(a,route,arrival.pending,dt);\n        else if(route>=30)tour.update")
         files["game.cpp"]=game.encode()

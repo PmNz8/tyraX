@@ -13,7 +13,7 @@ from quality7 import q
 import timing14
 
 ARMS={"terrainA","terrainB","A13","A13x","B14","B14x","eastReturnA","eastReturnB",
-      "live","liveX","liveProof","witnessA","witnessB","witnessX"}
+      "live","liveX","liveProof","witnessA","witnessB","witnessX","finalLive","finalX","finalProof","repairX","interiorA"}
 original_score=observe13.score
 original_rebuild=q.rebuild
 db=None

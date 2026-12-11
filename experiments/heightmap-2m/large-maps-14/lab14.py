@@ -12,13 +12,14 @@ from lab13 import WORK, RESULTS, MS, GAME, NONE, lab12, load, save, digest, read
 
 CASES = {"sideband": (50, 900), "cornerband": (51, 900),
          "approach": (52, 1500), "turncut": (53, 1300)}
+EXTRA_CASES = {"interiorband": (54, 1000)}
 
 def config(label, witness=False):
     first, *opts = label.split("_")
     name = first.split("-")[0]
-    if name not in CASES:
+    if name not in CASES and name not in EXTRA_CASES:
         return base.configuration(label, witness)
-    route, steps = CASES[name]
+    route, steps = (CASES | EXTRA_CASES)[name]
     policy, chase, parts, *photo = opts
     return " ".join(map(str, (route, 7168, 1, steps, 0, 71 if witness else 0,
                               chase, parts, policy, photo[0] if photo else 0)))
