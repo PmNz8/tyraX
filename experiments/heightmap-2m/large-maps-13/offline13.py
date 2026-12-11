@@ -74,4 +74,3 @@ if __name__=="__main__":
                     failed.append((running[task],repr(error)))
                     print("FAILED",failed[-1],flush=True)
             if failed:raise RuntimeError(failed)
-

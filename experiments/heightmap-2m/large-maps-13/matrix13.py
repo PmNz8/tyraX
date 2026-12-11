@@ -61,4 +61,3 @@ if __name__=="__main__":
         print("BEGIN",job,flush=True)
         group(job)
         print("DONE",job,flush=True)
-

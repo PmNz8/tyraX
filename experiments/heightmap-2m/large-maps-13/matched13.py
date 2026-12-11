@@ -29,4 +29,3 @@ def fixed(arm,label):
     save(RESULTS/"matched13"/arm/(label+".json"),out)
 if __name__=="__main__":
     fixed(*sys.argv[1:3])
-

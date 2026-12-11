@@ -23,4 +23,3 @@ void writeEdgeCuts(const Planner& p){
     }
 }
 #endif
-

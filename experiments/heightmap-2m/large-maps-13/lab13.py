@@ -95,4 +95,3 @@ if __name__ == "__main__":
             pin()
         else:
             lab12.launch(*job.split(":"))
-

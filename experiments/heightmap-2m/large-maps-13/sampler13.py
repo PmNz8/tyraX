@@ -52,4 +52,3 @@ extern "C" __declspec(dllexport) double get(double x,double z,U id,const float* 
             out.append([x,z,key,val])
     save(RESULTS/"sampler13.json",dict(addresses=out,heights=len(errors),maxHeightError=max(errors)))
 if __name__=="__main__":check()
-

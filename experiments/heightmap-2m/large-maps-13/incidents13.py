@@ -50,4 +50,3 @@ if __name__=="__main__":
             if (RESULTS/ref/path.parent.name/"run.json").exists():
                 table[arm+"/"+path.parent.name]=compare(arm,ref,path.parent.name)
     save(RESULTS/"incident-index.json",table)
-

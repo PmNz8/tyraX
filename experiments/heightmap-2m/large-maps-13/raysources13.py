@@ -49,4 +49,3 @@ def trace(arm,name):
         frames.append(dict(k=k,hits=int(im["hit"].sum()),correct=int(geom.sum()),states=dict(aggregate),examples=examples))
     save(RESULTS/"ray-sources"/arm/(name+".json"),frames)
 if __name__=="__main__":trace(*sys.argv[1:3])
-

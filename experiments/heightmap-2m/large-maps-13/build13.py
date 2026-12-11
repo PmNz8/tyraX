@@ -89,7 +89,8 @@ def source(strategy,logger,render):
         "            if(route>=30)writeEdgeCuts(p);\n            else{write(logFile,p.active,p.n*sizeof(Mark));write(logFile,p.plan,p.count*sizeof(Mark));}")
     files["game.cpp"]=game.encode()
     for name in ("edge13.hpp","cutlog13.hpp"):
-        files[name]=(D/name).read_bytes()
+        # Preserve the measured translation unit's terminating empty line.
+        files[name]=(D/name).read_bytes().rstrip(b"\r\n")+b"\n\n"
     lines=["#pragma once","namespace study {","struct EdgeSite {int x,z,ux,uz,vx,vz,shape,alt;};","constexpr EdgeSite edgeSites[]={"]
     for i,site in enumerate(sites):
         shape=2 if i==9 else int(i in (4,5,6,7))
@@ -133,4 +134,3 @@ if __name__=="__main__":
     for job in sys.argv[1:]:
         arm,*options=job.split(":")
         build(arm,*map(int,options))
-

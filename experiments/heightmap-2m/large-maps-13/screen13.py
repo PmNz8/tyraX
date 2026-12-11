@@ -98,4 +98,3 @@ def screen(group,strategies):
 
 if __name__=="__main__":
     screen(sys.argv[1],list(map(int,sys.argv[2:])))
-

@@ -134,4 +134,3 @@ if __name__=="__main__":
     jobs=[(a,n) for label in sys.argv[1:] for a,*names in [label.split(":")] for n in names]
     with ProcessPoolExecutor(max(1,min(3,len(jobs)))) as pool:
         for result in [pool.submit(run,*job) for job in jobs]:result.result()
-

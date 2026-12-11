@@ -106,4 +106,3 @@ if __name__=="__main__":
         else:
             arm,*names=job.split(":")
             for name in names:audit(arm,name)
-

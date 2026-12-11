@@ -8,4 +8,3 @@ extern "C" __declspec(dllexport) int selectCut(double x,double z,double h,double
     for(int i=0;i<p.count;++i){output[2*i]=p.plan[i].k;output[2*i+1]=16;}
     return p.count;
 }
-

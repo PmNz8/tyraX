@@ -40,4 +40,3 @@ def encode(label):
     save(RESULTS/"films13"/(name+".json"),data)
 if __name__=="__main__":
     for p in (RESULTS/"B13").glob("*_1006/run.json"):encode(p.parent.name)
-

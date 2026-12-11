@@ -77,4 +77,3 @@ def drive():
     print("Verified optical controller flight",len(markers),markers[-1],flush=True)
 
 if __name__=="__main__":drive()
-

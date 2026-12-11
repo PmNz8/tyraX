@@ -11,4 +11,3 @@ The uncapped planner passed every shown frame of the original east tour. Fully s
 The measured configuration uses `H10_FLAGS=799`. The stage 12 neighbour links are active in every build. The separate optional retained triangle stream is disabled in this configuration.
 
 The eight-route EE timing screen selects the hardest side and corner by the visible-frame P95 service time with mean service time as the tie-break. The follow-up repeats use the original speed at each site. The north side (20 m/s) and northwest corner (40 m/s) ranked highest in their groups. The northwest terrain-only run also crosses the same waypoints at 20 m/s.
-

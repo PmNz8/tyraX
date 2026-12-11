@@ -96,4 +96,3 @@ if __name__=="__main__":
         elif job=="pools":pools()
         else:
             for path in sorted((RESULTS/job).glob("*/run.json")):audit(path)
-
