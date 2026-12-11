@@ -23,7 +23,7 @@ def run():
                     eye=max(ground(sim.obs.src,x,z)+h+9.6*math.sin(rad)+1.04,ground(sim.obs.src,cx,cz)+.4)
                     pose=dict(x=cx,z=cz,h=h,eye=eye,px=x,pz=z,nx=x,nz=z,yaw=yaw,pitch=pitch,vx=0,vz=0)
                     cut=plan[:n]
-                    results.append(dict(site=site,direction=direction,pose=pose,n=n,state=state.tolist(),plan=hashlib.sha256(cut).hexdigest(),
+                    results.append(dict(site=site,direction=direction,pose=pose,n=n,state=state.tolist(),planHash=hashlib.sha256(cut).hexdigest(),
                                         **assessment(sim,pose,cut)))
     save(RESULTS/"pitch-sweep15.json",results)
     print("Pitch sweep",len(results),sum(r["good"]*100>=95*r["hits"] for r in results))

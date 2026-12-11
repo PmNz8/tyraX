@@ -18,6 +18,14 @@ def schedule():
     events.append(dict(id="standalone/flight",start=c["start"],finish=c["finish"],elf=c["elf"],iso=c["disc"],profile=c["profile"],hostfs=False))
     events.sort(key=lambda e:e["start"])
     overlaps=[(a["id"],b["id"],a["finish"]-b["start"]) for a,b in zip(events,events[1:]) if a["finish"]>b["start"]]
-    save(RESULTS/"schedule15.json",dict(completed=len(events),incomplete=broken,overlaps=overlaps,runs=events))
-    assert not overlaps and {e["profile"] for e in events}=={load(RESULTS/"pin15.json")["profile"]}
+    screening=load(RESULTS/"screening15/observations.json")
+    old=[dict(id="screening/"+r["arm"]+"/"+r["label"],start=r["start"],finish=r["finish"]) for r in screening["runs"]]
+    h=load(OUT/"praca/fresh-run/results/minB/disc/host.json")
+    old.append(dict(id="screening/boot",start=h["start"],finish=h["finish"]))
+    r=screening["standalone"];old.append(dict(id="screening/flight-driver-stopped",start=r["start"],finish=r["finish"]))
+    both=sorted(old+events,key=lambda r:r["start"])
+    combined=[(a["id"],b["id"]) for a,b in zip(both,both[1:]) if a["finish"]>b["start"]]
+    save(RESULTS/"schedule15.json",dict(completed=len(events),incomplete=broken,overlaps=overlaps,runs=events,
+         screeningWithTimes=len(old),withoutFullHostReceipt=screening["uncollected"],acrossBothWithKnownTimes=combined))
+    assert not overlaps and not combined and {e["profile"] for e in events}=={load(RESULTS/"pin15.json")["profile"]}
 if __name__=="__main__":schedule()

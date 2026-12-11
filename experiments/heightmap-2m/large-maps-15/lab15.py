@@ -24,7 +24,13 @@ HEAD14="ec969bd2ab136deafa4488b982b0f68a48a1c4c8"
 def config(label,witness=False):
     first,*options=label.split("_")
     name=first.split("-")[0]
-    if name not in CASES:return prior.config(label,witness)
+    if name not in CASES:
+        command=prior.config(label,witness)
+        if first=="long40-east" or first in ("long20-q1","long40-q1"):
+            fields=command.split()
+            fields[3]=str(int(fields[3])+600)
+            return " ".join(fields)
+        return command
     route,count=CASES[name]
     policy,chase,parts,*camera=options
     stride=197 if "-w197" in first else 71

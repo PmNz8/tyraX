@@ -5,9 +5,10 @@ import json
 from lab15 import *
 from metrics7 import bank
 
-def run():
+def run(final=False):
     data={}
-    for arm,l in (("A14x","interiorband-pre_10_1_3"),("pick55","interiorband-tune_10_1_3"),("bx15","interiorband-q1_10_1_3")):
+    pairs=(("A14x","interiorband-q1_10_1_3"),("selectorB","interiorband-selection_10_1_3"),("bx15","interiorband-q1_10_1_3")) if final else (("A14x","interiorband-pre_10_1_3"),("pick55","interiorband-tune_10_1_3"),("bx15","interiorband-q1_10_1_3"))
+    for arm,l in pairs:
         _,_,rows=read(RESULTS/arm/l)
         scores={r["k"]:r for r in json.loads(gzip.decompress((RESULTS/"rays"/arm/(l+".json.gz")).read_bytes()))}
         slots={};out=[]
@@ -22,4 +23,4 @@ def run():
                 waitingWithData=sum(bank(k) in cache for k in add),fullActive=sum(q==16 for q in active.values()),ray=ray))
         data[arm]=out
     save(RESULTS/"selection15.json",data)
-if __name__=="__main__":run()
+if __name__=="__main__":run("final" in sys.argv)

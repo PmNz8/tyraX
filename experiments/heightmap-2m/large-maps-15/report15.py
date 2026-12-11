@@ -27,7 +27,7 @@ def main():
     windows=sum(r["visible"] for r in gs["runs"].values())
     budget=v["process"]["B15"]<=6340608 and v["terrainRAM"]["B15"]<=4499327 and v["VRAM"]<=2998272
     table(["Obszar","Werdykt"],[
-        ["Jakość terenu","Zaliczone na ośmiu trasach granicznych i ośmiu ruchomych scenariuszach wysokiego widoku."],
+        ["Jakość terenu",f"G95 na granicach {quals['B15/boundaries']['geometry']['passed']}/{quals['B15/boundaries']['geometry']['passed']+quals['B15/boundaries']['geometry']['failed']}. W dziewięciu wysokich widokach liczba ocen poniżej progu wyniosła {quals['B15/high']['geometry']['failed']}."],
         ["Koszt terenu","Poprawa we wszystkich czterech stanach presji. Powtarzalne przekroczenia 10 ms w NW pozostają."],
         ["Pełna scena i zasoby",f"{late} przekroczeń okresu na ośmiu trasach granicznych B15. Limity pamięci: "+("dotrzymane" if budget else "przekroczone")+"."],
         ["GS i prezentacja",f"{gst} przekroczeń czasu obsługi na {windows} widocznych aktualizacji w macierzy. Mechanizm rzadkich zdarzeń A14 pozostaje otwarty."],
@@ -35,7 +35,7 @@ def main():
     add("A14 pochodzi z końcowej integracji PR #22. Commit archiwalny to `"+HEAD14+"`, a źródła porównywanego wydania mają identyfikator `"+load(RESULTS/"pin15.json")["measured"]+"`. Wspólne DVD w parach miało SHA-256 `"+load(RESULTS/"pin15.json")["disc"]["sha256"]+"`. Zmianę nośnika wprowadzono w macierzy GS i przy uruchomieniu wydania.")
     add("## Jakość terenu")
     add("W A14 zbyt rzadkie cięcie dotyczyło klatek 171–177 i 188–197 trasy interiorband. W klatce 197 wszystkie siedem oczekujących węzłów miało już strony w RAM. Siedem wygaszanych węzłów zajmowało odpowiadające im miejsca. Kamera patrzyła pod kątem 61,52° z wysokości pilota 84,29 m. Publikacja zachowywała fazy M1 i obsługiwała zależności rodziców. Docelowy zestaw po ustaleniu przechodził próg na 65 sprawdzonych pozycjach. Zestaw rzeczywiście opublikowany, oceniony nawet po ustawieniu pełnej fazy, nadal dawał 17 porażek. W tych klatkach A14 nie skracał cięcia limitem trójkątów.")
-    add("Przesunięcie środka priorytetu wzrosło z 0,40 do 0,55 rzutu środkowego promienia na lokalną płaszczyznę. Rzut ma dotychczasowe ograniczenie 96 m. W pełnym przebiegu EE współczynniki 0,55, 0,60 i 0,65 dały odpowiednio 0, 1 i 13 porażek. Przy 0,60 część strat w klatce 196 pochodziła już z limitu trójkątów. Przydział 192 węzłów, tempo każdej fazy, promień 4096 m, zestaw 51 stron i limit 7168 trójkątów zachowano.")
+    add("W tej gałęzi selektora B15 płynnie przesuwa środek priorytetu w kierunku, w którym patrzy kamera. Do 57° pochylenia używa 0,40 rzutu środkowego promienia, przy 61° osiąga 0,55. Zasięg przesunięcia ma limit 96 m. Wcześniejsze próby na EE ze stałymi współczynnikami 0,55, 0,60 i 0,65 miały odpowiednio 0, 1 i 13 porażek G95. Przy 0,60 część strat w klatce 196 pochodziła już z limitu trójkątów. Przy stałym 0,55 siatka 144 × 144 ujawniła skoki do 3,28 piksela. Ta wersja została wycofana. Łagodna zmiana według samego kąta oraz odmiana uwzględniająca także wysokość zaliczyły 924/924. Wybrano prostszy wariant kątowy. Dla dawnej najgorszej klatki 197 liczba dobrych trafień wzrosła z 2157 do 2234 na 2304. Najgorsza klatka B15 to teraz 186 z 2194 trafieniami. Mapa przyczyn jest w pliku GS/interiorband-G95.png.")
     qrows=[]
     for site in CASES:
         l=site+"-q1_10_1_3";aa="A14x" if site in prior.CASES or site=="interiorband" else "ax15"
@@ -51,12 +51,12 @@ def main():
     for a in ("A14x","bx15"):
         rr=[r for r in load(RESULTS/"dense15"/a/"interiorband-q1_10_1_3.json") if not r["panel"] and r["hits"]]
         dense.append((sum(r["good"]*100>=95*r["hits"] for r in rr),len(rr),min(100*r["good"]/r["hits"] for r in rr)))
-    add(f"Niezależna siatka 144 × 144 wokół trudnego przejścia i zmian stanu dała {dense[0][0]}/{dense[0][1]} dla A14 i {dense[1][0]}/{dense[1][1]} dla B15. Minimum B15 wyniosło {num(dense[1][2],3)}%. Tester stanowy przeszedł 252 pozycje progowe i 146 pozycji powolnego obrotu w obu kierunkach. Highorbit zamrożono przed strojeniem i zachowano jako niezależną próbę. Rozkłady dla ruchu, bezruchu, panelu i pustych mianowników są w results/quality13 oraz results/rays.")
+    add(f"Niezależna siatka 144 × 144 wokół trudnego przejścia i zmian stanu dała {dense[0][0]}/{dense[0][1]} dla A14 i {dense[1][0]}/{dense[1][1]} dla B15. Minimum B15 wyniosło {num(dense[1][2],3)}%. Tester stanowy zaliczył 252/252 pozycje dawnych progów, 162/162 przy nowym przejściu 57–61° i 292/292 przy powolnym obrocie. Highorbit był niezależną kontrolą pierwszego wariantu. Dla poprawki kątowej zamrożono dodatkowy lot highbank przed jej pomiarami. Rozkłady w ruchu, bezruchu i za panelem wraz z pustymi mianownikami są w results/quality13 oraz results/rays.")
     add(f"Świadkowie EE obejmują {oracle['witnessTriangles']} trójkątów z {oracle['witnessRuns']} przebiegów. Obserwator porównał uporządkowane wierzchołki. Maksymalna różnica wysokości to {num(oracle['maxY'],8)} m, a szczeliny {num(oracle['maxSeam'],8)} m. Aktywność obserwatora i hashe jego DLL zapisano w results/observer-summary15.json. Odtworzone identyczne wejścia mają osobny licznik.")
     nwMovie=movies["nw-40-film_10_1_3_1006"]
     add(f"Na filmie NW uzyskano {nwMovie['pairs']} par GS z tym samym stanem bieżącej i poprzedniej klatki. Identyczny obraz RGB miały {nwMovie['identical']} pary, a {nwMovie['moving']} par zarejestrowano w ruchu. Filmy obejmują też przejście narożne i kadr 195 w interiorband. Maksymalna korekta projekcji na próbkowanej siatce w ruchomych scenariuszach B15 to {num(max(v['motion'][a]['maxPixels'] for a in ('B15','bx15')),4)} piksela.")
     add("## Koszt całej obsługi terenu")
-    add("Czas od początku aktualizacji do zakończenia wymaganej synchronizacji obejmuje wybór, odczyt i publikację stron, bake, budowę i wysłanie geometrii oraz GS. Oba warianty terenu używają tej samej definicji kamery i wyłączonych obiektów. Próba wykonania utrzymała selektor A14. Dopiero końcowa integracja włączyła 0,55.")
+    add("Czas od początku aktualizacji do zakończenia wymaganej synchronizacji obejmuje wybór, obsługę stron na EE, publikację, morphing, budowę i wysłanie geometrii oraz GS. Oba warianty terenu używają tej samej definicji kamery i wyłączonych obiektów. Kontrola samego sposobu wykonania zachowała selektor A14. Końcowa integracja obejmuje także płynne przesunięcie detalu.")
     rows=[]
     for speed in (20,40):
         for rep in (1,2):
@@ -117,6 +117,8 @@ def main():
     x=v["dragons"]["B15"]["all"];w=v["dragons"]["B15"]["walking"]
     add(f"Oceniono {x['poses']} póz i {x['vertices']} wierzchołków smoka w niskim locie, na zboczu, przy lądowaniu, w chodzie i przy niezależnym obrocie kamery. Penetracja powyżej 3 mm wystąpiła w {x['below']} pozach. Najmniejszy surowy prześwit to {num(x['minClearance']*1000,5)} mm. W chodzie {w['grounded']}/{w['poses']} póz miało podparcie w 5 mm. Poza kadrem znalazło się {x['offscreen']} póz. Surowa trajektoria każdej sylwetki jest w results/dragon14.")
     add(f"Samodzielny boot i lot zwykłym kontrolerem korzystały z odbudowanego DVD. Zarejestrowano {ctrl['samples']} próbek PAD i {ctrl['edges']} dostarczeń krawędzi klawiszy do okna gry. Przelot sięgnął x={num(ctrl['maxX'],2)} m, z={num(ctrl['minZ'],2)} m. Historia utrzymania, zwolnienia, ponownego naciśnięcia, zmiany kierunku, chodu i lotu jest w results/controller15.json. Zapis obejmuje zamiar hosta, okno i fokus, surowe cztery osie, przyciski, żądany i dopuszczony ruch, przyczynę, strony i stan odczytu. Próba używała klawiatury mapowanej przez PCSX2.")
+    from handoff15 import detail
+    detail(add,table,v)
     add("## Odtworzenie i artefakty")
     add(f"Odbudowa z prywatnego zestawu w świeżym katalogu odtworzyła oba pliki ELF i obraz DVD bajt w bajt. W obrazie B15 PAGES.BIN zaczyna się w sektorze {source['disc']['files']['PAGES.BIN']['lba']} po 2048 B. Zapisano {sched['completed']} osobnych uruchomień optycznych i {len(sched['overlaps'])} nakładających się par. Kontakt i czas dotyczą EE emulowanego w PCSX2. Fizyczna PS2 i fizyczny pad pozostają poza zakresem pomiaru.")
     table(["Artefakt","SHA-256"],[["DVD B15",d["disc"]],["Grywalny ELF",d["play"]],["Pomiarowy pełny ELF",d["diagnostic"]],["Prywatny zestaw odtworzeniowy",d["kit"]]])
