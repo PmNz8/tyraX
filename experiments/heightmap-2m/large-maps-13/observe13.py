@@ -96,6 +96,9 @@ def run(arm,name,force=False):
         for e in due:windows[e][1]=k
         if k in events or due or r["witness"]:
             hi=score(sim,r,144,False)
+            if r["witness"]:
+                length=sim.lib.proof(sim.unbounded.ctypes.data)
+                hi["topology"]=q.incidence(sim.unbounded[:length])
             deep.append(dict(k=k,events=[e for e in since if e==k]+due,**hi))
         o=dict(k=k,panel=panel,phase=r["legs"],moving=bool(r["moved"]),elapsed=startMs,**image)
         observations.append(o);prior=signature
@@ -104,6 +107,8 @@ def run(arm,name,force=False):
     shown=[r for r in observations if not r["panel"] and r["k"]>=m["prepare"]]
     groups={"shown":shown,"panel":[r for r in observations if r["panel"]],"moving":[r for r in shown if r["moving"]],
         "still":[r for r in shown if not r["moving"]],"last256":shown[-256:]}
+    groups["allShown"]=[r for r in observations if not r["panel"]]
+    groups["preparation"]=[r for r in observations if r["k"]<m["prepare"]]
     if m["route"]>=30:
         for ph in range(8):groups["phase"+str(ph)]=[r for r in shown if r["phase"]==ph]
     report.parent.mkdir(parents=True,exist_ok=True);out.parent.mkdir(parents=True,exist_ok=True)

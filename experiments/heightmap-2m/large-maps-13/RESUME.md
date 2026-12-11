@@ -12,3 +12,15 @@ Run `screen13.py east 0 1 2` and `screen13.py open 0 1 2` for the frozen referen
 
 The final trial uses strategy 11. It has the geometry of strategy 8, a 40% centre-ray displacement on high steep views, and an 80-split floor in the footprint calculation. The first overflowing cover also enters the exact prefix-cost index. In the previous west run, all 24 non-GS service overruns occurred on the first overflow after a fitting cover. Use `matrix13.py short terrain long world open holdout` for the serial nominal campaign and `matrix13.py repeat=SIDE,CORNER hard=SITE memory=SIDE,CORNER witness=SIDE,CORNER film=SIDE,CORNER` for follow-up measurement. `matched13.py`, `audit13.py`, `stream13.py` and `dvd13.py` reproduce the fixed-camera, timing, media and normal disc-input checks.
 
+The private analysis archive includes `odtworzenie.zip` and per-run receipts, raw compressed traces and actual GS excerpts. Extract the inner ZIP into a new directory. Set `H2HOST` to its `host`, `H9_MEDIA` to its `media`, `H2SRC` to the verified master/pages directory and `H9_RESULTS` to a new `results` directory under `H2WORK`. From the extracted `large-maps-13`, run the following commands with the prerequisites in the stage 12 guide.
+
+~~~powershell
+py -3.14 -B ../large-maps-12/restore12.py play "$env:H2WORK/builds/play" --source ./results
+py -3.14 -B ../large-maps-6/disc6.py $env:H2SRC "$env:H2WORK/writer" "$env:H2WORK/builds/play/H6.elf" "$env:H2WORK/candidate.iso"
+$env:H2ISO = "$env:H2WORK/candidate.iso"
+py -3.14 -B lab13.py play:disc
+py -3.14 -B dvd13.py
+~~~
+
+`raysources13.py ARM LABEL` joins each missing reference hit in the original eight frames to exact split identities, phase, DVD requests, current residency, past installation and eviction. `films13.py` exports short excerpts from time-stamped GS readbacks. `package13.py` archives the measured source files by SHA-256 and checks every member of the private evidence package.
+
