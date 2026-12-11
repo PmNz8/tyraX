@@ -9,7 +9,7 @@ original=build14.sources
 
 def selector(data,mode):
     if mode=="base":return data
-    leads={"lead60":".60","lead80":".80","lead100":"1.0","lead120":"1.2"}
+    leads={"lead55":".55","lead60":".60","lead65":".65","lead80":".80","lead100":"1.0","lead120":"1.2"}
     return change(data.decode(),"double reach=0.4*","double reach="+leads[mode]+"*").encode()
 
 def prepare(execution,selection,routes,gs,pad):
@@ -51,6 +51,7 @@ def build(spec):
     finally:build14.sources,base.lab.keep=old,keep
     path=WORK/"builds"/arm/"build.json"
     rec=load(path)
+    if int(gs)==2:rec["fence"]=1
     rec.update(stage15=dict(execution=execution,selection=selection,routes=routes,gs=int(gs),pad=int(pad)))
     save(path,rec);base.lab.keep(arm)
 if __name__=="__main__":
