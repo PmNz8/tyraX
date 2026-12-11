@@ -1,0 +1,10 @@
+# Reproducing the boundary study
+
+Start from PR 20 and the released stage 12 private analysis kit. Use its PS2DEV, standalone optical image, master FP32, pages, scene and anchors as in [the stage 12 restore procedure](../large-maps-12/RESUME.md). Set `H2ROOT`, `H2WORK`, `H2SRC`, `H2HOST`, `H9_MEDIA`, `H9_RESULTS`, `H2ISO` and the emulator and SDK variables before invoking Python 3.14 x64. Keep the same nominal PCSX2 profile.
+
+Put the measured stage 12 builds B, play, proof and terrain12 under `$H2WORK/builds` as A12, play12, proofA12 and terrainA12, preserving each ELF, build.json and map.json. Run `py -3.14 lab13.py pin`. The control preflight is `py -3.14 lab13.py play12:disc A12:border-q_10_1_3:speed40-check_10_1_3`.
+
+`build13.py ARM:STRATEGY:LOGGER:RENDER` starts with each source byte in the archival manifest. Strategy 0 retains the A12 algorithm and adds only diagnostic routes. Strategy 1 removes the obsolete predicted split cap and retains the actual triangle limit. Strategy 2 additionally uses the interior altitude/view allocation at the boundary. Logger 0 is minimal, 1 records timings and 2 validates the emitted stream. Render 1 uses the full private scene. Ordinary pad controls, radius, M1, DMA and GS fences follow A12.
+
+A boundary label contains the site, speed, repeat, policy, camera and parts, for example `west-40-1_10_1_3`. Use `lab13.py` for the losslessly encoded extended traces. Every frame retains all queue, cut, phase and timing values. Diagnostic compression runs after the measured service ends. For old routes the format is byte-for-byte compatible.
+

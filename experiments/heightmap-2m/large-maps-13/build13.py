@@ -1,0 +1,84 @@
+"""Compile generated programs from the byte-identified stage 12 translation unit."""
+import hashlib
+import shutil
+import subprocess
+from zipfile import ZipFile
+from lab13 import BASE,D,WORK,load,save,lab,sites,spec
+from build8 import layout,native
+from build10 import OLD
+import os
+
+def change(body, old, new):
+    assert body.count(old)==1, old
+    return body.replace(old,new)
+
+def source(strategy,logger,render):
+    baseline=load(BASE/"results/B/build.json")
+    with ZipFile(BASE/"results/source.zip") as z:
+        files={k:z.read(h+"/"+k) for k,h in baseline["source"].items()}
+    assert all(hashlib.sha256(v).hexdigest()==baseline["source"][k] for k,v in files.items())
+    pre=baseline["preamble"].replace("H7_LOG 1",f"H7_LOG {logger}").replace("H9_RENDER 1",f"H9_RENDER {render}")
+    files["config.hpp"]=change(files["config.hpp"],baseline["preamble"].encode(),pre.encode())
+    if strategy:
+        picker=files["picker.hpp"].decode()
+        a=picker.index("        I margin=")
+        b=picker.index("        alt=h;",a)
+        files["picker.hpp"]=(picker[:a]+"        // The submitted cover is bounded by Budget using its actual projected cost.\n        cap=f.units;\n"+picker[b:]).encode()
+    if strategy>=2:
+        pilot=files["pilot.hpp"].decode()
+        files["pilot.hpp"]=change(pilot,"std::min({x,z,32768-x,32768-z})<384||(climb&&pitch<40)","(climb&&pitch<40)").encode()
+    game=files["game.cpp"].decode()
+    game=change(game,'#include "pilot.hpp"','#include "pilot.hpp"\n#include "edge13.hpp"')
+    game=change(game,"void photograph(U k)",'#include "cutlog13.hpp"\nvoid photograph(U k)')
+    game=change(game,"route>28","route>49||route==29")
+    game=change(game,"    if(route>=24&&route<=26){","    EdgeTour tour;\n    if(route>=30)tour.start(a,(route-30)/2,(route&1)!=0);\n    if(route>=24&&route<=26){")
+    game=change(game,"        if(route==28){","        if(route>=30)tour.update(a,(route-30)/2,(route&1)!=0,arrival.pending,dt);\n        else if(route==28){")
+    game=change(game,"            write(logFile,p.active,p.n*sizeof(Mark));write(logFile,p.plan,p.count*sizeof(Mark));",
+        "            if(route>=30)writeEdgeCuts(p);\n            else{write(logFile,p.active,p.n*sizeof(Mark));write(logFile,p.plan,p.count*sizeof(Mark));}")
+    files["game.cpp"]=game.encode()
+    for name in ("edge13.hpp","cutlog13.hpp"):
+        files[name]=(D/name).read_bytes()
+    lines=["#pragma once","namespace study {","struct EdgeSite {int x,z,ux,uz,vx,vz,shape,alt;};","constexpr EdgeSite edgeSites[]={"]
+    for i,site in enumerate(sites):
+        shape=2 if i==9 else int(i in (4,5,6,7))
+        lines.append("    {"+",".join(map(str,site["origin"]+site["axes"]+[shape,site["height"]]))+"},")
+    lines+=["};","constexpr int edgePoints[3][5][2]={"]
+    for name in ("sideWaypoints","cornerWaypoints","reserveCornerWaypoints"):
+        lines.append("    {"+",".join("{%d,%d}"%tuple(p) for p in spec[name])+"},")
+    lines+=["};","}"]
+    files["sites13.hpp"]=("\n".join(lines)+"\n").encode()
+    return baseline,pre,files
+
+def build(arm,strategy,logger,render):
+    dest=WORK/"builds"/arm
+    folder=WORK/"build"/arm
+    if (dest/"build.json").exists():
+        raise FileExistsError(dest)
+    src=folder/"src"
+    (src/"ee").mkdir(parents=True,exist_ok=True)
+    b,pre,files=source(strategy,logger,render)
+    for k,data in files.items():(src/k).write_bytes(data)
+    shutil.copyfile(src/"game.cpp",src/"h5.cpp")
+    media=D.__class__(os.environ["H9_MEDIA"])
+    data=(OLD/"media/base.f32").read_bytes()+bytes(60)
+    if render:data+=(media/"scene.bin").read_bytes()+(media/"anchor170.f32").read_bytes()
+    assert hashlib.sha256(data).hexdigest()==load(BASE/"results"/("B" if render else "terrain12")/"build.json")["input"]
+    (src/"ee/replay.bin").write_bytes(data)
+    native.D=src
+    native.SOURCES=sorted(files)
+    dest.mkdir(parents=True,exist_ok=True)
+    rec=native.build(folder,12,3,int(logger==2),dest/"H6.elf")
+    rec.update({k:b[k] for k in ("variant","opt","policy","options","objects","entry","links","fence")})
+    rec.update(logger=logger,render=render,preamble=pre,edgeStrategy=strategy,anchors=b["anchors"] if render else None,
+        scene=b["scene"] if render else None,revision=subprocess.check_output(["git","rev-parse","HEAD"],cwd=D,text=True).strip())
+    save(dest/"build.json",rec)
+    save(dest/"map.json",layout(folder))
+    lab.keep(arm)
+    print(arm,rec["elf"],flush=True)
+
+if __name__=="__main__":
+    import sys
+    for job in sys.argv[1:]:
+        arm,*options=job.split(":")
+        build(arm,*map(int,options))
+
