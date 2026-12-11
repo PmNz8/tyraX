@@ -23,9 +23,16 @@ def replay(arm,name,ref):
     for r,c in zip(rows,before):
         if r['done']!=NONE:slots[r['slot']]=q.triple(r['done'])
         sim.media.cache=set(slots.values())
-        q.rebuild(sim,r,None)
-        assert not r['pressure'],(arm,name,r['i'])
         pose={**r,**{k:c[k]for k in 'x z eye h yaw pitch vx vz'.split()}}
+        # Rebuild the finite 4096 m tile domain around the recorded eye.
+        # Moving only the rays can send them beyond the prior tile envelope.
+        camera=np.array([c['x'],c['z'],math.radians(c['yaw']),math.radians(c['pitch']),c['eye'],c['nx'],c['nz']],'f8')
+        counts=np.zeros(4,'i4');ground=np.empty(2,'f8');stats=np.zeros(13,'i8')
+        address=lambda x:x.ctypes.data
+        sim.lib.rebuild(address(camera),address(r['plan']),r['count'],address(r['active']),r['n'],r['cap'],
+            *map(address,[sim.pages,sim.base,sim.tiles,sim.stream,counts,ground,stats]))
+        assert not counts[2] and not stats[3] and not stats[5],(arm,name,r['i'])
+        sim.draw=sim.tiles[:counts[1]]
         o=observe(sim,pose,48,None,True)[0]
         out.append(dict(step=r['i'],hits=o['hits'],geometry=pct(o,'geometric'),phase=pct(o,'credit'),
             passed=ok(o,'geometric'),phaseOK=ok(o,'credit'),screen=r['screen']))

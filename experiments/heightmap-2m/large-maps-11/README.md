@@ -1,5 +1,11 @@
 # H2 stage 11 · stable entry and placement
 
+![Entry panel from a GS readback](docs/img/entry.png)
+
+The first matched release check is in [the entry chronology](results/entry/live/start-new_10_1_3.json). It shows the panel for 91 flips before exposing the cold scene. The camera and object submissions underneath the panel continue to be measured. See [the uncut transition](results/entry/live/relocate_10_1_3.json) and [the placement ledger](results/placement/live/blind-new_10_1_3.json). A delayed completion after a second relocation was discarded. The gate blocked new movement until the active request had contact and a settled near field. The independent camera input sequence passed all 820 geometric checks. It is an automated exercise of the pilot function.
+
+The first short trials still produced isolated long align3D calls on the idle measurement host. Keep timing, diagnostics and capture separate. Compare the long pairs before attributing the cause. The private release uses the original 170 sites and maximum of 16 submitted buildings.
+
 This isolated campaign starts at the stage 10 handoff 072a70b435a74080ac5d60215a78918541ab5d25. Use play, live and proof from ad168e7e with policy 10 and flags 799. The 250-site control comes from a0690892. The earlier stage 10 base arm is not a control for this experiment.
 
 The original disc reached frame 900. A fresh short run at 40 m/s took 7.965 ms on average, with 1,187 geometric passes. Cold geometry passed 112/220 with a 108-frame gap. The withheld entry had a 1.324 m eye step and the original witness measured 1.652 m of building motion.
