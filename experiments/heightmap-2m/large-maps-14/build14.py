@@ -48,9 +48,18 @@ def sources(variant, logger, render, contact, routes):
             surface=change(surface,"        if constexpr(Stats)m.stored+=32",include("reuse14.inc")+"        if constexpr(Stats)m.stored+=32")
             surface=change(surface,"        if(full)last.count=m.sent-last.offset;\n#endif","        if(full)last.count=m.sent-last.offset;\n#endif\n        if(cacheable)last.count=m.sent-beginTriangle;")
             surface=change(surface,"        if constexpr(!Stats)return;\n        m.packets=", "        previousBank=stream;permitRead=false;\n        if constexpr(!Stats)return;\n        m.packets=")
-        if variant>=3:
+        if variant==3:
             marker="        for(I z=0;z<4;z++)for(I x=0;x<4;x++){\n#if H5_DIRECT"
             surface=change(surface,marker,include("grid14.inc")+marker)
+        if variant==4:
+            surface=change(surface,'#include "visibility.hpp"','#include "visibility.hpp"\n'+include("bounds14.inc"))
+            surface=change(surface,"linkEdges();linkChildren();","linkEdges();linkChildren();boundsDirty=true;")
+            prefix=files["prefix.hpp"].decode()
+            a=prefix.index("void range(");b=prefix.index("if(mask){",a)
+            prefix=prefix[:a]+include("range14.inc")+prefix[b:]
+            prefix=change(prefix,"2*j+b,end,t);","2*j+b,end,t,planes,inside);")
+            prefix=change(prefix,"    std::fill_n(delta","    s.refreshBounds();\n    std::fill_n(delta")
+            files["prefix.hpp"]=prefix.encode()
         files["surface.hpp"]=surface.encode()
     if routes=="profile":
         import profile14

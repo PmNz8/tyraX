@@ -10,3 +10,5 @@ The first candidate reuses published parent and adjacent slot identities, classi
 
 The third emitter expands shared tile vertices once per visible tile. A separate profile build records the inclusive order, index and emission cycles, range and leaf visits and pack calls without entering the timing qualification. The optional contact experiment enforces support under all 287 posed vertices during low flight and landing and re-aims the chase view if terrain raises the eye. Historical timing pairs disable that experiment.
 
+The fourth candidate forms conservative vertical bounds for the full published subtree after baking. A membership change invalidates them. Prefix traversal can exclude the entire subtree or pass a fully contained frustum plane down to every child. Root samples and parent envelopes are included when checking the split itself.
+
