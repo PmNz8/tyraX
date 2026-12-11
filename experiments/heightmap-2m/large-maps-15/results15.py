@@ -60,12 +60,15 @@ def journey(a,l):
     turn=next(r["k"] for r in g if r["legs"]==1);back=[e for e in s["reread"] if e[1]<turn<e[2]]
     transfers=[]
     for page,eviction,issue,done,slot,generation in back:
-        published=next((r["k"] for r in rs[done:] if "active" in r and any(bank(int(k))==page for k in r["active"][:,0])),None)
+        end=next((r["k"] for r in rs[done+1:] if r["done"]!=NONE and r["slot"]==slot),len(rs))
+        published=next((r["k"] for r in rs[done:end] if "active" in r and any(bank(int(k))==page for k in r["active"][:,0])),None)
         if published is not None:
             demand=next((r["k"] for r in rs[eviction+1:issue+1] if "want" in r and page in r["want"]),None)
             transfers.append(dict(page=page,eviction=eviction,firstObservedDemand=demand,issued=issue,installed=done,firstObservedPublication=published,
-                              slot=slot,generation=generation,bytes=rs[issue]["bytes"]))
-        if len(transfers)>=6:break
+                              slot=slot,generation=generation,bytes=rs[issue]["bytes"],xAtInstall=rs[done]["px"],zAtInstall=rs[done]["pz"],
+                              endExclusive=end))
+    transfers.sort(key=lambda t:(l.startswith("long40-east") and t["xAtInstall"]<32128.,t["firstObservedDemand"] is None,t["issued"]))
+    transfers=transfers[:8]
     visible=[r for r in g if not r["screen"]&1];speeds=[r["moved"]/r["dt"] for r in visible if r["moved"] and r["dt"]]
     final=g[-256:]
     assert len(final)==256 and all(not r["moved"] and "active" in r for r in final)

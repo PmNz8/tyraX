@@ -14,6 +14,8 @@ def whole():
         save(path,timing)
 
 def compare():
+    import state15
+    state15.run()
     out={};mem=load(RESULTS/"memory15.json");supply=load(RESULTS/"supply15.json")
     for a,b in (("minA","minB"),("bareAI","bareB"),("minAX","minBX"),("bareAX","bareBX")):
         rr={};m,n=(mem[v]["runs"] for v in (a,b))

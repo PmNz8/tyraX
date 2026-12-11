@@ -32,6 +32,13 @@ def detail(add,table,v):
                      f"{b['supply']['seenInPublishedCut']}/{b['supply']['installations']}"])
     table(["Widok","Zmiany planu A → B","Trójkąty średnio","Wybór ms","Pakowanie ms","B odczytu A → B","Instalacje użyte B"],rows)
     add("Publikacja oznacza obecność w aktywnym cięciu w czasie życia tej generacji strony. Ta miara pokrywa każdą aktualizację krótkich tras. W długim locie jest dolną granicą zarejestrowanych publikacji. Czas pierwszego żądania, odczyt, instalacja oraz pierwsza obserwowana publikacja konkretnych stron występują w results/journeys15.json i results/stream13.")
+    states=load(RESULTS/"state15.json");strows=[]
+    for l in ("start-entry_10_1_3","relocate_10_1_3","revisit_10_1_3","pressure_10_1_0","reserve_10_0_0","fault_10_1_3","pad_10_1_3","pivot-q1_10_1_3","border-q1_10_1_3"):
+        a,b=(states[key+"/"+l] for key in ("A14","B15"))
+        strows.append([l.split("_")[0],f"{a['visible']} → {b['visible']}",f"{a['denied']} → {b['denied']}",b['io']['cancel'],b['io']['late'],b['io']['invalid'],b['terminal']['missing']])
+    table(["Scenariusz","Widoczne A → B","Odmowy A → B","Anulowane B","Spóźnione B","Nieważne B","Braki na końcu B"],strows)
+    m=states["B15/pressure_10_1_0"];startup=states["B15/start-entry_10_1_3"]
+    add(f"Kontrolowana presja użyła limitów {m['caps']} i zarejestrowała {m['capViolation']} przekroczeń przywracanego limitu. Pierwsza prezentacja na zimnym starcie B15 w tym teście nastąpiła po {startup['mainFirstFlipMs']:.3f} ms licznika EE. Start, odsłonięcie, faktycznie zaakceptowany ruch i stan odczytu przy ponownej relokacji są opisane osobno w results/state15.json.")
     add("## Rozstrzygnięcie diagnostyki GS")
     rows=[]
     for name,c in sorted(e["cells"].items()):
