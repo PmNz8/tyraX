@@ -6,3 +6,5 @@ The qualification sites and holdouts are frozen in [routes.json](routes.json). T
 
 The original conservative bound preceded the projection-aware submission cap. Stage 2 [reports 13,094 triangles at a corner](../large-maps-2/README.md) with an unbounded 144-split cut. The stage 12 guard charges 32 triangles for each of 81 possible roots and 112 per split, giving 40 conservative splits. The separate emitted-geometry budget, finite-domain dependencies, heap and publication bounds remain necessary when evaluating alternatives.
 
+The uncapped planner passed every shown frame of the original east tour. Fully supplied high-angle views at 82 m exposed a separate allocation problem. A centred portion of the projected ground footprint improved those views. On the west tour an overflowing full cut caused repeated counting and packing. The next comparison uses the existing exact cost index after a saturated cut, then measures three low-altitude split allocations against the fraction of a 512 m neighbourhood inside the world. The same geometry cap applies on every update.
+

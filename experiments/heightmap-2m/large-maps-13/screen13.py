@@ -88,6 +88,7 @@ def screen(group,strategies):
     points=[dict(rows[k],name="border-q",frame=k) for k in (49,95,215,395,485,755,845,999)] if group=="east" else broad(sim,group=="holdout")
     out=[]
     for r in points:
+        if group=="steep" and r["h"]<72:continue
         result={key:float(r[key]) if isinstance(r[key],np.floating) else r[key] for key in ("name","frame","margin","offset","px","pz","yaw","pitch","h","eye") if key in r}
         if group=="east":
             # Use the exact A12 plan rather than regenerating its historical directional state.
@@ -96,7 +97,7 @@ def screen(group,strategies):
             cut=select(dll,r,9 if st==2 else r["model"])
             result[str(st)]=assessment(sim,r,cut)
         out.append(result)
-    save(RESULTS/("screen-"+group+".json"),out)
+    save(RESULTS/("screen-"+group+"-"+"".join(map(str,strategies))+".json"),out)
     for k in map(str,strategies):
         scored=[r[k] for r in out if r[k]["hits"]]
         print(group,k,len(scored),sum(r["good"]*100>=95*r["hits"] for r in scored),min((r["score"] for r in scored),default=None),max(r[k]["triangles"] for r in out),flush=True)

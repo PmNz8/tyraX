@@ -43,7 +43,32 @@ def source(strategy,logger,render):
             cap=f.units;
         }
 """+start)
+        scale={3:1.,4:.4,5:.65,6:.80,7:.2}.get(strategy,.4)
+        picker=change(picker,"std::min(96.,h/std::tan(std::max(45.,pitch)*rad))",
+            f"{scale}*std::min(96.,h/std::tan(std::max(45.,pitch)*rad))")
+        if strategy in (8,9,10):
+            floor={8:80,9:112,10:136}[strategy]
+            picker=change(picker,"        alt=h;",f"""        if(h<64){{
+            // Count the part of a 512 m local neighbourhood inside the finite world.
+            // Keep a minimum for inward views. Interior plans retain all available slots.
+            I spanX=256+std::min({{256,x-f.u,f.u+f.n-1-x}});
+            I spanZ=256+std::min({{256,z-f.v,f.v+f.n-1-z}});
+            cap=std::min(cap,{floor}+(f.units-{floor})*spanX*spanZ/(512*512));
+        }}
+        alt=h;""")
         files["picker.hpp"]=picker.encode()
+    if strategy>=4:
+        # A previous overflow is a hint only. The index is rebuilt for the current cut.
+        budget=files["budget.hpp"].decode()
+        budget=change(budget,"if(protect&&s.cam.cap<7168){indexed();return;}",
+            """static bool overflowLast=false;
+        if(protect&&(s.cam.cap<7168||overflowLast)){
+            indexed();
+            overflowLast=s.cam.cap==7168&&s.extras[7]!=0;
+            return;
+        }""")
+        budget=change(budget,"        if(!m.overflow)return;","        if(!m.overflow)return;\n        overflowLast=s.cam.cap==7168;")
+        files["budget.hpp"]=budget.encode()
     game=files["game.cpp"].decode()
     game=change(game,'#include "pilot.hpp"','#include "pilot.hpp"\n#include "edge13.hpp"')
     game=change(game,"void photograph(U k)",'#include "cutlog13.hpp"\nvoid photograph(U k)')
