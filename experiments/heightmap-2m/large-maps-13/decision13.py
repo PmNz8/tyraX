@@ -56,8 +56,17 @@ def decide():
                       for k in ("choose","io","publish","bake","pack","send","drain","align","end","service")},
             lostA=a["all"]["lost"],lostB=b["all"]["lost"])
     support=q["scene"]["placements"]
+    history=load(RESULTS/"historical13.json")
+    historical_misses={name:v["quality"]["B13"]["failed"] for name,v in history.items()
+        if not name.startswith(("fault","pressure","border")) and v["quality"]["B13"]["failed"]}
+    peak_vram=max(v["B13"]["peakVram"] for v in edges)
     problems=[]
     if passed<shown:problems.append("unqualified visible boundary updates")
+    if historical_misses:problems.append("visible misses on historical non-fault scenarios")
+    if any(v["B13"]["rejected"] for v in edges):problems.append("rejected normal travel commands")
+    if any(v["B13"]["tri"]>7168 or v["B13"]["nodes"]>192 or v["B13"]["pages"]>51 for v in edges):
+        problems.append("geometry or page cap")
+    if peak_vram>2998272:problems.append("GS memory cap")
     for group in [q["original"]["B13"],*[r["B13"] for r in q["repeats"].values()],*[r["terrainTimeB"] for r in q["terrain"].values()]]:
         if group["passes"]!=group["shown"]:problems.append("visible misses in additional qualification")
     if any(v["counts"].get("bothOverWithAlignAtMostQuarterMs",0) for k,v in repeated.items() if not k.startswith("terrainTimeA/")):
@@ -70,7 +79,7 @@ def decide():
         repeatChecks=repeated,interior=costs,returns={k:returns(f"long{k}-q1_10_1_3") for k in (20,40)},
         process=[mem["minimalA"]["maxProcess"],mem["play"]["maxProcess"],6340608],
         terrain=[mem["terrainMinA"]["maxTerrain"],mem["terrainMinB"]["maxTerrain"],4499327],
-        vram=max(v["B13"]["peakVram"] for v in edges),native=q["native"],
+        vram=peak_vram,historicalMisses=historical_misses,native=q["native"],
         scene=dict(clipped=q["scene"]["clipped"],clearance=q["scene"]["clearance"],foot=q["scene"]["foot"],
             foundationPoints=sum(v["footprintSamples"] for v in support.values()),
             exposed=sum(v["exposedPoints"] for v in support.values())))

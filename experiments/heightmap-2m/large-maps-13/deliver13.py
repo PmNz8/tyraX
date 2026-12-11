@@ -62,7 +62,9 @@ def output():
         item=load(p)
         supports[p.stem]={k:item.get(k) for k in ("frames","selectionErrors","footprintSamples","exposedPoints","reentries","visible")}
     out=dict(original=original,edges=edge,repeats=repeats,terrain=pure,
-        native=dict(steps=sum(len(q["deep"]) for q in witnesses.values()),triangles=sum(q["witnessTriangles"] for q in witnesses.values()),
+        native=dict(highResolutionSteps=sum(len(q["deep"]) for q in witnesses.values()),
+            steps=sum(sum("topology" in v for v in q["deep"]) for q in witnesses.values()),
+            triangles=sum(q["witnessTriangles"] for q in witnesses.values()),
             height=max(q["maxHeightWitness"] for q in witnesses.values()),seam=max(q["maxSeam"] for q in witnesses.values()),
             contact=max(q["maxContact"] for q in witnesses.values())),
         scene=dict(clipped=sum(v["withinPad"] for v in actors.values()),
