@@ -8,3 +8,5 @@ The original conservative bound preceded the projection-aware submission cap. St
 
 The uncapped planner passed every shown frame of the original east tour. Fully supplied high-angle views at 82 m exposed a separate allocation problem. A centred portion of the projected ground footprint improved those views. On the west tour an overflowing full cut caused repeated counting and packing. The next comparison uses the existing exact cost index after a saturated cut, then measures three low-altitude split allocations against the fraction of a 512 m neighbourhood inside the world. The same geometry cap applies on every update.
 
+The measured configuration uses `H10_FLAGS=799`. The stage 12 neighbour links are active in every build. The separate optional retained triangle stream is disabled in this configuration.
+

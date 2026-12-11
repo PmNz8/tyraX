@@ -74,7 +74,6 @@ def source(strategy,logger,render):
         if(protect&&overflowLast){
             // The first saturated full cover has already been packed once.
             // Compute costs for this publication and emit its fitting prefix once.
-            s.reusedTriangles=0;
             indexed();
             return;
         }""")
