@@ -22,6 +22,16 @@ def result(arm,label):
         siteDrawsMax=al["full"]["work"]["submitted"]["max"],actors=al["full"]["work"]["actors"]["max"])
 
 def output():
+    schedule=[]
+    for root,role in ((RESULTS,"qualification"),(WORK/"replay-run/results","fresh")):
+        for path in root.glob("*/*/host.json"):
+            host=load(path)
+            schedule.append(dict(run=role+"/"+path.parent.relative_to(root).as_posix(),start=host["start"],finish=host["finish"]))
+    flight=load(WORK/"replay-run/results/optical-flight.json")
+    schedule.append(dict(run="fresh/normal-pad-flight",start=flight["start"],finish=flight["finish"]))
+    schedule.sort(key=lambda run:run["start"])
+    assert all(prev["finish"]<=run["start"] for prev,run in zip(schedule,schedule[1:]))
+    save(RESULTS/"schedule13.json",dict(serial=True,count=len(schedule),runs=schedule))
     edge={}
     for site in sites[:8]:
         label=f"{site['name']}-{site['speed']}-q1_10_1_3"

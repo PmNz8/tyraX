@@ -32,6 +32,7 @@ def drive():
     log=test/"emulog.txt"
     cmd=[str(exe),"-batch","-nogui","-nofullscreen","-datapath",str(data),"-logfile",str(log),"-fastboot","-unlimited",str(image)]
     keyboard=Keyboard();markers=[];stage="start";pressed=None;panel=True;pos=0;fragment=b"";stable=0
+    wall_start=time.time()
     start=time.monotonic();last_k=0;done=False;stage_at=0;seconds_per_frame=.004
     si=subprocess.STARTUPINFO();si.dwFlags|=subprocess.STARTF_USESHOWWINDOW;si.wShowWindow=0
     proc=subprocess.Popen(cmd,cwd=exe.parent,stdout=subprocess.DEVNULL,stderr=subprocess.STDOUT,startupinfo=si)
@@ -76,7 +77,8 @@ def drive():
             proc.terminate();proc.wait(timeout=15)
         qualified=done and stable>=3 and any(m["stage"]=="park" and m["x"]>=32550 and abs(m["z"]-7488)<250 and m["tri"]>0 for m in markers)
         result=dict(complete=qualified,attempt=attempt,profile=record["profile"],disc=record["disc"],elf=record["elf"],hostfs=False,
-            flags=record["flags"],markers=markers,keys=keyboard.edges,windows=keyboard.windows,wallSeconds=time.monotonic()-start)
+            flags=record["flags"],markers=markers,keys=keyboard.edges,windows=keyboard.windows,wallSeconds=time.monotonic()-start,
+            start=wall_start,finish=time.time())
         save(RESULTS/"optical-flight.json",result)
     assert qualified,markers[-4:]
     print("Verified optical controller flight",len(markers),markers[-1],flush=True)
