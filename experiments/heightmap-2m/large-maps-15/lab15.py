@@ -26,7 +26,8 @@ def config(label,witness=False):
     if name not in CASES:return prior.config(label,witness)
     route,count=CASES[name]
     policy,chase,parts,*camera=options
-    return " ".join(map(str,(route,7168,1,count,0,71 if witness else 0,chase,parts,policy,camera[0] if camera else 0)))
+    stride=197 if "-w197" in first else 71
+    return " ".join(map(str,(route,7168,1,count,0,stride if witness else 0,chase,parts,policy,camera[0] if camera else 0)))
 base.old.cfg=config
 
 def pin():

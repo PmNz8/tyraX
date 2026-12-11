@@ -61,12 +61,15 @@ def side():
         extra14.original(arm)
         for case in ("pad_10_1_3","slope-q1_10_1_3","ridge-q1_10_1_3","pivot-q1_10_1_3","nw-40-q1_10_1_3"):
             dragon14.inspect(arm,case)
+    for arm in ("A14","B15"):motion12.test(arm,"nw-40-q1_10_1_3")
+
+def high():
+    import motion12
     for site in CASES:
         arms=("A14x" if site in prior.CASES or site=="interiorband" else "ax15","bx15")
         for arm in arms:
             label=site+"-q1_10_1_3";fine(arm,label)
             motion12.test(arm,label)
-    for arm in ("A14","B15"):motion12.test(arm,"nw-40-q1_10_1_3")
 
 def prof():
     out={}
@@ -99,4 +102,4 @@ def aligned():
         for v in (20,40):out[f"repeat/{a}/{v}"]=compare14.repeated(a,v)
     save(RESULTS/"matched15.json",out)
 if __name__=="__main__":
-    for job in sys.argv[1:]:{"slow":slow,"side":side,"profile":prof,"matched":aligned}[job]()
+    for job in sys.argv[1:]:{"slow":slow,"side":side,"high":high,"profile":prof,"matched":aligned}[job]()

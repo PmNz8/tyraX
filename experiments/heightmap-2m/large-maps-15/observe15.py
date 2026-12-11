@@ -20,7 +20,8 @@ def eligible():
         for file in arm.glob("*/summary.json"):
             name=file.parent.name
             if (not (file.parent/"host.json").exists() or not (file.parent/"H6.bin.gz").exists()
-                or "-film_" in name or name=="disc" or arm.name.startswith(("prof","gs","min","bare"))):continue
+                or "-film_" in name or name=="disc" or arm.name.startswith(("prof","min","bare"))
+                or arm.name.startswith("gs") and not (arm.name=="gsB" and "-d1-" in name)):continue
             if not all((RESULTS/k/arm.name/(name+".json")).exists() for k in ("timing14","stream13","quality13")):
                 out.append((arm.name,name))
     return sorted(out,key=lambda item:("interiorband" not in item[1],item[1],item[0]))
