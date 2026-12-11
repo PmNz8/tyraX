@@ -36,12 +36,16 @@ def paired():
             if prefix=='speed':
                 for name in keys:different[name]=compare('base','live',name)
         different[f'speed{speed}_10_1_0']=compare('base','live',f'speed{speed}_10_1_0')
+        different[f'speed{speed}-reverse_10_1_0']=compare('base','live',f'speed{speed}-reverse_10_1_0')
     different['speed40_10_1_3']=compare('more','full','speed40_10_1_3')
     for key in ['mix_10_1_3','flight_10_0_0','diagonal_10_0_0','pivot_10_0_0','pivot_10_1_3','reserve_10_0_0']:
         different[key]=compare('base','live',key)
     for k in ['start-new','blind-new','relocate','hover']:
         key=k+'_10_1_3'
         different['meter/'+key]=compare('live','meter',key)
+    terrain={arm+str(speed):pooled(arm,[f'speed{speed}_10_1_0',f'speed{speed}-reverse_10_1_0'])
+             for speed in [20,40] for arm in ['base','live']}
+    save(R/'terrain.json',terrain)
     save(R/'paired.json',different)
     save(R/'short.json',short);save(R/'long.json',long)
 def compare(a,b,name):
@@ -51,6 +55,10 @@ def compare(a,b,name):
     keys='px pz x z yaw pitch eye h heading clip sample phase tri actors decor submitted materials asked moved reason count new screen'.split()
     counter={k:sum(r[k]!=s[k]for r,s in zip(x,y))for k in keys}
     counter['active']=sum(not np.array_equal(r['active'],s['active'])for r,s in zip(x,y))
+    def sorted_cut(r):
+        a=r['active']
+        return a[np.argsort(a[:,0])]
+    counter['differentNodeOrPhase']=sum(not np.array_equal(sorted_cut(r),sorted_cut(s))for r,s in zip(x,y))
     counter['plan']=sum(not np.array_equal(r['plan'],s['plan'])for r,s in zip(x,y))
     return dict(control=a,candidate=b,n=[len(x),len(y)],differences=counter,
             maxEyeDifference=max(abs(r['eye']-s['eye'])for r,s in zip(x,y)),
@@ -76,7 +84,7 @@ def tables():
                 f"{z['over']} | {z['pct']:.5f} | {z['streak']} | {x['lost']} | {st['end']['mean']:.3f} | "
                 f"{it['mean']:.3f} / {it['maximum']:.3f} | {x['flipsMs']/1000:.3f} | {x['asked']:.2f} / {x['moved']:.2f} | "
                 f"{x['holds']} / {x['holdMs']:.2f} | {x['mps']:.3f} | {cpu} | {meta['logMs']:.4f} |")
-    for group in ['short','long']:
+    for group in ['short','long','terrain']:
         text.extend(['## '+group.capitalize()+' pooled','',*section])
         for k,x in load(R/(group+'.json')).items():text.append(line(k,x,x))
         text.append('')

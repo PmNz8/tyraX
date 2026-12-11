@@ -27,6 +27,18 @@ def capture(arm,case):
     assert len(video)==len(g) and all(a['i']+stride==b['i']for a,b in zip(g,g[1:]))
     return src,video,g,stride
 codec.capture=capture
+def correspondence(x,case,left,right):
+    a=capture(left,case)[2];b=capture(right,case)[2]
+    def normalized(r):
+        table=r['active']
+        return table[np.argsort(table[:,0])]
+    for r,s,row in zip(a,b,x['records']):
+        row['samePublishedSet']=np.array_equal(normalized(r),normalized(s)) and r['tri']==s['tri']
+        row['sameView']=bool(row['delta']<1e-4 and r['sample']==s['sample'] and r['submitted']==s['submitted'])
+        row['bothWorlds']=not bool((r['screen']|s['screen'])&1)
+    common=[q for q in x['records']if q['bothWorlds']and q['samePublishedSet']and q['sameView']]
+    x['commonWorld']=dict(n=len(common),exact=sum(not q['rgb']and not q['alpha']for q in common),
+        sameSky=sum(not q['sky']for q in common),maxChanged=max((q['rgb']for q in common),default=None))
 def verify(arm,case):
     src,video,g,stride=capture(arm,case)
     # Check every supplied sample, including the first and all replacement frames.
@@ -55,6 +67,7 @@ def main(cases):
             extra=verify(arm,case)
             data['captures'][title]=codec.encode(arm,case,title)|extra
         x=codec.compare(case,left,right);data['comparisons'][case]=x
+        correspondence(x,case,left,right)
         save(file,data)
         print(case,x['samples'],x['equalRGBA'],x['matched'],data['captures'][title]['reveals'],flush=True)
     checks=[sha(p)+'  '+p.name for p in sorted(OUT.iterdir())if p.suffix in ('.png','.mp4')]

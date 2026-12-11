@@ -45,7 +45,8 @@ def pin():
         dst=W/'builds'/arm;dst.mkdir(exist_ok=True,parents=True)
         for file,key in [('H6.elf','elf'),('build.json','receipt'),('map.json','layout')]:
             assert sha(src/file)==table[key],(arm,key)
-            shutil.copyfile(src/file,dst/file)
+            if (dst/file).exists():assert sha(dst/file)==table[key],(arm,file)
+            else:shutil.copyfile(src/file,dst/file)
         keep(arm)
     print('Stage 10 release, optical pages and controls match',flush=True)
 def keep(arm):

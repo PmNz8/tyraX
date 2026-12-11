@@ -15,7 +15,8 @@ def kit():
             if name.startswith('large-maps-10/'):
                 rel=name.split('/',1)[1]
                 if (('/' not in rel and rel.endswith(('.py','.hpp','.cpp','.md'))) or rel.startswith('docs/img/')
-                    or rel in ('results/pin.json','results/sites.json','results/SOURCES.json','results/play/disc.json')):
+                    or rel in ('results/pin.json','results/sites.json','results/SOURCES.json','results/play/disc.json',
+                               'results/live/speed40-1_10_1_3/run.json')):
                     assert (T/rel).read_bytes()==z.read(name)
                     yield name,z.read(name)
 def include(rel):

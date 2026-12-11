@@ -30,6 +30,11 @@ def execute(step):
     elif step=='terrain':
         both('speed20_10_1_0')
         both('speed40_10_1_0',True)
+    elif step=='terrainReturn':
+        # Reverse the short terrain-only order once. Test the observed
+        # service difference without pooling minimal and logger builds.
+        both('speed40-reverse_10_1_0')
+        both('speed20-reverse_10_1_0',True)
     elif step=='entry':
         for j,key in enumerate(['start','blind']):
             both(key+'-new_10_1_3',bool(j))

@@ -73,4 +73,7 @@ if __name__=='__main__':
     if mode=='rebuilt':rebuilt(Path(sys.argv[2]))
     elif mode not in ('verify','record'):
         names=idx['builds'] if mode=='all' else mode.split(',')
-        for k in names:restore(k,Path(sys.argv[2]).resolve()/k,idx)
+        for k in names:
+            dest=Path(sys.argv[2]).resolve()/k
+            restore(k,dest,idx)
+            shutil.copyfile(R/k/'map.json',dest/'map.json')
