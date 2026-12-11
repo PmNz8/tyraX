@@ -21,7 +21,8 @@ def prepare(execution,selection,routes,gs,pad):
             key=("finalPlay" if not logger else "finalProof" if logger==2 else "finalLive") if render else "finalBare"
             expected=load(lab.PARENT/"results/SOURCES.json")["builds"][key]["source"]
             import hashlib
-            assert all(hashlib.sha256(v).hexdigest()==expected[k] for k,v in f.items())
+            archived=f if render else original(5,logger,render,0,"global-"+route14)[2]
+            assert {k:hashlib.sha256(v).hexdigest() for k,v in archived.items()}==expected
         f["picker.hpp"]=selector(f["picker.hpp"],selection)
         if execution!="base":
             import execution15

@@ -50,7 +50,7 @@ def run(group):
             else:pair(label,"proofA","proofB",i%2)
     if group=="memory":
         sites=load(RESULTS/"hardest15.json")["selected"]
-        for parts,a,b,ax,bx in ((3,"minA","minB","minAX","minBX"),(0,"bareA","bareB","bareAX","bareBX")):
+        for parts,a,b,ax,bx in ((3,"minA","minB","minAX","minBX"),(0,"bareAI","bareB","bareAX","bareBX")):
             for i,name in enumerate(("start","relocate","pressure",*sites,"long40","interiorband","highorbit")):
                 pair(f"{name}-mem_10_1_{parts}",ax if name in CASES else a,bx if name in CASES else b,i%2)
     if group=="gs":
