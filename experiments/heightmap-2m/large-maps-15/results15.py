@@ -48,9 +48,9 @@ def memory():
 
 def journeys():
     data={}
-    for a,l in ((a,f"long{v}-q1_10_1_3") for a in ("A14","B15") for v in (20,40)):
+    for a,l in ((a,f"long{v}-q1_10_1_3") for a in ("longA","longB") for v in (20,40)):
         data[a+"/"+l]=journey(a,l)
-    for a in ("eastA","eastB"):
+    for a in ("returnA","returnB"):
         l="long40-east_10_1_3";data[a+"/"+l]=journey(a,l);extra14.edge(a)
     save(RESULTS/"journeys15.json",data)
 
@@ -68,10 +68,6 @@ def journey(a,l):
         if len(transfers)>=6:break
     visible=[r for r in g if not r["screen"]&1];speeds=[r["moved"]/r["dt"] for r in visible if r["moved"] and r["dt"]]
     final=g[-256:]
-    east=a.startswith("east")
-    if east:
-        backStill=[r for r in g if r["legs"]==1 and abs(r["px"]-32608.)<.001 and not r["moved"] and not r["screen"]&1]
-        if len(backStill)>=256:final=backStill[-256:]
     assert len(final)==256 and all(not r["moved"] and "active" in r for r in final)
     rays={r["k"]:r for r in json.loads(gzip.decompress((RESULTS/"rays"/a/(l+".json.gz")).read_bytes()))}
     tail=__import__("observe13").summarize([rays[r["k"]] for r in final])

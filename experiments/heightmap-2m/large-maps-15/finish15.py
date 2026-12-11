@@ -28,6 +28,8 @@ def finish():
     print("Profiling",flush=True)
     for a in ("profA","profB"):launch(a,"nw-40-profile_10_1_0")
     journey()
+    import detail15
+    detail15.acquire()
     (WORK/"optics-done").write_text("paired, standalone, crossover and films complete\n")
 if __name__=="__main__":
     if len(sys.argv)>1:
