@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import time
 from lab13 import *
 import package13
 
@@ -32,7 +33,11 @@ def run():
     call("lab13.py","play:disc","B13:border-qf_10_1_3")
     flight=work/"results/optical-flight.json"
     if not flight.exists() or not load(flight)["complete"]:
+        launched=time.time()
         call("dvd13.py")
+        ride=load(flight)
+        if "start" not in ride:
+            save(flight,dict(ride,start=launched,finish=time.time(),clockScope="entire input driver"))
     call("observe13.py","B13:border-qf_10_1_3")
     obs=load(work/"results/quality13/B13/border-qf_10_1_3.json")
     direct=load(work/"results/play/disc/run.json")
