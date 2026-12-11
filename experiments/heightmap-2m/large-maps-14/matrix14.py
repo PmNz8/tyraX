@@ -55,7 +55,7 @@ def run(group):
         for parts,left,right in ((3,"minimalA","play"),(0,"terrainMinA","terrainMinB")):
             for i,case in enumerate(cases):pair(f"{case}-mem_10_1_{parts}",left,right,i%2)
     elif group=="film":
-        for arm in ("A13","live"):launch(arm,"nw-40-film_10_1_3_1006")
+        for arm in ("A13","B14","live"):launch(arm,"nw-40-film_10_1_3_1006")
         launch("liveX","cornerband-film_10_1_3_1006")
     else:raise ValueError(group)
 if __name__=="__main__":
