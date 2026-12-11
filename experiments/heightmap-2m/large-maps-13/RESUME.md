@@ -33,3 +33,5 @@ py -3.14 -B dvd13.py
 `replay13.py prepare` seals and extracts the runtime to a fresh directory, rebuilds the two measured ELFs and compares every byte of the mastered DVD. `replay13.py run` boots the disc, performs a normal pad flight to the east side and repeats the independent original border observation on the rebuilt diagnostic ELF using the same optical image.
 
 The entry receipt uses the guest time from `main` for the first 500.5 ms deadline and the new request time for each later relocation. It records both bracketing presentations, the 30th update, the independent numerator and denominator, phase progress and actual publication.
+
+`decision13.py` compares repeated service misses at equal world pose and isolates those with align waits at most 0.25 ms in both passes. Its memory limits are fixed byte ceilings. Its long-return examples require an actual eviction before the first reversal and another optical transfer of that ID after the turn.

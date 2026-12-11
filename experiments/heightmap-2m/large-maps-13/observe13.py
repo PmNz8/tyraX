@@ -60,7 +60,7 @@ def run(arm,name,force=False):
     folder=RESULTS/arm/name
     out=RESULTS/"rays"/arm/(name+".json.gz")
     report=RESULTS/"quality13"/arm/(name+".json")
-    if report.exists() and out.exists() and not force:return
+    if report.exists() and out.exists() and not force and load(report).get("schema")==2:return
     m,_,rows=read(folder)
     sim=q.host(lab.SRC,lab.HOST)
     sim.obs.reference=lru_cache(maxsize=12)(sim.obs.reference)
@@ -135,7 +135,7 @@ def run(arm,name,force=False):
             external500ms=dict(prior=capture(before[-1] if before else None),atOrAfter=capture(after[0] if after else None),
                 step30=capture(part[30] if len(part)>30 else None))))
     out.write_bytes(gzip.compress(json.dumps(observations,separators=(",",":")).encode(),compresslevel=5,mtime=0))
-    doc=dict(source=digest(folder/"H6.bin.gz"),recorded=len(rows),observed=len(observations),frames={g:summarize(a) for g,a in groups.items()},
+    doc=dict(schema=2,source=digest(folder/"H6.bin.gz"),recorded=len(rows),observed=len(observations),frames={g:summarize(a) for g,a in groups.items()},
         M1={g:summarize(a,"full") for g,a in groups.items()},deadlines=windows,deep=deep,entry=stages,
         maxSeam=max(x["seam"] for x in observations+deep),maxHeightWitness=maxY,maxContact=maxContact,witnessTriangles=v)
     save(report,doc)
