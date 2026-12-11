@@ -78,8 +78,8 @@ def sources(variant, logger, render, contact, routes):
             vis=change(vis,"    if(!active&&zone>0)return 65535;","""    if(!active&&zone>0){if(certifyTile)saveMask(key,65535,gap);return 65535;}
     if(certifyTile)return certify(active,gap,key,X,Z,size,lo,hi,row);""")
             files["visibility.hpp"]=vis.encode()
-            surface=change(surface,"        cam=c;m={};","        startView(c);\n        cam=c;m={};")
             budget=files["budget.hpp"].decode()
+            budget=change(budget,"    void submit(bool protect){","    void submit(bool protect){\n        s.startView(s.cam);")
             files["budget.hpp"]=change(budget,"        order();indexCosts();","        s.useCertificates=s.stableAngle>=2;\n        order();indexCosts();").encode()
         files["surface.hpp"]=surface.encode()
     if routes=="profile":

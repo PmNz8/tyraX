@@ -14,3 +14,5 @@ The fourth candidate forms conservative vertical bounds for the full published s
 
 The fifth candidate reuses vertical visibility only while the identical view orientation and an explicit translation margin certify every plane sign. It repeats the horizontal test and invalidates newly baked slots. The threshold sweep uses the real persistent selector in both directions. The dragon reducer reconstructs all 287 animated vertices through the transition and walking phases.
 
+The NW40 screen selected strategy 5 for qualification. The 3,937 visible frames included 221 over 10 ms and its mean sustained pack was 4.667 ms. The archived control replay had 416/3,938 and 5.750 ms. Strategy 1 had 242/3,938, strategy 2 had 304/3,938, strategy 3 had 438/3,938 and strategy 4 had 236/3,937. The finalist keys its view epoch from the final submitted camera, including the optional terrain-induced change in pitch. The full optical matrix is in matrix14.py.
+

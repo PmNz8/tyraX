@@ -5,9 +5,11 @@
     U viewEpoch=0;
     I stableAngle=0;
     bool useCertificates=false;
+    double previousViewYaw=0,previousViewPitch=0;
     void startView(const Camera& c){
-        if(c.reset||cam.yaw!=c.yaw||cam.pitch!=c.pitch){++viewEpoch;stableAngle=0;}
+        if(c.reset||previousViewYaw!=c.yaw||previousViewPitch!=c.pitch){++viewEpoch;stableAngle=0;}
         else ++stableAngle;
+        previousViewYaw=c.yaw;previousViewPitch=c.pitch;
         useCertificates=false;
     }
     void saveMask(I key,U mask,float gap){
