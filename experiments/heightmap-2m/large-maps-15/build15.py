@@ -15,6 +15,7 @@ def selector(data,mode):
 def prepare(execution,selection,routes,gs,pad):
     def sources(variant,logger,render,contact,unused):
         route14={"ordinary":"historical","extended":"recovery","return":"return","profile":"profile"}[routes]
+        if logger==2 and routes=="ordinary":route14="recovery"
         b,pre,f=original(5,logger,render,1,"global-"+route14)
         if routes=="ordinary" and (render or not logger):
             key=("finalPlay" if not logger else "finalProof" if logger==2 else "finalLive") if render else "finalBare"
