@@ -1,6 +1,6 @@
 #pragma once
 #include <draw.h>
-#include <draw2d.h>
+#include <gs_gp.h>
 #include <dma.h>
 #include <gif_tags.h>
 #include "renderer/core/paths/path3/path3_fence.hpp"
@@ -43,16 +43,19 @@ struct Entry {
     void panel()const{
         // Charge the panel to the same frame after the regular 3D fence.
         // One small untextured GS submission. No new FINISH or VRAM allocation.
-        alignas(64) static qword_t packet[160];
+        alignas(64) static qword_t packet[80];
         auto* z=&tx::view.core.gs.zBuffer;
         dma_channel_wait(DMA_CHANNEL_GIF,0);
-        auto* q=draw_disable_tests(packet,0,z);
+        auto* q=packet;
+        PACK_GIFTAG(q,GIF_SET_TAG(1,0,0,0,GIF_FLG_PACKED,1),GIF_REG_AD);++q;
+        PACK_GIFTAG(q,GS_SET_TEST(0,0,0,0,0,0,1,1),GS_REG_TEST_1);++q;
         auto bar=[&](I x,I y,I w,I h,U rgb){
-            rect_t r{};
-            r.v0={float(1824+x),float(1824+y),0};
-            r.v1={float(1824+x+w),float(1824+y+h),0};
-            r.color.r=rgb>>16;r.color.g=rgb>>8;r.color.b=rgb;r.color.a=128;r.color.q=1;
-            q=draw_rect_filled(q,0,&r);
+            U a=(1824+x)*16,b=(1824+y)*16;
+            PACK_GIFTAG(q,GIF_SET_TAG(4,0,0,0,GIF_FLG_PACKED,1),GIF_REG_AD);++q;
+            PACK_GIFTAG(q,GS_SET_PRIM(6,0,0,0,0,0,0,0,0),GS_REG_PRIM);++q;
+            PACK_GIFTAG(q,GS_SET_RGBAQ(rgb>>16,rgb>>8,rgb,128,0x3f800000),GS_REG_RGBAQ);++q;
+            PACK_GIFTAG(q,GS_SET_XYZ(a,b,0),GS_REG_XYZ2);++q;
+            PACK_GIFTAG(q,GS_SET_XYZ(a+16*w,b+16*h,0),GS_REG_XYZ2);++q;
         };
         bar(-1,-1,450,450,0x0c1a21);
         // H2 monogram and measured near-field readiness.
