@@ -41,7 +41,7 @@ def detail(add,table,v):
     add(f"Kontrolowana presja użyła limitów {m['caps']} i zarejestrowała {m['capViolation']} przekroczeń przywracanego limitu. Pierwsza prezentacja na zimnym starcie B15 w tym teście nastąpiła po {startup['mainFirstFlipMs']:.3f} ms licznika EE. Start, odsłonięcie, faktycznie zaakceptowany ruch i stan odczytu przy ponownej relokacji są opisane osobno w results/state15.json.")
     add("## Rozstrzygnięcie diagnostyki GS")
     stopped=load(RESULTS/"schedule15.json").get("interruptedBeforeQualification",[])
-    if stopped:add(f"Osobno zapisano {len(stopped)} przerwany start emulatora w tej kampanii. PCSX2 wstrzymał maszynę przed uruchomieniem programu gościa. Nowy proces ukończył tę samą próbę z tym samym ELF, DVD i profilem. Przerwany start dał zero klatek pomiarowych i ma własne logi w results/interrupted15.")
+    if stopped:add(f"Liczba osobno zapisanych przerwanych startów emulatora wyniosła {len(stopped)}. PCSX2 wstrzymał maszynę przed załadowaniem programu gościa. Każdą z tych prób ukończono w świeżym procesie z tym samym ELF, DVD i profilem. Przerwane starty dały zero klatek pomiarowych. Ich logi są w results/interrupted15.")
     rows=[]
     for name,c in sorted(e["cells"].items()):
         rows.append([name,c["starts"],c["frames"],c["overBudget"],c["lost"],c["over2msFinish"],ms(c["maxFinish"]),ms(c["maxService"])])
@@ -106,7 +106,7 @@ def english():
     p1,p2=(ph[k]["sustained"] for k in ("profA","profB"))
     out.extend(["",f"The separate profile measured NW40 sustained indexing at {p1['indexMs']:.3f} → {p2['indexMs']:.3f} ms and emission at {p1['emitMs']:.3f} → {p2['emitMs']:.3f} ms. B15 reuses a complete span only when its address, bank, generation, tile, geometry and stitch state still agree. The R5900 row path preserves triangle and vertex order. A preemptive pressure predictor at 7,040 triangles raised clear-state overruns and was dropped. Per-repetition timings include the full service and required synchronization. [Phase distributions](results/populations15.csv), [equal-work comparison](results/matched15.json), [memory deltas and selector work](results/comparison15.json).",
        "","## Streaming and standalone release",""])
-    for key in ("longB/long20-q1_10_1_3","longB/long40-q1_10_1_3","returnB/long40-east_10_1_3"):
+    for key in ("tripB/long20-q1_10_1_3","tripB/long40-q1_10_1_3","returnB/long40-east_10_1_3"):
         r=j[key];out.append(f"- {key} travelled {r['distance']:.1f} m, median {r['speedMedian']:.2f} m/s, {r['evictions']} evictions, {r['bytes']:,} optical bytes and {r['stale']} stale completions. All final 256 stopped updates were recorded and {r['tailQuality']['passed']} met G95.")
     out.extend(["",f"The independently rebuilt disc booted with HostFS disabled and its own startup ELF. The normal input route reached X={v['controller']['maxX']:.1f}, Z={v['controller']['minZ']:.1f}. The guest PAD matched {i['matchingHolds']}/{i['completeHolds']} settled single-axis keyboard samples. Raw window-directed host edges, focus, guest axes, request, acceptance and rejection reasons remain in the private evidence package. The withdrawn controller attempt released orbit during its park and followed the boundary on the reverse leg. [Controller result](results/input-outcome15.json), [page readmission](results/journeys15.json), [source readiness](results/supply15.json).",
       "","## GS crossover","","| Executable and DVD | Visible updates | Over 16.683 ms | Lost periods | FINISH >2 ms | Worst FINISH |","| --- | ---: | ---: | ---: | ---: | ---: |"])

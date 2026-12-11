@@ -18,7 +18,7 @@ def selector(data,mode):
 def prepare(execution,selection,routes,gs,pad):
     def sources(variant,logger,render,contact,unused):
         route14={"ordinary":"historical","extended":"recovery","return":"return","profile":"profile",
-                 "long-stop":"historical","return-stop":"return"}[routes]
+                 "long-stop":"historical","long-log":"historical","return-stop":"return"}[routes]
         if logger==2 and routes=="ordinary":route14="recovery"
         b,pre,f=original(5,logger,render,1,"global-"+route14)
         if routes=="ordinary" and (render or not logger):
@@ -32,7 +32,9 @@ def prepare(execution,selection,routes,gs,pad):
             import execution15
             execution15.apply(f,execution)
         game=f["game.cpp"].decode()
-        if routes in ("long-stop","return-stop"):
+        if routes=="long-log":
+            game=change(game,"reportBuffer[14*1024*1024]","reportBuffer[16*1024*1024]")
+        if routes in ("long-stop","return-stop","long-log"):
             game=change(game,"    for(U k=0;!route||k<frames+prepare;k++){","    U finalStop15=0;\n    for(U k=0;!route||k<frames+prepare;k++){")
             game=change(game,"        else jump=a.control(route==10?4:route,i,dt);","""        else if(a.loop&&a.distance>=a.finishDistance()){
             a.vx=a.vz=0.;a.targetX=a.x;a.targetZ=a.z;a.nextDistance=a.distance;

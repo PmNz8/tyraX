@@ -41,7 +41,7 @@ def run(group):
                               "pad_10_1_3","reserve_10_0_0","pivot-q1_10_1_3","slope-q1_10_1_3","ridge-q1_10_1_3","blind-q1_10_1_3")):
             pair(label,"A14","B15",i%2)
     if group=="long":
-        for v in (20,40):pair(f"long{v}-q1_10_1_3","longA","longB",v==40)
+        for v in (20,40):pair(f"long{v}-q1_10_1_3","tripA","tripB",v==40)
         pair("long40-east_10_1_3","returnA","returnB")
     if group=="proof":
         for i,name in enumerate(("nw-40","pressure","border","pad","relocate","interiorband","reverseband","highorbit","cornerband","highbank")):

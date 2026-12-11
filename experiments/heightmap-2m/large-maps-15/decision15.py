@@ -27,7 +27,7 @@ def control():
 
 def scene():
     data={}
-    for arm in ("A14","B15","A14x","ax15","bx15","longA","longB","returnA","returnB","gsHostB"):
+    for arm in ("A14","B15","A14x","ax15","bx15","tripA","tripB","returnA","returnB","gsHostB"):
         for p in (RESULTS/arm).glob("*/summary.json"):
             if not (p.parent/"H6.bin.gz").exists():continue
             label=p.parent.name

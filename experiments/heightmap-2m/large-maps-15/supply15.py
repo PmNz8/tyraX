@@ -7,7 +7,7 @@ from metrics7 import bank
 
 def run():
     output={}
-    for arm in ("A14","B15","terrainA","terrainB","ax15","A14x","bx15","longA","longB","returnA","returnB"):
+    for arm in ("A14","B15","terrainA","terrainB","ax15","A14x","bx15","tripA","tripB","returnA","returnB"):
         for p in (RESULTS/arm).glob("*/summary.json"):
             name=p.parent.name
             if "-film_" in name or "-tune_" in name or "-pilot" in name or not (p.parent/"H6.bin.gz").exists():continue

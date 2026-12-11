@@ -48,7 +48,7 @@ def memory():
 
 def journeys():
     data={}
-    for a,l in ((a,f"long{v}-q1_10_1_3") for a in ("longA","longB") for v in (20,40)):
+    for a,l in ((a,f"long{v}-q1_10_1_3") for a in ("tripA","tripB") for v in (20,40)):
         data[a+"/"+l]=journey(a,l)
     for a in ("returnA","returnB"):
         l="long40-east_10_1_3";data[a+"/"+l]=journey(a,l);extra14.edge(a)

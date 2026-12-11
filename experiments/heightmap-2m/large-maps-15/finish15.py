@@ -32,7 +32,7 @@ def finish():
     print("Ordinary standalone PAD flight",flush=True);controller()
     print("Profiling",flush=True)
     for a in ("profA","profB"):launch(a,"nw-40-profile_10_1_0")
-    for a in ("longA","longB"):launch(a,"speed40-stopoverhead_10_1_3")
+    for a in ("tripA","tripB"):launch(a,"speed40-stopoverhead_10_1_3")
     journey()
     import detail15
     detail15.acquire()
