@@ -12,7 +12,7 @@ import stream13
 from metrics7 import bank
 
 def memory():
-    arms=("minA","minB","bareAI","bareB","minAX","minBX","bareAX","bareBX")
+    arms=("minA","minB","bareA","bareAI","bareB","minAX","minBX","bareAX","bareBX")
     metrics={}
     for arm in arms:
         sizes=load(RESULTS/arm/"map.json")["sizes"];runs={}

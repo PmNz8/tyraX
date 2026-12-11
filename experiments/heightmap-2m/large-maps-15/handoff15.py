@@ -63,6 +63,8 @@ def detail(add,table,v):
     for arm in ("minA","minB","bareAI","bareB"):
         m=load(RESULTS/"memory15.json")[arm]
         add(f"{arm}. Bezpośrednie maksimum procesu wyniosło {m['maxProcess']} B, a maksimum po uwzględnieniu próby z rozszerzonymi komendami {m['boundedProcess']} B."+(f" Oba rozliczenia terenu wyniosły odpowiednio {m['maxTerrain']} i {m['boundedTerrain']} B." if arm.startswith("bare") else ""))
+    bare=load(RESULTS/"memory15.json")["bareA"]
+    add(f"Oryginalny minimalny teren finalBare z PR #22 uruchomiono ponownie na starcie i w NW40. Jego bezpośredni szczyt rozliczenia terenu wyniósł {bare['maxTerrain']} B. W parze kwalifikacyjnej oznaczenie bareAI obejmuje ten sam kontakt i kamerę, które działają w pełnej integracji A14 i w bareB.")
 
 def english():
     v=load(RESULTS/"verdict15.json");q=v["quality"];g=load(RESULTS/"summary-gs15.json");i=load(RESULTS/"input-outcome15.json")
