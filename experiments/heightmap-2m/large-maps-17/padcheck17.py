@@ -36,9 +36,9 @@ def observe(folder, tour=False):
     return analyse(path,log)
 
 
-def analyse(path,log):
+def analyse(path,log,*,complete=True):
     data=read(path)
-    assert data['complete'] and not data['hostfs'] and not data['override']
+    assert data['complete'] is complete and not data['hostfs'] and not data['override']
     assert '-elf' not in data['command'] and sha(log)==data['log']
     rows=data['samples']
     lines=[line.split('H15 pad ',1)[1] for line in log.read_text(errors='replace').splitlines()
@@ -71,7 +71,15 @@ def analyse(path,log):
         def neutral(r):
             return (r['intended']==rows[i]['intended'] and not r['panel'] and r['ok'] and
                     not r['asked'] and not r['moved'] and all(abs(axis-127)<=2 for axis in r['axes']))
-        assert rows[i]['k']==stall['k'] and neutral(rows[i])
+        assert rows[i]['k']==stall['k']
+        if not complete and not neutral(rows[i]):
+            # A failed run can end against a boundary with nonzero axes.
+            # Do not silently classify a non-moving edge as a neutral pad.
+            r=rows[i]
+            assert not r['asked'] and not r['moved'] and r['ok']
+            actions.append(dict(at=r['k'],pos=r['pos'],axes=r['axes'],keys=r['intended']))
+            continue
+        assert neutral(rows[i])
         while first and neutral(rows[first-1]):
             first-=1
         key,=set(rows[i]['intended']) & set('WASD')
@@ -98,6 +106,40 @@ def analyse(path,log):
         directionalHolds=len(holds),mismatch=[k for k,yes in holds if not yes],
         hostLimited='-unlimited' not in data['command'],stalls=actions,edges=len(data['allEdges']),
         failedPosts=sum(not e[4] for e in data['allEdges']))
+
+
+def all_axes(path):
+    """Second check for the specific digital PCSX2 keyboard profile.
+
+    Run after analyse(). Include orthogonal directions, neutral positions
+    and buttons even when the requested axis was delivered. This check is
+    deliberately exact and is not appropriate for a physical analogue pad.
+    """
+    rows=read(path)['samples']
+    bad=[]
+    n=0
+    for i,r in enumerate(rows):
+        if i<2 or r['panel'] or not r['ok']:continue
+        if any(rows[i-d]['intended']!=r['intended'] for d in (1,2)):continue
+        keys=set(r['intended'])
+        assert keys<=set('WASDEIJH1')
+        assert len(keys&set('AD'))<=1 and len(keys&set('WS'))<=1
+        axes=[0 if 'A' in keys else 255 if 'D' in keys else 127,
+              0 if 'W' in keys else 255 if 'S' in keys else 127,
+              255 if 'H' in keys else 127,127]
+        buttons=sum(v for k,v in (('E',32),('1',64),('I',128),('J',256)) if k in keys)
+        n+=1
+        if r['axes']!=axes or r['bits']!=buttons:
+            bad.append(dict(k=r['k'],keys=r['intended'],expected=axes,actual=r['axes'],
+                            buttons=buttons,bits=r['bits']))
+    groups=[]
+    for p in bad:
+        k=p.pop('k')
+        if groups and groups[-1]['last']==k-20 and groups[-1]['state']==p:
+            groups[-1]['last']=k
+            groups[-1]['n']+=1
+        else:groups.append(dict(first=k,last=k,n=1,state=p))
+    return dict(checked=n,mismatched=len(bad),episodes=groups)
 
 
 def summary(folder):

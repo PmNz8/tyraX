@@ -35,6 +35,12 @@ try {
     Invoke-Stage17Python lightproof17.py
     Invoke-Stage17Python release17.py
     Invoke-Stage17Python seal17.py
+    # Keep both the scored optical layout and a separate PLAY queue.
+    $queued17 = Join-Path $Root 'playq'
+    . ./environment17.ps1 -Root $queued17 -BaseDirectory $rec17 -Pcsx2Dir $Pcsx2Dir
+    $env:H17_BAKE = Join-Path $Root 'dane'
+    Invoke-Stage17Python playq17.py
+    . ./environment17.ps1 -Root $Root -Pcsx2Dir $Pcsx2Dir
 } finally {
     Pop-Location
 }

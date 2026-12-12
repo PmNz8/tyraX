@@ -54,7 +54,7 @@ $owner = 'F:/CD/PS2_ALT/Etap17/Wydanie/odtworzenie'
 ./rebuild17.ps1 -Root $root -Owner $owner -Portable
 ~~~
 
-Omit `-Portable` inside the repository to check Git ancestry and compare the upstream export with the pinned checkout again. For that mode choose the original stage 16 owner directory so the independent copy of the map is available next to it. Portable recovery has only the signed-off ZIP inputs and does not rely on Git or on the external duplicate. The hash of the verification result is in `final/results/seal17.json`. [The verifier](seal17.py) re-reads both the DVD file and each embedded extent. The authoring tools, field, palettes, indices and all four packed page files reside under `dane`. Generated EE sources and compiler outputs are in `final/build` and deployable programs in `final/builds`. The playing disc is `final/candidate.iso`. A launch of the bare ELF without the matching DVD has no terrain data source.
+Omit `-Portable` inside the repository to check Git ancestry and compare the upstream export with the pinned checkout again. For that mode choose the original stage 16 owner directory so the independent copy of the map is available next to it. Portable recovery has only the signed-off ZIP inputs and does not rely on Git or on the external duplicate. The hash of the verification result is in `final/results/seal17.json`. [The verifier](seal17.py) re-reads both the DVD file and each embedded extent. The authoring tools, field, palettes, indices and all four packed page files reside under `dane`. Generated EE sources and compiler outputs are in `final/build` and deployable programs in `final/builds`. The optical control is `final/candidate.iso`. The same script then makes [the second PLAY disc](results/playq17.json) at `playq/final/candidate.iso`. This changes only the PLAY console path. The earlier recovery used for the initial confirmation predates that command. Running `playq17.py` once in the separate environment below adds the second image without changing the existing one. A launch of the bare ELF without the matching DVD has no terrain data source.
 
 ## Optical verification
 
@@ -279,10 +279,55 @@ The independent repeat includes a check with the host limiter enabled during the
 ~~~powershell
 . ./environment17.ps1 -Root $second -Pcsx2Dir $emulator17
 py -3.14 -S -B -u cadence17.py acquire measure compare --primary "$first17/final"
+# Both additional flights retain the four original acquisitions.
+py -3.14 -S -B -u cadence17.py acquire measure compare --extra-pair --primary "$first17/final"
 . ./environment17.ps1 -Root $first17 -Pcsx2Dir $emulator17
 ~~~
 
 Compare the log timestamps of adjacent 20-update PAD samples after admission. The slow-window list uses 350 ms, approximately 21 nominal periods. Keep absolute elapsed guest steps per host second separate from the timing logger's service times. The wall windows contain host scheduling, rendering, optical emulation and any outstanding work. They cannot establish an individual presentation time or a hardware frame rate. The flight with screenshots also has an independent elapsed time recorded by the host controller.
+
+We expanded the original four by one more C17c and C16b pair after observing a missed input during the first paced C17c flight. Keep that flight. `sampledReadWindows` identifies windows with an outstanding page at either sample. These do not identify the exact start or completion of a transfer, and a read may take place between samples. Compare sites by the page present at the trailing sample on the outward leg and report the position. A missing page in this list is not proof of no read.
+
+[The full controller receipt](results/pad17.json) includes the four long runs, both original valley checks and six extra flights. [The stricter audit](axes17.py) also checks the orthogonal axis, neutral directions, right stick and button mask. It uses exact digital PCSX2 values after three identical intentions. This is specific to the scripted keyboard profile. A physical joystick may have a nonzero centre error.
+
+## Locate presentation delays after the flip
+
+[The six probes](drive17.py) run against unchanged discs from the second recovery. Their **diagnostic ELF override** adds the [1,600-step buffer](drive_probe17.inc) and an end-of-trip dump. The first pair preserves the original post-flip block. The next pair brackets it. The last two retain those brackets and [defer console output](postflip17.inc) during a pending page. The sampling path still runs every 20 updates. All three pairs use the ordinary controller driver at 100%, with HostFS and F8 off. Reserve the interval 400 through 1999 for measurement. Start the dump only at step 2020. The trip ends at step 2060. These guests carry at least 166,400 bytes of additional trace storage and never enter the PLAY memory claim.
+
+~~~powershell
+$timing = Join-Path $second 'drive17'
+. ./environment17.ps1 -Root $timing -BaseDirectory "$second/base" -Pcsx2Dir $emulator17
+$env:H17_BAKE = Join-Path $second 'dane'
+py -3.14 -S -B -u drive17.py prepare acquire measure
+py -3.14 -S -B -u archive17.py "$second/archives/optical" screening --pilot "$timing/final"
+. ./environment17.ps1 -Root $first17 -Pcsx2Dir $emulator17
+~~~
+
+[The optical record](results/drive17.json) compares start-to-start and flip-to-flip intervals. Subtract the previous service and flip time from the first or the current service and flip time from the second. Both must give precisely the same number of EE ticks from the previous presentation to the next start. Controller output includes a check and stack accounting in the timed post-flip block. Actual service, calls to issue or poll a read, placement, align and output are available separately in the private CSV. The last row has no following sample. Do not equate delayed console timestamps with presentation times.
+
+## Verify the queued PLAY image
+
+The additional [PLAY entry point](playq17.py) is reproducible with the same five inputs. It compares all 43 regenerated units against the ordinary C17c manifest. The entry point in `game.cpp` wraps the post-flip writes. The other 42 files, baked assets, textures, movement and clock settings remain unchanged. The page extent moves from sector 2077 to 2080. All files on the two disc images except the executable have identical payloads. Keep both receipts.
+
+The [32-line buffer](postflip17.inc) occupies 8,192 bytes plus counters in BSS. A record is formatted when sampled. Only delivery is delayed until no page is outstanding. A full buffer or failed format discards a diagnostic, counts the loss and announces it at the next drain. No wait, retry of the transfer, camera change or skipped input is used to make space. The [small interval counters](post_pulse17.inc) report the previous 100 steps at each hundredth step, starting with a partial span after reveal. They count service over one nominal period separately from missed presentations. The interval ends on the flip at k and includes logging after the previous flip. The post-flip maximum covers the preceding writes, with a one-step shift at span boundaries. The code reports queue depth before the current flush in the next report. Use the complete spans, report the remaining tail and check for `H17 lost-post`. Individual host timestamps of deferred messages no longer locate flips.
+
+~~~powershell
+$queued = Join-Path $second 'playq'
+. ./environment17.ps1 -Root $queued -BaseDirectory "$second/base" -Pcsx2Dir $emulator17
+$env:H17_BAKE = Join-Path $second 'dane'
+py -3.14 -S -B -u playq17.py
+py -3.14 -S -B -u disc17.py
+py -3.14 -S -B -u walkthrough17.py --realtime
+py -3.14 -S -B -u axes17.py "$first17/final"
+py -3.14 -S -B -u qcheck17.py repeat memory measure
+py -3.14 -S -B -u qcheck17.py repeat measure --extra
+py -3.14 -S -B -u archive17.py "$second/archives/queued" screening --pilot "$queued/final"
+. ./environment17.ps1 -Root $first17 -Pcsx2Dir $emulator17
+~~~
+
+[The additional verifier](qcheck17.py) checks the real program at boot and during the long trip, one paced valley trip with F8, three without, 28 memory jobs plus 10 extended jobs. The third trip without F8 was added after the climb input was interrupted in two of the first three trips. Preserve both result sets. The extra memory jobs use the unmodified `minX17` tour program, bound to the same baked data. Only the new PLAY process is charged for its own linked size. The heap bound takes the greater of the standalone high-water mark and the route ledger. [The axis check](results/axes17.json) covers the earlier ordinary controllers as well.
+
+Record failed attempts under their own names. [One interrupted run](results/incomplete17.json) reached the opposite boundary while holding the wrong axis. It is not a successful controller run. The controller saved evidence before the ordinary completion check rejected it. The private evidence includes the original log and screenshots in a separate archive. For that specific data layout only, `qcheck17.py interrupted` rechecks the failed prefix from `$queued/nietrafiony1`. Its historical command still points to the original acquisition directory. Match the retained bytes by digest.
 
 [The supplemental receipt](results/supplement17.json) from [the verifier](supplement17.py) authenticates both sets against the original optical environment and the signed-off program identities. It checks the hashes of the exported frames, the encoded corner sequences and the original and repeated traces. It records counts, exclusions, positions, changes and repeat observations without publishing the images or the machine profile. Run this step before sealing the evidence archives to include the new receipt.
 
@@ -321,3 +366,22 @@ The gate receipt distributed here omits the firmware digest. Retain the original
 ## Check native screenshot completion
 
 PCSX2 can return from the last F8 request while it is still writing the file. [The shutdown check](shots17.py) releases the last targeted key after the last PAD sample and waits up to ten seconds before terminating that private emulator. It verifies the IEND trailer, CRC and decoded pixels. To check a previous run use `py -3.14 -S -B shots17.py "$root/final/results" "$root/final/results/tables/nativeCheck17.json"`. Preserve any incomplete files with the original raw logs. Exclude them from the viewer. Camera-aligned GS captures in the paired measurements use a different recording path.
+
+## Repeat from a final export
+
+For the additional clean check export this directory with LF bytes at the final commit, use the five archives with the portable script and a fresh root, and compare both manifests before booting either disc. The final controller flight for the queued disc uses host pacing throughout the long route. Keep the final hash and evidence alongside the export to avoid a self-reference.
+
+~~~powershell
+$last = 'F:/H17last'
+./rebuild17.ps1 -Root $last -Owner $owner -Portable -Pcsx2Dir "$last/no-emulator"
+. ./environment17.ps1 -Root $last -Pcsx2Dir $emulator17
+py -3.14 -S -B -u disc17.py
+py -3.14 -S -B -u padcheck17.py "$last/final"
+py -3.14 -S -B -u archive17.py "$last/archives/control" screening --pilot "$last/final"
+. ./environment17.ps1 -Root "$last/playq" -BaseDirectory "$last/base" -Pcsx2Dir $emulator17
+$env:H17_BAKE = Join-Path $last 'dane'
+py -3.14 -S -B -u playq17.py
+py -3.14 -S -B -u disc17.py --realtime
+py -3.14 -S -B -u qcheck17.py paced-long
+py -3.14 -S -B -u archive17.py "$last/archives/queued" screening --pilot "$last/playq/final"
+~~~

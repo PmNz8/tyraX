@@ -1,0 +1,81 @@
+{
+  "changed": [
+    "game.cpp"
+  ],
+  "core": "445da66f5f93f7b1cfd1ec4dce27fb41ea142d15",
+  "disc": {
+    "bytes": 1614776320,
+    "files": {
+      "META/PAGES.SHA": {
+        "bytes": 77,
+        "lba": 788464,
+        "sha256": "86fcd4c52b392672f455dab1e24d3884b6c0dfa6d0c99d7c7d05f131d0bf0da2"
+      },
+      "PAGES.BIN": {
+        "bytes": 1610514432,
+        "lba": 2080,
+        "sha256": "8decb5d302fc2b85597ef4f309829998fd73e4b9eb27090c6977d70b93bd66ee"
+      },
+      "SYSTEM.CNF": {
+        "bytes": 41,
+        "lba": 261,
+        "sha256": "c63709b594ad87508f49676d932445ead54a1be3294a457f2f3adfdc7255bff0"
+      },
+      "TYRAX.ELF": {
+        "bytes": 3723080,
+        "lba": 262,
+        "sha256": "16e6cf41cb6ffd56dd0c0cde132d871e6fdbb6198d1226f2268fc0ec7d218459"
+      }
+    },
+    "sha256": "13218f7f010b28b8066b20992cc4afa39a688f846f6d1421f7b8587e7e03e504"
+  },
+  "discDelta": 6144,
+  "loadedDelta": 15104,
+  "original": {
+    "bytes": 3716328,
+    "sha256": "ae018662dea1bc0f6458ea2ad1a7f57bb5556b325ba298d3fcec688a050cef65"
+  },
+  "originalDisc": "33667e32202e12685d7ff6e298a1350804171824a4f72610f84ea64e60cf9aae",
+  "patch": {
+    "post17.py": "1b750cebc1993e9dfc822bca4f7f2222252d0072a7bc5ac76a4fe97368fe7de8",
+    "post_pulse17.inc": "5fad6a31670b2fb016ceba5d1e27f26318a861475d95941197c05319b121c9e8",
+    "postflip17.inc": "8c4ef6bbb4f477edadadaeba6a3fd3deeed0bdd73d11a34947ef956f20c6cf4c"
+  },
+  "play": {
+    "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+    "elf": {
+      "bytes": 3723080,
+      "sha256": "16e6cf41cb6ffd56dd0c0cde132d871e6fdbb6198d1226f2268fc0ec7d218459"
+    },
+    "input": "88c433386f187bc8d988578d4b7fb414c80e4300509e1517d2221264181e0393",
+    "layout": {
+      "app": 4254386,
+      "base": 66564,
+      "bss": 3011712,
+      "file": 3442056,
+      "linked": 1176110,
+      "loaded": 6676236
+    },
+    "library": "2b192160d8d4a708aa30915cba29da0641a8f9edb935a644a28708de762f8bc0",
+    "parameters": [
+      "play17",
+      "minC",
+      "full",
+      "heath",
+      "1",
+      "3",
+      "1",
+      "74",
+      "0",
+      "1",
+      "flight",
+      "brief+retry+indexed"
+    ],
+    "sdk": "bb86f72741def7cb3c54ef169f50e4f57f7e2c7cb55814f2f50c6048f6c2280e",
+    "source": "174facaf1632c1f1dcfe1776e88aba973296767dcbed56f8e48ff8c9a8ea541f",
+    "texture": "886ed88b7f0f60edb10ff6c8b4f069d73a801fd97df0d88d9e7bb551c8d43756",
+    "unitCount": 43
+  },
+  "release": "facbddcd24e5f48e5f13185425a5183d85218ba2a3da8b093e34a2c63fa1f4e6",
+  "same": 42
+}

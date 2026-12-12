@@ -1,0 +1,2678 @@
+{
+  "ordinary": {
+    "confirmationA": {
+      "long": {
+        "application": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "directionalHolds": 1412,
+        "disc": "dab04801045b543a22a80af133f33ab461d89ad03109cac275aefdf96cd38e3c",
+        "edges": 26,
+        "elf": "924b0349cb3ffa7479257b531399f7412f44bc06f4ee536ffa5845941764980f",
+        "failedPosts": 0,
+        "hostLimited": false,
+        "ignoredTail": 0,
+        "log": "dab0d7a5d2a8860c80bbafaf253c523ce57c12d7ed172622942b409ff77dd150",
+        "mismatch": [],
+        "missingPadAfterPanel": 0,
+        "movedAsRequested": 1426,
+        "panel": 4,
+        "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+        "requested": 1426,
+        "samples": 1466,
+        "shortened": [],
+        "stalls": [],
+        "valid": 1462
+      }
+    },
+    "confirmationB": {
+      "long": {
+        "application": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "directionalHolds": 1423,
+        "disc": "33667e32202e12685d7ff6e298a1350804171824a4f72610f84ea64e60cf9aae",
+        "edges": 28,
+        "elf": "ae018662dea1bc0f6458ea2ad1a7f57bb5556b325ba298d3fcec688a050cef65",
+        "failedPosts": 0,
+        "hostLimited": false,
+        "ignoredTail": 3,
+        "log": "7f6e077b5cf692fae8dd5d3f950d97a6ce1284138f6d18f53dfa92d4b362f223",
+        "mismatch": [
+          1080,
+          1100,
+          1120,
+          1140,
+          1160,
+          1180,
+          1200,
+          1220,
+          1240,
+          1260
+        ],
+        "missingPadAfterPanel": 0,
+        "movedAsRequested": 1425,
+        "panel": 4,
+        "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+        "requested": 1425,
+        "samples": 1477,
+        "shortened": [],
+        "stalls": [
+          {
+            "atStart": {
+              "focused": false,
+              "foreground": false,
+              "minimized": false,
+              "valid": true
+            },
+            "first": 1040,
+            "key": "A",
+            "last": 1260,
+            "noOutstandingRead": true,
+            "previous": {
+              "focused": true,
+              "foreground": true,
+              "minimized": false,
+              "valid": true
+            },
+            "reissuedAt": 1260,
+            "releaseAndPress": true,
+            "resumed": {
+              "axes": [
+                0,
+                127,
+                127,
+                127
+              ],
+              "k": 1280,
+              "moved": 0.6673,
+              "window": {
+                "focused": false,
+                "foreground": false,
+                "minimized": false,
+                "valid": true
+              }
+            },
+            "samples": 12,
+            "stablePosition": true
+          }
+        ],
+        "valid": 1473
+      },
+      "valley": {
+        "application": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "directionalHolds": 163,
+        "disc": "33667e32202e12685d7ff6e298a1350804171824a4f72610f84ea64e60cf9aae",
+        "edges": 16,
+        "elf": "ae018662dea1bc0f6458ea2ad1a7f57bb5556b325ba298d3fcec688a050cef65",
+        "failedPosts": 0,
+        "hostLimited": true,
+        "ignoredTail": 3,
+        "log": "f023f6c51e215856a2437ef1f08bbe70095c2f191ea3c30a3c2f32881e96595f",
+        "mismatch": [],
+        "missingPadAfterPanel": 0,
+        "movedAsRequested": 169,
+        "panel": 4,
+        "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+        "requested": 169,
+        "samples": 222,
+        "shortened": [],
+        "stalls": [],
+        "valid": 218
+      }
+    },
+    "primaryA": {
+      "long": {
+        "application": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "directionalHolds": 1412,
+        "disc": "dab04801045b543a22a80af133f33ab461d89ad03109cac275aefdf96cd38e3c",
+        "edges": 26,
+        "elf": "924b0349cb3ffa7479257b531399f7412f44bc06f4ee536ffa5845941764980f",
+        "failedPosts": 0,
+        "hostLimited": false,
+        "ignoredTail": 0,
+        "log": "3879ef146f142fad6d130c3d104a048c2673c522a01106088754d32315b5620f",
+        "mismatch": [],
+        "missingPadAfterPanel": 0,
+        "movedAsRequested": 1426,
+        "panel": 4,
+        "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+        "requested": 1426,
+        "samples": 1466,
+        "shortened": [],
+        "stalls": [],
+        "valid": 1462
+      }
+    },
+    "primaryB": {
+      "long": {
+        "application": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "directionalHolds": 1412,
+        "disc": "33667e32202e12685d7ff6e298a1350804171824a4f72610f84ea64e60cf9aae",
+        "edges": 26,
+        "elf": "ae018662dea1bc0f6458ea2ad1a7f57bb5556b325ba298d3fcec688a050cef65",
+        "failedPosts": 0,
+        "hostLimited": false,
+        "ignoredTail": 15,
+        "log": "7ddaf61f37d7ac40aa150bdcde416a494657cf9f584e82eca698469c2e558e2f",
+        "mismatch": [],
+        "missingPadAfterPanel": 0,
+        "movedAsRequested": 1426,
+        "panel": 4,
+        "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+        "requested": 1426,
+        "samples": 1466,
+        "shortened": [],
+        "stalls": [],
+        "valid": 1462
+      },
+      "valley": {
+        "application": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "directionalHolds": 163,
+        "disc": "33667e32202e12685d7ff6e298a1350804171824a4f72610f84ea64e60cf9aae",
+        "edges": 16,
+        "elf": "ae018662dea1bc0f6458ea2ad1a7f57bb5556b325ba298d3fcec688a050cef65",
+        "failedPosts": 0,
+        "hostLimited": false,
+        "ignoredTail": 13,
+        "log": "bb65d5c8224ac5de5d6217d496dbd972d2ef085a477523ca38ee5600e256e04e",
+        "mismatch": [],
+        "missingPadAfterPanel": 0,
+        "movedAsRequested": 169,
+        "panel": 4,
+        "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+        "requested": 169,
+        "samples": 222,
+        "shortened": [],
+        "stalls": [],
+        "valid": 218
+      }
+    }
+  },
+  "paced": {
+    "minC-1": {
+      "clock": "PCSX2 log timestamps",
+      "ends": 4420,
+      "guestStepsPerHostSecond": 59.69262424730902,
+      "hostSeconds": 72.7058,
+      "medianMs": 333.70000000000033,
+      "over350ms": [
+        {
+          "after": 618601,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13389.138,
+          "k": 500,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3504000000000005,
+          "slots": [
+            21,
+            21
+          ],
+          "startZ": 13375.895
+        },
+        {
+          "after": 33706011,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13694.375,
+          "k": 960,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3841999999999999,
+          "slots": [
+            29,
+            29
+          ],
+          "startZ": 13681.133
+        },
+        {
+          "after": 17084471,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14014.181,
+          "k": 1440,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6638
+          ],
+          "seconds": 0.3680999999999983,
+          "slots": [
+            39,
+            39
+          ],
+          "startZ": 14000.937
+        },
+        {
+          "after": 618606,
+          "before": 17084471,
+          "endPhase": "south",
+          "endZ": 14028.746,
+          "k": 1460,
+          "phase": "south",
+          "requested": [
+            0.6638,
+            0.6621
+          ],
+          "seconds": 0.39990000000000236,
+          "slots": [
+            39,
+            41
+          ],
+          "startZ": 14014.181
+        },
+        {
+          "after": 17084472,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14269.758,
+          "k": 1820,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3673999999999964,
+          "slots": [
+            49,
+            49
+          ],
+          "startZ": 14256.516
+        },
+        {
+          "after": 618608,
+          "before": 17084472,
+          "endPhase": "south",
+          "endZ": 14284.325,
+          "k": 1840,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.417500000000004,
+          "slots": [
+            49,
+            51
+          ],
+          "startZ": 14269.758
+        },
+        {
+          "after": null,
+          "before": null,
+          "endPhase": "turnback",
+          "endZ": 13519.247,
+          "k": 3980,
+          "phase": "turnback",
+          "requested": [
+            0.6673,
+            0.6673
+          ],
+          "seconds": 0.3504000000000076,
+          "slots": [
+            51,
+            51
+          ],
+          "startZ": 13532.594
+        }
+      ],
+      "p95Ms": 334.10000000000224,
+      "p99Ms": 381.6239999999997,
+      "pad": {
+        "application": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "directionalHolds": 163,
+        "disc": "dab04801045b543a22a80af133f33ab461d89ad03109cac275aefdf96cd38e3c",
+        "edges": 16,
+        "elf": "924b0349cb3ffa7479257b531399f7412f44bc06f4ee536ffa5845941764980f",
+        "failedPosts": 0,
+        "hostLimited": true,
+        "ignoredTail": 0,
+        "log": "d4e52ba5c230c9c5331534e6f55a17e48230f1a6e608638af71b972be860f7ea",
+        "mismatch": [],
+        "missingPadAfterPanel": 0,
+        "movedAsRequested": 169,
+        "panel": 4,
+        "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+        "requested": 169,
+        "samples": 222,
+        "shortened": [],
+        "stalls": [],
+        "valid": 218
+      },
+      "pauses": 0,
+      "peakMs": 417.500000000004,
+      "sampledReadWindows": [
+        {
+          "after": 618601,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13389.138,
+          "k": 500,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3504000000000005,
+          "slots": [
+            21,
+            21
+          ],
+          "startZ": 13375.895
+        },
+        {
+          "after": null,
+          "before": 618601,
+          "endPhase": "south",
+          "endZ": 13403.042,
+          "k": 520,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3335000000000008,
+          "slots": [
+            21,
+            23
+          ],
+          "startZ": 13389.138
+        },
+        {
+          "after": 33706011,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13694.375,
+          "k": 960,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3841999999999999,
+          "slots": [
+            29,
+            29
+          ],
+          "startZ": 13681.133
+        },
+        {
+          "after": null,
+          "before": 33706011,
+          "endPhase": "south",
+          "endZ": 13709.604,
+          "k": 980,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.661
+          ],
+          "seconds": 0.3332000000000015,
+          "slots": [
+            29,
+            31
+          ],
+          "startZ": 13694.375
+        },
+        {
+          "after": 618604,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13775.816,
+          "k": 1080,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33340000000000103,
+          "slots": [
+            33,
+            33
+          ],
+          "startZ": 13762.574
+        },
+        {
+          "after": null,
+          "before": 618604,
+          "endPhase": "south",
+          "endZ": 13789.059,
+          "k": 1100,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3338000000000001,
+          "slots": [
+            33,
+            35
+          ],
+          "startZ": 13775.816
+        },
+        {
+          "after": 17084471,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14014.181,
+          "k": 1440,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6638
+          ],
+          "seconds": 0.3680999999999983,
+          "slots": [
+            39,
+            39
+          ],
+          "startZ": 14000.937
+        },
+        {
+          "after": 618606,
+          "before": 17084471,
+          "endPhase": "south",
+          "endZ": 14028.746,
+          "k": 1460,
+          "phase": "south",
+          "requested": [
+            0.6638,
+            0.6621
+          ],
+          "seconds": 0.39990000000000236,
+          "slots": [
+            39,
+            41
+          ],
+          "startZ": 14014.181
+        },
+        {
+          "after": null,
+          "before": 618606,
+          "endPhase": "south",
+          "endZ": 14044.637,
+          "k": 1480,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3329999999999984,
+          "slots": [
+            41,
+            43
+          ],
+          "startZ": 14028.746
+        },
+        {
+          "after": 17084472,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14269.758,
+          "k": 1820,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3673999999999964,
+          "slots": [
+            49,
+            49
+          ],
+          "startZ": 14256.516
+        },
+        {
+          "after": 618608,
+          "before": 17084472,
+          "endPhase": "south",
+          "endZ": 14284.325,
+          "k": 1840,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.417500000000004,
+          "slots": [
+            49,
+            51
+          ],
+          "startZ": 14269.758
+        },
+        {
+          "after": null,
+          "before": 618608,
+          "endPhase": "south",
+          "endZ": 14300.878,
+          "k": 1860,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33269999999999555,
+          "slots": [
+            51,
+            51
+          ],
+          "startZ": 14284.325
+        }
+      ],
+      "skipped": 0,
+      "starts": 80,
+      "usesF8": false,
+      "windows": 217
+    },
+    "minC-2": {
+      "clock": "PCSX2 log timestamps",
+      "ends": 4420,
+      "guestStepsPerHostSecond": 59.70600980884447,
+      "hostSeconds": 72.6895,
+      "medianMs": 333.70000000000033,
+      "over350ms": [
+        {
+          "after": 618601,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13389.138,
+          "k": 500,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3511999999999986,
+          "slots": [
+            21,
+            21
+          ],
+          "startZ": 13375.895
+        },
+        {
+          "after": 33706011,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13694.375,
+          "k": 960,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.38400000000000034,
+          "slots": [
+            29,
+            29
+          ],
+          "startZ": 13681.133
+        },
+        {
+          "after": 17084471,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14014.181,
+          "k": 1440,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6639
+          ],
+          "seconds": 0.3673000000000002,
+          "slots": [
+            39,
+            39
+          ],
+          "startZ": 14000.937
+        },
+        {
+          "after": 618606,
+          "before": 17084471,
+          "endPhase": "south",
+          "endZ": 14028.746,
+          "k": 1460,
+          "phase": "south",
+          "requested": [
+            0.6639,
+            0.6621
+          ],
+          "seconds": 0.40069999999999695,
+          "slots": [
+            39,
+            41
+          ],
+          "startZ": 14014.181
+        },
+        {
+          "after": 17084472,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14269.758,
+          "k": 1820,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3674000000000035,
+          "slots": [
+            49,
+            49
+          ],
+          "startZ": 14256.516
+        },
+        {
+          "after": 618608,
+          "before": 17084472,
+          "endPhase": "south",
+          "endZ": 14284.325,
+          "k": 1840,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.417199999999994,
+          "slots": [
+            49,
+            51
+          ],
+          "startZ": 14269.758
+        }
+      ],
+      "p95Ms": 333.9000000000013,
+      "p99Ms": 381.3440000000009,
+      "pad": {
+        "application": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "directionalHolds": 163,
+        "disc": "dab04801045b543a22a80af133f33ab461d89ad03109cac275aefdf96cd38e3c",
+        "edges": 16,
+        "elf": "924b0349cb3ffa7479257b531399f7412f44bc06f4ee536ffa5845941764980f",
+        "failedPosts": 0,
+        "hostLimited": true,
+        "ignoredTail": 0,
+        "log": "8c782450144e78465e2a24b25fe08de7dcd2c889d669079bcf1fb91f7aa1c2d9",
+        "mismatch": [],
+        "missingPadAfterPanel": 0,
+        "movedAsRequested": 169,
+        "panel": 4,
+        "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+        "requested": 169,
+        "samples": 222,
+        "shortened": [],
+        "stalls": [],
+        "valid": 218
+      },
+      "pauses": 0,
+      "peakMs": 417.199999999994,
+      "sampledReadWindows": [
+        {
+          "after": 618601,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13389.138,
+          "k": 500,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3511999999999986,
+          "slots": [
+            21,
+            21
+          ],
+          "startZ": 13375.895
+        },
+        {
+          "after": null,
+          "before": 618601,
+          "endPhase": "south",
+          "endZ": 13403.042,
+          "k": 520,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3329000000000004,
+          "slots": [
+            21,
+            23
+          ],
+          "startZ": 13389.138
+        },
+        {
+          "after": 33706011,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13694.375,
+          "k": 960,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.38400000000000034,
+          "slots": [
+            29,
+            29
+          ],
+          "startZ": 13681.133
+        },
+        {
+          "after": null,
+          "before": 33706011,
+          "endPhase": "south",
+          "endZ": 13709.604,
+          "k": 980,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6609
+          ],
+          "seconds": 0.3332999999999977,
+          "slots": [
+            29,
+            31
+          ],
+          "startZ": 13694.375
+        },
+        {
+          "after": 618604,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13775.816,
+          "k": 1080,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33370000000000033,
+          "slots": [
+            33,
+            33
+          ],
+          "startZ": 13762.574
+        },
+        {
+          "after": null,
+          "before": 618604,
+          "endPhase": "south",
+          "endZ": 13789.059,
+          "k": 1100,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3338000000000001,
+          "slots": [
+            33,
+            35
+          ],
+          "startZ": 13775.816
+        },
+        {
+          "after": 17084471,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14014.181,
+          "k": 1440,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6639
+          ],
+          "seconds": 0.3673000000000002,
+          "slots": [
+            39,
+            39
+          ],
+          "startZ": 14000.937
+        },
+        {
+          "after": 618606,
+          "before": 17084471,
+          "endPhase": "south",
+          "endZ": 14028.746,
+          "k": 1460,
+          "phase": "south",
+          "requested": [
+            0.6639,
+            0.6621
+          ],
+          "seconds": 0.40069999999999695,
+          "slots": [
+            39,
+            41
+          ],
+          "startZ": 14014.181
+        },
+        {
+          "after": null,
+          "before": 618606,
+          "endPhase": "south",
+          "endZ": 14044.637,
+          "k": 1480,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33330000000000126,
+          "slots": [
+            41,
+            43
+          ],
+          "startZ": 14028.746
+        },
+        {
+          "after": 17084472,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14269.758,
+          "k": 1820,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3674000000000035,
+          "slots": [
+            49,
+            49
+          ],
+          "startZ": 14256.516
+        },
+        {
+          "after": 618608,
+          "before": 17084472,
+          "endPhase": "south",
+          "endZ": 14284.325,
+          "k": 1840,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.417199999999994,
+          "slots": [
+            49,
+            51
+          ],
+          "startZ": 14269.758
+        },
+        {
+          "after": null,
+          "before": 618608,
+          "endPhase": "south",
+          "endZ": 14300.878,
+          "k": 1860,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33320000000000505,
+          "slots": [
+            51,
+            51
+          ],
+          "startZ": 14284.325
+        }
+      ],
+      "skipped": 0,
+      "starts": 80,
+      "usesF8": false,
+      "windows": 217
+    },
+    "minC-3": {
+      "clock": "PCSX2 log timestamps",
+      "ends": 4420,
+      "guestStepsPerHostSecond": 59.70642050379013,
+      "hostSeconds": 72.689,
+      "medianMs": 333.69999999999857,
+      "over350ms": [
+        {
+          "after": 618601,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13389.138,
+          "k": 500,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3506,
+          "slots": [
+            21,
+            21
+          ],
+          "startZ": 13375.895
+        },
+        {
+          "after": 33706011,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13694.375,
+          "k": 960,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3841999999999999,
+          "slots": [
+            29,
+            29
+          ],
+          "startZ": 13681.133
+        },
+        {
+          "after": 17084471,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14014.181,
+          "k": 1440,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6638
+          ],
+          "seconds": 0.36739999999999995,
+          "slots": [
+            39,
+            39
+          ],
+          "startZ": 14000.937
+        },
+        {
+          "after": 618606,
+          "before": 17084471,
+          "endPhase": "south",
+          "endZ": 14028.746,
+          "k": 1460,
+          "phase": "south",
+          "requested": [
+            0.6638,
+            0.6621
+          ],
+          "seconds": 0.40060000000000073,
+          "slots": [
+            39,
+            41
+          ],
+          "startZ": 14014.181
+        },
+        {
+          "after": 17084472,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14269.758,
+          "k": 1820,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3673000000000002,
+          "slots": [
+            49,
+            49
+          ],
+          "startZ": 14256.516
+        },
+        {
+          "after": 618608,
+          "before": 17084472,
+          "endPhase": "south",
+          "endZ": 14284.325,
+          "k": 1840,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.41739999999999355,
+          "slots": [
+            49,
+            51
+          ],
+          "startZ": 14269.758
+        }
+      ],
+      "p95Ms": 333.9999999999961,
+      "p99Ms": 381.51199999999994,
+      "pad": {
+        "application": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "directionalHolds": 163,
+        "disc": "dab04801045b543a22a80af133f33ab461d89ad03109cac275aefdf96cd38e3c",
+        "edges": 16,
+        "elf": "924b0349cb3ffa7479257b531399f7412f44bc06f4ee536ffa5845941764980f",
+        "failedPosts": 0,
+        "hostLimited": true,
+        "ignoredTail": 0,
+        "log": "9dfe67ed72dd7b5f863a718d09fcea688124592a25d50f2951b0fe480b5063ce",
+        "mismatch": [],
+        "missingPadAfterPanel": 0,
+        "movedAsRequested": 169,
+        "panel": 4,
+        "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+        "requested": 169,
+        "samples": 222,
+        "shortened": [],
+        "stalls": [],
+        "valid": 218
+      },
+      "pauses": 0,
+      "peakMs": 417.39999999999355,
+      "sampledReadWindows": [
+        {
+          "after": 618601,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13389.138,
+          "k": 500,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3506,
+          "slots": [
+            21,
+            21
+          ],
+          "startZ": 13375.895
+        },
+        {
+          "after": null,
+          "before": 618601,
+          "endPhase": "south",
+          "endZ": 13403.042,
+          "k": 520,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.333499999999999,
+          "slots": [
+            21,
+            23
+          ],
+          "startZ": 13389.138
+        },
+        {
+          "after": 33706011,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13694.375,
+          "k": 960,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3841999999999999,
+          "slots": [
+            29,
+            29
+          ],
+          "startZ": 13681.133
+        },
+        {
+          "after": null,
+          "before": 33706011,
+          "endPhase": "south",
+          "endZ": 13709.604,
+          "k": 980,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.661
+          ],
+          "seconds": 0.3330999999999982,
+          "slots": [
+            29,
+            31
+          ],
+          "startZ": 13694.375
+        },
+        {
+          "after": 618604,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13775.816,
+          "k": 1080,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3338000000000001,
+          "slots": [
+            33,
+            33
+          ],
+          "startZ": 13762.574
+        },
+        {
+          "after": null,
+          "before": 618604,
+          "endPhase": "south",
+          "endZ": 13789.059,
+          "k": 1100,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33360000000000056,
+          "slots": [
+            33,
+            35
+          ],
+          "startZ": 13775.816
+        },
+        {
+          "after": 17084471,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14014.181,
+          "k": 1440,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6638
+          ],
+          "seconds": 0.36739999999999995,
+          "slots": [
+            39,
+            39
+          ],
+          "startZ": 14000.937
+        },
+        {
+          "after": 618606,
+          "before": 17084471,
+          "endPhase": "south",
+          "endZ": 14028.746,
+          "k": 1460,
+          "phase": "south",
+          "requested": [
+            0.6638,
+            0.6621
+          ],
+          "seconds": 0.40060000000000073,
+          "slots": [
+            39,
+            41
+          ],
+          "startZ": 14014.181
+        },
+        {
+          "after": null,
+          "before": 618606,
+          "endPhase": "south",
+          "endZ": 14044.637,
+          "k": 1480,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3329999999999984,
+          "slots": [
+            41,
+            43
+          ],
+          "startZ": 14028.746
+        },
+        {
+          "after": 17084472,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14269.758,
+          "k": 1820,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3673000000000002,
+          "slots": [
+            49,
+            49
+          ],
+          "startZ": 14256.516
+        },
+        {
+          "after": 618608,
+          "before": 17084472,
+          "endPhase": "south",
+          "endZ": 14284.325,
+          "k": 1840,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.41739999999999355,
+          "slots": [
+            49,
+            51
+          ],
+          "startZ": 14269.758
+        },
+        {
+          "after": null,
+          "before": 618608,
+          "endPhase": "south",
+          "endZ": 14300.878,
+          "k": 1860,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33320000000000505,
+          "slots": [
+            51,
+            51
+          ],
+          "startZ": 14284.325
+        }
+      ],
+      "skipped": 0,
+      "starts": 80,
+      "usesF8": false,
+      "windows": 217
+    },
+    "play17-1": {
+      "clock": "PCSX2 log timestamps",
+      "ends": 4580,
+      "guestStepsPerHostSecond": 59.72803833212772,
+      "hostSeconds": 75.3415,
+      "medianMs": 333.69999999999857,
+      "over350ms": [
+        {
+          "after": 33706011,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13693.051,
+          "k": 960,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.41769999999999996,
+          "slots": [
+            29,
+            29
+          ],
+          "startZ": 13679.809
+        },
+        {
+          "after": 618606,
+          "before": 17084471,
+          "endPhase": "south",
+          "endZ": 14028.746,
+          "k": 1620,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.4001999999999981,
+          "slots": [
+            39,
+            41
+          ],
+          "startZ": 14015.504
+        },
+        {
+          "after": 17084472,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14269.758,
+          "k": 1980,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.36830000000000496,
+          "slots": [
+            49,
+            49
+          ],
+          "startZ": 14256.516
+        },
+        {
+          "after": 618608,
+          "before": 17084472,
+          "endPhase": "south",
+          "endZ": 14284.325,
+          "k": 2000,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.41680000000000206,
+          "slots": [
+            49,
+            51
+          ],
+          "startZ": 14269.758
+        }
+      ],
+      "p95Ms": 334.0000000000011,
+      "p99Ms": 392.54399999999947,
+      "pad": {
+        "application": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "directionalHolds": 171,
+        "disc": "33667e32202e12685d7ff6e298a1350804171824a4f72610f84ea64e60cf9aae",
+        "edges": 18,
+        "elf": "ae018662dea1bc0f6458ea2ad1a7f57bb5556b325ba298d3fcec688a050cef65",
+        "failedPosts": 0,
+        "hostLimited": true,
+        "ignoredTail": 0,
+        "log": "42ccf8986670bfa3e5ad3fa5e966a0b86ef5635c39e5dd1ad7f6ec62aec66d82",
+        "mismatch": [
+          1100,
+          1120,
+          1140,
+          1160,
+          1180,
+          1200,
+          1220,
+          1240
+        ],
+        "missingPadAfterPanel": 0,
+        "movedAsRequested": 169,
+        "panel": 4,
+        "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+        "requested": 169,
+        "samples": 230,
+        "shortened": [],
+        "stalls": [
+          {
+            "atStart": {
+              "focused": false,
+              "foreground": false,
+              "minimized": false,
+              "valid": true
+            },
+            "first": 1100,
+            "key": "D",
+            "last": 1240,
+            "noOutstandingRead": true,
+            "previous": {
+              "focused": true,
+              "foreground": true,
+              "minimized": false,
+              "valid": true
+            },
+            "reissuedAt": 1240,
+            "releaseAndPress": true,
+            "resumed": {
+              "axes": [
+                255,
+                127,
+                127,
+                127
+              ],
+              "k": 1260,
+              "moved": 0.6621,
+              "window": {
+                "focused": false,
+                "foreground": false,
+                "minimized": false,
+                "valid": true
+              }
+            },
+            "samples": 8,
+            "stablePosition": true
+          }
+        ],
+        "valid": 226
+      },
+      "pauses": 0,
+      "peakMs": 417.69999999999993,
+      "sampledReadWindows": [
+        {
+          "after": 622698,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13520.9,
+          "k": 700,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3335000000000008,
+          "slots": [
+            25,
+            26
+          ],
+          "startZ": 13507.657
+        },
+        {
+          "after": null,
+          "before": 622698,
+          "endPhase": "south",
+          "endZ": 13534.142,
+          "k": 720,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33370000000000033,
+          "slots": [
+            26,
+            27
+          ],
+          "startZ": 13520.9
+        },
+        {
+          "after": 33706011,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13693.051,
+          "k": 960,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.41769999999999996,
+          "slots": [
+            29,
+            29
+          ],
+          "startZ": 13679.809
+        },
+        {
+          "after": null,
+          "before": 33706011,
+          "endPhase": "south",
+          "endZ": 13709.604,
+          "k": 980,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33310000000000173,
+          "slots": [
+            29,
+            31
+          ],
+          "startZ": 13693.051
+        },
+        {
+          "after": 17084471,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14015.504,
+          "k": 1600,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33440000000000225,
+          "slots": [
+            39,
+            39
+          ],
+          "startZ": 14002.261
+        },
+        {
+          "after": 618606,
+          "before": 17084471,
+          "endPhase": "south",
+          "endZ": 14028.746,
+          "k": 1620,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.4001999999999981,
+          "slots": [
+            39,
+            41
+          ],
+          "startZ": 14015.504
+        },
+        {
+          "after": null,
+          "before": 618606,
+          "endPhase": "south",
+          "endZ": 14044.637,
+          "k": 1640,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33300000000000196,
+          "slots": [
+            41,
+            43
+          ],
+          "startZ": 14028.746
+        },
+        {
+          "after": 17084472,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14269.758,
+          "k": 1980,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.36830000000000496,
+          "slots": [
+            49,
+            49
+          ],
+          "startZ": 14256.516
+        },
+        {
+          "after": 618608,
+          "before": 17084472,
+          "endPhase": "south",
+          "endZ": 14284.325,
+          "k": 2000,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.41680000000000206,
+          "slots": [
+            49,
+            51
+          ],
+          "startZ": 14269.758
+        },
+        {
+          "after": null,
+          "before": 618608,
+          "endPhase": "south",
+          "endZ": 14300.878,
+          "k": 2020,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33269999999999555,
+          "slots": [
+            51,
+            51
+          ],
+          "startZ": 14284.325
+        }
+      ],
+      "skipped": 0,
+      "starts": 80,
+      "usesF8": false,
+      "windows": 225
+    },
+    "play17-2": {
+      "clock": "PCSX2 log timestamps",
+      "ends": 4420,
+      "guestStepsPerHostSecond": 59.69278845095838,
+      "hostSeconds": 72.7056,
+      "medianMs": 333.70000000000033,
+      "over350ms": [
+        {
+          "after": 33706011,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13693.051,
+          "k": 960,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.4176000000000002,
+          "slots": [
+            29,
+            29
+          ],
+          "startZ": 13679.809
+        },
+        {
+          "after": 17084471,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14014.181,
+          "k": 1440,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6638
+          ],
+          "seconds": 0.3674999999999997,
+          "slots": [
+            39,
+            39
+          ],
+          "startZ": 14000.937
+        },
+        {
+          "after": 618606,
+          "before": 17084471,
+          "endPhase": "south",
+          "endZ": 14028.746,
+          "k": 1460,
+          "phase": "south",
+          "requested": [
+            0.6638,
+            0.6621
+          ],
+          "seconds": 0.40060000000000073,
+          "slots": [
+            39,
+            41
+          ],
+          "startZ": 14014.181
+        },
+        {
+          "after": 17084472,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14269.758,
+          "k": 1820,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3673000000000002,
+          "slots": [
+            49,
+            49
+          ],
+          "startZ": 14256.516
+        },
+        {
+          "after": 618608,
+          "before": 17084472,
+          "endPhase": "south",
+          "endZ": 14284.325,
+          "k": 1840,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.4176000000000002,
+          "slots": [
+            49,
+            51
+          ],
+          "startZ": 14269.758
+        }
+      ],
+      "p95Ms": 333.89999999999986,
+      "p99Ms": 395.3040000000007,
+      "pad": {
+        "application": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "directionalHolds": 163,
+        "disc": "33667e32202e12685d7ff6e298a1350804171824a4f72610f84ea64e60cf9aae",
+        "edges": 16,
+        "elf": "ae018662dea1bc0f6458ea2ad1a7f57bb5556b325ba298d3fcec688a050cef65",
+        "failedPosts": 0,
+        "hostLimited": true,
+        "ignoredTail": 0,
+        "log": "faf600933fe94955ec1998c63bd363d0ae4a3370f4cf07706f661c4cfc6a9400",
+        "mismatch": [],
+        "missingPadAfterPanel": 0,
+        "movedAsRequested": 169,
+        "panel": 4,
+        "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+        "requested": 169,
+        "samples": 222,
+        "shortened": [],
+        "stalls": [],
+        "valid": 218
+      },
+      "pauses": 0,
+      "peakMs": 417.6000000000002,
+      "sampledReadWindows": [
+        {
+          "after": 622698,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13520.9,
+          "k": 700,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33370000000000033,
+          "slots": [
+            25,
+            26
+          ],
+          "startZ": 13507.657
+        },
+        {
+          "after": null,
+          "before": 622698,
+          "endPhase": "south",
+          "endZ": 13534.142,
+          "k": 720,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3337999999999983,
+          "slots": [
+            26,
+            27
+          ],
+          "startZ": 13520.9
+        },
+        {
+          "after": 33706011,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13693.051,
+          "k": 960,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.4176000000000002,
+          "slots": [
+            29,
+            29
+          ],
+          "startZ": 13679.809
+        },
+        {
+          "after": null,
+          "before": 33706011,
+          "endPhase": "south",
+          "endZ": 13709.604,
+          "k": 980,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3330999999999982,
+          "slots": [
+            29,
+            31
+          ],
+          "startZ": 13693.051
+        },
+        {
+          "after": 618604,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13775.816,
+          "k": 1080,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33360000000000056,
+          "slots": [
+            33,
+            33
+          ],
+          "startZ": 13762.574
+        },
+        {
+          "after": null,
+          "before": 618604,
+          "endPhase": "south",
+          "endZ": 13789.059,
+          "k": 1100,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33370000000000033,
+          "slots": [
+            33,
+            35
+          ],
+          "startZ": 13775.816
+        },
+        {
+          "after": 17084471,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14014.181,
+          "k": 1440,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6638
+          ],
+          "seconds": 0.3674999999999997,
+          "slots": [
+            39,
+            39
+          ],
+          "startZ": 14000.937
+        },
+        {
+          "after": 618606,
+          "before": 17084471,
+          "endPhase": "south",
+          "endZ": 14028.746,
+          "k": 1460,
+          "phase": "south",
+          "requested": [
+            0.6638,
+            0.6621
+          ],
+          "seconds": 0.40060000000000073,
+          "slots": [
+            39,
+            41
+          ],
+          "startZ": 14014.181
+        },
+        {
+          "after": null,
+          "before": 618606,
+          "endPhase": "south",
+          "endZ": 14044.637,
+          "k": 1480,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33289999999999864,
+          "slots": [
+            41,
+            43
+          ],
+          "startZ": 14028.746
+        },
+        {
+          "after": 17084472,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14269.758,
+          "k": 1820,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3673000000000002,
+          "slots": [
+            49,
+            49
+          ],
+          "startZ": 14256.516
+        },
+        {
+          "after": 618608,
+          "before": 17084472,
+          "endPhase": "south",
+          "endZ": 14284.325,
+          "k": 1840,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.4176000000000002,
+          "slots": [
+            49,
+            51
+          ],
+          "startZ": 14269.758
+        },
+        {
+          "after": null,
+          "before": 618608,
+          "endPhase": "south",
+          "endZ": 14300.878,
+          "k": 1860,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33270000000000266,
+          "slots": [
+            51,
+            51
+          ],
+          "startZ": 14284.325
+        }
+      ],
+      "skipped": 0,
+      "starts": 80,
+      "usesF8": false,
+      "windows": 217
+    },
+    "play17-3": {
+      "clock": "PCSX2 log timestamps",
+      "ends": 4420,
+      "guestStepsPerHostSecond": 59.692542145823104,
+      "hostSeconds": 72.7059,
+      "medianMs": 333.70000000000033,
+      "over350ms": [
+        {
+          "after": 33706011,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13693.051,
+          "k": 960,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.41769999999999996,
+          "slots": [
+            29,
+            29
+          ],
+          "startZ": 13679.809
+        },
+        {
+          "after": 17084471,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14014.181,
+          "k": 1440,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6638
+          ],
+          "seconds": 0.3673000000000002,
+          "slots": [
+            39,
+            39
+          ],
+          "startZ": 14000.937
+        },
+        {
+          "after": 618606,
+          "before": 17084471,
+          "endPhase": "south",
+          "endZ": 14028.746,
+          "k": 1460,
+          "phase": "south",
+          "requested": [
+            0.6638,
+            0.6621
+          ],
+          "seconds": 0.40060000000000073,
+          "slots": [
+            39,
+            41
+          ],
+          "startZ": 14014.181
+        },
+        {
+          "after": 17084472,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14269.758,
+          "k": 1820,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3673000000000002,
+          "slots": [
+            49,
+            49
+          ],
+          "startZ": 14256.516
+        },
+        {
+          "after": 618608,
+          "before": 17084472,
+          "endPhase": "south",
+          "endZ": 14284.325,
+          "k": 1840,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.417500000000004,
+          "slots": [
+            49,
+            51
+          ],
+          "startZ": 14269.758
+        }
+      ],
+      "p95Ms": 333.89999999999986,
+      "p99Ms": 395.27200000000073,
+      "pad": {
+        "application": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "directionalHolds": 163,
+        "disc": "33667e32202e12685d7ff6e298a1350804171824a4f72610f84ea64e60cf9aae",
+        "edges": 16,
+        "elf": "ae018662dea1bc0f6458ea2ad1a7f57bb5556b325ba298d3fcec688a050cef65",
+        "failedPosts": 0,
+        "hostLimited": true,
+        "ignoredTail": 0,
+        "log": "95f0b8976ade78e2baead88931a51fa78e89b2ac7bef7418089c0eb18b91a513",
+        "mismatch": [],
+        "missingPadAfterPanel": 0,
+        "movedAsRequested": 169,
+        "panel": 4,
+        "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+        "requested": 169,
+        "samples": 222,
+        "shortened": [],
+        "stalls": [],
+        "valid": 218
+      },
+      "pauses": 0,
+      "peakMs": 417.69999999999993,
+      "sampledReadWindows": [
+        {
+          "after": 622698,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13520.9,
+          "k": 700,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33370000000000033,
+          "slots": [
+            25,
+            26
+          ],
+          "startZ": 13507.657
+        },
+        {
+          "after": null,
+          "before": 622698,
+          "endPhase": "south",
+          "endZ": 13534.142,
+          "k": 720,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33370000000000033,
+          "slots": [
+            26,
+            27
+          ],
+          "startZ": 13520.9
+        },
+        {
+          "after": 33706011,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13693.051,
+          "k": 960,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.41769999999999996,
+          "slots": [
+            29,
+            29
+          ],
+          "startZ": 13679.809
+        },
+        {
+          "after": null,
+          "before": 33706011,
+          "endPhase": "south",
+          "endZ": 13709.604,
+          "k": 980,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33310000000000173,
+          "slots": [
+            29,
+            31
+          ],
+          "startZ": 13693.051
+        },
+        {
+          "after": 618604,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13775.816,
+          "k": 1080,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33370000000000033,
+          "slots": [
+            33,
+            33
+          ],
+          "startZ": 13762.574
+        },
+        {
+          "after": null,
+          "before": 618604,
+          "endPhase": "south",
+          "endZ": 13789.059,
+          "k": 1100,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3338000000000001,
+          "slots": [
+            33,
+            35
+          ],
+          "startZ": 13775.816
+        },
+        {
+          "after": 17084471,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14014.181,
+          "k": 1440,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6638
+          ],
+          "seconds": 0.3673000000000002,
+          "slots": [
+            39,
+            39
+          ],
+          "startZ": 14000.937
+        },
+        {
+          "after": 618606,
+          "before": 17084471,
+          "endPhase": "south",
+          "endZ": 14028.746,
+          "k": 1460,
+          "phase": "south",
+          "requested": [
+            0.6638,
+            0.6621
+          ],
+          "seconds": 0.40060000000000073,
+          "slots": [
+            39,
+            41
+          ],
+          "startZ": 14014.181
+        },
+        {
+          "after": null,
+          "before": 618606,
+          "endPhase": "south",
+          "endZ": 14044.637,
+          "k": 1480,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33340000000000103,
+          "slots": [
+            41,
+            43
+          ],
+          "startZ": 14028.746
+        },
+        {
+          "after": 17084472,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14269.758,
+          "k": 1820,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3673000000000002,
+          "slots": [
+            49,
+            49
+          ],
+          "startZ": 14256.516
+        },
+        {
+          "after": 618608,
+          "before": 17084472,
+          "endPhase": "south",
+          "endZ": 14284.325,
+          "k": 1840,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.417500000000004,
+          "slots": [
+            49,
+            51
+          ],
+          "startZ": 14269.758
+        },
+        {
+          "after": null,
+          "before": 618608,
+          "endPhase": "south",
+          "endZ": 14300.878,
+          "k": 1860,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3329000000000022,
+          "slots": [
+            51,
+            51
+          ],
+          "startZ": 14284.325
+        }
+      ],
+      "skipped": 0,
+      "starts": 80,
+      "usesF8": false,
+      "windows": 217
+    },
+    "play17-F8": {
+      "clock": "PCSX2 log timestamps",
+      "ends": 4420,
+      "guestStepsPerHostSecond": 59.692542145823104,
+      "hostSeconds": 72.7059,
+      "medianMs": 333.70000000000033,
+      "over350ms": [
+        {
+          "after": 33706011,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13693.051,
+          "k": 960,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.4175000000000004,
+          "slots": [
+            29,
+            29
+          ],
+          "startZ": 13679.809
+        },
+        {
+          "after": 17084471,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14014.181,
+          "k": 1440,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6638
+          ],
+          "seconds": 0.36739999999999995,
+          "slots": [
+            39,
+            39
+          ],
+          "startZ": 14000.937
+        },
+        {
+          "after": 618606,
+          "before": 17084471,
+          "endPhase": "south",
+          "endZ": 14028.746,
+          "k": 1460,
+          "phase": "south",
+          "requested": [
+            0.6638,
+            0.6621
+          ],
+          "seconds": 0.40090000000000003,
+          "slots": [
+            39,
+            41
+          ],
+          "startZ": 14014.181
+        },
+        {
+          "after": 17084472,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14269.758,
+          "k": 1820,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3673000000000002,
+          "slots": [
+            49,
+            49
+          ],
+          "startZ": 14256.516
+        },
+        {
+          "after": 618608,
+          "before": 17084472,
+          "endPhase": "south",
+          "endZ": 14284.325,
+          "k": 1840,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.41730000000000445,
+          "slots": [
+            49,
+            51
+          ],
+          "startZ": 14269.758
+        }
+      ],
+      "p95Ms": 333.89999999999986,
+      "p99Ms": 395.54000000000013,
+      "pad": {
+        "application": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "directionalHolds": 163,
+        "disc": "33667e32202e12685d7ff6e298a1350804171824a4f72610f84ea64e60cf9aae",
+        "edges": 16,
+        "elf": "ae018662dea1bc0f6458ea2ad1a7f57bb5556b325ba298d3fcec688a050cef65",
+        "failedPosts": 0,
+        "hostLimited": true,
+        "ignoredTail": 3,
+        "log": "f023f6c51e215856a2437ef1f08bbe70095c2f191ea3c30a3c2f32881e96595f",
+        "mismatch": [],
+        "missingPadAfterPanel": 0,
+        "movedAsRequested": 169,
+        "panel": 4,
+        "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+        "requested": 169,
+        "samples": 222,
+        "shortened": [],
+        "stalls": [],
+        "valid": 218
+      },
+      "pauses": 0,
+      "peakMs": 417.50000000000045,
+      "sampledReadWindows": [
+        {
+          "after": 622698,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13520.9,
+          "k": 700,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33370000000000033,
+          "slots": [
+            25,
+            26
+          ],
+          "startZ": 13507.657
+        },
+        {
+          "after": null,
+          "before": 622698,
+          "endPhase": "south",
+          "endZ": 13534.142,
+          "k": 720,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33360000000000056,
+          "slots": [
+            26,
+            27
+          ],
+          "startZ": 13520.9
+        },
+        {
+          "after": 33706011,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13693.051,
+          "k": 960,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.4175000000000004,
+          "slots": [
+            29,
+            29
+          ],
+          "startZ": 13679.809
+        },
+        {
+          "after": null,
+          "before": 33706011,
+          "endPhase": "south",
+          "endZ": 13709.604,
+          "k": 980,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3332000000000015,
+          "slots": [
+            29,
+            31
+          ],
+          "startZ": 13693.051
+        },
+        {
+          "after": 618604,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 13775.816,
+          "k": 1080,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33360000000000056,
+          "slots": [
+            33,
+            33
+          ],
+          "startZ": 13762.574
+        },
+        {
+          "after": null,
+          "before": 618604,
+          "endPhase": "south",
+          "endZ": 13789.059,
+          "k": 1100,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33360000000000056,
+          "slots": [
+            33,
+            35
+          ],
+          "startZ": 13775.816
+        },
+        {
+          "after": 17084471,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14014.181,
+          "k": 1440,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6638
+          ],
+          "seconds": 0.36739999999999995,
+          "slots": [
+            39,
+            39
+          ],
+          "startZ": 14000.937
+        },
+        {
+          "after": 618606,
+          "before": 17084471,
+          "endPhase": "south",
+          "endZ": 14028.746,
+          "k": 1460,
+          "phase": "south",
+          "requested": [
+            0.6638,
+            0.6621
+          ],
+          "seconds": 0.40090000000000003,
+          "slots": [
+            39,
+            41
+          ],
+          "startZ": 14014.181
+        },
+        {
+          "after": null,
+          "before": 618606,
+          "endPhase": "south",
+          "endZ": 14044.637,
+          "k": 1480,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3328000000000024,
+          "slots": [
+            41,
+            43
+          ],
+          "startZ": 14028.746
+        },
+        {
+          "after": 17084472,
+          "before": null,
+          "endPhase": "south",
+          "endZ": 14269.758,
+          "k": 1820,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.3673000000000002,
+          "slots": [
+            49,
+            49
+          ],
+          "startZ": 14256.516
+        },
+        {
+          "after": 618608,
+          "before": 17084472,
+          "endPhase": "south",
+          "endZ": 14284.325,
+          "k": 1840,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.41730000000000445,
+          "slots": [
+            49,
+            51
+          ],
+          "startZ": 14269.758
+        },
+        {
+          "after": null,
+          "before": 618608,
+          "endPhase": "south",
+          "endZ": 14300.878,
+          "k": 1860,
+          "phase": "south",
+          "requested": [
+            0.6621,
+            0.6621
+          ],
+          "seconds": 0.33310000000000173,
+          "slots": [
+            51,
+            51
+          ],
+          "startZ": 14284.325
+        }
+      ],
+      "skipped": 0,
+      "starts": 80,
+      "usesF8": true,
+      "windows": 217
+    }
+  }
+}

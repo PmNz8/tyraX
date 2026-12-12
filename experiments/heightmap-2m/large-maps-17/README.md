@@ -2,6 +2,8 @@
 
 This experiment starts from the optical C16b release on [PR 24](https://github.com/PmNz8/tyraX/pull/24). It leaves the editor, engine, user models and original terrain inputs intact. The small public records in this directory identify private local inputs. No BIOS, art, captured game frames or disc images are distributed here.
 
+**Selected result.** C17c is the playable recommendation with remaining terrain and presentation exceptions. Read the [optical verification steps](RESUME.md#optical-verification) and [input and pacing checks](RESUME.md#verify-controller-input-and-host-pacing). The selected [manifest](results/release.json) covers the host bake, generated programs and disc images. The additional [PLAY-Q disc](RESUME.md#verify-the-queued-play-image) preserves the C17c renderer and defers post-flip writes to the console during optical transfers. The owner package includes a Polish report, movie comparisons and a short route from the spawn point into mountain shadow.
+
 ## Starting point and budgets
 
 [Baseline evidence](results/gate17.json) and the [clean recovery recipe](RESUME.md) cover the Git tree, measured revision, generated source, 75 meshes, scene, placement, toolchain, map, DVD, controller and two flights. At 20 and 40 m/s the independent C16b flights averaged 7.073 and 7.757 ms. Both reached 790.8 m, with 35 building LOD switches on each flight. The standalone DVD completed 29,300 steps, including walking, flight and the turn near the map boundary. It observed 127 distinct in-flight page identifiers. These are nominal-clock PCSX2 results.

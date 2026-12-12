@@ -15,6 +15,7 @@ from padcheck17 import analyse, summary
 
 # Reverse the launch order on the second pair. No alternate guest program.
 ORDER=('minC-1','play17-1','play17-2','minC-2')
+EXTRA=('play17-3','minC-3')
 OUT=RESULTS/'cadence17'
 
 
@@ -26,6 +27,9 @@ def source():
     after=after.replace('("north","east")','("south","turnback")')
     before=before.replace('    launch("minB","disc")','')
     before=before.replace('t=WORK/"pad-standalone"','t=SCRATCH')
+    assert before.count('if t.exists():t=WORK/("pad-standalone-"+str(time.time_ns()))')==1
+    before=before.replace('if t.exists():t=WORK/("pad-standalone-"+str(time.time_ns()))',
+                          'assert not t.exists()')
     assert before.count('"-unlimited",')==1
     before=before.replace('"-unlimited",','')
     after=after.replace('RESULTS/"controller15.json"','EVIDENCE')
@@ -51,11 +55,11 @@ def check(folder,arm):
     return job
 
 
-def acquire():
-    for name in ORDER:
+def acquire(order=None,verify=check):
+    for name in (ORDER if order is None else order):
         arm=name.split('-')[0]
         folder=BASE if arm=='minC' else WORK
-        job=check(folder,arm)
+        job=verify(folder,arm)
         target=OUT/name
         log=target/'emulog.txt'
         path=target/'controller.json'
@@ -106,7 +110,14 @@ def window(path,log,profile,job,shots=False):
     phases=[]
     for a,b in good:
         delay=stamp[b['k']]-stamp[a['k']]
-        phases.append(dict(k=a['k'],seconds=delay,phase=a['phase'],endPhase=b['phase']))
+        # A read may begin and finish entirely between samples. These flags
+        # describe only the endpoints and do not locate the stall in a frame.
+        def page(r):
+            return r['busy'] if r['busy']!=4294967295 else None
+        phases.append(dict(k=a['k'],seconds=delay,phase=a['phase'],endPhase=b['phase'],
+            before=page(a),after=page(b),startZ=a['pos'][1],endZ=b['pos'][1],
+            slots=[a['pages'],b['pages']],requested=[a['asked'],b['asked']]))
+    busy=[p for p in phases if p['before'] is not None or p['after'] is not None]
     seconds=np.array([v['seconds'] for v in phases])
     assert len(seconds) and np.all(seconds>=0)
     elapsed=stamp[valid[-1]['k']]-stamp[valid[0]['k']]
@@ -116,7 +127,7 @@ def window(path,log,profile,job,shots=False):
         windows=len(good),skipped=len(valid)-1-len(good),
         medianMs=float(np.median(seconds)*1000),p95Ms=float(np.percentile(seconds,95)*1000),
         p99Ms=float(np.percentile(seconds,99)*1000),peakMs=float(max(seconds)*1000),
-        over350ms=[v for v in phases if v['seconds']>.350])
+        sampledReadWindows=busy,over350ms=[v for v in phases if v['seconds']>.350])
 
 
 def measure():
@@ -158,7 +169,11 @@ if __name__=='__main__':
     args=argparse.ArgumentParser(description=__doc__)
     args.add_argument('tasks',nargs='+',choices=['acquire','measure','compare'])
     args.add_argument('--primary',type=Path)
+    args.add_argument('--extra-pair',action='store_true',
+                       help='append both controls after the original four, retaining every sample')
     opts=args.parse_args()
+    if opts.extra_pair:
+        ORDER=ORDER+EXTRA
     for stage in opts.tasks:
         if stage=='acquire':acquire()
         elif stage=='measure':measure()

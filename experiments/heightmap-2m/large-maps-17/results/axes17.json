@@ -1,0 +1,136 @@
+{
+  "confirmationA-long": {
+    "checked": 1438,
+    "disc": "dab04801045b543a22a80af133f33ab461d89ad03109cac275aefdf96cd38e3c",
+    "episodes": [],
+    "log": "dab0d7a5d2a8860c80bbafaf253c523ce57c12d7ed172622942b409ff77dd150",
+    "mismatched": 0
+  },
+  "confirmationB-long": {
+    "checked": 1449,
+    "disc": "33667e32202e12685d7ff6e298a1350804171824a4f72610f84ea64e60cf9aae",
+    "episodes": [
+      {
+        "first": 1080,
+        "last": 1260,
+        "n": 10,
+        "state": {
+          "actual": [
+            127,
+            127,
+            127,
+            127
+          ],
+          "bits": 0,
+          "buttons": 0,
+          "expected": [
+            0,
+            127,
+            127,
+            127
+          ],
+          "keys": [
+            "A"
+          ]
+        }
+      }
+    ],
+    "log": "7f6e077b5cf692fae8dd5d3f950d97a6ce1284138f6d18f53dfa92d4b362f223",
+    "mismatched": 10
+  },
+  "confirmationB-valley": {
+    "checked": 200,
+    "disc": "33667e32202e12685d7ff6e298a1350804171824a4f72610f84ea64e60cf9aae",
+    "episodes": [],
+    "log": "f023f6c51e215856a2437ef1f08bbe70095c2f191ea3c30a3c2f32881e96595f",
+    "mismatched": 0
+  },
+  "minC-1": {
+    "checked": 200,
+    "disc": "dab04801045b543a22a80af133f33ab461d89ad03109cac275aefdf96cd38e3c",
+    "episodes": [],
+    "log": "d4e52ba5c230c9c5331534e6f55a17e48230f1a6e608638af71b972be860f7ea",
+    "mismatched": 0
+  },
+  "minC-2": {
+    "checked": 200,
+    "disc": "dab04801045b543a22a80af133f33ab461d89ad03109cac275aefdf96cd38e3c",
+    "episodes": [],
+    "log": "8c782450144e78465e2a24b25fe08de7dcd2c889d669079bcf1fb91f7aa1c2d9",
+    "mismatched": 0
+  },
+  "minC-3": {
+    "checked": 200,
+    "disc": "dab04801045b543a22a80af133f33ab461d89ad03109cac275aefdf96cd38e3c",
+    "episodes": [],
+    "log": "9dfe67ed72dd7b5f863a718d09fcea688124592a25d50f2951b0fe480b5063ce",
+    "mismatched": 0
+  },
+  "play17-1": {
+    "checked": 208,
+    "disc": "33667e32202e12685d7ff6e298a1350804171824a4f72610f84ea64e60cf9aae",
+    "episodes": [
+      {
+        "first": 1100,
+        "last": 1240,
+        "n": 8,
+        "state": {
+          "actual": [
+            127,
+            127,
+            127,
+            127
+          ],
+          "bits": 0,
+          "buttons": 0,
+          "expected": [
+            255,
+            127,
+            127,
+            127
+          ],
+          "keys": [
+            "D"
+          ]
+        }
+      }
+    ],
+    "log": "42ccf8986670bfa3e5ad3fa5e966a0b86ef5635c39e5dd1ad7f6ec62aec66d82",
+    "mismatched": 8
+  },
+  "play17-2": {
+    "checked": 200,
+    "disc": "33667e32202e12685d7ff6e298a1350804171824a4f72610f84ea64e60cf9aae",
+    "episodes": [],
+    "log": "faf600933fe94955ec1998c63bd363d0ae4a3370f4cf07706f661c4cfc6a9400",
+    "mismatched": 0
+  },
+  "play17-3": {
+    "checked": 200,
+    "disc": "33667e32202e12685d7ff6e298a1350804171824a4f72610f84ea64e60cf9aae",
+    "episodes": [],
+    "log": "95f0b8976ade78e2baead88931a51fa78e89b2ac7bef7418089c0eb18b91a513",
+    "mismatched": 0
+  },
+  "primaryA-long": {
+    "checked": 1438,
+    "disc": "dab04801045b543a22a80af133f33ab461d89ad03109cac275aefdf96cd38e3c",
+    "episodes": [],
+    "log": "3879ef146f142fad6d130c3d104a048c2673c522a01106088754d32315b5620f",
+    "mismatched": 0
+  },
+  "primaryB-long": {
+    "checked": 1438,
+    "disc": "33667e32202e12685d7ff6e298a1350804171824a4f72610f84ea64e60cf9aae",
+    "episodes": [],
+    "log": "7ddaf61f37d7ac40aa150bdcde416a494657cf9f584e82eca698469c2e558e2f",
+    "mismatched": 0
+  },
+  "primaryB-valley": {
+    "checked": 200,
+    "disc": "33667e32202e12685d7ff6e298a1350804171824a4f72610f84ea64e60cf9aae",
+    "episodes": [],
+    "log": "bb65d5c8224ac5de5d6217d496dbd972d2ef085a477523ca38ee5600e256e04e",
+    "mismatched": 0
+  }
+}

@@ -288,7 +288,7 @@ def compiler(b):
     os.environ['PS2DEV']=str(dst)
     os.environ['PS2SDK']=str(dst/'ps2sdk')
 
-def build(arm,parent='CX',mode='full',style='clay',haze='0',near='-1',speed='0',mip='0',tours='0',prime='0',trial='base',recovery='off',window='0'):
+def build(arm,parent='CX',mode='full',style='clay',haze='0',near='-1',speed='0',mip='0',tours='0',prime='0',trial='base',recovery='off',window='0',queued=False):
     dest=WORK/'builds'/arm;folder=WORK/'build'/arm
     if (dest/'build.json').exists():raise FileExistsError(dest)
     src=folder/'src';(src/'ee').mkdir(parents=True,exist_ok=True)
@@ -333,6 +333,10 @@ def build(arm,parent='CX',mode='full',style='clay',haze='0',near='-1',speed='0',
     if int(tours):
         from paths17 import install
         install(units,change)
+    if queued:
+        assert arm=='play17' and parent=='minC' and not b['logger'] and not b['validation']
+        from post17 import apply
+        apply(units)
     for name,blob in units.items():write(src/name,blob)
     write(src/'h5.cpp',units['game.cpp'])
     write(src/'ee/replay.bin',payload(b))
@@ -356,6 +360,9 @@ def build(arm,parent='CX',mode='full',style='clay',haze='0',near='-1',speed='0',
     if recovery!='off' or int(window):rec.update(recovery17=recovery,window17=int(window))
     if retry:rec.update(retry17=True)
     if indexed:rec.update(indexed17=True)
+    if queued:
+        rec.update(queued17=True,postSources={p:sha(HERE/p) for p in
+                    ('post17.py','postflip17.inc','post_pulse17.inc')})
     save(dest/'build.json',rec)
     save(dest/'map.json',build13.layout(folder))
     build16.baseline.base.lab.keep(arm)

@@ -28,6 +28,9 @@ def files(folder,kind):
         for pattern in ('emulog.txt','stdout.txt','host.json','run.json','elf/H6.cfg',
                         'elf/H6.done','elf/H6.bin','elf/H7.sum','elf/H16.bin','elf/H17.bin'):
             yield from folder.glob('interrupted/*/'+pattern)
+    if kind=='screening' and not (folder/'build').is_dir():
+        assert (folder/'results/controller16.json').is_file()
+        return
     if kind in ('generated','screening'):
         for program in sorted((folder/'build').iterdir()):
             if not program.is_dir():continue
