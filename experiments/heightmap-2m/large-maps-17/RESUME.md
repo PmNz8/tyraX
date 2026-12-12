@@ -69,3 +69,27 @@ The [matrix](matrix17.py) reuses the stage 16 route definitions. Groups can be s
 With Windows PowerShell 5 the archived compiler emits diagnostics on standard error even on success. The clean driver preserves them as text when redirecting output and checks each native exit code. This also allows the full command to be logged in one file.
 
 A second directory exposed absolute names in the stripped PS2 binaries. The first independent PLAY differed by 128 bytes in size even though all generated units matched. The builder now maps the GCC assertion prefix to the diagnostic spelling from the measured build with `-fmacro-prefix-map`. This option changes the literal strings only. It never uses the original folder as an input or a destination. The unmodified compiler, SDK and source hashes are still checked. Two tests from a third path reproduced the measured PLAY and the unmodified-renderer regional control byte for byte. The complete comparison includes all seventeen programs, data hashes and four optical images.
+
+## Compare the outputs
+
+Use the same environment after the measured runs. FFmpeg and ffprobe must be on PATH for the video checks. The visual pass uses a fresh media folder in the experiment root. Keep the GS readbacks from the optical jobs until these commands and the archive checks finish.
+
+~~~powershell
+py -3.14 -S -B -u aligned17.py
+py -3.14 -S -B -u stability17.py
+py -3.14 -S -B -u visual17.py
+py -3.14 -S -B -u appearance17.py
+py -3.14 -S -B -u photometry17.py
+~~~
+
+[Cost tables](cost17.py) keep every visible update, every preparation update and every admission panel in distinct populations. The primary paired cohort uses equal step numbers with equal camera, character, triangle budget, active records, target plan and building LOD map. The original long-route timing logger supplies dense times and sparse full geometry. Missing geometry never counts as an exact match. The [supplementary table](aligned17.py) synchronizes to the first accepted move for scripts that follow the initial optical admission. It reports exact pairs separately from pairs with all position components within 1 mm, angles within 0.001° and animation phase within 0.001. Both tables retain the same cut requirements. Neither overrides the absolute distributions.
+
+[Visual matching](visual17.py) checks the selected and preceding updates in each exposure. A permutation of refinement records must also reproduce the identical ordered post-cap XYZ stream and phase set. Each movie uses the longest contiguous matching exposure sequence. The frame rate is 60000/1001 divided by the capture stride. Encoding verifies every decoded movie. The delivered PNGs preserve the original RGB bytes. PCSX2 F8 captures during standalone play are independent of these optical comparisons.
+
+[Image checks](appearance17.py) measure the old 32 m period on a flat route, spread of detail edges at each mip, and raw changes in the movie pairs. Screen variation includes motion and animation. [Light separation](photometry17.py) predicts differentials from the actual capped geometry and offline palettes. For eight regions, it samples a 16 by 16 grid of terrain intersections with depth 8 to 210 m, excludes the central rider area and any frames with buildings, and reads 3 by 3 pixel patches without a brightness filter. The near-flat crossing also checks the shadow-to-local ratio more than once at each fixed world point. [Motion replay](stability17.py) traces from the first camera and evaluates identical world XZ points on the next mesh. It measures the motion of the baked component before detail, fog, dither and occlusion by other objects. It keeps forced reductions to 4,500 and 3,000 triangles separate from normal operation.
+
+[Private archives](archive17.py) can be produced outside the checkout. The command below saves the regenerated programs, all four bake outputs, traces and raw GS images. It hashes every input during packaging and reads back each ZIP member. For the historical screening work, pass the optional category `screening` with `--pilot <original-pilot-work>`. That category is not required for reproduction of the release.
+
+~~~powershell
+py -3.14 -S -B -u archive17.py "$root/archives" generated fields evidence captures
+~~~

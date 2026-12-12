@@ -30,10 +30,13 @@ def fingerprints(rows,side):
         # The double conversion here is exact for all integer/float fields.
         c=struct.pack('<8d',*[r[k] for k in view])
         p=struct.pack('<9d',*[r[k] for k in rider])
-        g=struct.pack('<5I',*[r[k] for k in ('n','cap','tri','pressure','kept')])+r['active'].tobytes()
-        planned=r['plan'].tobytes()
+        # Long flight timing is dense, but the original logger records full
+        # cuts at admissions, turns, installs and periodic checkpoints only.
+        g=(struct.pack('<5I',*[r[k] for k in ('n','cap','tri','pressure','kept')])+r['active'].tobytes()
+           if 'active' in r else None)
+        planned=r['plan'].tobytes() if 'plan' in r else None
         towns=bytes(v for pair in sorted(side['history'][i].items()) for v in pair) if side else b''
-        fingerprints.append([digest(field) for field in (c,p,g,planned,towns)])
+        fingerprints.append([digest(field) if field is not None else bytes(16) for field in (c,p,g,planned,towns)])
     return np.array(fingerprints,dtype='V16')
 
 def at(a,l):
@@ -134,9 +137,13 @@ def price(group,a,l,b):
     eq=(i[:n]==j[:n])
     row=dict(group=group,reference=a,arm=b,label=l,route=route(l),parts=int(l[-1]),
              baseline=int(x[:,2].sum()),candidate=int(y[:,2].sum()),both=int(both.sum()))
-    valid=both.copy()
+    zero=np.void(bytes(16))
+    evidence=(i[:n,2]!=zero)&(j[:n,2]!=zero)
+    row['missingCut']=int((both&~evidence).sum())
+    valid=both&evidence
     for col,name in enumerate(('camera','rider','geometry','request','towns')):
-        row[name+'Mismatch']=int((both&~eq[:,col]).sum())
+        subset=both&evidence if col in (2,3) else both
+        row[name+'Mismatch']=int((subset&~eq[:,col]).sum())
         valid&=eq[:,col]
     row['matched']=int(valid.sum())
     if not valid.any():return row,None,None
