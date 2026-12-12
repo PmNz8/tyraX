@@ -32,7 +32,23 @@ def bound(limit=3136,policy="default",world=None):
     return report
 
 
+def extended():
+    # Trial 9 overrides the site reach only. Like the stage 16 upper bound,
+    # this test intentionally ignores group rejection and allows full history.
+    # Keep the authenticated catalogue intact.
+    world=read_json(RESULTS/"catalogues/anchored.json")
+    original=read_json(RESULTS/"envelope16/anchored-3584-catalogue.json")
+    replay=bound(3584,"default",world)
+    assert replay=={k:v for k,v in original.items() if k!="catalogue"}
+    for site in world["sites"]:site["reach"]=2100
+    tests=[bound(n,"default",world) for n in (3584,3712,3840)]
+    save_json(RESULTS/"reachBound16.json",dict(catalogue="anchored",base=replay,reach=2100,tests=tests))
+
+
 if __name__=="__main__":
     for job in sys.argv[1:]:
+        if job=="extended":
+            extended()
+            continue
         policy,limit=job.split(":")
         save_json(RESULTS/"envelope16"/f"{policy}-{limit}.json",bound(int(limit),policy))
