@@ -182,3 +182,30 @@ py -3.14 -S -B -u threshold17.py --partial
 [The event pass](events17.py) reconstructs *all* sampled mesh changes exceeding eight luma codes in consecutive updates with the ordinary 7,168-triangle limit. It first checks every compared mesh sample at those times against the saved motion arrays. The pair of generated programs restricts readback to a neighbourhood around each event. Reverting that predicate must reproduce both sealed source digests. Both programs display terrain only. The comparison requires the camera, feet XZ, motion and capped geometry of the timed run at three consecutive steps. It then verifies the colour history by reproducing the same mesh change at the same XZ on the readback trace. A line-of-sight and image margin test can exclude a point. Repeated routes with the same event use one optical pair. Keep the repeated and distinct counts separate. The reported pixel differences include projection, detail, dither and atmosphere. This sample is conditioned on a large change in the new renderer and cannot estimate the prevalence of flicker in the world.
 
 [The confirmation set](recheck17.py) starts from a second set of byte-identical products. It selects 18 pairs independently of the second-pass timings. It covers the four paused jobs and their controls, the edge clusters, both short full-scene and terrain-only speeds, the elevated orbit and northwest at 40 m/s. Its comparison requires equal configurations and program identities across rebuilds. Four-way comparisons require matching recorded states. Overall timing counts remain inclusive and independent of those matches. The second sample neither replaces nor enters the first distribution.
+
+## Check the cost of moving surviving terrain spans
+
+The separate [transfer screen](riseprobe17.py) starts from a verified C17b recovery and uses the same candidate disc. All four probes share one measured pair of recompiled control programs. The script checks their SHA-256 values against the release. Use a fresh probe directory and stop any other optical experiment first.
+
+~~~powershell
+. ./environment17.ps1 -Root $root -TransferProbe
+py -3.14 -S -B -u riseprobe17.py "$root/final" prepare samples costs validate pixels
+py -3.14 -S -B -u riseprobe17.py "$root/final" --growth prepare samples costs validate pixels
+py -3.14 -S -B -u riseprobe17.py "$root/final" --inline prepare samples costs validate pixels
+py -3.14 -S -B -u riseprobe17.py "$root/final" --indexed prepare samples costs validate pixels
+py -3.14 -S -B -u transfers17.py
+py -3.14 -S -B -u confirm_move17.py acquire indexed
+py -3.14 -S -B -u confirm_move17.py verify indexed
+~~~
+
+[The additional move path](rise17.py) delays writes when the old source is at a lower offset. It copies in reverse order before emitting changed triangles. It checks bank, count, pass, shape, geometry and colour validity and disallows crossing source ranges. The first experiment schedules both directions on sustained pressure frames. The second keeps the normal single traversal unless the indexed prefix will submit more triangles than the preceding update. The third controls the inlining of the six helpers that appeared as new out-of-line calls in the second EE build. The [fourth variant](ticket17.py) keeps the inputs it just visited when computing the prefix that will fit, including the first split rank of each neighbour. It uses those records to avoid a second traversal when the limit is active. It must still admit the contact cell even if all its triangles are hidden. All four keep the previous surface and shader outputs as the target.
+
+The [repetition](confirm_move17.py) uses seven new pairs from the second pass at nominal virtual clocks. It repeats the same routes with fresh controls, alternating the two executables. It checks all four short speed and layer combinations and the two NW terrain speeds plus NW40 with the actor and settlements. Keep the two passes separate from qualification.
+
+[The independent check](transfers17.py) binds the generated programs to their timed runs and replays the emitted XYZ in the northwest proof window. [The colour check](shadeproof17.py) uses the source atlas and actual capped grids. The GS comparisons cover the two pressure transitions at the same camera and actor states. Screen timing uses separate guests with no framebuffer capture. The decision threshold in the local log was a reduction of at least one fifth in the pooled number of matched terrain updates over 10 ms in NW20 and NW40, or a 0.4 ms lower pooled P99 there. A candidate also needs compatible memory, image, geometry and performance elsewhere. All trials include the original wait conditions.
+
+The gate receipt distributed here omits the firmware digest. Retain the original standalone record and configuration locally when comparing guest profiles.
+
+## Check native screenshot completion
+
+PCSX2 can return from the last F8 request while it is still writing the file. [The shutdown check](shots17.py) releases the last targeted key after the last PAD sample and waits up to ten seconds before terminating that private emulator. It verifies the IEND trailer, CRC and decoded pixels. To check a previous run use `py -3.14 -S -B shots17.py "$root/final/results" "$root/final/results/tables/nativeCheck17.json"`. Preserve any incomplete files with the original raw logs. Exclude them from the viewer. Camera-aligned GS captures in the paired measurements use a different recording path.

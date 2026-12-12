@@ -68,3 +68,19 @@ The first choice, [C17a](results/release-a.json), reproduced in a fresh portable
 * Close to the ground an attenuated strip could identify a cell boundary. The original, moss and heath sheets gave 0.409, 0.762 and 0.879 for the ratio of GS detail RMS at a border to the interior in the walking test. [Heath](grain17.py) uses a common symmetric border and even CLUT codes at each mip. Each class keeps its own tints in the odd slots. Every corresponding edge texel at each mip has identical RGB, including rotations. This statement concerns the texture data. Projection, filtering and the underlying mesh still affect the final pixels. The architecture, sizes and one-pass submission remain unchanged.
 
 C17b combines heath, the brief curve and overflow reuse. Separate proof captures and [pixel IDs](visibility17.py) have no bearing on the timing distributions. The ID control disables the atmospheric mix to preserve its code words. Independent production frames retain normal atmospheric colour.
+
+## Check the regression at capacity
+
+We stopped the C17b qualification after 422 of the 568 jobs. Two NW terrain routes repeatedly went over 10 ms in additional positions. The costs were concentrated in the construction of the capped surface. At many of these positions even unchanged triangles moved to **higher** offsets in the output stream. C17b could reuse triangles at the old or lower offsets. Counting only the unchanged positions is an upper bound because incident colour, topology or the underlying bank may change.
+
+[Four optical trials](results/transfers17.json) use a recompiled C17b control with verified program and DVD digests. The two terrain routes have 10,476 matching steps in total. The first attempt deferred changed spans, copying survivors toward the end in reverse order after completing the moves toward the start. The next limited the extra path to growing prefixes. In the third we restored inlining of the small EE helpers that had become out-of-line calls. The last retained the visibility, neighbourhood and interval inputs from the prefix pass to avoid a second recursion.
+
+| NW terrain trial | Over 10 ms | P99, ms | PLAY loaded bytes |
+|---|---:|---:|---:|
+| C17b | 300 | 10.592 | 6,620,172 |
+| Two directions | 326 | 10.701 | 6,642,124 |
+| Growing cuts | 307 | 10.653 | 6,645,964 |
+| Inlined | 238 | 10.435 | 6,653,388 |
+| Retained inputs | 168 | 10.322 | 6,661,132 |
+
+Every alternative reproduced all pixels in 498 matched GS frames including 329 under sustained pressure. Independent rebuilds of the 922 emitted grids per variant checked 6,320,961 triangles, with a peak height discrepancy of 0.0000611 m or less. These are small targeted screens. The memory column excludes the heap and reserved stack, which need a separate measurement in the chosen release. Keep all FINISH waits, including the NW40 terrain sample over 49 ms. The repeated terrain limit is still an open constraint.

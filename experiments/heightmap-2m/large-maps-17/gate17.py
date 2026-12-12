@@ -49,7 +49,7 @@ for speed in (20,40):
     results[label]=dict(**{n:pop[n] for n in ('n','service','over10','late','lost','reads','readBytes','completed','evicts','metres','blocked')},
         trace=report['trace'],sidecar=report['sidecar'],config=info['config'],lodPeaks=peak,switches=report['switches'])
 audit=dict(pr=pr,receiptRevision=checks['revision'],receipt=sha(manifest),verifiedPrFiles=len(read_json(base/'proof/pr-files.json')),
-    privateFiles=checks['checkedFiles'],kit=checks['privateBundle'],rebuild=out,profile=index['profile'],ordinary=ordinary,timed=results,
+    privateFiles=checks['checkedFiles'],kit=checks['privateBundle'],rebuild=out,profile=index['profile'],ordinary={k:v for k,v in ordinary.items() if k!='bios'},timed=results,
     inputs={k:{q:val for q,val in v.items() if q in ('bytes','sha256')} for k,v in index['inputs'].items()})
 save_json(base/'proof/gate17.json',audit)
 print(json.dumps(dict(ordinary=ordinary,timed=results),indent=2))

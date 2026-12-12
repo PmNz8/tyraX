@@ -24,10 +24,9 @@ def files(folder,kind):
             yield from folder.glob(match)
         # A machine pause or a failed startup may precede a completed
         # run. Preserve its logs and any partial guest output separately.
-        if kind=='evidence':
-            for pattern in ('emulog.txt','stdout.txt','host.json','run.json','elf/H6.cfg',
-                            'elf/H6.done','elf/H6.bin','elf/H7.sum','elf/H16.bin','elf/H17.bin'):
-                yield from folder.glob('interrupted/*/'+pattern)
+        for pattern in ('emulog.txt','stdout.txt','host.json','run.json','elf/H6.cfg',
+                        'elf/H6.done','elf/H6.bin','elf/H7.sum','elf/H16.bin','elf/H17.bin'):
+            yield from folder.glob('interrupted/*/'+pattern)
     if kind in ('generated','screening'):
         for program in sorted((folder/'build').iterdir()):
             if not program.is_dir():continue

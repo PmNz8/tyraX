@@ -1,6 +1,7 @@
 """Replay a short ordinary-stick trip from the PLAY spawn into mountain shadow."""
 from pathlib import Path
 import inspect
+from shots17 import drain, with_drain, audit
 import shutil
 import sys
 import numpy as np
@@ -61,7 +62,8 @@ def drive(realtime=False):
     capture = capture.replace(gap, '        gap = 120')
     env = dict(vars(pad))
     exec(compile(capture,'<optical valley shots>','exec'),env)
-    runtime = dict(vars(pad.input15), Keyboard=env['NativeShots'])
+    driver = with_drain(driver)
+    runtime = dict(vars(pad.input15), Keyboard=env['NativeShots'],drain=drain)
     exec(compile(driver,'<optical valley drive>','exec'),runtime)
     runtime['run']()
     out = RESULTS/'tour17'
@@ -144,3 +146,6 @@ if __name__ == '__main__':
     if not (RESULTS/'tour17/frames.json').exists():
         drive(realtime)
     inspect_route(realtime)
+    current=audit(RESULTS)
+    print('Validated native images',current,flush=True)
+    assert all(not q['truncated'] for q in current.values()),current
