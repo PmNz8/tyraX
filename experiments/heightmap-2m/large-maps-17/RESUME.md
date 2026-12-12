@@ -72,6 +72,7 @@ py -3.14 -S -B -u matrix17.py
 py -3.14 -S -B -u reappearance17.py --supplement
 py -3.14 -S -B -u observe17.py
 py -3.14 -S -B -u observe17.py --bind
+py -3.14 -S -B -u streamcheck17.py
 py -3.14 -S -B -u shadeproof17.py proof17 verifyX verifyLight
 py -3.14 -S -B -u contact17.py
 py -3.14 -S -B -u anchors17.py
@@ -87,6 +88,8 @@ Run [the parent control](parentcheck17.ps1) once after the offline rebuild. It v
 The [qualification receipt](qualification17.py) re-reads both original controller logs and snapshot digests. It counts fast movement from valid moving samples in either program and compares the emulator, profile, firmware and medium with the timed evidence. The view-group table cross-checks the passed, failed, empty and correct counts against each raw oracle result. It retains the weakest single view in each full-scene group. The ratio of total correct rays to total hits can hide a weaker view.
 
 It also reopens both sets of per-view ray counts for every strict full-scene timing pair. The `matchedViews` record separates empty reference views and reports mismatches in each of three counts per update. These are hits on the source terrain, G95 geometric credits and stricter M1 credits. G95 allows either sign of the valid step marker. The M1 oracle requires a positive marker as well, so an unsettled surface can pass G95 and lose M1 credit. This is separate from running the controller at every update. Equal counts per view do not establish equality at every ray.
+
+[Submitted vertex comparison](streamcheck17.py) reopens all twenty paired witness runs and checks the compressed trace and XYZ hashes against the topology binding. It first compares visible witnesses at the same update. A separate table uses the difference in the first accepted move, or the first shown step on a stationary route, as a constant offset for each entire witness stream. Do not combine the two tables. Eligibility for the `cut` group requires the same active multiset with phases, budget, pressure and requested plan. It does not use emitted counts, vertex positions or output order. The `withPose` subset also requires the same camera, rider and building LOD map. The original, narrower fingerprint, including ordered records and triangle counts, is reported as `strict`. The [comparison file](results/streamcheck17.json) lists pairs as two update numbers, strict flag, pressure flag, parent triangle count and pose flag. It distinguishes exact order, exact multiset of oriented triangles and the independently replayed full post-cap grid. Different submissions include camera coordinates for both sides.
 
 [Check every embedded foundation](anchors17.py) after the rebuild, even without PCSX2. This reads all 26 release and control executables and verifies the packed library against the parent digest. It decodes the points, triangles, site levels and transform fields from the actual PLAY bytes. On each regular terrain grid it tests bottom vertices and splits the lower edges at all grid and anti-diagonal crossings. The minimum along each affine piece occurs at an endpoint. This covers the full catalogue on static grids. [Replaying contact](contact17.py) addresses the separate question of coverage on the actual emitted cuts and intermediate morphs seen by the moving camera. See the [complete static record](results/anchors17.json).
 
