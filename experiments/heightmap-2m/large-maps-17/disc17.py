@@ -35,5 +35,5 @@ def run(realtime=False):
     print('Disc',r['disc'],'ELF',r['elf'],flush=True)
 if __name__=='__main__':
     args=argparse.ArgumentParser(description=__doc__)
-    args.add_argument('--realtime',action='store_true',help='Use 100% host pacing during the long ordinary PAD flight.')
+    args.add_argument('--realtime',action='store_true',help='Run the long ordinary PAD flight at normal host speed.')
     run(args.parse_args().realtime)
