@@ -1,0 +1,861 @@
+{
+  "bake": {
+    "azimuths": 16,
+    "elevation": 20,
+    "halfWidth": 1.55,
+    "occlusionSpacing": 4,
+    "seed": 35717,
+    "side": 16385,
+    "skyStrength": 1.5,
+    "stepMetres": 2,
+    "sunXZ": [
+      0,
+      1
+    ],
+    "workers": 8
+  },
+  "base": {
+    "C16": {
+      "bytes": 3532148,
+      "sha256": "8bacd8424e42f1af9845ae188146b6017ba64c0b603f30b4f77eb94e19b6bdb3"
+    },
+    "CX": {
+      "bytes": 3541012,
+      "sha256": "6268563d203b788aa5af95b0c7418e579fe33da613614132d68c8431898b0a18"
+    },
+    "anchored": {
+      "bytes": 753512,
+      "sha256": "e5b50f8a5cb1fe4c0df6f34a0026d3a55f706bf9107934ce658ee69af89ffbb4"
+    },
+    "disc": {
+      "bytes": 1485963264,
+      "sha256": "dab04801045b543a22a80af133f33ab461d89ad03109cac275aefdf96cd38e3c"
+    },
+    "idC": {
+      "bytes": 3540756,
+      "sha256": "bd2704c81f4883119200737aac7ad8c3117c8b9904af02490220cc4b5d878aeb"
+    },
+    "master": {
+      "bytes": 1073872900,
+      "sha256": "f97cef5719a653f206956fadfe1631c2507497cd18fd4f5c7c96a8cd8ff74a30"
+    },
+    "minC": {
+      "bytes": 3524980,
+      "sha256": "924b0349cb3ffa7479257b531399f7412f44bc06f4ee536ffa5845941764980f"
+    },
+    "minCX": {
+      "bytes": 3540500,
+      "sha256": "d94f9500fcd4ef38b53580ac635918da2aa4db2415acb60cfff757b9430cba95"
+    },
+    "pages": {
+      "bytes": 1481896960,
+      "sha256": "71c601cc6003f5c6039c0eeb359004c668495a75e0507ba258714783b32d6c23"
+    },
+    "proofC": {
+      "bytes": 3530932,
+      "sha256": "474d189fac01db4d751b3173c7c96691c4f39d308893664524d2a237e8a79759"
+    },
+    "proofCX": {
+      "bytes": 3544116,
+      "sha256": "e2cf563f93cf03089288077098ba5f26273e98f07bff22fee49c83caa673ff20"
+    },
+    "returnC": {
+      "bytes": 3532340,
+      "sha256": "0e76c55c25c270cb4133eb1a9bffd15397dc3e2c60fa580af318423bf007b2c3"
+    },
+    "tripC": {
+      "bytes": 3532084,
+      "sha256": "38638e8bcfba76f327dd96074980a2f2f4f0cc4b1f70b4a9fe6e9901f0399869"
+    }
+  },
+  "discs": {
+    "albedo": {
+      "bytes": 1614772224,
+      "files": {
+        "META/PAGES.SHA": {
+          "bytes": 77,
+          "lba": 788462,
+          "sha256": "33c39f89d0937926ad006a5d04efbeefb5411ba9726b598602f24a1e47e0b87a"
+        },
+        "PAGES.BIN": {
+          "bytes": 1610514432,
+          "lba": 2078,
+          "sha256": "61d676c5fefd87b6f9fdb86a2f35c9503c08b8535762de219712af328baa3ef5"
+        },
+        "SYSTEM.CNF": {
+          "bytes": 41,
+          "lba": 261,
+          "sha256": "c63709b594ad87508f49676d932445ead54a1be3294a457f2f3adfdc7255bff0"
+        },
+        "TYRAX.ELF": {
+          "bytes": 3717352,
+          "lba": 262,
+          "sha256": "f47f35dcd27ef01fe8864c60acc5c26dd1b6073043290532d90fcb39bc11c996"
+        }
+      },
+      "sha256": "c83c9c3981af234a40218a76414606cdea2e3522a6ce4468b9eca35a2ca41b95"
+    },
+    "candidate": {
+      "bytes": 1614751744,
+      "files": {
+        "META/PAGES.SHA": {
+          "bytes": 77,
+          "lba": 788452,
+          "sha256": "86fcd4c52b392672f455dab1e24d3884b6c0dfa6d0c99d7c7d05f131d0bf0da2"
+        },
+        "PAGES.BIN": {
+          "bytes": 1610514432,
+          "lba": 2068,
+          "sha256": "8decb5d302fc2b85597ef4f309829998fd73e4b9eb27090c6977d70b93bd66ee"
+        },
+        "SYSTEM.CNF": {
+          "bytes": 41,
+          "lba": 261,
+          "sha256": "c63709b594ad87508f49676d932445ead54a1be3294a457f2f3adfdc7255bff0"
+        },
+        "TYRAX.ELF": {
+          "bytes": 3698344,
+          "lba": 262,
+          "sha256": "fe2e7cfa4f4a0200f6bec51ffa528e472872c59a420b52f830725a23f5a56270"
+        }
+      },
+      "sha256": "fec760b3bd0d7e0634de482b9828186873593a45c5432dbed6efbf71fcab1958"
+    },
+    "local": {
+      "bytes": 1614772224,
+      "files": {
+        "META/PAGES.SHA": {
+          "bytes": 77,
+          "lba": 788462,
+          "sha256": "bc20f77cbc930d73de0cb61b5cfbd8df5285a6d758e1f97f9b5c88fc2138dcc1"
+        },
+        "PAGES.BIN": {
+          "bytes": 1610514432,
+          "lba": 2078,
+          "sha256": "21f31ba3f4897d42dd7093a2c1d9a3e766555e4027b9c25d36e90b76b9b02c3d"
+        },
+        "SYSTEM.CNF": {
+          "bytes": 41,
+          "lba": 261,
+          "sha256": "c63709b594ad87508f49676d932445ead54a1be3294a457f2f3adfdc7255bff0"
+        },
+        "TYRAX.ELF": {
+          "bytes": 3717352,
+          "lba": 262,
+          "sha256": "53e9229623dd49f9ae2df3b88681f0aa40ac7f573d1aa894a948a3a0c9ab7a96"
+        }
+      },
+      "sha256": "5b33c9d0bb5a2347226a26a541c6cecefa91960c6845f3a78fbe45c652d23fad"
+    },
+    "sun": {
+      "bytes": 1614772224,
+      "files": {
+        "META/PAGES.SHA": {
+          "bytes": 77,
+          "lba": 788462,
+          "sha256": "7f719b585e7379ee28c7371e834d8b3117034a0ccfd88b77c5120a6a818e4c5e"
+        },
+        "PAGES.BIN": {
+          "bytes": 1610514432,
+          "lba": 2078,
+          "sha256": "e4c5b22a7e95485e90e128e053a2cf074463f42d1f859ae32ffd69d0309d735c"
+        },
+        "SYSTEM.CNF": {
+          "bytes": 41,
+          "lba": 261,
+          "sha256": "c63709b594ad87508f49676d932445ead54a1be3294a457f2f3adfdc7255bff0"
+        },
+        "TYRAX.ELF": {
+          "bytes": 3717352,
+          "lba": 262,
+          "sha256": "64c93a1a73c25a4752077441b7b67c936fd5b9143d1c1d68f5b84c6f1d0b20f0"
+        }
+      },
+      "sha256": "e4198b13930c6d4cb6f04b7db43d0911b03748a5a6df3ab6486c61320ef8e108"
+    }
+  },
+  "files": {
+    "albedo.bin": {
+      "bytes": 1073872900,
+      "sha256": "d6f0b8816d16ad30d32d8a5de6b0e04f067f5fd71f1c9408c5180e37afbc7ba6"
+    },
+    "albedo.rgb": {
+      "bytes": 805404675,
+      "sha256": "dba863473956d6848b19c7bb52e4df73a2a356a51207fdfb77146822b480715f"
+    },
+    "albedo/base.bin": {
+      "bytes": 16641,
+      "sha256": "d586291db8b2c849fdc30005bc646cd60537fc6d7803d27e7b55eaaeb94b949b"
+    },
+    "albedo/index.bin": {
+      "bytes": 268468225,
+      "sha256": "757db73b069a193d2d0bdcbef6e10666f38275ab899d74c38f7136fd500a4597"
+    },
+    "albedo/pages64.bin": {
+      "bytes": 1610514432,
+      "sha256": "61d676c5fefd87b6f9fdb86a2f35c9503c08b8535762de219712af328baa3ef5"
+    },
+    "albedo/palette.bin": {
+      "bytes": 1024,
+      "sha256": "eeabaccac7131804034749c20aafe0f57ce246d0867c6b880bc60e74de806d69"
+    },
+    "blocker.u16": {
+      "bytes": 536936450,
+      "sha256": "ad1dbaff6597d407408164f401b62387df36630546e2ff4146e5c26cc737216b"
+    },
+    "field.bin": {
+      "bytes": 1073872900,
+      "sha256": "a5347423f438a5febb261198a244bd7acb66c2012ae076c24e4fb38fee75ea0f"
+    },
+    "flight.bin": {
+      "bytes": 33025,
+      "sha256": "5e727c69497d614e72c0f62991e7920c8b0f78fddeadf0094106cd003aa291a5"
+    },
+    "full.rgb": {
+      "bytes": 805404675,
+      "sha256": "d513ec4ecf8cd1ac33fabe3770d9df337f2559f4391bb4e6792473c32fde244c"
+    },
+    "full/base.bin": {
+      "bytes": 16641,
+      "sha256": "83314534bec2894da189919baea739418391791f580e6e372cb1bcd2001cf5be"
+    },
+    "full/index.bin": {
+      "bytes": 268468225,
+      "sha256": "60aa2c9e960767b7ba51b0033b5ccdb16f14dfb1d94d088616b0ee108a8c792d"
+    },
+    "full/pages64.bin": {
+      "bytes": 1610514432,
+      "sha256": "8decb5d302fc2b85597ef4f309829998fd73e4b9eb27090c6977d70b93bd66ee"
+    },
+    "full/palette.bin": {
+      "bytes": 1024,
+      "sha256": "ffa82f263895bab01a121010a4cbf65c5547d42c1cde2a1135d5ca8c2c3ac5c6"
+    },
+    "local.rgb": {
+      "bytes": 805404675,
+      "sha256": "c3c07da44c4e26ca3e301d060e7c343bb03d5d2cb18cbe3dd6b7114f515411d8"
+    },
+    "local/base.bin": {
+      "bytes": 16641,
+      "sha256": "0270b17ed9524aee05f211ecbbbd4b821cdc1587e5c1089e4068f967ea99bc33"
+    },
+    "local/index.bin": {
+      "bytes": 268468225,
+      "sha256": "67a6c5d35daa48f3236da419e167a46bc28fe8e1f0cce98195e994b0a61bbb96"
+    },
+    "local/pages64.bin": {
+      "bytes": 1610514432,
+      "sha256": "21f31ba3f4897d42dd7093a2c1d9a3e766555e4027b9c25d36e90b76b9b02c3d"
+    },
+    "local/palette.bin": {
+      "bytes": 1024,
+      "sha256": "67342b5016c3d3bef8c92fd5ea323fb031be1e5e7ffda0de6daa2b55daac70ff"
+    },
+    "sun.rgb": {
+      "bytes": 805404675,
+      "sha256": "9bf434c6224385c114347d4c288c9109505ea770fef85496fa2d091f91f7837a"
+    },
+    "sun/base.bin": {
+      "bytes": 16641,
+      "sha256": "ff0ef8e4e7da048fd2fb6da071e259e2b187c5df3d39d086acc354de86614d95"
+    },
+    "sun/index.bin": {
+      "bytes": 268468225,
+      "sha256": "a0282de8b2ab2457a8227af57fb6764a2ef7d33902296251c1049c26c2d408b9"
+    },
+    "sun/pages64.bin": {
+      "bytes": 1610514432,
+      "sha256": "e4c5b22a7e95485e90e128e053a2cf074463f42d1f859ae32ffd69d0309d735c"
+    },
+    "sun/palette.bin": {
+      "bytes": 1024,
+      "sha256": "854160709d5494fda7d493293633fa8afc44c57965365d8db086e0bd702d0ec4"
+    },
+    "wear.txt": {
+      "bytes": 47958,
+      "sha256": "72e65565f27051c34c09786deecc025b420373a900e523fe783b754a85636cc5"
+    }
+  },
+  "programs": {
+    "C17": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "elf": {
+        "bytes": 3703240,
+        "sha256": "e747bc5c13a277815be5188ed662c37b2941dc183b8aa4721a83a7a1626a8d84"
+      },
+      "input": "88c433386f187bc8d988578d4b7fb414c80e4300509e1517d2221264181e0393",
+      "layout": {
+        "app": 20230430,
+        "base": 66564,
+        "bss": 19008192,
+        "file": 3422216,
+        "linked": 1155674,
+        "loaded": 22652748
+      },
+      "library": "2b192160d8d4a708aa30915cba29da0641a8f9edb935a644a28708de762f8bc0",
+      "parameters": [
+        "C17",
+        "C16",
+        "full",
+        "fern",
+        "1",
+        "3",
+        "1",
+        "74",
+        "0",
+        "1",
+        "flight"
+      ],
+      "sdk": "bb86f72741def7cb3c54ef169f50e4f57f7e2c7cb55814f2f50c6048f6c2280e",
+      "source": "f2d53256b290fda1076095620397d7395dd81dfad894bd32c73177dbb0324d42",
+      "texture": "67a78ac88d42171fa3aca957abc6ae87d663d7ae6070c3e77f57a6b8ddcdb14b",
+      "unitCount": 40
+    },
+    "X17": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "elf": {
+        "bytes": 3716392,
+        "sha256": "915baf14d1f1bb4ae7f24c074e945eb1ac8757e8930ea6e6c7f3b4e91fe09490"
+      },
+      "input": "88c433386f187bc8d988578d4b7fb414c80e4300509e1517d2221264181e0393",
+      "layout": {
+        "app": 20243486,
+        "base": 66564,
+        "bss": 19008192,
+        "file": 3435272,
+        "linked": 1168730,
+        "loaded": 22665804
+      },
+      "library": "2b192160d8d4a708aa30915cba29da0641a8f9edb935a644a28708de762f8bc0",
+      "parameters": [
+        "X17",
+        "CX",
+        "full",
+        "fern",
+        "1",
+        "3",
+        "1",
+        "74",
+        "0",
+        "1",
+        "flight"
+      ],
+      "sdk": "bb86f72741def7cb3c54ef169f50e4f57f7e2c7cb55814f2f50c6048f6c2280e",
+      "source": "d429e050b0ea6dbfa4ebc73d9f626f21c7c87ff82d67020c4e4cdf2fbc9b2593",
+      "texture": "67a78ac88d42171fa3aca957abc6ae87d663d7ae6070c3e77f57a6b8ddcdb14b",
+      "unitCount": 43
+    },
+    "control17": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "elf": {
+        "bytes": 3542548,
+        "sha256": "387d91895d8a9bb1ff760465e8735fec51557ce3ec9722fca611d04b33a26314"
+      },
+      "input": "88c433386f187bc8d988578d4b7fb414c80e4300509e1517d2221264181e0393",
+      "layout": {
+        "app": 19208977,
+        "base": 66564,
+        "bss": 18145728,
+        "file": 3261448,
+        "linked": 996685,
+        "loaded": 21629516
+      },
+      "library": "2b192160d8d4a708aa30915cba29da0641a8f9edb935a644a28708de762f8bc0",
+      "parameters": [
+        "control17",
+        "CX",
+        "control",
+        "clay",
+        "0",
+        "-1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "base"
+      ],
+      "sdk": "bb86f72741def7cb3c54ef169f50e4f57f7e2c7cb55814f2f50c6048f6c2280e",
+      "source": "08ff09c07abaee90f7de68d29ed0f947b4f2b793b8a741e750c5a2d2838e67b8",
+      "texture": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unitCount": 32
+    },
+    "flat17": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "elf": {
+        "bytes": 3717128,
+        "sha256": "62b3959f62acfe33ff768df62234995b49e2ce16bf43a7b5455fca8a4f68c643"
+      },
+      "input": "88c433386f187bc8d988578d4b7fb414c80e4300509e1517d2221264181e0393",
+      "layout": {
+        "app": 20244170,
+        "base": 66564,
+        "bss": 19008192,
+        "file": 3436040,
+        "linked": 1169414,
+        "loaded": 22666572
+      },
+      "library": "2b192160d8d4a708aa30915cba29da0641a8f9edb935a644a28708de762f8bc0",
+      "parameters": [
+        "flat17",
+        "CX",
+        "full",
+        "fern",
+        "1",
+        "3",
+        "1",
+        "74",
+        "1",
+        "0",
+        "flat"
+      ],
+      "sdk": "bb86f72741def7cb3c54ef169f50e4f57f7e2c7cb55814f2f50c6048f6c2280e",
+      "source": "f0abeb3855a727d6df6977f1bfd3ce4687301bced123acd128db4f22bd4e41f0",
+      "texture": "67a78ac88d42171fa3aca957abc6ae87d663d7ae6070c3e77f57a6b8ddcdb14b",
+      "unitCount": 43
+    },
+    "id17": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "elf": {
+        "bytes": 3715976,
+        "sha256": "25dd516c7151e18adf1e877e01af9fa6f84513cceb36361d157f847dcbf0666b"
+      },
+      "input": "88c433386f187bc8d988578d4b7fb414c80e4300509e1517d2221264181e0393",
+      "layout": {
+        "app": 20309575,
+        "base": 66564,
+        "bss": 19074752,
+        "file": 3434888,
+        "linked": 1168259,
+        "loaded": 22732108
+      },
+      "library": "2b192160d8d4a708aa30915cba29da0641a8f9edb935a644a28708de762f8bc0",
+      "parameters": [
+        "id17",
+        "idC",
+        "full",
+        "fern",
+        "1",
+        "3",
+        "1",
+        "74",
+        "0",
+        "1",
+        "flight"
+      ],
+      "sdk": "bb86f72741def7cb3c54ef169f50e4f57f7e2c7cb55814f2f50c6048f6c2280e",
+      "source": "f1472284ed14024a886919b7eaa4f92a1a1cd6cfbe534fc694bdd255ccf7d1fa",
+      "texture": "67a78ac88d42171fa3aca957abc6ae87d663d7ae6070c3e77f57a6b8ddcdb14b",
+      "unitCount": 43
+    },
+    "light17": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "elf": {
+        "bytes": 3717352,
+        "sha256": "28c250ff3711c8c2fb0efa296740903d420103b421b40e64592914a016ab8a1a"
+      },
+      "input": "88c433386f187bc8d988578d4b7fb414c80e4300509e1517d2221264181e0393",
+      "layout": {
+        "app": 20244338,
+        "base": 66564,
+        "bss": 19008192,
+        "file": 3436168,
+        "linked": 1169582,
+        "loaded": 22666828
+      },
+      "library": "2b192160d8d4a708aa30915cba29da0641a8f9edb935a644a28708de762f8bc0",
+      "parameters": [
+        "light17",
+        "CX",
+        "full",
+        "fern",
+        "1",
+        "3",
+        "1",
+        "74",
+        "1",
+        "1",
+        "flight"
+      ],
+      "sdk": "bb86f72741def7cb3c54ef169f50e4f57f7e2c7cb55814f2f50c6048f6c2280e",
+      "source": "a1a45042b10af595cc404c7396c2fc2052afbe46f7385af0fe726ddb81bb8bb5",
+      "texture": "67a78ac88d42171fa3aca957abc6ae87d663d7ae6070c3e77f57a6b8ddcdb14b",
+      "unitCount": 43
+    },
+    "local17": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "elf": {
+        "bytes": 3717352,
+        "sha256": "53e9229623dd49f9ae2df3b88681f0aa40ac7f573d1aa894a948a3a0c9ab7a96"
+      },
+      "input": "88c433386f187bc8d988578d4b7fb414c80e4300509e1517d2221264181e0393",
+      "layout": {
+        "app": 20244338,
+        "base": 66564,
+        "bss": 19008192,
+        "file": 3436168,
+        "linked": 1169582,
+        "loaded": 22666828
+      },
+      "library": "2b192160d8d4a708aa30915cba29da0641a8f9edb935a644a28708de762f8bc0",
+      "parameters": [
+        "local17",
+        "CX",
+        "local",
+        "fern",
+        "1",
+        "3",
+        "1",
+        "74",
+        "1",
+        "1",
+        "flight"
+      ],
+      "sdk": "bb86f72741def7cb3c54ef169f50e4f57f7e2c7cb55814f2f50c6048f6c2280e",
+      "source": "a1a45042b10af595cc404c7396c2fc2052afbe46f7385af0fe726ddb81bb8bb5",
+      "texture": "0d77cda24682f3f3e0137ae414972afa77f1fe7cba4a7ec7777d64ae097066f0",
+      "unitCount": 43
+    },
+    "minX17": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "elf": {
+        "bytes": 3713064,
+        "sha256": "9fa9ee5b67d183fa073a8d093a0741bffb3a1e0d7371a165b5ff14f551c0f09b"
+      },
+      "input": "88c433386f187bc8d988578d4b7fb414c80e4300509e1517d2221264181e0393",
+      "layout": {
+        "app": 4210366,
+        "base": 66564,
+        "bss": 2977728,
+        "file": 3431944,
+        "linked": 1166074,
+        "loaded": 6632012
+      },
+      "library": "2b192160d8d4a708aa30915cba29da0641a8f9edb935a644a28708de762f8bc0",
+      "parameters": [
+        "minX17",
+        "minCX",
+        "full",
+        "fern",
+        "1",
+        "3",
+        "1",
+        "74",
+        "0",
+        "1",
+        "flight"
+      ],
+      "sdk": "bb86f72741def7cb3c54ef169f50e4f57f7e2c7cb55814f2f50c6048f6c2280e",
+      "source": "24c2a8470900d2a6088035059a80f66a28837ba2af69063fa32601b43e227b0c",
+      "texture": "67a78ac88d42171fa3aca957abc6ae87d663d7ae6070c3e77f57a6b8ddcdb14b",
+      "unitCount": 43
+    },
+    "play17": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "elf": {
+        "bytes": 3698344,
+        "sha256": "fe2e7cfa4f4a0200f6bec51ffa528e472872c59a420b52f830725a23f5a56270"
+      },
+      "input": "88c433386f187bc8d988578d4b7fb414c80e4300509e1517d2221264181e0393",
+      "layout": {
+        "app": 4195726,
+        "base": 66564,
+        "bss": 2977728,
+        "file": 3417352,
+        "linked": 1151434,
+        "loaded": 6617420
+      },
+      "library": "2b192160d8d4a708aa30915cba29da0641a8f9edb935a644a28708de762f8bc0",
+      "parameters": [
+        "play17",
+        "minC",
+        "full",
+        "fern",
+        "1",
+        "3",
+        "1",
+        "74",
+        "0",
+        "1",
+        "flight"
+      ],
+      "sdk": "bb86f72741def7cb3c54ef169f50e4f57f7e2c7cb55814f2f50c6048f6c2280e",
+      "source": "dab976f39f3780436a44a00cbc075d4b324742cf98492595e2e85ca33736f688",
+      "texture": "67a78ac88d42171fa3aca957abc6ae87d663d7ae6070c3e77f57a6b8ddcdb14b",
+      "unitCount": 40
+    },
+    "proof17": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "elf": {
+        "bytes": 3705704,
+        "sha256": "c6a5c3c61523c949a4edc0e3261532c986d6c54cf32fe0aac4d652a005f7c01e"
+      },
+      "input": "88c433386f187bc8d988578d4b7fb414c80e4300509e1517d2221264181e0393",
+      "layout": {
+        "app": 20447810,
+        "base": 66564,
+        "bss": 19223232,
+        "file": 3424520,
+        "linked": 1158014,
+        "loaded": 22870092
+      },
+      "library": "2b192160d8d4a708aa30915cba29da0641a8f9edb935a644a28708de762f8bc0",
+      "parameters": [
+        "proof17",
+        "proofC",
+        "full",
+        "fern",
+        "1",
+        "3",
+        "1",
+        "74",
+        "0",
+        "1",
+        "flight"
+      ],
+      "sdk": "bb86f72741def7cb3c54ef169f50e4f57f7e2c7cb55814f2f50c6048f6c2280e",
+      "source": "8765070f1b0f86e502f0d5fe474d62f18ea886d7d0e58017f816e5a2e50f71dc",
+      "texture": "67a78ac88d42171fa3aca957abc6ae87d663d7ae6070c3e77f57a6b8ddcdb14b",
+      "unitCount": 42
+    },
+    "raw17": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "elf": {
+        "bytes": 3717352,
+        "sha256": "f47f35dcd27ef01fe8864c60acc5c26dd1b6073043290532d90fcb39bc11c996"
+      },
+      "input": "88c433386f187bc8d988578d4b7fb414c80e4300509e1517d2221264181e0393",
+      "layout": {
+        "app": 20244298,
+        "base": 66564,
+        "bss": 19008192,
+        "file": 3436168,
+        "linked": 1169542,
+        "loaded": 22666828
+      },
+      "library": "2b192160d8d4a708aa30915cba29da0641a8f9edb935a644a28708de762f8bc0",
+      "parameters": [
+        "raw17",
+        "CX",
+        "albedo",
+        "fern",
+        "1",
+        "3",
+        "1",
+        "74",
+        "1",
+        "1",
+        "flight"
+      ],
+      "sdk": "bb86f72741def7cb3c54ef169f50e4f57f7e2c7cb55814f2f50c6048f6c2280e",
+      "source": "a1a45042b10af595cc404c7396c2fc2052afbe46f7385af0fe726ddb81bb8bb5",
+      "texture": "9804136c43e8cf1adb60fc83347c4e0fb476642c358f753ac0ab148d9197abec",
+      "unitCount": 43
+    },
+    "return17": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "elf": {
+        "bytes": 3701768,
+        "sha256": "7c214c8a5f30c536f11ca4e970e252fc806f5b26f506e008e01e2abcd6b5899c"
+      },
+      "input": "88c433386f187bc8d988578d4b7fb414c80e4300509e1517d2221264181e0393",
+      "layout": {
+        "app": 20228922,
+        "base": 66564,
+        "bss": 19008192,
+        "file": 3420808,
+        "linked": 1154166,
+        "loaded": 22651468
+      },
+      "library": "2b192160d8d4a708aa30915cba29da0641a8f9edb935a644a28708de762f8bc0",
+      "parameters": [
+        "return17",
+        "returnC",
+        "full",
+        "fern",
+        "1",
+        "3",
+        "1",
+        "74",
+        "0",
+        "1",
+        "flight"
+      ],
+      "sdk": "bb86f72741def7cb3c54ef169f50e4f57f7e2c7cb55814f2f50c6048f6c2280e",
+      "source": "7bebcca870b614d26b3f217cd12554cc9d8d2117bb1417165b8308fe71d2c2b5",
+      "texture": "67a78ac88d42171fa3aca957abc6ae87d663d7ae6070c3e77f57a6b8ddcdb14b",
+      "unitCount": 40
+    },
+    "sun17": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "elf": {
+        "bytes": 3717352,
+        "sha256": "64c93a1a73c25a4752077441b7b67c936fd5b9143d1c1d68f5b84c6f1d0b20f0"
+      },
+      "input": "88c433386f187bc8d988578d4b7fb414c80e4300509e1517d2221264181e0393",
+      "layout": {
+        "app": 20244298,
+        "base": 66564,
+        "bss": 19008192,
+        "file": 3436168,
+        "linked": 1169542,
+        "loaded": 22666828
+      },
+      "library": "2b192160d8d4a708aa30915cba29da0641a8f9edb935a644a28708de762f8bc0",
+      "parameters": [
+        "sun17",
+        "CX",
+        "sun",
+        "fern",
+        "1",
+        "3",
+        "1",
+        "74",
+        "1",
+        "1",
+        "flight"
+      ],
+      "sdk": "bb86f72741def7cb3c54ef169f50e4f57f7e2c7cb55814f2f50c6048f6c2280e",
+      "source": "a1a45042b10af595cc404c7396c2fc2052afbe46f7385af0fe726ddb81bb8bb5",
+      "texture": "419ec8e889db2e7b3f38b4d02ca2a5b615512354324ba3b60d170f96271705b1",
+      "unitCount": 43
+    },
+    "trace17": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "elf": {
+        "bytes": 3700936,
+        "sha256": "946037c978e00c2b2a4c1f10b110154d38aae60fb3de3d32d70d0d3744f3a6cf"
+      },
+      "input": "88c433386f187bc8d988578d4b7fb414c80e4300509e1517d2221264181e0393",
+      "layout": {
+        "app": 20228190,
+        "base": 66564,
+        "bss": 19008192,
+        "file": 3420040,
+        "linked": 1153434,
+        "loaded": 22650700
+      },
+      "library": "2b192160d8d4a708aa30915cba29da0641a8f9edb935a644a28708de762f8bc0",
+      "parameters": [
+        "trace17",
+        "returnC",
+        "full",
+        "fern",
+        "1",
+        "3",
+        "1",
+        "74",
+        "0",
+        "1",
+        "trace"
+      ],
+      "sdk": "bb86f72741def7cb3c54ef169f50e4f57f7e2c7cb55814f2f50c6048f6c2280e",
+      "source": "baebedbfec2bbb2bfcf1ab7da6464b346e3b2e250c457b4c5722b1e7134f10b0",
+      "texture": "67a78ac88d42171fa3aca957abc6ae87d663d7ae6070c3e77f57a6b8ddcdb14b",
+      "unitCount": 40
+    },
+    "trip17": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "elf": {
+        "bytes": 3702920,
+        "sha256": "d05164d193b6d8c40a2d56a6d03703d096f2bc9a347522aa6ccdcc5c357d563a"
+      },
+      "input": "88c433386f187bc8d988578d4b7fb414c80e4300509e1517d2221264181e0393",
+      "layout": {
+        "app": 22327262,
+        "base": 66564,
+        "bss": 21105344,
+        "file": 3421960,
+        "linked": 1155354,
+        "loaded": 24749644
+      },
+      "library": "2b192160d8d4a708aa30915cba29da0641a8f9edb935a644a28708de762f8bc0",
+      "parameters": [
+        "trip17",
+        "tripC",
+        "full",
+        "fern",
+        "1",
+        "3",
+        "1",
+        "74",
+        "0",
+        "1",
+        "flight"
+      ],
+      "sdk": "bb86f72741def7cb3c54ef169f50e4f57f7e2c7cb55814f2f50c6048f6c2280e",
+      "source": "64cdc547c82ecd18f76c1c2a024290dd8571fe97306776a1af55f1daf273f60d",
+      "texture": "67a78ac88d42171fa3aca957abc6ae87d663d7ae6070c3e77f57a6b8ddcdb14b",
+      "unitCount": 40
+    },
+    "verifyLight": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "elf": {
+        "bytes": 3718280,
+        "sha256": "0260cfb03fc39db1ea233e06c5a3c67b41e1e99ad76f025f8c8b03985283c033"
+      },
+      "input": "88c433386f187bc8d988578d4b7fb414c80e4300509e1517d2221264181e0393",
+      "layout": {
+        "app": 20460226,
+        "base": 66564,
+        "bss": 19223232,
+        "file": 3437064,
+        "linked": 1170430,
+        "loaded": 22882636
+      },
+      "library": "2b192160d8d4a708aa30915cba29da0641a8f9edb935a644a28708de762f8bc0",
+      "parameters": [
+        "verifyLight",
+        "proofCX",
+        "full",
+        "fern",
+        "1",
+        "3",
+        "1",
+        "74",
+        "1",
+        "1",
+        "flight"
+      ],
+      "sdk": "bb86f72741def7cb3c54ef169f50e4f57f7e2c7cb55814f2f50c6048f6c2280e",
+      "source": "1ebd92a76095cc6ad4baeb7bad2588eefa3aecbee873aa8d182c947e30f3d6f5",
+      "texture": "67a78ac88d42171fa3aca957abc6ae87d663d7ae6070c3e77f57a6b8ddcdb14b",
+      "unitCount": 44
+    },
+    "verifyX": {
+      "compiler": "d465cacb90c7f5122393c8e92e2fb9bdafe8cd0dc77c165b7e55c7a8790d87fd",
+      "elf": {
+        "bytes": 3717800,
+        "sha256": "ab5e4af3e68c717daff07f94235ac3d34fd0f95ccdb1dbd79aff56a9d7131198"
+      },
+      "input": "88c433386f187bc8d988578d4b7fb414c80e4300509e1517d2221264181e0393",
+      "layout": {
+        "app": 20459774,
+        "base": 66564,
+        "bss": 19223232,
+        "file": 3436552,
+        "linked": 1169978,
+        "loaded": 22882124
+      },
+      "library": "2b192160d8d4a708aa30915cba29da0641a8f9edb935a644a28708de762f8bc0",
+      "parameters": [
+        "verifyX",
+        "proofCX",
+        "full",
+        "fern",
+        "1",
+        "3",
+        "1",
+        "74",
+        "0",
+        "1",
+        "flight"
+      ],
+      "sdk": "bb86f72741def7cb3c54ef169f50e4f57f7e2c7cb55814f2f50c6048f6c2280e",
+      "source": "0360761e71bcf8b5aaa4621bc974a9b3adffe2c633f31af8598cf0d8f0158472",
+      "texture": "67a78ac88d42171fa3aca957abc6ae87d663d7ae6070c3e77f57a6b8ddcdb14b",
+      "unitCount": 44
+    }
+  },
+  "source": "61699fe727a470b8e4d2d296064dae84aef520c7",
+  "upstream": "3e5acca7ef4e6fc27aeaaf09367b358c43bf98c8"
+}

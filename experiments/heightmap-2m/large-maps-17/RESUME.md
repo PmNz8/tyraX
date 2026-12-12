@@ -30,3 +30,38 @@ py -3.14 -S -B survey17.py
 ~~~
 
 The compact results ZIP is used only for comparing reference receipts. The complete kit supplies the build inputs. The optical check boots the regular DVD without HostFS or an ELF substitution. The subsequent telemetry runs use the timed ELF and read the terrain from that same DVD. The launcher removes host throttling while preserving the nominal EE and GS settings, the guest frame limiter and the final fence. Compare guest service times, not wall-clock emulation speed.
+
+## Full selected release
+
+Use the stage 17 directory with LF source bytes. The [release manifest](results/release.json) identifies the measured game source by Git commit, generated units, program inputs, memory layouts, full optical extents and offline data. The [clean driver](rebuild17.ps1) runs without PCSX2. It also reproduces C16b from the pinned archived material and original FP32 inputs. The owner directory contains exactly the five named ZIP inputs checked by [recover24.py](recover24.py). They include the Python packages, compiler, linked library, map, private art and support tools. Keep these owner files private.
+
+On Windows with Python 3.14 x64, the Python launcher, an AVX2 host and a short fresh path, run the following from the LF stage directory. Leave about 40 GB available for regeneration, more for raw captures.
+
+~~~powershell
+$root = 'E:/H17-clean'
+$owner = 'F:/CD/PS2_ALT/Etap17/Wydanie/odtworzenie'
+./rebuild17.ps1 -Root $root -Owner $owner -Portable
+~~~
+
+Omit `-Portable` inside the repository to check Git ancestry and compare the upstream export with the pinned checkout again. For that mode choose the original stage 16 owner directory so the independent copy of the map is available next to it. Portable recovery has only the signed-off ZIP inputs and does not rely on Git or on the external duplicate. The hash of the verification result is in `final/results/seal17.json`. [The verifier](seal17.py) re-reads both the DVD file and each embedded extent. The authoring tools, field, palettes, indices and all four packed page files reside under `dane`. Generated EE sources and compiler outputs are in `final/build` and deployable programs in `final/builds`. The playing disc is `final/candidate.iso`. A launch of the bare ELF without the matching DVD has no terrain data source.
+
+## Optical verification
+
+The machine must have the owner's PCSX2 installation and BIOS. The BIOS and captured profiles are excluded from the repository. Use a new work root for a new campaign. In another shell the following commands restore the environment and exercise the release. The optical jobs run serially. The observers can run concurrently in separate shells with the same environment.
+
+~~~powershell
+. ./environment17.ps1 -Root $root -Pcsx2Dir 'F:/CD/PS2_ALT/.tyrax-tools/PCSX2'
+py -3.14 -S -B -u disc17.py
+py -3.14 -S -B -u matrix17.py plan
+py -3.14 -S -B -u matrix17.py
+py -3.14 -S -B -u observe17.py
+py -3.14 -S -B -u observe17.py --bind
+py -3.14 -S -B -u shadeproof17.py proof17 verifyX verifyLight
+py -3.14 -S -B -u contact17.py
+py -3.14 -S -B -u cost17.py
+py -3.14 -S -B -u cost17.py --quality
+py -3.14 -S -B -u ledger17.py
+py -3.14 -S -B -u trace17.py
+~~~
+
+The [matrix](matrix17.py) reuses the stage 16 route definitions. Groups can be supplied separately. Completed receipts are skipped. The disc driver sends ordinary inputs only to the new PCSX2 process. Every run with a trace uses an isolated profile, the matching optical image and an instrumented ELF. HostFS carries configuration, counters and proof data. It supplies no streaming payload. Service starts at the beginning of each guest update and ends after the frame fence and release, before the blocking flip. Run the detailed witnesses separately from timing. The [ray observer](observe17.py) uses the original FP32 source, a fresh stage-local cache and a separate post-cap topology pass. Keep the two optical controls for the same speed. Do not select the faster run.
