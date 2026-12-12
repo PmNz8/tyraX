@@ -84,3 +84,16 @@ py -3.14 -B media16.py
 ~~~
 
 For these host reductions use the bundled interpreters and the external native toolchain. Movie encoding uses FFmpeg with libx264 and FFprobe, tested with 8.1.1. A film and a depth-coded frame are causal probes only. The game and every timed run bypass readback. The analysis archive stores raw EE streams, unabridged populations, summaries, screenshots, movies and source receipts separately. Script names with earlier stage numbers inside the kit are pinned dependencies.
+
+## Cross-checks for independent recovery
+
+The full validation also runs `py -3.14 -B evidence16.py` after the timing/terrain reductions and `py -3.14 -B record16.py runs` after the last guest. These commands create `chains16.csv` (individual readmission intervals), `audit16.json` (geometry controls and oracle identities) and `RUNS.json` (launch receipt, streams and capture digests). A host pause before guest startup is kept apart with its reason and evidence of an identical retry. The run inventory requires a complete host record.
+
+To reproduce the release check, use a fresh directory with subdirectories `bundle`, `receipts` and `game`. Extract the private zip into `bundle`. From the Git **root**, archive `c562e65b9c60fbc72903a39113730430168e2d38:experiments/heightmap-2m/large-maps-16/results` with `git -c core.autocrlf=false archive --format=zip`. Extract its contents into `receipts`. Use the full restore example with `$source` pointing to these receipts and the work directory set to `game`. The two independent sources of build metadata must agree. From the extracted stage directory run the following after `restore16.py --all`, `foundation16.py` and `disc_input16.py minC`.
+
+~~~powershell
+$check = Split-Path -Parent $env:H2WORK
+py -3.14 -B verify16.py "$check" "$release/odtworzenie.zip" --public c562e65b9c60fbc72903a39113730430168e2d38 --controller
+~~~
+
+`verify16.py` checks the candidate and reference discs and every rebuilt binary, input, receipt and size map. The final switch enables the DVD and PAD evidence checks. It compares stable directional commands with the decoded axes, separately from any denied movement, and binds the log and native screenshot manifest. A controller run needs the owner's local PCSX2 and BIOS. A rebuild alone does not. Keep both game images and the zip private.

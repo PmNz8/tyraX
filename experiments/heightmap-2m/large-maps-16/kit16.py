@@ -43,7 +43,8 @@ def prepare(target):
         if p.is_file() and p.suffix in (".py",".cpp",".hpp",".inc",".ps1",".md"):add(stage+p.name,p)
     for arm in idx["builds"]:
         for name in ("build.json","map.json"):add(stage+f"results/{arm}/{name}",RESULTS/arm/name)
-    for p in ("SOURCES.json","source.zip","dvd16.json","world.json","models.json"):
+    for p in ("SOURCES.json","source.zip","dvd16.json","world.json","models.json","siting16.json",
+              "foundation16.json","returnChecks16.json","predecessor16.json","shifts.json"):
         add(stage+"results/"+p,RESULTS/p)
     add_tree(stage+"results/catalogues",RESULTS/"catalogues")
     add_tree(stage+"results/envelope16",RESULTS/"envelope16")
@@ -63,7 +64,10 @@ def prepare(target):
     for s in ("minC","C16","CX"):
         add("elf/"+s+".elf",WORK/"builds"/s/"H6.elf",idx["builds"][s]["elf"])
     # The BIOS is explicitly external. No emulator data directories enter this list.
-    profile=read_json(RESULTS/"minC/disc/run.json")
+    # This is the verified, standalone baseline configuration required for
+    # qualification. Rebuilding the kit must not depend on a pilot emulator run.
+    profile=read_json(GATE/"replay/results/minB/disc/run.json")
+    assert profile["profile"]==idx["profile"] and not profile["hostfs"] and not profile["pine"]
     records={}
     assert not target.exists(),target
     target.parent.mkdir(parents=True,exist_ok=True)

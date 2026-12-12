@@ -56,9 +56,22 @@ def record():
 def inventory():
     index=read_json(RESULTS/"SOURCES.json")
     records={}
+    interrupted={}
     for p in sorted(RESULTS.glob("*/*/run.json")):
         arm,label=p.parent.parts[-2:]
         run=read_json(p)
+        if arm=="interrupted15":
+            # Never mix a pause before the guest started with emulator results.
+            # Preserve the log hashes, outcome and identity of the retry.
+            reason=read_json(p.parent/"reason.json")
+            assert reason["gameSamples"]==0 and not (p.parent/"H6.bin.gz").exists()
+            retry=RESULTS/reason["arm"]/reason["label"]
+            new=read_json(retry/"run.json")
+            assert all(new[k]==run[k] for k in ("elf","config","disc","profile"))
+            assert (retry/"host.json").exists()
+            interrupted[label]=dict(reason=reason,files=tree(p.parent))
+            continue
+        assert (p.parent/"host.json").is_file(),p
         assert run["elf"]==index["builds"][arm]["elf"]
         assert run["disc"] in (index["baseline"]["sha256"],index["disc"]["sha256"])
         assert run["profile"]==index["profile"]
@@ -70,6 +83,7 @@ def inventory():
             item["gs"]=dict(raw=sha(cap),bytes=cap.stat().st_size,frames=cap.stat().st_size//(448*448*4))
         records[arm+"/"+label]=item
     save_json(RESULTS/"RUNS.json",records)
+    save_json(RESULTS/"INTERRUPTED.json",interrupted)
     print("Bound optical launches",len(records))
 
 

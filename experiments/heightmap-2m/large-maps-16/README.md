@@ -60,7 +60,7 @@ Use `matrix16.py` to build the release, master the new DVD and run exactly one g
 
 ## Independent geometry checks
 
-`geometry16.py motion foot pose` uses only completed measurements. Run it again after all routes are complete. The motion test pairs the two consecutive actual camera positions with B15, looks at the same world point on both surfaces on a 48 ? 48 grid up to 800 m, then checks the strongest changes and neighbours at 144 ? 144. The foundation test intersects the reconstructed emitted ground with bottom vertices and edge midpoints on all recorded cuts. It counts missed rays separately and tests the actual triangles between the camera and dragon. The pose test independently reconstructs all 287 animated vertices with interpolation, blending, banking and camera projection. It uses no measurements from film capture.
+`geometry16.py motion foot pose` uses only completed measurements. Run it again after all routes are complete. The motion test pairs the two consecutive actual camera positions with B15, looks at the same world point on both surfaces on a 48 × 48 grid up to 800 m, then checks the strongest changes and neighbours at 144 × 144. The foundation test intersects the reconstructed emitted ground with bottom vertices and edge midpoints on all recorded cuts. It counts missed rays separately and tests the actual triangles between the camera and dragon. The pose test independently reconstructs all 287 animated vertices with interpolation, blending, banking and camera projection. It uses no measurements from film capture.
 
 ## Measurement populations
 
