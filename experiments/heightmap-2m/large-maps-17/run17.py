@@ -5,6 +5,9 @@ import stats16 as stats
 from paths17 import TRIPS
 import lab16
 lab16.ROUTES.update({q['name']:(q['id'],q['steps']) for q in TRIPS})
+# lab12.configuration intentionally resets the photo field on route 28.
+# A distinct name in the current parser keeps the old records immutable.
+lab16.ROUTES['rephoto']=(28,1140)
 from lab16 import launch,baseline,RESULTS,WORK,sha,read_json
 from bake17 import BASE,BAKE,save
 

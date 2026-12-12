@@ -13,7 +13,7 @@ import numpy as np
 from bake17 import BASE, HERE, BAKE, sha
 from cost17 import GAME, MAIN, OUT, MS, at
 from matrix17 import GROUPS, ORACLE, PROOF, RESULTS, WORK, medium, plan, ready, read_json, save
-from reappearance17 import ISOLATED
+from reappearance17 import ISOLATED, REPHOTO, SETTLEMENT
 
 SIDES = ('C16b', 'C17')
 SCOPE = 'PCSX2, nominal guest clocks. No physical PS2 measurements.'
@@ -47,6 +47,8 @@ def validate_jobs():
     shared = set()
     pauses = []
     supplemental = [('return-ground',a,ISOLATED) for a in ('returnC','trace17')]
+    supplemental += [('return-photos',a,REPHOTO) for a in ('C16','C17')]
+    supplemental += [('return-settlement',a,SETTLEMENT) for a in ('C16','C17')]
     for group, arm, label in jobs + supplemental:
         assert ready(arm, label), (group, arm, label)
         job = read_json(RESULTS/arm/label/'run.json')
@@ -334,6 +336,8 @@ def imagery():
     returns = read_json(OUT/'reappearance17.json')
     revisits = {k:{s:columns(v,'statistics selected evictedKeys evictedAndReadKeys outerPixels')
                    for s,v in pairs.items() if v['pairs']} for k,pairs in returns.items()}
+    for side,v in revisits['revisit'].items():
+        v['withoutActor']=returns['revisit'][side]['withoutActor']
     slopes = [r for r in read_json(OUT/'slopes17.json')['records']
               if r['scene'] in ('rocky','crest') and r['band'] in ('steep','extreme','balancedSteep')]
     assert len(slopes)==12

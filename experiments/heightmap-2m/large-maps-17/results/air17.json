@@ -1,0 +1,820 @@
+{
+  "jobs": {
+    "count": 13,
+    "pauses": [],
+    "traces": {
+      "air17/far1100-depth_10_1_3_1064": "b0cc5c5f589002f00fbb0b34b9816e2a555b149fd45c48c1c7725fe19f522769",
+      "air17/far1300-depth_10_1_3_1064": "c32637a16f57564811bd64f082d1fccf380cf7c9df94026315b1587f7f45dc29",
+      "air17/far150-depth_10_1_3_1064": "06e8a6f0cbaeea6b5031abf9d07e15226dcc20ad4110760ce16b900cd7653fad",
+      "air17/far1500-depth_10_1_3_1064": "a88152a1742092482c92ec582e4ba821684264125dbaf7cfd802336c478c359a",
+      "air17/far1750-depth_10_1_3_1064": "fc8c25c506e519c5488ba9aabbbf7d148eb06c4ee8a1e973d6fb9e58602f1371",
+      "air17/far250-depth_10_1_3_1064": "86a6fb5c7c688b7db6a79bda6b0f9ba8f115a6b83691a31f21f0b2d380564d0a",
+      "air17/far400-depth_10_1_3_1064": "83058f3da8a06f612f9e996017b91edb3f2574276ca1a99ca026f75b05e03ad7",
+      "air17/far600-depth_10_1_3_1064": "aa419f537549f63905c488221bd68bdbcc91e4f05834ed16ac7ba1bccab13ed0",
+      "air17/far80-depth_10_1_3_1064": "3fb0a92e2d0aedbfd4f5d784b8698c8191324987bd4a59398bf5e8814c242cfd",
+      "air17/far800-depth_10_1_3_1064": "98d8dbc92b403548019e8e68f7805d952cc47882d30df53c0951e457ef2c70a8",
+      "air17/far950-depth_10_1_3_1064": "fd77d297c0a11ffecd0fd45ee17cd11be635818e3261056712418e8980771636",
+      "air17/home-compare_10_1_3_1012": "08205e654f5be0d35d0ea68f53087d5a4845699923dec121e83e800d4301becc",
+      "air17/valley-compare_10_1_3_1012": "23bf89f6aae5a046a24336af6312e9d9471188bc23aab22dbf7fd72d0d02321a"
+    }
+  },
+  "program": {
+    "arm": "air17",
+    "elf": "38cd1cd53f4aa6707c3433b937b2f0c0e0d603adbe76213a9973f6a6ade5034c",
+    "input": "88c433386f187bc8d988578d4b7fb414c80e4300509e1517d2221264181e0393",
+    "restoredSource": "a3e75b42cedccb82b21f812be56a3afc0ec9dcf0df067b6f5bbfb9d77ea68ee3",
+    "schedule": [
+      "far1750-depth_10_1_3_1064",
+      "far1500-depth_10_1_3_1064",
+      "far1300-depth_10_1_3_1064",
+      "far1100-depth_10_1_3_1064",
+      "far950-depth_10_1_3_1064",
+      "far800-depth_10_1_3_1064",
+      "far600-depth_10_1_3_1064",
+      "far400-depth_10_1_3_1064",
+      "far250-depth_10_1_3_1064",
+      "far150-depth_10_1_3_1064",
+      "far80-depth_10_1_3_1064",
+      "home-compare_10_1_3_1012",
+      "valley-compare_10_1_3_1012"
+    ],
+    "texture": "886ed88b7f0f60edb10ff6c8b4f069d73a801fd97df0d88d9e7bb551c8d43756"
+  },
+  "scenes": {
+    "far1100": {
+      "buildingDifference": {
+        "C16b": {
+          "changed": 7,
+          "maximum": 1,
+          "overOne": 0
+        },
+        "C17": {
+          "changed": 85,
+          "maximum": 21,
+          "overOne": 85
+        }
+      },
+      "changed": 86242,
+      "changedAgainstC16b": 7,
+      "contrast": {
+        "C16b": {
+          "context": {
+            "mean": 15.328429487179488,
+            "p90": 31.220219999999998,
+            "pairs": 2028,
+            "stronger": 74
+          },
+          "mean": 38.9505046875,
+          "median": 37.489999999999995,
+          "p25": 16.626549999999998,
+          "p75": 55.75835,
+          "rms": 46.96494270963249,
+          "signed": 27.854517187499994
+        },
+        "C17": {
+          "context": {
+            "mean": 2.025305325443787,
+            "p90": 5.4159999999999995,
+            "pairs": 2028,
+            "stronger": 116
+          },
+          "mean": 28.854606249999996,
+          "median": 27.7194,
+          "p25": 10.901150000000001,
+          "p75": 43.779199999999996,
+          "rms": 33.63488178477256,
+          "signed": 11.28796875
+        },
+        "clear": {
+          "context": {
+            "mean": 2.296149506903353,
+            "p90": 6.059,
+            "pairs": 2028,
+            "stronger": 115
+          },
+          "mean": 32.643523437499994,
+          "median": 31.282999999999998,
+          "p25": 12.236600000000001,
+          "p75": 49.3656,
+          "rms": 38.08848580647848,
+          "signed": 13.038601562499998
+        }
+      },
+      "frames": "bda05406f3c3f741c8a7b18b86ffe10f583d8afbba6bcd4f0e9b386119071677",
+      "k": 192,
+      "marketPixels": 85,
+      "meanRGB": 2.4751292118409864,
+      "other": 0,
+      "panel": 0,
+      "photo": {
+        "bytes": 157284,
+        "name": "kadry/air/far1100.png",
+        "rgbHash": "400474b12510af9bb28fa8ae9b032d7a26e852d8dd84eced9556db7ccc86de15",
+        "sha256": "9ee990c390f6b091c56b04c82df4d6762ff923a973ec4543385606a3297207d8"
+      },
+      "same": 1
+    },
+    "far1300": {
+      "buildingDifference": {
+        "C16b": {
+          "changed": 6,
+          "maximum": 1,
+          "overOne": 0
+        },
+        "C17": {
+          "changed": 44,
+          "maximum": 25,
+          "overOne": 44
+        }
+      },
+      "changed": 110929,
+      "changedAgainstC16b": 6,
+      "contrast": {
+        "C16b": {
+          "context": {
+            "mean": 15.189731286210893,
+            "p90": 31.507199999999997,
+            "pairs": 1726,
+            "stronger": 38
+          },
+          "mean": 39.461075,
+          "median": 37.7653,
+          "p25": 15.267800000000001,
+          "p75": 62.196799999999996,
+          "rms": 48.221313792928854,
+          "signed": 24.92041944444445
+        },
+        "C17": {
+          "context": {
+            "mean": 2.2744140208574737,
+            "p90": 5.9186,
+            "pairs": 1726,
+            "stronger": 63
+          },
+          "mean": 29.41153055555555,
+          "median": 25.7529,
+          "p25": 10.29875,
+          "p75": 48.68795,
+          "rms": 35.44160778113299,
+          "signed": 9.545119444444444
+        },
+        "clear": {
+          "context": {
+            "mean": 2.626578679026651,
+            "p90": 6.768999999999999,
+            "pairs": 1726,
+            "stronger": 61
+          },
+          "mean": 34.24658611111111,
+          "median": 29.7068,
+          "p25": 12.553149999999999,
+          "p75": 56.42995,
+          "rms": 41.269004620342955,
+          "signed": 11.238497222222222
+        }
+      },
+      "frames": "6aef971a307c8fe2ebc7946c3b8ae27fcbb880be98a6fb81362d5c196b341370",
+      "k": 192,
+      "marketPixels": 44,
+      "meanRGB": 2.59713973480017,
+      "other": 0,
+      "panel": 0,
+      "photo": {
+        "bytes": 146162,
+        "name": "kadry/air/far1300.png",
+        "rgbHash": "0c2d8814852fc37de873a7ed5c985f5aeac09794a41283ed245c3d0283bf5c54",
+        "sha256": "63980c3724b4a2e9c1713e18d5dea47808ae0144f0c60ece98cc96926a5aba3c"
+      },
+      "same": 1
+    },
+    "far150": {
+      "buildingDifference": {
+        "C16b": {
+          "changed": 659,
+          "maximum": 1,
+          "overOne": 0
+        },
+        "C17": {
+          "changed": 1303,
+          "maximum": 2,
+          "overOne": 1
+        }
+      },
+      "changed": 36403,
+      "changedAgainstC16b": 659,
+      "contrast": {
+        "C16b": {
+          "context": {
+            "mean": 10.828353279411765,
+            "p90": 24.731240000000003,
+            "pairs": 13600,
+            "stronger": 556
+          },
+          "mean": 35.89734228187919,
+          "median": 33.7414,
+          "p25": 15.984399999999996,
+          "p75": 51.4396,
+          "rms": 43.29243821080766,
+          "signed": -1.3164912751677849
+        },
+        "C17": {
+          "context": {
+            "mean": 3.3906451911764703,
+            "p90": 8.9724,
+            "pairs": 13600,
+            "stronger": 772
+          },
+          "mean": 35.688824384787466,
+          "median": 32.77629999999999,
+          "p25": 15.82295,
+          "p75": 50.84734999999999,
+          "rms": 42.7623023117152,
+          "signed": -11.594614988814316
+        },
+        "clear": {
+          "context": {
+            "mean": 3.4221406323529413,
+            "p90": 9.0419,
+            "pairs": 13600,
+            "stronger": 773
+          },
+          "mean": 35.63665346756152,
+          "median": 32.605399999999996,
+          "p25": 15.81015,
+          "p75": 50.790299999999995,
+          "rms": 42.7070858184712,
+          "signed": -11.401346085011184
+        }
+      },
+      "frames": "7973a2c948063088d06c993a5169d2a09fcf3e764f59d7bf278eb8cf9cf1f6d3",
+      "k": 192,
+      "marketPixels": 4238,
+      "meanRGB": 1.1401350579294218,
+      "other": 0,
+      "panel": 0,
+      "photo": {
+        "bytes": 258469,
+        "name": "kadry/air/far150.png",
+        "rgbHash": "1219a42891f6d85089ae41c7803c5f38115c4cfb9aa7355e8acd2870bcaa1987",
+        "sha256": "ead667645e1c308b2a6561affeb9cda2e3f50f3488ebc2c2fc773c3a805595a9"
+      },
+      "same": 1
+    },
+    "far1500": {
+      "buildingDifference": {
+        "C16b": {
+          "changed": 1,
+          "maximum": 1,
+          "overOne": 0
+        },
+        "C17": {
+          "changed": 4,
+          "maximum": 18,
+          "overOne": 4
+        }
+      },
+      "changed": 115282,
+      "changedAgainstC16b": 1,
+      "contrast": {
+        "C16b": {
+          "context": {
+            "mean": 14.81159365079365,
+            "p90": 30.0,
+            "pairs": 630,
+            "stronger": 0
+          },
+          "mean": 14.148,
+          "median": 10.2775,
+          "p25": 8.36875,
+          "p75": 24.6285,
+          "rms": 16.969271212636095,
+          "signed": -7.092959999999998
+        },
+        "C17": {
+          "context": {
+            "mean": 2.1493631746031747,
+            "p90": 5.2664,
+            "pairs": 630,
+            "stronger": 7
+          },
+          "mean": 15.178120000000003,
+          "median": 13.9538,
+          "p25": 5.1767,
+          "p75": 21.765700000000002,
+          "rms": 18.589585786025463,
+          "signed": -15.178120000000003
+        },
+        "clear": {
+          "context": {
+            "mean": 2.605187619047619,
+            "p90": 6.478999999999999,
+            "pairs": 630,
+            "stronger": 6
+          },
+          "mean": 17.653119999999998,
+          "median": 16.0868,
+          "p25": 5.7989999999999995,
+          "p75": 25.34355,
+          "rms": 21.67314096405964,
+          "signed": -17.653119999999998
+        }
+      },
+      "frames": "72dd481516099fd30832b85ff40fe7f87373bec7a3e5b8553da1719546fdcb3e",
+      "k": 192,
+      "marketPixels": 4,
+      "meanRGB": 2.89363938934949,
+      "other": 0,
+      "panel": 0,
+      "photo": {
+        "bytes": 141834,
+        "name": "kadry/air/far1500.png",
+        "rgbHash": "20766ef2f59d6d4608a670ee622e0f67775e75351ce823fd2eaf36ebb4cd6f88",
+        "sha256": "9d7fa956494da6a56bac614fd1c0b5fab643edd7f4fd1f76e48918859e22f453"
+      },
+      "same": 1
+    },
+    "far1750": {
+      "changed": 106421,
+      "frames": "a3156b3a9c038e0e4e1dfd9eecdde6f5a8b875916c6c60035e51e79d5fb047a0",
+      "k": 192,
+      "meanRGB": 3.238804408482143,
+      "other": 0,
+      "panel": 0,
+      "photo": {
+        "bytes": 142801,
+        "name": "kadry/air/far1750.png",
+        "rgbHash": "d5ea7cc89e22963e84b1796d95d4fe5868c786c2608794bf2667c35e6a892db5",
+        "sha256": "291ecfdc1e25cf432bd16696dbb3d724fdee7af4ee45999d841f36a96398179c"
+      },
+      "same": 1
+    },
+    "far250": {
+      "buildingDifference": {
+        "C16b": {
+          "changed": 243,
+          "maximum": 1,
+          "overOne": 0
+        },
+        "C17": {
+          "changed": 1198,
+          "maximum": 3,
+          "overOne": 122
+        }
+      },
+      "changed": 52272,
+      "changedAgainstC16b": 243,
+      "contrast": {
+        "C16b": {
+          "context": {
+            "mean": 12.63779160505062,
+            "p90": 27.0,
+            "pairs": 8791,
+            "stronger": 368
+          },
+          "mean": 36.11917023411371,
+          "median": 32.737899999999996,
+          "p25": 18.010350000000003,
+          "p75": 51.4131,
+          "rms": 42.69336018869059,
+          "signed": 5.5787943143812715
+        },
+        "C17": {
+          "context": {
+            "mean": 2.5528703674212263,
+            "p90": 6.1312,
+            "pairs": 8791,
+            "stronger": 546
+          },
+          "mean": 34.29369297658862,
+          "median": 29.9418,
+          "p25": 15.86645,
+          "p75": 48.953500000000005,
+          "rms": 41.18134645743902,
+          "signed": -3.973567224080267
+        },
+        "clear": {
+          "context": {
+            "mean": 2.5819096121032876,
+            "p90": 6.213799999999999,
+            "pairs": 8791,
+            "stronger": 546
+          },
+          "mean": 34.46859799331103,
+          "median": 30.1517,
+          "p25": 15.789549999999998,
+          "p75": 49.0924,
+          "rms": 41.40635200634452,
+          "signed": -3.7695056856187286
+        }
+      },
+      "frames": "16a9e94d04fe42df37850cb98defbb1984b8a605c02974f4d6db5c8d88c48a8e",
+      "k": 192,
+      "marketPixels": 1537,
+      "meanRGB": 1.5640811011904763,
+      "other": 0,
+      "panel": 0,
+      "photo": {
+        "bytes": 206127,
+        "name": "kadry/air/far250.png",
+        "rgbHash": "c6ad8a70dbc151c0dc133532112e6c64aed3ba9677933c13ed979bb845cd435d",
+        "sha256": "b1396e03d5012e07c489c46c097c3ee7893cc1e517e5f33b8380f83abc5b6b4b"
+      },
+      "same": 1
+    },
+    "far400": {
+      "buildingDifference": {
+        "C16b": {
+          "changed": 70,
+          "maximum": 1,
+          "overOne": 0
+        },
+        "C17": {
+          "changed": 685,
+          "maximum": 7,
+          "overOne": 480
+        }
+      },
+      "changed": 78234,
+      "changedAgainstC16b": 70,
+      "contrast": {
+        "C16b": {
+          "context": {
+            "mean": 13.503413030138963,
+            "p90": 28.7354,
+            "pairs": 5541,
+            "stronger": 246
+          },
+          "mean": 38.871049514563104,
+          "median": 36.3209,
+          "p25": 17.813599999999997,
+          "p75": 58.37604999999999,
+          "rms": 46.16773032281734,
+          "signed": 17.054184466019418
+        },
+        "C17": {
+          "context": {
+            "mean": 2.2981946580039705,
+            "p90": 6.556399999999999,
+            "pairs": 5541,
+            "stronger": 355
+          },
+          "mean": 32.045852427184464,
+          "median": 28.0631,
+          "p25": 14.044049999999999,
+          "p75": 49.710049999999995,
+          "rms": 38.62791419829543,
+          "signed": 6.757685436893204
+        },
+        "clear": {
+          "context": {
+            "mean": 2.3688206821873306,
+            "p90": 6.6338,
+            "pairs": 5541,
+            "stronger": 358
+          },
+          "mean": 32.94392475728155,
+          "median": 28.9694,
+          "p25": 14.8388,
+          "p75": 51.1753,
+          "rms": 39.70709403733062,
+          "signed": 7.160798543689321
+        }
+      },
+      "frames": "a8d8c3a759f4b02f96bd6aa3efc4d53f8fb39a34f872beed8508d23259fed47d",
+      "k": 192,
+      "marketPixels": 685,
+      "meanRGB": 1.875194316007653,
+      "other": 0,
+      "panel": 0,
+      "photo": {
+        "bytes": 146975,
+        "name": "kadry/air/far400.png",
+        "rgbHash": "89f4487af783868e2a5b13359a0ac766bc64e06a365dc7fcaa0446ba4e7e45bb",
+        "sha256": "95c9e598b9140db0f17aed3f77c8ef272db86688c1ee58cba96bd5a1c371fefd"
+      },
+      "same": 1
+    },
+    "far600": {
+      "buildingDifference": {
+        "C16b": {
+          "changed": 36,
+          "maximum": 1,
+          "overOne": 0
+        },
+        "C17": {
+          "changed": 335,
+          "maximum": 11,
+          "overOne": 335
+        }
+      },
+      "changed": 102215,
+      "changedAgainstC16b": 36,
+      "contrast": {
+        "C16b": {
+          "context": {
+            "mean": 14.313447826086957,
+            "p90": 29.5072,
+            "pairs": 3772,
+            "stronger": 148
+          },
+          "mean": 36.9228439716312,
+          "median": 31.7228,
+          "p25": 16.6138,
+          "p75": 52.8434,
+          "rms": 44.85668943502579,
+          "signed": 19.368252482269504
+        },
+        "C17": {
+          "context": {
+            "mean": 2.376603340402969,
+            "p90": 6.574560000000001,
+            "pairs": 3772,
+            "stronger": 254
+          },
+          "mean": 33.309295744680846,
+          "median": 26.8973,
+          "p25": 16.50985,
+          "p75": 54.00635,
+          "rms": 39.85039648249508,
+          "signed": 12.771363829787234
+        },
+        "clear": {
+          "context": {
+            "mean": 2.5253432131495224,
+            "p90": 6.8464,
+            "pairs": 3772,
+            "stronger": 254
+          },
+          "mean": 35.18859007092199,
+          "median": 28.650799999999997,
+          "p25": 17.2367,
+          "p75": 57.00635,
+          "rms": 42.11935010432256,
+          "signed": 13.610873758865248
+        }
+      },
+      "frames": "4b2e23a3b2cf00c396cc75a016cdab801c949c508cb802a74e42b90cb3640528",
+      "k": 192,
+      "marketPixels": 335,
+      "meanRGB": 2.4305693957270407,
+      "other": 0,
+      "panel": 0,
+      "photo": {
+        "bytes": 140922,
+        "name": "kadry/air/far600.png",
+        "rgbHash": "a086ffbd8aa16ca963c8e28e069bff3ff3abd05013870e4699c53c4840fb5f1b",
+        "sha256": "6b5cff2b058a1b7f06f7607b083ba7882abcb10707d7dcdf33ecf766ba6353c2"
+      },
+      "same": 1
+    },
+    "far80": {
+      "buildingDifference": {
+        "C16b": {
+          "changed": 2125,
+          "maximum": 1,
+          "overOne": 0
+        },
+        "C17": {
+          "changed": 2893,
+          "maximum": 1,
+          "overOne": 0
+        }
+      },
+      "changed": 46972,
+      "changedAgainstC16b": 2125,
+      "contrast": {
+        "C16b": {
+          "context": {
+            "mean": 8.619717302636818,
+            "p90": 19.999999999999996,
+            "pairs": 25106,
+            "stronger": 1209
+          },
+          "mean": 36.68625655877343,
+          "median": 30.8952,
+          "p25": 15.880799999999997,
+          "p75": 49.43959999999999,
+          "rms": 46.34126218482561,
+          "signed": -0.6457616127200455
+        },
+        "C17": {
+          "context": {
+            "mean": 5.145855660001593,
+            "p90": 10.3686,
+            "pairs": 25106,
+            "stronger": 1469
+          },
+          "mean": 35.57572765474162,
+          "median": 29.2446,
+          "p25": 15.321799999999998,
+          "p75": 49.435,
+          "rms": 44.98493365230727,
+          "signed": -6.016265530948326
+        },
+        "clear": {
+          "context": {
+            "mean": 5.159529419262327,
+            "p90": 10.421199999999999,
+            "pairs": 25106,
+            "stronger": 1468
+          },
+          "mean": 35.60056263486655,
+          "median": 29.2446,
+          "p25": 15.321799999999998,
+          "p75": 49.5134,
+          "rms": 45.0208281747428,
+          "signed": -5.986042475865985
+        }
+      },
+      "frames": "b279b761c4260b3adf1a03007feb83d18de876cb5f0ad5a9ee0147a653b81711",
+      "k": 192,
+      "marketPixels": 13397,
+      "meanRGB": 1.1828314333545917,
+      "other": 0,
+      "panel": 0,
+      "photo": {
+        "bytes": 269238,
+        "name": "kadry/air/far80.png",
+        "rgbHash": "c349737de7b8deb9f0f7e4ed70b6148809660fdbc8cd3d2968553a7899b211b4",
+        "sha256": "9414992563dbd5166c834f403187c08b1c1528cba5987580900009387e484a11"
+      },
+      "same": 1
+    },
+    "far800": {
+      "buildingDifference": {
+        "C16b": {
+          "changed": 24,
+          "maximum": 1,
+          "overOne": 0
+        },
+        "C17": {
+          "changed": 185,
+          "maximum": 16,
+          "overOne": 185
+        }
+      },
+      "changed": 107636,
+      "changedAgainstC16b": 24,
+      "contrast": {
+        "C16b": {
+          "context": {
+            "mean": 14.206390893169877,
+            "p90": 30.0,
+            "pairs": 2855,
+            "stronger": 124
+          },
+          "mean": 37.53768396226415,
+          "median": 36.3515,
+          "p25": 17.19975,
+          "p75": 55.32985,
+          "rms": 44.79382932223614,
+          "signed": 18.051042452830192
+        },
+        "C17": {
+          "context": {
+            "mean": 2.0888227670753063,
+            "p90": 4.2808,
+            "pairs": 2855,
+            "stronger": 200
+          },
+          "mean": 32.02485283018868,
+          "median": 27.6835,
+          "p25": 16.245449999999998,
+          "p75": 47.37285,
+          "rms": 37.194702667992615,
+          "signed": 6.094335849056605
+        },
+        "clear": {
+          "context": {
+            "mean": 2.2777886514886165,
+            "p90": 4.709119999999999,
+            "pairs": 2855,
+            "stronger": 201
+          },
+          "mean": 34.713014150943394,
+          "median": 29.7602,
+          "p25": 17.75105,
+          "p75": 51.34285,
+          "rms": 40.31253160420232,
+          "signed": 6.781282075471697
+        }
+      },
+      "frames": "90aaebbeda5108d4314d2a913f895026f280dcd551083efbfe0c8e8040db57b7",
+      "k": 192,
+      "marketPixels": 185,
+      "meanRGB": 2.801407379357993,
+      "other": 0,
+      "panel": 0,
+      "photo": {
+        "bytes": 155863,
+        "name": "kadry/air/far800.png",
+        "rgbHash": "5f98aa248a0d721ce65cf5428fb450b8df716ffa569c339c1aa072dcef624691",
+        "sha256": "cf5a79e12bdcb033e6cd83168f3b8d1242a6bf23ba4ce5e0e440c269b7fc3757"
+      },
+      "same": 1
+    },
+    "far950": {
+      "buildingDifference": {
+        "C16b": {
+          "changed": 12,
+          "maximum": 1,
+          "overOne": 0
+        },
+        "C17": {
+          "changed": 135,
+          "maximum": 17,
+          "overOne": 135
+        }
+      },
+      "changed": 103073,
+      "changedAgainstC16b": 12,
+      "contrast": {
+        "C16b": {
+          "context": {
+            "mean": 13.650824465856722,
+            "p90": 28.507199999999997,
+            "pairs": 2387,
+            "stronger": 101
+          },
+          "mean": 37.971913253012055,
+          "median": 34.99249999999999,
+          "p25": 19.413249999999998,
+          "p75": 55.2128,
+          "rms": 44.25245096584298,
+          "signed": 18.455134939759038
+        },
+        "C17": {
+          "context": {
+            "mean": 2.1505107666527024,
+            "p90": 5.1312,
+            "pairs": 2387,
+            "stronger": 147
+          },
+          "mean": 31.35976746987952,
+          "median": 32.881,
+          "p25": 16.124950000000002,
+          "p75": 46.51275,
+          "rms": 36.370444564886334,
+          "signed": 8.194022891566267
+        },
+        "clear": {
+          "context": {
+            "mean": 2.375963133640553,
+            "p90": 5.6286,
+            "pairs": 2387,
+            "stronger": 148
+          },
+          "mean": 34.838771084337345,
+          "median": 36.2851,
+          "p25": 17.77345,
+          "p75": 51.6292,
+          "rms": 40.387757633873775,
+          "signed": 9.28123373493976
+        }
+      },
+      "frames": "53ad1913af078e1db11d8d27bc9679c1215d388136d1258361470caf1a174f81",
+      "k": 192,
+      "marketPixels": 135,
+      "meanRGB": 2.6945485225340136,
+      "other": 0,
+      "panel": 0,
+      "photo": {
+        "bytes": 161760,
+        "name": "kadry/air/far950.png",
+        "rgbHash": "db30436ae468d4c6ecb10eeea53007ca2db5548c7f8eb1942b1f70996d975d33",
+        "sha256": "1f70103c235b46558f46f0a42c62b3b9e45c013f079e40b6ca911cf82cefdcdb"
+      },
+      "same": 1
+    },
+    "home": {
+      "changed": 70277,
+      "frames": "0b679e1574d10ac2d60a960f7dfb598724f192cf4bb1abe12b4fa2f65e0bcdc3",
+      "k": 228,
+      "meanRGB": 2.0882875611181975,
+      "other": 0,
+      "panel": 0,
+      "photo": {
+        "bytes": 257921,
+        "name": "kadry/air/home.png",
+        "rgbHash": "8f7d1dadbb92bc72a9fb4dcc5d9dcee95a373cb8aa23ddd293b7e796948f2bdc",
+        "sha256": "940d7920c902da218ae6159a3b0bb6657edb528a6dad49f8596f750e7d3fcdde"
+      },
+      "same": 14
+    },
+    "valley": {
+      "changed": 76318,
+      "frames": "f4fe37afcff5772fadce12599990d0863bde3434d626ae3e09a892e7a9c580c2",
+      "k": 204,
+      "meanRGB": 2.222887104060374,
+      "other": 0,
+      "panel": 0,
+      "photo": {
+        "bytes": 158160,
+        "name": "kadry/air/valley.png",
+        "rgbHash": "28f2f44437f07ab5f91df1b9ec3922f75577389c86b9b200c67493ec3d541701",
+        "sha256": "6f72ee39cbfd1ece07b9a1972ec29651d2eda3ae96f675d15c595cf0961a45d4"
+      },
+      "same": 11
+    }
+  }
+}

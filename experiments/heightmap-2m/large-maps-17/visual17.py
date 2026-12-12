@@ -31,10 +31,22 @@ def put(a,dest):
     return dict(name=dest.relative_to(OUT).as_posix(),sha256=sha(dest),bytes=dest.stat().st_size,
                 rgbHash=hashlib.sha256(plane.tobytes()).hexdigest())
 
+REVISIT='revisit-film_10_1_3_1006'
+REPHOTO='rephoto-film_10_1_3_1006'
+
+
 def sources(arms,label):
+    if label==REVISIT:
+        label=REPHOTO
     data={}
     for arm in arms:
         p=RESULTS/arm/label
+        if label==REPHOTO:
+            old=read_json(RESULTS/arm/REVISIT/'run.json')
+            new=read_json(p/'run.json')
+            assert old['config']=='28 7168 1 1140 0 0 1 3 10 0'
+            assert new['config']==old['config'][:-1]+'1006'
+            assert all(old[k]==new[k] for k in ('disc','elf','profile','application','bios','speed','gs'))
         m,_,rows=read(p)
         side=companion(p,rows,True)
         ticks=captures(p,rows)
@@ -104,7 +116,7 @@ def metadata(data,k):
 def report(label,data):
     permutations=[]
     ok,unmatched,panels=matched(data,permutations)
-    return dict(label=label,revision=2,verifiedPermutation=permutations,matched=ok,other=unmatched,excludedPanels=panels,
+    return dict(label=REPHOTO if label==REVISIT else label,revision=2,verifiedPermutation=permutations,matched=ok,other=unmatched,excludedPanels=panels,
                 sources={k:dict(arm=v['arm'],n=len(v['ticks']),sha256=v['hash']) for k,v in data.items()})
 
 def brightness(a):
@@ -222,7 +234,7 @@ def collect(groups,strict):
         if g=='trace' and l.startswith('long'):continue
         jobs[(g,l)].append(a)
     for (g,l),arms in jobs.items():
-        if not all(ready(a,l) for a in arms):
+        if not all(ready(a,REPHOTO if l==REVISIT else l) for a in arms):
             if strict:raise FileNotFoundError((g,arms,l))
             continue
         if g=='stills':stills(arms,l,sim)

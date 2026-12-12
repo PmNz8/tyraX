@@ -67,6 +67,7 @@ def acquire():
 def measure(work):
     # This step runs in the main environment. Re-read all regular GS images
     # from that root, plus the single diagnostic stream from the probe root.
+    import paths16, stats16
     from cost17 import read, companion, OUT
     from pixels16 import captures, world_for
     from visual17 import sources, frame, SIDE, matched, put, OUT as media
@@ -80,6 +81,8 @@ def measure(work):
     auth = authenticate(work,jobs,{ARM:stamp['elf']})
     assert auth['count']==13
     old = read_json(OUT/'skyline17.json')
+    catalogue = sha(world_for('X17'))
+    assert catalogue==sha(world_for('idC'))
     group, = [g for g in read_json(world_for('idC'))['groups'] if g['name']=='Bell market']
     results = {}
     SIDE.update(idC='oldID', id17='newID')
@@ -95,7 +98,17 @@ def measure(work):
         ticks = captures(path,rows)
         pic = np.memmap(work/'runs'/ARM/label/'elf/H6.gs',mode='r',dtype='u1').reshape(-1,448,448,4)
         assert len(pic)==len(ticks)
-        data['clear'] = dict(rows=rows, meta=m, towns=companion(path,rows,True)['history'],
+        # Resolve the original reader's catalogue and model costs against
+        # the diagnostic root without staging any of its files in the main run.
+        saved = paths16.RESULTS, stats16.RESULTS
+        try:
+            paths16.RESULTS = stats16.RESULTS = path.parent.parent
+            assert sha(world_for(ARM))==catalogue
+            assert sha(paths16.RESULTS/'models.json')==sha(RESULTS/'models.json')
+            history = companion(path,rows,True)['history']
+        finally:
+            paths16.RESULTS, stats16.RESULTS = saved
+        data['clear'] = dict(rows=rows, meta=m, towns=history,
                              images=pic, ticks=ticks)
         same,other,panels = matched(data)
         assert k in same,(name,k,same)
@@ -126,7 +139,14 @@ def measure(work):
                         assert edges[s]==initial[s]
                 evidence['contrast']=edges
                 evidence['marketPixels']=int(mask.sum())
-                evidence['changedAgainstC16b']=int(np.any(rgb['C16b'][mask]!=rgb['clear'][mask],axis=1).sum())
+                evidence['buildingDifference']={}
+                for arm in ('C16b','C17'):
+                    # Use ID pixels for location only. Read both colours from
+                    # the ordinary passes. Retain one-code changes explicitly.
+                    diff=np.abs(rgb[arm][mask].astype('i2')-rgb['clear'][mask]).max(axis=1)
+                    evidence['buildingDifference'][arm]=dict(changed=int((diff>0).sum()),
+                            overOne=int((diff>1).sum()),maximum=int(diff.max()))
+                evidence['changedAgainstC16b']=evidence['buildingDifference']['C16b']['changed']
                 print(name,len(y),evidence['changedAgainstC16b'],
                       *(round(edges[s]['mean'],2) for s in ('C16b','clear','C17')),flush=True)
         results[name] = evidence
