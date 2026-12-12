@@ -97,3 +97,19 @@ py -3.14 -B verify16.py "$check" "$release/odtworzenie.zip" --public c562e65b9c6
 ~~~
 
 `verify16.py` checks the candidate and reference discs and every rebuilt binary, input, receipt and size map. The final switch enables the DVD and PAD evidence checks. It compares stable directional commands with the decoded axes, separately from any denied movement, and binds the log and native screenshot manifest. A controller run needs the owner's local PCSX2 and BIOS. A rebuild alone does not. Keep both game images and the zip private.
+
+## Owner evidence and package
+
+The verified private kit has 3,460 files in its internal inventory. The SHA-256 of the entire 147,378,185-byte zip is `2b349767d03fd04038715747869c8e24f967355c13859536a04c12414747cc7f`. An independent directory built all 58 EE programs, reconstructed the 12 release inputs from the private art, then re-created both optical images. The recovery script compared every build input as well as the final binaries. The release DVD and the kit are duplicated under `E:/TyraX-PR20-restore/Etap16`. Keep that directory outside scratch cleanup.
+
+The zip is an immutable build snapshot. This checkout also contains post-build analysis tools. Copy those tools to a separate sibling tree, or run them from the checkout with the same environment after using the build snapshot. Do not edit an extracted kit in place before checking it. The owner analysis archive includes `recovery/checkout.zip`, `recovery/receipts.zip`, an independent `recovery/results` set and the first campaign inside `C16a.zip`. After `matrix16.py depth`, execute these additional commands serially from the current stage, using the release DVD and the same work directory.
+
+~~~powershell
+py -3.14 -B readable16.py run
+py -3.14 -B visibility16.py depth changes
+py -3.14 -B readable16.py report
+py -3.14 -B study16.py coverage fixture
+py -3.14 -B record16.py runs
+~~~
+
+`C16b/results` holds complete traces and metadata. The GS buffers under `C16b/runs` keep the original relative paths. For reanalysis, set the work directory to `C16b` and supply the matching external inputs. `RUNS.json` contains the exact guest configuration string and frame-buffer hash for each launch. Use `archive16.py --validate FILE` on either evidence zip to read every file and compare its length and SHA-256 to the embedded index. Also check the published digest of the zip itself before unpacking. The raw captures and the private archives must stay out of public Git.
