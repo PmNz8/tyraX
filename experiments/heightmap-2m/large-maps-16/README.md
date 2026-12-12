@@ -13,3 +13,17 @@ The estimate uses about 120 KiB of indexed local meshes with shared UVs, up to 3
 The TyraX template selects a model by camera distance to its box. The standard instance path reuses immutable streams for each model and material. Retaining all three tiers as expanded position/UV streams alone would cost 611,808 bytes. The H2 scene already has a batched StaPip path using the same atlas for all families, precise VU clipping, depth and the game's deferred queue and fence. Start with that path, indexed local coordinates, offline foundations and a bounded transient stream. Compare against identical views with buildings disabled and against stage 15. The terrain, actor and optical page format are controls.
 
 Use the Windows environment in the recovery guide. Set `H16_BASE` to the completed gate directory, `H9_MEDIA` to its `kit/media`, `H16_MODELS` to the private Fantasy directory, and choose a fresh work directory. Run `py -3.14 -B assets16.py` for the asset audit and palette test.
+
+## Initial settlement trials
+
+`world16.py` verifies every decoded position and material coordinate before writing the scene. The library stores shared local points, packed 10/6-bit corner indices, a two-level UV table and explicit settlement plans. It preserves the player bytes and the original actor animation loop. The permanent floor for each building is sampled from the 2 m master and its coarser grids. The scene uses hierarchical bounds for view rejection and the distance to the joint AABB for selection. A previous frame can be reused only when its site, representation and offset agree. Changed streams are written after the previous submission has retired. The validation build recomputes each hit and checks every component. The separate capture band never aliases a terrain buffer.
+
+Run the following serially against the verified disc. The trial build accepts a diagnostic hundreds digit on policy 10. Values 1 to 3 isolate one market in LOD0 through LOD2, 4 and 5 test leaner and richer thresholds, 6 forces expansion, 7 disables hysteresis, 8 limits the range to 170 m and 9 extends it to 2,100 m. Parts 1 keeps only the dragon with terrain. Parts 3 enables the complete scene. The sidecar records the visible candidates, submissions, tiers, triangles and changes. It is flushed after the last flip.
+
+~~~powershell
+py -3.14 -B world16.py
+py -3.14 -B build16.py screen:bx15:trial
+py -3.14 -B lab16.py screen:market-s_10_1_1:market-s_110_1_3:market-s_210_1_3:market-s_310_1_3
+~~~
+
+The first three safe GS captures showed the indexed atlas on the hillside, at the market and from 96 m in flight. They reached 2,802,688 B of allocated GS memory. They are visual diagnostics only. Timings use separate runs without readback.
