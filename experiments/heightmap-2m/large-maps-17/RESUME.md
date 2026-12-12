@@ -67,6 +67,8 @@ py -3.14 -S -B -u trace17.py
 py -3.14 -S -B -u readmission17.py
 ~~~
 
+An optional partial memory ledger exports completed rows and defers the total until the matched pressure builds establish common sizes. Use the complete ledger for decisions.
+
 The [matrix](matrix17.py) reuses the stage 16 route definitions. Groups can be supplied separately. Completed receipts are skipped. The disc driver sends ordinary inputs only to the new PCSX2 process. Every run with a trace uses an isolated profile, the matching optical image and an instrumented ELF. HostFS carries configuration, counters and proof data. It supplies no streaming payload. Service starts at the beginning of each guest update and ends after the frame fence and release, before the blocking flip. Run the detailed witnesses separately from timing. The [ray observer](observe17.py) uses the original FP32 source, a fresh stage-local cache and a separate post-cap topology pass. Keep the two optical controls for the same speed. Do not select the faster run.
 
 With Windows PowerShell 5 the archived compiler emits diagnostics on standard error even on success. The clean driver preserves them as text when redirecting output and checks each native exit code. This also allows the full command to be logged in one file.
@@ -85,6 +87,7 @@ py -3.14 -S -B -u stability17.py
 py -3.14 -S -B -u visual17.py
 py -3.14 -S -B -u appearance17.py
 py -3.14 -S -B -u photometry17.py
+py -3.14 -S -B -u slopes17.py
 py -3.14 -S -B -u reappearance17.py
 py -3.14 -S -B -u visibility17.py
 py -3.14 -S -B -u projection17.py
@@ -95,7 +98,7 @@ py -3.14 -S -B -u qualification17.py
 
 [Visual matching](visual17.py) checks the selected and preceding updates in each exposure. A permutation of refinement records must also reproduce the identical ordered post-cap XYZ stream and phase set. Each movie uses the longest contiguous matching exposure sequence. The frame rate is 60000/1001 divided by the capture stride. Encoding verifies every decoded movie. The delivered PNGs preserve the original RGB bytes. PCSX2 F8 captures during standalone play are independent of these optical comparisons.
 
-[Image checks](appearance17.py) measure the old 32 m period on a flat route, spread of detail edges at each mip, and raw changes in the movie pairs. Screen variation includes motion and animation. [Light separation](photometry17.py) predicts differentials from the actual capped geometry and offline palettes. For eight regions, it samples a 16 by 16 grid of terrain intersections with depth 8 to 210 m, excludes the central rider area and any frames with buildings, and reads 3 by 3 pixel patches without a brightness filter. The near-flat crossing also checks the shadow-to-local ratio more than once at each fixed world point. [Motion replay](stability17.py) traces from the first camera and evaluates identical world XZ points on the next mesh. It measures the motion of the baked component before detail, fog, dither and occlusion by other objects. It keeps forced reductions to 4,500 and 3,000 triangles separate from normal operation.
+[Image checks](appearance17.py) measure the old 32 m period on a flat route, spread of detail edges at each mip, and raw changes in the movie pairs. Screen variation includes motion and animation. [Light separation](photometry17.py) predicts differentials from the actual capped geometry and offline palettes. For eight regions, it samples a 16 by 16 grid of terrain intersections with depth 8 to 210 m, excludes the central rider area and any frames with buildings, and reads 3 by 3 pixel patches without a brightness filter. The near-flat crossing also checks the shadow-to-local ratio more than once at each fixed world point. [Slope contrast](slopes17.py) uses neighbouring GS intensities at equal surface distances in two orthogonal directions, on one triangle. It reports the steep subset, a more extreme subset and a control where the two screen-space separations are within 15% of each other. These are measurements of appearance on the final raster. The geometric distortion itself comes from the triangle normal. [Motion replay](stability17.py) traces from the first camera and evaluates identical world XZ points on the next mesh. It measures the motion of the baked component before detail, fog, dither and occlusion by other objects. It keeps forced reductions to 4,500 and 3,000 triangles separate from normal operation.
 
 [Private archives](archive17.py) can be produced outside the checkout. The command below saves the regenerated programs, all four bake outputs, traces and raw GS images. It hashes every input during packaging and reads back each ZIP member. For the historical screening work, pass the optional category `screening` with `--pilot <original-pilot-work>`. That category is not required for reproduction of the release.
 

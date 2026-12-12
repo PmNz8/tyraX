@@ -35,15 +35,20 @@ def selected(tiles,r):
     assert mask.bit_count()==len(nodes)==r['kept'],(r['k'],len(nodes),r['kept'])
     return mask
 
-def trace(sim,tiles,r):
+def trace(sim,tiles,r,size=N):
     x,z,y=r['x'],r['z'],r['eye']
     yaw,pitch=map(math.radians,(r['yaw'],r['pitch']))
     pose=(x,z,y,yaw,pitch,4096,0,0,32768)
-    out,_=sim.obs.trace(tiles,pose,N)
+    out,_=sim.obs.trace(tiles,pose,size)
     t=out[:,:,0]
     hit=t>=.2
     cp,sp,cy,sy=math.cos(pitch),math.sin(pitch),math.cos(yaw),math.sin(yaw)
-    u=U[hit];v=V[hit]
+    if size==N:
+        u=U[hit];v=V[hit]
+    else:
+        j,i=np.nonzero(hit)
+        u=((2*i+1)/size-1)/math.sqrt(3)
+        v=(1-(2*j+1)/size)/math.sqrt(3)
     dx=cy*(cp+v*sp)-sy*u
     dz=sy*(cp+v*sp)+cy*u
     dy=v*cp-sp

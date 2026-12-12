@@ -62,7 +62,11 @@ def ledger(strict=True):
         rows.append(r);arms[a].append(r)
     dest=RESULTS/'tables'
     dest.mkdir(exist_ok=True,parents=True)
+    if not rows:return
     series(dest/'memory.csv',rows)
+    if not strict and not all(ready(a,'pressure-mem_10_1_3') for a in ('minC','play17')):
+        print('Partial ledger',len(rows),'rows. Waiting for the common terrain size checks.')
+        return
     if not arms['play17'] or not arms['minC']:return
     old=bound(arms['minC'],arms['minCX'])
     new=bound(arms['play17'],arms['minX17'])

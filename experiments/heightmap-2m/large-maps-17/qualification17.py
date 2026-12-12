@@ -236,7 +236,10 @@ def imagery():
     returns = read_json(OUT/'reappearance17.json')
     revisits = {k:{s:columns(v,'statistics selected evictedKeys evictedAndReadKeys outerPixels')
                    for s,v in pairs.items() if v['pairs']} for k,pairs in returns.items()}
-    return dict(periodicity32m=periodicity, revisits=revisits,
+    slopes = [r for r in read_json(OUT/'slopes17.json')['records']
+              if r['scene'] in ('rocky','crest') and r['band'] in ('steep','extreme','balancedSteep')]
+    assert len(slopes)==12
+    return dict(periodicity32m=periodicity, slopeContrast=slopes, revisits=revisits,
                 terrainOnlyCRC=columns(read_json(OUT/'returns-terrain.json'),'installs unique evictions rereads fineRereads mismatches'),
                 edges=[columns(e,'size maxRGB') for e in r['edges']],
                 photometry=read_json(OUT/'photometry17.json')['all'], stills=stills,
