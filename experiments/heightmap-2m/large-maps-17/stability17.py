@@ -79,7 +79,7 @@ def colour(frame,corners,w):
     value=np.sum(w[:,:,None]*rgb[take.reshape(corners.shape)],axis=1)
     return value,partial
 
-def evaluate(sim,before,after):
+def evaluate(sim,before,after,retain=None):
     a,u,_=before
     b,v,_=after
     x,z,y,dist=trace(sim,u,a)
@@ -98,10 +98,13 @@ def evaluate(sim,before,after):
     change=np.abs((m-l)*Y).sum(1)
     luma=np.abs(((m-l)*Y).sum(1))
     yy=abs(h[src]-g[view])
-    idx=luma.argmax()
-    pair=dict(k=b['k'],delta=float(luma[idx]),rgbA=l[idx].tolist(),rgbB=m[idx].tolist(),
-              x=float(xx[view][idx]),z=float(zz[view][idx]),distance=float(dist[i[src]][idx]),
-              step=[int(d[src][idx]),int(e[view][idx])],vertical=float(yy[idx]))
+    def point(idx):
+        return dict(k=b['k'],delta=float(luma[idx]),rgbA=l[idx].tolist(),rgbB=m[idx].tolist(),
+                    x=float(xx[view][idx]),z=float(zz[view][idx]),distance=float(dist[i[src]][idx]),
+                    step=[int(d[src][idx]),int(e[view][idx])],vertical=float(yy[idx]))
+    if retain is not None:
+        retain.extend(point(i) for i in np.flatnonzero(luma.astype('<f4')>8))
+    pair=point(luma.argmax())
     return dict(luma=luma,colour=change,height=yy,step=d[src]!=e[view],near=dist[i[src]]<80,
                 middle=(dist[i[src]]>=80)&(dist[i[src]]<400),far=dist[i[src]]>=400,
                 partial=p+t,peak=pair)

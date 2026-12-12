@@ -40,17 +40,18 @@ def executable(case,side):
     return ('SW' if case=='NE' else case)+side
 
 
-def verify_source(arm, original, first, limit, manifest):
+def verify_source(arm, original, first, limit, manifest, gate=None):
     compiled = WORK/'build'/arm
     b = read_json(RESULTS/arm/'build.json')
     expected = manifest['programs'][original]
-    assert b['window17']==1 and b['input']==expected['input']
+    assert b['window17']==(2 if gate else 1) and b['input']==expected['input']
     assert b['material17']==expected['texture']==sha(compiled/'material.bin')
     assert b['elf']==sha(WORK/'builds'/arm/'H6.elf')
     files = {f:sha(compiled/'src'/f) for f in b['source']}
     assert files==b['source']
     raw = (compiled/'src/game.cpp').read_bytes()
-    prefix = f'if(capture&&k>={first}&&k<{limit}&&'.encode()
+    predicate = gate or f'k>={first}&&k<{limit}'
+    prefix = f'if(capture&&{predicate}&&'.encode()
     assert raw.count(prefix)==1
     restored = raw.replace(prefix,b'if(capture&&')
     files['game.cpp']=hashlib.sha256(restored).hexdigest()

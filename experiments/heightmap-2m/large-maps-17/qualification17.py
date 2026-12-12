@@ -211,6 +211,7 @@ def coverage():
     return dict(oracleRuns=len(tests),mainG95=read_json(OUT/'G95.json'),checks=cells,
                 selectedCuts=topology(),contact=read_json(OUT/'contact.json'),
                 visibility=read_json(OUT/'visibility-id17.json'),
+                readmission=read_json(OUT/'readmission17.json'),
                 eviction=columns(read_json(OUT/'returns.json'),'installs unique evictions rereads fineRereads mismatches'))
 
 

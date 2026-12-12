@@ -3,11 +3,14 @@ from pathlib import Path
 CURVES={'brief':(1,4),'slow':(1,4),'hold4':(2,4),'instant16':(1,0),'instant8':(2,0)}
 FIRST=2620
 LIMIT=3120
+EVENT_GATE=None
 def overlay(units,change,curve,window,validation):
     if window:
         text=units['game.cpp'].decode()
+        gate=EVENT_GATE if window==2 else f'k>={FIRST}&&k<{LIMIT}'
+        assert gate
         units['game.cpp']=change(text,'        if(capture&&(photos>1000?',
-            f'        if(capture&&k>={FIRST}&&k<{LIMIT}&&(photos>1000?').encode()
+            f'        if(capture&&{gate}&&(photos>1000?').encode()
     if curve=='off':return
     rate,wait=CURVES[curve]
     units['recover-color17.inc']=Path(__file__).with_name('recover-color17.inc').read_bytes()

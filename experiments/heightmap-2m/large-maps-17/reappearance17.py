@@ -93,8 +93,11 @@ def inspect(data, side, title):
                                      not p['samePose'],p['first'],p['last']))
     record['selected']=chosen
     record['pictures']={}
+    record['views']={}
     for name in ('first','last'):
         k=chosen[name]
+        r=rows[k]
+        record['views'][name]={key:r[key] for key in ('k','x','z','eye','tri','n0','n1','n2','resident') if key in r}
         record['pictures'][name]=put(frame(data,side,k),OUT/'kadry'/('return-'+title)/f'{k:05}-{side}.png')
     window=rows[chosen['first']+1:chosen['last']+1]
     evicted,returned=set(),set()

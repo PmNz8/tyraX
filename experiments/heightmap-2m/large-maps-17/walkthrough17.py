@@ -2,6 +2,7 @@
 from pathlib import Path
 import inspect
 import shutil
+import sys
 import numpy as np
 from run17 import WORK, RESULTS, disc, read_json, save, sha, BAKE
 from bake17 import MASTER
@@ -37,7 +38,7 @@ COMMANDS = '''
                     raise RuntimeError("Return trip exceeded the expected length")
 '''
 
-def drive():
+def drive(realtime=False):
     boot = read_json(RESULTS/'play17/disc/run.json')
     assert not boot['hostfs'] and '-elf' not in boot['flags']
     assert sha(disc('candidate')) == boot['disc']
@@ -51,6 +52,9 @@ def drive():
     before = before.replace('    launch("minB","disc")','')
     driver = (before+COMMANDS+after).replace('minB','play17').replace('pad-standalone','pad-valley')
     driver = driver.replace('controller15.json','valley-pad.json')
+    if realtime:
+        assert driver.count('"-unlimited",') == 1
+        driver = driver.replace('"-unlimited",','')
     assert 'launch(' not in driver and 'pad-standalone' not in driver
     capture = inspect.getsource(pad.NativeShots)
     gap = next(line for line in capture.splitlines() if 'gap = ' in line)
@@ -76,10 +80,11 @@ def drive():
     save(out/'frames.json',dict(saved=shots,requested=env['NativeShots'].shots))
 
 
-def inspect_route():
+def inspect_route(realtime=False):
     root = RESULTS/'tour17'
     info = read_json(RESULTS/'valley-pad.json')
     assert info['complete'] and not info['stalls'] and not info['hostfs'] and not info['override']
+    assert ('-unlimited' not in info['command']) == realtime, 'Use a fresh directory to change host pacing'
     frames = read_json(root/'frames.json')
     # F8 is asynchronous. Keep requests separate from actual native screenshots.
     assert len(frames['saved']) >= 12
@@ -117,12 +122,25 @@ def inspect_route():
     trace = dict(disc=info['disc'],elf=info['elf'],hostfs=info['hostfs'],override=info['override'],
         samples=len(samples),images=len(frames['saved']),requests=len(frames['requested']),
         validWalk=len(walk),crossings=crossings,landed=walk[0],last=samples[-1])
+    if realtime:
+        profile = (root/'profile.txt').read_text(encoding='utf-8-sig').splitlines()
+        assert 'NominalScalar = 1' in profile and 'FramerateNTSC = 59.94' in profile
+        log = (root/'emulog.txt').read_text(errors='replace')
+        valid = [s for s in info['samples'] if s['ok'] and not s['panel']]
+        start, end = valid[0], valid[-1]
+        seconds = end['hostSeconds'] - start['hostSeconds']
+        trace['pacing'] = dict(hostLimited=True, steps=[start['k'],end['k']],
+            hostSeconds=seconds, guestStepsPerHostSecond=(end['k']-start['k'])/seconds,
+            pauses=log.count('(VMManager) Pausing...'))
     save(root/'samples.json',samples)
     save(root/'summary.json',trace)
     print(trace,flush=True)
 
 
 if __name__ == '__main__':
+    if sys.argv[1:] not in ([], ['--realtime']):
+        raise SystemExit('usage: walkthrough17.py [--realtime]')
+    realtime = '--realtime' in sys.argv
     if not (RESULTS/'tour17/frames.json').exists():
-        drive()
-    inspect_route()
+        drive(realtime)
+    inspect_route(realtime)
