@@ -56,11 +56,22 @@ def compare(rows,check):
             alignedPose=[j for j in range(1,len(fresh)) if
                          all(original[k][v]==fresh[j][v] for v in ("x","eye","z","yaw","pitch","px","pz","h"))]
             pose=min(alignedPose,key=lambda j:abs(j-k)) if alignedPose else None
+            # Subtract counters before conversion or rounding. The alignment
+            # call is nested in service. Keep interval and work independent.
+            def trace(r):
+                return {"serviceTicks":int(r["service"]), "alignTicks":int(r["align"]),
+                        "outsideAlignTicks":int(r["service"])-int(r["align"]),
+                        "villagesTicks":int(r["object16"]),
+                        "opticalActivity":any(r[u]!=NONE for u in ("busy","done","start")),
+                        "listChanges":r["changes"],"rebuiltSites":r["rebuilt"]}
+            source=trace(original[k])
+            target=trace(fresh[j]) if j is not None else {}
             tests.append(dict(arm=arm,label=label,k=k,sameCutPoseAndBuildings=j is not None,repeatK=j,
                          sameCameraK=pose,sameCameraService=fresh[pose]["service"]/MS if pose is not None else None,
                          first=original[k]["service"]/MS,align=original[k]["align"]/MS,
                          serviceRepeated=fresh[j]["service"]/MS if j is not None else None,
-                         alignRepeated=fresh[j]["align"]/MS if j is not None else None))
+                         alignRepeated=fresh[j]["align"]/MS if j is not None else None,
+                         **source,**{v+"Repeated":z for v,z in target.items()}))
         live=[r for r in fresh[n["prepare"]:] if not r["screen"]&1]
         stats=distribution(live,["service","align","object16"])
         others.append(dict(arm=arm,label=label,record=sha(results/arm/label/"run.json"),

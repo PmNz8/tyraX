@@ -1,5 +1,11 @@
 # H2 stage 16 · Settlements in flight
 
+**Use C16b for play.** [Measurements, visual findings and decision](RESULTS.md) · [Build, play and reproduce](RESUME.md) · [Run and resource checks](results/checks16.json)
+
+At 96 m the market is recognizable about a kilometre out in the open approach. The game places 236 buildings across 30 settlements. The paired short routes cost 7.099 / 7.782 ms at 20 / 40 m/s on nominal PCSX2. Rare alignment waits and terrain pressure in the northwest remain open. No physical PS2 result is claimed.
+
+The following sections document the progression of the experiments. Use the anchored C16b catalogue and the C16b hashes in the recovery guide for play. Earlier builds and catalogues are research controls.
+
 This experiment builds on the verified optical baseline in [RESUME.md](RESUME.md). The input art and captured game images stay with the owner. The supplied Fantasy set has 25 metre-scale families with a common floor at local Y = 0, three separately authored meshes each and one opaque 256 × 256 atlas. Some overhangs shift the centre of the bounds. Keep the original shared pivot across levels. The 25 families sum to 3,960 / 1,935 / 478 triangles. The GLB and OBJ checks cover every ordered triangle corner including UVs, winding, node transform, embedded texture and material. There are 244 different palette indices. Reversing the GS palette permutation reproduces every colour in the stage 15 RGBA32 village atlas.
 
 ## Incremental allowance fixed before rendering trials

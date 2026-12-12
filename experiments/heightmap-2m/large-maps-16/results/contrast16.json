@@ -1,0 +1,294 @@
+{
+  "aligned": [
+    {
+      "accepted": 93,
+      "after": 93,
+      "before": 93,
+      "different": {},
+      "label": "shuttle-swap_10_1_3_1999",
+      "unmatchedPair": [],
+      "unpaired": []
+    },
+    {
+      "accepted": 96,
+      "after": 96,
+      "before": 96,
+      "different": {},
+      "label": "soar-swap_10_1_3_1999",
+      "unmatchedPair": [],
+      "unpaired": []
+    },
+    {
+      "accepted": 60,
+      "after": 60,
+      "before": 60,
+      "different": {},
+      "label": "fort-swap_10_1_3_1999",
+      "unmatchedPair": [],
+      "unpaired": []
+    },
+    {
+      "accepted": 22,
+      "after": 22,
+      "before": 22,
+      "different": {},
+      "label": "dense-swap_10_1_3_1999",
+      "unmatchedPair": [],
+      "unpaired": []
+    },
+    {
+      "accepted": 11,
+      "after": 11,
+      "before": 11,
+      "different": {},
+      "label": "reveal-swap_10_1_3_1999",
+      "unmatchedPair": [],
+      "unpaired": []
+    }
+  ],
+  "classes": {
+    "0to1": {
+      "changed": {
+        "mean": 67.29850746268657,
+        "p95": 358.49999999999955,
+        "p99": 504.6200000000001,
+        "peak": 533.0
+      },
+      "n": 67,
+      "strong": {
+        "mean": 18.776119402985074,
+        "p95": 68.69999999999996,
+        "p99": 80.0,
+        "peak": 80.0
+      },
+      "worst": [
+        "soar-swap_10_1_3_1999",
+        {
+          "box": [
+            296,
+            207,
+            311,
+            242
+          ],
+          "current": 79,
+          "distance": [
+            173.552
+          ],
+          "k": 1807,
+          "kind": "0to1",
+          "maxError": 117,
+          "pixels": 181,
+          "prior": 79,
+          "sites": [
+            [
+              83,
+              1,
+              0
+            ]
+          ],
+          "strong": 80
+        }
+      ]
+    },
+    "1to2": {
+      "changed": {
+        "mean": 67.94594594594595,
+        "p95": 122.0,
+        "p99": 168.20000000000022,
+        "peak": 217.0
+      },
+      "n": 111,
+      "strong": {
+        "mean": 22.10810810810811,
+        "p95": 54.0,
+        "p99": 64.20000000000005,
+        "peak": 85.0
+      },
+      "worst": [
+        "fort-swap_10_1_3_1999",
+        {
+          "box": [
+            409,
+            284,
+            431,
+            300
+          ],
+          "current": 7,
+          "distance": [
+            235.408
+          ],
+          "k": 321,
+          "kind": "1to2",
+          "maxError": 95,
+          "pixels": 217,
+          "prior": 7,
+          "sites": [
+            [
+              56,
+              2,
+              1
+            ]
+          ],
+          "strong": 85
+        }
+      ]
+    },
+    "edge": {
+      "changed": {
+        "mean": 3.267326732673267,
+        "p95": 7.0,
+        "p99": 9.0,
+        "peak": 10.0
+      },
+      "n": 101,
+      "strong": {
+        "mean": 2.792079207920792,
+        "p95": 6.0,
+        "p99": 8.0,
+        "peak": 10.0
+      },
+      "worst": [
+        "soar-swap_10_1_3_1999",
+        {
+          "box": [
+            250,
+            17,
+            252,
+            20
+          ],
+          "current": 92,
+          "distance": [
+            1460.454
+          ],
+          "k": 2029,
+          "kind": "edge",
+          "maxError": 124,
+          "pixels": 10,
+          "prior": 92,
+          "sites": [
+            [
+              135,
+              -1,
+              2
+            ]
+          ],
+          "strong": 10
+        }
+      ]
+    },
+    "multi": {
+      "changed": {
+        "mean": 41.333333333333336,
+        "p95": 52.9,
+        "p99": 53.78,
+        "peak": 54.0
+      },
+      "n": 3,
+      "strong": {
+        "mean": 24.333333333333332,
+        "p95": 30.8,
+        "p99": 30.96,
+        "peak": 31.0
+      },
+      "worst": [
+        "shuttle-swap_10_1_3_1999",
+        {
+          "box": [
+            235,
+            165,
+            294,
+            242
+          ],
+          "current": 65,
+          "distance": [
+            84.744,
+            1610.058
+          ],
+          "k": 982,
+          "kind": "multi",
+          "maxError": 122,
+          "pixels": 43,
+          "prior": 65,
+          "sites": [
+            [
+              75,
+              0,
+              1
+            ],
+            [
+              137,
+              2,
+              -1
+            ]
+          ],
+          "strong": 31
+        }
+      ]
+    }
+  },
+  "overall": {
+    "changed": {
+      "mean": 44.343971631205676,
+      "p95": 126.74999999999994,
+      "p99": 398.9299999999999,
+      "peak": 533.0
+    },
+    "n": 282,
+    "strong": {
+      "mean": 14.421985815602836,
+      "p95": 50.849999999999966,
+      "p99": 75.94999999999999,
+      "peak": 85.0
+    }
+  },
+  "photos": [
+    {
+      "frame": 7,
+      "input": "switchOld/fort-swap_10_1_3_1999",
+      "name": "kadry/przejscia/1to2-prior.png",
+      "sha256": "faeb3efb5fad499b498b2ef2faacc205f741f2d893e6bcf3ae6287c11ff08004"
+    },
+    {
+      "frame": 7,
+      "input": "switchC/fort-swap_10_1_3_1999",
+      "name": "kadry/przejscia/1to2-current.png",
+      "sha256": "55c40c8a3a6c500d8917c2a324c9ad910d60f488390e175a862e33084e46d122"
+    },
+    {
+      "frame": 92,
+      "input": "switchOld/soar-swap_10_1_3_1999",
+      "name": "kadry/przejscia/edge-prior.png",
+      "sha256": "b2634fe0096071e9aceaae6dc6c60442d4cb2d5f78bdcfd0089772f0c1c09756"
+    },
+    {
+      "frame": 92,
+      "input": "switchC/soar-swap_10_1_3_1999",
+      "name": "kadry/przejscia/edge-current.png",
+      "sha256": "3c6c9fa664dfabe2986518e760c30db666333e215f9b89e09cc57a8fe9485691"
+    },
+    {
+      "frame": 65,
+      "input": "switchOld/shuttle-swap_10_1_3_1999",
+      "name": "kadry/przejscia/multi-prior.png",
+      "sha256": "f3c3bc8f36c6891d527916c940c7b4b9cae98093a50da9d01d75a3f93c5af45d"
+    },
+    {
+      "frame": 65,
+      "input": "switchC/shuttle-swap_10_1_3_1999",
+      "name": "kadry/przejscia/multi-current.png",
+      "sha256": "77f6d12ecf1e3e487e9eac6ac457d78cf1b24678d341f4bd210e8dae9ffb5445"
+    },
+    {
+      "frame": 79,
+      "input": "switchOld/soar-swap_10_1_3_1999",
+      "name": "kadry/przejscia/0to1-prior.png",
+      "sha256": "ba0c7a39f656df6060dfb82f1444774093e3989576661b942a974fa308f6b55f"
+    },
+    {
+      "frame": 79,
+      "input": "switchC/soar-swap_10_1_3_1999",
+      "name": "kadry/przejscia/0to1-current.png",
+      "sha256": "c7dcbd3a24bef08ec53a42ecf80aa6611d7d6eba62a89ca305ef9a2aac59e07c"
+    }
+  ]
+}

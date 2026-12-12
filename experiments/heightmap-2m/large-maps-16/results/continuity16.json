@@ -1,0 +1,157 @@
+{
+  "cases": 52,
+  "exceptions": [
+    {
+      "arm": "CX",
+      "examples": [
+        {
+          "closestBoundary": 3.602965080062859e-05,
+          "distance": 169.515370760051,
+          "ee": 2,
+          "host": 0,
+          "k": 426,
+          "site": 13
+        }
+      ],
+      "label": "swivel-q1_10_1_3",
+      "rounded": false,
+      "sources": [
+        "2dd4ea842129e9fe4b65a85bc9ad7b74f751dc3cd5428a68e7cca9f7e9f2da19",
+        "2ebc0d0dcbd532c486c142ce9bd3e475114db81f5a887f5bb49366f00fafb065"
+      ],
+      "stats": {
+        "beyond1cm": 0,
+        "differentFrames": 1,
+        "disagreements": 1,
+        "frames": 1000,
+        "groupChecks": 30000,
+        "groupCountDifferences": 0,
+        "held": 72,
+        "heldChanges": 0,
+        "heldWithBuildings": 72,
+        "live": 923,
+        "onOffABA": 0,
+        "siteChecks": 236000,
+        "skipped": 0,
+        "submitted": 15088,
+        "switches": 7,
+        "tierABA": 0
+      },
+      "version": 2
+    },
+    {
+      "arm": "CX",
+      "examples": [
+        {
+          "closestBoundary": 0.0006855172214272898,
+          "distance": 104.90870797041346,
+          "ee": 2,
+          "host": 0,
+          "k": 521,
+          "site": 8
+        }
+      ],
+      "label": "pan-q1_10_1_3",
+      "rounded": false,
+      "sources": [
+        "297cc97ab7e5bb98068b702ee895e898c8ab4ca595cde4365ad3319ea5b9f30a",
+        "450d98d2776c6ef111531c7310d432de2334234d098a9ab49e7c52f74273af86"
+      ],
+      "stats": {
+        "beyond1cm": 0,
+        "differentFrames": 1,
+        "disagreements": 1,
+        "frames": 990,
+        "groupChecks": 29700,
+        "groupCountDifferences": 0,
+        "held": 150,
+        "heldChanges": 0,
+        "heldWithBuildings": 150,
+        "live": 902,
+        "onOffABA": 0,
+        "siteChecks": 233640,
+        "skipped": 0,
+        "submitted": 18250,
+        "switches": 10,
+        "tierABA": 0
+      },
+      "version": 2
+    },
+    {
+      "arm": "tripC",
+      "examples": [
+        {
+          "closestBoundary": 0.00013171688058832842,
+          "distance": 79.00013171688059,
+          "ee": 1,
+          "host": 2,
+          "k": 15911,
+          "site": 64
+        }
+      ],
+      "label": "long20-q1_10_1_3",
+      "rounded": false,
+      "sources": [
+        "74a0bd9948ed5a41a31fb0334461fb97ff770d12a18b85df3f5f18409f682894",
+        "5bb9c3e850f41755af7f309db52e6bdba3c40644b39cf11b28de85eadfde5997"
+      ],
+      "stats": {
+        "beyond1cm": 0,
+        "differentFrames": 1,
+        "disagreements": 1,
+        "frames": 20055,
+        "groupChecks": 601650,
+        "groupCountDifferences": 0,
+        "held": 322,
+        "heldChanges": 0,
+        "heldWithBuildings": 322,
+        "live": 19875,
+        "onOffABA": 0,
+        "siteChecks": 4732980,
+        "skipped": 0,
+        "submitted": 766302,
+        "switches": 299,
+        "tierABA": 0
+      },
+      "version": 2
+    }
+  ],
+  "rounded": {
+    "beyond1cm": 0,
+    "differentFrames": 0,
+    "disagreements": 0,
+    "frames": 121066,
+    "groupChecks": 3631980,
+    "groupCountDifferences": 0,
+    "held": 16587,
+    "heldChanges": 0,
+    "heldWithBuildings": 5328,
+    "live": 115251,
+    "onOffABA": 1,
+    "siteChecks": 28571576,
+    "skipped": 0,
+    "submitted": 2497151,
+    "switches": 1297,
+    "tierABA": 0
+  },
+  "roundedExceptions": [],
+  "sums": {
+    "beyond1cm": 0,
+    "differentFrames": 3,
+    "disagreements": 3,
+    "frames": 121066,
+    "groupChecks": 3631980,
+    "groupCountDifferences": 0,
+    "held": 16587,
+    "heldChanges": 0,
+    "heldWithBuildings": 5328,
+    "live": 115251,
+    "onOffABA": 1,
+    "siteChecks": 28571576,
+    "skipped": 0,
+    "submitted": 2497151,
+    "switches": 1297,
+    "tierABA": 0
+  },
+  "version": 2
+}

@@ -146,6 +146,32 @@ def offline(path):
     save_json(RESULTS/"offline16.json",report)
 
 
+def replay_members(root):
+    # Repeats live outside the timing populations and cannot satisfy an
+    # ordinary matrix slot. Keep the emulator logs with the timing evidence.
+    game=root/"game"
+    cfg="data/PCSX2/inis/PCSX2.ini"
+    expected=read_json(RESULTS/"SOURCES.json")
+    active=set()
+    for path in sorted((game/"results").glob("*/*/run.json")):
+        arm,label=path.parent.parts[-2:]
+        active.add((arm,label))
+        run=read_json(path)
+        case=game/"runs"/arm/label
+        assert run["profile"]==expected["profile"] and run["elf"]==expected["builds"][arm]["elf"]
+        assert run["disc"] in (expected["baseline"]["sha256"],expected["disc"]["sha256"])
+        if label!="disc":
+            assert arm in ("CX","C16") and not int(run["config"].split()[-1])
+            for key in ("H6.bin","H16.bin"):
+                with gzip.open(path.parent/(key+".gz"),"rb") as f:assert digest_stream(f)==sha(case/"elf"/key)
+        for rel in (cfg,"emulog.txt","elf/H6.cfg","stdout.txt"):
+            if (case/rel).is_file():yield f"recovery/runs/{arm}/{label}/{rel}",case/rel
+    assert len(active)==7 and ("minC","disc") in active
+    for rel in (cfg,"emulog.txt"):
+        yield "recovery/pad-standalone/"+rel,game/"pad-standalone"/rel
+    for name in ("independent.log","controller-check.log"):yield "recovery/"+name,root/name
+
+
 def current(work,recovery,publishing,docs):
     data=work/"results"
     verifyRoot=recovery/"odzysk"
@@ -175,6 +201,7 @@ def current(work,recovery,publishing,docs):
         yield "B15/"+name,GATE/name
     yield from folder(GATE/"replay/results","B15/results")
     yield from folder(verifyRoot/"game/results","recovery/results")
+    yield from replay_members(verifyRoot)
     yield from folder(OUT/"media","media")
     yield from folder(docs,"reader")
     for p in (OUT.parent/"START_PL.md",OUT.parent/(TAG+"_instrukcja.md"),OUT.parent/(TAG+"_RAPORT_PL.md"),

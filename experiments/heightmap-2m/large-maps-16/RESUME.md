@@ -171,3 +171,46 @@ Get-FileHash -LiteralPath "$r/game/candidate.iso"
 The [portable build](results/portable16.json) passed with an initial PATH restricted to Windows components. The setup script prepended the extracted compiler. `portable16.py` from the **current** checkout verifies the above two-program build, every extracted offline member, compiler and Python module locations, authored resource regeneration and the entire DVD. Invoke it from the current stage with the same environment and Python options. For a full rebuild use `--all` instead of `--art --dvd minC C16` in another empty directory, then run `verify16.py` as above. The two build variants write different receipt names.
 
 For an archival refresh, `archive16.py --offline DESTINATION` creates a new dependency zip from the existing authenticated assets. The immutable inputs, recovery checks and all run streams have different verification paths. Keep the delivery private.
+
+## Final visibility and accounting checks
+
+In the analysis directory after the timing matrix and media runs, use the following order. The first three commands start additional optical guests. Preserve their profiles separately from the six independent repeats. The analysis archive places those six repeated traces, the independent boot and the live PAD evidence under `recovery/`. It checks both binary streams of every repeat against the original uncompressed guest files. Each image probe uses capture-only data. Run the independent recovery and its six repeat routes as described above before any `repeat=` reductions. `$check` points to the separate recovery root. `rebuild16.json` and `portable16.json` are the independent checks produced above. Supply them to the analysis results directory before running the final consistency audit.
+
+~~~powershell
+py -3.14 -B edge16.py run check
+py -3.14 -B occlusion16.py run report
+py -3.14 -B readable16.py run report
+py -3.14 -B study16.py coverage "repeat=$check"
+py -3.14 -B waits16.py "repeat=$check"
+py -3.14 -B paired16.py final opening
+py -3.14 -B northwest16.py
+py -3.14 -B continuity16.py final
+py -3.14 -B clearance16.py
+py -3.14 -B envelope16.py extended
+py -3.14 -B evidence16.py
+py -3.14 -B ledger16.py
+py -3.14 -B record16.py runs
+py -3.14 -B audit16.py
+~~~
+
+`checks16.json` reconciles route samples, the complete timing population, read events, matched effects, the allocation ledger, exposure counts and the image and film digests. It binds the separate disc checks to the source records. Expect the [recorded result](results/checks16.json) only for the original inputs. A fresh emulator run can differ in page arrival, time, PAD feedback and exposure matching.
+
+## Audit the archived data without an emulator
+
+First check the outer digest and the private dependency hashes. Extract into a short, fresh path. Use the same `$z` and `$r` conventions as the offline rebuild above. This example needs the complete `C16b/results` directory, `media`, `recovery/checkout.zip`, the extracted build kit and the Python libraries. The optional archive-wide validation below reads the entire ZIP64 file. Set `$evidence` to the original large archive path before running the last command. The code only writes to the new extraction. Keep the original ZIP unchanged.
+
+~~~powershell
+$review = "$r/review"
+Copy-Item -LiteralPath "$r/bundle/kit" -Destination $review -Recurse -ErrorAction Stop
+py -3.14 -S -B -m zipfile -e "$z/recovery/checkout.zip" "$review/analysis16"
+Set-Location -LiteralPath "$r/bundle/kit/large-maps-16"
+. ./environment16.ps1 -WorkDirectory "$z/C16b" -WorkspaceRoot $r -RecoveryRoot "$r/local"
+$env:PYTHONPATH = "$r/modules;$env:PYTHONPATH"
+Set-Location -LiteralPath "$review/analysis16"
+$before = (Get-FileHash "$env:H9_RESULTS/checks16.json").Hash
+py -3.14 -S -B audit16.py
+if ($LASTEXITCODE -ne 0 -or (Get-FileHash "$env:H9_RESULTS/checks16.json").Hash -ne $before) { throw 'Evidence mismatch' }
+py -3.14 -S -B archive16.py --validate $evidence
+~~~
+
+To derive the coverage and stability tables again, also extract the raw GS streams from `C16b/runs`. In a separate extraction run `visibility16.py depth changes`, `edge16.py check`, `occlusion16.py report`, `readable16.py report` and `study16.py coverage` before the audit. The analysis uses the same MinGW and map inputs as the offline rebuild. The Polish offline viewer is generated with `py -3.14 -S -B "$z/reader/podglad.py"` in this environment.

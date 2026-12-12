@@ -1,0 +1,80 @@
+[
+  {
+    "arm": "C16",
+    "cluster": "Wind",
+    "corners": 66,
+    "idPixels": 0,
+    "k": 485,
+    "label": "pad_10_1_3",
+    "level": 2,
+    "name": "Windmill",
+    "photos": [
+      {
+        "frame": 1,
+        "input": "idC/pad_10_1_3_1485",
+        "name": "kadry/przejscia/list-485-idC.png",
+        "sha256": "72b857ec32f314bad3c291515d86407dd7b247a90df148d45585b1fd74e23d84"
+      },
+      {
+        "frame": 1,
+        "input": "CX/pad_10_1_3_1485",
+        "name": "kadry/przejscia/list-485-CX.png",
+        "sha256": "9f62c61041ad5ef41409221444f5f2e053492aaf2207aaf0c1431c7c8eec8208"
+      }
+    ],
+    "site": 45,
+    "steps": [
+      {
+        "boundsDistance": 408.4622868266125,
+        "k": 484,
+        "maxXYZ": [
+          -243.48794273124568,
+          130.54910420974468,
+          342.295220397972
+        ],
+        "minXYZ": [
+          -254.9121129684204,
+          116.1870699473443,
+          331.8923493472945
+        ],
+        "outsideByPixels": 19.48794273124568,
+        "planeClearance": -14.9152278881229,
+        "submittedLevel": -1
+      },
+      {
+        "boundsDistance": 408.0361698251427,
+        "k": 485,
+        "maxXYZ": [
+          -226.19036903426021,
+          130.58126117048977,
+          348.32452660029605
+        ],
+        "minXYZ": [
+          -237.0842874515226,
+          116.47440322208101,
+          337.9482771298178
+        ],
+        "outsideByPixels": 2.1903690342602147,
+        "planeClearance": 0.2851162158221996,
+        "submittedLevel": 2
+      },
+      {
+        "boundsDistance": 407.45666829989733,
+        "k": 486,
+        "maxXYZ": [
+          -226.62655684571226,
+          130.70214796613212,
+          347.66095783689565
+        ],
+        "minXYZ": [
+          -237.54570451114495,
+          116.56778756214588,
+          337.2847083664174
+        ],
+        "outsideByPixels": 2.6265568457122583,
+        "planeClearance": -0.09727060380464536,
+        "submittedLevel": -1
+      }
+    ]
+  }
+]

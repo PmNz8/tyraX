@@ -1,0 +1,342 @@
+{
+  "budget": {
+    "arms": {
+      "bareB": 14,
+      "bareBX": 3,
+      "minB": 9,
+      "minC": 22,
+      "minCX": 10
+    },
+    "capacity": 3584,
+    "gs": 2802688,
+    "process": 6541312,
+    "terrain": 4188909
+  },
+  "builds": 58,
+  "frames": 7480,
+  "images": {
+    "artInputs": 229,
+    "frames": 528,
+    "linked": 429,
+    "linkedSums": {
+      "groups50and3": 1291,
+      "submitted": 15150,
+      "totalTriangles": 546340,
+      "visible": 13298,
+      "zeroPixel": 1852,
+      "zeroPixelTriangles": 50161
+    },
+    "mixedExcluded": 1579,
+    "pixels": 4393217,
+    "switchPairs": 282
+  },
+  "interrupted": 0,
+  "launches": 345,
+  "matched": {
+    "jointCut": 23348,
+    "jointPlan": 23348,
+    "n": 23348,
+    "pose": 23348,
+    "triplets": 22
+  },
+  "memory": 58,
+  "movies": {
+    "distinctSteps": 2880,
+    "files": {
+      "01-lot-96m-B15-C16.mp4": {
+        "arm": [
+          "compareB",
+          "CX"
+        ],
+        "avg_frame_rate": "20000/1001",
+        "bytes": 51057760,
+        "codec_name": "h264",
+        "duration": "33.033000",
+        "height": 448,
+        "nb_read_frames": "660",
+        "pix_fmt": "yuv420p",
+        "route": "soar",
+        "sha256": "9b3272f0c569057a2dcc46ee84258efe30ff65b1a3355adc7f19c58a40454752",
+        "start": 150,
+        "stride": 3,
+        "width": 896
+      },
+      "01-lot-96m-C16.mp4": {
+        "arm": [
+          "CX"
+        ],
+        "avg_frame_rate": "20000/1001",
+        "bytes": 25858645,
+        "codec_name": "h264",
+        "duration": "33.033000",
+        "height": 448,
+        "nb_read_frames": "660",
+        "pix_fmt": "yuv420p",
+        "route": "soar",
+        "sha256": "c608f83324638af654be7507345a10a58f4fe047e20d1eaf68582e8e7573b178",
+        "start": 150,
+        "stride": 3,
+        "width": 448
+      },
+      "02-rynek-i-powrot-B15-C16.mp4": {
+        "arm": [
+          "compareB",
+          "CX"
+        ],
+        "avg_frame_rate": "20000/1001",
+        "bytes": 19299490,
+        "codec_name": "h264",
+        "duration": "19.369350",
+        "height": 448,
+        "nb_read_frames": "387",
+        "pix_fmt": "yuv420p",
+        "route": "shuttle",
+        "sha256": "32efcf0cd5e486429df8505e0386300ecb95ec73e9c249f6304a474176e8e099",
+        "start": 150,
+        "stride": 3,
+        "width": 896
+      },
+      "02-rynek-i-powrot-C16.mp4": {
+        "arm": [
+          "CX"
+        ],
+        "avg_frame_rate": "20000/1001",
+        "bytes": 9945416,
+        "codec_name": "h264",
+        "duration": "19.369350",
+        "height": 448,
+        "nb_read_frames": "387",
+        "pix_fmt": "yuv420p",
+        "route": "shuttle",
+        "sha256": "8f8a542da681b7660d748d14cb237560cb7a3c3694d5faee24d25e0da09b31d6",
+        "start": 150,
+        "stride": 3,
+        "width": 448
+      },
+      "03-ladowanie-B15-C16.mp4": {
+        "arm": [
+          "compareB",
+          "CX"
+        ],
+        "avg_frame_rate": "20000/1001",
+        "bytes": 14316110,
+        "codec_name": "h264",
+        "duration": "15.515500",
+        "height": 448,
+        "nb_read_frames": "310",
+        "pix_fmt": "yuv420p",
+        "route": "land",
+        "sha256": "1e56d321854659e8fa579872d97e4ea0059e2d39052ac2df8d85b15ceb371223",
+        "start": 150,
+        "stride": 3,
+        "width": 896
+      },
+      "03-ladowanie-C16.mp4": {
+        "arm": [
+          "CX"
+        ],
+        "avg_frame_rate": "20000/1001",
+        "bytes": 7517334,
+        "codec_name": "h264",
+        "duration": "15.515500",
+        "height": 448,
+        "nb_read_frames": "310",
+        "pix_fmt": "yuv420p",
+        "route": "land",
+        "sha256": "1999dff888e0e71748203c113482cfcfa4d31e45aa543e28feb667bf0c86b724",
+        "start": 150,
+        "stride": 3,
+        "width": 448
+      },
+      "04-przelot-nad-fortem-B15-C16.mp4": {
+        "arm": [
+          "compareB",
+          "CX"
+        ],
+        "avg_frame_rate": "20000/1001",
+        "bytes": 27857986,
+        "codec_name": "h264",
+        "duration": "19.519500",
+        "height": 448,
+        "nb_read_frames": "390",
+        "pix_fmt": "yuv420p",
+        "route": "fort",
+        "sha256": "30375214cab4f5b8d8635e2dec482cd720381a09b1cfa78726ec1e9535267111",
+        "start": 150,
+        "stride": 3,
+        "width": 896
+      },
+      "04-przelot-nad-fortem-C16.mp4": {
+        "arm": [
+          "CX"
+        ],
+        "avg_frame_rate": "20000/1001",
+        "bytes": 14100149,
+        "codec_name": "h264",
+        "duration": "19.519500",
+        "height": 448,
+        "nb_read_frames": "390",
+        "pix_fmt": "yuv420p",
+        "route": "fort",
+        "sha256": "3c16af79a290ddf77592a8293d31546d7e09f0bba08c204f96c24f19788c996f",
+        "start": 150,
+        "stride": 3,
+        "width": 448
+      },
+      "05-trasa-40-B15-C16.mp4": {
+        "arm": [
+          "filmB",
+          "C16"
+        ],
+        "avg_frame_rate": "15000/1001",
+        "bytes": 21545340,
+        "codec_name": "h264",
+        "duration": "19.819800",
+        "height": 448,
+        "nb_read_frames": "297",
+        "pix_fmt": "yuv420p",
+        "route": "speed40",
+        "sha256": "3bdea7fa8a64616d8f73be287fbd8fd353daa1bcd8644fa6466178392872b50f",
+        "start": 180,
+        "stride": 4,
+        "width": 896
+      },
+      "06-spacer-C16.mp4": {
+        "arm": [
+          "CX"
+        ],
+        "avg_frame_rate": "15000/1001",
+        "bytes": 6810805,
+        "codec_name": "h264",
+        "duration": "19.819800",
+        "height": 448,
+        "nb_read_frames": "297",
+        "pix_fmt": "yuv420p",
+        "route": "walkway",
+        "sha256": "d4cd506b2c2f676bc791511fad1782193294cfa90e370c1031d4791a11bdac07",
+        "start": 152,
+        "stride": 4,
+        "width": 448
+      },
+      "07-za-grzbietem-C16.mp4": {
+        "arm": [
+          "CX"
+        ],
+        "avg_frame_rate": "15000/1001",
+        "bytes": 4671487,
+        "codec_name": "h264",
+        "duration": "11.478133",
+        "height": 448,
+        "nb_read_frames": "172",
+        "pix_fmt": "yuv420p",
+        "route": "reveal",
+        "sha256": "36cbd7ba753f9bb8bb943ff28dc13851d3ee9d8737d160e1931b14ee4ff56674",
+        "start": 152,
+        "stride": 4,
+        "width": 448
+      },
+      "08-panorama-C16.mp4": {
+        "arm": [
+          "CX"
+        ],
+        "avg_frame_rate": "15000/1001",
+        "bytes": 8434513,
+        "codec_name": "h264",
+        "duration": "14.014000",
+        "height": 448,
+        "nb_read_frames": "210",
+        "pix_fmt": "yuv420p",
+        "route": "pan",
+        "sha256": "46db192e9b83f0282cf7a06925ad6f7fd5c89278a3e09b0117e4678e98209bc3",
+        "start": 152,
+        "stride": 4,
+        "width": 448
+      },
+      "09-gesta-zabudowa-C16.mp4": {
+        "arm": [
+          "CX"
+        ],
+        "avg_frame_rate": "15000/1001",
+        "bytes": 5306221,
+        "codec_name": "h264",
+        "duration": "10.477133",
+        "height": 448,
+        "nb_read_frames": "157",
+        "pix_fmt": "yuv420p",
+        "route": "dense",
+        "sha256": "61d8dd6e951507eceb5758000f22c98df8679846062af5d0ecebe3139935643f",
+        "start": 152,
+        "stride": 4,
+        "width": 448
+      }
+    },
+    "matchedPairs": 2044,
+    "routes": 9
+  },
+  "population": {
+    "geometry": 161,
+    "morph": {
+      "largestAbsDelta": 0.0,
+      "matches": 22416,
+      "routes": 18
+    },
+    "switches": {
+      "frames": 1254,
+      "siteEvents": 1281
+    },
+    "timed": 146,
+    "travelAndOptics": {
+      "B15": {
+        "busyUpdates": 8563,
+        "bytes": 36427776,
+        "cancel": 77,
+        "evictions": 322,
+        "faults": [
+          "fault_10_1_3"
+        ],
+        "installedBytes": 34953216,
+        "installs": 1851,
+        "invalid": 1,
+        "lateReads": 77,
+        "missingEnd": 0,
+        "pendingEnd": 0,
+        "reads": 1929,
+        "runs": 52
+      },
+      "C16": {
+        "busyUpdates": 8565,
+        "bytes": 36427776,
+        "cancel": 77,
+        "evictions": 322,
+        "faults": [
+          "fault_10_1_3"
+        ],
+        "installedBytes": 34953216,
+        "installs": 1851,
+        "invalid": 1,
+        "lateReads": 77,
+        "missingEnd": 0,
+        "pendingEnd": 0,
+        "reads": 1929,
+        "runs": 52
+      }
+    }
+  },
+  "recoveryDisc": "dab04801045b543a22a80af133f33ab461d89ad03109cac275aefdf96cd38e3c",
+  "repetitions": {
+    "count": 13894,
+    "identicalOutsideAlign": 4,
+    "identicalVillage": 4,
+    "late": 0,
+    "lost": 0,
+    "matched": 4,
+    "originalIncidents": 4,
+    "replayed": 4,
+    "runs": 6
+  },
+  "views": {
+    "nativePNG": 155,
+    "probes": 466,
+    "withoutActor": 504
+  }
+}
