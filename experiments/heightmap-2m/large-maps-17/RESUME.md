@@ -86,6 +86,8 @@ Run [the parent control](parentcheck17.ps1) once after the offline rebuild. It v
 
 The [qualification receipt](qualification17.py) re-reads both original controller logs and snapshot digests. It counts fast movement from valid moving samples in either program and compares the emulator, profile, firmware and medium with the timed evidence. The view-group table cross-checks the passed, failed, empty and correct counts against each raw oracle result. It retains the weakest single view in each full-scene group. The ratio of total correct rays to total hits can hide a weaker view.
 
+It also reopens both sets of per-view ray counts for every strict full-scene timing pair. The `matchedViews` record separates empty reference views and reports mismatches in each of three counts per update. These are hits on the source terrain, G95 geometric credits and stricter M1 credits. G95 allows either sign of the valid step marker. The M1 oracle requires a positive marker as well, so an unsettled surface can pass G95 and lose M1 credit. This is separate from running the controller at every update. Equal counts per view do not establish equality at every ray.
+
 [Check every embedded foundation](anchors17.py) after the rebuild, even without PCSX2. This reads all 26 release and control executables and verifies the packed library against the parent digest. It decodes the points, triangles, site levels and transform fields from the actual PLAY bytes. On each regular terrain grid it tests bottom vertices and splits the lower edges at all grid and anti-diagonal crossings. The minimum along each affine piece occurs at an endpoint. This covers the full catalogue on static grids. [Replaying contact](contact17.py) addresses the separate question of coverage on the actual emitted cuts and intermediate morphs seen by the moving camera. See the [complete static record](results/anchors17.json).
 
 An optional partial memory ledger exports completed rows and defers the total until the matched pressure builds establish common sizes. Use the complete ledger for decisions.
@@ -138,7 +140,7 @@ py -3.14 -S -B -u archive17.py "$root/archives" generated fields evidence captur
 The first selected build exposed a colour change on the northwest approach when the planner held a grid at phase 16 while the triangle budget omitted it. Pause a qualification between optical jobs with a file named `hold17` in the work directory. The observer stops between batches if it sees `stop-observer`. Remove those files before resuming the same directory. To reproduce the separate check after restoring the release, use a fresh shell in the stage directory.
 
 ~~~powershell
-. ./environment17.ps1 -Root $root -NorthwestProbe
+. ./environment17.ps1 -Root $root -NorthwestProbe -Pcsx2Dir $emulator17
 py -3.14 -S -B -u pressure17.py prepare
 py -3.14 -S -B -u pressure17.py
 ~~~
@@ -161,6 +163,10 @@ The world projection check measures all 536,870,912 native triangle lifts and th
 
 ## Check the selected build
 
+Use the [C17c manifest](results/release.json) and [full rebuild procedure](#full-selected-release) for the playable disc. The [verification script](seal17.py) checks the selected build against its generated units, program bytes, offline products and disc images. The final public tree also contains validation and documentation added after the measured program source.
+
+### Earlier screening manifests
+
 The C17b screen used `1d24255e7f82df1e48b9e1964769c2142c3e33ed`. Use [release-b.json](results/release-b.json) to identify its results. [release-a.json](results/release-a.json) records the superseded C17a screen. The two manifests have identical hashes for the parent programs, parent disc and 25 offline products. Their program hashes and optical images differ. The C17b manifest covers 738 generated source units across 17 executables, including the pressure probes. For C17b the verification reports the DVD digest `12c0ed6af734873cd813dd6b33bc75c738d4d4daf568be740072a65112611e61` and the product digest `66d0dd1963904526ab10f570b3ab6f18e984142318f48ddaef33fae8b3abb588`.
 
 ## Check a shadow from the playable spawn
@@ -178,7 +184,7 @@ For the additional wall-clock check, use a separate clean build, run `disc17.py`
 The supplementary GS probes follow the two largest baked differences on the southwest turn, a close transition on the northeast turn and both original northwest screening sites. Run them after the main matrix in a separate directory. These jobs are not speed samples.
 
 ~~~powershell
-. ./environment17.ps1 -Root $root -FocusProbe
+. ./environment17.ps1 -Root $root -FocusProbe -Pcsx2Dir $emulator17
 py -3.14 -S -B -u focus17.py "$root/final" prepare
 py -3.14 -S -B -u focus17.py "$root/final" acquire measure
 ~~~
@@ -190,7 +196,7 @@ py -3.14 -S -B -u focus17.py "$root/final" acquire measure
 The following extra checks retain the data from the original pass. Run [the motion replay](stability17.py) first. Use the same probe directory prepared above, then a different clean rebuild root for confirmation. Supply the actual emulator directory when restoring an optical environment.
 
 ~~~powershell
-. ./environment17.ps1 -Root $root -FocusProbe
+. ./environment17.ps1 -Root $root -FocusProbe -Pcsx2Dir $emulator17
 py -3.14 -S -B -u events17.py "$root/final" prepare
 py -3.14 -S -B -u events17.py "$root/final" acquire measure
 py -3.14 -S -B -u exposures17.py
@@ -203,14 +209,14 @@ $first17 = $root
 # Produce another clean build using the same five inputs.
 $second = 'E:/H17repeat'
 ./rebuild17.ps1 -Root $second -Owner $owner -Portable
-. ./environment17.ps1 -Root $second
+. ./environment17.ps1 -Root $second -Pcsx2Dir $emulator17
 py -3.14 -S -B -u disc17.py
 py -3.14 -S -B -u walkthrough17.py --realtime
 py -3.14 -S -B -u recheck17.py "$first17/final" acquire
 py -3.14 -S -B -u cost17.py --partial
 py -3.14 -S -B -u recheck17.py "$first17/final" measure
 py -3.14 -S -B -u threshold17.py --partial
-. ./environment17.ps1 -Root $first17
+. ./environment17.ps1 -Root $first17 -Pcsx2Dir $emulator17
 py -3.14 -S -B -u supplement17.py "$first17/focus17" "$second/final"
 ~~~
 
@@ -253,7 +259,7 @@ For a second check of the C16b controller launch in the clean recovery, run `./p
 The separate [transfer screen](riseprobe17.py) starts from a verified C17b recovery and uses the same candidate disc. All four probes share one measured pair of recompiled control programs. The script checks their SHA-256 values against the release. To reproduce this historical test, first use the portable rebuild driver from Git commit `abce452da2c4d98b22483df4688fcad6d17cbd5c` in a separate root. That creates the verified C17b inputs under its final directory. Return to this directory for the commands below, with `$root` pointing to the C17b recovery. Use a fresh probe directory and stop any other optical experiment first.
 
 ~~~powershell
-. ./environment17.ps1 -Root $root -TransferProbe
+. ./environment17.ps1 -Root $root -TransferProbe -Pcsx2Dir $emulator17
 py -3.14 -S -B -u riseprobe17.py "$root/final" prepare samples costs validate pixels
 py -3.14 -S -B -u riseprobe17.py "$root/final" --growth prepare samples costs validate pixels
 py -3.14 -S -B -u riseprobe17.py "$root/final" --inline prepare samples costs validate pixels

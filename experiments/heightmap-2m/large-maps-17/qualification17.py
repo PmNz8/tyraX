@@ -6,11 +6,12 @@ defined by its original labels. See the accompanying tables for exclusions.
 """
 from collections import Counter
 import csv
+import gzip
 import json
 import re
 import numpy as np
 from bake17 import BASE, HERE, BAKE, sha
-from cost17 import GAME, MAIN, OUT, MS
+from cost17 import GAME, MAIN, OUT, MS, at
 from matrix17 import GROUPS, ORACLE, PROOF, RESULTS, WORK, medium, plan, ready, read_json, save
 from reappearance17 import ISOLATED
 
@@ -252,6 +253,48 @@ def view_groups(quality, allow_partial=False):
     return summaries
 
 
+def paired_quality():
+    """Compare both independent ray counts at exactly the main timed pairs."""
+    def observations(arm, label):
+        name = RESULTS/'rays'/arm/(label+'.json.gz')
+        with gzip.open(name, 'rb') as f:
+            obs = json.load(f)
+        result = {v['k']:v for v in obs}
+        assert len(result)==len(obs)
+        return result
+
+    total = Counter()
+    for pair in table('paired'):
+        if pair['group'] not in MAIN or pair['parts']!='3':
+            continue
+        a,b,label = pair['reference'], pair['arm'], pair['label']
+        x,i = at(a,label)
+        y,j = at(b,label)
+        n = min(len(x), len(y))
+        valid = (x[:n,2]==1) & (y[:n,2]==1) & (i[:n,2]!=np.void(bytes(16)))
+        valid &= (i[:n]==j[:n]).all(axis=1)
+        assert int(valid.sum())==int(pair['matched'])
+        left,right = observations(a,label), observations(b,label)
+        total['jobs']+=1
+        for k in np.flatnonzero(valid):
+            va,vb = left[k],right[k]
+            assert not va['panel'] and not vb['panel']
+            total['matched']+=1
+            total['empty']+=int(not va['hits'] and not vb['hits'])
+            for col in ('hits','good','full'):
+                total[col+'Mismatch']+=int(va[col]!=vb[col])
+            for side,v in zip(SIDES,(va,vb)):
+                if not v['hits']:
+                    continue
+                total['scored'+side]+=1
+                total['g95Failed'+side]+=int(v['good']*100<95*v['hits'])
+                total['m1Failed'+side]+=int(v['full']*100<95*v['hits'])
+    assert total['jobs']==52
+    expected = read_json(OUT/'distributions.json')['mainMatched']
+    assert all(total['matched']==expected[side]['n'] for side in SIDES)
+    return dict(total)
+
+
 def coverage():
     tests = plan(ORACLE)
     assert len(table('stream'))==len(tests)
@@ -264,7 +307,7 @@ def coverage():
             failures={r['arm']+'/'+r['label']:int(r['failed']) for r in byside if int(r['failed'])},
             strictM1FailedMain=sum(int(r['otherM1Failed']) for r in byside if r['group'] in MAIN and r['parts']=='3'))
     return dict(oracleRuns=len(tests),mainG95=read_json(OUT/'G95.json'),checks=cells,viewGroups=view_groups(quality),
-                selectedCuts=topology(),contact=read_json(OUT/'contact.json'),
+                matchedViews=paired_quality(),selectedCuts=topology(),contact=read_json(OUT/'contact.json'),
                 visibility=read_json(OUT/'visibility-id17.json'),
                 readmission=read_json(OUT/'readmission17.json'),
                 eviction=columns(read_json(OUT/'returns.json'),'installs unique evictions rereads fineRereads mismatches'))
