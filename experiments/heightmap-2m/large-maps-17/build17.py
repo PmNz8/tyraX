@@ -223,14 +223,21 @@ def tuning(units,trial):
     else:raise KeyError(trial)
 
 def link17(native,folder,b,path,mip):
-    if not mip:return native.build(folder,12,3,b['validation'],path)
     import inspect
     # Preserve the measured SDK, VU programs, library and all build flags.
     # Only the terrain sampling hook participates in this extra link step.
     name='_ZN4Tyra21StaPipQBufferRenderer14sendObjectDataEPNS_9StaPipBagEPNS_4M4x4EPNS_26RendererCoreTextureBuffersE'
     if (folder/'src/bounds17.hpp').exists():
         name+=',--wrap=_ZN4Tyra21StapipBagBBoxesCacher9getBBoxesEPKNS_4Vec4ERKjS5_S5_S5_'
-    src=change(inspect.getsource(native.build),'    if check:',f"    link.insert(0,'-Wl,--wrap={name}')\n    if check:")
+    src=inspect.getsource(native.build)
+    if mip:
+        src=change(src,'    if check:',f"    link.insert(0,'-Wl,--wrap={name}')\n    if check:")
+    # GCC's __FILE__ in assertions embeds absolute names even after strip.
+    # Preserve the measured string literals without reading anything there.
+    original=r'E:\TyraX-PR20-restore\Etap17\final\build'+'\\'+folder.name
+    if str(folder)!=original:
+        remap='-fmacro-prefix-map='+str(folder)+'='+original
+        src=change(src,'    def run(*cmd):',f'    flags.append({remap!r})\n    def run(*cmd):')
     scope=dict(vars(native))
     exec(compile(src,'<link17>','exec'),scope)
     return scope['build'](folder,12,3,b['validation'],path)
