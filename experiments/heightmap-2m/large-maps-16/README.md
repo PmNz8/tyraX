@@ -123,3 +123,9 @@ The GS comparisons for model transitions keep only pairs with matching camera an
 `occlusion16.py` compares the original marker run with an additional marker run using parts 2, which leaves buildings and terrain active and disables the dragon. It requires two consecutive matching views, cuts and submitted building lists. The comparison separates fragments hidden behind the dragon from other zero-pixel objects. It also checks the independent visibility rays and counts mismatches. The roof and centre rays sample a few points. An unobstructed ray through a point does not guarantee pixel coverage in the rasterizer.
 
 `linked16.csv` joins marker captures to **separate timed runs** with no readback. A nonzero group contains at least one identified pixel. `groups50and3` is an additional descriptive count of settlements with at least 50 marked pixels across at least three surviving buildings. Both measures require ordinary image inspection for interpretation.
+
+## Clearance and portable release
+
+`clearance16.py` checks the complete full-scene timing population after `strata16.py final`. Find a sphere containing every authored dragon vertex across 90 poses. Linear interpolation and crossfades stay inside the sphere. The flight and banking transforms preserve its radius. Include another 3 cm for rounding. Test the actual eye point and actor origin against all 236 joint boxes, including culled sites. Verify the enclosure of all 708 transformed meshes before using the boxes. This test checks discrete positions on the chosen routes. It cannot certify arbitrary player actions between or outside the measured positions.
+
+`chart16.py` renders the public numerical figure using the fixed-view ID counts and paired level costs. It reads no image pixels. For a fully local build using only the archived maps and tools see [the portable recipe](RESUME.md#build-on-another-drive).

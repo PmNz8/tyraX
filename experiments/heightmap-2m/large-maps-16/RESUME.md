@@ -30,7 +30,7 @@ The [verified baseline](results/gate.json) reproduced both ELFs and the complete
 
 The [source manifest](results/SOURCES.json) identifies the measured source, generated unit archive, program builds, scene variants, sector layouts and SHA-256 values. The 58 build receipts cover all controls and trials. The selected C16b source is `47de9c55069e953f35d32b6c97e734bf2adaf316`. The previous set at `d62d0eb77afbeff0cf1ab7843b63b798e14b2395` is C16a. The supported foundations in C16b use the same timed EE program with a new packed placement table. The unit archive contains source only. The public JSON files document the private inputs. The PR contains no model, game texture, BIOS or disc image.
 
-The owner copy of `odtworzenie.zip` is in `E:/TyraX-PR20-restore/Etap16`. A second copy is inside `TyraX_H2_duze_mapy_etap16_ANALIZA.zip`. Verify the archive hash against the release receipt before extracting into an empty directory. The private kit includes the 75 mesh pairs and shared atlas, the base scene, generated data, engine objects, headers, EE compiler, SDK subset, tool DLLs, launcher, boot and camera scripts and the exact code used to reproduce the measurements. The two large inputs are external.
+The owner copy of `odtworzenie.zip` is in `E:/TyraX-PR20-restore/Etap16`. A second copy is inside `TyraX_H2_duze_mapy_etap16_ANALIZA.zip`. Verify the archive hash against the release receipt before extracting into an empty directory. The private kit includes the 75 mesh pairs and shared atlas, the base scene, generated data, engine objects, headers, EE compiler, SDK subset, tool DLLs, launcher, boot and camera scripts and the exact code used to reproduce the measurements. The two large inputs are external to the build kit. Both are also inside the separate private offline archive.
 
 | Relative to E:/TyraX-PR20-restore | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -122,7 +122,7 @@ py -3.14 -B record16.py runs
 
 ## Offline dependency check
 
-The owner folder and `TyraX_H2_duze_mapy_etap16_ANALIZA.zip` also contain [the CPython 3.14 library snapshot](results/modules16.json) as `python314.zip`. Only its receipt ships publicly. It contains the original Windows x64 NumPy and Pillow runtime files and their licences, checked against their distribution metadata. It excludes user configuration, unrelated packages and local launchers. The SHA-256 is `a49a678da262a4a7e8e03620987e5c1b9b10113080f7e28e527a95815180be9a`. The interpreter, the two large map inputs and the external native toolchain remain prerequisites.
+The owner folder and `TyraX_H2_duze_mapy_etap16_ANALIZA.zip` also contain [the CPython 3.14 library snapshot](results/modules16.json) as `python314.zip`. Only its receipt ships publicly. It contains the original Windows x64 NumPy and Pillow runtime files and their licences, checked against their distribution metadata. It excludes user configuration, unrelated packages and local launchers. The SHA-256 is `a49a678da262a4a7e8e03620987e5c1b9b10113080f7e28e527a95815180be9a`. The interpreter is required. The additional offline archive described below can supply the map inputs and native compiler.
 
 After extracting the game kit and setting the environment with a new work directory, execute the following from the extracted stage directory. Provide the public receipts as in the earlier example. Including `-S` keeps global and user site-packages disabled. The [result](results/standalone-build16.json) reproduced both ELFs and regenerated all twelve release inputs. The compiler emits unused variable and function warnings in reduced variants. Preserve the compiler exit status when redirecting diagnostics under Windows PowerShell.
 
@@ -143,3 +143,31 @@ py -3.14 -B -c "from matrix16 import *; use_disc(True); launch('C16','speed20-q2
 Switch back to the full timing environment for `waits16.py repeat=PATH` and `study16.py repeat=PATH`, with PATH the parent of the separate recovery `game` directory.
 
 Run `py -3.14 -B paired16.py final opening` and `py -3.14 -B northwest16.py` after the standard timing matrix. The former also writes `routes16.csv`, `effect16.csv`, `largest16.csv`, `cold16.csv` and `init16.json`. The latter produces `nw16.csv` and `nwPairs16.json`. Keep the independent comparisons on the original gate DVD for q1 of the speed and edge routes. For q2 of the speed routes and the short market reversals use the candidate DVD.
+
+## Build on another drive
+
+The owner folder contains [the offline map and compiler archive](results/offline16.json). Its private copy is `offline16.zip` beside `odtworzenie.zip` in the analysis archive. It contains both large terrain inputs and the Windows MinGW-w64 C++ build tools and licences. The 1,862,568,257-byte file has SHA-256 `5260a37af7c369af916573b4ee823dc426d86230867828da4314f4b5f9531dc4`. Its internal `INDEX16.json` binds all 3,877 files. Verify it and the other hashes above before extracting. Use the same Windows Python 3.14 interpreter. A build does not require the emulator.
+
+Here `$z` is the root of the extracted owner analysis archive. For a smaller extraction take just the three top-level dependency archives and `recovery/receipts.zip`. Use a new directory for `$r`. To launch a guest later, supply the existing PCSX2 directory through `-Pcsx2Dir`. The stage's working tree is unnecessary for this build.
+
+~~~powershell
+$z = 'F:/A16'
+$r = 'F:/H16-local'
+if (Test-Path -LiteralPath $r) { throw 'Choose a new target for the offline restore' }
+New-Item -ItemType Directory -Path $r | Out-Null
+py -3.14 -S -B -m zipfile -e "$z/odtworzenie.zip" "$r/bundle"
+py -3.14 -S -B -m zipfile -e "$z/python314.zip" "$r/modules"
+py -3.14 -S -B -m zipfile -e "$z/offline16.zip" "$r/local"
+py -3.14 -S -B -m zipfile -e "$z/recovery/receipts.zip" "$r/receipts"
+Set-Location -LiteralPath "$r/bundle/kit/large-maps-16"
+. ./environment16.ps1 -WorkDirectory "$r/game" -WorkspaceRoot $r -RecoveryRoot "$r/local"
+$env:PYTHONPATH = "$r/modules;$env:PYTHONPATH"
+py -3.14 -S -B restore16.py --source "$r/receipts" --art --dvd minC C16
+if ($LASTEXITCODE -ne 0) { throw 'Rebuild failed' }
+py -3.14 -S -B foundation16.py
+Get-FileHash -LiteralPath "$r/game/candidate.iso"
+~~~
+
+The [portable build](results/portable16.json) passed with an initial PATH restricted to Windows components. The setup script prepended the extracted compiler. `portable16.py` from the **current** checkout verifies the above two-program build, every extracted offline member, compiler and Python module locations, authored resource regeneration and the entire DVD. Invoke it from the current stage with the same environment and Python options. For a full rebuild use `--all` instead of `--art --dvd minC C16` in another empty directory, then run `verify16.py` as above. The two build variants write different receipt names.
+
+For an archival refresh, `archive16.py --offline DESTINATION` creates a new dependency zip from the existing authenticated assets. The immutable inputs, recovery checks and all run streams have different verification paths. Keep the delivery private.

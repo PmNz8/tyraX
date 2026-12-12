@@ -74,7 +74,10 @@ def pack(output,files):
     with zipfile.ZipFile(temp,"x",allowZip64=True) as z:
         for name,p in files:
             assert p.is_file() and not p.is_symlink() and p.resolve()!=temp
-            assert p.suffix.lower() not in (".ps2",".bios",".rom",".bin",".mcd",".iso",".nvm",".mec"),p
+            if name=="inputs/pages64.bin":
+                assert p.resolve()==(MAP/"pages64.bin").resolve()
+                assert sha(p)=="71c601cc6003f5c6039c0eeb359004c668495a75e0507ba258714783b32d6c23"
+            else:assert p.suffix.lower() not in (".ps2",".bios",".rom",".bin",".mcd",".iso",".nvm",".mec"),p
             assert name not in contents and not Path(name).is_absolute() and ".." not in Path(name).parts
             assert "\\" not in name
             kind=zipfile.ZIP_STORED if p.suffix.lower() in (".gz",".zip",".mp4",".png") else zipfile.ZIP_DEFLATED
@@ -114,6 +117,35 @@ def pilot(work,recovery):
     yield from verified_members(work)
 
 
+def offline_sources():
+    # Keep the large inputs independently movable. Distribute only the build
+    # tools and licences used here, excluding the debugger and its Python tree.
+    idx=read_json(RESULTS/"SOURCES.json")
+    for rel,key in (("gen/H2-32768.f32","master"),("pages64.bin","pages")):
+        f=MAP/rel
+        assert sha(f)==idx["inputs"][key]["sha256"]
+        assert f.stat().st_size==idx["inputs"][key]["bytes"]
+        yield "inputs/"+rel,f
+    compiler=MAP.parent/"tools/mingw64"
+    for sub in ("include","lib","libexec","licenses","x86_64-w64-mingw32"):
+        for name,p in folder(compiler/sub,"tools/mingw64/"+sub):
+            if p.name in ("f951.exe","lto-dump.exe"):continue
+            assert p.suffix.lower() not in (".pem",".key",".pfx",".crt",".zip")
+            yield name,p
+    for name in ("g++.exe","gcc.exe","as.exe","ld.exe","ar.exe","ranlib.exe","nm.exe","objdump.exe",
+                 "libstdc++-6.dll","libgcc_s_seh-1.dll","libwinpthread-1.dll","libatomic-1.dll","libgomp-1.dll"):
+        yield "tools/mingw64/bin/"+name,compiler/"bin"/name
+    yield "tools/mingw64/build-info.txt",compiler/"build-info.txt"
+
+
+def offline(path):
+    report=pack(path,offline_sources())
+    index=verify(path)
+    report.update(inputs={k:v for k,v in index.items() if k.startswith("inputs/")},
+                  host=index["tools/mingw64/bin/g++.exe"],inventory=len(index))
+    save_json(RESULTS/"offline16.json",report)
+
+
 def current(work,recovery,publishing,docs):
     data=work/"results"
     verifyRoot=recovery/"odzysk"
@@ -128,6 +160,11 @@ def current(work,recovery,publishing,docs):
     assert sha(recovery/"python314.zip")==read_json(data/"modules16.json")["sha256"]
     yield "odtworzenie.zip",kit
     yield "python314.zip",recovery/"python314.zip"
+    assert sha(recovery/"offline16.zip")==read_json(data/"offline16.json")["sha256"]
+    yield "offline16.zip",recovery/"offline16.zip"
+    independent=recovery/"bez-bazy"
+    assert sha(data/"portable16.json")==sha(independent/"game/results/portable16.json")
+    yield "recovery/portable-build.log",independent/"offline-build.log"
     yield "recovery/standalone-build.log",verifyRoot/"standalone-build.log"
     yield "C16a.zip",OUT/"C16a.zip"
     yield "recovery/receipts.zip",verifyRoot/"git-source.zip"
@@ -150,12 +187,14 @@ def current(work,recovery,publishing,docs):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
+    parser.add_argument("--offline",type=Path)
     parser.add_argument("--research",type=Path)
     parser.add_argument("--checkout",type=Path)
     parser.add_argument("--reader",type=Path)
     parser.add_argument("--validate",type=Path)
     parser.add_argument("--recovery",type=Path,default=MAP.parent/"Etap16")
     args=parser.parse_args()
+    if args.offline:offline(args.offline)
     if args.research:
         pack(OUT/"C16a.zip",pilot(args.research,args.recovery))
     if args.checkout:
