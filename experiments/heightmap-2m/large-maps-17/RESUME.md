@@ -65,3 +65,5 @@ py -3.14 -S -B -u trace17.py
 ~~~
 
 The [matrix](matrix17.py) reuses the stage 16 route definitions. Groups can be supplied separately. Completed receipts are skipped. The disc driver sends ordinary inputs only to the new PCSX2 process. Every run with a trace uses an isolated profile, the matching optical image and an instrumented ELF. HostFS carries configuration, counters and proof data. It supplies no streaming payload. Service starts at the beginning of each guest update and ends after the frame fence and release, before the blocking flip. Run the detailed witnesses separately from timing. The [ray observer](observe17.py) uses the original FP32 source, a fresh stage-local cache and a separate post-cap topology pass. Keep the two optical controls for the same speed. Do not select the faster run.
+
+With Windows PowerShell 5 the archived compiler emits diagnostics on standard error even on success. The clean driver preserves them as text when redirecting output and checks each native exit code. This also allows the full command to be logged in one file.

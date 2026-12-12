@@ -11,8 +11,12 @@ if (Test-Path -LiteralPath $Root) { throw 'Choose a new short work directory.' }
 $code17 = $PSScriptRoot
 $rec17 = Join-Path $Root 'base'
 function Invoke-Stage17Python {
-    & py -3.14 -S -B -u @args
-    if ($LASTEXITCODE -ne 0) { throw "Stage 17 command failed with exit code $LASTEXITCODE" }
+    # In Windows PowerShell, redirected compiler diagnostics can be
+    # NativeCommandError records even when the child exits successfully.
+    $ErrorActionPreference = 'Continue'
+    & py -3.14 -S -B -u @args 2>&1 | ForEach-Object { Write-Output $_.ToString() }
+    $nativeExit = $LASTEXITCODE
+    if ($nativeExit -ne 0) { throw "Stage 17 command failed with exit code $nativeExit" }
 }
 Push-Location -LiteralPath $code17
 try {
