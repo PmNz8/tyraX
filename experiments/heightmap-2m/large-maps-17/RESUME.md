@@ -108,6 +108,7 @@ py -3.14 -S -B -u install17.py
 py -3.14 -S -B -u stability17.py
 py -3.14 -S -B -u visual17.py
 py -3.14 -S -B -u appearance17.py
+py -3.14 -S -B -u stationary17.py
 py -3.14 -S -B -u photometry17.py
 py -3.14 -S -B -u slopes17.py
 py -3.14 -S -B -u reappearance17.py
@@ -121,6 +122,8 @@ py -3.14 -S -B -u qualification17.py
 [Page service analysis](install17.py) joins the exact timing pairs to the optical logs. On installation steps it checks the completed page, slot, generation, eviction and next request. It keeps issue-only, quiet and different-state steps separate. A quiet step can still poll the disc. The measured interval starts before planning and ends after service. It includes decoding and validation on the EE. The drive overlaps updates. See the [breakdown](results/install17.json) and the local per-installation table `results/tables/install17.csv`.
 
 [Visual matching](visual17.py) checks the selected and preceding updates in each exposure. A permutation of refinement records must also reproduce the identical ordered post-cap XYZ stream and phase set. Each movie uses the longest contiguous matching exposure sequence. The frame rate is 60000/1001 divided by the capture stride. Encoding verifies every decoded movie. The delivered PNGs preserve the original RGB bytes. PCSX2 F8 captures during standalone play are independent of these optical comparisons.
+
+[Stationary exposures](stationary17.py) use successive GS samples during the initial hold in all 19 appearance scenes. Check the same camera at every intervening step, including the preceding update, and the same pose, plan, actual cut and sites across builds. Report changes on the fixed border (top 100 rows or outer 50 columns) separately from the animated centre. No pixel values enter the selection. The border includes sky. [The result](results/stationary17.json) says nothing about frames between readbacks or a moving camera.
 
 [Image checks](appearance17.py) measure the old 32 m period on a flat route, spread of detail edges at each mip, and raw changes in the movie pairs. Screen variation includes motion and animation. [Light separation](photometry17.py) predicts differentials from the actual capped geometry and offline palettes. For eight regions, it samples a 16 by 16 grid of terrain intersections with depth 8 to 210 m, excludes the central rider area and any frames with buildings, and reads 3 by 3 pixel patches without a brightness filter. The near-flat crossing also checks the shadow-to-local ratio more than once at each fixed world point. [Slope contrast](slopes17.py) uses neighbouring GS intensities at equal surface distances in two orthogonal directions, on one triangle. It reports the steep subset, a more extreme subset and a control where the two screen-space separations are within 15% of each other. These are measurements of appearance on the final raster. The geometric distortion itself comes from the triangle normal. [Motion replay](stability17.py) traces from the first camera and evaluates identical world XZ points on the next mesh. It measures the motion of the baked component before detail, fog, dither and occlusion by other objects. It keeps forced reductions to 4,500 and 3,000 triangles separate from normal operation.
 
