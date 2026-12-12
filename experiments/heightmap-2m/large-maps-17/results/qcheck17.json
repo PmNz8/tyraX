@@ -1,0 +1,747 @@
+{
+  "counts": {
+    "native": 36,
+    "tour17": 37
+  },
+  "csv": "e90fb1d3fffefd964e62eb5bc6395846e9d0ba804a6d80e50a43ad47d103c6cf",
+  "memory": {
+    "baseTerrain": 4188909,
+    "bound": {
+      "arm": "play17",
+      "boundedHeap": 762100,
+      "boundedProcess": 7569408,
+      "fixed": 2457600,
+      "gs": {
+        "0": 2557952,
+        "1": 2820096,
+        "3": 2886656
+      },
+      "highWater": {
+        "arm": "play17",
+        "at": 9596,
+        "base": 66564,
+        "bss": 3011712,
+        "concurrent": 66,
+        "concurrentPeak": 741620,
+        "extra": 360448,
+        "fixed": 2457600,
+        "heap": 762100,
+        "initial": 164084,
+        "joinedPeak": 741620,
+        "label": "long40-mem_10_1_3",
+        "linked": 1176110,
+        "loaded": 6676236,
+        "material": 229620,
+        "parts": 3,
+        "process": 7569408,
+        "ready": 401652,
+        "renderer": 229620,
+        "stackMeasured": 6528,
+        "stackReserved": 131072,
+        "vram": 2886656
+      },
+      "highestExtra": {
+        "arm": "minX17",
+        "at": 529,
+        "base": 66564,
+        "bss": 3003264,
+        "concurrent": 19,
+        "concurrentPeak": 680180,
+        "extra": 348160,
+        "fixed": 2457600,
+        "heap": 749812,
+        "initial": 164084,
+        "joinedPeak": 712948,
+        "label": "dense-mem_10_1_3",
+        "linked": 1188706,
+        "loaded": 6680332,
+        "material": 229620,
+        "parts": 3,
+        "process": 7561216,
+        "ready": 401652,
+        "renderer": 229620,
+        "stackMeasured": 6528,
+        "stackReserved": 131072,
+        "vram": 2886656
+      },
+      "initialMax": 401652,
+      "loaded": 6676236,
+      "maxGS": 2886656,
+      "maxStack": 6528,
+      "peakNormal": {
+        "arm": "play17",
+        "at": 9596,
+        "base": 66564,
+        "bss": 3011712,
+        "concurrent": 66,
+        "concurrentPeak": 741620,
+        "extra": 360448,
+        "fixed": 2457600,
+        "heap": 762100,
+        "initial": 164084,
+        "joinedPeak": 741620,
+        "label": "long40-mem_10_1_3",
+        "linked": 1176110,
+        "loaded": 6676236,
+        "material": 229620,
+        "parts": 3,
+        "process": 7569408,
+        "ready": 401652,
+        "renderer": 229620,
+        "stackMeasured": 6528,
+        "stackReserved": 131072,
+        "vram": 2886656
+      }
+    },
+    "csv": "0a16a45e83fc770df0cd6a7a3666c063c9cea5fc0057d2bee890b15c3102cf24",
+    "delta": 1028096,
+    "deltaFromStock": 12288,
+    "discGrowth": 128813056,
+    "extended": 10,
+    "free": 13402112,
+    "graphicsAndTerrain": 5217005,
+    "gsIncrease": 83968,
+    "liveHigh": 729332,
+    "normal": 28,
+    "remaining": 20480,
+    "symbols": {
+      "atPeak": 4,
+      "cancels": 4,
+      "installs": 4,
+      "invalid": 4,
+      "lateCount": 4,
+      "lines": 8192,
+      "lost": 4,
+      "maxDepth": 4,
+      "maxPost": 4,
+      "missed": 4,
+      "peakCost": 4,
+      "peakInterval": 4,
+      "postAt": 4,
+      "reads": 4,
+      "seen": 4,
+      "stale": 4,
+      "used": 4
+    },
+    "total": 7569408
+  },
+  "method": "Ordinary DVDs. Intervals end at flip k and include the previous log flush. Service excludes the flip and logging. Post ends after send, sampled from first visible flip after reveal through one before the final interval endpoint. Peak depth is cumulative as of the preceding flush. See tailToLastPad for unscored steps. Recheck the loaded PLAY build on 28 routes. Extended scripts use the sealed minX17.",
+  "program": "19057d15b26ab9262aa1ff56aad9a3996c970ddbfc576d7f953bb39d416ac3b0",
+  "rates": {
+    "period": 4920115,
+    "ticksPerMs": 294912
+  },
+  "trips": {
+    "F8": {
+      "axes": {
+        "checked": 201,
+        "episodes": [
+          {
+            "first": 300,
+            "last": 440,
+            "n": 8,
+            "state": {
+              "actual": [
+                127,
+                127,
+                127,
+                127
+              ],
+              "bits": 0,
+              "buttons": 32,
+              "expected": [
+                127,
+                127,
+                127,
+                127
+              ],
+              "keys": [
+                "E"
+              ]
+            }
+          }
+        ],
+        "mismatched": 8
+      },
+      "cancel": 6,
+      "entryToRevealMs": 2429.023553,
+      "first": 87,
+      "incidents": [],
+      "install": 34,
+      "interval": {
+        "k": 810,
+        "ms": 16.727644,
+        "ticks": 4933183
+      },
+      "invalid": 0,
+      "last": 4500,
+      "late": 0,
+      "log": "07ce29dc52fa9ca0ecd1f69379684ea9b56d955975086a570592e6626625f299",
+      "lost": 0,
+      "maxDepth": 7,
+      "maxHeap": 729332,
+      "maxServiceMs": 11.96283,
+      "n": 4414,
+      "paced": {
+        "ends": 4460,
+        "guestStepsPerHostSecond": 59.94033462104235,
+        "hostSeconds": 72.739,
+        "starts": 100,
+        "usesF8": true
+      },
+      "pad": {
+        "application": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "directionalHolds": 164,
+        "disc": "13218f7f010b28b8066b20992cc4afa39a688f846f6d1421f7b8587e7e03e504",
+        "edges": 16,
+        "elf": "16e6cf41cb6ffd56dd0c0cde132d871e6fdbb6198d1226f2268fc0ec7d218459",
+        "failedPosts": 0,
+        "hostLimited": true,
+        "ignoredTail": 3,
+        "log": "07ce29dc52fa9ca0ecd1f69379684ea9b56d955975086a570592e6626625f299",
+        "mismatch": [],
+        "missingPadAfterPanel": 0,
+        "movedAsRequested": 170,
+        "panel": 5,
+        "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+        "requested": 170,
+        "samples": 224,
+        "shortened": [],
+        "stalls": [],
+        "valid": 219
+      },
+      "pauses": 0,
+      "post": {
+        "k": 600,
+        "ms": 0.913998,
+        "ticks": 269549
+      },
+      "read": 40,
+      "reveal": 86,
+      "revealHeap": 704756,
+      "spans": 45,
+      "stale": 6,
+      "tailToLastPad": 20
+    },
+    "long": {
+      "axes": {
+        "checked": 1458,
+        "episodes": [
+          {
+            "first": 2160,
+            "last": 2320,
+            "n": 9,
+            "state": {
+              "actual": [
+                127,
+                127,
+                127,
+                127
+              ],
+              "bits": 0,
+              "buttons": 0,
+              "expected": [
+                0,
+                127,
+                127,
+                127
+              ],
+              "keys": [
+                "A"
+              ]
+            }
+          }
+        ],
+        "mismatched": 9
+      },
+      "cancel": 21,
+      "entryToRevealMs": 2429.023553,
+      "first": 87,
+      "incidents": [
+        {
+          "at": 9242,
+          "cancel": 0,
+          "depth": 7,
+          "heap": 721140,
+          "install": 2,
+          "invalid": 0,
+          "k": 9300,
+          "late": 1,
+          "lost": 1,
+          "n": 100,
+          "peak": 9840241,
+          "post": 151353,
+          "read": 2,
+          "service": 9024458,
+          "stale": 0,
+          "where": 9200
+        },
+        {
+          "at": 14075,
+          "cancel": 0,
+          "depth": 7,
+          "heap": 721140,
+          "install": 2,
+          "invalid": 0,
+          "k": 14100,
+          "late": 1,
+          "lost": 1,
+          "n": 100,
+          "peak": 9840238,
+          "post": 150845,
+          "read": 2,
+          "service": 5320615,
+          "stale": 0,
+          "where": 14000
+        },
+        {
+          "at": 14216,
+          "cancel": 0,
+          "depth": 7,
+          "heap": 721140,
+          "install": 2,
+          "invalid": 0,
+          "k": 14300,
+          "late": 1,
+          "lost": 1,
+          "n": 100,
+          "peak": 9840243,
+          "post": 153124,
+          "read": 2,
+          "service": 6870883,
+          "stale": 0,
+          "where": 14200
+        },
+        {
+          "at": 14920,
+          "cancel": 1,
+          "depth": 7,
+          "heap": 721140,
+          "install": 3,
+          "invalid": 0,
+          "k": 15000,
+          "late": 1,
+          "lost": 1,
+          "n": 100,
+          "peak": 9840240,
+          "post": 154216,
+          "read": 4,
+          "service": 5266000,
+          "stale": 1,
+          "where": 14900
+        },
+        {
+          "at": 16588,
+          "cancel": 0,
+          "depth": 7,
+          "heap": 721140,
+          "install": 2,
+          "invalid": 0,
+          "k": 16600,
+          "late": 1,
+          "lost": 1,
+          "n": 100,
+          "peak": 9843872,
+          "post": 265103,
+          "read": 2,
+          "service": 5528819,
+          "stale": 0,
+          "where": 16500
+        },
+        {
+          "at": 28804,
+          "cancel": 1,
+          "depth": 7,
+          "heap": 721140,
+          "install": 1,
+          "invalid": 0,
+          "k": 28900,
+          "late": 1,
+          "lost": 1,
+          "n": 100,
+          "peak": 9840239,
+          "post": 263090,
+          "read": 2,
+          "service": 8294300,
+          "stale": 0,
+          "where": 28800
+        }
+      ],
+      "install": 530,
+      "interval": {
+        "k": 16588,
+        "ms": 33.379015,
+        "ticks": 9843872
+      },
+      "invalid": 0,
+      "last": 30000,
+      "late": 6,
+      "log": "b3f9b3e5417f39f17a1384dede6f18997681a739aecb8e0bb2c0bba926ba3887",
+      "lost": 6,
+      "maxDepth": 7,
+      "maxHeap": 721140,
+      "maxServiceMs": 30.600511,
+      "n": 29914,
+      "pad": {
+        "application": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "directionalHolds": 1432,
+        "disc": "13218f7f010b28b8066b20992cc4afa39a688f846f6d1421f7b8587e7e03e504",
+        "edges": 28,
+        "elf": "16e6cf41cb6ffd56dd0c0cde132d871e6fdbb6198d1226f2268fc0ec7d218459",
+        "failedPosts": 0,
+        "hostLimited": false,
+        "ignoredTail": 15,
+        "log": "b3f9b3e5417f39f17a1384dede6f18997681a739aecb8e0bb2c0bba926ba3887",
+        "mismatch": [
+          2160,
+          2180,
+          2200,
+          2220,
+          2240,
+          2260,
+          2280,
+          2300,
+          2320
+        ],
+        "missingPadAfterPanel": 0,
+        "movedAsRequested": 1437,
+        "panel": 5,
+        "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+        "requested": 1437,
+        "samples": 1487,
+        "shortened": [],
+        "stalls": [
+          {
+            "atStart": {
+              "focused": false,
+              "foreground": false,
+              "minimized": false,
+              "valid": true
+            },
+            "first": 2160,
+            "key": "A",
+            "last": 2320,
+            "noOutstandingRead": true,
+            "previous": {
+              "focused": true,
+              "foreground": true,
+              "minimized": false,
+              "valid": true
+            },
+            "reissuedAt": 2300,
+            "releaseAndPress": true,
+            "resumed": {
+              "axes": [
+                0,
+                127,
+                127,
+                127
+              ],
+              "k": 2340,
+              "moved": 0.6673,
+              "window": {
+                "focused": false,
+                "foreground": false,
+                "minimized": false,
+                "valid": true
+              }
+            },
+            "samples": 9,
+            "stablePosition": true
+          }
+        ],
+        "valid": 1482
+      },
+      "pauses": 0,
+      "post": {
+        "k": 29700,
+        "ms": 0.928945,
+        "ticks": 273957
+      },
+      "read": 551,
+      "reveal": 86,
+      "revealHeap": 704756,
+      "spans": 300,
+      "stale": 21,
+      "tailToLastPad": 20
+    },
+    "play17-1": {
+      "axes": {
+        "checked": 201,
+        "episodes": [
+          {
+            "first": 340,
+            "last": 440,
+            "n": 6,
+            "state": {
+              "actual": [
+                127,
+                127,
+                127,
+                127
+              ],
+              "bits": 0,
+              "buttons": 32,
+              "expected": [
+                127,
+                127,
+                127,
+                127
+              ],
+              "keys": [
+                "E"
+              ]
+            }
+          }
+        ],
+        "mismatched": 6
+      },
+      "cancel": 6,
+      "entryToRevealMs": 2429.02356,
+      "first": 87,
+      "incidents": [
+        {
+          "at": 532,
+          "cancel": 0,
+          "depth": 7,
+          "heap": 721140,
+          "install": 2,
+          "invalid": 0,
+          "k": 600,
+          "late": 1,
+          "lost": 1,
+          "n": 100,
+          "peak": 9835654,
+          "post": 151055,
+          "read": 2,
+          "service": 5020759,
+          "stale": 0,
+          "where": 500
+        },
+        {
+          "at": 1954,
+          "cancel": 0,
+          "depth": 7,
+          "heap": 721140,
+          "install": 0,
+          "invalid": 0,
+          "k": 2000,
+          "late": 1,
+          "lost": 1,
+          "n": 100,
+          "peak": 9840242,
+          "post": 151003,
+          "read": 0,
+          "service": 9776643,
+          "stale": 0,
+          "where": 1900
+        },
+        {
+          "at": 3073,
+          "cancel": 0,
+          "depth": 7,
+          "heap": 721140,
+          "install": 0,
+          "invalid": 0,
+          "k": 3100,
+          "late": 1,
+          "lost": 1,
+          "n": 100,
+          "peak": 9836256,
+          "post": 269604,
+          "read": 0,
+          "service": 8699015,
+          "stale": 0,
+          "where": 3000
+        }
+      ],
+      "install": 34,
+      "interval": {
+        "k": 1954,
+        "ms": 33.366706,
+        "ticks": 9840242
+      },
+      "invalid": 0,
+      "last": 4400,
+      "late": 3,
+      "log": "716ec1b85c7ae49df0540bc9410c3b62e0d7f86e796c01376b7f5f11934de816",
+      "lost": 3,
+      "maxDepth": 7,
+      "maxHeap": 721140,
+      "maxServiceMs": 33.151052,
+      "n": 4314,
+      "paced": {
+        "ends": 4460,
+        "guestStepsPerHostSecond": 59.88550331293196,
+        "hostSeconds": 72.80560000000001,
+        "starts": 100,
+        "usesF8": false
+      },
+      "pad": {
+        "application": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "directionalHolds": 164,
+        "disc": "13218f7f010b28b8066b20992cc4afa39a688f846f6d1421f7b8587e7e03e504",
+        "edges": 16,
+        "elf": "16e6cf41cb6ffd56dd0c0cde132d871e6fdbb6198d1226f2268fc0ec7d218459",
+        "failedPosts": 0,
+        "hostLimited": true,
+        "ignoredTail": 0,
+        "log": "716ec1b85c7ae49df0540bc9410c3b62e0d7f86e796c01376b7f5f11934de816",
+        "mismatch": [],
+        "missingPadAfterPanel": 0,
+        "movedAsRequested": 170,
+        "panel": 5,
+        "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+        "requested": 170,
+        "samples": 224,
+        "shortened": [],
+        "stalls": [],
+        "valid": 219
+      },
+      "pauses": 0,
+      "post": {
+        "k": 3000,
+        "ms": 0.914185,
+        "ticks": 269604
+      },
+      "read": 40,
+      "reveal": 86,
+      "revealHeap": 704756,
+      "spans": 44,
+      "stale": 6,
+      "tailToLastPad": 60
+    },
+    "play17-2": {
+      "axes": {
+        "checked": 201,
+        "episodes": [],
+        "mismatched": 0
+      },
+      "cancel": 4,
+      "entryToRevealMs": 2429.023553,
+      "first": 87,
+      "incidents": [],
+      "install": 36,
+      "interval": {
+        "k": 620,
+        "ms": 16.726637,
+        "ticks": 4932886
+      },
+      "invalid": 0,
+      "last": 4400,
+      "late": 0,
+      "log": "6924d718ea70e972cb41769317b5e9ac4e3d886cd8110e61591e3a32f468aebe",
+      "lost": 0,
+      "maxDepth": 7,
+      "maxHeap": 725236,
+      "maxServiceMs": 16.466987,
+      "n": 4314,
+      "paced": {
+        "ends": 4460,
+        "guestStepsPerHostSecond": 59.940005004165556,
+        "hostSeconds": 72.7394,
+        "starts": 100,
+        "usesF8": false
+      },
+      "pad": {
+        "application": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "directionalHolds": 164,
+        "disc": "13218f7f010b28b8066b20992cc4afa39a688f846f6d1421f7b8587e7e03e504",
+        "edges": 16,
+        "elf": "16e6cf41cb6ffd56dd0c0cde132d871e6fdbb6198d1226f2268fc0ec7d218459",
+        "failedPosts": 0,
+        "hostLimited": true,
+        "ignoredTail": 0,
+        "log": "6924d718ea70e972cb41769317b5e9ac4e3d886cd8110e61591e3a32f468aebe",
+        "mismatch": [],
+        "missingPadAfterPanel": 0,
+        "movedAsRequested": 170,
+        "panel": 5,
+        "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+        "requested": 170,
+        "samples": 224,
+        "shortened": [],
+        "stalls": [],
+        "valid": 219
+      },
+      "pauses": 0,
+      "post": {
+        "k": 600,
+        "ms": 0.922682,
+        "ticks": 272110
+      },
+      "read": 40,
+      "reveal": 86,
+      "revealHeap": 704756,
+      "spans": 44,
+      "stale": 4,
+      "tailToLastPad": 60
+    },
+    "play17-3": {
+      "axes": {
+        "checked": 201,
+        "episodes": [],
+        "mismatched": 0
+      },
+      "cancel": 4,
+      "entryToRevealMs": 2429.02356,
+      "first": 87,
+      "incidents": [],
+      "install": 36,
+      "interval": {
+        "k": 620,
+        "ms": 16.726634,
+        "ticks": 4932885
+      },
+      "invalid": 0,
+      "last": 4400,
+      "late": 0,
+      "log": "0e137e03d27e3b2b57f9b4ed3b4ff5783b3499f5da2b84a21bb06a38e6159cce",
+      "lost": 0,
+      "maxDepth": 7,
+      "maxHeap": 721140,
+      "maxServiceMs": 10.811388,
+      "n": 4314,
+      "paced": {
+        "ends": 4460,
+        "guestStepsPerHostSecond": 59.94033462104237,
+        "hostSeconds": 72.73899999999999,
+        "starts": 100,
+        "usesF8": false
+      },
+      "pad": {
+        "application": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+        "directionalHolds": 164,
+        "disc": "13218f7f010b28b8066b20992cc4afa39a688f846f6d1421f7b8587e7e03e504",
+        "edges": 16,
+        "elf": "16e6cf41cb6ffd56dd0c0cde132d871e6fdbb6198d1226f2268fc0ec7d218459",
+        "failedPosts": 0,
+        "hostLimited": true,
+        "ignoredTail": 0,
+        "log": "0e137e03d27e3b2b57f9b4ed3b4ff5783b3499f5da2b84a21bb06a38e6159cce",
+        "mismatch": [],
+        "missingPadAfterPanel": 0,
+        "movedAsRequested": 170,
+        "panel": 5,
+        "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+        "requested": 170,
+        "samples": 224,
+        "shortened": [],
+        "stalls": [],
+        "valid": 219
+      },
+      "pauses": 0,
+      "post": {
+        "k": 600,
+        "ms": 0.922699,
+        "ticks": 272115
+      },
+      "read": 40,
+      "reveal": 86,
+      "revealHeap": 704756,
+      "spans": 44,
+      "stale": 4,
+      "tailToLastPad": 60
+    }
+  }
+}
