@@ -131,7 +131,9 @@ py -3.14 -S -B restore16.py --source "$source" --art minC C16
 
 ~~~powershell
 py -3.14 -B -c "from matrix16 import *; use_disc(False); launch('C16','speed20-q1_10_1_3','south-40-q1_10_1_3','ne-40-q1_10_1_3')"
-py -3.14 -B -c "from matrix16 import *; use_disc(True); launch('C16','speed20-q2_10_1_3','speed40-q2_10_1_3')"
+py -3.14 -B -c "from matrix16 import *; use_disc(True); launch('C16','speed20-q2_10_1_3','speed40-q2_10_1_3'); launch('CX','bob-q1_10_1_3')"
 ~~~
 
 Switch back to the full timing environment for `waits16.py repeat=PATH` and `study16.py repeat=PATH`, with PATH the parent of the separate recovery `game` directory.
+
+Run `py -3.14 -B paired16.py final opening` and `py -3.14 -B northwest16.py` after the standard timing matrix. The former also writes `routes16.csv`, `effect16.csv`, `largest16.csv`, `cold16.csv` and `init16.json`. The latter produces `nw16.csv` and `nwPairs16.json`. Keep the independent comparisons on the original gate DVD for q1 of the speed and edge routes. For q2 of the speed routes and the short market reversals use the candidate DVD.

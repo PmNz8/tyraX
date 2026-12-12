@@ -40,12 +40,14 @@ def one(arm,label,src,tag):
 
 def compare(rows,check):
     tests=[];others=[];results=check/"game/results"
-    for label in ("speed20-q1_10_1_3","south-40-q1_10_1_3","ne-40-q1_10_1_3","speed20-q2_10_1_3","speed40-q2_10_1_3"):
-        m,original,side,run=view(RESULTS,"C16",label)
-        n,fresh,side2,repeat=view(results,"C16",label)
+    for label in ("speed20-q1_10_1_3","south-40-q1_10_1_3","ne-40-q1_10_1_3","speed20-q2_10_1_3",
+                  "speed40-q2_10_1_3","bob-q1_10_1_3"):
+        arm="CX" if label.startswith("bob-") else "C16"
+        m,original,side,run=view(RESULTS,arm,label)
+        n,fresh,side2,repeat=view(results,arm,label)
         assert all(run[k]==repeat[k] for k in ("elf","profile","application","bios","config","disc","speed","cpu","gs"))
         assert len(original)==len(fresh)
-        probes=[r["k"] for r in rows if r["label"]==label and r["arm"]=="C16" and r["phase"]=="visible"]
+        probes=[r["k"] for r in rows if r["label"]==label and r["arm"]==arm and r["phase"]=="visible"]
         if label.startswith("speed20") and 341 not in probes:probes.append(341)
         for k in probes:
             choices=[j for j in range(1,len(fresh)) if
@@ -54,16 +56,17 @@ def compare(rows,check):
             alignedPose=[j for j in range(1,len(fresh)) if
                          all(original[k][v]==fresh[j][v] for v in ("x","eye","z","yaw","pitch","px","pz","h"))]
             pose=min(alignedPose,key=lambda j:abs(j-k)) if alignedPose else None
-            tests.append(dict(label=label,k=k,sameCutPoseAndBuildings=j is not None,repeatK=j,
+            tests.append(dict(arm=arm,label=label,k=k,sameCutPoseAndBuildings=j is not None,repeatK=j,
                          sameCameraK=pose,sameCameraService=fresh[pose]["service"]/MS if pose is not None else None,
                          first=original[k]["service"]/MS,align=original[k]["align"]/MS,
                          serviceRepeated=fresh[j]["service"]/MS if j is not None else None,
                          alignRepeated=fresh[j]["align"]/MS if j is not None else None))
         live=[r for r in fresh[n["prepare"]:] if not r["screen"]&1]
         stats=distribution(live,["service","align","object16"])
-        others.append(dict(label=label,record=sha(results/"C16"/label/"run.json"),
-                           trace=sha(results/"C16"/label/"H6.bin.gz"),disc=run["disc"],
+        others.append(dict(arm=arm,label=label,record=sha(results/arm/label/"run.json"),
+                           trace=sha(results/arm/label/"H6.bin.gz"),disc=run["disc"],
                            count=len(live),late=stats["late"],lost=stats["lost"],
+                           lateUpdates=" ".join(str(r["k"]) for r in live if hot(r)),
                            **{key+"_"+k:v for key in ("service","align","object16") for k,v in stats[key].items()}))
     series(RESULTS/"recoveredRuns16.csv",others)
     series(RESULTS/"recoveredSteps16.csv",tests)
