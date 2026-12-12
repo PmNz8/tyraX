@@ -2,30 +2,46 @@
 import sys
 import numpy as np
 from stability17 import selected,evaluate,summary,describe,q,baseline,RESULTS,save,read
-CANDIDATES={'current':(0,0),'instant8':(2,0),'instant16':(1,0),'hold2':(2,2),'hold4':(2,4),'slow':(1,4)}
+CANDIDATES={'brief':(1,4,0,6,2),'current':(0,0),'instant8':(2,0),'instant16':(1,0),'hold2':(2,2),'hold4':(2,4),'slow':(1,4)}
 
 class Recovery:
-    def __init__(self,rate,wait):
+    def __init__(self,rate,wait,admit=-1,margin=0,penalty=2):
         self.rate=rate
         self.wait=wait
+        self.admit=admit
+        self.margin=margin
+        self.penalty=penalty
         self.debt={}
+        self.old=set()
+        self.near=0
     def step(self,r,mask):
         if not self.rate:return r
         before=self.debt
         self.debt={}
         nodes=r['active'].copy()
+        frontier=set()
+        if self.margin and r['pressure']:
+            size=r['n']-mask.bit_count()+self.margin
+            frontier={int(k[0]) for k in r['plan'][-size:]}
         for i,(tag,q0) in enumerate(nodes):
             key=int(tag)
             delay=before.get(key,0)
+            if self.admit>=0 and self.near and key not in self.old:delay=16+self.admit
             if delay:nodes[i,1]=min(int(q0),max(0,16-delay))
-            remaining=delay-self.rate if mask>>i&1 else 16+self.wait*self.rate
+            limit=16+self.wait*self.rate
+            if not (mask>>i&1):remaining=limit
+            elif key in frontier:remaining=min(limit,delay+self.penalty)
+            else:remaining=delay-self.rate
             if remaining>0:self.debt[key]=remaining
+        if self.admit>=0:
+            self.old=set(map(int,r['active'][:,0]))
+            self.near=5 if r['tri']+256>=r['cap'] or r['pressure'] else max(0,self.near-1)
         return dict(r,active=nodes)
 
 def assess(arm,label):
     meta,_,rows=read(RESULTS/arm/label)
     sim=q.host(baseline.base.lab.SRC,baseline.base.lab.HOST)
-    clock={k:Recovery(*t) for k,t in CANDIDATES.items()}
+    clock={k:Recovery(*t) for k,t in CANDIDATES.items() if k!='brief'}
     last={};stats={k:[] for k in clock};peaks={k:[] for k in clock}
     for r in rows:
         k=r['k']

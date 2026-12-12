@@ -1,9 +1,9 @@
 """Reproduce the short NW follow-up without changing terrain geometry."""
 from pathlib import Path
-CURVES={'slow':(1,4),'hold4':(2,4),'instant16':(1,0),'instant8':(2,0)}
+CURVES={'brief':(1,4),'slow':(1,4),'hold4':(2,4),'instant16':(1,0),'instant8':(2,0)}
 FIRST=2620
 LIMIT=3120
-def overlay(units,change,curve,window):
+def overlay(units,change,curve,window,validation):
     if window:
         text=units['game.cpp'].decode()
         units['game.cpp']=change(text,'        if(capture&&(photos>1000?',
@@ -18,11 +18,20 @@ def overlay(units,change,curve,window):
 static I release17,until17[Max];
 static B stored17[Max][5];
 static bool priorHot17;''')
+    if curve=='brief':
+        text=change(text,'static I release17,','static I tight17,release17,')
+        file=Path(__file__).with_name('frontier17.inc')
+        fixed=units['recover-color17.inc'].decode()
+        units[file.name]=file.read_bytes()
+        units['recover-color17.inc']=('#include "frontier17.inc"\n'+fixed[fixed.index('    inline I cap17'):]).encode()
     units['tint17.hpp']=text.encode()
     text=units['surface.hpp'].decode()
     text=change(text,'g.id=id;g.stamp=frame;g.ph[0]=0;','g.id=id;g.stamp=frame;g.ph[0]=0;until17[ids[k]]=0;')
     text=change(text,'table.clear();frame=0;','table.clear();frame=0;release17=0;priorHot17=false;')
     text=change(text,'#include "shade17.inc"','#include "recover-color17.inc"\n#include "shade17.inc"')
+    if curve=='brief':
+        text=change(text,'until17[ids[k]]=0;','newTint17(ids[k]);')
+        text=change(text,'release17=0;','tight17=release17=0;')
     units['surface.hpp']=text.encode()
     text=units['morph17.inc'].decode()
     text=change(text,'        bool whole=fresh||g.ph[0]!=p[0]||(inherited&&p[0]<16);','''        B limited[5];
@@ -39,7 +48,8 @@ static bool priorHot17;''')
     text=units['game.cpp'].decode()
     # The validation-only renderer also exports all pressure and recovery
     # updates. Timed and PAD runs retain their original instrumentation.
-    if 'bool witness=detail&&(' in text and 'if(witness){write(validation' in text:
+    if validation:
         text=change(text,'bool witness=detail&&(k%detail==0',
-            'bool witness=detail&&((H5_VALIDATE&&s.frame<=release17)||k%detail==0')
-    units['game.cpp']=change(text,'        Budget{s,p}.submit(true);','        Budget{s,p}.submit(true);\n        s.omitted17();').encode()
+            'bool witness=detail&&((s.frame<=release17)||k%detail==0')
+    arg='p' if curve=='brief' else ''
+    units['game.cpp']=change(text,'        Budget{s,p}.submit(true);',f'        Budget{{s,p}}.submit(true);\n        s.omitted17({arg});').encode()

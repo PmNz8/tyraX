@@ -107,3 +107,15 @@ py -3.14 -S -B -u pressure17.py
 This builds the original C17a and a pressure variant, authenticates the first DVD, and runs an instrumented validation, uninstrumented heap test, timing pair and separate GS exposures. No special window or image transfer runs on the timed pair. The wide optical log covers 4,000 northwest steps. The photo window covers steps 2,620 through 3,119. The analysis synchronizes on the first admitted movement, then requires equal camera, dragon, cut and building history for the selected and preceding steps. It projects two previously identified world coordinates into the image, rejects the central rider area and checks terrain obstruction. The 5 by 5 windows include the actual dither, detail and motion of the view. Their variation measures the delivered effect at those sites only.
 
 The [offline sweep](settling17.py) takes the original C17a runs for `nw-20-q1`, `nw-40-q1` and `pressure` in the regular experiment directory. It estimates the baked component for the first build and five return curves. Those trials use the reconstructed post-budget surface and never replace the hardware-path comparison. The [validation program](reentry17.py) requests additional dumps during pressure and recovery. The [shade checker](shadeproof17.py) reconstructs the surviving node set from the terminal footprints independently of the EE rank mask and checks the actual colours against the pressure history. It rejects disagreement on the cut, the UVs or the shared edges.
+
+In the isolated northwest environment, follow the first screen with the commands below. The third script compares reuse on and off at the same colour history. The fourth compares rotated tile borders on the ground and checks the extremes of fine texture in five further views.
+
+~~~powershell
+py -3.14 -S -B -u pressure17.py --brief prepare screen cost images
+py -3.14 -S -B -u retrytest17.py
+py -3.14 -S -B -u texturecheck17.py
+~~~
+
+For the offline comparison, run `edgeguard17.py` from the C17a timing environment with those original labels. It writes additional tables in the sibling NW17 results folder. Then run `selection17.py` in the northwest environment. That last script only condenses the evidence. It does not choose the winner during a clean release build. C17b no longer requires executing the A screens.
+
+After regular qualification, also run `visibility17.py` and `projection17.py`. The latter measures all 536,870,912 native triangle lifts and the cell classes on 64 equal geographic blocks. The vertex witnesses separately report the stretch of triangles actually carrying fine texture. Run the clean build and tests with the verification scripts from the tip of the branch. The measured-source commit pins the generated inputs and precedes its measurement receipts.

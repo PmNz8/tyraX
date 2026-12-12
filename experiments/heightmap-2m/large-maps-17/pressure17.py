@@ -15,10 +15,15 @@ from rollup16 import series
 WINDOW='nw-40-focus_10_1_3_1001'
 COMPARE=['pressure_10_1_3','speed40-focus_10_1_3','nw-40-focus_10_1_3','nw-40-focus_10_1_0']
 BASE='C17'
-ARM='rRamp'
+BRIEF='--brief' in sys.argv
+CURVE='brief' if BRIEF else 'slow'
+TAG='Brief' if BRIEF else ''
+NAME='NW'+TAG
+ARM='bRamp' if BRIEF else 'rRamp'
 WINA='winA'
-WINB='winRamp'
-PROOF='rCheckAll'
+WINB='winBrief' if BRIEF else 'winRamp'
+PROOF='bCheck' if BRIEF else 'rBurst'
+PLAY='bPlay' if BRIEF else 'rPlay'
 SITE=(413.53,536.77)
 # The frozen-world diagnostic found the 8/16 m switch on the approach.
 # Use a fixed coordinate, not the brightest pixel from either capture.
@@ -35,8 +40,8 @@ def prepare():
     if not (WORK/'candidate.iso').exists():master('play17','candidate')
     assert sha(WORK/'candidate.iso')==first['discs']['candidate']['sha256']
     for arm,parent,curve,window in (
-        (ARM,'C16','slow',0),(PROOF,'proofC','slow',0),('rPlay','minC','slow',0),
-        (WINA,'C16','off',1),(WINB,'C16','slow',1)):
+        (ARM,'C16',CURVE,0),(PROOF,'proofC',CURVE,0),(PLAY,'minC',CURVE,0),
+        (WINA,'C16','off',1),(WINB,'C16',CURVE,1)):
         if not (WORK/'builds'/arm/'build.json').exists():
             build(arm,parent,'full','fern','1','3','1','74','0','1','flight',curve,str(window))
         b=read_json(RESULTS/arm/'build.json')
@@ -45,13 +50,14 @@ def prepare():
 
 def screen():
     jobs=[(PROOF,'pressure-w_10_1_0'),(ARM,COMPARE[0]),(ARM,COMPARE[1]),
-          (WINA,WINDOW),(WINB,WINDOW),('rPlay','pressure-mem_10_1_3'),
+          (WINA,WINDOW),(WINB,WINDOW),(PLAY,'pressure-mem_10_1_3'),
           (BASE,COMPARE[0]),(BASE,COMPARE[1]),(PROOF,'nw-40-w_10_1_3')]
     for label in COMPARE[2:]:jobs.extend([(BASE,label),(ARM,label)])
     for arm,label in jobs:
         if not ready(arm,label):run17.job('candidate',arm,label)
         if arm==PROOF:
             rec=shadeproof17.inspect(arm,label)
+            assert len(rec['frames'])>300,(arm,label,'missing recovery samples')
             assert all(not (r['badSeams'] or r['badUV'] or r['badColors']) for r in rec['frames'])
 
 def costs():
@@ -65,7 +71,7 @@ def costs():
             groups=dict(before=aggregate(x[test]),after=aggregate(y[test]))
             records[l][tag]=groups
             print(l,tag,groups['before']['n'],*[round(groups[a][k],4) for k in ('mean','p99','peak') for a in groups],flush=True)
-    save(RESULTS/'tables/pressureCost.json',records)
+    save(RESULTS/('tables/pressureCost'+TAG+'.json'),records)
 
 def exposure(arm):
     path=RESULTS/arm/WINDOW
@@ -110,10 +116,10 @@ def observe(site=SITE,postfix=''):
     seq=max(spans,key=len)
     lo,hi=seq[0]-FIRST,seq[-1]-FIRST+1
     out=WORK/'media17'
-    movie=encode([fa[lo:hi],fb[lo+shift:hi+shift]],0,hi-lo,1,out/'filmy'/'NW.mp4') if not postfix else None
+    movie=encode([fa[lo:hi],fb[lo+shift:hi+shift]],0,hi-lo,1,out/'filmy'/(NAME+'.mp4')) if not postfix else None
     pairs=[(p,r) for p,r in zip(points,points[1:]) if r['k']==p['k']+1]
     result=dict(first=seq[0],last=seq[-1],origin=[oa,ob],shift=shift,location=site,movie=movie,
-                contiguous=[len(s) for s in spans],frames=len(points),path='filmy/NW.mp4')
+                contiguous=[len(s) for s in spans],frames=len(points),path='filmy/'+NAME+'.mp4')
     for test,pick in [('all',pairs),('lod',[(p,r) for p,r in pairs if r['step']!=p['step']]),
                       ('same',[(p,r) for p,r in pairs if r['step']==p['step']])]:
         if not pick:continue
@@ -127,11 +133,11 @@ def observe(site=SITE,postfix=''):
         worst=max(pairs,key=lambda q:abs(q[0]['before']-q[1]['before']))
         for rec in worst if not postfix else []:
             k=rec['k']
-            pictures[k]={role:put(f[n-FIRST],out/'kadry'/'NW'/f'{k:04}-{role}.png')
+            pictures[k]={role:put(f[n-FIRST],out/'kadry'/NAME/f'{k:04}-{role}.png')
                          for role,f,n in [('before',fa,k),('after',fb,k+shift)]}
         result.update(worst=worst,pictures=pictures)
-    series(RESULTS/('tables/pressureProbe'+postfix+'.csv'),points)
-    save(RESULTS/('tables/pressureProbe'+postfix+'.json'),result)
+    series(RESULTS/('tables/pressureProbe'+TAG+postfix+'.csv'),points)
+    save(RESULTS/('tables/pressureProbe'+TAG+postfix+'.json'),result)
     print('Window',WINDOW,'offset',shift,'longest',len(seq),flush=True)
 
 def pictures():
@@ -139,5 +145,5 @@ def pictures():
     observe((665.97,1082.90),'Far')
 
 if __name__=='__main__':
-    args=sys.argv[1:] or ['screen','cost','images']
+    args=[s for s in sys.argv[1:] if s!='--brief'] or ['screen','cost','images']
     for name in args:{'prepare':prepare,'screen':screen,'cost':costs,'images':pictures}[name]()

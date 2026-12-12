@@ -45,7 +45,7 @@ def symbols():
     result={}
     for n in ('pages17','staging17','native17','kinds17','shade17','changed17','paint17','blocks17',
               'segments17','uvSet17','coords17','bounds17','updates17','mipSends17','mipReady17','lodTexture17',
-              'release17','until17','stored17','priorHot17'):
+              'tight17','release17','until17','stored17','priorHot17','retry17'):
         m=re.search(r'^[0-9a-fA-F]+ +([0-9a-fA-F]+) [bBdD] study::'+n+'$',text,re.M)
         if m:result[n]=int(m[1],16)
     assert result['paint17']==7168*3*16 and result['shade17']==192*81*16

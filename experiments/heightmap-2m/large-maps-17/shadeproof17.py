@@ -50,6 +50,20 @@ def reference(r,mask,codes,pal,points):
     value.cache_clear()
     return expected,partial
 
+def stretch(vertices,samples):
+    # The Jacobian of horizontal grain mapped onto heightfield triangles
+    # has singular values 1 and area3D / projectedArea. Report this only
+    # for real detail draws and omit neutral fillers.
+    uv=samples.reshape(-1,3,2)
+    detail=~(np.all(uv==65535,axis=(1,2))|np.all(uv==8,axis=(1,2)))
+    tri=vertices.reshape(-1,3,4)[detail,:,:3].astype(float)
+    if not len(tri):return dict(n=0)
+    normal=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0])
+    assert np.all(normal[:,1]!=0)
+    ratio=np.linalg.norm(normal,axis=1)/np.abs(normal[:,1])
+    return dict(n=len(tri),mean=float(ratio.mean()),over15=int((ratio>1.5).sum()),
+                over2=int((ratio>2).sum()),maximum=float(ratio.max()))
+
 def uvcheck(xz,samples,types):
     xyz=xz.reshape(-1,3,2)
     uv=samples.reshape(-1,3,2).astype(int)
@@ -114,7 +128,9 @@ def inspect(arm,label):
             item=dict(k=k,triangles=n//3,pressure=r['pressure'],unique=len(count),repeated=int((count-1).sum()),
                 interpolated=partial,segments=segments,textured=detail,submits=submits,
                 maxColorError=float(err.max()),badColors=int(np.sum(err>.004)),
-                maxSeam=float(seam.max()),badSeams=int(np.sum(seam>.004)),maxUV=uv,badUV=wrong)
+                maxSeam=float(seam.max()),badSeams=int(np.sum(seam>.004)),maxUV=uv,badUV=wrong,
+                projection=stretch(vertices,samples[:,3:]))
+            assert detail==item['projection']['n']
             frames.append(item)
             if item['badSeams'] or item['badUV'] or item['badColors']:
                 i=int(np.argmax(err.max(axis=1)))

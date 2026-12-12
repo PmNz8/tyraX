@@ -17,8 +17,12 @@ TRIALS={'flat17':'flat','trace17':'trace'}
 def parameters(arm):
     parent=PROGRAMS[arm]
     if arm=='control17':return (arm,parent,'control','clay','0','-1','0','0','1','0','base')
-    return (arm,parent,MODES.get(arm,'full'),'fern','1','3','1','74',str(int(arm in TOURS)),
-            '0' if arm=='flat17' else '1',TRIALS.get(arm,'flight'))
+    # The marker probe encodes identity in colour. Do not mix its codes
+    # with atmospheric colour. The independent CX/X17 photographs still
+    # use the production colour state in each build.
+    haze='0' if arm=='id17' else '1'
+    return (arm,parent,MODES.get(arm,'full'),'heath',haze,'3','1','74',str(int(arm in TOURS)),
+            '0' if arm=='flat17' else '1',TRIALS.get(arm,'flight'),'brief+retry')
 
 def release(steps):
     assert (BAKE/'flight.bin').stat().st_size==33025

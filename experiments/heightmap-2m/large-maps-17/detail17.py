@@ -1,6 +1,7 @@
 """Original periodic ground detail. Input colours are baked per world sample."""
 from pathlib import Path
 import numpy as np
+import grain17
 from bake17 import CONFIG
 
 def octave(rng,n,pixels):
@@ -21,7 +22,7 @@ def grain(rng,N):
 
 def microtexture(style):
     rng=np.random.default_rng(CONFIG['seed'])
-    if style in ("tundra","lichen","scrub","fell","fern","moor"):return alpine(rng,style)
+    if style in grain17.STYLES or style in ("tundra","lichen","scrub","fell","fern","moor"):return alpine(rng,style)
     n=256
     noise=grain(rng,n)
     strength={'clay':1.,'quiet':.52,'white':0.,'bold':1.68}[style]
@@ -67,8 +68,8 @@ def alpine(rng,style):
             3*f(6)+6*f(17)+5*f(43)+3*rng.standard_normal((n,n))]
     data=np.zeros((256,256),'u1')
     palette=np.full((256,4),128,dtype='u1')
-    strength={'tundra':1.,'lichen':.68,'scrub':1.32,'fell':1.0,'fern':1.16,'moor':.85}[style]
-    wild=style in ('fell','fern','moor')
+    strength=1.16 if style in grain17.STYLES else {'tundra':1.,'lichen':.68,'scrub':1.32,'fell':1.0,'fern':1.16,'moor':.85}[style]
+    wild=style in ('fell','fern','moor') or style in grain17.STYLES
     if wild:
         # A common, reversible edge signal crosses rotations and material
         # boundaries. Soften the transition into the irregular interiors.
@@ -89,6 +90,7 @@ def alpine(rng,style):
         crack=np.maximum(0,1-7*vein)
         sheets[2]+=18*(roll(crack,-1,1)-1.12*crack)+5*f(40)
         sheets[3]+=2*f(20)+3*f(72)
+    if style in grain17.STYLES:return grain17.make(sheets,style,CONFIG['seed'])
     for i,channel in enumerate(sheets):
         a,b=i%2*n,i//2*n
         v=((channel-channel.mean())*edge+((1-edge)*perimeter if wild else 0))*strength
@@ -116,5 +118,7 @@ def mips(data,style):
                 zero=center[b,a]
                 block[0,:]=block[-1,:]=zero
                 block[:,0]=block[:,-1]=zero
+        if style in grain17.STYLES and n>=64:
+            grain17.bind(idx,style,CONFIG['seed'],1 if n==128 else 2)
         out[row:row+n,:n]=idx.astype('u1')
     return out.tobytes()

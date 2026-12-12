@@ -10,10 +10,12 @@ import numpy as np
 from visual17 import q,baseline,RESULTS,read,read_json,save,ready,project
 from shadeproof17 import field,reference
 
-ROUTES=[('C17','speed20-q1'),('C17','speed40-q1'),('C17','revisit'),('C17','nw-40-q1'),
-        ('C17','nw-20-q1'),('X17','highorbit-q1'),('X17','highbank-q1'),('C17','pressure')]+[
-        ('X17',x+'-q1') for x in ('land','soar','shuttle','walkway','swivel','bob','rock','dense','pan')]+[
-        ('light17',x+'-q1') for x in ('shadow','edgeSun','hollow','snow','gully','rocky','green','plain')]
+from matrix17 import TIMED,plan,medium
+
+# Cover every full-scene timing trace with dense post-cap input, including
+# duplicate controls and panel tests. Long optical trips retain sparse cuts.
+ROUTES=[(a,l.split('_')[0]) for g,a,l in plan(TIMED)
+        if g!='travel' and l.endswith('_3') and medium(a)=='candidate']
 N=16
 J,I=np.indices((N,N))
 U=((2*I+1)/N-1)/math.sqrt(3)
@@ -156,8 +158,11 @@ def run(sim,arm,case):
                         names='k,luma,colour,height,step,near,middle,far,arrival,pressure,updated'))
                 else:seen['noSharedTerrain']+=1
         prev=current
-    assert chunks,(arm,case)
-    values=np.concatenate(chunks)
+    if chunks:values=np.concatenate(chunks)
+    else:
+        assert seen['pairs']==0
+        values=np.empty(0,dtype=[('k','<u4'),('luma','<f4'),('colour','<f4'),('height','<f4')]+
+                        [(k,'?') for k in ('step','near','middle','far','arrival','pressure','updated')])
     folder=RESULTS/'motion17'/arm
     folder.mkdir(exist_ok=True,parents=True)
     np.savez_compressed(folder/(label+'.npz'),samples=values)
@@ -186,6 +191,7 @@ def main(partial=False):
             raise FileNotFoundError((arm,label))
         if (folder/(label+'.json')).is_file():
             rep=read_json(folder/(label+'.json'))
+            assert rep['recovery']==read_json(RESULTS/arm/'build.json').get('recovery17','off')
             v=np.load(folder/(label+'.npz'))['samples']
         else:v,rep=run(sim,arm,case)
         cases.append(rep)
