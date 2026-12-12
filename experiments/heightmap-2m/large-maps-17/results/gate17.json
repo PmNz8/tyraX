@@ -1,0 +1,178 @@
+{
+  "inputs": {
+    "anchor170": {
+      "bytes": 680,
+      "sha256": "23a78ee305bc49ff1c44ef68f2c83cc268572b55308897345901f2ea9e813ac9"
+    },
+    "master": {
+      "bytes": 1073872900,
+      "sha256": "f97cef5719a653f206956fadfe1631c2507497cd18fd4f5c7c96a8cd8ff74a30"
+    },
+    "pages": {
+      "bytes": 1481896960,
+      "sha256": "71c601cc6003f5c6039c0eeb359004c668495a75e0507ba258714783b32d6c23"
+    },
+    "scene": {
+      "bytes": 873240,
+      "sha256": "0ea70f6f87e9dd99f9d7f7e685852ba2482af74981b575bf1844fd847d12b19b"
+    }
+  },
+  "kit": "2b349767d03fd04038715747869c8e24f967355c13859536a04c12414747cc7f",
+  "ordinary": {
+    "bios": "d6653f4e93be2f6f9e9d690a934f26cf0f6ad4e348b69f41ef736732c3a6685b",
+    "bootFlags": [
+      "-batch",
+      "-nogui",
+      "-nofullscreen",
+      "-fastboot",
+      "-unlimited"
+    ],
+    "busyPages": 127,
+    "clips": [
+      1,
+      2,
+      3
+    ],
+    "disc": "dab04801045b543a22a80af133f33ab461d89ad03109cac275aefdf96cd38e3c",
+    "elf": "924b0349cb3ffa7479257b531399f7412f44bc06f4ee536ffa5845941764980f",
+    "fastSamples": 1402,
+    "flySamples": 1402,
+    "hostfs": false,
+    "log": "3879ef146f142fad6d130c3d104a048c2673c522a01106088754d32315b5620f",
+    "maxX": 32559.75,
+    "minZ": 7639.232,
+    "override": false,
+    "padSamples": 1462,
+    "pageLBA": 1984,
+    "pagePeak": 51,
+    "pcsx2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+    "peakHeight": 51.98,
+    "poses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      24
+    ],
+    "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+    "propPeak": 69,
+    "returnSamples": 7,
+    "shots": 35,
+    "stalls": [],
+    "steps": 29300,
+    "walkSamples": 24
+  },
+  "pr": {
+    "baseRefName": "codex/h2-large-maps-detail-and-gs",
+    "baseRefOid": "befd4d45560ebbf0e5ffb9e7b4daafd3409279b9",
+    "headRefName": "codex/h2-large-maps-settlement-lod",
+    "headRefOid": "3e5acca7ef4e6fc27aeaaf09367b358c43bf98c8",
+    "isDraft": true,
+    "mergedAt": null,
+    "state": "OPEN",
+    "title": "H2 stage 16 — Three building LODs and distant settlements in flight",
+    "updatedAt": "2026-12-12T12:12:43Z",
+    "url": "https://github.com/PmNz8/tyraX/pull/24"
+  },
+  "privateFiles": 3460,
+  "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+  "rebuild": {
+    "archive": "3724d027cc7537dc05a4800dcdae6e19dfe67051e81a72ae562da22febb33117",
+    "disc": "dab04801045b543a22a80af133f33ab461d89ad03109cac275aefdf96cd38e3c",
+    "package": "555ff0f73a2a884e7aaa407587abe18c9d91952370805c5a314fd9c7822243e5",
+    "programs": {
+      "C16": "8bacd8424e42f1af9845ae188146b6017ba64c0b603f30b4f77eb94e19b6bdb3",
+      "CX": "6268563d203b788aa5af95b0c7418e579fe33da613614132d68c8431898b0a18",
+      "minC": "924b0349cb3ffa7479257b531399f7412f44bc06f4ee536ffa5845941764980f"
+    },
+    "regenerated": {
+      "C16": 29,
+      "CX": 32,
+      "anchoredTrial": 32,
+      "idC": 32,
+      "minC": 29,
+      "minCX": 32,
+      "proofC": 30,
+      "proofCX": 32,
+      "returnC": 29,
+      "switchC": 32,
+      "switchOld": 32,
+      "tripC": 29
+    },
+    "source": "47de9c55069e953f35d32b6c97e734bf2adaf316"
+  },
+  "receipt": "57480b55c591f47b90f4232eaa06499149420bd40084f5cc36ed75b416ea2000",
+  "receiptRevision": "c562e65b9c60fbc72903a39113730430168e2d38",
+  "timed": {
+    "speed20-q1_10_1_3": {
+      "blocked": 1,
+      "completed": 15,
+      "config": "11 7168 1 2593 180 0 1 3 10 0",
+      "evicts": 0,
+      "late": 0,
+      "lodPeaks": [
+        12,
+        13,
+        51
+      ],
+      "lost": 0,
+      "metres": 790.7961437238023,
+      "n": 2372,
+      "over10": 1,
+      "readBytes": 284672,
+      "reads": 15,
+      "service": {
+        "mean": 7.072696585009236,
+        "p95": 8.292672729492185,
+        "p99": 9.119393920898437,
+        "peak": 10.177503797743055
+      },
+      "sidecar": "72a7f40699b6da18c588f905305d77da4736afc8903acd1a1a3f313ea078311b",
+      "switches": 35,
+      "trace": "565cf9f37018ebfc4aa51610dffb3c6d1912872154d167d11387a0b4a2f44a1d"
+    },
+    "speed40-q1_10_1_3": {
+      "blocked": 1,
+      "completed": 15,
+      "config": "12 7168 1 1407 180 0 1 3 10 0",
+      "evicts": 0,
+      "late": 0,
+      "lodPeaks": [
+        12,
+        13,
+        51
+      ],
+      "lost": 0,
+      "metres": 790.79523501085,
+      "n": 1187,
+      "over10": 7,
+      "readBytes": 284672,
+      "reads": 15,
+      "service": {
+        "mean": 7.756534889576132,
+        "p95": 8.981133694118924,
+        "p99": 9.779601101345495,
+        "peak": 10.620062934027779
+      },
+      "sidecar": "9d8472c235645b063006dbfb49cc06f62dd721c1ffdac27fcbfcc4b8febf4e10",
+      "switches": 35,
+      "trace": "ed918f0c774bafe448ae20ac472c8614e0b802d1aa693512128b282d8125da14"
+    }
+  },
+  "verifiedPrFiles": 260
+}
