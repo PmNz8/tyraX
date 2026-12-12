@@ -385,3 +385,5 @@ py -3.14 -S -B -u disc17.py --realtime
 py -3.14 -S -B -u qcheck17.py paced-long
 py -3.14 -S -B -u archive17.py "$last/archives/queued" screening --pilot "$last/playq/final"
 ~~~
+
+For the last run, use `paced-long17.json` and `paced-long17.csv` in the PLAY-Q tables directory. The driver checks the paced emulator profile and the ordinary disc boot separately. The stage 16 receipt reports fast travel only for its own `minC` build. The new verifier counts it directly for PLAY-Q from nonzero movement on valid PAD samples outside the preparation panel. It cross-checks the flying, walking and return counts and the position extrema on that same population. A stationary sample can have a slightly larger X after a final movement. Use the complete controller log for the bounds of all sampled positions.

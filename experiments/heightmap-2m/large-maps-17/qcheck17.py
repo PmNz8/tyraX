@@ -129,6 +129,21 @@ def incomplete(folder):
     return result
 
 
+def flight(receipt,valid):
+    # confirm16 adds fastSamples only for its own minC arm. Recount
+    # actual movement on play17 from the same valid, post-panel rows.
+    moving=[s for s in valid if s['moved']>0]
+    counters=dict(flySamples=sum(s['fly']!=0 for s in moving),
+        walkSamples=sum(not s['fly'] for s in moving),
+        returnSamples=sum(s['phase']=='return' for s in moving),
+        fastSamples=sum(s['fast']!=0 for s in moving),
+        maxX=max(s['pos'][0] for s in moving),minZ=min(s['pos'][1] for s in moving))
+    for k,v in counters.items():
+        if k!='fastSamples' or k in receipt:assert v==receipt[k],(k,v,receipt[k])
+    assert counters['fastSamples']>0 and receipt['padSamples']==len(valid)
+    return {k:receipt[k] for k in ('clips','poses','propPeak','pagePeak','pageLBA')} | counters
+
+
 def paced_long():
     boot=profile(WORK,ARM)
     rows,summary=observe('long',boot,True)
@@ -151,14 +166,14 @@ def paced_long():
     receipt=read_json(RESULTS/'standalone16.json')
     assert receipt['shots']==frames['valid']
     assert receipt['disc']==summary['pad']['disc'] and receipt['pagePeak']==51
+    details=flight(receipt,valid)
     path=OUT/'paced-long17.csv'
     with path.open('w',encoding='utf-8',newline='') as f:
         writer=csv.DictWriter(f,list(rows[0]),lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
     summary.update(host=dict(start=start,end=end,seconds=seconds,stepsPerSecond=(end-start)/seconds),
-        images=frames,csv=sha(path),flight={k:receipt[k] for k in ('clips','poses','propPeak','maxX','minZ',
-            'pagePeak','pageLBA','flySamples','walkSamples','returnSamples','fastSamples')})
+        images=frames,csv=sha(path),flight=details)
     save(OUT/'paced-long17.json',summary)
     print('100% PLAY-Q',summary['host'],summary['n'],'lost',summary['lost'],
           'invalid',summary['invalid'],'post',summary['post']['ms'],'axes',summary['axes'])
