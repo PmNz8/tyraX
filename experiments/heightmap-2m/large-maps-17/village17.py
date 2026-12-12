@@ -92,10 +92,15 @@ def inspect(root,arm,label,k,program):
         service=here['service']/MS,align=here['align']/MS,other=(here['service']-here['align'])/MS,
         late=here['service']>GAME*MS, lost=max(0,round(here['interval']/MS/GAME)-1),
         peakNear=max(r['service'] for r in frames[k-3:k+4])/MS)
+    visible=[r for r in frames[meta['prepare']:] if not r['screen']&1]
+    obs['delays']=[dict(k=r['k'],service=r['service']/MS,align=r['align']/MS,
+                       lost=max(0,round(r['interval']/MS/GAME)-1),
+                       tri=r['tri'],start=r['start'],done=r['done'])
+                   for r in visible if r['service']>GAME*MS or
+                       (r['k'] and round(r['interval']/MS/GAME)>1)]
     if arm in NEW:
         obs.update(marked(log,here))
     else:
-        visible=[r for r in frames[meta['prepare']:] if not r['screen']&1]
         xs=np.array([r['service']/MS for r in visible])
         obs['visible']=dict(n=len(visible),late=int((xs>GAME).sum()),peak=float(xs.max()),
             lost=sum(max(0,round(r['interval']/MS/GAME)-1) for r in visible if r['k']),
@@ -143,7 +148,7 @@ def measure(main,repeat,prior):
     report=dict(source=primary['source'],checks=checks,points=points,
                 scope='Three selected visible outliers. The two probe processes are outside timing.')
     save(OUT/'village17.json',report)
-    series(OUT/'village17.csv',[dict(label=v['label'],k=v['k'],job=n,**{k:a for k,a in r.items() if k!='visible'})
+    series(OUT/'village17.csv',[dict(label=v['label'],k=v['k'],job=n,**{k:a for k,a in r.items() if k not in ('visible','delays')})
             for v in points for n,r in v['observations'].items()])
 
 

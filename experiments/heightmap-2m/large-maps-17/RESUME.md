@@ -139,7 +139,7 @@ Run the [return supplements](reappearance17.py) before visual analysis. The froz
 
 [Market outlines](skyline17.py) measure the production images after matching them with both ID passes at the current and preceding update. The masks identify pixels and play no role in the brightness calculation. For each of the eleven market views with a colour capture, use every horizontal and vertical link from Bell market to a non-building pixel. Compare the absolute luma difference (0.2126 R + 0.7152 G + 0.0722 B) to local variation. The reference neighbourhood consists of all adjacent horizontal or vertical pairs of non-building pixels, both within eight pixels in each axis of a market pixel. Count each link once. These neighbours can include sky or a character. The [results](results/skyline17.json) include mean and median edge differences, local mean and 90th percentile, and the number of edge links strictly above that percentile. This is a relative image statistic, with no claim of a perceptual threshold. A change to the colours of the surroundings alone can change it.
 
-[Private archives](archive17.py) can be produced outside the checkout. The command below saves the regenerated programs, all four bake outputs, traces and raw GS images. It hashes every input during packaging and reads back each ZIP member. For the historical screening work, pass the optional category `screening` with `--pilot <original-pilot-work>`. That category is not required for reproduction of the release.
+[Private archives](archive17.py) can be produced outside the checkout. When running the additional tests below, defer the `evidence` archive until after `supplement17.py`. Rerunning the archive command verifies an existing ZIP instead of replacing it. The command below saves the regenerated programs, all four bake outputs, traces and raw GS images. It hashes every input during packaging and reads back each ZIP member. For the historical screening work, pass the optional category `screening` with `--pilot <original-pilot-work>`. That category is not required for reproduction of the release.
 
 ~~~powershell
 py -3.14 -S -B -u archive17.py "$root/archives" generated fields evidence captures
@@ -266,9 +266,34 @@ py -3.14 -S -B -u village17.py "$first17/final" measure --confirmation "$second/
 . ./environment17.ps1 -Root $first17 -Pcsx2Dir $emulator17
 ~~~
 
+[The recorded settlement comparison](results/village17.json) also lists every visible late update and lost interval in each source trace. Preserve both the separately marked probes and the unmodified timed launches. A long interval just after the extra presentations is expected in the marked programs.
+
 For a second check of the C16b controller launch in the clean recovery, run `./parentcheck17.ps1 -Root $second -Pcsx2Dir $emulator17` once. Switch back to the second environment and use `archive17.py "$second/archives" parent` to save just the second recovery's parent evidence. The first launch is already included in the primary evidence ZIP.
 
-[The supplemental receipt](supplement17.py) authenticates both sets against the original optical environment and the signed-off program identities. It checks the hashes of the exported frames, the encoded corner sequences and the original and repeated traces. It records counts, exclusions, positions, changes and repeat observations without publishing the images or the machine profile. Run this step before sealing the evidence archives to include the new receipt.
+## Verify controller input and host pacing
+
+A standalone receipt can be checked with `py -3.14 -B padcheck17.py "$first17/final"`, or with a path to the parent game directory. The [input check](padcheck17.py) re-reads the PAD samples from the emulator log and verifies the prefix used for the keyboard script. It lists any tail printed while draining the last capture. Count a sustained direction only if the intended keys are unchanged across three samples. The axis thresholds of 104 and 152 come from stage 15. Distinguish an intended host input, an axis received by the game, and the distance accepted by the controller. A posted message is not an acknowledgement from the guest.
+
+The independent repeat includes a check with the host limiter enabled during the ordinary flight. The [four extra runs](cadence17.py) use the same keyboard route and both PLAY discs without screenshots. Run them after `parentcheck17.ps1` above has established the second C16b boot. Keep both recovery directories. The guest programs and profile are unchanged. The order is C16b, C17c, C17c, C16b. Save the private evidence of the second recovery after this step.
+
+~~~powershell
+. ./environment17.ps1 -Root $second -Pcsx2Dir $emulator17
+py -3.14 -S -B -u cadence17.py acquire measure compare --primary "$first17/final"
+. ./environment17.ps1 -Root $first17 -Pcsx2Dir $emulator17
+~~~
+
+Compare the log timestamps of adjacent 20-update PAD samples after admission. The slow-window list uses 350 ms, approximately 21 nominal periods. Keep absolute elapsed guest steps per host second separate from the timing logger's service times. The wall windows contain host scheduling, rendering, optical emulation and any outstanding work. They cannot establish an individual presentation time or a hardware frame rate. The flight with screenshots also has an independent elapsed time recorded by the host controller.
+
+[The supplemental receipt](results/supplement17.json) from [the verifier](supplement17.py) authenticates both sets against the original optical environment and the signed-off program identities. It checks the hashes of the exported frames, the encoded corner sequences and the original and repeated traces. It records counts, exclusions, positions, changes and repeat observations without publishing the images or the machine profile. Run this step before sealing the evidence archives to include the new receipt.
+
+The optional probes write to separate directories. To keep all source traces and their individual SHA-256 digests, run the following in the primary environment after completing the preceding checks. The output directories must be outside the raw input trees. The archive scripts skip the emulator and firmware directories.
+
+~~~powershell
+. ./environment17.ps1 -Root $first17 -Pcsx2Dir $emulator17
+py -3.14 -S -B -u archive17.py "$first17/archives" evidence
+py -3.14 -S -B -u archive17.py "$first17/archives/windows" screening --pilot "$first17/focus17"
+py -3.14 -S -B -u archive17.py "$first17/archives/repeat" screening --pilot "$second/final"
+~~~
 
 ## Check the cost of moving surviving terrain spans
 
