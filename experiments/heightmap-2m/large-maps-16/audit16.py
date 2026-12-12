@@ -174,6 +174,39 @@ def views():
     return dict(withoutActor=len(frames),probes=len(rays),nativePNG=count)
 
 
+def topology():
+    runs=report("boundTopology16")
+    audit=report("audit16")
+    launches=report("RUNS")
+    assert set(runs)=={a+"/"+l for _,a,l in plan(("proof",))}
+    table=rows("topology16")
+    by_key={(t["arm"]+"/"+t["label"],int(t["k"])):t for t in table}
+    assert len(table)==len(by_key)
+    proof=Counter(runs=len(runs))
+    pressure=distinct=0
+    for name,r in runs.items():
+        p=RESULTS/name
+        raw=launches[name]["files"]
+        assert r["trace"]==sha(p/"H6.bin.gz")==raw["H6.bin.gz"]["sha256"]
+        assert r["xyz"]==sha(p/"H6.xyz.gz")==raw["H6.xyz.gz"]["sha256"]
+        assert r["quality"]==sha(RESULTS/"quality13"/(name+".json"))
+        assert r["guestTriangles"]==sum(s["submitted"] for s in r["steps"])
+        proof.update(guestTriangles=r["guestTriangles"])
+        for s in r["steps"]:
+            row=by_key.pop((name,s["k"]))
+            for k in ("pairs","triangles","boundary"):assert int(row[k])==s[k]
+            assert float(row["areaError"])==s["areaError"]==0 and s["maxGuestY"]<=.0001
+            assert float(row["maxY"])==round(s["maxY"],7) and s["maxY"]<=.001
+            assert 2*s["pairs"]+s["boundary"]==3*s["triangles"]
+            assert s["submitted"]<=s["cap"]
+            proof.update(topologyFrames=1,triangles=s["triangles"],edgePairs=s["pairs"],boundary=s["boundary"])
+            if s["pressure"]:
+                pressure+=1
+                distinct+=s["gridXYZ"]!=s["uncappedXYZ"]
+    assert not by_key and dict(proof)==audit["proof"]
+    return dict(**proof,pressure=pressure,differentWithoutCap=distinct)
+
+
 def repetitions():
     reruns=rows("recoveredRuns16")
     points=rows("recoveredSteps16")
@@ -216,7 +249,7 @@ def check_all():
     return dict(builds=len(s["builds"]),launches=len(r),frames=sum(d.get("gs",{}).get("frames",0) for d in r.values()),
         interrupted=len(report("INTERRUPTED")),memory=len(rows("memory16")),recoveryDisc=s["disc"]["sha256"],
         matched=matches(),population=population(),images=images(),movies=movies(True),
-        budget=budget(),views=views(),repetitions=repetitions())
+        budget=budget(),views=views(),repetitions=repetitions(),topology=topology())
 
 
 if __name__=="__main__":

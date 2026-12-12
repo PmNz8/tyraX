@@ -25,3 +25,6 @@ def eligible():
 if __name__=="__main__":
     oracle.eligible=eligible
     oracle.main("--watch" in sys.argv,int(os.environ.get("H16_WORKERS","3")))
+    from rollup16 import plan
+    import topology16
+    topology16.verify(plan(("proof",)),partial=True)

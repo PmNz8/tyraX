@@ -114,6 +114,8 @@ def table(strict):
 
 
 def quality(strict):
+    import topology16
+    topology16.verify(plan(("proof",)),partial=not strict)
     rows=[];topology=[]
     for group,a,l in jobs(QUALIFY,strict):
         p=RESULTS/"quality13"/a/(l+".json")

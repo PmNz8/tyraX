@@ -93,6 +93,8 @@ For these host reductions use the bundled interpreters and the external native t
 
 ## Cross-checks for independent recovery
 
+The final rollup runs `topology16.py` automatically. To replay only this check after scoring, use `py -3.14 -B topology16.py`. It reads the 15 proof runs including `H6.bin.gz`, `H6.xyz.gz` and their `quality13` reports. Use the stage 16 scripts even if you called the inherited ray scorer directly. They recompute the selected grid before reading its edges. The older diagnostic could leave an uncapped grid in memory on a cache miss. Only a matching uncapped incidence record can be replaced. A different unexplained result aborts the check.
+
 The full validation also runs `py -3.14 -B evidence16.py` after the timing/terrain reductions and `py -3.14 -B record16.py runs` after the last guest. These commands create `chains16.csv` (individual readmission intervals), `audit16.json` (geometry controls and oracle identities) and `RUNS.json` (launch receipt, streams and capture digests). A host pause before guest startup is kept apart with its reason and evidence of an identical retry. The run inventory requires a complete host record.
 
 To reproduce the release check, use a fresh directory with subdirectories `bundle`, `receipts` and `game`. Extract the private zip into `bundle`. From the Git **root**, archive `c562e65b9c60fbc72903a39113730430168e2d38:experiments/heightmap-2m/large-maps-16/results` with `git -c core.autocrlf=false archive --format=zip`. Extract its contents into `receipts`. Use the full restore example with `$source` pointing to these receipts and the work directory set to `game`. The two independent sources of build metadata must agree. From the extracted stage directory run the following after `restore16.py --all`, `foundation16.py` and `disc_input16.py minC`.
@@ -208,6 +210,9 @@ Set-Location -LiteralPath "$r/bundle/kit/large-maps-16"
 $env:PYTHONPATH = "$r/modules;$env:PYTHONPATH"
 Set-Location -LiteralPath "$review/analysis16"
 $before = (Get-FileHash "$env:H9_RESULTS/checks16.json").Hash
+$grid = (Get-FileHash "$env:H9_RESULTS/boundTopology16.json").Hash
+py -3.14 -S -B topology16.py
+if ($LASTEXITCODE -ne 0 -or (Get-FileHash "$env:H9_RESULTS/boundTopology16.json").Hash -ne $grid) { throw 'Post-budget grid mismatch' }
 py -3.14 -S -B audit16.py
 if ($LASTEXITCODE -ne 0 -or (Get-FileHash "$env:H9_RESULTS/checks16.json").Hash -ne $before) { throw 'Evidence mismatch' }
 py -3.14 -S -B archive16.py --validate $evidence

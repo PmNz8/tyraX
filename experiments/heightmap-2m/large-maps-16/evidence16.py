@@ -90,7 +90,7 @@ def geometry():
     save_json(RESULTS/"audit16.json",dict(groups=combined,change=pairs,geometry=maxima,proof=witness,
         topology=top,oracles={f.name:sha(f) for f in (D.parent/"large-maps-13/observe13.py",
         D.parent/"large-maps-14/qualify14.py",D.parent/"large-maps-13/stream13.py",
-        D.parent/"large-maps-15/motion_dense15.py",D/"foot16.cpp",D/"geometry16.py")}))
+        D.parent/"large-maps-15/motion_dense15.py",D/"foot16.cpp",D/"geometry16.py",D/"topology16.py")}))
     series(RESULTS/"entry16.csv",entry)
     print("Continuity",maxima,witness,top,flush=True)
     print("Differences",{k:d for k,d in pairs.items() if any(d.values())},flush=True)
