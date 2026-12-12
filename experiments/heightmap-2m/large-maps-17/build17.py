@@ -71,10 +71,83 @@ def driver(game):
         kinds17[i]=pages17[idx].kind;
         pool.raw[i]=media.slots[idx].h+''')
 
-def sources(parent,haze,near=-1):
+def detail(units):
+    for name in ('detail17.inc','submit17.inc'):
+        units[name]=(HERE/name).read_bytes()
+    def patch(file,*edits):
+        src=units[file].decode()
+        for a,b in edits:src=change(src,a,b)
+        units[file]=src.encode()
+    patch('tint17.hpp',('(.5f*(a.b+b.b)),128.f','(.5f*(a.b+b.b)),a.a'),
+          ('static inline Tint17 middle17','#include "detail17.inc"\nstatic inline Tint17 middle17'))
+    patch('surface.hpp',
+          ('        ++pass15;', '        ++pass15;segments17=0;'),
+          ('                span15.pass=pass15;m.sent+=span15.count;',
+           '                span15.pass=pass15;m.sent+=span15.count;if(e<=H17_NEAR)note17(start15,m.sent);'),
+          ('        Tint17 scratch17[25];','''        const Tint17* grain=(!counting&&e<=H17_NEAR)?detail17(kinds17[remap[slot]],i,j):nullptr;
+        Tint17 scratch17[25];'''),
+          ('                row17(paint17+', '''                if(grain)row17(coords17+3*m.sent,grain+z*5,grain+(z+1)*5);
+                row17(paint17+'''),
+          ('                quad17(paint17+', '''                if(grain)quad17(coords17+3*m.sent,grain+z*5+x,grain+(z+1)*5+x);
+                quad17(paint17+'''),
+          ('                auto* output17=paint17+3*m.sent;', '''                if(grain){
+                    auto* dest=coords17+3*m.sent;
+                    const auto* t=grain+z*5+x;
+                    edge17(dest,t[0],t[1],t[5],top,left);
+                    edge17(dest,t[6],t[5],t[1],bottom,right);
+                }
+                auto* output17=paint17+3*m.sent;'''),
+          ('        if(!counting&&!m.overflow)span15.count=', '''        if(grain)note17(start15,m.sent);
+        if(!counting&&!m.overflow)span15.count='''))
+    patch('game.cpp',('        U uvEnd=stamp();','        mat.select17(n);\n        U uvEnd=stamp();'))
+    patch('material.hpp',('        if(!on)return;', '        setup17(uv);if(!on)return;'),
+          ('    void map(', '#include "submit17.inc"\n    void map('))
+
+def fast(units):
+    units['morph17.inc']=(HERE/'morph17.inc').read_bytes()
+    units['shade17.inc']=span(units['shade17.inc'].decode(),'    // Only an active grid','    const Tint17* patch17',
+                              '#include "morph17.inc"\n').encode()
+    units['tint17.hpp']=change(units['tint17.hpp'].decode(),'static B staging17[4225];','static B staging17[4225],changed17[Max];').encode()
+    s=change(units['surface.hpp'].decode(),'        update17(k,p);\n','')
+    s=change(s,'        if(!g.dirty){','        update17(k,p,fresh,edge);\n        if(!g.dirty){')
+    s=change(s,'valid15&&(!g||!g->dirty)&&','valid15&&(!g||!(changed17[slot]&(1u<<((j&1)*2+(i&1)))))&&')
+    units['surface.hpp']=s.encode()
+
+def mipmap(units):
+    units['mip17.hpp']=(HERE/'mip17.hpp').read_bytes()
+    s=change(units['material.hpp'].decode(),'#pragma once','#pragma once\n#include "mip17.hpp"')
+    s=change(s,'    ~Material(){','''    Tyra::Texture* mipLevels=nullptr;
+    ~Material(){
+        if(mipLevels){
+            mipLevels->core->data=nullptr;mipLevels->clut->data=nullptr;delete mipLevels;
+        }''')
+    units['material.hpp']=s.encode()
+    units['material17.inc']=(units['material17.inc'].decode()+"""
+        src.width=128;src.height=256;src.name="FellMip17";
+        src.data=const_cast<B*>(landscape17+sizeof(TintTable17));
+        mipLevels=new Tyra::Texture(&src);
+        bindMips17(texture,mipLevels);
+""").encode()
+    units['game.cpp']=change(units['game.cpp'].decode(),'        tx::send(n,b.buf);','''        mipReady17=tx::view.core.texture.isResident(mat.mipLevels);
+        tx::send(n,b.buf);''').encode()
+    units['game.cpp']=change(units['game.cpp'].decode(),'    printf("H6 complete legs=',r'''    printf("H17 mips=%u resident=%u\n",mipSends17,U(mipReady17));
+    printf("H6 complete legs=''').encode()
+
+def link17(native,folder,b,path,mip):
+    if not mip:return native.build(folder,12,3,b['validation'],path)
+    import inspect
+    # Preserve the measured SDK, VU programs, library and all build flags.
+    # Only the terrain sampling hook participates in this extra link step.
+    name='_ZN4Tyra21StaPipQBufferRenderer14sendObjectDataEPNS_9StaPipBagEPNS_4M4x4EPNS_26RendererCoreTextureBuffersE'
+    src=change(inspect.getsource(native.build),'    if check:',f"    link.insert(0,'-Wl,--wrap={name}')\n    if check:")
+    scope=dict(vars(native))
+    exec(compile(src,'<link17>','exec'),scope)
+    return scope['build'](folder,12,3,b['validation'],path)
+
+def sources(parent,haze,near=-1,speed=0,mip=0):
     units,b=source(parent)
     old=b['preamble']
-    pre=old+f"#define H17_HAZE {int(haze)}\n#define H17_NEAR {near}\n"
+    pre=old+f"#define H17_HAZE {int(haze)}\n#define H17_NEAR {near}\n#define H17_MIP {mip}\n"
     units['config.hpp']=change(units['config.hpp'].decode(),old,pre).encode()
     for name in ('tint17.hpp','shade17.inc','page17.inc','material17.inc'):
         units[name]=(HERE/name).read_bytes()
@@ -83,6 +156,13 @@ def sources(parent,haze,near=-1):
     if near>=0:
         units['game.cpp']=span(units['game.cpp'].decode(),'    if(mat.texture)for','    return crc;', '').encode()
         units['game.cpp']=change(units['game.cpp'].decode(),'        mat.map(b.buf,n);','').encode()
+    if speed:fast(units)
+    if near>0:
+        assert near<=4
+        detail(units)
+    if mip:
+        assert near>0
+        mipmap(units)
     units['dvd.hpp']=change(units['dvd.hpp'].decode(),'==1481896960','==1610514432').encode()
     return units,b,pre
 
@@ -110,25 +190,33 @@ def compiler(b):
     os.environ['PS2DEV']=str(dst)
     os.environ['PS2SDK']=str(dst/'ps2sdk')
 
-def build(arm,parent='CX',mode='full',style='clay',haze='0',near='-1'):
+def build(arm,parent='CX',mode='full',style='clay',haze='0',near='-1',speed='0',mip='0',tours='0'):
     dest=WORK/'builds'/arm;folder=WORK/'build'/arm
     if (dest/'build.json').exists():raise FileExistsError(dest)
     src=folder/'src';(src/'ee').mkdir(parents=True,exist_ok=True)
-    units,b,pre=sources(parent,int(haze),int(near))
+    if mode=='control':
+        units,b=source(parent)
+        pre=b['preamble']
+        assert int(tours)
+    else:units,b,pre=sources(parent,int(haze),int(near),int(speed),int(mip))
+    if int(tours):
+        from paths17 import install
+        install(units,change)
     for name,blob in units.items():write(src/name,blob)
     write(src/'h5.cpp',units['game.cpp'])
     write(src/'ee/replay.bin',payload(b))
-    paint=detail17.sheet(BAKE/mode,style)
+    paint=detail17.sheet(BAKE/mode,style) if mode!='control' else b''
+    if int(mip):paint+=detail17.mips(paint)
     write(folder/'material.bin',paint)
     native=build13.native;native.D=src;native.SOURCES=sorted(units)
     dest.mkdir(parents=True,exist_ok=True)
     compiler(b)
-    rec=native.build(folder,12,3,b['validation'],dest/'H6.elf')
+    rec=link17(native,folder,b,dest/'H6.elf',int(mip))
     for key in ('library','sdk','headers','compiler','gcc','compilerTarget'):assert rec[key]==b[key],key
     for k in ('variant','opt','policy','options','objects','entry','links','fence','logger','render','edgeStrategy',
               'budgetVariant','dragonFix','routes','scene','anchors','catalogue16','mode16','cap16','flow','settlements'):
         rec[k]=b[k]
-    rec.update(preamble=pre,parent17=parent,bake17=mode,detail17=style,haze17=int(haze),near17=int(near),
+    rec.update(preamble=pre,parent17=parent,bake17=mode,detail17=style,haze17=int(haze),near17=int(near),fast17=int(speed),mip17=int(mip),tours17=int(tours),
                material17=hashlib.sha256(paint).hexdigest(),materialBytes17=len(paint),
                revision=os.environ.get('H17_REVISION') or subprocess.check_output(['git','rev-parse','HEAD'],cwd=HERE,text=True).strip())
     save(dest/'build.json',rec)

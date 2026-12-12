@@ -2,6 +2,9 @@
 from pathlib import Path
 import os,json,sys,shutil
 import stats16 as stats
+from paths17 import TRIPS
+import lab16
+lab16.ROUTES.update({q['name']:(q['id'],q['steps']) for q in TRIPS})
 from lab16 import launch,baseline,RESULTS,WORK,sha,read_json
 from bake17 import BASE,BAKE,save
 
@@ -24,9 +27,10 @@ def control(arm):
 
 def job(disk,arm,*labels):
     image=disc(disk)
-    if disk=='base':control(arm)
+    if disk=='base' and arm in read_json(BASE/'results/SOURCES.json')['builds']:control(arm)
     b=read_json(WORK/'builds'/arm/'build.json')
-    if 'bake17' in b:
+    if b.get('bake17')=='control':assert disk=='base'
+    elif 'bake17' in b:
         packed=read_json(BAKE/('pack-'+b['bake17']+'.json'))
         assert packed['outputs']['pages64.bin']['sha256']==read_json(image.with_suffix('.json'))['files']['PAGES.BIN']['sha256']
     for label in labels:
