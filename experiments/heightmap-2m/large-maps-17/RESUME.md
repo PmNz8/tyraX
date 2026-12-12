@@ -219,6 +219,24 @@ A microVU tag indicates a program entry point. PCSX2 2.8.2 writes it in [mVUcrea
 
 [The confirmation set](recheck17.py) starts from a second set of byte-identical products. It selects 18 pairs independently of the second-pass timings. It covers the four jobs paused during C17b and their controls, the edge clusters, both short full-scene and terrain-only speeds, the elevated orbit and northwest at 40 m/s. Its comparison requires equal configurations and program identities across rebuilds. Four-way comparisons require matching recorded states. Overall timing counts remain inclusive and independent of those matches. The second sample neither replaces nor enters the first distribution.
 
+## Focus on three visible settlement outliers
+
+The nominal C17c pass contained three visible late updates on the representative routes. Two occurred in the primary paired population. The third was a stationary frame before the pairing window. Keep all three in the raw totals. [This separate check](village17.py) repeats just those three pairs in reverse order after the fixed confirmation set. It uses two new instrumented programs only on the approach with a wait seen at the same position in both earlier candidates. Removing the post-flip marker and redraw block must restore the entire generated source of each program. Like the southern diagnostic, these extra draws do not enter a timing distribution.
+
+Use the same `$first17` and `$second` roots as above. The new comparison optionally accepts two earlier private measurement directories after `--earlier` for the historical columns. Omitting that flag needs only the new recovery and the confirmation copies.
+
+~~~powershell
+. ./environment17.ps1 -Root $first17 -FocusProbe -Pcsx2Dir $emulator17
+py -3.14 -S -B -u village17.py "$first17/final" prepare acquire
+. ./environment17.ps1 -Root $second -Pcsx2Dir $emulator17
+py -3.14 -S -B -u village17.py "$first17/final" repeat
+. ./environment17.ps1 -Root $first17 -FocusProbe -Pcsx2Dir $emulator17
+py -3.14 -S -B -u village17.py "$first17/final" measure --confirmation "$second/final"
+. ./environment17.ps1 -Root $first17 -Pcsx2Dir $emulator17
+~~~
+
+For a second check of the C16b controller launch in the clean recovery, run `./parentcheck17.ps1 -Root $second -Pcsx2Dir $emulator17` once. Switch back to the second environment and use `archive17.py "$second/archives" parent` to save just the second recovery's parent evidence. The first launch is already included in the primary evidence ZIP.
+
 [The supplemental receipt](supplement17.py) authenticates both sets against the original optical environment and the signed-off program identities. It checks the hashes of the exported frames, the encoded corner sequences and the original and repeated traces. It records counts, exclusions, positions, changes and repeat observations without publishing the images or the machine profile. Run this step before sealing the evidence archives to include the new receipt.
 
 ## Check the cost of moving surviving terrain spans

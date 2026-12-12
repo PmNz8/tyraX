@@ -6,7 +6,7 @@ from bake17 import BAKE,BASE,HERE,sha
 from release17 import PROGRAMS,IMAGES
 
 EXCLUDE={'.nvm','.ps2','.p2s','.rom','.p2m','.p2m2','.mec','.key','.pem'}
-TYPES=('generated','fields','screening','evidence','captures')
+TYPES=('generated','fields','screening','evidence','captures','parent')
 
 def files(folder,kind):
     # The only data from a guest directory is the named command, log,
@@ -61,6 +61,14 @@ def inventory(kind,pilot):
             pairs.append((prefix+'/'+path.as_posix(),p))
     if kind=='fields':
         add(BAKE,'dane',kind)
+    elif kind=='parent':
+        control=read_json(BASE/'results/standalone16.json')
+        assert not control['hostfs'] and not control['override']
+        assert control['disc']==read_json(HERE/'results/release.json')['base']['disc']['sha256']
+        for speed in (20,40):
+            job=read_json(BASE/'results/C16'/f'speed{speed}-q1_10_1_3'/'run.json')
+            assert job['disc']==control['disc'] and job['profile']==control['profile']
+        add(BASE,'base/game','evidence')
     elif kind=='screening':
         assert pilot and (pilot/'results').is_dir()
         add(pilot,'screening',kind)

@@ -76,18 +76,18 @@ PROBE = r"""
 """.encode()
 
 
-def inject(path):
+def inject(path, probe=PROBE):
     raw = path.read_bytes()
-    assert raw.count(ANCHOR)==1 and PROBE not in raw
-    path.write_bytes(raw.replace(ANCHOR, PROBE + ANCHOR))
+    assert raw.count(ANCHOR)==1 and probe not in raw
+    path.write_bytes(raw.replace(ANCHOR, probe + ANCHOR))
 
 
-def produce(arm, original):
+def produce(arm, original, probe=PROBE):
     previous = build17.link17
     def controlled(native,folder,*args):
         assert folder.name == arm
         for file in ('game.cpp','h5.cpp'):
-            inject(folder / 'src' / file)
+            inject(folder / 'src' / file, probe)
         return previous(native,folder,*args)
     args = list(parameters(original))
     args[0] = arm
@@ -98,10 +98,10 @@ def produce(arm, original):
         build17.link17 = previous
 
 
-def identify():
+def identify(tests=TESTS, probe=PROBE):
     manifest = read_json(HERE / 'results/release.json')
     result = {}
-    for arm,(original,disc) in TESTS.items():
+    for arm,(original,disc) in tests.items():
         b = read_json(RESULTS / arm / 'build.json')
         prior = manifest['programs'][original]
         p = WORK / 'build' / arm
@@ -109,8 +109,8 @@ def identify():
         files = {f:sha(src/f) for f in b['source']}
         assert b['source']==files
         binary = (src/'game.cpp').read_bytes()
-        assert binary.count(PROBE)==1 and binary==(src/'h5.cpp').read_bytes()
-        baseline = binary.replace(PROBE,b'')
+        assert binary.count(probe)==1 and binary==(src/'h5.cpp').read_bytes()
+        baseline = binary.replace(probe,b'')
         files['game.cpp'] = hashlib.sha256(baseline).hexdigest()
         assert signature(files)==prior['source']
         assert b['input']==prior['input']
