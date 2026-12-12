@@ -64,9 +64,16 @@ def far(arm,label,name,frame,out):
     y,x,ids=marker(coded)
     mask=np.zeros((448,448),dtype=bool)
     mask[y,x]=True
-    changed=np.any(ordinary[:,:,:3]!=coded[:,:,:3],axis=2)
+    delta=np.max(np.abs(ordinary[:,:,:3].astype(int)-coded[:,:,:3]),axis=2)
+    changed=delta>0
+    assert np.all(changed[mask]),label
+    # The dragon renders after the village. Its translucent edges mix the two
+    # colours. Do not assign those samples to an ID. Track single-step rounding
+    # differences separately and reject unexplained opaque changes.
     extra=int(np.count_nonzero(changed&~mask))
-    assert not extra,(label,extra)
+    rounding=int(np.count_nonzero((delta==1)&~mask))
+    mixed=int(np.count_nonzero((delta>1)&~mask&(coded[:,:,3]<128)))
+    assert extra==rounding+mixed,(label,extra,rounding,mixed)
     a=old[k]
     pos=[a["x"],a["eye"],a["z"]]
     dist=float(np.linalg.norm(np.array(g["box"][:3])-pos))
@@ -76,7 +83,7 @@ def far(arm,label,name,frame,out):
         out.append(photo(side,label,i,prefix+f"-{tag}.png"))
     return dict(label=name,metres=dist,k=k,height=a["h"],objects=row.get("objects",0),
                 submitted=row.get("emitted",0),pixels=row.get("pixels",0),otherChanges=extra,
-                codedPixels=len(ids),completeMaskOverlap=int(np.count_nonzero(changed&mask)),
+                singleStep=rounding,translucent=mixed,codedPixels=len(ids),completeMaskOverlap=int(np.count_nonzero(changed&mask)),
                 bounds=str(row.get("bounds","")))
 
 

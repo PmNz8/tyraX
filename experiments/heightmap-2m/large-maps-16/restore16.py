@@ -128,7 +128,10 @@ def main():
     index=read_json(PUBLIC/"SOURCES.json")
     verify_inputs(index)
     rec={"package":sha(GATE/"PACKAGE16.json"),"archive":index["archive"],"source":index["commit"]}
-    if args.art or args.all:rec["regenerated"]=regenerate(index)
+    if args.art or args.all:
+        pkg=read_json(GATE/"PACKAGE16.json")
+        assert sha(Path(shutil.which("g++")))==pkg["hostCompiler"]
+        rec["regenerated"]=regenerate(index)
     # Replicate the metadata used by the independent interpreters of the raw traces.
     for rel in ("models.json","world.json","catalogues/packed.json","SOURCES.json","dvd16.json"):
         if (PUBLIC/rel).is_file() and not (RESULTS/rel).exists():

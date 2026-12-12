@@ -28,7 +28,7 @@ The [verified baseline](results/gate.json) reproduced both ELFs and the complete
 
 ## Recover C16 outside the working directories
 
-The [source manifest](results/SOURCES.json) identifies the measured source, generated unit archive, program builds, scene variants, sector layouts and SHA-256 values. The previous set at `d62d0eb77afbeff0cf1ab7843b63b798e14b2395` is C16a. The supported foundations in C16b use the same timed EE program with a new packed placement table. The unit archive contains source only. The public JSON files document the private inputs. The PR contains no model, game texture, BIOS or disc image.
+The [source manifest](results/SOURCES.json) identifies the measured source, generated unit archive, program builds, scene variants, sector layouts and SHA-256 values. The 58 build receipts cover all controls and trials. The selected C16b source is `47de9c55069e953f35d32b6c97e734bf2adaf316`. The previous set at `d62d0eb77afbeff0cf1ab7843b63b798e14b2395` is C16a. The supported foundations in C16b use the same timed EE program with a new packed placement table. The unit archive contains source only. The public JSON files document the private inputs. The PR contains no model, game texture, BIOS or disc image.
 
 The owner copy of `odtworzenie.zip` is in `E:/TyraX-PR20-restore/Etap16`. A second copy is inside `TyraX_H2_duze_mapy_etap16_ANALIZA.zip`. Verify the archive hash against the release receipt before extracting into an empty directory. The private kit includes the 75 mesh pairs and shared atlas, the base scene, generated data, engine objects, headers, EE compiler, SDK subset, tool DLLs, launcher, boot and camera scripts and the exact code used to reproduce the measurements. The two large inputs are external.
 
@@ -54,13 +54,13 @@ py -3.14 -B lab16.py 'C16:speed20-q2_10_1_3:speed40-q2_10_1_3:speed40-q2_10_1_1:
 
 Omit `--source "$source"` to use the same receipts directly from the kit. The rebuild checks every package member, both external map files, SDK and compiler, every archived translation unit, the linker and source receipts, the ELF binaries and all sectors of `candidate.iso`. The `--art` path also rebuilds the scene from GLBs, verifies it against the corresponding OBJ inputs and regenerates the twelve release variants before compilation. Reference ELFs are included only for identification. The rebuild writes fresh programs under `$work/builds`. The PAD script uses the executable on the new DVD with HostFS, PINE and ELF override disabled, then holds and releases keys in the test window and records guest feedback and native F8 screenshots. The last line uses timed ELF overrides with real optical reads.
 
-The following identifiers belong to the initial C16a checkpoint, before the support correction.
+Use the final C16b identifiers below. The private evidence also retains the superseded C16a records as an independent comparison.
 
 | Program | SHA-256 |
 | --- | --- |
-| PLAY minC | `9903a8a9d549c8a53d15a71383e62dd993900e26e151fe7154de7e3d381a6142` |
-| Measured C16 | `ec058b8559d7c1b54380adfb6eb73e6e14be7cc6dce42ad7d79764d5e7a54282` |
-| DVD (1,485,963,264 bytes) | `be950cb83b7f48109194e7da7a4d21120210914177312962c8a71966b57c3aa4` |
+| PLAY minC | `924b0349cb3ffa7479257b531399f7412f44bc06f4ee536ffa5845941764980f` |
+| Measured C16 | `8bacd8424e42f1af9845ae188146b6017ba64c0b603f30b4f77eb94e19b6bdb3` |
+| DVD (1,485,963,264 bytes) | `dab04801045b543a22a80af133f33ab461d89ad03109cac275aefdf96cd38e3c` |
 
 The optical stream is unchanged. PAGES.BIN starts at sector 1984 on this disc and 2041 on the reconstructed B15. For comparisons use the same disc on both sides of each pair. The analysis archive includes the raw traces and configurations for this reason. Frame times come only from the timed variants with no GS readback, verification or capture delay.
 
@@ -70,6 +70,7 @@ For the long form, use the same environment with another empty work directory an
 
 ~~~powershell
 py -3.14 -B restore16.py --all --source "$source"
+py -3.14 -B foundation16.py
 py -3.14 -B disc_input16.py minC
 py -3.14 -B matrix16.py short disc high edges state dvd world travel proof memory depth switch film
 py -3.14 -B cost16.py run isolated pairs
