@@ -119,7 +119,7 @@ def sources(parent,mode,cap,flow,catalogue):
         paired=mode in ("current","prior")
         pre+=f"#define H16_CAP {cap}\n#define H16_TRIAL {int(mode in ('trial','ink') or paired)}\n#define H16_PAINT {int(mode in ('paint','ink'))}\n#define H16_FLOW {flow}\n"
         pre+=f"#define H16_PAIR {int(paired)}\n#define H16_LAG {int(mode=='prior')}\n"
-        dictionary=catalogue=="packed"
+        dictionary=catalogue in ("packed","anchored")
         pre+=f"#define H16_DICT {int(dictionary)}\n"
         units["config.hpp"]=change(units["config.hpp"].decode(),b["preamble"],pre).encode()
         game=driver(game,paired)

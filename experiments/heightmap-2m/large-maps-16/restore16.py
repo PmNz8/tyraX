@@ -71,6 +71,10 @@ def regenerate(index):
     catalogue16.catalogue("packed",3584)
     for name in ("library.bin","world16.hpp","packed.bin","packed.hpp"):
         assert sha(WORK/"assets"/name)==sha(GATE/"assets"/name),name
+    if index["builds"]["minC"]["catalogue"]=="anchored":
+        import supports16
+        supports16.build()
+        assert sha(WORK/"assets/anchored.bin")==sha(GATE/"assets/anchored.bin")
     import build16
     recipes={}
     for arm in index["release"]:

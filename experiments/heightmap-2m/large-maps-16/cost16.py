@@ -17,7 +17,7 @@ def trials():
 
 def run():
     matrix.use_disc(True)
-    for name,i,policy,parts,lab in trials():launch("packed",lab)
+    for name,i,policy,parts,lab in trials():launch("anchoredTrial",lab)
 
 
 def samples(arm,lab,skip):
@@ -56,15 +56,15 @@ def isolated():
         grouped=defaultdict(list)
         for group,run,policy,parts,label in trials():
             if group!=name:continue
-            live,side=samples("packed",label,150)
+            live,side=samples("anchoredTrial",label,150)
             assert side["trial"]==policy//100
-            p=RESULTS/"packed"/label
+            p=RESULTS/"anchoredTrial"/label
             allrows=read(p)[2]
             companion(p,allrows)
             assert not any(r["reduced"] or r["dropped"] for r in allrows)
             if name=="market" and parts==3:
                 assert all(r["submitted"]==r["n"+str(policy//100-1)] for r in live)
-            ref,_=samples("packed",f"{name}-cost{run}_10_1_1",150)
+            ref,_=samples("anchoredTrial",f"{name}-cost{run}_10_1_1",150)
             match=compare(live,ref)
             assert match["n"]==match["samePose"]
             records[label]=dict(**match,cold=cold(allrows),each=distribution(live,COSTS+VILLAGE+RESOURCES+LEVELS))

@@ -11,7 +11,7 @@ LONG=["long20-q1","long40-q1","long40-east"]
 RELEASE={"minC":("minB","play"),"C16":("B15","play"),"CX":("bx15","play"),
          "tripC":("tripB","play"),"returnC":("returnB","play"),"minCX":("minBX","play"),
          "proofC":("proofB","play"),"proofCX":("proofBX","play"),"idC":("bx15","paint"),
-         "switchC":("bx15","current"),"switchOld":("bx15","prior")}
+         "switchC":("bx15","current"),"switchOld":("bx15","prior"),"anchoredTrial":("bx15","trial")}
 DISC=Path(os.environ.get("H16_DISC",OUT/(TAG+"_DVD.iso")))
 CONTROL=Path(os.environ.get("H16_CONTROL_DISC",GATE/"replay/candidate.iso"))
 
@@ -21,10 +21,10 @@ def build_release(arms):
     for arm in arms:
         src,mode=RELEASE[arm]
         p=WORK/"builds"/arm
-        if not (p/"build.json").exists():build16.build(arm,src,mode,"3584","3","packed")
+        if not (p/"build.json").exists():build16.build(arm,src,mode,"3584","3","anchored")
         rec=read_json(p/"build.json")
-        assert rec["catalogue16"]=="packed" and rec["elf"]==sha(p/"H6.elf")
-        assert rec["scene"]==sha(WORK/"assets/packed.bin")
+        assert rec["catalogue16"]=="anchored" and rec["elf"]==sha(p/"H6.elf")
+        assert rec["scene"]==sha(WORK/"assets/anchored.bin")
         assert rec["parent16"]==src and rec["mode16"]==mode and rec["cap16"]==3584 and rec["flow"]==3
 
 

@@ -86,7 +86,8 @@ def publish(relatives):
 def public_sources():
     index=read_json(RESULTS/"SOURCES.json")
     publish(["SOURCES.json","source.zip","dvd16.json","models.json","shifts.json",
-        "catalogues/packed.json","envelope16/packed-3584-catalogue.json"]+
+        "catalogues/packed.json","envelope16/packed-3584-catalogue.json","predecessor16.json",
+        "catalogues/anchored.json","envelope16/anchored-3584-catalogue.json","siting16.json"]+
         [arm+"/"+f for arm in index["builds"] for f in ("build.json","map.json")])
 
 

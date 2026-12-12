@@ -28,7 +28,7 @@ The [verified baseline](results/gate.json) reproduced both ELFs and the complete
 
 ## Recover C16 outside the working directories
 
-The [source manifest](results/SOURCES.json) fixes the measured release to `d62d0eb77afbeff0cf1ab7843b63b798e14b2395`. It identifies the generated source archive, all 46 tested builds, the scene variants, sector layouts and SHA-256 values. The unit archive contains source only. The public JSON files document the private inputs. The PR contains no model, game texture, BIOS or disc image.
+The [source manifest](results/SOURCES.json) identifies the measured source, generated unit archive, program builds, scene variants, sector layouts and SHA-256 values. The previous set at `d62d0eb77afbeff0cf1ab7843b63b798e14b2395` is C16a. The supported foundations in C16b use the same timed EE program with a new packed placement table. The unit archive contains source only. The public JSON files document the private inputs. The PR contains no model, game texture, BIOS or disc image.
 
 The owner copy of `odtworzenie.zip` is in `E:/TyraX-PR20-restore/Etap16`. A second copy is inside `TyraX_H2_duze_mapy_etap16_ANALIZA.zip`. Verify the archive hash against the release receipt before extracting into an empty directory. The private kit includes the 75 mesh pairs and shared atlas, the base scene, generated data, engine objects, headers, EE compiler, SDK subset, tool DLLs, launcher, boot and camera scripts and the exact code used to reproduce the measurements. The two large inputs are external.
 
@@ -52,7 +52,9 @@ py -3.14 -B disc_input16.py minC
 py -3.14 -B lab16.py 'C16:speed20-q2_10_1_3:speed40-q2_10_1_3:speed40-q2_10_1_1:speed40-q2_10_1_0' 'CX:soar-q1_10_1_3'
 ~~~
 
-Omit `--source "$source"` to use the same receipts directly from the kit. The rebuild checks every package member, both external map files, SDK and compiler, every archived translation unit, the linker and source receipts, the ELF binaries and all sectors of `candidate.iso`. The `--art` path also rebuilds the scene from GLBs, verifies it against the corresponding OBJ inputs and regenerates all eleven release variants before compilation. Reference ELFs are included only for identification. The rebuild writes fresh programs under `$work/builds`. The PAD script uses the executable on the new DVD with HostFS, PINE and ELF override disabled, then holds and releases keys in the test window and records guest feedback and native F8 screenshots. The last line uses timed ELF overrides with real optical reads.
+Omit `--source "$source"` to use the same receipts directly from the kit. The rebuild checks every package member, both external map files, SDK and compiler, every archived translation unit, the linker and source receipts, the ELF binaries and all sectors of `candidate.iso`. The `--art` path also rebuilds the scene from GLBs, verifies it against the corresponding OBJ inputs and regenerates the twelve release variants before compilation. Reference ELFs are included only for identification. The rebuild writes fresh programs under `$work/builds`. The PAD script uses the executable on the new DVD with HostFS, PINE and ELF override disabled, then holds and releases keys in the test window and records guest feedback and native F8 screenshots. The last line uses timed ELF overrides with real optical reads.
+
+The following identifiers belong to the initial C16a checkpoint, before the support correction.
 
 | Program | SHA-256 |
 | --- | --- |
@@ -75,6 +77,7 @@ py -3.14 -B observe16.py
 py -3.14 -B geometry16.py motion foot pose
 py -3.14 -B rollup16.py final travel
 py -3.14 -B ledger16.py
+py -3.14 -B strata16.py final spatial
 py -3.14 -B visibility16.py depth changes
 py -3.14 -B media16.py
 ~~~
