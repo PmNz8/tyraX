@@ -45,6 +45,9 @@ def scene16(scene):
             }''')
     return change(scene,"        if(active&2)village.send();",'''        if(active&2){
             village.send();
+#if H16_FLOW==3
+            tx::pipe.core.flushDeferred();
+#endif
 #if H16_LOG
             counts.submit=tx::stamp()-t;
 #endif
@@ -97,7 +100,7 @@ def load_units(parent):
     return units,read_json(d/parent/"build.json")
 
 
-def sources(parent,mode,cap):
+def sources(parent,mode,cap,flow):
     units,b=load_units(parent)
     game=units["game.cpp"].decode()
     pre=b["preamble"]
@@ -108,7 +111,7 @@ def sources(parent,mode,cap):
             units["routes16.hpp"]=(D/"routes16.hpp").read_bytes()
     if mode in ("trial","play","paint"):
         assert b["render"]
-        pre+=f"#define H16_CAP {cap}\n#define H16_TRIAL {int(mode=='trial')}\n#define H16_PAINT {int(mode=='paint')}\n"
+        pre+=f"#define H16_CAP {cap}\n#define H16_TRIAL {int(mode=='trial')}\n#define H16_PAINT {int(mode=='paint')}\n#define H16_FLOW {flow}\n"
         units["config.hpp"]=change(units["config.hpp"].decode(),b["preamble"],pre).encode()
         game=driver(game)
         units["scene.hpp"]=scene16(units["scene.hpp"].decode()).encode()
@@ -120,12 +123,26 @@ def sources(parent,mode,cap):
     return units,b,pre
 
 
-def build(arm,parent,mode="play",cap="3136"):
+def build(arm,parent,mode="play",cap="3136",flow="2"):
     dest=WORK/"builds"/arm
     folder=WORK/"build"/arm
     if (dest/"build.json").exists():raise FileExistsError(dest)
+    if mode=="exact":
+        pin=read_json(PARENT/"results/SOURCES.json")["builds"][parent]
+        if parent in ("B15","minB") and (GATE/"replay/builds"/parent/"H6.elf").exists():
+            dest.mkdir(parents=True,exist_ok=True)
+            for f in ("H6.elf","build.json","map.json"):
+                shutil.copyfile(GATE/"replay/builds"/parent/f,dest/f)
+        else:
+            subprocess.run([sys.executable,"-B",GATE/"kit/large-maps-12/restore12.py",parent,
+                            dest,"--source",PARENT/"results"],check=True)
+        for f,key in (("H6.elf","elf"),("build.json","receipt"),("map.json","layout")):
+            assert sha(dest/f)==pin[key]
+        baseline.base.lab.keep(arm)
+        print("Control",arm,pin["elf"],flush=True)
+        return
     src=folder/"src";(src/"ee").mkdir(parents=True,exist_ok=True)
-    units,b,pre=sources(parent,mode,int(cap))
+    units,b,pre=sources(parent,mode,int(cap),int(flow))
     for name,data in units.items():write(src/name,data)
     shutil.copyfile(src/"game.cpp",src/"h5.cpp")
     data=CONSTANTS.read_bytes()+bytes(60)
@@ -147,9 +164,8 @@ def build(arm,parent,mode="play",cap="3136"):
                                  "logger","render","edgeStrategy","budgetVariant","dragonFix","routes","scene","anchors")})
     if settlements:
         rec.update(scene=sha(WORK/"assets/library.bin"),anchors=None,objects=read_json(RESULTS/"world.json")["sizes"]["sites"])
-    rec.update(preamble=pre,parent16=parent,mode16=mode,cap16=int(cap) if settlements else None,settlements=settlements,
+    rec.update(preamble=pre,parent16=parent,mode16=mode,cap16=int(cap) if settlements else None,flow=int(flow),settlements=settlements,
                revision=subprocess.check_output(["git","rev-parse","HEAD"],cwd=D,text=True).strip())
-    if mode=="exact":assert rec["elf"]==b["elf"],(b["elf"],rec["elf"])
     save_json(dest/"build.json",rec)
     save_json(dest/"map.json",build13.layout(folder))
     baseline.base.lab.keep(arm)

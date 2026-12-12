@@ -37,9 +37,9 @@ constexpr U trial16=0;
 #define H16_LOG 1
 struct Frame16 {
     U choose,submit;
-    Half16 seen[3],draw[3],tri[3],cross[4],changes,groups,tests,reduced,dropped;
+    Half16 seen[3],draw[3],tri[3],cross[4],changes,groups,tests,reduced,dropped,moved,vertices;
 };
-static_assert(sizeof(Frame16)==44);
+static_assert(sizeof(Frame16)==48);
 static Frame16 buildingLog[22000];
 static U buildingRows,changeLog[65536],changeRows;
 static B recorded[n16_sites];
@@ -63,7 +63,7 @@ static void idAtlas(){
     for(U i=0;i<256;i++){
         U j=(i&~24)|((i&8)<<1)|((i&16)>>1);
         auto p=idColour+4*j;
-        p[0]=i+1;p[1]=0;p[2]=255;p[3]=128;
+        p[0]=8+16*(i&15);p[1]=4+8*(i>>4);p[2]=255;p[3]=128;
     }
 }
 #endif

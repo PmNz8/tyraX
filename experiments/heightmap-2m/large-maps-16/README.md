@@ -27,3 +27,11 @@ py -3.14 -B lab16.py screen:market-s_10_1_1:market-s_110_1_3:market-s_210_1_3:ma
 ~~~
 
 The first three safe GS captures showed the indexed atlas on the hillside, at the market and from 96 m in flight. They reached 2,802,688 B of allocated GS memory. They are visual diagnostics only. Timings use separate runs without readback.
+
+## Span relocation test
+
+The initial test (`3e11a4b5`) rebuilt up to 41 spans on a one-site change. Preserve sorted site order across frames, move left-going spans in increasing order and right-going spans in decreasing order, then expand only new or changed meshes. Copy overlapping spans in their correct direction in whole triangles. Validation still builds the reference independently and checks every output vector.
+
+Build each `shiftN:bx15:trial:3136:N` with N from 0 to 3. Use `shuttle-n805-s_10_1_3`, `bob-s_10_1_3`, `market-s_10_1_3` and `shuttle-n805-test_10_1_3_1012`. Trial 0 is scalar, 1 uses aligned quadwords, 2 adds in-place transfers and 3 splits the deferred flush. The custom routes hold commands until frame 150 to align the captures across optical starts. `compare16.py` checks matching camera and scene histories as well as native GS frames. In the first relocation trial all 68 frames matched byte for byte. Peak EE preparation after the lead-in fell from 1.181 to 0.296 ms on the market approach.
+
+`stats16.py` checks the emitted tier transitions against every frame and total. It reports selection, preparation and submission separately. Submission is the village call up to its return, with deferred work included in joint model submission and final synchronization. Use paired full-service differences to measure the net cost. Never sum overlapping timer fields.

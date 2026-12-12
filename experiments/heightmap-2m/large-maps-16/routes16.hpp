@@ -2,7 +2,7 @@
 namespace study {
 // These diagnostic inputs use the real admission, drive and camera path.
 struct SettlementTour {
-    I t=0;
+    I t=0,warm=0;
     void start(Pilot& p,U route){
         p.fast=true;p.fly=true;
         p.x=20608.;p.z=13324.25;p.yaw=0.;p.pitch=12.;p.h=18.;
@@ -24,7 +24,8 @@ struct SettlementTour {
         p.heading=p.yaw;
     }
     void update(Pilot& p,U route,bool pending,double dt){
-        if(pending){p.vx=p.vz=0;return;}
+        // Fixed lead-in for frame-aligned GS comparisons. Never bypass entry.
+        if(++warm<=150||pending){p.vx=p.vz=0;return;}
         const I k=t++;
         double f=0,turn=0,look=0;I rise=0;bool toggle=false;
         if(route==60){

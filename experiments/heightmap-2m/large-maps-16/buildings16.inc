@@ -77,9 +77,60 @@ static inline float distance2(const Surface::Clip& c,const Box16& b){
                        uv[j].x==u&&uv[j].y==v&&uv[j].z==1&&uv[j].w==1);
                 continue;
             }
+#if H16_FLOW && !H16_PAINT
+            // Both the transformed points and the UV table are 16-byte aligned.
+            asm volatile(
+                "lq $8,0(%0)\n\tlq $9,0(%1)\n\t"
+                "sq $8,0(%2)\n\tsq $9,0(%3)\n\t"
+                : : "r"(&p),"r"(t),"r"(pos+j),"r"(uv+j) : "$8","$9","memory");
+#else
             pos[j]=p;uv[j].set(u,v,1,1);
+#endif
         }
     }
+#if H16_FLOW>=2
+    void transfer(const Choice& a){
+        auto& prev=cache[a.id];
+        U src=prev.offset,dst=a.offset,n=a.size;
+        const bool right=dst>src;
+        for(U j=0;j<n;j+=3){
+            U k=right?n-j-3:j;
+            asm volatile(
+                "lq $8,0(%0)\n\tlq $9,16(%0)\n\tlq $10,32(%0)\n\t"
+                "lq $11,0(%1)\n\tlq $12,16(%1)\n\tlq $13,32(%1)\n\t"
+                "sq $8,0(%2)\n\tsq $9,16(%2)\n\tsq $10,32(%2)\n\t"
+                "sq $11,0(%3)\n\tsq $12,16(%3)\n\tsq $13,32(%3)\n\t"
+                : : "r"(village.pos+src+k),"r"(village.uv+src+k),
+                    "r"(village.pos+dst+k),"r"(village.uv+dst+k)
+                : "$8","$9","$10","$11","$12","$13","memory");
+        }
+        prev.offset=dst;
+#if H16_LOG
+        ++counts.moved;counts.vertices+=n;
+#endif
+    }
+    void compact(){
+        // Old and new spans are disjoint and sorted by site ID in each frame.
+        // A left move can cover only earlier sources, a right move only later
+        // ones. Finish both passes before inserting or changing any mesh.
+        U offset=0;
+        for(U j=0;j<picks;j++){
+            auto& a=selected[j];
+            if(a.lod==3)continue;
+            auto& prev=cache[a.id];
+            U size=mesh(a.id,a.lod).corners;
+            if(prev.frame==epoch-1&&prev.lod==a.lod+1&&prev.offset!=offset){
+                a.offset=offset;a.size=size;
+                if(prev.offset>offset)transfer(a);
+            }
+            offset+=size;
+        }
+        for(U j=picks;j>0;j--){
+            auto& a=selected[j-1];
+            if(a.size&&cache[a.id].offset<a.offset)transfer(a);
+        }
+    }
+#endif
     void buildings(Shot& q,Surface& s){
         village.used=0;reused=rebuilt=picks=0;
         if(++epoch==0){for(auto& r:cache)r.frame=0;epoch=2;}
@@ -116,6 +167,9 @@ static inline float distance2(const Surface::Clip& c,const Box16& b){
         if(need>capacity16)constrain(need);
 #if H16_LOG
         counts.choose=tx::stamp()-t;
+#endif
+#if H16_FLOW>=2
+        if(trial16!=6)compact();
 #endif
         float lo=1e12f,hi=0;
         for(U j=0;j<picks;j++){
