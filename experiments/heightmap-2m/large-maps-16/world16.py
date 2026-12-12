@@ -88,13 +88,13 @@ def foundation(h,chain,x,z,c,s,scale,kind):
                 near=near,mid=mid,reach=reach)
 
 
-def place(h,models):
+def place(h,models,plan=places):
     names=list(models)
     sites=[]
     groups=[]
     records=[]
     centers=[]
-    for name,lots in places():
+    for name,lots in plan():
         first=len(sites)
         for kind,x,z,deg,scale in lots:
             c=math.cos(math.radians(deg))*scale

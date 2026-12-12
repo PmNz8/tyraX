@@ -13,7 +13,8 @@ def exposures(arm,label):
 
 
 def pair(a,b,label):
-    sites=read_json(RESULTS/"world.json")["sites"]
+    assert world_for(a)==world_for(b)
+    sites=read_json(world_for(a))["sites"]
     old=exposures(a,label)
     new=exposures(b,label)
     events=[]

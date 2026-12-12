@@ -53,7 +53,13 @@ static inline float distance2(const Surface::Clip& c,const Box16& b){
         const auto* src=data->xyz+m.point;
         const float ox=a.x-16384.f,oz=a.z-16384.f;
         for(U j=0;j<m.points;j++){
+#if H16_DICT
+            // Y uses only the first 1024 entries of the shared FP32 table.
+            U index=src[j];
+            Point p{data->axis[index>>21],data->axis[(index>>11)&1023],data->axis[index&2047]};
+#else
             auto p=src[j];
+#endif
             float x=ox+p.x*a.c-p.z*a.s,z=oz+p.z*a.c+p.x*a.s;
             float y=p.y==0?a.foot:a.base+p.y*a.scale;
             temp[j].set(x,y,z,1);

@@ -62,7 +62,7 @@ def video(game):
 
 def cases(game):
     game=change(game,'#include "tour14.hpp"','#include "tour14.hpp"\n#include "routes16.hpp"')
-    game=change(game,"if(route>58||","if(route>79||")
+    game=change(game,"if(route>58||","if(route>83||")
     game=change(game,"    if(route>=55)stage15.start",'''    SettlementTour settlement;
     if(route>=59)settlement.start(a,route);
     else if(route>=55)stage15.start''')
@@ -105,7 +105,7 @@ def load_units(parent):
     return units,read_json(d/parent/"build.json")
 
 
-def sources(parent,mode,cap,flow):
+def sources(parent,mode,cap,flow,catalogue):
     units,b=load_units(parent)
     game=units["game.cpp"].decode()
     pre=b["preamble"]
@@ -119,18 +119,20 @@ def sources(parent,mode,cap,flow):
         paired=mode in ("current","prior")
         pre+=f"#define H16_CAP {cap}\n#define H16_TRIAL {int(mode in ('trial','ink') or paired)}\n#define H16_PAINT {int(mode in ('paint','ink'))}\n#define H16_FLOW {flow}\n"
         pre+=f"#define H16_PAIR {int(paired)}\n#define H16_LAG {int(mode=='prior')}\n"
+        dictionary=catalogue=="packed"
+        pre+=f"#define H16_DICT {int(dictionary)}\n"
         units["config.hpp"]=change(units["config.hpp"].decode(),b["preamble"],pre).encode()
         game=driver(game,paired)
         units["scene.hpp"]=scene16(units["scene.hpp"].decode()).encode()
         for name in ("library16.hpp","scene16.inc","buildings16.inc"):
             units[name]=(D/name).read_bytes()
-        units["world16.hpp"]=(WORK/"assets/world16.hpp").read_bytes()
+        units["world16.hpp"]=(WORK/"assets"/("packed.hpp" if dictionary else "world16.hpp")).read_bytes()
     else:assert mode in ("exact","control")
     units["game.cpp"]=game.encode()
     return units,b,pre
 
 
-def build(arm,parent,mode="play",cap="3136",flow="3"):
+def build(arm,parent,mode="play",cap="3136",flow="3",catalogue="default"):
     dest=WORK/"builds"/arm
     folder=WORK/"build"/arm
     if (dest/"build.json").exists():raise FileExistsError(dest)
@@ -149,7 +151,7 @@ def build(arm,parent,mode="play",cap="3136",flow="3"):
         print("Control",arm,pin["elf"],flush=True)
         return
     src=folder/"src";(src/"ee").mkdir(parents=True,exist_ok=True)
-    units,b,pre=sources(parent,mode,int(cap),int(flow))
+    units,b,pre=sources(parent,mode,int(cap),int(flow),catalogue)
     for name,data in units.items():write(src/name,data)
     shutil.copyfile(src/"game.cpp",src/"h5.cpp")
     data=CONSTANTS.read_bytes()+bytes(60)
@@ -157,8 +159,10 @@ def build(arm,parent,mode="play",cap="3136",flow="3"):
     assert hashlib.sha256(data).hexdigest()==b["input"]
     settlements=mode not in ("control","exact")
     if settlements:
-        library=(WORK/"assets/library.bin").read_bytes()
-        assert hashlib.sha256(library).hexdigest()==read_json(RESULTS/"world.json")["library"]
+        log=RESULTS/("world.json" if catalogue=="default" else f"catalogues/{catalogue}.json")
+        filename="library.bin" if catalogue=="default" else catalogue+".bin"
+        library=(WORK/"assets"/filename).read_bytes()
+        assert hashlib.sha256(library).hexdigest()==read_json(log)["library"]
         data=data[:66624]+library
     write(src/"ee/replay.bin",data)
     native=build13.native
@@ -170,7 +174,8 @@ def build(arm,parent,mode="play",cap="3136",flow="3"):
     rec.update({k:b[k] for k in ("variant","opt","policy","options","objects","entry","links","fence",
                                  "logger","render","edgeStrategy","budgetVariant","dragonFix","routes","scene","anchors")})
     if settlements:
-        rec.update(scene=sha(WORK/"assets/library.bin"),anchors=None,objects=read_json(RESULTS/"world.json")["sizes"]["sites"])
+        rec.update(scene=sha(WORK/"assets"/filename),anchors=None,catalogue16=catalogue,
+                   objects=read_json(log)["sizes"]["sites"])
     rec.update(preamble=pre,parent16=parent,mode16=mode,cap16=int(cap) if settlements else None,flow=int(flow),settlements=settlements,
                revision=subprocess.check_output(["git","rev-parse","HEAD"],cwd=D,text=True).strip())
     save_json(dest/"build.json",rec)

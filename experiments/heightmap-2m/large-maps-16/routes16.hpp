@@ -21,6 +21,10 @@ struct SettlementTour {
         if(route==77){p.x=20580.;p.h=11.;p.pitch=6.;}
         if(route==78){p.x=20666.;p.h=13.;p.pitch=15.;}
         if(route==79){p.x=20200.;p.z=13324.25;p.h=96.;p.pitch=14.;}
+        if(route==80){p.x=20782.;p.z=13320.;p.h=8.;p.yaw=182.8;p.pitch=-6.;}
+        if(route==81){p.x=19490.;p.z=13440.;p.h=61.;p.yaw=-42.;p.pitch=24.;}
+        if(route==82){p.x=19980.;p.z=13232.;p.h=76.;p.yaw=4.;p.pitch=15.;}
+        if(route==83){p.x=20689.;p.z=13324.25;p.h=2.;p.yaw=0.;p.pitch=9.;p.fly=false;}
         p.heading=p.yaw;
     }
     void update(Pilot& p,U route,bool pending,double dt){
@@ -49,6 +53,21 @@ struct SettlementTour {
         }else if(route==77||route==78){
             // Short reversals around several level boundaries followed by a hold.
             f=k<640?((k+20)/40%2?-.25:.25):0.;
+        }else if(route==80){
+            f=k<84?-.8:k>=109&&k<280?.82:k>=300&&k<480?-.82:0.;
+            turn=k>=60&&k<160?.12:k>=221&&k<434?-.105:k>=490&&k<580?.13:0.;
+            look=k>=72&&k<200?.136:k>=302&&k<470?-.106:0.;
+            rise=k>=132&&k<231?1:k>=245&&k<351?-1:0;
+        }else if(route==81){
+            turn=k>=30&&k<444?.45:0.;
+            f=k>=425&&k<780?.8:0.;
+        }else if(route==82){
+            f=k<1120?1.:0.;rise=k>=160&&k<400?-1:k>=532&&k<796?1:0;
+            turn=k>=67&&k<251?.056:k>=337&&k<560?-.11:k>=628&&k<954?.046:0.;
+            look=k>=65&&k<236?.044:k>=264&&k<430?-.055:k>=891&&k<1122?.066:0.;
+        }else if(route==83){
+            turn=k>=21&&k<235?.24:k>=330&&k<752?-.25:k>=886&&k<1117?.23:0.;
+            f=k>=136&&k<980?1.:0.;look=k>=120&&k<220?-.06:k>=780&&k<910?.052:0.;
         }
         p.legs=k/90;p.drive(dt,f,0,turn,look,toggle,false,true,rise);
     }

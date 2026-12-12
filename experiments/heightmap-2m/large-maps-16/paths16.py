@@ -26,6 +26,11 @@ def read_json(path):
     return json.loads(path.read_bytes())
 
 
+def world_for(arm):
+    key=read_json(RESULTS/arm/"build.json").get("catalogue16","default")
+    return RESULTS/("world.json" if key=="default" else f"catalogues/{key}.json")
+
+
 def save_json(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")

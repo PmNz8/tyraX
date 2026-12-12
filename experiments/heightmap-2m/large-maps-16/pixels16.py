@@ -32,7 +32,7 @@ def sample(arm,label):
     photos=frames(arm,label)
     ticks=captures(root,rows)
     assert len(photos)==len(ticks)
-    world=read_json(RESULTS/"world.json")
+    world=read_json(world_for(arm))
     sites=world["sites"]
     family=read_json(RESULTS/"models.json")["assets"]
     cost=np.asarray([[q["triangles"] for q in a["lod"]] for a in family])

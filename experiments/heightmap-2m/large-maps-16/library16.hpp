@@ -17,7 +17,12 @@ struct Library {
     U reserved[2];
     float st[n16_coords][4];
     Mesh16 mesh[n16_meshes];
+#if H16_DICT
+    U xyz[n16_points];
+    float axis[n16_axis];
+#else
     Point xyz[n16_points];
+#endif
     Half16 refs[n16_aligned];
     Group16 group[n16_groups];
     Site16 site[n16_sites];

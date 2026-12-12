@@ -10,7 +10,8 @@ from lab15 import MS, GAME, NONE, read, np
 
 ROUTES={"market":(59,360),"soar":(60,2130),"shuttle":(61,1310),"land":(62,1080),
         "reveal":(63,840),"swivel":(64,1000),"home":(76,320),"rock":(77,810),
-        "bob":(78,810),"valley":(79,280)}
+        "bob":(78,810),"valley":(79,280),"dense":(80,780),"pan":(81,990),
+        "fort":(82,1320),"walkway":(83,1340)}
 for j,d in enumerate((1750,1500,1300,1100,950,800,600,400,250,150,80)):
     ROUTES[f"far{d}"]=(65+j,212)
 
