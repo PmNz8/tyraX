@@ -58,7 +58,7 @@ Omit `-Portable` inside the repository to check Git ancestry and compare the ups
 
 ## Optical verification
 
-The machine must have the owner's PCSX2 installation and BIOS. The BIOS and captured profiles are excluded from the repository. Use a new work root for a new campaign. In another shell the following commands restore the environment and exercise the release. The optical jobs run serially. The observers can run concurrently in separate shells with the same environment.
+The machine must have the owner's PCSX2 installation and BIOS. The BIOS and captured profiles are excluded from the repository. Use a new work root for a new campaign. In another shell, set the same values for `$root` and `$owner` before using the following commands to restore the environment and exercise the release. The optical jobs run serially. The observers can run concurrently in separate shells with the same environment.
 
 ~~~powershell
 . ./environment17.ps1 -Root $root -Pcsx2Dir 'F:/CD/PS2_ALT/.tyrax-tools/PCSX2'
@@ -178,22 +178,36 @@ The following extra checks retain the data from the original pass. Run [the moti
 . ./environment17.ps1 -Root $root -FocusProbe
 py -3.14 -S -B -u events17.py "$root/final" prepare
 py -3.14 -S -B -u events17.py "$root/final" acquire measure
+py -3.14 -S -B -u exposures17.py
+py -3.14 -S -B -u factor17.py "$root/final" prepare acquire measure
 
+# Dot sourcing rebinds $Root in this shell. Keep the primary location.
+$first17 = $root
 # Produce another clean build using the same five inputs.
 $second = 'E:/H17repeat'
 ./rebuild17.ps1 -Root $second -Owner $owner -Portable
 . ./environment17.ps1 -Root $second
 py -3.14 -S -B -u disc17.py
 py -3.14 -S -B -u walkthrough17.py --realtime
-py -3.14 -S -B -u recheck17.py "$root/final" acquire
+py -3.14 -S -B -u recheck17.py "$first17/final" acquire
 py -3.14 -S -B -u cost17.py --partial
-py -3.14 -S -B -u recheck17.py "$root/final" measure
+py -3.14 -S -B -u recheck17.py "$first17/final" measure
 py -3.14 -S -B -u threshold17.py --partial
+. ./environment17.ps1 -Root $first17
+py -3.14 -S -B -u supplement17.py "$first17/focus17" "$second/final"
 ~~~
 
 [The event pass](events17.py) reconstructs *all* sampled mesh changes exceeding eight luma codes in consecutive updates with the ordinary 7,168-triangle limit. It first checks every compared mesh sample at those times against the saved motion arrays. The pair of generated programs restricts readback to a neighbourhood around each event. Reverting that predicate must reproduce both sealed source digests. Both programs display terrain only. The comparison requires the camera, feet XZ, motion and capped geometry of the timed run at three consecutive steps. It then verifies the colour history by reproducing the same mesh change at the same XZ on the readback trace. A line-of-sight and image margin test can exclude a point. Repeated routes with the same event use one optical pair. Keep the repeated and distinct counts separate. The reported pixel differences include projection, detail, dither and atmosphere. This sample is conditioned on a large change in the new renderer and cannot estimate the prevalence of flicker in the world.
 
+[The event frame exporter](exposures17.py) uses the raw, paired GS samples. It preserves both successive images of the ground in both programs. It records the image indices and the projected coordinates of the same world location, checks the RGB payload after PNG decoding and requires the recorded 1, 3 and 5 pixel square luma averages. The image files remain private. All table rows remain available even if a point is excluded or a second route uses the same exposure.
+
+[The lighting controls](factor17.py) add 24 optical jobs to the probe root. The four modes compare albedo alone, incidence, incidence with mountain shadow, and all terms including sky access. Different lengths of the embedded assertion paths in the original programs change addresses. Rebuild incidence and full lighting under five-character program names with the same generator and existing optical images. Require identical EE text and identical complete executables after normalizing only the inline material block and the equal-length names in diagnostic paths. Within the block, require identical bytes after the palette and root indices. These checks only read the executables.
+
+The cost tables include all visible samples and two strict intersections across seven programs. The first uses equal update numbers. The second uses the first accepted move, falling back to first visibility. Both require camera, rider, active cut, target plan and building level map equality. Neither depends on measured cost. The separate detail control disables near texturing and its startup priming, so differences with that control include code layout and changes to submission. The illumination comparison changes only precomputed data and diagnostic names.
+
 [The confirmation set](recheck17.py) starts from a second set of byte-identical products. It selects 18 pairs independently of the second-pass timings. It covers the four jobs paused during C17b and their controls, the edge clusters, both short full-scene and terrain-only speeds, the elevated orbit and northwest at 40 m/s. Its comparison requires equal configurations and program identities across rebuilds. Four-way comparisons require matching recorded states. Overall timing counts remain inclusive and independent of those matches. The second sample neither replaces nor enters the first distribution.
+
+[The supplemental receipt](supplement17.py) authenticates both sets against the original optical environment and the signed-off program identities. It checks the hashes of the exported frames, the encoded corner sequences and the original and repeated traces. It records counts, exclusions, positions, changes and repeat observations without publishing the images or the machine profile. Run this step before sealing the evidence archives to include the new receipt.
 
 ## Check the cost of moving surviving terrain spans
 
