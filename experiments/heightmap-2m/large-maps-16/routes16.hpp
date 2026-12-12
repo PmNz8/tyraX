@@ -13,9 +13,9 @@ struct SettlementTour {
         if(route==64){p.x=19702.;p.z=13449.;p.yaw=-86.;p.pitch=27.;p.h=40.;}
         if(route>=65&&route<=75){
             constexpr I metres[]={1750,1500,1300,1100,950,800,600,400,250,150,80};
-            p.x=20730.-metres[route-65];p.z=13324.25-0.18*metres[route-65];
+            p.x=20730.-metres[route-65];p.z=13324.25-(route<=72?.36:.18)*metres[route-65];
             p.h=route<=72?96.:route==73?50.:20.;
-            p.pitch=route<=72?12.:route==73?13.:14.;
+            p.pitch=route<=72?9.:route==73?20.:19.;
         }
         if(route==76){p.x=19449.5;p.z=13324.25;p.h=10.;p.pitch=18.;}
         if(route==77){p.x=20580.;p.h=11.;p.pitch=6.;}

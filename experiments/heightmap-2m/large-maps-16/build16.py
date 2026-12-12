@@ -70,7 +70,12 @@ def cases(game):
         else if(route>=55)stage15.update''')
 
 
-def driver(game):
+def driver(game,paired):
+    if paired:
+        game=change(game,"        if(capture&&(photos>1000?k%(photos-1000)==0:i>=0&&i%photos==0))photograph(k);",'''        if(capture&&scene.switched&&k>=150&&!(retained&1)){
+            printf("H16 exposure=%u\\n",k);
+            photograph(k);
+        }''')
     game=change(game,"        fclose(f);\n    }\n    if(route>",'''        fclose(f);
     }
 #if H16_TRIAL
@@ -109,11 +114,13 @@ def sources(parent,mode,cap,flow):
         if "routes15.hpp" in units:
             game=cases(game)
             units["routes16.hpp"]=(D/"routes16.hpp").read_bytes()
-    if mode in ("trial","play","paint"):
+    if mode in ("trial","play","paint","current","prior","ink"):
         assert b["render"]
-        pre+=f"#define H16_CAP {cap}\n#define H16_TRIAL {int(mode=='trial')}\n#define H16_PAINT {int(mode=='paint')}\n#define H16_FLOW {flow}\n"
+        paired=mode in ("current","prior")
+        pre+=f"#define H16_CAP {cap}\n#define H16_TRIAL {int(mode in ('trial','ink') or paired)}\n#define H16_PAINT {int(mode in ('paint','ink'))}\n#define H16_FLOW {flow}\n"
+        pre+=f"#define H16_PAIR {int(paired)}\n#define H16_LAG {int(mode=='prior')}\n"
         units["config.hpp"]=change(units["config.hpp"].decode(),b["preamble"],pre).encode()
-        game=driver(game)
+        game=driver(game,paired)
         units["scene.hpp"]=scene16(units["scene.hpp"].decode()).encode()
         for name in ("library16.hpp","scene16.inc","buildings16.inc"):
             units[name]=(D/name).read_bytes()
@@ -123,7 +130,7 @@ def sources(parent,mode,cap,flow):
     return units,b,pre
 
 
-def build(arm,parent,mode="play",cap="3136",flow="2"):
+def build(arm,parent,mode="play",cap="3136",flow="3"):
     dest=WORK/"builds"/arm
     folder=WORK/"build"/arm
     if (dest/"build.json").exists():raise FileExistsError(dest)

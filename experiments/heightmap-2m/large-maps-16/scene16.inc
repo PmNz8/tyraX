@@ -9,6 +9,9 @@ U reused=0,rebuilt=0,signature=0;
     U active=0,permanent=0;
     struct Slot {Half16 offset;B lod,history;U frame;};
     U epoch=0;
+#if H16_PAIR
+    U switched=0;
+#endif
     struct Choice {float d2;Half16 id,lod,offset=0,size=0;};
     Slot cache[n16_sites]{};
     Choice selected[n16_sites];

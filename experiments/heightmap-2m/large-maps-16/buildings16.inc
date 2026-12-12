@@ -133,6 +133,9 @@ static inline float distance2(const Surface::Clip& c,const Box16& b){
 #endif
     void buildings(Shot& q,Surface& s){
         village.used=0;reused=rebuilt=picks=0;
+#if H16_PAIR
+        switched=0;
+#endif
         if(++epoch==0){for(auto& r:cache)r.frame=0;epoch=2;}
 #if H16_LOG
         counts={};U t=tx::stamp();
@@ -152,7 +155,18 @@ static inline float distance2(const Surface::Clip& c,const Box16& b){
                 auto& prev=cache[j];
                 float d=distance2(c,a.box);
                 U lod=level16(a,d,prev.history);
+#if H16_PAIR
+                U prior=prev.history?prev.history-1:3;
+#endif
                 prev.history=lod<3?lod+1:0;
+#if H16_PAIR
+                // The reference keeps exactly the preceding level for this
+                // frame. Selection history itself advances identically.
+                if(prior!=lod&&insideView(c,a.box)){
+                    ++switched;
+                    if(H16_LAG)lod=prior;
+                }
+#endif
                 if(lod>=3)continue;
                 ++q.nearby;
                 if(!insideView(c,a.box))continue;
