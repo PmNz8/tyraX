@@ -74,6 +74,7 @@ py -3.14 -S -B -u observe17.py
 py -3.14 -S -B -u observe17.py --bind
 py -3.14 -S -B -u shadeproof17.py proof17 verifyX verifyLight
 py -3.14 -S -B -u contact17.py
+py -3.14 -S -B -u anchors17.py
 py -3.14 -S -B -u cost17.py
 py -3.14 -S -B -u cost17.py --quality
 py -3.14 -S -B -u ledger17.py
@@ -84,6 +85,8 @@ py -3.14 -S -B -u readmission17.py
 Run [the parent control](parentcheck17.ps1) once after the offline rebuild. It verifies the upstream image and program hashes, runs a regular C16b controller flight and both speed controls under `base/game`, and checks their identities. Add `-VerifyOnly` for a disk-only preflight. The optical commands require this upstream launch for the paired standalone comparison. This second check works without the historical stage 16 analysis ZIP. The initial gate above records the additional independent comparison against that ZIP. When resuming an existing campaign, keep its original upstream launch and start at the environment line.
 
 The [qualification receipt](qualification17.py) re-reads both original controller logs and snapshot digests. It counts fast movement from valid moving samples in either program and compares the emulator, profile, firmware and medium with the timed evidence. The view-group table cross-checks the passed, failed, empty and correct counts against each raw oracle result. It retains the weakest single view in each full-scene group. The ratio of total correct rays to total hits can hide a weaker view.
+
+[Check every embedded foundation](anchors17.py) after the rebuild, even without PCSX2. This reads all 26 release and control executables and verifies the packed library against the parent digest. It decodes the points, triangles, site levels and transform fields from the actual PLAY bytes. On each regular terrain grid it tests bottom vertices and splits the lower edges at all grid and anti-diagonal crossings. The minimum along each affine piece occurs at an endpoint. This covers the full catalogue on static grids. [Replaying contact](contact17.py) addresses the separate question of coverage on the actual emitted cuts and intermediate morphs seen by the moving camera. See the [complete static record](results/anchors17.json).
 
 An optional partial memory ledger exports completed rows and defers the total until the matched pressure builds establish common sizes. Use the complete ledger for decisions.
 
