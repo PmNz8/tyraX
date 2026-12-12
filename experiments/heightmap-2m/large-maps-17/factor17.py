@@ -14,7 +14,7 @@ from build17 import HERE, WORK, RESULTS, build, metadata, sha, save, read_json
 from seal17 import signature
 from release17 import parameters
 from matrix17 import SPLIT, run17, ready
-from cost17 import aggregate, check_one, sc, series, route
+from cost17 import aggregate, check_one, sc, series, route, read
 from aligned17 import origin
 
 
@@ -174,6 +174,66 @@ PAIRS = [('C16b','C17'), ('flat17','lit17'), ('raw17','lcl17'), ('lcl17','sun17'
          ('sun17','lit17'), ('raw17','lit17'), ('lit17','C17')]
 
 
+def stress(trials, observations):
+    """Report a separate bounded comparison on forced budget changes.
+
+    Use the largest pairwise spread across the entire set of programs.
+    Keep the two original exact populations untouched. No service-time
+    value participates in eligibility.
+    """
+    assert trials.keys() == observations.keys()
+    n = min(len(x) for x, _ in trials.values())
+    first = next(iter(trials))
+    _, anchor = trials[first]
+    shown = np.ones(n, dtype=bool)
+    common_cut = anchor[:n,2] != np.void(bytes(16))
+    exact = common_cut.copy()
+    for arm, (x, keys) in trials.items():
+        assert len(observations[arm]) == len(x)
+        assert np.array_equal(x[:n,sc('k')], np.arange(n))
+        shown &= (x[:n,2] == 1)
+        same = keys[:n] == anchor[:n]
+        common_cut &= same[:,2:].all(axis=1)
+        exact &= same.all(axis=1)
+    accepted = []
+    error = []
+    limits = ('metres', 'degrees', 'phase', 'deltaSeconds')
+    for k in np.flatnonzero(shown & common_cut):
+        records = [r[k] for r in observations.values()]
+        assert all(r['k'] == k for r in records)
+        if any(len({r[c] for r in records}) != 1
+               for c in ('clip','sample','actors','legs','vx','vz','cap')):
+            continue
+        def spread(*cols):
+            return max(max(r[c] for r in records) - min(r[c] for r in records) for c in cols)
+        bounds = (spread('x','z','eye','h','px','pz','actorY'),
+                  spread('yaw','pitch','heading'), spread('phase'), spread('dt'))
+        if max(bounds[:3]) <= 0.001:
+            accepted.append(int(k))
+            error.append(bounds)
+    result = dict(visible=int(shown.sum()), commonCut=int((shown & common_cut).sum()),
+                  exact=int((shown & exact).sum()), bounded=len(accepted),
+                  maxSpread={s:max((float(e[i]) for e in error), default=None) for i,s in enumerate(limits)},
+                  steps=accepted, caps={})
+    for cap in (4500, 3000, 7168):
+        which = [k for k in accepted if observations[first][k]['cap'] == cap]
+        values = {a:x[which] for a,(x,_) in trials.items()}
+        result['caps'][str(cap)] = dict(arms={a:brief(x) for a,x in values.items()},
+            effects={a+'-'+b:contrast(values[a],values[b]) for a,b in PAIRS if a in values and b in values})
+    assert sum(group['arms'][first]['n'] for group in result['caps'].values()) == len(accepted)
+    return result
+
+
+def forced(prior, label, trials):
+    assert label.startswith('pressure_')
+    observations = {}
+    for arm in trials:
+        root = WORK if arm in EXTRA else prior
+        name = 'C16' if arm == 'C16b' else arm
+        observations[arm] = read(root / 'results' / name / label)[2]
+    return stress(trials, observations)
+
+
 def measure(prior):
     assert record(prior) == read_json(OUT / 'factor17-code.json')
     sets = {label:data(prior,label) for label in LABELS}
@@ -204,6 +264,9 @@ def measure(prior):
                 assert len({len(v) for v in values.values()}) == 1
             summary[key] = r
             print(key, {a:(len(v),round(brief(v).get('mean',0),4)) for a,v in values.items()})
+    for scene in ('0','3'):
+        label = 'pressure_10_1_' + scene
+        summary['stress-' + scene] = forced(prior, label, sets[label])
     save(OUT / 'factor17.json', summary)
     series(OUT / 'factor17.csv', details)
     series(OUT / 'factor17-effects.csv', differences)
