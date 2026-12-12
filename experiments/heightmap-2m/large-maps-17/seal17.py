@@ -5,7 +5,7 @@ from build17 import HERE,CONFIG,WORK,BASE,RESULTS,BAKE,sha,read_json,save
 from release17 import PROGRAMS,IMAGES,parameters
 from bake17 import MASTER,ORIGINAL
 
-SOURCE='61699fe727a470b8e4d2d296064dae84aef520c7'
+SOURCE='1d24255e7f82df1e48b9e1964769c2142c3e33ed'
 
 def signature(o):
     return hashlib.sha256(json.dumps(o,separators=(',',':'),sort_keys=True).encode()).hexdigest()
