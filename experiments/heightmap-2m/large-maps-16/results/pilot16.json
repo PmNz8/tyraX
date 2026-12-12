@@ -1,0 +1,68 @@
+{
+  "baseline": "95872d5580cc7c9e141a1e9a64d806e90b20aa114272817e19e2346a4ba6608b",
+  "checksums": {
+    "memory16.json": "a8be2e645f84f92d3b5e9eebaf6a7fcfbbb4723723fb30db505294f5fffeab5c",
+    "shifts.json": "1873d3a16861d5fa051fc3ea85e2b4ff2817d0b2da5c322e1b17bb741107379f",
+    "spatial16.json": "cc72749623e40a7c29ec4aa6eff4c8af9d777a6287b7c3142691a96bd226270c",
+    "strata16.json": "c3aa8518994df85b62217269ab392dd9c15feb78413d9262c4c259f0d0afa935"
+  },
+  "complete": {
+    "baseLimit": 6340608,
+    "eeBound": 6537216,
+    "eeIncrement": 196608,
+    "eeIncrementLimit": 262144,
+    "eeLimit": 6602752,
+    "eeSpare": 65536,
+    "gs": 2802688,
+    "gsIncrement": -195584,
+    "gsLimit": 2998272,
+    "gsRemaining": 1391616,
+    "net": 20971520,
+    "netRemaining": 14434304,
+    "peakVRAM": {
+      "C16": 2802688,
+      "CX": 2802688,
+      "minB": 2998272,
+      "minC": 2802688,
+      "minCX": 2802688
+    },
+    "reserve": 8388608,
+    "terrain": 4188909,
+    "terrainLimit": 4499327,
+    "terrainSpare": 310418,
+    "vsFresh": 184320
+  },
+  "disc": "be950cb83b7f48109194e7da7a4d21120210914177312962c8a71966b57c3aa4",
+  "foundations": {
+    "blocked": 0,
+    "cuts": 24339,
+    "distinctByLOD": [
+      123,
+      199,
+      193
+    ],
+    "exposed": 7,
+    "inFrameMisses": 388,
+    "intersections": 9924720,
+    "maxGap": 1.6453518713533413,
+    "misses": 225492,
+    "poses": 59498,
+    "probes": 10150212,
+    "returnVisits": 1249,
+    "switches": 432,
+    "terrainOccluded": 388,
+    "unique": 214,
+    "unresolved": 0
+  },
+  "frames": 2225,
+  "inventory": "748007c407385a8e76b64c18146d7185723d5e133a0f892065c3bd2504ec3c2d",
+  "launches": 370,
+  "selected": {
+    "mean": 6.960055308580405,
+    "p95": 8.992265319824218,
+    "p99": 10.088137546115451,
+    "peak": 15.68841552734375
+  },
+  "sourceArchive": "3724d027cc7537dc05a4800dcdae6e19dfe67051e81a72ae562da22febb33117",
+  "submission": "d62d0eb77afbeff0cf1ab7843b63b798e14b2395"
+}
