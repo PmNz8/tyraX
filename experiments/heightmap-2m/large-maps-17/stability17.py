@@ -11,7 +11,7 @@ from visual17 import q,baseline,RESULTS,read,read_json,save,ready,project
 from shadeproof17 import field,reference
 
 ROUTES=[('C17','speed20-q1'),('C17','speed40-q1'),('C17','revisit'),('C17','nw-40-q1'),
-        ('C17','highorbit-q1'),('C17','highbank-q1'),('C17','pressure')]+[
+        ('C17','nw-20-q1'),('X17','highorbit-q1'),('X17','highbank-q1'),('C17','pressure')]+[
         ('X17',x+'-q1') for x in ('land','soar','shuttle','walkway','swivel','bob','rock','dense','pan')]+[
         ('light17',x+'-q1') for x in ('shadow','edgeSun','hollow','snow','gully','rocky','green','plain')]
 N=16
@@ -113,6 +113,10 @@ def describe(a):
 def run(sim,arm,case):
     label=case+'_10_1_3'
     meta,_,rows=read(RESULTS/arm/label)
+    curve=read_json(RESULTS/arm/'build.json').get('recovery17','off')
+    if curve!='off':
+        from settling17 import CANDIDATES,Recovery
+        history=Recovery(*CANDIDATES[curve])
     seen=Counter()
     chunks=[]
     peaks=[]
@@ -120,11 +124,16 @@ def run(sim,arm,case):
     for r in rows:
         k=r['k']
         if k<meta['prepare'] or r['screen']&1:
+            if curve!='off':
+                if r['pressure']:q.rebuild(sim,r,None)
+                history.step(r,selected(sim.draw if r['pressure'] else None,r))
             prev=None
             continue
         assert 'active' in r
         q.rebuild(sim,r,None)
-        current=r,sim.draw.copy(),selected(sim.draw,r)
+        mask=selected(sim.draw,r)
+        if curve!='off':r=history.step(r,mask)
+        current=r,sim.draw.copy(),mask
         if prev is not None:
             p=prev[0]
             seen['consecutive']+=1
@@ -152,7 +161,7 @@ def run(sim,arm,case):
     folder=RESULTS/'motion17'/arm
     folder.mkdir(exist_ok=True,parents=True)
     np.savez_compressed(folder/(label+'.npz'),samples=values)
-    report=dict(arm=arm,label=label,n=N,counts=dict(seen),statistics=summary(values),
+    report=dict(arm=arm,label=label,recovery=curve,n=N,counts=dict(seen),statistics=summary(values),
                 worst=sorted(peaks,key=lambda p:-p['delta'])[:10])
     save(folder/(label+'.json'),report)
     print(arm,case,seen['pairs'],seen['underPressure'],report['statistics']['all'],flush=True)

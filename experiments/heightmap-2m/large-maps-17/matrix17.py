@@ -93,6 +93,8 @@ def execute(groups):
     jobs=plan(groups)
     for i,(g,a,l) in enumerate(jobs):
         if ready(a,l):continue
+        if (WORK/'hold17').is_file():
+            raise SystemExit('Qualification held before '+g+' '+a+' '+l)
         print(f'{i+1}/{len(jobs)}',g,a,l,flush=True)
         run17.job(medium(a),a,l)
         assert ready(a,l),(a,l)

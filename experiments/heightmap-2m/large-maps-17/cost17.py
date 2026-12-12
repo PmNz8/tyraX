@@ -270,6 +270,7 @@ def geometry(groups=ORACLE,strict=True):
                 step=e.get(k)
                 item[k+'Step']=step[0] if step else None
                 item[k+'Ms']=step[1] if step else None
+                item[k+'SinceRequestMs']=step[1]-e['requestMainMs'] if step else None
             arrivals.append(item)
         streams.append(dict(**key,**s['stats'],bytesIssued=s['bytesIssued'],bytesInstalled=s['bytesInstalled'],
              bytesAtCompletedPoll=s['bytesAtCompletedPoll'],payload=s['bytesRequestedPayload'],returns=len(s['reread']),

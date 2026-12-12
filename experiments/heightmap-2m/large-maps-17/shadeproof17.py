@@ -77,14 +77,26 @@ def inspect(arm,label):
     _,_,rows=read(root)
     raw=root/'H17.bin.gz'
     loc=root/'H6.xyz.gz'
-    codes,palette,types=field(read_json(root.parent/'build.json')['bake17'])
+    build=read_json(root.parent/'build.json')
+    codes,palette,types=field(build['bake17'])
+    curve=build.get('recovery17','off')
+    if curve!='off':
+        from settling17 import Recovery,CANDIDATES
+        from stability17 import q,baseline,selected
+        sim=q.host(baseline.base.lab.SRC,baseline.base.lab.HOST)
+        history=Recovery(*CANDIDATES[curve])
     frames=[]
     with gzip.open(raw) as stream,gzip.open(loc) as xyz:
         for r in rows:
+            if curve!='off':
+                if r['pressure']:q.rebuild(sim,r,None)
+                fitted=selected(sim.draw if r['pressure'] else None,r)
+                r=history.step(r,fitted)
             if not r['witness']:continue
             k,n,segments,resident,submits=struct.unpack('<5I',stream.read(20))
             assert k==r['k'] and n==3*r['tri'] and resident and n<=21504
             cut=int.from_bytes(stream.read(24),'little')
+            if curve!='off':assert fitted==cut,(arm,label,k,'post-cap mask')
             samples=np.frombuffer(stream.read(10*n),'<u2').reshape(n,5)
             vertices=np.frombuffer(xyz.read(16*n),'<f4').reshape(n,4)
             xz=vertices[:,[0,2]].astype(np.int32)+16384
@@ -93,9 +105,9 @@ def inspect(arm,label):
             # Equal positions include split triangles, row- and quad-fast
             # paths, the flat part of the world and cross-page repeats.
             _,first,reverse,count=np.unique(coord,return_index=True,return_inverse=True,return_counts=True)
-            selected=xz[first]
+            distinct=xz[first]
             rgb=samples[:,:3].astype(float)/256.
-            expected,partial=reference(r,cut,codes,palette,selected)
+            expected,partial=reference(r,cut,codes,palette,distinct)
             err=np.abs(rgb-expected[reverse])
             seam=np.abs(rgb-rgb[first[reverse]])
             detail,uv,wrong=uvcheck(xz,samples[:,3:],types)
@@ -109,7 +121,7 @@ def inspect(arm,label):
                 item.update(position=xz[i].tolist(),value=rgb[i].tolist(),expect=expected[reverse[i]].tolist())
         assert not xyz.read(1) and not stream.read(1)
     assert frames
-    record=dict(arm=arm,label=label,evidence=sha(raw),xyz=sha(loc),trace=sha(root/'H6.bin.gz'),frames=frames)
+    record=dict(arm=arm,label=label,recovery=curve,evidence=sha(raw),xyz=sha(loc),trace=sha(root/'H6.bin.gz'),frames=frames)
     save(RESULTS/'shade17'/arm/(label+'.json'),record)
     print(arm,label,len(frames),sum(a['triangles'] for a in frames),
           max(a['maxColorError'] for a in frames),max(a['maxSeam'] for a in frames),max(a['maxUV'] for a in frames),flush=True)

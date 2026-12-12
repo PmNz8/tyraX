@@ -33,7 +33,7 @@ def predicted(r,cut,corners,w,mode):
     colors,_=reference(r,cut,*maps(mode),np.column_stack((pos>>16,pos&65535)))
     return np.sum(w*(colors@Y)[take.reshape(corners.shape)],axis=1)
 
-def image_samples(data,k):
+def image_samples(data,k,weighted):
     r=data['C17']['rows'][k]
     prev=data['C17']['rows'][k-1]
     if r['submitted'] or prev['submitted']:return None
@@ -48,7 +48,7 @@ def image_samples(data,k):
     visible=inside(u,v,depth)
     if not visible.any():return None
     iy,ix=at(r,u[visible],v[visible])
-    estimate={key:predicted(r,cut,c[visible],w[visible],mode) for key,mode in VISITS.items()}
+    estimate={key:predicted(weighted,cut,c[visible],w[visible],mode) for key,mode in VISITS.items()}
     measure={key:(frame(data,key,k)[iy,ix,:3]@Y).mean((1,2)) for key in data}
     return np.column_stack([np.full(len(iy),k),x[i][visible],z[i][visible],depth[visible],
                            *estimate.values(),*measure.values()])
@@ -115,7 +115,18 @@ def run():
         data=sources([view['sources'][k]['arm'] for k in [*VISITS,'flat']],view['label'])
         assert all(t['hash']==view['sources'][k]['sha256'] for k,t in data.items())
         valid=view['matched']
-        samples=[x for k in valid if (x:=image_samples(data,k)) is not None]
+        rows=data['C17']['rows']
+        curve=read_json(RESULTS/data['C17']['arm']/'build.json').get('recovery17','off')
+        weighted={}
+        if curve!='off':
+            from settling17 import CANDIDATES,Recovery
+            sim=replay()
+            history=Recovery(*CANDIDATES[curve])
+            for row in rows:
+                if row['pressure']:q.rebuild(sim,row,None)
+                value=history.step(row,selected(sim.draw if row['pressure'] else None,row))
+                if row['k'] in valid:weighted[row['k']]=value
+        samples=[x for k in valid if (x:=image_samples(data,k,weighted.get(k,rows[k]))) is not None]
         if not samples:continue
         rows=np.concatenate(samples)
         all_points.append(rows)

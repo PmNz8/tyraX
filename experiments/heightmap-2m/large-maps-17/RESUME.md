@@ -93,3 +93,17 @@ py -3.14 -S -B -u photometry17.py
 ~~~powershell
 py -3.14 -S -B -u archive17.py "$root/archives" generated fields evidence captures
 ~~~
+
+## Follow-up for a pressure discontinuity
+
+The first selected build exposed a colour change on the northwest approach when the planner held a grid at phase 16 while the triangle budget omitted it. Pause a qualification between optical jobs with a file named `hold17` in the work directory. The observer stops between batches if it sees `stop-observer`. Remove those files before resuming the same directory. To reproduce the separate check after restoring the release, use a fresh shell in the stage directory.
+
+~~~powershell
+. ./environment17.ps1 -Root $root -NorthwestProbe
+py -3.14 -S -B -u pressure17.py prepare
+py -3.14 -S -B -u pressure17.py
+~~~
+
+This builds the original C17a and a pressure variant, authenticates the first DVD, and runs an instrumented validation, uninstrumented heap test, timing pair and separate GS exposures. No special window or image transfer runs on the timed pair. The wide optical log covers 4,000 northwest steps. The photo window covers steps 2,620 through 3,119. The analysis synchronizes on the first admitted movement, then requires equal camera, dragon, cut and building history for the selected and preceding steps. It projects two previously identified world coordinates into the image, rejects the central rider area and checks terrain obstruction. The 5 by 5 windows include the actual dither, detail and motion of the view. Their variation measures the delivered effect at those sites only.
+
+The [offline sweep](settling17.py) takes the original C17a runs for `nw-20-q1`, `nw-40-q1` and `pressure` in the regular experiment directory. It estimates the baked component for the first build and five return curves. Those trials use the reconstructed post-budget surface and never replace the hardware-path comparison. The [validation program](reentry17.py) requests additional dumps during pressure and recovery. The [shade checker](shadeproof17.py) reconstructs the surviving node set from the terminal footprints independently of the EE rank mask and checks the actual colours against the pressure history. It rejects disagreement on the cut, the UVs or the shared edges.

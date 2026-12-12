@@ -2,6 +2,7 @@ param(
     [Parameter(Mandatory=$true)][string]$Root,
     [string]$BaseDirectory,
     [string]$InputsDirectory,
+    [switch]$NorthwestProbe,
     [string]$Pcsx2Dir = 'F:\CD\PS2_ALT\.tyrax-tools\PCSX2'
 )
 $root17 = [System.IO.Path]::GetFullPath($Root)
@@ -9,7 +10,8 @@ if (-not $BaseDirectory) { $BaseDirectory = Join-Path $root17 'base' }
 $base17 = (Resolve-Path -LiteralPath $BaseDirectory -ErrorAction Stop).Path
 $runtime17 = Join-Path $base17 'bundle\kit\large-maps-16'
 $source17 = $PSScriptRoot
-. (Join-Path $runtime17 'environment16.ps1') -WorkDirectory (Join-Path $root17 'final') -WorkspaceRoot $base17 -RecoveryRoot (Join-Path $base17 'local') -Pcsx2Dir $Pcsx2Dir
+$work17 = if ($NorthwestProbe) { 'NW17' } else { 'final' }
+. (Join-Path $runtime17 'environment16.ps1') -WorkDirectory (Join-Path $root17 $work17) -WorkspaceRoot $base17 -RecoveryRoot (Join-Path $base17 'local') -Pcsx2Dir $Pcsx2Dir
 if ($InputsDirectory) { $env:H2SRC = (Resolve-Path -LiteralPath $InputsDirectory -ErrorAction Stop).Path }
 $env:PYTHONPATH = "$base17\modules;$source17;$base17\pr24;$runtime17;$base17\bundle\kit\large-maps-15;$env:PYTHONPATH"
 $env:H17_ROOT = $root17

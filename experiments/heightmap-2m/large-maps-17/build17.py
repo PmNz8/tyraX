@@ -288,7 +288,7 @@ def compiler(b):
     os.environ['PS2DEV']=str(dst)
     os.environ['PS2SDK']=str(dst/'ps2sdk')
 
-def build(arm,parent='CX',mode='full',style='clay',haze='0',near='-1',speed='0',mip='0',tours='0',prime='0',trial='base'):
+def build(arm,parent='CX',mode='full',style='clay',haze='0',near='-1',speed='0',mip='0',tours='0',prime='0',trial='base',recovery='off',window='0'):
     dest=WORK/'builds'/arm;folder=WORK/'build'/arm
     if (dest/'build.json').exists():raise FileExistsError(dest)
     src=folder/'src';(src/'ee').mkdir(parents=True,exist_ok=True)
@@ -304,6 +304,9 @@ def build(arm,parent='CX',mode='full',style='clay',haze='0',near='-1',speed='0',
         units['config.hpp']=change(units['config.hpp'].decode(),old,pre).encode()
         near=0
     if trial!='base':tuning(units,trial)
+    if recovery!='off' or int(window):
+        from reentry17 import overlay
+        overlay(units,change,recovery,int(window))
     if b['validation'] and int(mip):observe(units)
     if int(prime):
         assert int(near)>0
@@ -339,6 +342,7 @@ def build(arm,parent='CX',mode='full',style='clay',haze='0',near='-1',speed='0',
     rec.update(preamble=pre,parent17=parent,bake17=mode,detail17=style,haze17=int(haze),near17=int(near),fast17=int(speed),mip17=int(mip),tours17=int(tours),prime17=int(prime),trial17=trial,
                material17=hashlib.sha256(paint).hexdigest(),materialBytes17=len(paint),
                revision=os.environ.get('H17_REVISION') or subprocess.check_output(['git','rev-parse','HEAD'],cwd=HERE,text=True).strip())
+    if recovery!='off' or int(window):rec.update(recovery17=recovery,window17=int(window))
     save(dest/'build.json',rec)
     save(dest/'map.json',build13.layout(folder))
     build16.baseline.base.lab.keep(arm)
