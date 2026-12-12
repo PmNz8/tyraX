@@ -1,0 +1,163 @@
+{
+  "ordinary": {
+    "bios": "d6653f4e93be2f6f9e9d690a934f26cf0f6ad4e348b69f41ef736732c3a6685b",
+    "bootFlags": [
+      "-batch",
+      "-nogui",
+      "-nofullscreen",
+      "-fastboot",
+      "-unlimited"
+    ],
+    "busyPages": 132,
+    "clips": [
+      1,
+      2,
+      3
+    ],
+    "disc": "95872d5580cc7c9e141a1e9a64d806e90b20aa114272817e19e2346a4ba6608b",
+    "elf": "7d1cadca08751077ecb3646ac51650de7e2b5229feedbeae85007b9bc95dc648",
+    "flySamples": 1402,
+    "hostfs": false,
+    "log": "93021ca9b68ae2b0e714424006f300d10f2272da78c2dfad40ff050d7196b8d4",
+    "maxX": 32557.546,
+    "minZ": 7641.901,
+    "override": false,
+    "padSamples": 1462,
+    "pageLBA": 2041,
+    "pagePeak": 51,
+    "pcsx2": "982c7c62600a999cf15a25c18349426166c785e7867b2fcc5018d733245b71a3",
+    "peakHeight": 53.048,
+    "poses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+    "propPeak": 16,
+    "returnSamples": 7,
+    "shots": 35,
+    "stalls": [],
+    "steps": 29300,
+    "walkSamples": 24
+  },
+  "rebuild": {
+    "B15": "ff788de2284cfa2bb107574316163b9b97bd312799592f4127732f1e61f0ea33",
+    "archive": "121f88f5e48a55b1b80dbc9fa3b53a280619d11d39b9947f633426be2293d80e",
+    "assets": {
+      "anchor170": {
+        "bytes": 680,
+        "path": "E:\\TyraX-PR20-restore\\kit\\media\\anchor170.f32",
+        "sha256": "23a78ee305bc49ff1c44ef68f2c83cc268572b55308897345901f2ea9e813ac9"
+      },
+      "master": {
+        "bytes": 1073872900,
+        "path": "E:\\TyraX-PR20-restore\\inputs\\gen\\H2-32768.f32",
+        "sha256": "f97cef5719a653f206956fadfe1631c2507497cd18fd4f5c7c96a8cd8ff74a30"
+      },
+      "pages": {
+        "bytes": 1481896960,
+        "path": "E:\\TyraX-PR20-restore\\inputs\\pages64.bin",
+        "sha256": "71c601cc6003f5c6039c0eeb359004c668495a75e0507ba258714783b32d6c23"
+      },
+      "scene": {
+        "bytes": 873240,
+        "path": "E:\\TyraX-PR20-restore\\kit\\media\\scene.bin",
+        "sha256": "0ea70f6f87e9dd99f9d7f7e685852ba2482af74981b575bf1844fd847d12b19b"
+      }
+    },
+    "disc": {
+      "bytes": 1486080000,
+      "files": {
+        "META/PAGES.SHA": {
+          "bytes": 77,
+          "lba": 725624,
+          "sha256": "b4dbba617330fc8e0e68454c4c4c4141ca6897da94aae74000bb58f7c3d22d52"
+        },
+        "PAGES.BIN": {
+          "bytes": 1481896960,
+          "lba": 2041,
+          "sha256": "71c601cc6003f5c6039c0eeb359004c668495a75e0507ba258714783b32d6c23"
+        },
+        "SYSTEM.CNF": {
+          "bytes": 41,
+          "lba": 261,
+          "sha256": "c63709b594ad87508f49676d932445ead54a1be3294a457f2f3adfdc7255bff0"
+        },
+        "TYRAX.ELF": {
+          "bytes": 3641948,
+          "lba": 262,
+          "sha256": "7d1cadca08751077ecb3646ac51650de7e2b5229feedbeae85007b9bc95dc648"
+        }
+      },
+      "sha256": "95872d5580cc7c9e141a1e9a64d806e90b20aa114272817e19e2346a4ba6608b"
+    },
+    "kit": "8ed15ed474be9e1f50609700290db56152449edea79892679ddf33c1960ae0cb",
+    "measured": "6ae84a1b076f968878f043728c4ff8d357ac4533",
+    "minB": "7d1cadca08751077ecb3646ac51650de7e2b5229feedbeae85007b9bc95dc648",
+    "pr": "befd4d45560ebbf0e5ffb9e7b4daafd3409279b9",
+    "profile": "28a11a48331ae8434bd8edbb5e1fe96f5a82ef07ad4d4b6391dd47d7aedc105b",
+    "source": "a0c3551a74e9b518b8b21824e418cdfee85d0bbde255bd3cb4c86cbcdb9a8714",
+    "verifiedKitFiles": 856
+  },
+  "timed": {
+    "speed20-q1_10_1_3": {
+      "config": "11 7168 1 2593 180 0 1 3 10 0",
+      "distance": 790.7961437238023,
+      "installed": 36,
+      "issued": 36,
+      "peakBuildings": 16,
+      "raw": "a31ac70840dafb66e4a174654d9aa812584f3015195d72fa1391ac143973a1a9",
+      "resident": 36,
+      "service": {
+        "lost": 0,
+        "mean": 6.912922715345571,
+        "median": 6.86917961968316,
+        "n": 2372,
+        "over": 0,
+        "p95": 8.001323954264322,
+        "p99": 8.711303168402777,
+        "peak": 9.713436550564236,
+        "share": 0.0,
+        "streak": 0
+      }
+    },
+    "speed40-q1_10_1_3": {
+      "config": "12 7168 1 1407 180 0 1 3 10 0",
+      "distance": 790.79523501085,
+      "installed": 36,
+      "issued": 36,
+      "peakBuildings": 16,
+      "raw": "8d9a5a5c8787cc5443e02f3386ad4ff39fa345d4d8d38fae1db2ff0d39c93e07",
+      "resident": 36,
+      "service": {
+        "lost": 0,
+        "mean": 7.6445084368034335,
+        "median": 7.624521891276042,
+        "n": 1187,
+        "over": 0,
+        "p95": 8.672384304470487,
+        "p99": 9.354259168836807,
+        "peak": 10.25599839952257,
+        "share": 0.0,
+        "streak": 0
+      }
+    }
+  }
+}
