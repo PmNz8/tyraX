@@ -37,7 +37,7 @@ def run(name,cmd,inputs,outputs):
     save(BAKE/(name+'.json'),result)
 def compile_tool(name):
     exe=BAKE/(name+'.exe')
-    flags=['-std=c++17','-static','-O3','-mavx2','-ffp-contract=off','-fno-math-errno','-Wall','-Wextra']
+    flags=['-std=c++17','-Wl,--no-insert-timestamp','-static','-O3','-mavx2','-ffp-contract=off','-fno-math-errno','-Wall','-Wextra']
     subprocess.run(['g++',*flags,str(HERE/(name+'.cpp')),'-o',str(exe)],check=True)
     return exe
 def sun():

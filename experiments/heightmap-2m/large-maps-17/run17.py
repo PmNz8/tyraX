@@ -1,6 +1,6 @@
 """Run one authenticated PCSX2 guest at a time with the original optical harness."""
 from pathlib import Path
-import os,json,sys,shutil
+import os,json,sys,shutil,gzip
 import stats16 as stats
 from paths17 import TRIPS
 import lab16
@@ -36,6 +36,17 @@ def job(disk,arm,*labels):
     for label in labels:
         print('Start',disk,arm,label,flush=True)
         launch(arm,label)
+        log=(WORK/'runs'/arm/label/'emulog.txt').read_text(errors='replace')
+        markers=[line.split('H17 ',1)[1] for line in log.splitlines() if 'H17 ' in line]
+        if markers:
+            (RESULTS/arm/label/'H17.log').write_text('\n'.join(markers)+'\n',encoding='utf-8',newline='\n')
+        if b.get('mip17') and label!='disc':
+            assert not any('resident=0' in line for line in markers),markers[-2:]
+        if b.get('mip17') and b['validation']:
+            path=WORK/'runs'/arm/label/'elf/H17.bin'
+            assert path.stat().st_size>0
+            with path.open('rb') as src, gzip.GzipFile(str(RESULTS/arm/label/'H17.bin.gz'),'wb',compresslevel=3,mtime=0) as dst:
+                shutil.copyfileobj(src,dst,1<<20)
         if b['logger'] in (1,2) and label!='disc':
             rec=stats.reduce(arm,label)
             stats.show(rec)

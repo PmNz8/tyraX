@@ -12,6 +12,7 @@
         while(count-->0)*p++=neutral;
     }
     void select17(I count){
+        if(!texture)return;
         // Keep the same bounded set of vertex addresses every frame. Tyra
         // caches precise package bounds by address and VU program class.
         I r=0;

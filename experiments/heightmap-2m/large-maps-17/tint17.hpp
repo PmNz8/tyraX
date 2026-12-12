@@ -13,7 +13,7 @@ struct TintTable17 {
 static_assert(sizeof(TintTable17)==4096+16704+65536+1024);
 static const TintTable17& atlas17=*reinterpret_cast<const TintTable17*>(landscape17);
 
-struct alignas(64) Slice17 {B index[4225],kind[64];};
+struct alignas(64) Slice17 {B index[4225],kind[256];};
 static Slice17 pages17[51];
 static B staging17[4225];
 static const B* native17[Max];

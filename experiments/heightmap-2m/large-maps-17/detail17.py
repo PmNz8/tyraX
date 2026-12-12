@@ -21,7 +21,7 @@ def grain(rng,N):
 
 def microtexture(style):
     rng=np.random.default_rng(CONFIG['seed'])
-    if style in ("tundra","lichen","scrub"):return alpine(rng,style)
+    if style in ("tundra","lichen","scrub","fell","fern","moor"):return alpine(rng,style)
     n=256
     noise=grain(rng,n)
     strength={'clay':1.,'quiet':.52,'white':0.,'bold':1.68}[style]
@@ -67,10 +67,32 @@ def alpine(rng,style):
             3*f(6)+6*f(17)+5*f(43)+3*rng.standard_normal((n,n))]
     data=np.zeros((256,256),'u1')
     palette=np.full((256,4),128,dtype='u1')
-    strength={'tundra':1.,'lichen':.68,'scrub':1.32}[style]
+    strength={'tundra':1.,'lichen':.68,'scrub':1.32,'fell':1.0,'fern':1.16,'moor':.85}[style]
+    wild=style in ('fell','fern','moor')
+    if wild:
+        # A common, reversible edge signal crosses rotations and material
+        # boundaries. Soften the transition into the irregular interiors.
+        u=rng.normal(size=64)
+        u=np.concatenate([u,u[::-1]])
+        trim=6*u+3*(np.roll(u,1)+np.roll(u,-1))
+        trim[:5]=trim[-5:]=0
+        dims=np.minimum(x,n-1-x)
+        dist=np.minimum(dims,np.minimum(y,n-1-y))
+        perimeter=np.where(dims==dist,trim[y],trim[x])
+        edge=np.minimum(dist/5,1.)
+        edge=edge*edge*(3-2*edge)
+        # Irregular tufts, scatter, erosion channels and quartz veins.
+        blades=grass()
+        sheets[0]+=np.clip(.75+.42*f(13),.3,1.3)*(5*blades+6*f(39))
+        sheets[1]+=18*pebbles(.013)+3*f(50)
+        vein=abs(f(6)+.23*f(18)+.05*f(47))
+        crack=np.maximum(0,1-7*vein)
+        sheets[2]+=18*(roll(crack,-1,1)-1.12*crack)+5*f(40)
+        sheets[3]+=2*f(20)+3*f(72)
     for i,channel in enumerate(sheets):
         a,b=i%2*n,i//2*n
-        v=(channel-channel.mean())*edge*strength
+        v=((channel-channel.mean())*edge+((1-edge)*perimeter if wild else 0))*strength
+        if wild:v[np.maximum(np.minimum(x,n-1-x),np.minimum(y,n-1-y))<5]=0
         data[b:b+n,a:a+n]=64*i+np.clip(np.rint(v/2)+32,0,63).astype('u1')
         tint=np.array([(1.39,.90,.63),(1.,1.02,1.14),(.95,1.,1.08),(1.,1.,1.)][i])
         palette[64*i:64*(i+1),:3]=np.rint(128+(np.arange(64)[:,None]-32)*2*tint)
@@ -78,7 +100,7 @@ def alpine(rng,style):
     perm=(perm&~24)|((perm&8)<<1)|((perm&16)>>1)
     return data.tobytes()+palette[perm].tobytes()
 
-def mips(data):
+def mips(data,style):
     # The same CLUT is used throughout. The 2x2 filter never crosses
     # a material boundary. Pad the reduced 64- and 32-wide rows to 128.
     tex=np.frombuffer(data[-66560:-1024],np.uint8).reshape(256,256).astype(float)
@@ -88,7 +110,7 @@ def mips(data):
         tex=tex.reshape(n,2,n,2).mean(axis=(1,3))
         center=(tex//64)*64+32
         idx=np.rint((tex-center)*gain+center)
-        for a in range(0,n,n//2):
+        for a in ([] if style in ("fell","fern","moor") and n>=64 else range(0,n,n//2)):
             for b in range(0,n,n//2):
                 block=idx[b:b+n//2,a:a+n//2]
                 zero=center[b,a]

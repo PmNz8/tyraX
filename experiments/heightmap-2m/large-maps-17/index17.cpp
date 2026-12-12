@@ -86,8 +86,7 @@ void palette(const std::vector<RGB>& src,std::vector<B>& index,std::vector<U>& t
 struct Page {
     U header[4];
     U packed[4225];
-    B kinds[64];
-    B runs[1448];
+    B tail[1512];
     U checksum;
 };
 static_assert(sizeof(Page)==9*2048);
@@ -105,36 +104,44 @@ void pack(const std::vector<B>& index,const std::vector<U>& albedo,const char* p
                 check(std::fread(src,sizeof(src),1,f)==1,"Input short");
                 check(src[2]==U(level<<24|row<<12|col)&&src[3]==1,"ID");
                 std::memcpy(p.header,src,12);
-                int words=0;U digest=2166136261u;
+                // An absolute 16 m material grid is shared by the first
+                // three geometric levels. Coarser records need no classes.
+                int side=level<3?8<<level:0;
+                int bytes=side*side/4;
+                auto* runs=p.tail+bytes;
+                for(int v=0;v<side;v++)for(int u=0;u<side;u++){
+                    int cell=(v*side+u);
+                    int k=((row*side+v)*8+4)*N+(col*side+u)*8+4;
+                    p.tail[cell/4]|=B((albedo[k]>>24)<<(2*(cell&3)));
+                }
+                int words=0;U digest=2166136261u,heights=2166136261u;
                 for(int z=0;z<65;z++)for(int x=0;x<65;x++){
                     int j=z*65+x,k=(row*64+z)*step*N+(col*64+x)*step;
                     U v=src[j+4];B upper=B(v>>24);
-                    if(!words||p.runs[2*words-1]!=upper||p.runs[2*words-2]==255){
-                        check(words<724,"Height run overflow");
-                        p.runs[2*words+1]=upper;words++;
+                    if(!words||runs[2*words-1]!=upper||runs[2*words-2]==255){
+                        check(words*2+bytes<1512,"Height run overflow");
+                        runs[2*words+1]=upper;words++;
                     }
-                    p.runs[2*words-2]++;
+                    runs[2*words-2]++;
                     p.packed[j]=(v&0xffffff)|(U(index[k])<<24);
                     digest=(digest^p.packed[j])*16777619u;
-                    if((x&3)==2&&(z&3)==2){
-                        int slot=(z/4)*16+x/4;
-                        p.kinds[slot/4]|=B((albedo[k]>>24)<<(2*(slot&3)));
-                    }
+                    heights=(heights^v)*16777619u;
                 }
-                p.header[3]=0x17010000|words;
+                p.header[3]=0x17020000|words;
                 maxRuns=std::max(maxRuns,words);pages++;
                 // Cross-check the independent page-local unpack order in full.
                 int j=0;
                 for(int k=0;k<words;k++){
-                    U high=U(p.runs[k*2+1])<<24;
-                    for(int t=0;t<p.runs[k*2];++t,++j){
+                    U high=U(runs[k*2+1])<<24;
+                    for(int t=0;t<runs[k*2];++t,++j){
                         check(j<4225&&((p.packed[j]&0xffffff)|high)==src[4+j],"Height changed");
                         int idx=(row*64+j/65)*step*N+(col*64+j%65)*step;
                         check(index[idx]==(p.packed[j]>>24),"Tint changed");
                     }
                 }
                 check(j==4225,"Decoded count");
-                p.checksum=digest;
+                for(int i=0;i<bytes;i++)digest=(digest^p.tail[i])*16777619u;
+                p.checksum=(digest*16777619u)^heights;
             }
             check(int(std::fwrite(batch.data(),sizeof(Page),n,g))==n,"Write");
         }

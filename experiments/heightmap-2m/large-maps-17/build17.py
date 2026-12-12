@@ -25,7 +25,7 @@ def source(arm):
 def residency(src):
     src=span(src,'        if(Drive::le(src+8)','        I i=victim(frame,pending);','#include "page17.inc"\n')
     src=change(src,'        dst.key=pending;', '''        std::memcpy(pages17[i].index,staging17,4225);
-        std::memcpy(pages17[i].kind,src+16916,64);
+        std::memcpy(pages17[i].kind,src+16916,classes);
         dst.key=pending;''')
     return span(src,'            constexpr U offset[]={0,1111490560','            e.submitted=tx::stamp()', '''            constexpr U first[]={0,65536,81920,86016,87040,87296,87360};
             I l=level(key);assert(l>=0&&l<=6);
@@ -84,17 +84,31 @@ def detail(units):
           ('        ++pass15;', '        ++pass15;segments17=0;'),
           ('                span15.pass=pass15;m.sent+=span15.count;',
            '                span15.pass=pass15;m.sent+=span15.count;if(e<=H17_NEAR)note17(start15,m.sent);'),
-          ('        Tint17 scratch17[25];','''        const Tint17* grain=(!counting&&e<=H17_NEAR)?detail17(kinds17[remap[slot]],i,j):nullptr;
+          ('        Tint17 scratch17[25];','''        bool grain=!counting&&e<=H17_NEAR;
+        Detail17 maps;
+        if(grain)maps.set(kinds17[remap[slot]],e,i,j);
         Tint17 scratch17[25];'''),
-          ('                row17(paint17+', '''                if(grain)row17(coords17+3*m.sent,grain+z*5,grain+(z+1)*5);
+          ('                row17(paint17+', '''                if(grain){
+                    auto* d=coords17+3*m.sent;
+                    if(maps.pitch==3){
+                        for(I u=0;u<4;++u){
+                            auto* c=maps.at(u,z);quad17(d+u*6,c,c+3);
+                        }
+                    }else{
+                        const auto* c=maps.at(0,z);
+                        row17(d,c,c+maps.pitch);
+                    }
+                }
                 row17(paint17+'''),
-          ('                quad17(paint17+', '''                if(grain)quad17(coords17+3*m.sent,grain+z*5+x,grain+(z+1)*5+x);
+          ('                quad17(paint17+', '''                if(grain){
+                    const auto* c=maps.at(x,z);quad17(coords17+3*m.sent,c,c+maps.pitch);
+                }
                 quad17(paint17+'''),
           ('                auto* output17=paint17+3*m.sent;', '''                if(grain){
                     auto* dest=coords17+3*m.sent;
-                    const auto* t=grain+z*5+x;
-                    edge17(dest,t[0],t[1],t[5],top,left);
-                    edge17(dest,t[6],t[5],t[1],bottom,right);
+                    const auto* t=maps.at(x,z);
+                    edge17(dest,t[0],t[1],t[maps.pitch],top,left);
+                    edge17(dest,t[maps.pitch+1],t[maps.pitch],t[1],bottom,right);
                 }
                 auto* output17=paint17+3*m.sent;'''),
           ('        if(!counting&&!m.overflow)span15.count=', '''        if(grain)note17(start15,m.sent);
@@ -128,10 +142,85 @@ def mipmap(units):
         mipLevels=new Tyra::Texture(&src);
         bindMips17(texture,mipLevels);
 """).encode()
-    units['game.cpp']=change(units['game.cpp'].decode(),'        tx::send(n,b.buf);','''        mipReady17=tx::view.core.texture.isResident(mat.mipLevels);
+    units['game.cpp']=change(units['game.cpp'].decode(),'        tx::send(n,b.buf);','''        mipReady17=mat.mipLevels&&tx::view.core.texture.isResident(mat.mipLevels);
         tx::send(n,b.buf);''').encode()
     units['game.cpp']=change(units['game.cpp'].decode(),'    printf("H6 complete legs=',r'''    printf("H17 mips=%u resident=%u\n",mipSends17,U(mipReady17));
     printf("H6 complete legs=''').encode()
+
+def observe(units):
+    units['evidence17.inc']=(HERE/'evidence17.inc').read_bytes()
+    g=units['game.cpp'].decode()
+    for a,b in (
+        ('#include "cutlog13.hpp"','#include "cutlog13.hpp"\n#include "evidence17.inc"'),
+        ('        if(detail)validation=fopen("host:H6.xyz","wb");','''        if(detail){
+            validation=fopen("host:H6.xyz","wb");
+            evidence17=fopen("host:H17.bin","wb");
+            if(!evidence17)fail(55,0);
+        }'''),
+        ('        U before=H5_VALIDATE?', '''        const U beforeColors=digest(paint17,n*16);
+        const U beforeUV=digest(mat.uv,n*16);
+        U before=H5_VALIDATE?'''),
+        ('        U crc=check(k,n,before);','''        U crc=check(k,n,before);
+        if(digest(paint17,n*16)!=beforeColors||digest(mat.uv,n*16)!=beforeUV)fail(56,k);
+        if(!mipReady17)fail(57,k);'''),
+        ('        if(witness)write(validation,b.buf,16*n);',
+         '        if(witness){write(validation,b.buf,16*n);witness17(k,n);}'),
+        ('    if(validation)fclose(validation);','    if(validation){fclose(validation);fclose(evidence17);}')):
+        g=change(g,a,b)
+    units['game.cpp']=g.encode()
+
+def tuning(units,trial):
+    if trial=='trace':
+        units['game.cpp']=change(units['game.cpp'].decode(),'        shot.bytesGS=scene.memory();',r'''        if(event.done!=none){
+            const auto& g=pages17[event.slot];
+            I l=level(event.done);
+            U size=l<3?16<<(2*l):0;
+            U color=crc32(0,g.index,4225),kind=crc32(0,g.kind,size);
+            U heights=crc32(0,reinterpret_cast<const Bytef*>(media.slots[event.slot].h),16900);
+            printf("H17 slot %u %u %u %u %u %u %u %u\n",k,event.done,event.slot,event.generation,event.evicted,heights,color,kind);
+        }
+        shot.bytesGS=scene.memory();''').encode()
+        trial='flight'
+    if trial in ('flight','flat'):
+        units['flight17.inc']=(HERE/'flight17.inc').read_bytes()
+        s=change(units['scene.hpp'].decode(),'#include "scene16.inc"','#include "scene16.inc"\n#include "flight17.inc"')
+        s=change(s,'        q.actorY=y0;','        q.actorY=y0;light17(px,pz,float(a.h));')
+        units['scene.hpp']=s.encode()
+        units['scene16.inc']=change(units['scene16.inc'].decode(),'            actor.used=1704;', '''            actor.used=1704;
+            wingBag.single=&wingTint;
+            for(auto& stream:actor.bags)stream.color=&wingBag;''').encode()
+        trial='bounds'
+    if trial=='bounds':
+        units['bounds17.hpp']=(HERE/'bounds17.hpp').read_bytes()
+        units['material.hpp']=change(units['material.hpp'].decode(),'#include "mip17.hpp"','#include "mip17.hpp"\n#include "bounds17.hpp"').encode()
+        units['game.cpp']=change(units['game.cpp'].decode(),'    printf("H17 mips=',r'''    printf("H17 refreshed=%u\n",updates17);
+    printf("H17 mips=''').encode()
+        trial='all'
+    if trial=='pin':
+        s=units['material17.inc'].decode()
+        s=change(s,'            tx::bags[i].color=palette17+i;', '''            tx::bags[i].color=palette17+i;
+            tx::bags[i].packageSize=tx::pipe.core.getMaxVertCountByParams(false,false,true);''')
+        units['material17.inc']=s.encode()
+        trial='all'
+    if trial in ('wide','short','narrow','mid','large'):
+        width={'wide':2520,'short':630,'narrow':900,'mid':1584,'large':2016}[trial]
+        units['adapter.hpp']=span(units['adapter.hpp'].decode(),'constexpr int span=', 'constexpr int bagCount=',f'constexpr int span={width};\n').encode()
+    elif trial in ('all','edges'):
+        units['shift17.inc']=(HERE/'shift17.inc').read_bytes()
+        units['tint17.hpp']=change(units['tint17.hpp'].decode(),'#include "detail17.inc"','#include "detail17.inc"\n#include "shift17.inc"').encode()
+        s=units['surface.hpp'].decode()
+        match='span15.offset>=start15' if trial=='all' else '(span15.offset==start15||(span15.offset>start15&&shape15!=65535))'
+        s=change(s,'span15.offset==start15',match)
+        s=change(s,'                span15.pass=pass15;', '''                if(span15.offset>start15){
+                    int a=3*span15.offset,b=3*start15,c=3*span15.count;
+                    advance17(stream,a,b,c);
+                    advance17(paint17,a,b,c);
+                    if(e<=H17_NEAR)advance17(coords17,a,b,c);
+                    span15.offset=start15;
+                }
+                span15.pass=pass15;''')
+        units['surface.hpp']=s.encode()
+    else:raise KeyError(trial)
 
 def link17(native,folder,b,path,mip):
     if not mip:return native.build(folder,12,3,b['validation'],path)
@@ -139,6 +228,8 @@ def link17(native,folder,b,path,mip):
     # Preserve the measured SDK, VU programs, library and all build flags.
     # Only the terrain sampling hook participates in this extra link step.
     name='_ZN4Tyra21StaPipQBufferRenderer14sendObjectDataEPNS_9StaPipBagEPNS_4M4x4EPNS_26RendererCoreTextureBuffersE'
+    if (folder/'src/bounds17.hpp').exists():
+        name+=',--wrap=_ZN4Tyra21StapipBagBBoxesCacher9getBBoxesEPKNS_4Vec4ERKjS5_S5_S5_'
     src=change(inspect.getsource(native.build),'    if check:',f"    link.insert(0,'-Wl,--wrap={name}')\n    if check:")
     scope=dict(vars(native))
     exec(compile(src,'<link17>','exec'),scope)
@@ -158,7 +249,7 @@ def sources(parent,haze,near=-1,speed=0,mip=0):
         units['game.cpp']=change(units['game.cpp'].decode(),'        mat.map(b.buf,n);','').encode()
     if speed:fast(units)
     if near>0:
-        assert near<=4
+        assert near<=3
         detail(units)
     if mip:
         assert near>0
@@ -190,7 +281,7 @@ def compiler(b):
     os.environ['PS2DEV']=str(dst)
     os.environ['PS2SDK']=str(dst/'ps2sdk')
 
-def build(arm,parent='CX',mode='full',style='clay',haze='0',near='-1',speed='0',mip='0',tours='0'):
+def build(arm,parent='CX',mode='full',style='clay',haze='0',near='-1',speed='0',mip='0',tours='0',prime='0',trial='base'):
     dest=WORK/'builds'/arm;folder=WORK/'build'/arm
     if (dest/'build.json').exists():raise FileExistsError(dest)
     src=folder/'src';(src/'ee').mkdir(parents=True,exist_ok=True)
@@ -199,6 +290,25 @@ def build(arm,parent='CX',mode='full',style='clay',haze='0',near='-1',speed='0',
         pre=b['preamble']
         assert int(tours)
     else:units,b,pre=sources(parent,int(haze),int(near),int(speed),int(mip))
+    if trial=='flat':
+        assert int(near)==3 and not int(prime)
+        old=pre
+        pre=change(pre,'#define H17_NEAR 3','#define H17_NEAR 0')
+        units['config.hpp']=change(units['config.hpp'].decode(),old,pre).encode()
+        near=0
+    if trial!='base':tuning(units,trial)
+    if b['validation'] and int(mip):observe(units)
+    if int(prime):
+        assert int(near)>0
+        units['game.cpp']=change(units['game.cpp'].decode(),'mat.select17(n);','mat.select17(n,arrival.pending&&k<4);').encode()
+        units['submit17.inc']=change(units['submit17.inc'].decode(),'void select17(I count)','void select17(I count,bool preparing)').encode()
+        units['submit17.inc']=change(units['submit17.inc'].decode(),'bool detail=false;','bool detail=preparing;').encode()
+    if int(mip):
+        # The harness can finish as soon as the done marker appears.
+        g=units['game.cpp'].decode()
+        end='    auto end=fopen("host:H6.done","wb");write(end,tail,sizeof(tail));fclose(end);\n'
+        g=change(g,end,'')
+        units['game.cpp']=change(g,'    printf("H6 complete legs=',end+'    printf("H6 complete legs=').encode()
     if int(tours):
         from paths17 import install
         install(units,change)
@@ -206,7 +316,10 @@ def build(arm,parent='CX',mode='full',style='clay',haze='0',near='-1',speed='0',
     write(src/'h5.cpp',units['game.cpp'])
     write(src/'ee/replay.bin',payload(b))
     paint=detail17.sheet(BAKE/mode,style) if mode!='control' else b''
-    if int(mip):paint+=detail17.mips(paint)
+    if int(mip):paint+=detail17.mips(paint,style)
+    if trial in ('flight','flat','trace'):
+        assert int(mip) and (BAKE/'flight.bin').stat().st_size==33025
+        paint+=(BAKE/'flight.bin').read_bytes()
     write(folder/'material.bin',paint)
     native=build13.native;native.D=src;native.SOURCES=sorted(units)
     dest.mkdir(parents=True,exist_ok=True)
@@ -216,7 +329,7 @@ def build(arm,parent='CX',mode='full',style='clay',haze='0',near='-1',speed='0',
     for k in ('variant','opt','policy','options','objects','entry','links','fence','logger','render','edgeStrategy',
               'budgetVariant','dragonFix','routes','scene','anchors','catalogue16','mode16','cap16','flow','settlements'):
         rec[k]=b[k]
-    rec.update(preamble=pre,parent17=parent,bake17=mode,detail17=style,haze17=int(haze),near17=int(near),fast17=int(speed),mip17=int(mip),tours17=int(tours),
+    rec.update(preamble=pre,parent17=parent,bake17=mode,detail17=style,haze17=int(haze),near17=int(near),fast17=int(speed),mip17=int(mip),tours17=int(tours),prime17=int(prime),trial17=trial,
                material17=hashlib.sha256(paint).hexdigest(),materialBytes17=len(paint),
                revision=os.environ.get('H17_REVISION') or subprocess.check_output(['git','rev-parse','HEAD'],cwd=HERE,text=True).strip())
     save(dest/'build.json',rec)
