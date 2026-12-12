@@ -71,7 +71,9 @@ def coverage():
             hidden=r["submitted"]-shot["seen"]
             tiles=sum(g["pixels"]>0 for g in shot["groups"].values())
             record=dict(route=name,k=k,height=r["h"],submitted=r["submitted"],visible=shot["seen"],zeroPixel=hidden,
-                visibleGroups=tiles,totalTriangles=r["decor"],zeroPixelTriangles=shot["hiddenTriangles"],pixels=shot["pixels"],
+                visibleGroups=tiles,groups50=sum(g["pixels"]>=50 for g in shot["groups"].values()),
+                groups50and3=sum(g["pixels"]>=50 and g["objects"]>=3 for g in shot["groups"].values()),
+                totalTriangles=r["decor"],zeroPixelTriangles=shot["hiddenTriangles"],pixels=shot["pixels"],
                 **{f"n{i}":r[f"n{i}"] for i in range(3)},**{f"seen{i}":shot["visibleByLOD"][i] for i in range(3)},
                 **{f:r[f]/MS for f in VILLAGE+["modelSend","drain","align","service"]})
             records.append(record)

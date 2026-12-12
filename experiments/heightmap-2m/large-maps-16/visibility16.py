@@ -20,7 +20,7 @@ def hidden(arm,label,views,examples):
     root=RESULTS/arm/label
     _,_,rows=read(root)
     history=companion(root,rows,True)["history"]
-    total=Counter()
+    total=Counter();details=[]
     for rec in views[::max(1,len(views)//9)]:
         k=rec["k"];live=history[k];r=rows[k]
         seen={int(j) for j in rec["coverage"]}
@@ -43,9 +43,11 @@ def hidden(arm,label,views,examples):
                 else:outcomes.append("open")
             tag=outcomes[0] if len(set(outcomes))==1 else "mixed"
             total[tag]+=1
-            if len(examples[tag])<12:
-                examples[tag].append(dict(k=k,label=label,site=site,checks=outcomes,
-                                          range=float(np.linalg.norm(centroid-eye))))
+            item=dict(k=k,label=label,site=site,checks=outcomes,
+                      range=float(np.linalg.norm(centroid-eye)),category=tag)
+            if len(examples[tag])<12:examples[tag].append(item)
+            details.append(item)
+    save_json(RESULTS/"rays16"/(label+".json"),details)
     return total
 
 
@@ -69,11 +71,20 @@ def far(arm,label,name,frame,out):
     assert np.all(changed[mask]),label
     # The dragon renders after the village. Its translucent edges mix the two
     # colours. Do not assign those samples to an ID. Track single-step rounding
-    # differences separately and reject unexplained opaque changes.
+    # differences separately. Also preserve the small two-code residuals
+    # at alpha 129 for separate inspection. Never turn residuals into IDs.
     extra=int(np.count_nonzero(changed&~mask))
     rounding=int(np.count_nonzero((delta==1)&~mask))
     mixed=int(np.count_nonzero((delta>1)&~mask&(coded[:,:,3]<128)))
-    assert extra==rounding+mixed,(label,extra,rounding,mixed)
+    residual=(delta==2)&~mask&(coded[:,:,3]==129)&(ordinary[:,:,3]==129)
+    two=int(np.count_nonzero(residual))
+    assert extra==rounding+mixed+two,(label,extra,rounding,mixed,two)
+    yy,xx=np.nonzero(residual)
+    residualBox=[int(xx.min()),int(yy.min()),int(xx.max()),int(yy.max())] if two else []
+    if two:
+        save_json(RESULTS/"mixed16"/(label+".json"),
+            [dict(k=k,x=int(j),y=int(i),coded=coded[i,j].tolist(),normal=ordinary[i,j].tolist())
+             for i,j in zip(yy,xx)])
     a=old[k]
     pos=[a["x"],a["eye"],a["z"]]
     dist=float(np.linalg.norm(np.array(g["box"][:3])-pos))
@@ -83,7 +94,8 @@ def far(arm,label,name,frame,out):
         out.append(photo(side,label,i,prefix+f"-{tag}.png"))
     return dict(label=name,metres=dist,k=k,height=a["h"],objects=row.get("objects",0),
                 submitted=row.get("emitted",0),pixels=row.get("pixels",0),otherChanges=extra,
-                singleStep=rounding,translucent=mixed,codedPixels=len(ids),completeMaskOverlap=int(np.count_nonzero(changed&mask)),
+                singleStep=rounding,twoSteps=two,twoStepBox=str(residualBox),translucent=mixed,
+                codedPixels=len(ids),completeMaskOverlap=int(np.count_nonzero(changed&mask)),
                 bounds=str(row.get("bounds","")))
 
 
@@ -101,6 +113,7 @@ def depth():
             classes.update(hidden(a,l,views,examples))
         for v in views:
             rows.append(dict(name=name,k=v["k"],submitted=v["submitted"],visible=v["seen"],pixels=v["pixels"],
+                blendedExcluded=v["blendedExcluded"],
                 triangles=v["total"],trianglesOnZeroPixelBuildings=v["hiddenTriangles"],
                 **{f"sent{i}":v["submittedByLOD"][i] for i in range(3)},
                 **{f"visible{i}":v["visibleByLOD"][i] for i in range(3)},
@@ -114,13 +127,23 @@ def depth():
 
 
 def changes():
-    totals=defaultdict(list);photos=[];rows=[]
+    totals=defaultdict(list);photos=[];rows=[];matches=[]
     for _,a,l in plan(("switch",)):
         if a!="switchC":continue
         rep=pair("switchOld",a,l)
+        prior,current=(read(RESULTS/b/l)[2] for b in ("switchOld",a))
+        skipped=[]
         for e in rep["events"]:
+            k=e["k"]
+            if not (k>0 and all(same(prior[j],current[j]) for j in (k-1,k))):
+                skipped.append(k)
+                continue
             totals[e["kind"]].append((l,e))
             rows.append(dict(label=l,**e))
+        matches.append(dict(label=l,before=rep["old"],after=rep["new"],
+                            unpaired=rep["unpaired"],different=rep["mismatch"],
+                            unmatchedPair=skipped,accepted=len(rep["events"])-len(skipped)))
+    assert rows and sum(d["accepted"] for d in matches)==len(rows)
     result={}
     for cat,items in totals.items():
         worst=max(items,key=lambda q:q[1]["strong"])
@@ -129,7 +152,10 @@ def changes():
             photos.append(photo(arm,label,v[key],f"przejscia/{cat}-{key}.png"))
         result[cat]=dict(n=len(items),strong=dist([r[1]["strong"] for r in items]),
                          changed=dist([r[1]["pixels"] for r in items]),worst=worst)
-    save_json(RESULTS/"contrast16.json",dict(classes=result,photos=photos))
+    overall=dict(n=len(rows),strong=dist([r["strong"] for r in rows]),
+                 changed=dist([r["pixels"] for r in rows]))
+    save_json(RESULTS/"contrast16.json",dict(classes=result,photos=photos,aligned=matches,overall=overall))
+    print("Two-frame matches",overall,flush=True)
     series(RESULTS/"switch16.csv",rows)
 
 

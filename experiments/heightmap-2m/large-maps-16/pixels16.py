@@ -3,11 +3,17 @@ from compare16 import *
 from collections import Counter
 
 
-def marker(frame):
+def marker(frame,quality=None):
     # The GS retains the real depth, queues, UV path and dither. IDs are encoded
     # at the middle of separated bins to tolerate two steps of channel variation.
-    r,g,b=frame[:,:,:3].transpose(2,0,1)
-    y,x=np.nonzero((b>=248)&(g<132))
+    # A later dragon fragment can blend a marker and retain a high blue
+    # value. Its alpha is not the opaque village alpha. Exclude every such
+    # sample, even if it would otherwise decode to an active building.
+    r,g,b,alpha=frame.transpose(2,0,1)
+    blue=(b>=248)&(g<132)
+    if quality is not None:
+        quality["blendedExcluded"]=int(np.count_nonzero(blue&(alpha<128)))
+    y,x=np.nonzero(blue&(alpha>=128))
     # Normalize residual interpolation/modulation loss to the known blue channel.
     full=b[y,x].astype(int)
     a=(r[y,x].astype(int)*255+full//2)//full
@@ -40,7 +46,8 @@ def sample(arm,label):
     for f,k in zip(photos,ticks):
         r=rows[k]
         seen=side["history"][k]
-        y,x,ids=marker(f)
+        quality={}
+        y,x,ids=marker(f,quality)
         if r["screen"]&1:
             assert len(ids)==0
             continue
@@ -63,14 +70,14 @@ def sample(arm,label):
             groups[g["name"]]=obj
         byLOD=[sum(seen[j]==i for j in included) for i in (1,2,3)]
         visibleTri=sum(int(cost[sites[j]["kind"],seen[j]-1]) for j in included)
-        records.append(dict(k=k,pixels=len(ids),seen=len(included),visibleByLOD=byLOD,
+        records.append(dict(k=k,**quality,pixels=len(ids),seen=len(included),visibleByLOD=byLOD,
             submitted=len(seen),submittedByLOD=[r["n0"],r["n1"],r["n2"]],total=r["decor"],
             hiddenTriangles=r["decor"]-visibleTri,groups=groups,
             coverage={str(j):int(hits[j]) for j in sorted(included)}))
     assert records
     report=dict(arm=arm,label=label,stride=ticks[1]-ticks[0],source=hashlib.sha256(photos).hexdigest(),
                 frames=records,summary={k:dist([r[k] for r in records]) for k in
-                ("seen","submitted","pixels","hiddenTriangles","total")})
+                ("seen","submitted","pixels","hiddenTriangles","total","blendedExcluded")})
     save_json(RESULTS/"pixels16"/arm/(label+".json"),report)
     return report
 

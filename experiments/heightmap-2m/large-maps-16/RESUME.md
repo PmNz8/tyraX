@@ -66,12 +66,18 @@ The optical stream is unchanged. PAGES.BIN starts at sector 1984 on this disc an
 
 ## Repeat the entire qualification
 
-For the long form, use the same environment with another empty work directory and execute these commands from the kit. The first command compiles all the archived inputs, including the control and rejected experiments, through the same receipt checker. It masters the stage 15 disc as `baseline.iso` and stage 16 as `candidate.iso`. Provide enough space for intermediate objects, raw captures and the local PCSX2 runtimes. Limit execution to one PCSX2 instance. Host-only assessment can run concurrently in a separate terminal with the same environment.
+For the long form, use the same environment with another empty work directory. Start in the verified build kit. After the controller run, change to a separate copy of the current experiment for **all** matrix and analysis steps. The frozen kit predates the conservative alpha filter, so its original pixel decoder will reject a mixed dragon-edge sample in the complete run. The later host tools operate on the original raw images. The first command compiles all the archived inputs, including the control and rejected experiments, through the same receipt checker. It masters the stage 15 disc as `baseline.iso` and stage 16 as `candidate.iso`. Provide enough space for intermediate objects, raw captures and the local PCSX2 runtimes. Limit execution to one PCSX2 instance. Host-only assessment can run concurrently in a separate terminal with the same environment.
 
 ~~~powershell
 py -3.14 -B restore16.py --all --source "$source"
 py -3.14 -B foundation16.py
 py -3.14 -B disc_input16.py minC
+
+# Use the new analysis code and the archived dependencies, preserving the kit.
+$analysis = Join-Path (Split-Path -Parent $env:H2WORK) 'review'
+Copy-Item -LiteralPath "$env:H16_BASE/kit" -Destination $analysis -Recurse -ErrorAction Stop
+py -3.14 -m zipfile -e "$release/checkout.zip" "$analysis/analysis16"
+Set-Location -LiteralPath "$analysis/analysis16"
 py -3.14 -B matrix16.py short disc high edges state dvd world travel proof memory depth switch film
 py -3.14 -B cost16.py run isolated pairs
 py -3.14 -B observe16.py
@@ -102,12 +108,12 @@ py -3.14 -B verify16.py "$check" "$release/odtworzenie.zip" --public c562e65b9c6
 
 The verified private kit has 3,460 files in its internal inventory. The SHA-256 of the entire 147,378,185-byte zip is `2b349767d03fd04038715747869c8e24f967355c13859536a04c12414747cc7f`. An independent directory built all 58 EE programs, reconstructed the 12 release inputs from the private art, then re-created both optical images. The recovery script compared every build input as well as the final binaries. The release DVD and the kit are duplicated under `E:/TyraX-PR20-restore/Etap16`. Keep that directory outside scratch cleanup.
 
-The zip is an immutable build snapshot. This checkout also contains post-build analysis tools. Copy those tools to a separate sibling tree, or run them from the checkout with the same environment after using the build snapshot. Do not edit an extracted kit in place before checking it. The owner analysis archive includes `recovery/checkout.zip`, `recovery/receipts.zip`, an independent `recovery/results` set and the first campaign inside `C16a.zip`. After `matrix16.py depth`, execute these additional commands serially from the current stage, using the release DVD and the same work directory.
+The zip is an immutable build snapshot. This checkout also contains post-build analysis tools. Copy those tools to a separate sibling tree, or run them from the checkout with the same environment after using the build snapshot. Do not edit an extracted kit in place before checking it. The owner analysis archive includes `recovery/checkout.zip`, `recovery/receipts.zip`, an independent `recovery/results` set and the first campaign inside `C16a.zip`. The owner directory also has the same `checkout.zip` side by side with the private kit. After the matrix and `continuity16.py final`, execute the following from the current stage. Keep all guests serial in the same work directory. The programs select the original media used by each control.
 
 ~~~powershell
-py -3.14 -B readable16.py run
-py -3.14 -B visibility16.py depth changes
-py -3.14 -B readable16.py report
+py -3.14 -B edge16.py project run check
+py -3.14 -B readable16.py run report
+py -3.14 -B occlusion16.py run report
 py -3.14 -B study16.py coverage fixture
 py -3.14 -B record16.py runs
 ~~~
