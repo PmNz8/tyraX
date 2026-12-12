@@ -80,10 +80,28 @@ def boot(folder, arm):
     receipts = folder/'results'
     record = read_json(receipts/'standalone16.json')
     assert not record['hostfs'] and not record['override']
-    assert record['disc'] == read_json(folder/'candidate.json')['sha256']
+    release = read_json(WORK/'results/regenerated17.json')
+    assert arm in ('minC', 'play17')
+    build = (release['base'][arm] if arm == 'minC' else release['programs'][arm]['elf'])
+    image = (release['base']['disc'] if arm == 'minC' else release['discs']['candidate'])
+    assert record['disc'] == image['sha256'] == read_json(folder/'candidate.json')['sha256']
+    assert record['elf'] == build['sha256'] == sha(folder/'builds'/arm/'H6.elf')
+    reference = read_json(RESULTS/'C17/south-40-q1_10_1_3/run.json')
+    assert record['profile'] == reference['profile'] and record['pcsx2'] == reference['application']
+    assert record['bios'] == reference['bios']
+    from confirm16 import standalone
+    assert record == standalone(receipts, arm)
+    # The upstream summary exports fastSamples only for its literal minC arm.
+    controller = read_json(receipts/'controller16.json')
+    moving = (s for s in controller['samples'] if s['ok'] and not s['panel'] and s['moved'] > 0)
+    fast = sum(s['fast'] != 0 for s in moving)
+    assert record.setdefault('fastSamples', fast) == fast
+    assert record['pagePeak'] == 51 and record['busyPages'] > 10
+    assert record['shots'] and record['walkSamples'] and record['flySamples'] and record['fastSamples']
+    assert len(record['poses']) > 1 and len(record['clips']) > 1 and record['propPeak'] > 16
     entry = (receipts/arm/'disc/guest.txt').read_text(errors='replace')
     reveal = re.search(r'H9 reveal frame=(\d+) elapsed=(\d+)',entry)
-    return dict(**columns(record,'disc elf steps busyPages pagePeak propPeak clips shots walkSamples flySamples'),
+    return dict(**columns(record,'disc elf steps busyPages pagePeak propPeak clips shots padSamples walkSamples flySamples fastSamples'),
                 reveal=int(reveal[1]), fromMainMs=int(reveal[2])/MS,
                 poses=len(record['poses']), stalls=len(record['stalls']))
 
@@ -197,6 +215,43 @@ def topology():
     return result
 
 
+def view_groups(quality, allow_partial=False):
+    """Report worst single views separately from the total ray count."""
+    summaries = {}
+    seen = set()
+    for side in SIDES:
+        dataset = {}
+        for group in MAIN + ('regions',):
+            records = [r for r in quality if r['parts'] == '3' and r['edition'] == side
+                       and r['group'] == group and r['pop'] == 'shown']
+            if not records and allow_partial:
+                continue
+            assert records
+            tested = []
+            for row in records:
+                a, name = row['arm'], row['label']
+                assert (a, name) not in seen
+                seen.add((a, name))
+                report = read_json(RESULTS / 'quality13' / a / (name + '.json'))['frames']['shown']
+                for key in ('passed', 'failed', 'na', 'correct'):
+                    assert report[key] == int(row[key])
+                assert report['hits'] == int(row['rays'])
+                if report['worst'] and report['worst'][2]:
+                    step, count, hits = report['worst']
+                    tested.append(dict(arm=a, label=name, step=step, correct=count, hits=hits,
+                                       fraction=count/hits))
+            fields = ('passed', 'failed', 'na', 'rays', 'correct', 'otherM1Passed', 'otherM1Failed')
+            dataset[group] = dict(jobs=len(records), worst=min(tested,key=lambda p:p['fraction']),
+                                  **{k:sum(int(r[k]) for r in records) for k in fields})
+        if not allow_partial:
+            counts = read_json(OUT / 'G95.json')[side]
+            assert sum(dataset[g]['jobs'] for g in MAIN) == 52
+            for key in ('passed','failed','na','correct','rays'):
+                assert sum(dataset[g][key] for g in MAIN) == counts['hits' if key == 'rays' else key]
+        summaries[side] = dataset
+    return summaries
+
+
 def coverage():
     tests = plan(ORACLE)
     assert len(table('stream'))==len(tests)
@@ -208,7 +263,7 @@ def coverage():
             maxContact=max(float(r['maxContact']) for r in byside),
             failures={r['arm']+'/'+r['label']:int(r['failed']) for r in byside if int(r['failed'])},
             strictM1FailedMain=sum(int(r['otherM1Failed']) for r in byside if r['group'] in MAIN and r['parts']=='3'))
-    return dict(oracleRuns=len(tests),mainG95=read_json(OUT/'G95.json'),checks=cells,
+    return dict(oracleRuns=len(tests),mainG95=read_json(OUT/'G95.json'),checks=cells,viewGroups=view_groups(quality),
                 selectedCuts=topology(),contact=read_json(OUT/'contact.json'),
                 visibility=read_json(OUT/'visibility-id17.json'),
                 readmission=read_json(OUT/'readmission17.json'),

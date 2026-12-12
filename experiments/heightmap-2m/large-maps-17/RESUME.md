@@ -61,7 +61,9 @@ Omit `-Portable` inside the repository to check Git ancestry and compare the ups
 The machine must have the owner's PCSX2 installation and BIOS. The BIOS and captured profiles are excluded from the repository. Use a new work root for a new campaign. In another shell, set the same values for `$root` and `$owner` before using the following commands to restore the environment and exercise the release. The optical jobs run serially. The observers can run concurrently in separate shells with the same environment.
 
 ~~~powershell
-. ./environment17.ps1 -Root $root -Pcsx2Dir 'F:/CD/PS2_ALT/.tyrax-tools/PCSX2'
+$emulator17 = 'F:/CD/PS2_ALT/.tyrax-tools/PCSX2'
+./parentcheck17.ps1 -Root $root -Pcsx2Dir $emulator17
+. ./environment17.ps1 -Root $root -Pcsx2Dir $emulator17
 py -3.14 -S -B -u disc17.py
 py -3.14 -S -B -u walkthrough17.py
 py -3.14 -S -B -u shots17.py "$root/final/results" "$root/final/results/tables/nativeCheck17.json"
@@ -78,6 +80,10 @@ py -3.14 -S -B -u ledger17.py
 py -3.14 -S -B -u trace17.py
 py -3.14 -S -B -u readmission17.py
 ~~~
+
+Run [the parent control](parentcheck17.ps1) once after the offline rebuild. It verifies the upstream image and program hashes, runs a regular C16b controller flight and both speed controls under `base/game`, and checks their identities. Add `-VerifyOnly` for a disk-only preflight. The optical commands require this upstream launch for the paired standalone comparison. This second check works without the historical stage 16 analysis ZIP. The initial gate above records the additional independent comparison against that ZIP. When resuming an existing campaign, keep its original upstream launch and start at the environment line.
+
+The [qualification receipt](qualification17.py) re-reads both original controller logs and snapshot digests. It counts fast movement from valid moving samples in either program and compares the emulator, profile, firmware and medium with the timed evidence. The view-group table cross-checks the passed, failed, empty and correct counts against each raw oracle result. It retains the weakest single view in each full-scene group. The ratio of total correct rays to total hits can hide a weaker view.
 
 An optional partial memory ledger exports completed rows and defers the total until the matched pressure builds establish common sizes. Use the complete ledger for decisions.
 
@@ -180,6 +186,8 @@ py -3.14 -S -B -u events17.py "$root/final" prepare
 py -3.14 -S -B -u events17.py "$root/final" acquire measure
 py -3.14 -S -B -u exposures17.py
 py -3.14 -S -B -u factor17.py "$root/final" prepare acquire measure
+py -3.14 -S -B -u south17.py prepare acquire
+py -3.14 -S -B -u southreview17.py "$root/final"
 
 # Dot sourcing rebinds $Root in this shell. Keep the primary location.
 $first17 = $root
@@ -204,6 +212,10 @@ py -3.14 -S -B -u supplement17.py "$first17/focus17" "$second/final"
 [The lighting controls](factor17.py) add 24 optical jobs to the probe root. The four modes compare albedo alone, incidence, incidence with mountain shadow, and all terms including sky access. Different lengths of the embedded assertion paths in the original programs change addresses. Rebuild incidence and full lighting under five-character program names with the same generator and existing optical images. Require identical EE text and identical complete executables after normalizing only the inline material block and the equal-length names in diagnostic paths. Within the block, require identical bytes after the palette and root indices. These checks only read the executables.
 
 The cost tables include all visible samples and two strict intersections across seven programs. The first uses equal update numbers. The second uses the first accepted move, falling back to first visibility. Both require camera, rider, active cut, target plan and building level map equality. Neither depends on measured cost. The separate detail control disables near texturing and its startup priming, so differences with that control include code layout and changes to submission. The illumination comparison changes only precomputed data and diagnostic names.
+
+[The southern probe](south17.py) checks two repeatable alignment outliers. It records progress markers around two short windows. At each target it repeats the draw of the prepared frame three times, keeping the prepared data and making an additional flip per draw. It checks hashes of the participating geometry, colours and UV buffers. These six optical runs add work to the guest and are excluded from all timing distributions. [The observer](southreview17.py) checks program and optical identities, matches the two sites, locates microVU log entries between successive guest progress markers, and checks the order of the messages on regular launches. It accepts the earlier A and B measurement roots as optional additional arguments for the [historical comparison](results/south17.json). A reproduction from the final release alone includes C16b, C17c and the six diagnostics.
+
+A microVU tag indicates a program entry point. PCSX2 2.8.2 writes it in [mVUcreateProg](https://github.com/PCSX2/pcsx2/blob/v2.8.2/pcsx2/x86/microVU.cpp#L121-L137) on the [new-program path](https://github.com/PCSX2/pcsx2/blob/v2.8.2/pcsx2/x86/microVU.cpp#L254-L258). Entries sharing an address can have different microcode. The order of the log lines and the change in repeat waits support a possible first-use contribution in this emulator. They cannot assign a fraction of the delay to recompilation or predict physical hardware timing. The original measurements include the entire alignment call.
 
 [The confirmation set](recheck17.py) starts from a second set of byte-identical products. It selects 18 pairs independently of the second-pass timings. It covers the four jobs paused during C17b and their controls, the edge clusters, both short full-scene and terrain-only speeds, the elevated orbit and northwest at 40 m/s. Its comparison requires equal configurations and program identities across rebuilds. Four-way comparisons require matching recorded states. Overall timing counts remain inclusive and independent of those matches. The second sample neither replaces nor enters the first distribution.
 
