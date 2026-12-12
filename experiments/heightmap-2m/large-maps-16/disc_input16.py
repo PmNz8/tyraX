@@ -1,5 +1,6 @@
 """Replay the archived ordinary PAD route, sampling only PCSX2's native output."""
 import os
+import inspect
 from pathlib import Path
 import shutil
 import sys
@@ -36,10 +37,18 @@ class NativeShots(input15.Keyboard):
             self.shots.append([k, time.time(), bool(posted)])
 
 
-def run():
-    input15.Keyboard = NativeShots
-    input15.run()
-    c = load(RESULTS / "controller15.json")
+def run(arm="minB"):
+    assert arm in ("minB", "minC")
+    # Keep the original route, feedback loop and deadlines intact. Only the
+    # program and evidence paths differ between the two independent discs.
+    code = inspect.getsource(input15.run)
+    assert code.count("minB") == 3 and code.count("controller15.json") == 1
+    record = "controller15.json" if arm == "minB" else "controller16.json"
+    code = code.replace("minB", arm).replace("controller15.json", record)
+    driver = dict(vars(input15), Keyboard=NativeShots)
+    exec(compile(code, "<optical PAD driver>", "exec"), driver)
+    driver["run"]()
+    c = load(RESULTS / record)
     assert not c["hostfs"] and not c["override"]
     game = Path(c["logPath"]).parent
     dest = RESULTS / "native"
@@ -53,7 +62,12 @@ def run():
         shots.append(dict(name=name, sha256=digest(p), saved=p.stat().st_mtime))
     save(dest / "captures.json", dict(requested=NativeShots.shots, saved=shots))
     print("Ordinary route complete", c["complete"], "native images", len(shots), flush=True)
+    if arm == "minC":
+        from confirm16 import standalone
+        receipt = standalone(RESULTS, arm)
+        assert receipt["disc"] == digest(WORK / "candidate.iso")
+        save(RESULTS / "standalone16.json", receipt)
 
 
 if __name__ == "__main__":
-    run()
+    run(*sys.argv[1:])

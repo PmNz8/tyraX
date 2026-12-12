@@ -25,3 +25,39 @@ py -3.14 -B confirm16.py
 `disc_input16.py` runs the archived PAD sequence with its own PCSX2 process and native F8 hotkeys for optical evidence. The two ordinary starts have HostFS disabled and use the DVD startup executable. The two measured routes mount that same rebuilt DVD with the timed ELF override and emit binary traces. The receipt in `baza/gate.json` identifies both modes. Keep these tests serial. Preserve the completed baseline directory as a read-only input for the experiment.
 
 The [verified baseline](results/gate.json) reproduced both ELFs and the complete DVD byte for byte. PCSX2 reached step 29,300 on the standalone PAD route. The logs show three animation clips, 20 distinct sampled poses, up to 16 buildings, 51 terrain slots and 132 distinct in-flight page identifiers during movement. The two 790.8 m control flights averaged 6.913 ms at 20 m/s and 7.645 ms at 40 m/s on the nominal EE profile. The profile, input hashes, disc sectors and raw trace hashes accompany the receipt. The private evidence includes the control traces, log and 35 native screenshots.
+
+## Recover C16 outside the working directories
+
+The [source manifest](results/SOURCES.json) fixes the measured release to `d62d0eb77afbeff0cf1ab7843b63b798e14b2395`. It identifies the generated source archive, all 46 tested builds, the scene variants, sector layouts and SHA-256 values. The unit archive contains source only. The public JSON files document the private inputs. The PR contains no model, game texture, BIOS or disc image.
+
+The owner copy of `odtworzenie.zip` is in `E:/TyraX-PR20-restore/Etap16`. A second copy is inside `TyraX_H2_duze_mapy_etap16_ANALIZA.zip`. Verify the archive hash against the release receipt before extracting into an empty directory. The private kit includes the 75 mesh pairs and shared atlas, the base scene, generated data, engine objects, headers, EE compiler, SDK subset, tool DLLs, launcher, boot and camera scripts and the exact code used to reproduce the measurements. The two large inputs are external.
+
+| Relative to E:/TyraX-PR20-restore | Bytes | SHA-256 |
+| --- | ---: | --- |
+| inputs/gen/H2-32768.f32 | 1073872900 | `f97cef5719a653f206956fadfe1631c2507497cd18fd4f5c7c96a8cd8ff74a30` |
+| inputs/pages64.bin | 1481896960 | `71c601cc6003f5c6039c0eeb359004c668495a75e0507ba258714783b32d6c23` |
+
+Use Windows x64, CPython 3.14.4, NumPy 2.5.5 and Pillow 12.3.0. The kit provides psutil 7.2.2. For host checks keep the MinGW installation in `tools/mingw64`. PCSX2 requires the owner's existing installation, profile and legally obtained BIOS. The expected hashes are in `PACKAGE16.json`. Supply `-RecoveryRoot` or `-Pcsx2Dir` to change those roots. Never point `-WorkDirectory` at a previous test. In the following example run the commands from this stage's checkout. The first four lines select the private kit and the public receipts independently.
+
+~~~powershell
+$release = 'E:/TyraX-PR20-restore/Etap16'
+$bundle = 'F:/H16-test/inputs'
+$work = 'F:/H16-test/rebuilt'
+$source = (Resolve-Path -LiteralPath 'results').Path
+py -3.14 -m zipfile -e "$release/odtworzenie.zip" $bundle
+Set-Location -LiteralPath "$bundle/kit/large-maps-16"
+. ./environment16.ps1 -WorkDirectory $work
+py -3.14 -B restore16.py --source "$source" --art --dvd minC C16 CX
+py -3.14 -B disc_input16.py minC
+py -3.14 -B lab16.py 'C16:speed20-q2_10_1_3:speed40-q2_10_1_3:speed40-q2_10_1_1:speed40-q2_10_1_0' 'CX:soar-q1_10_1_3'
+~~~
+
+Omit `--source "$source"` to use the same receipts directly from the kit. The rebuild checks every package member, both external map files, SDK and compiler, every archived translation unit, the linker and source receipts, the ELF binaries and all sectors of `candidate.iso`. The `--art` path also rebuilds the scene from GLBs, verifies it against the corresponding OBJ inputs and regenerates all eleven release variants before compilation. Reference ELFs are included only for identification. The rebuild writes fresh programs under `$work/builds`. The PAD script uses the executable on the new DVD with HostFS, PINE and ELF override disabled, then holds and releases keys in the test window and records guest feedback and native F8 screenshots. The last line uses timed ELF overrides with real optical reads.
+
+| Program | SHA-256 |
+| --- | --- |
+| PLAY minC | `9903a8a9d549c8a53d15a71383e62dd993900e26e151fe7154de7e3d381a6142` |
+| Measured C16 | `ec058b8559d7c1b54380adfb6eb73e6e14be7cc6dce42ad7d79764d5e7a54282` |
+| DVD (1,485,963,264 bytes) | `be950cb83b7f48109194e7da7a4d21120210914177312962c8a71966b57c3aa4` |
+
+The optical stream is unchanged. PAGES.BIN starts at sector 1984 on this disc and 2041 on the reconstructed B15. For comparisons use the same disc on both sides of each pair. The analysis archive includes the raw traces and configurations for this reason. Frame times come only from the timed variants with no GS readback, verification or capture delay.

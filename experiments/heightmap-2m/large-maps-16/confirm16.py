@@ -8,9 +8,9 @@ import lab15 as lab
 import timing14
 
 
-def standalone(folder):
-    c = gate.read(folder / "controller15.json")
-    boot = gate.read(folder / "minB/disc/run.json")
+def standalone(folder, arm="minB"):
+    c = gate.read(folder / ("controller15.json" if arm == "minB" else "controller16.json"))
+    boot = gate.read(folder / arm / "disc/run.json")
     log = (folder / "native/emulog.txt").read_text(errors="replace")
     images = gate.read(folder / "native/captures.json")
     assert c["complete"] and not c["hostfs"] and not c["override"]
@@ -20,8 +20,8 @@ def standalone(folder):
     assert "H6 FAIL" not in log and "H9 reveal" in log
     assert r"ELF Loading: cdrom0:\TYRAX.ELF;1" in log and "H6 boot route=0 " in log
     mounted = int(re.search(r"H6 mounted DVD type=\d+ pages=(\d+)", log)[1])
-    assert mounted == gate.read(lab.WORK / "candidate.json")["files"]["PAGES.BIN"]["lba"]
-    assert "H6 play frame=900 " in (folder / "minB/disc/guest.txt").read_text(errors="replace")
+    assert mounted == gate.read(folder.parent / "candidate.json")["files"]["PAGES.BIN"]["lba"]
+    assert "H6 play frame=900 " in (folder / arm / "disc/guest.txt").read_text(errors="replace")
     for item in images["saved"]:
         assert gate.digest(folder / "native" / item["name"]) == item["sha256"]
     clips = re.findall(r"H9 clip=(\d+) pose=(\d+) phase=\S+ actor=568 props=(\d+)", log)
@@ -42,6 +42,9 @@ def standalone(folder):
         assert playback[key] > 0, (key, playback)
     assert len(playback["poses"]) > 1 and len(playback["clips"]) > 1
     assert playback["maxX"] > 32500 and playback["minZ"] < 7700
+    if arm == "minC":
+        playback["fastSamples"] = sum(s["fast"] != 0 for s in moving)
+        assert playback["fastSamples"] and playback["propPeak"] > 16
     return playback
 
 
