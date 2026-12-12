@@ -53,23 +53,42 @@ def memory():
         lib,buffer,init,gs=map(int,g.groups())
         scene[a]=dict(library=lib,sceneStruct=buffer,preRenderer=gs,loaded=sizes["loaded"],bss=sizes["bss"],
                       otherLoaded=sizes["loaded"]-lib-buffer,initHeap=init)
+    # The filtered guest log retains H9, the raw log contains the stream sizes.
+    layouts=set()
+    for label in data["minC"]["runs"]:
+        raw=(WORK/"runs/minC"/label/"emulog.txt").read_text(errors="replace")
+        match=re.search(r"H16 init=\d+ actor=(\d+) village=(\d+) cap=(\d+) groups=(\d+) sites=(\d+)",raw)
+        layouts.add(tuple(map(int,match.groups())))
+    actor,village,limit,groups,sites=layouts.pop()
+    assert not layouts
+    coords=limit*3*2*16
+    scene["minC"].update(actorStream=actor,villageStream=village,capacity=limit,groups=groups,sites=sites,
+        vertexStreams=coords,streamOverhead=village-coords,sceneOther=scene["minC"]["sceneStruct"]-actor-village)
     vram={}
     for p in RESULTS.glob("*/*/guest.txt"):
         if not (p.parent/"run.json").is_file():continue
         arm,label=p.parent.parts[-2:]
-        values=list(map(int,re.findall(r"(?:vram|gs)=(\d+)",p.read_text(errors="replace"))))
+        values=list(map(int,re.findall(r"\b(?:vram|gs)=(\d+)",p.read_text(errors="replace"))))
         rec=RESULTS/"timing14"/arm/(label+".json")
         if rec.exists():values.append(read_json(rec)["vram"])
         if values:vram[arm+"/"+label]=max(values)
     peaks={arm:max(v for k,v in vram.items() if k.startswith(arm+"/")) for arm in ("minB","minC","minCX","C16","CX")}
     v=max(peaks[k] for k in ("minC","minCX","C16","CX"))
-    g=read_json(RESULTS/"catalogues/packed.json")
+    # The old stripped control leaves vram at zero. Use the scene executable
+    # with zero active parts to observe actual terrain allocator usage.
+    terrainGS=max(val for key,val in vram.items() if key.startswith("C16/") and key.endswith("_0"))
+    actorGS=max(val for key,val in vram.items() if key.startswith("minC/") and key.endswith("_1"))
+    g=read_json(RESULTS/"catalogues/anchored.json")
+    assert len(g["groups"])==groups and len(g["sites"])==sites
+    assert 0<terrainGS<actorGS<v and v-actorGS==g["pieces"]["texture"]
+    stages=dict(fixed=scene["minC"]["preRenderer"],terrain=terrainGS,withActor=actorGS,
+                actorIncrement=actorGS-terrainGS,villageIncrement=v-actorGS)
     assert sum(g["pieces"].values())==scene["minC"]["library"]
     t=data["bareB"]["boundedTerrain"];p=data["minC"]["boundedProcess"]
     evidence=dict(baseLimit=PRIOR,eeIncrementLimit=ALLOW,eeLimit=PRIOR+ALLOW,eeBound=p,
         eeIncrement=p-PRIOR,vsFresh=p-data["minB"]["maxProcess"],eeSpare=PRIOR+ALLOW-p,
         net=NET,reserve=RESERVE,netRemaining=NET-p,terrain=t,terrainLimit=4499327,terrainSpare=4499327-t,
-        gs=v,gsLimit=2998272,gsIncrement=v-2998272,gsRemaining=GS-v,peakVRAM=peaks)
+        gs=v,gsLimit=2998272,gsIncrement=v-2998272,gsRemaining=GS-v,peakVRAM=peaks,gsStages=stages)
     save_json(RESULTS/"vram16.json",vram)
     save_json(RESULTS/"memory16.json",dict(totals=evidence,scene=scene,pieces=g["pieces"],arms=data))
     series(RESULTS/"memory16.csv",[dict(arm=a,label=l,**v) for a,g in bands.items() for l,v in g.items()])
