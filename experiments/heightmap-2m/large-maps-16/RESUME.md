@@ -61,3 +61,22 @@ Omit `--source "$source"` to use the same receipts directly from the kit. The re
 | DVD (1,485,963,264 bytes) | `be950cb83b7f48109194e7da7a4d21120210914177312962c8a71966b57c3aa4` |
 
 The optical stream is unchanged. PAGES.BIN starts at sector 1984 on this disc and 2041 on the reconstructed B15. For comparisons use the same disc on both sides of each pair. The analysis archive includes the raw traces and configurations for this reason. Frame times come only from the timed variants with no GS readback, verification or capture delay.
+
+## Repeat the entire qualification
+
+For the long form, use the same environment with another empty work directory and execute these commands from the kit. The first command compiles all the archived inputs, including the control and rejected experiments, through the same receipt checker. It masters the stage 15 disc as `baseline.iso` and stage 16 as `candidate.iso`. Provide enough space for intermediate objects, raw captures and the local PCSX2 runtimes. Limit execution to one PCSX2 instance. Host-only assessment can run concurrently in a separate terminal with the same environment.
+
+~~~powershell
+py -3.14 -B restore16.py --all --source "$source"
+py -3.14 -B disc_input16.py minC
+py -3.14 -B matrix16.py short disc high edges state dvd world travel proof memory depth switch film
+py -3.14 -B cost16.py run isolated pairs
+py -3.14 -B observe16.py
+py -3.14 -B geometry16.py motion foot pose
+py -3.14 -B rollup16.py final travel
+py -3.14 -B ledger16.py
+py -3.14 -B visibility16.py depth changes
+py -3.14 -B media16.py
+~~~
+
+For these host reductions use the bundled interpreters and the external native toolchain. Movie encoding uses FFmpeg with libx264 and FFprobe, tested with 8.1.1. A film and a depth-coded frame are causal probes only. The game and every timed run bypass readback. The analysis archive stores raw EE streams, unabridged populations, summaries, screenshots, movies and source receipts separately. Script names with earlier stage numbers inside the kit are pinned dependencies.

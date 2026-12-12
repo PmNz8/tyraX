@@ -12,7 +12,8 @@ RELEASE={"minC":("minB","play"),"C16":("B15","play"),"CX":("bx15","play"),
          "tripC":("tripB","play"),"returnC":("returnB","play"),"minCX":("minBX","play"),
          "proofC":("proofB","play"),"proofCX":("proofBX","play"),"idC":("bx15","paint"),
          "switchC":("bx15","current"),"switchOld":("bx15","prior")}
-DISC=OUT/(TAG+"_DVD.iso")
+DISC=Path(os.environ.get("H16_DISC",OUT/(TAG+"_DVD.iso")))
+CONTROL=Path(os.environ.get("H16_CONTROL_DISC",GATE/"replay/candidate.iso"))
 
 
 def build_release(arms):
@@ -38,7 +39,7 @@ def master():
 
 
 def use_disc(candidate):
-    path=DISC if candidate else GATE/"replay/candidate.iso"
+    path=DISC if candidate else CONTROL
     baseline.base.old.MEDIA=path
     os.environ["H2ISO"]=str(path)
 
@@ -95,12 +96,14 @@ def run(group):
             arms=("returnB","returnC") if name.endswith("east") else ("tripB","tripC")
             for arm in (reversed(arms) if "40-q1" in name else arms):scenario(arm,name,3,"")
     elif group=="memory":
-        for name in ("start","relocate","pressure","west-40","nw-40","nw-20","long40","speed40",
-                     "interiorband","highorbit","highbank","dense","soar","land","walkway","shuttle","pan","fort"):
+        for name in ("start","relocate","pressure","west-40","north-20","nw-40","nw-20","long40","speed40",
+                     "interiorband","highorbit","highbank","dense","soar","land","walkway","shuttle","pan","fort",
+                     "east-40","south-40","sw-40","se-40","ne-40"):
             extra=name in HIGH+WORLD
             for arm,parts in (("minCX" if extra else "minC",3),("bareBX" if extra else "bareB",0),
                               ("minC",1),("minB",3)):
                 if extra and arm in ("minB","minC"):continue
+                if name in ("east-40","south-40","sw-40","se-40","ne-40") and (arm=="minB" or parts==1):continue
                 if name in WORLD and parts==0:continue
                 if name=="long40" and arm in ("minB","minC") and parts==1:continue
                 scenario(arm,name,parts,"mem")

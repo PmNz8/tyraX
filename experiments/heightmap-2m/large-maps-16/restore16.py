@@ -35,7 +35,9 @@ def verify_inputs(index):
                     assert hashlib.sha256(z.read(key)).hexdigest()==h
                     members.add(key)
         assert members==set(z.namelist())
-    print("Archived sources verified",len(members),flush=True)
+    for arm in index["builds"]:
+        payload(read_json(PUBLIC/arm/"build.json"))
+    print("Archived sources verified",len(members),"input images",len(index["builds"]),flush=True)
 
 
 def assets_for(rec):
@@ -94,14 +96,19 @@ def restore(index,arm):
     shutil.copyfile(PUBLIC/arm/"map.json",out/"map.json")
     assert sha(out/"H6.elf")==b["elf"]
     assert sha(out/"input.bin")==b["input"]
+    for s in ("build.json","map.json"):
+        assert sha(out/s)==sha(PUBLIC/arm/s)
+        write(RESULTS/arm/s,(out/s).read_bytes())
     return b["elf"]
 
 
-def master(index):
-    dvd=WORK/"candidate.iso"
-    subprocess.run([sys.executable,"-B",GATE/"kit/large-maps-6/disc6.py",MAP,WORK/"writer",
-                    WORK/"builds/minC/H6.elf",dvd],check=True)
-    assert read_json(dvd.with_suffix(".json"))==index["disc"] and sha(dvd)==index["disc"]["sha256"]
+def master(index,control=False):
+    key,arm,name=("baseline","minB","baseline") if control else ("disc","minC","candidate")
+    dvd=WORK/(name+".iso")
+    assert not dvd.exists(),dvd
+    subprocess.run([sys.executable,"-B",GATE/"kit/large-maps-6/disc6.py",MAP,WORK/("writer-"+name),
+                    WORK/"builds"/arm/"H6.elf",dvd],check=True)
+    assert read_json(dvd.with_suffix(".json"))==index[key] and sha(dvd)==index[key]["sha256"]
     return sha(dvd)
 
 
@@ -110,16 +117,29 @@ def main():
     parser.add_argument("--source",type=Path,default=PUBLIC)
     parser.add_argument("--art",action="store_true",help="Repack all authored assets and regenerate all final units")
     parser.add_argument("--dvd",action="store_true")
+    parser.add_argument("--all",action="store_true",help="Recompile all measured programs and both optical discs")
     parser.add_argument("arms",nargs="*")
     args=parser.parse_args()
     globals()["PUBLIC"]=args.source.resolve()
     index=read_json(PUBLIC/"SOURCES.json")
     verify_inputs(index)
     rec={"package":sha(GATE/"PACKAGE16.json"),"archive":index["archive"],"source":index["commit"]}
-    if args.art:rec["regenerated"]=regenerate(index)
-    rec["programs"]={arm:restore(index,arm) for arm in args.arms}
-    if args.dvd:rec["disc"]=master(index)
-    save_json(RESULTS/("rebuilt-"+"-".join(args.arms)+".json"),rec)
+    if args.art or args.all:rec["regenerated"]=regenerate(index)
+    # Replicate the metadata used by the independent interpreters of the raw traces.
+    for rel in ("models.json","world.json","catalogues/packed.json","SOURCES.json","dvd16.json"):
+        if (PUBLIC/rel).is_file() and not (RESULTS/rel).exists():
+            write(RESULTS/rel,(PUBLIC/rel).read_bytes())
+    for p in (GATE/"kit/large-maps-16/results/catalogues").glob("*.json"):
+        dest=RESULTS/"catalogues"/p.name
+        if not dest.exists():write(dest,p.read_bytes())
+    arms=list(index["builds"]) if args.all else args.arms
+    assert len(set(arms))==len(arms) and set(arms)<=index["builds"].keys()
+    assert not args.dvd or "minC" in arms
+    rec["programs"]={arm:restore(index,arm) for arm in arms}
+    if args.dvd or args.all:rec["disc"]=master(index)
+    if args.all:rec["baseline"]=master(index,True)
+    receipt="all" if args.all else ("-".join(arms) if len(arms)<=6 else "selected")
+    save_json(RESULTS/("rebuilt-"+receipt+".json"),rec)
 
 
 if __name__=="__main__":

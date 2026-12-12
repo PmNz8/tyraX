@@ -5,6 +5,7 @@ import subprocess
 from stats16 import *
 from assets16 import load_meshes
 from quality7 import q
+from motion12 import project
 
 
 @functools.lru_cache(maxsize=1)
@@ -64,7 +65,8 @@ def inspect(arm,label,step=1):
     _,_,rows=read(root)
     side=companion(root,rows,True)
     rec=dict(step=step,cuts=0,poses=0,probes=0,intersections=0,exposed=0,misses=0,
-             largest=-1e6,site=None,k=None,blocked=[],switches=0,outside=[],maxVisible=0,partial=[])
+             largest=-1e6,site=None,k=None,blocked=[],switches=0,outside=[],peakSubmitted=0,
+             partial=[],inFrameMisses=0,terrainOccluded=0,unresolved=0,missExamples=[],schema=3)
     change={e[0] for e in side["switches"]}
     coverage=[set(),set(),set()]
     peaks={};seen=set();revisit=0;previous=set()
@@ -75,6 +77,7 @@ def inspect(arm,label,step=1):
         target=np.asarray([r["px"],r["actorY"]+.9,r["pz"]])
         lo=np.minimum(origin,target);hi=np.maximum(origin,target)
         rec["poses"]+=1
+        rec["peakSubmitted"]=max(rec["peakSubmitted"],len(live))
         for j in np.flatnonzero(((lo<=highs)&(hi>=lows)).all(axis=1)):
             if j in live:
                 idx=3*j+live[j]-1
@@ -98,6 +101,23 @@ def inspect(arm,label,step=1):
             rec["probes"]+=b-a
             rec["intersections"]+=int(valid.sum())
             rec["misses"]+=int((~valid).sum())
+            if not valid.all():
+                x,y,z=xyz[a:b][~valid].astype(float).T
+                u,v,depth=project(r,x+16384.,z+16384.,y)
+                interior=(depth>0)&(np.abs(u)<224)&(np.abs(v)<224)
+                rec["inFrameMisses"]+=int(interior.sum())
+                # The vertical support may be clipped while the foot is hidden
+                # by closer terrain. Check a segment to the eye on actual XYZs.
+                if interior.any():
+                    eye=origin-[16384,0,16384]
+                    tris=sim.output[:,:,:3].astype(float)
+                    for n in np.flatnonzero(interior):
+                        if intervenes(tris,eye,np.array([x[n],y[n],z[n]])):
+                            rec["terrainOccluded"]+=1
+                        else:
+                            rec["unresolved"]+=1
+                            if len(rec["missExamples"])<20:
+                                rec["missExamples"].append([k,j,tier,float(u[n]),float(v[n]),float(depth[n])])
             if not valid.any():continue
             coverage[tier].add(j)
             # Every tested vertex in this span has one immutable foundation Y.
@@ -108,9 +128,12 @@ def inspect(arm,label,step=1):
                 peaks[j]=max(peaks.get(j,0),gap)
             if gap>rec["largest"]:rec.update(largest=gap,site=j,k=k)
     rec.update(returnVisits=revisit,unique=len(seen),checkedSites=[sorted(s) for s in coverage],maxBySite=peaks)
+    if not rec["intersections"]:rec["largest"]=None
+    assert rec["probes"]==rec["intersections"]+rec["misses"]
+    assert rec["inFrameMisses"]==rec["terrainOccluded"]+rec["unresolved"]
     save_json(RESULTS/"foot16"/arm/(label+".json"),rec)
-    print(arm,label,rec["cuts"],rec["intersections"],rec["misses"],"max",round(rec["largest"],4),
-          "exposed",rec["exposed"],"blocked",len(rec["blocked"]),flush=True)
+    print(arm,label,rec["cuts"],rec["intersections"],rec["misses"],"max",None if rec["largest"] is None else round(rec["largest"],4),
+          "exposed",rec["exposed"],"blocked",len(rec["blocked"]),"inFrameMisses",rec["inFrameMisses"],"unresolved",rec["unresolved"],flush=True)
     return rec
 
 

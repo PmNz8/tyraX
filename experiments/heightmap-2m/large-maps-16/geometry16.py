@@ -60,7 +60,9 @@ def series(job,sites):
         if not (RESULTS/arm/lab/"H16.bin.gz").exists():continue
         if job=="motion":motion(site)
         if job=="pose" and not (RESULTS/"dragon14"/arm/(lab+".json")).exists():dragon14.inspect(arm,lab)
-        if job=="foot" and not (RESULTS/"foot16"/arm/(lab+".json")).exists():foot16.inspect(arm,lab)
+        if job=="foot":
+            path=RESULTS/"foot16"/arm/(lab+".json")
+            if not path.exists() or read_json(path).get("schema")!=3:foot16.inspect(arm,lab)
 
 
 CORE=["pad","speed20","speed40","pivot","slope","ridge","blind","border","revisit","relocate"]

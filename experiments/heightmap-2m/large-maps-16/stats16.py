@@ -2,12 +2,15 @@
 import struct
 from lab16 import *
 
+SCHEMA=2
+
 SHORTS=[*[k+str(i) for k in ("v","n","tri") for i in range(3)],
         "toMid","toFar","toNear","fromFar","changes","groups","tests","reduced","dropped"]
 COSTS="service choose io publish bake pack contact begin uv send drain finish align modelSend actorTicks objectTicks modelRelease".split()
 VILLAGE="test16 expand16 submit16 object16".split()
 LEVELS=SHORTS[:9]+["groups","tests"]
-RESOURCES="submitted decor reused rebuilt candidates tri objectBags terrainBags issued resident bytesGS heap farthest".split()
+RESOURCES=("submitted decor reused rebuilt candidates tri objectBags terrainBags issued resident bytesGS heap "
+           "farthest seq packets qwords inflight pressure").split()
 
 
 def companion(folder,rows,collect=False):
@@ -19,7 +22,7 @@ def companion(folder,rows,collect=False):
     assert len(raw)==32+n*stride+changes*4
     events=np.frombuffer(raw,"<u4",changes,32+n*stride)
     assert np.all(events[1:]>=events[:-1])
-    world=read_json(RESULTS/"world.json")
+    world=read_json(world_for(folder.parent.name))
     assets=read_json(RESULTS/"models.json")["assets"]
     assert count==len(world["sites"]) and groups==len(world["groups"])
     costs=np.array([[0]+[l["triangles"] for l in assets[s["kind"]]["lod"]] for s in world["sites"]])
@@ -87,7 +90,9 @@ def distribution(rows,keys):
                completed=sum(r["done"]!=NONE for r in rows),
                readBytes=sum(r["bytes"] for r in rows if r["start"]!=NONE),
                evicts=sum(r["evicted"]!=NONE for r in rows),
-               blocked=sum(bool(r["reason"]) for r in rows),
+               reason=sum(bool(r["reason"]) for r in rows),
+               blocked=sum(bool(r["asked"]) and not r["moved"] for r in rows),
+               blockedStream=sum(bool(r["blocked"]) for r in rows),
                metres=sum(r["moved"] for r in rows),
                peakFrame=max(rows,key=lambda r:r["service"])["k"])
     return out
@@ -102,7 +107,7 @@ def evaluate(arm,label):
     groups={"all":rows,"series":kept,"visible":visible,
             "loading":[r for r in rows if r["screen"]&1],
             "moving":[r for r in visible if r["moved"]]}
-    report=dict(arm=arm,label=label,trace=sha(p/"H6.bin.gz"),config=read_json(p/"run.json")["config"])
+    report=dict(schema=SCHEMA,arm=arm,label=label,trace=sha(p/"H6.bin.gz"),config=read_json(p/"run.json")["config"])
     keys=COSTS+RESOURCES
     if side:
         info=(p/"H16.log").read_text()
@@ -110,6 +115,8 @@ def evaluate(arm,label):
         keys=keys+LEVELS+VILLAGE+["copies","copied"]
         transitions={x[0] for x in side["switches"]}
         groups["cross"]=[r for r in visible if r["k"] in transitions]
+        groups["noBuildings"]=[r for r in visible if r["submitted"]==0]
+        groups["buildings"]=[r for r in visible if r["submitted"]>0]
         groups["change"]=[r for r in visible if r["changes"]]
         groups["steady"]=[r for r in visible if not r["changes"]]
         report.update(init=init,cap=side["cap"],trial=side["trial"],sidecar=sha(p/"H16.bin.gz"),
@@ -127,7 +134,9 @@ def evaluate(arm,label):
 
 def reduce(arm,label,replace=False):
     target=RESULTS/"stats16"/arm/(label+".json")
-    if target.exists() and not replace:return read_json(target)
+    if target.exists() and not replace:
+        cached=read_json(target)
+        if cached.get("schema")==SCHEMA:return cached
     rec=evaluate(arm,label)
     save_json(target,rec)
     return rec
