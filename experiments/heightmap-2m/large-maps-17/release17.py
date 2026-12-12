@@ -22,7 +22,7 @@ def parameters(arm):
     # use the production colour state in each build.
     haze='0' if arm=='id17' else '1'
     return (arm,parent,MODES.get(arm,'full'),'heath',haze,'3','1','74',str(int(arm in TOURS)),
-            '0' if arm=='flat17' else '1',TRIALS.get(arm,'flight'),'brief+retry')
+            '0' if arm=='flat17' else '1',TRIALS.get(arm,'flight'),'brief+retry+indexed')
 
 def release(steps):
     assert (BAKE/'flight.bin').stat().st_size==33025

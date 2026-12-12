@@ -1,6 +1,6 @@
 """Check the actual GS image before and after the camera revisits a location.
 
-This compares a build with itself across time, separately from C16b/C17b
+This compares a build with itself across time, separately from the C16b and C17 comparisons
 pairing. Keep all eligible pairs. The fixed outer strips never depend on the
 size or position of an observed difference.
 """

@@ -134,7 +134,7 @@ The world projection check measures all 536,870,912 native triangle lifts and th
 
 ## Check the selected build
 
-The selected C17b source is `1d24255e7f82df1e48b9e1964769c2142c3e33ed`. Use [release.json](results/release.json) for the clean check. [release-a.json](results/release-a.json) records the superseded C17a screen. The two manifests have identical hashes for the parent programs, parent disc and 25 offline products. Their program hashes and optical images differ. The C17b manifest covers 738 generated source units across 17 executables, including the pressure probes. A successful check must report the DVD digest `12c0ed6af734873cd813dd6b33bc75c738d4d4daf568be740072a65112611e61` and the product digest `66d0dd1963904526ab10f570b3ab6f18e984142318f48ddaef33fae8b3abb588`.
+The C17b screen used `1d24255e7f82df1e48b9e1964769c2142c3e33ed`. Use [release-b.json](results/release-b.json) to identify its results. [release-a.json](results/release-a.json) records the superseded C17a screen. The two manifests have identical hashes for the parent programs, parent disc and 25 offline products. Their program hashes and optical images differ. The C17b manifest covers 738 generated source units across 17 executables, including the pressure probes. For C17b the verification reports the DVD digest `12c0ed6af734873cd813dd6b33bc75c738d4d4daf568be740072a65112611e61` and the product digest `66d0dd1963904526ab10f570b3ab6f18e984142318f48ddaef33fae8b3abb588`.
 
 ## Check a shadow from the playable spawn
 
@@ -185,7 +185,7 @@ py -3.14 -S -B -u threshold17.py --partial
 
 ## Check the cost of moving surviving terrain spans
 
-The separate [transfer screen](riseprobe17.py) starts from a verified C17b recovery and uses the same candidate disc. All four probes share one measured pair of recompiled control programs. The script checks their SHA-256 values against the release. Use a fresh probe directory and stop any other optical experiment first.
+The separate [transfer screen](riseprobe17.py) starts from a verified C17b recovery and uses the same candidate disc. All four probes share one measured pair of recompiled control programs. The script checks their SHA-256 values against the release. To reproduce this historical test, first use the portable rebuild driver from Git commit `abce452da2c4d98b22483df4688fcad6d17cbd5c` in a separate root. That creates the verified C17b inputs under its final directory. Return to this directory for the commands below, with `$root` pointing to the C17b recovery. Use a fresh probe directory and stop any other optical experiment first.
 
 ~~~powershell
 . ./environment17.ps1 -Root $root -TransferProbe

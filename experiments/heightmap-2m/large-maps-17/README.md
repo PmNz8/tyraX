@@ -84,3 +84,5 @@ We stopped the C17b qualification after 422 of the 568 jobs. Two NW terrain rout
 | Retained inputs | 168 | 10.322 | 6,661,132 |
 
 Every alternative reproduced all pixels in 498 matched GS frames including 329 under sustained pressure. Independent rebuilds of the 922 emitted grids per variant checked 6,320,961 triangles, with a peak height discrepancy of 0.0000611 m or less. These are small targeted screens. The memory column excludes the heap and reserved stack, which need a separate measurement in the chosen release. Keep all FINISH waits, including the NW40 terrain sample over 49 ms. The repeated terrain limit is still an open constraint.
+
+The next measured candidate, C17c, uses the retained prefix inputs. The change is confined to the indexed emission path for the existing terrain cap. Both normal and validation executables, including the colour controls, use this path. The earlier [C17b receipt](results/release-b.json) remains available for the independent [transfer probes](RESUME.md). Build the complete set with `release17.py` and use the subsequent manifest commit for clean verification.

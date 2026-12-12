@@ -304,6 +304,8 @@ def build(arm,parent='CX',mode='full',style='clay',haze='0',near='-1',speed='0',
         units['config.hpp']=change(units['config.hpp'].decode(),old,pre).encode()
         near=0
     if trial!='base':tuning(units,trial)
+    indexed=recovery.endswith('+indexed')
+    if indexed:recovery=recovery.removesuffix('+indexed')
     retry=recovery.endswith('+retry')
     if retry:recovery=recovery.removesuffix('+retry')
     if recovery!='off' or int(window):
@@ -312,6 +314,10 @@ def build(arm,parent='CX',mode='full',style='clay',haze='0',near='-1',speed='0',
     if retry:
         import retry17
         retry17.overlay(units,change)
+    if indexed:
+        assert retry and recovery=='brief'
+        import ticket17
+        ticket17.overlay(units,change)
     if b['validation'] and int(mip):observe(units)
     if int(prime):
         assert int(near)>0
@@ -349,6 +355,7 @@ def build(arm,parent='CX',mode='full',style='clay',haze='0',near='-1',speed='0',
                revision=os.environ.get('H17_REVISION') or subprocess.check_output(['git','rev-parse','HEAD'],cwd=HERE,text=True).strip())
     if recovery!='off' or int(window):rec.update(recovery17=recovery,window17=int(window))
     if retry:rec.update(retry17=True)
+    if indexed:rec.update(indexed17=True)
     save(dest/'build.json',rec)
     save(dest/'map.json',build13.layout(folder))
     build16.baseline.base.lab.keep(arm)
