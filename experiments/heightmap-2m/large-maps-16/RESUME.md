@@ -113,3 +113,25 @@ py -3.14 -B record16.py runs
 ~~~
 
 `C16b/results` holds complete traces and metadata. The GS buffers under `C16b/runs` keep the original relative paths. For reanalysis, set the work directory to `C16b` and supply the matching external inputs. `RUNS.json` contains the exact guest configuration string and frame-buffer hash for each launch. Use `archive16.py --validate FILE` on either evidence zip to read every file and compare its length and SHA-256 to the embedded index. Also check the published digest of the zip itself before unpacking. The raw captures and the private archives must stay out of public Git.
+
+## Offline dependency check
+
+The owner folder and `TyraX_H2_duze_mapy_etap16_ANALIZA.zip` also contain [the CPython 3.14 library snapshot](results/modules16.json) as `python314.zip`. Only its receipt ships publicly. It contains the original Windows x64 NumPy and Pillow runtime files and their licences, checked against their distribution metadata. It excludes user configuration, unrelated packages and local launchers. The SHA-256 is `a49a678da262a4a7e8e03620987e5c1b9b10113080f7e28e527a95815180be9a`. The interpreter, the two large map inputs and the external native toolchain remain prerequisites.
+
+After extracting the game kit and setting the environment with a new work directory, execute the following from the extracted stage directory. Provide the public receipts as in the earlier example. Including `-S` keeps global and user site-packages disabled. The [result](results/standalone-build16.json) reproduced both ELFs and regenerated all twelve release inputs. The compiler emits unused variable and function warnings in reduced variants. Preserve the compiler exit status when redirecting diagnostics under Windows PowerShell.
+
+~~~powershell
+$modules = Join-Path (Split-Path -Parent $env:H2WORK) 'modules'
+py -3.14 -m zipfile -e "$release/python314.zip" $modules
+$env:PYTHONPATH = "$modules;$env:PYTHONPATH"
+py -3.14 -S -B restore16.py --source "$source" --art minC C16
+~~~
+
+`inherited16.py` requires access to the prior stage's receipts in its sibling directory. The private kit has those dependencies. `continuity16.py final` compares the recorded decisions for all full-scene timing runs. Use `waits16.py` after the timing reductions. To keep the isolated repeats independent, use a fresh full rebuild, set its environment, and run these two commands from its stage directory. Neither command changes the normal campaign.
+
+~~~powershell
+py -3.14 -B -c "from matrix16 import *; use_disc(False); launch('C16','speed20-q1_10_1_3','south-40-q1_10_1_3','ne-40-q1_10_1_3')"
+py -3.14 -B -c "from matrix16 import *; use_disc(True); launch('C16','speed20-q2_10_1_3','speed40-q2_10_1_3')"
+~~~
+
+Switch back to the full timing environment for `waits16.py repeat=PATH` and `study16.py repeat=PATH`, with PATH the parent of the separate recovery `game` directory.

@@ -125,7 +125,10 @@ def current(work,recovery,publishing,docs):
     assert sha(verifyRoot/"rebuild16.json")==sha(data/"rebuild16.json")
     assert (data/"readable16.csv").is_file() and (data/"memory16.csv").is_file()
     assert len(list((data/"films16").glob("*.json")))==9
+    assert sha(recovery/"python314.zip")==read_json(data/"modules16.json")["sha256"]
     yield "odtworzenie.zip",kit
+    yield "python314.zip",recovery/"python314.zip"
+    yield "recovery/standalone-build.log",verifyRoot/"standalone-build.log"
     yield "C16a.zip",OUT/"C16a.zip"
     yield "recovery/receipts.zip",verifyRoot/"git-source.zip"
     yield "recovery/checkout.zip",publishing
