@@ -28,19 +28,21 @@ try {
     $env:PYTHONPATH = "$rec17\modules;$env:PYTHONPATH"
     Invoke-Stage17Python restore16.py --source "$rec17/receipts" --art --dvd minC C16 CX tripC returnC proofC proofCX minCX idC
     Set-Location -LiteralPath $code17
-    . ./environment17.ps1 -Root $Root -Pcsx2Dir $Pcsx2Dir
+    & ./environment17.ps1 -Root $Root -Pcsx2Dir $Pcsx2Dir
     Invoke-Stage17Python bake17.py sun author pack-full albedo pack-albedo local pack-local sunlit pack-sun
     Invoke-Stage17Python flight17.py
     Invoke-Stage17Python audit17.py full albedo local sun
     Invoke-Stage17Python lightproof17.py
     Invoke-Stage17Python release17.py
     Invoke-Stage17Python seal17.py
-    # Keep both the scored optical layout and a separate PLAY queue.
+    # Child script scopes keep the caller's Root stable. Dot-sourcing
+    # environment17.ps1 with the queued path would also replace Root and
+    # make H17_BAKE point inside playq instead of the primary recovery.
     $queued17 = Join-Path $Root 'playq'
-    . ./environment17.ps1 -Root $queued17 -BaseDirectory $rec17 -Pcsx2Dir $Pcsx2Dir
+    & ./environment17.ps1 -Root $queued17 -BaseDirectory $rec17 -Pcsx2Dir $Pcsx2Dir
     $env:H17_BAKE = Join-Path $Root 'dane'
     Invoke-Stage17Python playq17.py
-    . ./environment17.ps1 -Root $Root -Pcsx2Dir $Pcsx2Dir
+    & ./environment17.ps1 -Root $Root -Pcsx2Dir $Pcsx2Dir
 } finally {
     Pop-Location
 }
