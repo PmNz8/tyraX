@@ -101,6 +101,7 @@ Use the same environment after the measured runs. FFmpeg and ffprobe must be on 
 py -3.14 -S -B -u aligned17.py
 py -3.14 -S -B -u impact17.py
 py -3.14 -S -B -u threshold17.py
+py -3.14 -S -B -u install17.py
 py -3.14 -S -B -u stability17.py
 py -3.14 -S -B -u visual17.py
 py -3.14 -S -B -u appearance17.py
@@ -113,6 +114,8 @@ py -3.14 -S -B -u qualification17.py
 ~~~
 
 [Cost tables](cost17.py) keep every visible update, every preparation update and every admission panel in distinct populations. The primary paired cohort uses equal step numbers with equal camera, character, triangle budget, active records, target plan and building LOD map. The original long-route timing logger supplies dense times and sparse full geometry. Missing geometry never counts as an exact match. The [supplementary table](aligned17.py) synchronizes to the first accepted move for scripts that follow the initial optical admission. It reports exact pairs separately from pairs with all position components within 1 mm, angles within 0.001° and animation phase within 0.001. Both tables retain the same cut requirements. Neither overrides the absolute distributions.
+
+[Page service analysis](install17.py) joins the exact timing pairs to the optical logs. On installation steps it checks the completed page, slot, generation, eviction and next request. It keeps issue-only, quiet and different-state steps separate. A quiet step can still poll the disc. The measured interval starts before planning and ends after service. It includes decoding and validation on the EE. The drive overlaps updates. See the [breakdown](results/install17.json) and the local per-installation table `results/tables/install17.csv`.
 
 [Visual matching](visual17.py) checks the selected and preceding updates in each exposure. A permutation of refinement records must also reproduce the identical ordered post-cap XYZ stream and phase set. Each movie uses the longest contiguous matching exposure sequence. The frame rate is 60000/1001 divided by the capture stride. Encoding verifies every decoded movie. The delivered PNGs preserve the original RGB bytes. PCSX2 F8 captures during standalone play are independent of these optical comparisons.
 
