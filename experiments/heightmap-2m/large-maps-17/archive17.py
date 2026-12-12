@@ -22,6 +22,12 @@ def files(folder,kind):
         for match in ('runs/*/*/emulog.txt','runs/*/*/elf/H6.cfg','runs/*/*/data/PCSX2/inis/PCSX2.ini',
                       'pad-standalone/emulog.txt','pad-standalone/data/PCSX2/inis/PCSX2.ini'):
             yield from folder.glob(match)
+        # A machine pause or a failed startup may precede a completed
+        # run. Preserve its logs and any partial guest output separately.
+        if kind=='evidence':
+            for pattern in ('emulog.txt','stdout.txt','host.json','run.json','elf/H6.cfg',
+                            'elf/H6.done','elf/H6.bin','elf/H7.sum','elf/H16.bin','elf/H17.bin'):
+                yield from folder.glob('interrupted/*/'+pattern)
     if kind in ('generated','screening'):
         for program in sorted((folder/'build').iterdir()):
             if not program.is_dir():continue

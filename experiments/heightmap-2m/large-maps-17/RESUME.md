@@ -29,13 +29,13 @@ $env:H17_BAKE = "$area/wypiek"
 py -3.14 -S -B survey17.py
 ~~~
 
-The compact results ZIP is used only for comparing reference receipts. The complete kit supplies the build inputs. The optical check boots the regular DVD without HostFS or an ELF substitution. The subsequent telemetry runs use the timed ELF and read the terrain from that same DVD. The launcher removes host throttling while preserving the nominal EE and GS settings, the guest frame limiter and the final fence. Compare guest service times, not wall-clock emulation speed.
+The compact results ZIP is used only for comparing reference receipts. The complete kit supplies the build inputs. The optical check boots the regular DVD without HostFS or an ELF substitution. The subsequent telemetry runs use the timed ELF and read the terrain from that same DVD. The launcher removes host throttling while preserving the nominal EE and GS settings, the guest frame limiter and the final fence. Use the guest service time for comparisons. The host can run the replay much faster than the target frame rate.
 
 ## Full selected release
 
 Use the stage 17 directory with LF source bytes. The [release manifest](results/release.json) identifies the measured game source by Git commit, generated units, program inputs, memory layouts, full optical extents and offline data. The [clean driver](rebuild17.ps1) runs without PCSX2. It also reproduces C16b from the pinned archived material and original FP32 inputs. The owner directory contains exactly the five named ZIP inputs checked by [recover24.py](recover24.py). They include the Python packages, compiler, linked library, map, private art and support tools. Keep these owner files private.
 
-On Windows with Python 3.14 x64, the Python launcher, an AVX2 host and a short fresh path, run the following from the LF stage directory. Leave about 40 GB available for regeneration, more for raw captures.
+On Windows with Python 3.14 x64, the Python launcher, an AVX2 host and a short fresh path, run the following from the LF stage directory. Leave about 40 GB available for regeneration, more for raw captures. Python 3.14.4 and Windows PowerShell 5.1 were used here. If working from a ZIP, extract it with `py -3.14 -m zipfile -e source.zip E:/H17-code` and change to that directory. The private kit supplies MinGW 16.2.0. FFmpeg and PCSX2 are only used for the optical, controller and media checks.
 
 ~~~powershell
 $root = 'E:/H17-clean'
@@ -52,8 +52,10 @@ The machine must have the owner's PCSX2 installation and BIOS. The BIOS and capt
 ~~~powershell
 . ./environment17.ps1 -Root $root -Pcsx2Dir 'F:/CD/PS2_ALT/.tyrax-tools/PCSX2'
 py -3.14 -S -B -u disc17.py
+py -3.14 -S -B -u walkthrough17.py
 py -3.14 -S -B -u matrix17.py plan
 py -3.14 -S -B -u matrix17.py
+py -3.14 -S -B -u reappearance17.py --supplement
 py -3.14 -S -B -u observe17.py
 py -3.14 -S -B -u observe17.py --bind
 py -3.14 -S -B -u shadeproof17.py proof17 verifyX verifyLight
@@ -76,10 +78,16 @@ Use the same environment after the measured runs. FFmpeg and ffprobe must be on 
 
 ~~~powershell
 py -3.14 -S -B -u aligned17.py
+py -3.14 -S -B -u impact17.py
+py -3.14 -S -B -u threshold17.py
 py -3.14 -S -B -u stability17.py
 py -3.14 -S -B -u visual17.py
 py -3.14 -S -B -u appearance17.py
 py -3.14 -S -B -u photometry17.py
+py -3.14 -S -B -u reappearance17.py
+py -3.14 -S -B -u visibility17.py
+py -3.14 -S -B -u projection17.py
+py -3.14 -S -B -u qualification17.py
 ~~~
 
 [Cost tables](cost17.py) keep every visible update, every preparation update and every admission panel in distinct populations. The primary paired cohort uses equal step numbers with equal camera, character, triangle budget, active records, target plan and building LOD map. The original long-route timing logger supplies dense times and sparse full geometry. Missing geometry never counts as an exact match. The [supplementary table](aligned17.py) synchronizes to the first accepted move for scripts that follow the initial optical admission. It reports exact pairs separately from pairs with all position components within 1 mm, angles within 0.001° and animation phase within 0.001. Both tables retain the same cut requirements. Neither overrides the absolute distributions.
@@ -118,8 +126,28 @@ py -3.14 -S -B -u texturecheck17.py
 
 For the offline comparison, run `edgeguard17.py` from the C17a timing environment with those original labels. It writes additional tables in the sibling NW17 results folder. Then run `selection17.py` in the northwest environment. That last script only condenses the evidence. It does not choose the winner during a clean release build. C17b no longer requires executing the A screens.
 
-After regular qualification, also run `visibility17.py` and `projection17.py`. The latter measures all 536,870,912 native triangle lifts and the cell classes on 64 equal geographic blocks. The vertex witnesses separately report the stretch of triangles actually carrying fine texture. Run the clean build and tests with the verification scripts from the tip of the branch. The measured-source commit pins the generated inputs and precedes its measurement receipts.
+The world projection check measures all 536,870,912 native triangle lifts and the cell classes on 64 equal geographic blocks. The vertex witnesses separately report the stretch of triangles actually carrying fine texture. Run the clean build and tests with the verification scripts from the tip of the branch. The measured-source commit pins the generated inputs and precedes its measurement receipts.
 
 ## Check the selected build
 
 The selected C17b source is `1d24255e7f82df1e48b9e1964769c2142c3e33ed`. Use [release.json](results/release.json) for the clean check. [release-a.json](results/release-a.json) records the superseded C17a screen. The two manifests have identical hashes for the parent programs, parent disc and 25 offline products. Their program hashes and optical images differ. The C17b manifest covers 738 generated source units across 17 executables, including the pressure probes. A successful check must report the DVD digest `12c0ed6af734873cd813dd6b33bc75c738d4d4daf568be740072a65112611e61` and the product digest `66d0dd1963904526ab10f570b3ab6f18e984142318f48ddaef33fae8b3abb588`.
+
+## Check a shadow from the playable spawn
+
+[The short flight](walkthrough17.py) starts after the standalone boot receipt. Use the same isolated PCSX2 runtime. Its window is driven through a keyboard mapping for ordinary PS2 buttons and sticks. Square changes flight speed to 40 m/s. Hold R1 for about 3.4 s, then hold the left stick fully right with no camera turn for 27 s. Press Triangle, wait for the landing and walk a few metres. Take off, climb and return to the left. The terrain beneath the rider crosses the penumbra twice. [The sample check](walkthrough17.py) records the first crossing in each direction and reads the closest 2 m FP32 vertex, including the distance and height of the blocking ridge. The F8 snapshots are asynchronous.
+
+[Terrain threshold crossings](threshold17.py) match the first admitted movement and require exact camera, actor, cut and building state in both arms. With two repeats they require matching states across all four observations. “Newly above twice” means both C16b samples were within 10 ms and both C17b samples exceeded it. Count the reverse change as well. A separate column marks a wait over 2 ms in any of the four observations.
+
+[Wait accounting](impact17.py) uses the original inclusive timing populations. It also checks for late updates in both repeats near the same motion step. Its three-step window on either side is a sensitivity check. [The return check](reappearance17.py) examines repeated views within each build and keeps the separate optical checksums in [trace17.py](trace17.py). After the 568 jobs, two additional optical readbacks repeat the eastern return without buildings or the rider. Building visibility can retain different LODs on approach from the opposite direction. Keep those exposures separate from the terrain-only comparison. The long-route record is sparse. An unknown cut is recorded as null even when all framebuffer pixels match. The four short relocations have dense cut records. [The public receipt](qualification17.py) is written to the private results tables for review before publication. Regeneration of the release uses source and data hashes. Incidental waits, controller samples, preparation durations and frame counts can vary on a new run.
+
+## Inspect the three corner transitions
+
+The supplementary GS probes follow the two largest baked differences on the southwest turn, a close transition on the northeast turn and both original northwest screening sites. Run them after the main matrix in a separate directory. These jobs are not speed samples.
+
+~~~powershell
+. ./environment17.ps1 -Root $root -FocusProbe
+py -3.14 -S -B -u focus17.py "$root/final" prepare
+py -3.14 -S -B -u focus17.py "$root/final" acquire measure
+~~~
+
+[The check](focus17.py) authenticates both optical images. It removes the capture window from an in-memory copy of each generated translation unit and requires the complete resulting source digest to agree with the sealed regional control. The original northwestern comparison used the earlier detail texture on both sides. These extra sequences compare the original C16b renderer against the final C17b settings. The northeast pair draws the ground only because the close test point falls in the conservative rider exclusion. Report camera and geometry correspondence with the original trace separately. The measured patch includes all remaining changes from projection, dither, filtering and fog. A world-space change on the mesh need not produce the same numeric change in the final image.

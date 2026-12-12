@@ -31,8 +31,9 @@ class Terrain:
             kinds=(v[:,0]+4*v[:,1]+16*v[:,2]+64*v[:,3]).tobytes()
         return [zlib.crc32(x) for x in (heights.tobytes(),colors.tobytes(),kinds)]
 
-def verify():
-    arm='trace17';label='long40-east_10_1_3_1064'
+def verify(parts=3):
+    assert parts in (0,3)
+    arm='trace17';label=f'long40-east_10_1_{parts}_1064'
     root=RESULTS/arm/label
     _,_,rows=read(root)
     log=root/'H17.log'
@@ -65,7 +66,9 @@ def verify():
         rereads=len(again),fineRereads=sum(x['level']<3 for x in again),slots=len(occupied),mismatches=0,
         first=again[0],last=again[-1],trace=sha(root/'H6.bin.gz'),witness=sha(log))
     dest=RESULTS/'tables';dest.mkdir(parents=True,exist_ok=True)
-    save(dest/'returns.json',rec)
-    series(dest/'returns.csv',details)
+    filename='returns' if parts==3 else 'returns-terrain'
+    save(dest/(filename+'.json'),rec)
+    series(dest/(filename+'.csv'),details)
     print(rec)
+    return rec
 if __name__=='__main__':verify()

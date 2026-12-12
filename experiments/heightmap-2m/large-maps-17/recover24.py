@@ -5,9 +5,10 @@ import argparse, sys, json, hashlib, subprocess, zipfile, shutil
 HEAD='3e5acca7ef4e6fc27aeaaf09367b358c43bf98c8'
 MEASURED='47de9c55069e953f35d32b6c97e734bf2adaf316'
 ARCHIVE='c562e65b9c60fbc72903a39113730430168e2d38'
-REPO=Path(__file__).resolve().parents[3]
 def git(*args):
-    subprocess.run(['git','-c','core.autocrlf=false',*args],cwd=REPO,check=True)
+    # A portable source ZIP may be extracted directly under a drive root.
+    repo=Path(__file__).resolve().parents[3]
+    subprocess.run(['git','-c','core.autocrlf=false',*args],cwd=repo,check=True)
 if __name__!='__main__':raise RuntimeError('Run the verifier directly')
 arg=argparse.ArgumentParser(description=__doc__)
 arg.add_argument('fresh',type=Path)
