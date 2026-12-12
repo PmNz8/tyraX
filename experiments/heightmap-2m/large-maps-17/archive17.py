@@ -20,7 +20,8 @@ def files(folder,kind):
                 assert p.suffix.lower() in {'.txt','.log','.csv','.json','.gz','.cfg','.done','.sum','.npz','.png'}
                 yield p
         for match in ('runs/*/*/emulog.txt','runs/*/*/elf/H6.cfg','runs/*/*/data/PCSX2/inis/PCSX2.ini',
-                      'pad-standalone/emulog.txt','pad-standalone/data/PCSX2/inis/PCSX2.ini'):
+                      'pad-standalone/emulog.txt','pad-standalone/data/PCSX2/inis/PCSX2.ini',
+                      'pad-valley/data/PCSX2/inis/PCSX2.ini'):
             yield from folder.glob(match)
         # A machine pause or a failed startup may precede a completed
         # run. Preserve its logs and any partial guest output separately.

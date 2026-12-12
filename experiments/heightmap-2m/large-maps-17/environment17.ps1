@@ -21,4 +21,4 @@ $env:H17_ROOT = $root17
 $env:H17_SOURCE = Join-Path $base17 'pr24\results'
 $env:H17_BASE = Join-Path $base17 'game'
 $env:H17_BAKE = Join-Path $root17 'dane'
-$env:H17_REVISION = '1d24255e7f82df1e48b9e1964769c2142c3e33ed'
+$env:H17_REVISION = '445da66f5f93f7b1cfd1ec4dce27fb41ea142d15'

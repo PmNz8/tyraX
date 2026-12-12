@@ -1,8 +1,8 @@
 """Independent confirmation set from a fresh second full rebuild.
 
 Keep separate from the original timing matrix. All choices are fixed before
-this run. Include the four originally paused tests and both members of each
-pair. Inspect the incidence of clustered waits at the two map edges.
+this run. Include both members of the four pairs affected by host pauses on the
+earlier C17b screen and investigate the waits seen at two map edges.
 """
 import sys
 from pathlib import Path

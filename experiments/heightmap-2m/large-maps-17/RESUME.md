@@ -33,6 +33,17 @@ The compact results ZIP is used only for comparing reference receipts. The compl
 
 ## Full selected release
 
+C17c uses source revision `445da66f5f93f7b1cfd1ec4dce27fb41ea142d15`. The [stage manifest](results/release.json) covers all 754 generated source units of the 17 programs, the 25 offline products and the four disc images. It authenticates the unchanged C16b controls. The 25 offline products also match the earlier screens. The native executables and optical layout changed. Rebuild from the **tip** containing both the source and its release receipt. Use LF files.
+
+| C17c item | Expected SHA-256 |
+| --- | --- |
+| PLAY | `ae018662dea1bc0f6458ea2ad1a7f57bb5556b325ba298d3fcec688a050cef65` |
+| Timed | `9cb36aa4c0c85757b3f384bed04c44f980186ba1794b41beec28cb080211a7de` |
+| Playable DVD | `33667e32202e12685d7ff6e298a1350804171824a4f72610f84ea64e60cf9aae` |
+| LF manifest file | `facbddcd24e5f48e5f13185425a5183d85218ba2a3da8b093e34a2c63fa1f4e6` |
+| Canonical product digest | `5ffc2409b04dc5b43b13dcb668f340eb98bc7771316eac16a983b44e60b9e1f1` |
+
+
 Use the stage 17 directory with LF source bytes. The [release manifest](results/release.json) identifies the measured game source by Git commit, generated units, program inputs, memory layouts, full optical extents and offline data. The [clean driver](rebuild17.ps1) runs without PCSX2. It also reproduces C16b from the pinned archived material and original FP32 inputs. The owner directory contains exactly the five named ZIP inputs checked by [recover24.py](recover24.py). They include the Python packages, compiler, linked library, map, private art and support tools. Keep these owner files private.
 
 On Windows with Python 3.14 x64, the Python launcher, an AVX2 host and a short fresh path, run the following from the LF stage directory. Leave about 40 GB available for regeneration, more for raw captures. Python 3.14.4 and Windows PowerShell 5.1 were used here. If working from a ZIP, extract it with `py -3.14 -m zipfile -e source.zip E:/H17-code` and change to that directory. The private kit supplies MinGW 16.2.0. FFmpeg and PCSX2 are only used for the optical, controller and media checks.
@@ -53,6 +64,7 @@ The machine must have the owner's PCSX2 installation and BIOS. The BIOS and capt
 . ./environment17.ps1 -Root $root -Pcsx2Dir 'F:/CD/PS2_ALT/.tyrax-tools/PCSX2'
 py -3.14 -S -B -u disc17.py
 py -3.14 -S -B -u walkthrough17.py
+py -3.14 -S -B -u shots17.py "$root/final/results" "$root/final/results/tables/nativeCheck17.json"
 py -3.14 -S -B -u matrix17.py plan
 py -3.14 -S -B -u matrix17.py
 py -3.14 -S -B -u reappearance17.py --supplement
@@ -142,7 +154,7 @@ The C17b screen used `1d24255e7f82df1e48b9e1964769c2142c3e33ed`. Use [release-b.
 
 For the additional wall-clock check, use a separate clean build, run `disc17.py` and choose `walkthrough17.py --realtime` in place of the ordinary short flight. It omits the host's `-unlimited` option, checks NominalScalar and FramerateNTSC, and records the elapsed time between the first and last valid PAD samples outside the preparation screen. This is a rough host pacing check with a 20-step sampling interval, separate from the per-update guest timing statistics. Keep the two directories separate.
 
-[Terrain threshold crossings](threshold17.py) match the first admitted movement and require exact camera, actor, cut and building state in both arms. With two repeats they require matching states across all four observations. “Newly above twice” means both C16b samples were within 10 ms and both C17b samples exceeded it. Count the reverse change as well. A separate column marks a wait over 2 ms in any of the four observations.
+[Terrain threshold crossings](threshold17.py) match the first admitted movement and require exact camera, actor, cut and building state in both arms. With two repeats they require matching states across all four observations. “Newly above twice” means both C16b samples were within 10 ms and both C17c samples exceeded it. Count the reverse change as well. A separate column marks a wait over 2 ms in any of the four observations.
 
 [Wait accounting](impact17.py) uses the original inclusive timing populations. It also checks for late updates in both repeats near the same motion step. Its three-step window on either side is a sensitivity check. [Readmission](readmission17.py) checks all three long flights in each treatment. It follows each reinstalled generation until the next overwrite of that slot. It identifies recorded requests separately from recorded active nodes that survived the triangle budget. [The return check](reappearance17.py) examines repeated views within each build and keeps the separate optical checksums in [trace17.py](trace17.py). After the 568 jobs, two additional optical readbacks repeat the eastern return without buildings or the rider. Building visibility can retain different LODs on approach from the opposite direction. Keep those exposures separate from the terrain-only comparison. The long-route record is sparse. An unknown cut is recorded as null even when all framebuffer pixels match. The four short relocations have dense cut records. [The public receipt](qualification17.py) is written to the private results tables for review before publication. Regeneration of the release uses source and data hashes. Incidental waits, controller samples, preparation durations and frame counts can vary on a new run.
 
@@ -156,7 +168,7 @@ py -3.14 -S -B -u focus17.py "$root/final" prepare
 py -3.14 -S -B -u focus17.py "$root/final" acquire measure
 ~~~
 
-[The check](focus17.py) authenticates both optical images. It removes the capture window from an in-memory copy of each generated translation unit and requires the complete resulting source digest to agree with the sealed regional control. The original northwestern comparison used the earlier detail texture on both sides. These extra sequences compare the original C16b renderer against the final C17b settings. The northeast pair draws the ground only because the close test point falls in the conservative rider exclusion. Report camera and geometry correspondence with the original trace separately. The measured patch includes all remaining changes from projection, dither, filtering and fog. A world-space change on the mesh need not produce the same numeric change in the final image.
+[The check](focus17.py) authenticates both optical images. It removes the capture window from an in-memory copy of each generated translation unit and requires the complete resulting source digest to agree with the sealed regional control. The original northwestern comparison used the earlier detail texture on both sides. These extra sequences compare the original C16b renderer against the final C17c settings. The northeast pair draws the ground only because the close test point falls in the conservative rider exclusion. Report camera and geometry correspondence with the original trace separately. The measured patch includes all remaining changes from projection, dither, filtering and fog. A world-space change on the mesh need not produce the same numeric change in the final image.
 
 ## Check rare changes and repeat a selection from the clean rebuild
 
@@ -181,7 +193,7 @@ py -3.14 -S -B -u threshold17.py --partial
 
 [The event pass](events17.py) reconstructs *all* sampled mesh changes exceeding eight luma codes in consecutive updates with the ordinary 7,168-triangle limit. It first checks every compared mesh sample at those times against the saved motion arrays. The pair of generated programs restricts readback to a neighbourhood around each event. Reverting that predicate must reproduce both sealed source digests. Both programs display terrain only. The comparison requires the camera, feet XZ, motion and capped geometry of the timed run at three consecutive steps. It then verifies the colour history by reproducing the same mesh change at the same XZ on the readback trace. A line-of-sight and image margin test can exclude a point. Repeated routes with the same event use one optical pair. Keep the repeated and distinct counts separate. The reported pixel differences include projection, detail, dither and atmosphere. This sample is conditioned on a large change in the new renderer and cannot estimate the prevalence of flicker in the world.
 
-[The confirmation set](recheck17.py) starts from a second set of byte-identical products. It selects 18 pairs independently of the second-pass timings. It covers the four paused jobs and their controls, the edge clusters, both short full-scene and terrain-only speeds, the elevated orbit and northwest at 40 m/s. Its comparison requires equal configurations and program identities across rebuilds. Four-way comparisons require matching recorded states. Overall timing counts remain inclusive and independent of those matches. The second sample neither replaces nor enters the first distribution.
+[The confirmation set](recheck17.py) starts from a second set of byte-identical products. It selects 18 pairs independently of the second-pass timings. It covers the four jobs paused during C17b and their controls, the edge clusters, both short full-scene and terrain-only speeds, the elevated orbit and northwest at 40 m/s. Its comparison requires equal configurations and program identities across rebuilds. Four-way comparisons require matching recorded states. Overall timing counts remain inclusive and independent of those matches. The second sample neither replaces nor enters the first distribution.
 
 ## Check the cost of moving surviving terrain spans
 

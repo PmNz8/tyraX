@@ -45,11 +45,16 @@ def symbols():
     result={}
     for n in ('pages17','staging17','native17','kinds17','shade17','changed17','paint17','blocks17',
               'segments17','uvSet17','coords17','bounds17','updates17','mipSends17','mipReady17','lodTexture17',
-              'tight17','release17','until17','stored17','priorHot17','retry17'):
+              'tight17','release17','until17','stored17','priorHot17','retry17','later17','inputs17',
+              'low17','high17','priorEnd17','entered17'):
         m=re.search(r'^[0-9a-fA-F]+ +([0-9a-fA-F]+) [bBdD] study::'+n+'$',text,re.M)
         if m:result[n]=int(m[1],16)
     assert result['paint17']==7168*3*16 and result['shade17']==192*81*16
     assert result['pages17']==4544*51
+    if read_json(RESULTS/'play17/build.json').get('indexed17'):
+        assert result['later17']==(81+4*192)*12
+        assert result['inputs17']==(81+4*192)*16
+        assert sum(result[k] for k in ('low17','high17','priorEnd17','entered17'))==16
     return result
 
 def ledger(strict=True):
