@@ -206,6 +206,7 @@ The following extra checks retain the data from the original pass. Run [the moti
 py -3.14 -S -B -u events17.py "$root/final" prepare
 py -3.14 -S -B -u events17.py "$root/final" acquire measure
 py -3.14 -S -B -u exposures17.py
+py -3.14 -S -B -u air17.py "$root/final" prepare acquire
 py -3.14 -S -B -u factor17.py "$root/final" prepare acquire measure
 py -3.14 -S -B -u south17.py prepare acquire
 py -3.14 -S -B -u southreview17.py "$root/final"
@@ -223,12 +224,15 @@ py -3.14 -S -B -u cost17.py --partial
 py -3.14 -S -B -u recheck17.py "$first17/final" measure
 py -3.14 -S -B -u threshold17.py --partial
 . ./environment17.ps1 -Root $first17 -Pcsx2Dir $emulator17
+py -3.14 -S -B -u air17.py "$first17/focus17" measure
 py -3.14 -S -B -u supplement17.py "$first17/focus17" "$second/final"
 ~~~
 
 [The event pass](events17.py) reconstructs *all* sampled mesh changes exceeding eight luma codes in consecutive updates with the ordinary 7,168-triangle limit. It first checks every compared mesh sample at those times against the saved motion arrays. The pair of generated programs restricts readback to a neighbourhood around each event. Reverting that predicate must reproduce both sealed source digests. Both programs display terrain only. The comparison requires the camera, feet XZ, motion and capped geometry of the timed run at three consecutive steps. It then verifies the colour history by reproducing the same mesh change at the same XZ on the readback trace. A line-of-sight and image margin test can exclude a point. Repeated routes with the same event use one optical pair. Keep the repeated and distinct counts separate. The reported pixel differences include projection, detail, dither and atmosphere. This sample is conditioned on a large change in the new renderer and cannot estimate the prevalence of flicker in the world.
 
 [The event frame exporter](exposures17.py) uses the raw, paired GS samples. It preserves both successive images of the ground in both programs. It records the image indices and the projected coordinates of the same world location, checks the RGB payload after PNG decoding and requires the recorded 1, 3 and 5 pixel square luma averages. The image files remain private. All table rows remain available even if a point is excluded or a second route uses the same exposure.
+
+[Distance fog control](air17.py) rebuilds X17 in the probe directory with just `H17_HAZE` switched off. Normalize that single definition in memory and require the complete measured source digest, input, texture and candidate disc. The eleven market views, home and valley are additional picture captures only. Measure in the primary environment after `skyline17.py`. Match the fixed update and the preceding one including their actual cuts, look up the same masks and compare the ordinary renders to this extra control. Preserve the edge results for both original images and recheck all RGB hashes. This comparison never contributes to service times.
 
 [The lighting controls](factor17.py) add 24 optical jobs to the probe root. The four modes compare albedo alone, incidence, incidence with mountain shadow, and all terms including sky access. Different lengths of the embedded assertion paths in the original programs change addresses. Rebuild incidence and full lighting under five-character program names with the same generator and existing optical images. Require identical EE text and identical complete executables after normalizing only the inline material block and the equal-length names in diagnostic paths. Within the block, require identical bytes after the palette and root indices. These checks only read the executables.
 
