@@ -33,6 +33,9 @@ def media(units):
 
 def inject(units,params):
     for name in ('seed18.hpp','pages18.hpp','scenery18.hpp'):units[name]=(HERE/name).read_bytes()
+    if params['MODE']>=4:
+        for name in ('walk18.inc','district18.inc'):units[name]=(HERE/name).read_bytes()
+    if params['MODE']>=3:units['sprites18.inc']=(HERE/'sprites18.inc').read_bytes()
     media(units)
     code=''.join(f'#define H18_{key} {int(value)}\n' for key,value in sorted(params.items()))
     units['config.hpp']=code.encode()+units['config.hpp']
@@ -44,6 +47,7 @@ def inject(units,params):
     after('    scene.init(input+66624,inputEnd-input-66624,parts);',
           '    if(parts==3)flora::forest.init();')
     after('        if(parts)scene.send(shot);','        if(parts==3)flora::forest.draw(s,media);')
+    if params['MODE']>=5:g=change(g,'flora::forest.draw(s,media);','flora::forest.draw(s,media,shot);')
     after('        if(parts)scene.release();','        if(parts==3)flora::forest.release();')
     after('        scene.record16(k);','        flora::forest.record(k,parts==3);')
     after('    save16();','    flora::forest.save();')
@@ -54,7 +58,7 @@ def build(arm,parent='light17',mode='2',world='draft2',atlas='atlas1',*opts):
     if (dest/'build.json').exists():raise FileExistsError(dest)
     b,units,p=load_base(parent)
     if parent in ('light17','verifyLight'):routes18.install(units,change)
-    options=dict(MODE=int(mode),LEAF=8400,STONE=16800,EDGE_R=178,MED_R=584,HIGH_R=1330,FAR_R=2100,PEAK_R=3350)
+    options=dict(MODE=int(mode),LEAF=8400,STONE=16800,EDGE_R=178,MED_R=584,HIGH_R=1330,FAR_R=2100,PEAK_R=3350,ALPHA=46)
     for flag in opts:
         k,v=flag.split('=')
         assert k in options

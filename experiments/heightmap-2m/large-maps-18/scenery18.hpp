@@ -73,7 +73,16 @@ constexpr float sn[16]={0,.38268343f,.70710678f,.92387953f,1,.92387953f,.7071067
                         0,-.38268343f,-.70710678f,-.92387953f,-1,-.92387953f,-.70710678f,-.38268343f};
 inline float square(float x){return x*x;}
 constexpr bool crossed=H18_MODE==1;
+#if H18_MODE>=3
+#include "sprites18.inc"
+#if H18_MODE>=4
+#include "district18.inc"
+#endif
+#endif
 struct Frame {
+#if H18_MODE>=3
+    Sprites sprites;
+#endif
     const Shape* models;
     const Tile18* tiles;
     const Vertex* points;
@@ -84,6 +93,19 @@ struct Frame {
     Report r;
     Surface::Clip clip;
     float rightX,rightZ;
+#if H18_MODE>=5
+    float ax,az,ay,invLine;
+    float cutaway(float x,float y,float z,float radius,float height)const{
+        float dx=x+16384.f-clip.x,dz=z+16384.f-clip.z;
+        float u=std::clamp((dx*ax+dz*az)*invLine,0.f,1.f);
+        float above=clip.y+ay*u-y-height;
+        if(above>.9f)return 128.f;
+        float d=square(dx-u*ax)+square(dz-u*az);
+        float reach=radius*.69f+1.23f;
+        float t=std::clamp(d/(reach*reach)-.12f,0.f,1.f);
+        return 12.f+116.f*(t*t*(3-2*t));
+    }
+#endif
     void init(){
         const U* header=reinterpret_cast<const U*>(scenery18);
         assert(header[0]==0x1838424c&&header[2]==34&&header[4]>=50);
@@ -96,6 +118,9 @@ struct Frame {
         p+=131072+1024;
         models=reinterpret_cast<const Shape*>(p);p=advance(p,header[2]*sizeof(Shape));
         tiles=reinterpret_cast<const Tile18*>(p);p=advance(p,header[4]*sizeof(Tile18));
+#if H18_MODE>=3
+        sprites.init(tiles,header[4]);
+#endif
         points=reinterpret_cast<const Vertex*>(p);
         assert(advance(p,header[3]*sizeof(Vertex))==scenery18End);
         peaks=reinterpret_cast<const Peak*>(peaks18+64);
@@ -108,6 +133,10 @@ struct Frame {
     template<int K> bool object(Batch<K>& b,U id,I level,float x,float y,float z,float size,
                                 float cx,float sx,float light){
         auto* h=&models[id].start[2*level];I count=h[1];
+#if H18_MODE>=5
+        float alpha=(s::tall(id)||s::outcrop(id))?
+            cutaway(x,y,z,models[id].radius*size,models[id].high*size):128.f;
+#endif
         if(!b.fits(count))return false;
         const auto* src=points+h[0];
         cx*=size;sx*=size;
@@ -118,12 +147,21 @@ struct Frame {
             if(&b.texture==&stone.texture)bright+=arg*(p.nx*sx+p.nz*cx);
             b.emit(x+cx*p.x-sx*p.z,y+size*p.y,z+sx*p.x+cx*p.z,
                    p.u*(1.f/32768.f),p.v*(1.f/32768.f),bright);
+#if H18_MODE>=5
+            b.tint[b.used-1].w=alpha;
+#endif
         }
         ++r.lod[level];r.meshV+=count;
         return true;
     }
     bool card(U id,float x,float y,float z,float sx,float sy,float light,U h,bool fixed){
         const auto& t=tiles[id];
+#if H18_MODE>=3
+        if(!fixed){
+            if(!sprites.quad(t,id,x,y,z,sx,sy,light,h))return false;
+            r.cardV+=2;return true;
+        }
+#endif
         if(!stone.fits(fixed?12:6))return false;
         float l=t.l*sx,b=t.b*sy,a=t.r*sx,c=t.h*sy;
         float dx=rightX,dz=rightZ;
@@ -255,10 +293,31 @@ struct Frame {
             }
         }
     }
-    void draw(const Surface& surf,const Cache& media){
+#if H18_MODE>=4
+#include "walk18.inc"
+#endif
+    void draw(const Surface& surf,const Cache& media
+#if H18_MODE>=5
+        ,const Shot& shot
+#endif
+    ){
         U t=tx::stamp();
         leaves.used=stone.used=0;r={};
         clip=surf.clip;rightX=-float(surf.dz);rightZ=float(surf.dx);
+#if H18_MODE>=3
+        sprites.begin(clip);
+#if H18_MODE>=5
+        ax=float(shot.px)-clip.x;az=float(shot.pz)-clip.z;ay=shot.actorY+1.f-clip.y;
+        invLine=1.f/(ax*ax+az*az+.01f);
+        const float* p=tx::view.core.renderer3D.getProjection().data;
+        float adjust=(-p[5]/p[0]-1.f)*.57735027f;
+        for(int i:{0,1}){
+            clip.p[i].x+=adjust*sprites.wx;
+            clip.p[i].y+=adjust*sprites.wy;
+            clip.p[i].z+=adjust*sprites.wz;
+        }
+#endif
+#endif
         landmarks();
         for(int i=0;i<51;i++){
             const auto& slot=media.slots[i];U key=slot.key;
@@ -266,12 +325,20 @@ struct Frame {
             I l=level(key),x=ix(key)*(128<<l),z=iz(key)*(128<<l);
             const auto& v=covers18[i];
             if(!l)herbs(slot,v,x,z);
+#if H18_MODE>=4
+            else if(l==2)walk<true>(v,key,i,l,x,z,0,H18_EDGE_R);
+#else
             else if(l==2)layer<true>(v,l,x,z,0,H18_EDGE_R);
+#endif
             else if(l>=4){
                 float lower=l==4?H18_EDGE_R:l==5?H18_MED_R:H18_HIGH_R;
                 float upper=l==4?H18_MED_R:l==5?H18_HIGH_R:H18_FAR_R;
                 upper=std::min(upper,float(H18_FAR_R));
+#if H18_MODE>=4
+                if(lower<upper)walk<false>(v,key,i,l,x,z,lower,upper);
+#else
                 if(lower<upper)layer<false>(v,l,x,z,lower,upper);
+#endif
             }
         }
         U prepared=tx::stamp();
@@ -281,6 +348,9 @@ struct Frame {
         r.submit=tx::stamp()-prepared;
     }
     void release(){
+#if H18_MODE>=3
+        sprites.send(stone.texture,r);
+#endif
         leaves.release();stone.release();
     }
     void record(U k,bool active){

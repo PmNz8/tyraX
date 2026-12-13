@@ -99,7 +99,7 @@ U plant(int i,int j){
         float rock=(c.material==2?.27f:c.material==1?.11f:c.material==3?.068f:.009f)+.30f*rubble;
         if(randAt(i,j,6)<rock){
             if(!(clearance[k]&4)&&c.material!=0&&a<.065f+.24f*rubble)
-                model=t<.36f?s::Ledge:t<.61f?s::Spire:s::Cliff;
+                model=c.material==1&&h<420&&t<.39f?s::Ledge:t<.56f?s::Spire:s::Cliff;
             else model=t<.22f?s::Crag:t<.40f?s::Shale:t<.62f?s::Granite:t<.81f&&h<610?s::Moss:s::Basalt;
         }else if(c.material<=1&&h<603&&randAt(i,j,7)<(.13f+.27f*patch+.13f*dew)*(c.material==1?.55f:1)*stable){
             if(a<.14f&&forest>.30f)model=t<.6f||clearance[k]&4?s::Stump:s::Log;
@@ -120,7 +120,7 @@ B micro(int x,int z){
     float f=randAt(x,z,20);
     int id=0;
     if(!c.material&&height[k]<605.f){
-        if(f>.15f+.82f*m)return 0;
+        if(f>.35f+.72f*m)return 0;
         id=(r>>24)<28?2:(r>>24)<81?3:1;
     }else if(c.material==1||c.material==2){
         if(f>.045f+.38f*m)return 0;
@@ -128,6 +128,7 @@ B micro(int x,int z){
     }
     return B(id+((id&&light[k].visibility<128)?4:0));
 }
+#include "shade18.inc"
 // A stand is a summary of actual stems or tall crags. It is not planted
 // a second time. Sparse stands retain the individual crown's size.
 U stand(int i,int j,int side){
@@ -144,7 +145,7 @@ U stand(int i,int j,int side){
     for(int b=0;b<n;b++)for(int a=0;a<n;a++){
         int x=i*n+a,z=j*n+b;
         U p=sites[z*grid+x];U id=(p>>16)&31;
-        if(s::tall(id)||s::outcrop(id)){
+        if(s::tall(id)||id==s::Spire||id==s::Cliff){
             U r=s::hash(x,z);
             int kind=id==s::Fir?3:id==s::Oak||id==s::Birch?1:id==s::Spruce?2:id<=s::Snag?0:id==s::Spire?5:4;
             (kind>=4?rocks:trees).add(kind,a*8+s::offset(r),b*8+s::offset(r>>5),p);
@@ -156,8 +157,19 @@ U stand(int i,int j,int side){
     int id=int(std::max_element(p.id,p.id+6)-p.id);
     // Reserve 6 bits for the population. At 128 m each step represents 4.
     U count=n==16?(p.n+3)/4:p.n;
-    U u=std::min(7u,U(p.x*inv*8/side)),v=std::min(7u,U(p.z*inv*8/side));
-    U y=U(p.y*inv*4+.5f),sun=U(p.light*inv*(7.f/15)+.5f);
+    // Centre in an irregular part of the footprint. A centroid alone
+    // converges to a regular row as the number of stems goes up.
+    auto cell=[&](float v,U k){
+        float shift=p.n>1?(randAt(i,j,k)-.5f)*(p.n>=5?4.7f:2.f):0.f;
+        return U(std::clamp(int(v*inv*8/side+shift),0,7));
+    };
+    U u=cell(p.x,7+side),v=cell(p.z,13+side);
+    float x=(i+(float(u)+.5f)*.125f)*side,z=(j+(float(v)+.5f)*.125f)*side;
+    int k=indexOf(x,z);
+    if(clearance[k]&4)return 0;
+    float base=surface(x,z);
+    // The local height, not the group's mean height halfway up a cliff.
+    U y=U(base*4+.5f),sun=U(p.light*inv*(7.f/15)+.5f);
     U sz=U(p.size*inv*(3.f/7)+.5f);
     return y|(u<<12)|(v<<15)|(sun<<18)|(U(id)<<21)|(std::min(63u,count)<<24)|(sz<<30);
 }
@@ -203,6 +215,7 @@ void bundle(const std::string& src,const std::string& out,int workers){
                 Page& p=batch[i];std::memcpy(p.parent,staging.data()+18432*i,18432);
                 U head[4];std::memcpy(head,p.parent,16);
                 check(head[2]==U((l<<24)+(j<<12)+i),"Page key");
+                retint(p.parent,l,i,j,l<=2?16<<(2*l):0);
                 if(l==1||l==3)return;
                 int at=18424-(l==6?128:512);
                 int tail=16916+(l<=2?16<<(2*l):0)+2*(head[3]&65535);
@@ -235,14 +248,14 @@ void bundle(const std::string& src,const std::string& out,int workers){
 }
 }
 int main(int argc,char** argv){
-    check(argc==7,"world18 MASTER FIELD ALBEDO PATHS ORIGINAL DEST");
+    check(argc==8,"world18 MASTER FIELD ALBEDO PATHS ORIGINAL DEST PALETTE");
     std::string out=std::string(argv[6])+"/";
     elapsed("Begin");height.resize(pixels);light.resize(pixels);albedo.resize(pixels);
     load(argv[1],height);load(argv[2],light);load(argv[3],albedo);keepClear(argv[4]);
     elapsed("Inputs");sites.resize(grid*grid);
     parallel(grid,8,[&](int v){for(int u=0;u<grid;++u)sites[v*grid+u]=plant(u,v);});
     save(out+"sites.bin",sites);
-    elapsed("Sites");
+    elapsed("Sites");shade(argv[7]);elapsed("Dapple");
     bundle(argv[5],out,8);
     elapsed("Complete");
 }

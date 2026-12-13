@@ -62,3 +62,17 @@ Replace oak by crowns or open. For GS readback use the separate label suffix `-n
 | Settlement departure | 8.382 | 11.339 | 10.542 |
 
 Neither is a release candidate. The fixed crosses improve some high angles but amplify geometry and overdraw. Both have rows of distant crowns and groups floating on steep terrain. The B01 live oak workload spends 3.49 ms just gathering and emitting the scene streams. Screen-space emission, spatial reuse, coverage and contact deserve separate trials. The standard Tyra particle billboard expands one center in VU1 but samples the full texture. The required per-instance atlas rectangles are not supported by that program.
+
+### Direct submission, locality and coverage
+
+Mode 3 projects a rectangle from the live projection, uses the parent's reversed depth and fog and sends an atlas UV pair, colour and two XYZF vertices through the GIF. A separate Path 3 FINISH accounts for its tail. This avoids expanding six positions, colours and STs for distant coverage. Mode 4 caches 384 recently decoded blocks. Lookup compares the full key and part before reuse. No handle pins terrain and a miss decodes exactly the same recipe. Reuse produced identical RGBA for all twelve readbacks and the same motion signatures in all 660 moving frames of the three short comparisons. Prepared frames in the initial hold can issue and retire IO on different frames.
+
+| Mean service in motion, ms | C01 · mode 3 | D01 · mode 4 | Dlow 1,200 m | Dmax 4,096 m |
+| --- | ---: | ---: | ---: | ---: |
+| Oak | 10.430 | 9.841 | — | — |
+| Crowns | 9.636 | 9.012 | 8.777 | 9.328 |
+| Open | 9.575 | 9.502 | 9.161 | 10.389 |
+
+Use `C01:light17:3:draft2:atlas1:STONE=7200` or change the experiment label and mode. Append `:FAR_R=1200` or `:FAR_R=4096:PEAK_R=4096` for the range screen. Recreate draft2 and atlas1 with the recipes at 31e911e7. Dmax projects real extra coverage but also emphasizes the initial floating walls.
+
+Mode 5 uses draft3 and atlas2 with compact rocky outcrops, irregular group positions, narrower lower trunks and a foreground cutaway. Instead of the initial centroid height, stand anchors sample the local surface. The optional darkening in the new authoring pass uses only existing palette entries at the same sample on every level, with the original height, light, horizon anchors and material classes. It attenuates elongated crown shadows where the mountain already blocks the southern sun. Use `E01:light17:5:draft3:atlas2:STONE=7200 dvd:E01:opt3`. Its opaque silhouettes are much less regular, but translucent foreground meshes still write depth before distant cards and can punch holes through the forest. Do not select E01.

@@ -9,7 +9,7 @@ def capture(shape,texture,size,yaw):
     p,uv,light,norm=shape
     right=p[:,0]*math.cos(yaw)-p[:,2]*math.sin(yaw)
     depth=p[:,2]*math.cos(yaw)+p[:,0]*math.sin(yaw)
-    y=p[:,1]+depth*.085
+    y=p[:,1]+depth*(.22 if texture.shape[0]==256 else .105)
     n=size*4
     x0,x1=right.min(),right.max()
     y0,y1=y.min(),y.max()
@@ -73,25 +73,30 @@ def herbs(i,size):
 def group(cards,species,variant):
     # Stored in 64 by 32 pixels, but with a metric aspect ratio per group.
     rng=random.Random(509+variant+species*31);r=rng.uniform
-    n=(1,3,7,15)[variant]
-    sources=((2,3,2,1),(4,5,4,4),(1,1,3,2),(6,6,6,6),(20,21,20,19),(19,20,19,19))[species]
-    extent=(0,12,23,30)[variant]
+    n=((1,2,3,5) if species>=4 else (1,3,6,13))[variant]
+    sources=((2,3,2,1),(4,5,4,4),(1,1,3,2),(6,6,6,6),(20,19,20,19),(19,20,19,19))[species]
+    extent=((0,6,9,13) if species>=4 else (0,11,22,32))[variant]
     span=extent+(14 if species in (1,4) else 10)
-    bottom=(-6 if species>=4 else -2.25)
-    top=(20,15,20,12,13,15)[species]
+    bottom=(-7 if species>=4 else -4.25)
+    top=(23,20,23,16,15,17)[species]
     m=4
     out=Image.new('RGBA',(64*m,32*m))
     for k in range(n):
         tile,(x0,y0,x1,y1)=cards[rng.choice(sources) if n>1 else sources[0]]
-        scale=r(.84,1.13) if n>1 else 1
-        x=0 if n==1 else (k/(n-1)-.5)*extent+r(-1.6,1.6)
-        y=r(-.85,.85) if n>1 else 0
+        scale=r(.76,1.21) if n>1 else 1
+        # A strip of equal-height crowns reads as a rail in flight.
+        row=(k*7)%n if n!=7 else (k*3)%n
+        x=0 if n==1 else (row/(n-1)-.5)*extent+r(-1.45,1.45)
+        y=(.5-k/max(1,n-1))*min(8,n*.67)+r(-1.15,1.15) if n>1 else 0
+        if species>=4:y=min(y,.5)-.55
         if rng.randrange(2):tile=tile.transpose(Image.Transpose.FLIP_LEFT_RIGHT);x0,x1=-x1,-x0
         l=round((.5+(x+x0*scale)/span)*out.width)
         t=round((top-y-y1*scale)/(top-bottom)*out.height)
         width=round((x1-x0)*scale/span*out.width)
         height=round((y1-y0)*scale/(top-bottom)*out.height)
-        out.alpha_composite(tile.resize((width,height),Image.Resampling.BILINEAR),(l,t))
+        part=np.array(tile.resize((width,height),Image.Resampling.BILINEAR))
+        part[:,:,:3]=np.clip(part[:,:,:3]*(r(.83,1.16) if n>1 else 1),0,255)
+        out.alpha_composite(Image.fromarray(part),(l,t))
     return out.resize((64,32),Image.Resampling.BOX),(-span*.5,bottom,span*.5,top)
 
 def sheet(shapes,raw,out):
@@ -117,7 +122,7 @@ def sheet(shapes,raw,out):
             x,y,n=384+32*(u%4),32*(u//4),32
         if i>=23:card=herbs(i,n)
         else:
-            angle=.23 if i in (3,13,20,21) else .62
+            angle=.23 if i in (3,13) else .62
             card=capture(shapes[i,0],raw[1 if 14<=i<=21 else 0],n,angle)
         cards[i]=card
         place(x,y,card)

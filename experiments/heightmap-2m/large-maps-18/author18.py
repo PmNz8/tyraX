@@ -14,9 +14,9 @@ def author(folder):
     if (folder/'pages64.bin').exists():raise FileExistsError(folder)
     exe=host_tool('world18',folder)
     inputs=(MASTER,BAKE/'field.bin',BAKE/'albedo.bin',paths(folder),BAKE/'full/pages64.bin')
-    clock=measure([exe,*inputs,folder])
+    clock=measure([exe,*inputs,folder,BAKE/'full/palette.bin'])
     print(clock,flush=True)
-    pack=dict(tool=entry(exe),source={n:entry(HERE/n) for n in ('seed18.hpp','world18.cpp')},
+    pack=dict(tool=entry(exe),source={n:entry(HERE/n) for n in ('seed18.hpp','world18.cpp','shade18.inc')},
               outputs={n:entry(folder/n) for n in ('sites.bin','pages64.bin','clear.txt')})
     save(folder/'author18.json',pack)
     save(folder/'host18.json',clock)

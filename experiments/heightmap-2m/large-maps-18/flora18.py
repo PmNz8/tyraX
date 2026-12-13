@@ -90,6 +90,14 @@ def library():
                 p-=origin
                 p*=np.array([scale,target/h,scale])
                 t=p[:,1]/target
+                if 1<=i<=7:
+                    # Keep branch joins, slim the base of the otherwise
+                    # two-metre trunks when scaled into dragon space.
+                    trunk=(uv*4).astype(int)@np.array([1,4])==bark[i-1]
+                    f=np.clip((t-.05)/.32,0,1)
+                    factor=.62+.38*f*f*(3-2*f)
+                    p[trunk,0]*=factor[trunk]
+                    p[trunk,2]*=factor[trunk]
                 # Extend the bottom, keeping crown and shoulder elevations independent of LOD.
                 if family==STONE:
                     p[:,1]-=target*(.09+.30*np.maximum(0,1-t*3.1))
