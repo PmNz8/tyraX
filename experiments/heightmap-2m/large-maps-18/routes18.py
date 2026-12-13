@@ -11,6 +11,22 @@ SHOTS=[
     ('open',19449.5,13324.25,0,18,10,1,720),
     ('birch',28442,22662,3,14,15,1,690),
     ('valley',28512,22500,6,14,93,1,810),
+    ('marketspin',20593,13204,39,12,8,.35,1020),   # 108
+    ('downspin',20584,13206,151,46,87,.43,1020),
+    ('oakland',23040,14463.75,0,24,64,1,1350),
+    ('warpturn',19162,13228,14,9,10,1,870),
+    ('oak20',23036,14467,1,11,15,1,1240),
+    ('oak40',23036,14467,1,11,15,1,1240),
+    ('meadow',24164,7552,4,10,2,1,830),
+    ('talus',6016,4476,90,17,18,.54,750),
+    ('treeline',8045,14720,15,7,9,.70,790),
+    ('frost',16256,13892,84,17,16,.47,795),
+    ('hillfort',21347,13267,-11,15,11,1,980),
+    ('firtwist',18560,4479,9,35,17,.4,938),
+    ('secturn',23039.875,14335.875,46,12,12,1,980),
+    ('thorn',19156,13226,14,16,2,1,1090),
+    ('pineview',18320,4464,8,1,7,.35,900),
+    ('flight',19144,4866,9,12,96,1,1183),
 ]
 TRIPS={q[0]:(98+i,q[-1]) for i,q in enumerate(SHOTS)}
 
@@ -18,5 +34,30 @@ def install(units,change):
     data=units['routes16.hpp'].decode()
     slots=['        {'+', '.join(map(str,q[1:-1]))+'},' for q in SHOTS]
     data=change(data,'    };\n    I t=0,warm=0;','\n'.join(slots)+'\n    };\n    I t=0,warm=0;')
+    data=change(data,'        p.legs=k/90;p.drive(dt,f,0,turn,look,toggle,false,true,rise);','''        bool fastChange=false;
+        if(route==108||route==109||route==119){
+            turn=k<220?1.:k<515?-1.:k<733?1.:0;
+            if(route==109)look=k<139?.113:k<435?-.134:k<684?.086:0;
+            f=k<123||k>=472?.49:0.;
+        }else if(route==110){
+            rise=k<188?-1:0;toggle=k==193||k==684;
+            if(k>=699&&k<958)rise=1;
+            f=k<196?.82:k<657?1.:k<785?.26:.95;
+            look=k<213?-.053:k>=730&&k<990?.079:0;
+            turn=k>=257&&k<384?.25:k>=451&&k<601?-.21:0;
+        }else if(route==111){
+            // The pad adds the stick and digital horizontal inputs.
+            turn=k<84||(k>=296&&k<405)?1.86:k>=112&&k<259?-1.86:0;
+        }else if(route==112)fastChange=k==0;
+        else if(route==118){
+            turn=k>=192&&k<375?.39:k>=474&&k<690?-.5:0;
+            rise=k>=250&&k<427?1:0;
+        }else if(route==120){
+            f=(k/112)%2==0?1.:-1.;
+            turn=(k/105)%2==0?.79:-.79;
+        }else if(route==121){
+            turn=k>=184&&k<318?.78:k>=478&&k<623?-.73:0.;
+        }
+        p.legs=k/90;p.drive(dt,f,0,turn,look,toggle,fastChange,true,rise);''')
     units['routes16.hpp']=data.encode()
     units['game.cpp']=change(units['game.cpp'].decode(),'if(route>97||',f'if(route>{97+len(SHOTS)}||').encode()

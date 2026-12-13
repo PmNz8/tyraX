@@ -3,6 +3,8 @@ from paths18 import *
 import run17,lab16,routes18,stats16
 import gzip,shutil
 
+for name in set(lab16.ROUTES).intersection(routes18.TRIPS):
+    lab16.ROUTES[name+'17']=lab16.ROUTES[name]
 lab16.ROUTES.update(routes18.TRIPS)
 def job(disk,arm,*labels):
     ref=disk=='original'

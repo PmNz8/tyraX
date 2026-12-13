@@ -1,10 +1,18 @@
 // Camera-independent recipes for recently traversed 4 x 4 blocks. The index
 // is a hint only. Check both the full world key and local block on every hit.
 // No speculative reads or delayed jobs. A miss rebuilds from that same slot.
+#if H18_MODE>=7
+#include "cloud18.inc"
+static const Tile18* cutouts;
+#endif
 struct Plant18 {
     float x,y,z,size;
     U word,hash;
     float width,light;
+#if H18_MODE>=7
+    Form icon;
+    Transition change;
+#endif
 };
 struct District {
     U key,part;
@@ -12,7 +20,7 @@ struct District {
     Plant18 p[16];
 };
 struct Directory {
-    static constexpr int Capacity=384;
+    static constexpr int Capacity=H18_MODE>=7?300:384;
     H hints[51][256];
     District cache[Capacity];
     I next;
@@ -67,6 +75,25 @@ struct Directory {
                 }
 #endif
             }
+#if H18_MODE>=7
+            U kind=(p>>21)&7,count=((p>>24)&63)*(l==6?4:1);
+            U vsize=count<2?0:count<5?1:count<10?2:3;
+            U id=individual?((p>>16)&31u):26+4*kind+vsize;
+            const auto& t=cutouts[id];
+            bool flip=h&16384;
+            float w=individual?out.size:out.width;
+            auto& g=out.icon;
+            g.left=(flip?-t.r:t.l)*w;g.right=(flip?-t.l:t.r)*w;
+            g.top=t.h*out.size;g.bottom=t.b*out.size;
+            U x0=U(t.s*8192),x1=U(t.u*8192);
+            g.uv0=(U(t.t*4096)<<16)|(flip?x1:x0);
+            g.uv1=(U(t.v*4096)<<16)|(flip?x0:x1);
+            g.rgb=U(out.light*.974f)*0x10101u;
+            g.cutoff=individual&&!s::tall(id)&&!s::outcrop(id)?
+                square((id>=s::Granite&&id<=s::Crag?75.f:52.f)+.12f*((h>>16)&255u)):1e10f;
+            out.change.lowerSq=individual?0:square(reach(out.x,out.z,l,side));
+            out.change.upperSq=l==6?square(H18_FAR_R):square(reach(out.x,out.z,individual?4:l+1,individual?32:2*side));
+#endif
         }
         return row;
     }

@@ -1,4 +1,7 @@
     template<bool individual> void walk(const Cover18& cover,U key,I slot,I l,I ox,I oz,float lower,float upper){
+#if H18_MODE>=7
+        lower*=.704f;upper=l==6?upper:std::min(upper*1.35f,float(H18_FAR_R));
+#endif
         float u=clip.x-ox,v=clip.z-oz;
         const I side=s::side(l),block=4*side;
         if(u<-upper||v<-upper||u>side*64+upper||v>side*64+upper)return;
@@ -23,6 +26,14 @@
                 float dx=q.x-clip.x,dz=q.z-clip.z;
                 float dst=dx*dx+dz*dz;
                 if(dst>hiSq||(!individual&&dst<=loSq))continue;
+#if H18_MODE>=7
+                float weight=1.f;
+                if(l!=6&&dst>q.change.upperSq*.8f)
+                    weight=coverage(dst,q.change.upperSq);
+                if(!individual&&dst<q.change.lowerSq*1.2f)
+                    weight*=1.f-coverage(dst,q.change.lowerSq);
+                if(weight<(.5f+H18_ALPHA)*(1.f/128))continue;
+#endif
                 U p=q.word,h=q.hash;
                 float dy=q.y-clip.y;
                 float worldX=q.x-16384.f,worldZ=q.z-16384.f;
@@ -30,32 +41,45 @@
                     U id=(p>>16)&31u;
                     bool tree=s::tall(id),rock=s::outcrop(id);
                     float d3=dst+dy*dy;
+#if H18_MODE>=7
+                    if(d3>q.icon.cutoff)continue;
+#else
                     if(!(tree||rock)&&d3>square((id>=s::Granite&&id<=s::Crag?75.f:52.f)+.12f*((h>>16)&255u)))continue;
+#endif
                     float metric=d3*q.width;
                     bool ok;
-                    if(metric<square((tree||rock)?25.f:19.f)){
+                    if(metric<square((tree||rock)?H18_TREE:H18_UNDER)){
                         if(!visible(dx,dy+((tree||rock)?5.f:1.f),dz,(tree||rock?16.f:5.f)*q.size))continue;
-                        I lod=metric<square(9.f)?0:metric<square(15.f)?1:2;
+                        I lod=metric<square(H18_HIGH)?0:metric<square(H18_MID)?1:2;
                         float c=sn[((h>>11)+4)&15],sine=sn[(h>>11)&15];
                         if(id>=s::Granite&&id<=s::Ledge)
                             ok=object(stone,id,lod,worldX,q.y,worldZ,q.size,c,sine,q.light);
                         else ok=object(leaves,id,lod,worldX,q.y,worldZ,q.size,c,sine,q.light);
                         if(!ok){++r.overflow;ok=card(id,worldX,q.y,worldZ,q.size,q.size,q.light,h,false);}
                     }else{
+#if H18_MODE>=7
+                        if(!sprites.project(q,dx,dy,dz,weight,r))continue;
+                        ok=true;
+#else
                         if(!visible(dx,dy+((tree||rock)?5.f:1.f),dz,(tree||rock?16.f:5.f)*q.size))continue;
                         ok=card(id,worldX,q.y,worldZ,q.size,q.size,q.light,h,false);
+#endif
                     }
                     if(!ok){++r.overflow;continue;}
                     ++r.plants[tree?0:rock?1:2];
                     if(tree){r.farTree=std::max(r.farTree,dst);++r.tree;}
                     if(rock){r.farRock=std::max(r.farRock,dst);++r.rock;}
                 }else{
-                    if(!visible(dx,dy+6.f,dz,side*.88f+15.f))continue;
                     U kind=(p>>21)&7,count=((p>>24)&63)*(l==6?4:1);
+#if H18_MODE>=7
+                    if(!sprites.project(q,dx,dy,dz,weight,r))continue;
+#else
+                    if(!visible(dx,dy+6.f,dz,side*.88f+15.f))continue;
                     U variant=count<2?0:count<5?1:count<10?2:3;
                     if(!card(26+kind*4+variant,worldX,q.y,worldZ,q.width,q.size,q.light,h,false)){
                         ++r.overflow;continue;
                     }
+#endif
                     ++r.stands[l-4];r.clusters[l-4]+=count;
                     if(kind<4){r.tree+=count;r.farTree=std::max(r.farTree,dst);}
                     else{r.rock+=count;r.farRock=std::max(r.farRock,dst);}

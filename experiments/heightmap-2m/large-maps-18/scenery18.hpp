@@ -34,6 +34,25 @@ template<int N> struct Batch:Stream<N> {
     using Parent::bags;using Parent::pos;using Parent::uv;using Parent::used;
     alignas(64) Record tint[N];
     Tyra::StaPipColorBag colour[Parent::count];
+#if H18_MODE>=6
+    // Reuse only from the same mesh at the same offset in the immediately
+    // preceding publication. All fields affect either the positions or tint.
+    struct Identity {
+        int start;
+        U model;
+        float x,y,z,scale,c,s,light,alpha;
+    };
+    Identity prior[128];
+    int written,last;
+    void reset(){last=written;written=0;used=0;}
+    bool retain(Identity q){
+        if(written>=128)return false;
+        int i=written++;
+        auto& p=prior[i];
+        if(i<last&&std::memcmp(&q,&p,sizeof(q))==0)return true;
+        p=q;return false;
+    }
+#endif
     void create(const B* p,const B* palette,const char* name,U w,U h){
         Tyra::TextureBuilderData data;
         data.name=name;data.width=w;data.height=h;
@@ -74,10 +93,10 @@ constexpr float sn[16]={0,.38268343f,.70710678f,.92387953f,1,.92387953f,.7071067
 inline float square(float x){return x*x;}
 constexpr bool crossed=H18_MODE==1;
 #if H18_MODE>=3
-#include "sprites18.inc"
 #if H18_MODE>=4
 #include "district18.inc"
 #endif
+#include "sprites18.inc"
 #endif
 struct Frame {
 #if H18_MODE>=3
@@ -106,6 +125,16 @@ struct Frame {
         return 12.f+116.f*(t*t*(3-2*t));
     }
 #endif
+#if H18_MODE>=6
+    struct Foreground {
+        U id;
+        I level;
+        float x,y,z,size,cx,sx,light,d;
+    };
+    Foreground later[48];
+    int deferred;
+    bool finalPass;
+#endif
     void init(){
         const U* header=reinterpret_cast<const U*>(scenery18);
         assert(header[0]==0x1838424c&&header[2]==34&&header[4]>=50);
@@ -120,6 +149,9 @@ struct Frame {
         tiles=reinterpret_cast<const Tile18*>(p);p=advance(p,header[4]*sizeof(Tile18));
 #if H18_MODE>=3
         sprites.init(tiles,header[4]);
+#if H18_MODE>=7
+        cutouts=tiles;
+#endif
 #endif
         points=reinterpret_cast<const Vertex*>(p);
         assert(advance(p,header[3]*sizeof(Vertex))==scenery18End);
@@ -137,7 +169,21 @@ struct Frame {
         float alpha=(s::tall(id)||s::outcrop(id))?
             cutaway(x,y,z,models[id].radius*size,models[id].high*size):128.f;
 #endif
+#if H18_MODE>=6
+        if(!finalPass&&alpha<127.99f&&deferred<48){
+            auto& o=later[deferred++];
+            o={id,level,x,y,z,size,cx,sx,light,square(x-sprites.cx)+square(z-sprites.cz)};
+            return true;
+        }
+#endif
         if(!b.fits(count))return false;
+#if H18_MODE>=6
+        if(b.retain({b.used,U(id*4+level),x,y,z,size,cx,sx,light,alpha})){
+            b.used+=count;
+            ++r.lod[level];r.meshV+=count;
+            return true;
+        }
+#endif
         const auto* src=points+h[0];
         cx*=size;sx*=size;
         float arg=light*(1.f/127.f)/size;
@@ -302,7 +348,12 @@ struct Frame {
 #endif
     ){
         U t=tx::stamp();
-        leaves.used=stone.used=0;r={};
+#if H18_MODE>=6
+        leaves.reset();stone.reset();deferred=0;finalPass=false;
+#else
+        leaves.used=stone.used=0;
+#endif
+        r={};
         clip=surf.clip;rightX=-float(surf.dz);rightZ=float(surf.dx);
 #if H18_MODE>=3
         sprites.begin(clip);
@@ -341,15 +392,45 @@ struct Frame {
 #endif
             }
         }
+#if H18_MODE>=6
+        // First the whole opaque grove. A foreground cutaway can only
+        // blend over already-drawn vegetation, never punch a hole in it.
+        finalPass=true;
+        for(int i=1;i<deferred;i++){
+            Foreground v=later[i];int j=i;
+            while(j&&later[j-1].d<v.d){later[j]=later[j-1];--j;}
+            later[j]=v;
+        }
+        for(I i=0;i<deferred;++i){
+            auto& v=later[i];
+            auto submit=[&](auto& b){
+                if(!object(b,v.id,v.level,v.x,v.y,v.z,v.size,v.cx,v.sx,v.light))++r.overflow;
+            };
+            if(s::tall(v.id))submit(leaves);
+            else submit(stone);
+        }
+#endif
         U prepared=tx::stamp();
         r.project=prepared-t;
+#if H18_MODE<6
         leaves.draw(r);stone.draw(r);
         tx::pipe.core.flushDeferred();
         r.submit=tx::stamp()-prepared;
+#endif
     }
     void release(){
 #if H18_MODE>=3
         sprites.send(stone.texture,r);
+#endif
+#if H18_MODE>=6
+        if(leaves.used||stone.used){
+            U t=tx::stamp();
+            stone.draw(r);leaves.draw(r);
+            tx::pipe.core.flushDeferred();
+            Tyra::Vif1Queue::drain();
+            tx::view.core.sync.align3D();
+            r.submit+=tx::stamp()-t;
+        }
 #endif
         leaves.release();stone.release();
     }

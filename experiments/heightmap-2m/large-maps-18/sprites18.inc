@@ -60,6 +60,9 @@ struct Sprites {
         q[2].dw[1]=0;
         return true;
     }
+#if H18_MODE>=7
+#include "fast18.inc"
+#endif
     void send(Tyra::Texture* texture,Report& r){
         if(!count)return;
         U start=tx::stamp();
@@ -81,7 +84,7 @@ struct Sprites {
         p[2].dw[1]=GS_REG_TEX1_1;
         p[3].dw[0]=GS_SET_TEST(1,6,H18_ALPHA,0,0,0,1,2);
         p[3].dw[1]=GS_REG_TEST_1;
-        p[4].dw[0]=GS_SET_PRIM(6,0,1,1,0,0,1,0,0);
+        p[4].dw[0]=GS_SET_PRIM(6,0,1,1,(H18_MODE>=7&&H18_BLEND),0,1,0,0);
         p[4].dw[1]=GS_REG_PRIM;
         p[5].dw[0]=GIF_SET_TAG(count,0,0,0,GIF_FLG_REGLIST,6);
         p[5].dw[1]=0xf43431u;
