@@ -4,7 +4,7 @@ import build18,build17,campaign18
 from campaign18 import BASELINES,WITNESS,MINIMAL
 WORLD='draft6'
 ART='atlas10'
-MODE='19'
+MODE='20'
 KNOBS='STONE=3456 LEAF=5616 TREE=21 MID=13 HIGH=7 UNDER=15 EDGE_R=149 MED_R=450 HIGH_R=1020 FAR_R=3420 ALPHA=39 PEAK_R=4096 ORDER=2'.split()
 TARGETS={v:k for k,v in {**MINIMAL,**BASELINES,**WITNESS}.items()}
 TARGETS.update(woods18='light17',control18='light17',loop18='light17',loopC='light17',bandsOn='light17',bandsOff='light17')

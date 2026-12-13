@@ -42,6 +42,9 @@ def inject(units,params):
         for name in ('walk18.inc','district18.inc'):units[name]=(HERE/name).read_bytes()
     if params['MODE']>=3:units['sprites18.inc']=(HERE/'sprites18.inc').read_bytes()
     media(units)
+    if params['MODE']>=20:
+        from cadence18 import install20
+        install20(units)
     code=''.join(f'#define H18_{key} {int(value)}\n' for key,value in sorted(params.items()))
     units['config.hpp']=code.encode()+units['config.hpp']
     g=units['game.cpp'].decode()

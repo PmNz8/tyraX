@@ -24,7 +24,8 @@ def static():
     assert b['queued17'] and b['logger']==b['validation']==0
     assert b['material17']==before['material17'] and b['input']==before['input']
     changed=[k for k in before['source']if before['source'][k]!=b['source'][k]]
-    assert sorted(changed)==['config.hpp','dvd.hpp','game.cpp','residency.hpp']
+    assert sorted(changed)==['budget.hpp','config.hpp','dvd.hpp','game.cpp','morph17.inc',
+                             'numbers.hpp','page17.inc','residency.hpp','surface.hpp']
     other=doc(base/'builds/play17/map.json')['sizes']
     lens=doc(RESULTS/'play18/map.json')['sizes']
     ref=doc(SOURCE17/'results/qcheck17.json')['memory']
