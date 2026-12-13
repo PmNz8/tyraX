@@ -172,6 +172,9 @@ struct Frame {
         U id;
         I level;
         float x,y,z,size,cx,sx,light,d;
+#if H18_MODE>=19
+        float skirt;
+#endif
     };
     Foreground later[48];
     int deferred;
@@ -237,6 +240,21 @@ struct Frame {
 #if H18_MODE>=5
         float alpha=(s::tall(id)||s::outcrop(id))?
             cutaway(x,y,z,models[id].radius*size,models[id].high*size):128.f;
+#if H18_MODE>=19
+        if(id<26&&alpha==128.f&&!s::tall(id)&&!s::outcrop(id)&&id!=s::Shale){
+            // Short ledges and shrubs can also hide the walking actor.
+            // Keep ground contact visible under low stems. Fade smoothly
+            // near the line of sight, without changing collision or camera.
+            float dx=x-sprites.cx,dz=z-sprites.cz;
+            float u=std::clamp((dx*ax+dz*az)*invLine,0.f,1.f);
+            float above=(clip.y+ay*u-y-models[id].high*size+.08f);
+            if(above<1.12f){
+                float across=square(dx-u*ax)+square(dz-u*az);
+                float t=std::clamp(std::max(above*.89f,across/square(models[id].radius*size*.93f+1.03f)-.15f),0.f,1.f);
+                alpha=8.f+120.f*t*t*(3.f-2.f*t);
+            }
+        }
+#endif
 #if H18_MODE>=10
         if(id>=26){
             // A summit is a non-colliding decoration. Remove the wall
@@ -258,7 +276,11 @@ struct Frame {
 #if H18_MODE>=6
         if(!finalPass&&alpha<127.99f&&deferred<48){
             auto& o=later[deferred++];
-            o={id,level,x,y,z,size,cx,sx,light,square(x-sprites.cx)+square(z-sprites.cz)};
+            o={id,level,x,y,z,size,cx,sx,light,square(x-sprites.cx)+square(z-sprites.cz)
+#if H18_MODE>=19
+                ,skirt
+#endif
+            };
             return true;
         }
 #endif
@@ -449,7 +471,15 @@ struct Frame {
             if(d+square(y-clip.y)>limit*limit||!visible(dx,y-clip.y,dz,3.f))continue;
             U id=((kind-1)&3)==3?U(s::Shale):s::Grass+((kind-1)&3);
             float size=s::size(h>>20)*(id==s::Shale?.46f:1.f);
-            if(!card(id,x+ox-16384.f,y,z+oz-16384.f,size,size,kind>4?72.f:125.f,h,crossed||d<81)){
+            float sun=kind>4?72.f:125.f;
+            float sy=size;
+#if H18_MODE>=19
+            if(id!=s::Shale){
+                sy*=.84f+.00136f*((h>>10)&255);
+                sun*=.85f+.00083f*((h>>14)&255);
+            }
+#endif
+            if(!card(id,x+ox-16384.f,y,z+oz-16384.f,size,sy,sun,h,crossed||d<81)){
                 ++r.overflow;continue;
             }
 #if H5_VALIDATE
@@ -590,7 +620,11 @@ struct Frame {
         for(I i=0;i<deferred;++i){
             auto& v=later[i];
             auto submit=[&](auto& b){
-                if(!object(b,v.id,v.level,v.x,v.y,v.z,v.size,v.cx,v.sx,v.light))++r.overflow;
+                if(!object(b,v.id,v.level,v.x,v.y,v.z,v.size,v.cx,v.sx,v.light
+#if H18_MODE>=19
+                           ,v.skirt
+#endif
+                ))++r.overflow;
             };
             if(s::tall(v.id))submit(leaves);
             else submit(stone);

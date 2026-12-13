@@ -70,6 +70,50 @@ def herbs(i,size):
     scale=(1.61,1.34,1.26)[i-23]
     return a.resize((size,size),Image.Resampling.BOX),(-scale/2,-.12,scale/2,(.60,.67,.92)[i-23])
 
+def wild(i,size):
+    # Three botanical silhouettes instead of an even strip of cut stems.
+    # Their expanded horizontal extents are also used by the road audit.
+    rng=random.Random(3107+i);r=rng.uniform
+    n=size*8
+    out=Image.new('RGBA',(n,n))
+    draw=ImageDraw.Draw(out)
+    def pt(x,y):return round(n*x),round(n*y)
+    def colour(c,t):return tuple(min(255,round(v*t))for v in c)
+    def dot(x,y,d,c):
+        draw.ellipse([pt(x-d,y-d),pt(x+d,y+d)],fill=c)
+    straw=i==25
+    for j in range(5):
+        cx=(.23,.66,.48,.76,.35)[j]
+        cy=r(.86,.95)
+        height=(.56,.84,.68,.44,.49)[j]
+        for k in range(12):
+            dx=r(-.16,.19);x=cx+dx*.53
+            spread=r(.011,.026)
+            y=cy-r(.38,.96)*height
+            tip=min(.964,max(.036,x+dx+r(-.06,.04)))
+            mid=.62*x+.38*tip
+            my=y+(cy-y)*.40
+            light=r(.66,1.30)
+            palette=((137,164,54),(156,161,63),(85,126,42)) if not straw else ((188,139,61),(183,157,86))
+            c=colour(rng.choice(palette),light)
+            draw.polygon([pt(x-spread,cy),pt(mid-spread,my),pt(tip,y),
+                          pt(mid+spread*.33,my),pt(x+spread,cy)],fill=c)
+            if not k%3:
+                draw.line([pt(x,cy),pt(mid,my),pt(tip,y)],colour(c,1.25),3)
+            if i==24 and not k%4:
+                petal=rng.choice(((255,223,150),(250,172,212),(255,237,221)))
+                for a in range(5):
+                    dot(tip+.031*math.cos(1.2566*a),y+.034*math.sin(1.2566*a),.026,petal)
+                dot(tip,y,.023,(255,169,48))
+            if straw and not k%3:
+                draw.polygon([pt(tip-.016,y+.035),pt(tip+.028,y-.080),
+                              pt(tip+.020,y+.028)],fill=(246,200,119))
+    pic=np.array(out.resize((size,size),Image.Resampling.BOX))
+    gain=np.linspace(1.08,.61,size)
+    pic[:,:,:3]=np.clip(pic[:,:,:3]*gain[:,None,None],0,255)
+    w=(1.03,.86,.88)[i-23]
+    return Image.fromarray(pic),(-w,-.18,w,(.91,.96,1.12)[i-23])
+
 def group(cards,species,variant):
     # Stored in 64 by 32 pixels, but with a metric aspect ratio per group.
     rng=random.Random(509+variant+species*31);r=rng.uniform
@@ -130,7 +174,7 @@ def layered(cards,species,variant):
         out.alpha_composite(Image.fromarray(part),(l,t))
     return out.resize((64,32),Image.Resampling.BOX),(-span*.5,low,span*.5,hi)
 
-def sheet(shapes,raw,out,layers=False,mip=False,wood=False):
+def sheet(shapes,raw,out,layers=False,mip=False,wood=False,grass=False):
     def soft_tree(src,n,power):
         leaf=np.array(src.resize((n,n),Image.Resampling.BOX))
         alpha=leaf[:,:,3].astype(float)/255.
@@ -156,7 +200,7 @@ def sheet(shapes,raw,out,layers=False,mip=False,wood=False):
         else:
             u=i-12
             x,y,n=384+32*(u%4),32*(u//4),32
-        if i>=23:card=herbs(i,n)
+        if i>=23:card=(wild if grass else herbs)(i,n)
         else:
             angle=.23 if i in (3,13) else .92 if i in (20,21) else .62
             card=capture(shapes[i,0],raw[1 if 14<=i<=21 else 0],n,angle)

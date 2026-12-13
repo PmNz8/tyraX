@@ -8,6 +8,17 @@ struct Form {
 struct Transition {
     float lowerSq,upperSq;
 };
+inline float lowerWeight(float a,float b){
+#if H18_MODE>=18
+    // Fades are finite and prevalidated. The EE scalar minimum avoids
+    // branching twice for every candidate in a transition belt.
+    float result;
+    asm("min.s %0,%1,%2":"=f"(result):"f"(a),"f"(b));
+    return result;
+#else
+    return std::min(a,b);
+#endif
+}
 inline float edge(int i,int j,int tag,float radius){
     U r=s::hash(i,j,tag);
     return radius*(.78f+.001727f*(r>>24));

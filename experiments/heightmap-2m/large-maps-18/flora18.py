@@ -188,11 +188,11 @@ def coverage(sheet,wood=False):
     table[255,:3]=[69,84,46]
     return dst,table
 
-def build(out,dim,layers=False,mip=False,soft=False,wood=False):
+def build(out,dim,layers=False,mip=False,soft=False,wood=False,grass=False):
     from capture18 import sheet
     out.mkdir(exist_ok=True,parents=True)
     shapes,raw,files=library()
-    spread,coords=sheet(shapes,raw,out,layers,mip,wood)
+    spread,coords=sheet(shapes,raw,out,layers,mip,wood,grass)
     tex,clut=coverage(spread,wood) if soft else indexed(spread)
     src=MODELS/VEG/'Textures'
     flower=src/f'Vegetation{dim}.idx8';rgb=src/'Vegetation.rgba8'
@@ -207,9 +207,10 @@ def build(out,dim,layers=False,mip=False,soft=False,wood=False):
     Image.fromarray(clut[tex]).save(out/'canopy.png')
     summary=dict(input=files,content=entry(library_path),names=[n for n,_,_ in MODELS18],
                  vertexCount=len(stream)//24,shapes=len(shapes),sheet=dim,tiles=len(coords),layers=layers)
+    if grass:summary.update(grass=True)
     if wood:summary.update(wood=True)
     if mip or soft:summary.update(mip=mip,soft=soft)
     save(out/'library.json',summary)
     print('Shapes',len(shapes),'vertices',len(stream)//24,'tiles',len(coords),'bytes',summary['content'])
 if __name__=='__main__':build(DATA/sys.argv[1],int(sys.argv[2]) if len(sys.argv)>2 else 512,'layered' in sys.argv[3:],
-                             'mip' in sys.argv[3:],'soft' in sys.argv[3:],'wood' in sys.argv[3:])
+                             'mip' in sys.argv[3:],'soft' in sys.argv[3:],'wood' in sys.argv[3:],'grass' in sys.argv[3:])

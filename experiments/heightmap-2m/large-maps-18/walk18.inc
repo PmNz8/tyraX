@@ -53,15 +53,19 @@
 #if H18_MODE>=10
                 if(l==6){
 #if H18_MODE>=14 && H18_VEIL
-                    weight=std::min(weight,1.35f*(1.f-b));
+                    weight=lowerWeight(weight,1.35f*(1.f-b));
 #else
-                    weight=std::min(weight,4.2f*(1.f-b));
+                    weight=lowerWeight(weight,4.2f*(1.f-b));
 #endif
-                    if(((q.word>>21)&7)>=4)weight=std::min(weight,2.4f*(1.f-dst/square(H18_ROCK_R)));
+                    if(((q.word>>21)&7)>=4)weight=lowerWeight(weight,2.4f*(1.f-dst/square(H18_ROCK_R)));
                 }else
 #endif
-                if(l!=6 && b>.82f)weight=std::min(weight,3.21f-2.68f*b);
-                if(!individual)weight=std::min(weight,2.68f*(dst*q.change.lowerSq)-2.21f);
+#if H18_MODE>=18
+                if(l!=6)weight=lowerWeight(1.f,3.21f-2.68f*b);
+#else
+                if(l!=6 && b>.82f)weight=lowerWeight(weight,3.21f-2.68f*b);
+#endif
+                if(!individual)weight=lowerWeight(weight,2.68f*(dst*q.change.lowerSq)-2.21f);
 #else
                 if(l!=6&&dst>q.change.upperSq*.8f)
                     weight=coverage(dst,q.change.upperSq);
@@ -82,7 +86,11 @@
 #else
                     if(!(tree||rock)&&d3>square((id>=s::Granite&&id<=s::Crag?75.f:52.f)+.12f*((h>>16)&255u)))continue;
 #endif
+#if H18_MODE>=17
+                    float metric=d3*q.change.lowerSq;
+#else
                     float metric=d3*q.width;
+#endif
                     bool ok;
 #if H5_VALIDATE
                     U flags=8;
@@ -94,14 +102,19 @@
                         if(!visible(dx,dy+((tree||rock)?5.f:1.f),dz,(tree||rock?16.f:5.f)*q.size))continue;
 #endif
                         I lod=metric<square(H18_HIGH)?0:metric<square(H18_MID)?1:2;
+#if H18_MODE>=17
+                        float tone=(52.f+4.9f*((p>>21)&15u))*(.908f+.00072f*(h>>24));
+#else
+                        float tone=q.light;
+#endif
                         float c=sn[((h>>11)+4)&15],sine=sn[(h>>11)&15];
                         if(id>=s::Granite&&id<=s::Ledge)
-                            ok=object(stone,id,lod,worldX,q.y,worldZ,q.size,c,sine,q.light);
-                        else ok=object(leaves,id,lod,worldX,q.y,worldZ,q.size,c,sine,q.light);
+                            ok=object(stone,id,lod,worldX,q.y,worldZ,q.size,c,sine,tone);
+                        else ok=object(leaves,id,lod,worldX,q.y,worldZ,q.size,c,sine,tone);
 #if H5_VALIDATE
                         if(ok)flags=U(lod);
 #endif
-                        if(!ok){++r.overflow;ok=card(id,worldX,q.y,worldZ,q.size,q.size,q.light,h,false);}
+                        if(!ok){++r.overflow;ok=card(id,worldX,q.y,worldZ,q.size,q.size,tone,h,false);}
                     }else{
 #if H18_MODE>=7
 #if H18_MODE>=9

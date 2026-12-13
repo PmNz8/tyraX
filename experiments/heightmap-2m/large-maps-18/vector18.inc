@@ -54,8 +54,15 @@
             "sqc2 $vf15, 0(%0) \n\t"
             ::"r"(&result),"r"(&q):"memory");
         I a=result.x,b=result.y,c=result.r,d=result.b;
+#if H18_MODE>=18
+        // Every coordinate must be representable by XYZF2. On this 16-bit
+        // domain the upper bit of a difference detects each failed test.
+        U outside=(36360u-a)|(36360u-b)|(U(c)-29176)|(U(d)-29176)|(U(d)-b-1);
+        if(((outside>>31)|(U(a|b|c|d)>>16))||result.w<=1.5f)return false;
+#else
         if(c<29176||a>36360||d<29176||b>36360||result.w<=1.5f||d<=b)return false;
         if(U(a|b|c|d)>65535)return false;
+#endif
         if(count>=MaxSprites){++r.overflow;return false;}
         U zf=result.depth|(U(std::min(I(255),result.fog))<<24);
         auto* p=request(result.w);
