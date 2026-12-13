@@ -234,3 +234,21 @@ Retain the original [Rush identities](results/rush-initial). The fix applies acr
 Use the receipts at the root of [results](results) for the corrected build. The current Rush image contains 1,688,090,624 bytes. The PLAY-Q executable is 4,421,704 bytes with a 9,125,900-byte load segment. The old and corrected Rush editions use identical pages, models and positions. The image changed by one sector. Verify the SHA-256 values in the receipt even if the image length looks familiar.
 
 The fresh validation series starts with `proof roots witness` before the timing groups. The first 4,000-step NW pass logged all 43 checks and all seven legs. Reversing the illumination inputs alone changed 16,727,202 plot exposures and the full 33,957,132 occupied herb samples, with no change in placement or habitat. Neither test establishes frame rate. The release comparison requires separate service, presentation, image, memory and independent restore evidence.
+
+## Optional visibility and placement observers
+
+These builds extend the evidence after the corrected release set was sealed. They do not modify any of the 25 programs or the disc. Use the same prepared tree and environment as the release, including `bandsOn`, `witness18` and the corrected source pin. Build the probes even without a console BIOS to check their identities.
+
+```text
+py -3.14 -S -B -u facade18.py build
+py -3.14 -S -B -u footview18.py build
+py -3.14 -S -B -u extras18.py
+```
+
+With a local PCSX2 profile and completed `bands proof roots witness` trials, run each script again with `shoot review` in place of `build`. Capture work is excluded from all timing populations. For a different disc revision, first measure new offsets. The 15 positions in [the input table](results/offsets18.json) belong to this particular set of submitted terrain triangles.
+
+- The facade observer keeps triangle counts and draw order and degenerates only the chosen house triangles. It checks matching camera, rider, cut, submissions, distances, decoration and the earlier with/without-all captures. It adds 212 pairs over four different settlement views. Removing one house at a time changed at least one pixel by 8 or more channel levels for 81 of 86 individual submissions across 45 distinct IDs. The farthest such contribution was four pixels in one column, 1,609.1 m away. A closer house at 360.4 m contributed nothing in its test frame.
+- The placement observer takes candidates with a positive anchor offset larger than one projected pixel and no earlier terrain intersection along either of two test rays. It keeps the original scene, hides just the selected item, then draws that item at the measured surface height in that frame. Check each trace against the proof camera and the digest of the submitted XYZ stream. A change in projected centre alone does not establish a visible gap at a trunk or rock.
+- The first observer build used eight fractional digits in the generated C++ constants. At shale step 245 the EE compiler encoded the 567.1500244140625 m height one binary32 step lower and the strict identity guard stopped that diagnostic. Emit exact hexadecimal binary32 constants and check the whole 15-entry table in the linked image before any new shots. Keep the equality guard in the guest.
+
+All 23 corrected placement replays finished. The 15 triplets matched their reference cameras, actor poses and submitted terrain positions. Three selected items had zero RGB contribution. In ten cases part of the silhouette replaced the clear colour on the skyline. In each of those ten at least one affected column reached the non-sky portion of the image. At the largest projected displacement (2.84 pixels) the rock reached the slope in 17 columns. Two other visible contributions blended into nearer shapes. These are sample bounds. A billboard can overhang the slope and the measured centre of a group need not coincide with a visible trunk.
