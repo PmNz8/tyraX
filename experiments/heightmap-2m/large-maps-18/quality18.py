@@ -13,7 +13,7 @@ def area(g,l):
     if l.endswith('_0'):return 'terrain'
     if g in runs.MAIN:return 'main'
     if l.startswith('pressure'):return 'pressure'
-    if g in ('biomes','load','rim'):return 'added'
+    if g in ('biomes','load','rim','canopy'):return 'added'
     return 'other'
 
 def gather(partial=False,with_rim=True):
@@ -99,7 +99,7 @@ def gather(partial=False,with_rim=True):
             for k in data.files:parts[k].append(data[k])
     summary=dict(checked=len(traces),exceptions=problems,frames={},ground={},detail={})
     for side in ('C17c','H18'):
-        for category in ('main','terrain','pressure','added','other','witness','allNormal','rim','return','regions','biomes','load'):
+        for category in ('main','terrain','pressure','added','other','witness','allNormal','rim','canopy','return','regions','biomes','load'):
             def matches(r):
                 if r['edition']!=side:return False
                 if category=='allNormal':return r['area']in ('main','added','other')

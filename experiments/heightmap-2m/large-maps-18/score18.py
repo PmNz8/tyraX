@@ -10,9 +10,11 @@ OUT=RESULTS/'tables18'
 def cases(mode,with_rim=True):
     yield from runs.plan(mode)
     if with_rim and tuple(mode)==runs.TIMED:
-        import rim18
+        import rim18,canopy18
         rim18.configure()
         yield from rim18.jobs()
+        canopy18.configure()
+        yield from canopy18.jobs()
 
 def csvfile(name,rows,dst=OUT):
     if not rows:return
@@ -60,8 +62,8 @@ def names(g,l):
         if g in ('world','short','dvd','biomes') and not l.startswith('nw-'):yield 'representative'
         if route(l) not in ('pressure','relocate','fault','reserve'):yield 'normal'
         if g in ('short','dvd') and l.startswith('speed'):yield 'atSpeed'
-        if g in ('biomes','load','rim'):yield 'added'
-        if g in ('load','rim'):yield 'loaded'
+        if g in ('biomes','load','rim','canopy'):yield 'added'
+        if g in ('load','rim','canopy'):yield 'loaded'
     yield 'case-'+route(l)+'-'+l[-1]
 
 def loadnew(a,l,x):

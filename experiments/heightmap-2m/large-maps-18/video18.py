@@ -29,6 +29,9 @@ def recording(arm,label):return WORK/'runs'/arm/label/'elf/H6.gs'
 def pairs(kind):
     if kind=='native':
         for name in EACH:yield 'control18','woods18',name+'-q1_10_1_3_1001'
+    elif kind=='canopy':
+        import canopy18
+        for n in canopy18.PHOTO:yield 'canopyC','canopy18',n+'-q1_10_1_3_1015'
     elif kind=='rim':
         import rim18
         for n,*r in rim18.POSITIONS:

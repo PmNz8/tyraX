@@ -38,6 +38,7 @@ try {
     Invoke-Stage18Python freeze18.py --initial build
     Invoke-Stage18Python freeze18.py build
     Invoke-Stage18Python supplement18.py
+    Invoke-Stage18Python canopy18.py build seal
 } finally {
     Pop-Location
 }
