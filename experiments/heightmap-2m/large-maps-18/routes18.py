@@ -27,6 +27,21 @@ SHOTS=[
     ('thorn',19156,13226,14,16,2,1,1090),
     ('pineview',18320,4464,8,1,7,.35,900),
     ('flight',19144,4866,9,12,96,1,1183),
+    ('roundwood',23168,14464,0,14,17,0,9020),        # 124
+    ('glade',29331,18691,0,11,2,1,830),
+    ('field',26059,3651,4,9,2,1,880),
+    ('emerald',27779,21818,40,13,94,0,380),
+    ('deep',6019,7502,73,11,94,0,380),
+    ('beyond',28066,22445,24,8,94,0,380),
+    ('gorge',24894,10805,-60,2,94,0,380),
+    ('horns',10659,15392,52,-6,94,0,380),
+    ('rift',15272,16782,-34,-2,94,0,380),
+    ('east',11671,15701,77,-7,94,0,380),
+    ('spine',16956,2932,0,1,88,0,380),
+    ('icewalk',3876,9580,0,5,14,1,590),
+    ('ridge',15942,15496,65,-3,94,0,380),
+    ('surge',27779,21818,40,13,94,1,1420),
+    ('runnel',15272,16782,-34,-2,94,1,940),
 ]
 TRIPS={q[0]:(98+i,q[-1]) for i,q in enumerate(SHOTS)}
 
@@ -57,6 +72,10 @@ def install(units,change):
             turn=(k/105)%2==0?.79:-.79;
         }else if(route==121){
             turn=k>=184&&k<318?.78:k>=478&&k<623?-.73:0.;
+        }else if(route==124){
+            // Two equal sticks and 2800 m each way. Allow time to reveal
+            // before leaving, to admit new pages and to settle after return.
+            f=k<240?0.:k<4440?1.:k<4500?0.:k<8700?-1.:0.;
         }
         p.legs=k/90;p.drive(dt,f,0,turn,look,toggle,fastChange,true,rise);''')
     units['routes16.hpp']=data.encode()

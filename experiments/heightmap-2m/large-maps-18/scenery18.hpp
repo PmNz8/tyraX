@@ -6,6 +6,14 @@ asm(".section .rodata\n.balign 64\n.global scenery18\nscenery18:\n.incbin \"libr
     ".balign 64\n.global peaks18\npeaks18:\n.incbin \"peaks.bin\"\n.global peaks18End\npeaks18End:\n.previous");
 namespace study::flora {
 namespace s=seed18;
+#if H18_RANGES==1
+inline bool withheld(unsigned what,float d){
+    constexpr float edges[]={600,1000,1500,1850,2400,3000,4097};
+    if(band18<0||band18/6!=int(what))return false;
+    int i=band18%6;
+    return d>=edges[i]*edges[i]&&d<edges[i+1]*edges[i+1];
+}
+#endif
 using H=std::uint16_t;
 struct Vertex {
     float x,y,z,light;
@@ -22,8 +30,31 @@ struct Report {
     H plants[3],lod[3],stands[3],herbs,summits,bags,overflow,clusters[3];
     float farTree,farRock,farPeak;
     U tree,rock,root;
+#if H7_LOG==1 || H7_LOG==2
+    H leafV,stoneV,gif,held;
+#endif
 };
-static_assert(sizeof(Report)==84);
+#if H5_VALIDATE
+// Separate from timed qualification. Store actual submissions on the same
+// witness frames as the capped triangles. Flags denote mesh, small cover,
+// direct group or peak. Neither this table nor its writer ships on disc.
+struct Anchor {float x,y,z,size;U word,flags;};
+struct Anchors {
+    FILE* file=nullptr;
+    U n;
+    Anchor data[3000];
+    void add(float x,float y,float z,float size,U word,U flags){
+        if(n>=std::size(data))abort();
+        data[n++]={x,y,z,size,word,flags};
+    }
+    void dump(U k){
+        if(!file)file=std::fopen("host:H18.sites","wb");
+        U header[]={k,n};
+        if(!file||std::fwrite(header,4,2,file)!=2||std::fwrite(data,sizeof(Anchor),n,file)!=n)abort();
+    }
+};
+static Anchors anchors;
+#endif
 #if H7_LOG==1 || H7_LOG==2
 static Report samples[22100];
 static U size18;
@@ -174,6 +205,19 @@ struct Frame {
 #if H18_MODE>=5
         float alpha=(s::tall(id)||s::outcrop(id))?
             cutaway(x,y,z,models[id].radius*size,models[id].high*size):128.f;
+#if H18_MODE>=10
+        if(id>=26){
+            // A summit is a non-colliding decoration. Remove the wall
+            // gradually while the camera-to-actor segment intersects it.
+            float radius=models[id].radius*size;
+            float dx=x-sprites.cx,dz=z-sprites.cz;
+            float u=std::clamp((dx*ax+dz*az)*invLine,0.f,1.f);
+            float across=(square(dx-u*ax)+square(dz-u*az))/square(radius+3.f);
+            float above=(clip.y+ay*u-y-models[id].high*size)*.18f+.3f;
+            float k=std::clamp(std::max(above,(across-.64f)*.80f),0.f,1.f);
+            alpha=6.f+122.f*k*k*(3.f-2.f*k);
+        }
+#endif
 #endif
 #if H18_MODE>=6
         if(!finalPass&&alpha<127.99f&&deferred<48){
@@ -234,9 +278,15 @@ struct Frame {
             const auto& q=peaks[j];float x=q.x-clip.x,z=q.z-clip.z;
             float d=x*x+z*z;
             if(d>square(H18_PEAK_R)||!visible(x,q.y+15.f-clip.y,z,75.f))continue;
+#if H18_RANGES==1
+            if(withheld(2,d))continue;
+#endif
             I lod=d<square(187.f)?0:d<square(542.f)?1:2;
             if(!object(stone,q.id,lod,q.x-16384.f,q.y,q.z-16384.f,q.size,q.cx,q.sx,
                        56.f+q.sun*4.85f)){++r.overflow;continue;}
+#if H5_VALIDATE
+            anchors.add(q.x,q.y,q.z,q.size,j,64|U(lod));
+#endif
             ++r.summits;r.farPeak=std::max(r.farPeak,d);r.signature^=j;
         }
     }
@@ -298,6 +348,10 @@ struct Frame {
         const float u=clip.x-ox,v=clip.z-oz;
         constexpr float range=36.f;
         if(u<-range||v<-range||u>128+range||v>128+range)return;
+#if H18_MODE>=10
+        float bounds[2];std::memcpy(bounds,cover.sites,8);
+        if(clip.y<bounds[0]-range-.01f||clip.y>bounds[1]+range+.01f)return;
+#endif
         I bx=std::max(0,I((u-range)*.25f)),ex=std::min(31,I((u+range)*.25f));
         I bz=std::max(0,I((v-range)*.25f)),ez=std::min(31,I((v+range)*.25f));
         for(I j=bz;j<=ez;j++)for(I i=bx;i<=ex;i++){
@@ -320,6 +374,9 @@ struct Frame {
             if(!card(id,x+ox-16384.f,y,z+oz-16384.f,size,size,kind>4?72.f:125.f,h,crossed||d<81)){
                 ++r.overflow;continue;
             }
+#if H5_VALIDATE
+            anchors.add(x+ox,y,z+oz,size,kind,16|(crossed||d<81?1:0));
+#endif
             ++r.herbs;r.root^=h+kind;
         }
     }
@@ -363,6 +420,9 @@ struct Frame {
         leaves.used=stone.used=0;
 #endif
         r={};
+#if H5_VALIDATE
+        anchors.n=0;
+#endif
 #if H18_PROFILE
         timing={};
 #endif
@@ -385,7 +445,24 @@ struct Frame {
 #if H18_PROFILE
         timing.peaks=tx::stamp()-t;
 #endif
+#if H18_MODE>=10 && H18_ORDER
+        // Far groups provide the background to partially covered pixels.
+        // Ties depend on world keys rather than which slot was evicted.
+        U order[51];I listed=0;
         for(int i=0;i<51;i++){
+            U key=media.slots[i].key;
+            if(key==none||level(key)==1||level(key)==3)continue;
+            // Keep the full slot index. Keys only use 3 + 8 + 8 bits.
+            U ref=(U(level(key))<<23)|(U(iz(key))<<14)|(U(ix(key))<<6)|U(i);
+            I q=listed++;
+            while(q&&order[q-1]<ref){order[q]=order[q-1];--q;}
+            order[q]=ref;
+        }
+        for(int visit=0;visit<listed;visit++){
+            I i=order[visit]&63;
+#else
+        for(int i=0;i<51;i++){
+#endif
             const auto& slot=media.slots[i];U key=slot.key;
             if(key==none)continue;
             I l=level(key),x=ix(key)*(128<<l),z=iz(key)*(128<<l);
@@ -468,9 +545,19 @@ struct Frame {
 #endif
         leaves.release();stone.release();
     }
-    void record(U k,bool active){
+    void record(U k,bool active,bool witness){
 #if H7_LOG==1 || H7_LOG==2
         if(k>=std::size(samples))abort();
+        r.leafV=H(leaves.used);r.stoneV=H(stone.used);
+#if H18_MODE>=3
+        r.gif=H(sprites.count);
+#endif
+#if H18_MODE>=6
+        r.held=H(deferred);
+#endif
+#if H5_VALIDATE
+        if(active&&witness)anchors.dump(k);
+#endif
         samples[k]=active?r:Report{};size18=k+1;
 #if H18_PROFILE
         if(k<std::size(costs))costs[k]=timing;
@@ -479,6 +566,9 @@ struct Frame {
     }
     void save(){
 #if H7_LOG==1 || H7_LOG==2
+#if H5_VALIDATE
+        if(anchors.file)std::fclose(anchors.file);
+#endif
         auto* f=std::fopen("host:H18.bin","wb");
         if(!f||std::fwrite(samples,sizeof(Report),size18,f)!=size18)abort();
         std::fclose(f);

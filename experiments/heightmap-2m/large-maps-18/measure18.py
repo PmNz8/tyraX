@@ -5,13 +5,15 @@ import lab16,gzip
 CYCLES=294912.
 FIELDS='project submit signature blocks examined meshV cardV tree1 rock1 ground lod0 lod1 lod2 near mid far herbs peaks bags overflow n1 n2 n3 farTree farRock farPeak tree rock root'.split()
 FORMAT=np.dtype(list(zip(FIELDS,['<u4']*7+['<u2']*16+['<f4']*3+['<u4']*3,strict=True)))
-assert FORMAT.itemsize==84
+EXTENDED=np.dtype(FORMAT.descr+[(key,'<u2')for key in ('leafV','stoneV','gif','held')])
+assert FORMAT.itemsize==84 and EXTENDED.itemsize==92
 def load(folder):
     meta,tail,rows,*other=lab16.read(folder)
     path=folder/'H18.bin.gz'
     log=None
     if path.exists():
-        log=np.frombuffer(gzip.decompress(path.read_bytes()),dtype=FORMAT)
+        raw=gzip.decompress(path.read_bytes())
+        log=np.frombuffer(raw,dtype=EXTENDED if len(raw)==EXTENDED.itemsize*len(rows) else FORMAT)
         assert len(log)==len(rows)
     return meta,tail,rows,log
 

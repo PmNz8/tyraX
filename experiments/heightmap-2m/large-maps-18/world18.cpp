@@ -134,6 +134,18 @@ B micro(int x,int z){
 #include "shade18.inc"
 // A stand is a summary of actual stems or tall crags. It is not planted
 // a second time. Sparse stands retain the individual crown's size.
+// Test broad groups against the same nested XZ triangulations on which
+// they can be seen. Move just the group representative within its patch.
+// Never move, add or delete a source tree on behalf of the camera.
+float coarse(float x,float z,int stride){
+    float u=x/stride,v=z/stride;
+    int a=int(u),b=int(v),step=stride/2;
+    u-=a;v-=b;
+    const auto* p=&height[(b*N+a)*step];
+    if(u+v<=1.f)return p[0]+u*(p[step]-p[0])+v*(p[N*step]-p[0]);
+    p+=step*(N+1);
+    return p[0]+(1-u)*(p[-step]-p[0])+(1-v)*(p[-step*N]-p[0]);
+}
 U stand(int i,int j,int side){
     int n=side/8;
     struct Group {
@@ -167,10 +179,30 @@ U stand(int i,int j,int side){
         return U(std::clamp(int(v*inv*8/side+shift),0,7));
     };
     U u=cell(p.x,7+side),v=cell(p.z,13+side);
-    float x=(i+(float(u)+.5f)*.125f)*side,z=(j+(float(v)+.5f)*.125f)*side;
-    int k=indexOf(x,z);
-    if(clearance[k]&4)return 0;
-    float base=surface(x,z);
+    float base=0.f,best=1e9f;
+    const int a=u,b=v;
+    int search=side==128?5:side==64?3:2;
+    const float tolerance=side==128?.083f:side==64?.044f:.027f;
+    for(int row=std::max(0,b-search);row<=std::min(7,b+search);row++)
+        for(int col=std::max(0,a-search);col<=std::min(7,a+search);col++){
+            int dx=col-a,dz=row-b;
+            float prior=tolerance*(dx*dx+dz*dz);
+            if(prior>=best)continue;
+            float x=(i+(col+.5f)*.125f)*side,z=(j+(row+.5f)*.125f)*side;
+            int k=indexOf(x,z);
+            if(clearance[k]&(side>=64?8:4))continue;
+            float h=surface(x,z);
+            auto loss=[&](int step){
+                float error=h-coarse(x,z,step);
+                return std::abs(error)*(error>0?1.45f:1.f);
+            };
+            float cost=side==32?loss(16)+loss(8)*.6f+loss(32)*.15f:
+                       side==64?loss(32)+.5f*loss(64):
+                       loss(64)*.7f+loss(128)+.40f*loss(256);
+            float score=prior+cost;
+            if(score<best){best=score;u=col;v=row;base=h;}
+        }
+    if(best>=1e9f)return 0;
     // The local height, not the group's mean height halfway up a cliff.
     U y=U(base*4+.5f),sun=U(p.light*inv*(7.f/15)+.5f);
     U sz=U(p.size*inv*(3.f/7)+.5f);

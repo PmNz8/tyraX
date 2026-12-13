@@ -162,11 +162,11 @@ def vertices(shapes):
     assert len(data)%72==0 and len(data)//24<65536
     return bytes(meta),bytes(data)
 
-def build(out,dim):
+def build(out,dim,layers=False):
     from capture18 import sheet
     out.mkdir(exist_ok=True,parents=True)
     shapes,raw,files=library()
-    spread,coords=sheet(shapes,raw,out)
+    spread,coords=sheet(shapes,raw,out,layers)
     tex,clut=indexed(spread)
     src=MODELS/VEG/'Textures'
     flower=src/f'Vegetation{dim}.idx8';rgb=src/'Vegetation.rgba8'
@@ -180,7 +180,7 @@ def build(out,dim):
     library_path=write(out/'library.bin',b''.join(map(aligned,[header,near,gs_palette(table),tex.tobytes(),gs_palette(clut),meta,tiles,stream])))
     Image.fromarray(clut[tex]).save(out/'canopy.png')
     summary=dict(input=files,content=entry(library_path),names=[n for n,_,_ in MODELS18],
-                 vertexCount=len(stream)//24,shapes=len(shapes),sheet=dim,tiles=len(coords))
+                 vertexCount=len(stream)//24,shapes=len(shapes),sheet=dim,tiles=len(coords),layers=layers)
     save(out/'library.json',summary)
     print('Shapes',len(shapes),'vertices',len(stream)//24,'tiles',len(coords),'bytes',summary['content'])
-if __name__=='__main__':build(DATA/sys.argv[1],int(sys.argv[2]) if len(sys.argv)>2 else 512)
+if __name__=='__main__':build(DATA/sys.argv[1],int(sys.argv[2]) if len(sys.argv)>2 else 512,'layered' in sys.argv[3:])

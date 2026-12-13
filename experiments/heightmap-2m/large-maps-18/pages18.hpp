@@ -19,6 +19,11 @@ struct alignas(64) Cover18 {
         if(l==1||l==3)return;
         std::memcpy(extra,src+18424-size(l),size(l));
         if(l)std::memcpy(sites,src+18432,sizeof(sites));
+#if H18_MODE>=10
+        // No extension words for level zero. Its validated header is a
+        // conservative height bound over all 65 x 65 full-detail samples.
+        else std::memcpy(sites,src,8);
+#endif
     }
 };
 static Cover18 covers18[51];

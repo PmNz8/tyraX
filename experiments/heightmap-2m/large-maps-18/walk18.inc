@@ -11,14 +11,34 @@
         float rmin=square(std::max(0.f,lower-.71f*block));
         float rmax=square(upper+.71f*block);
         float loSq=lower*lower,hiSq=upper*upper;
+#if H18_MODE>=10
+        float box[4];
+        for(I a=0;a<4;a++){
+            auto p=clip.p[a];
+            box[a]=(std::abs(p.x)+std::abs(p.z))*float(block)*.5f+
+                   (a<2?(individual?16.f:side*.8f+6.f):(individual?26.f:42.f));
+        }
+#endif
         for(I j=bz;j<=ez;j++)for(I i=bx;i<=ex;i++){
             I at=l==6?(j/2)*16+(i/2)*2:j*32+2*i;
             I lo=cover.extra[at],hi=cover.extra[at+1];
             if(lo>hi)continue;
             float x=i*block+block*.5f-u,z=j*block+block*.5f-v;
             float d=x*x+z*z;
+#if H18_MODE>=10
+            if(d<rmin||d>rmax)continue;
+            float half=(hi-lo)*2.f+2.f;
+            float cy=(lo+hi)*2.f+9.f-clip.y;
+            bool skip=false;
+            for(I a=0;a<4;a++){
+                auto p=clip.p[a];
+                if(p.x*x+p.y*cy+p.z*z < -(box[a]+std::abs(p.y)*half)){skip=true;break;}
+            }
+            if(skip)continue;
+#else
             if(d<rmin||d>rmax||!visible(x,(lo+hi)*2+6.f-clip.y,z,
                     block*.83f+(hi-lo)*2.4f+side*.8f+16.f))continue;
+#endif
             auto& tile=catalogue.find<individual>(cover,key,slot,i,j,side,l);
             ++r.blocks;r.examined+=16;
             for(I k=0;k<tile.count;k++){
@@ -30,6 +50,12 @@
                 float weight=1.f;
 #if H18_MODE>=8
                 float b=dst*q.change.upperSq;
+#if H18_MODE>=10
+                if(l==6){
+                    weight=std::min(weight,4.2f*(1.f-b));
+                    if(((q.word>>21)&7)>=4)weight=std::min(weight,2.4f*(1.f-dst/square(H18_ROCK_R)));
+                }else
+#endif
                 if(l!=6 && b>.82f)weight=std::min(weight,3.21f-2.68f*b);
                 if(!individual)weight=std::min(weight,2.68f*(dst*q.change.lowerSq)-2.21f);
 #else
@@ -54,6 +80,9 @@
 #endif
                     float metric=d3*q.width;
                     bool ok;
+#if H5_VALIDATE
+                    U flags=8;
+#endif
                     if(metric<square((tree||rock)?H18_TREE:H18_UNDER)){
                         if(!visible(dx,dy+((tree||rock)?5.f:1.f),dz,(tree||rock?16.f:5.f)*q.size))continue;
                         I lod=metric<square(H18_HIGH)?0:metric<square(H18_MID)?1:2;
@@ -61,6 +90,9 @@
                         if(id>=s::Granite&&id<=s::Ledge)
                             ok=object(stone,id,lod,worldX,q.y,worldZ,q.size,c,sine,q.light);
                         else ok=object(leaves,id,lod,worldX,q.y,worldZ,q.size,c,sine,q.light);
+#if H5_VALIDATE
+                        if(ok)flags=U(lod);
+#endif
                         if(!ok){++r.overflow;ok=card(id,worldX,q.y,worldZ,q.size,q.size,q.light,h,false);}
                     }else{
 #if H18_MODE>=7
@@ -79,11 +111,17 @@
 #endif
                     }
                     if(!ok){++r.overflow;continue;}
+#if H5_VALIDATE
+                    anchors.add(q.x,q.y,q.z,q.size,p,flags);
+#endif
                     ++r.plants[tree?0:rock?1:2];
                     if(tree){r.farTree=std::max(r.farTree,dst);++r.tree;}
                     if(rock){r.farRock=std::max(r.farRock,dst);++r.rock;}
                 }else{
                     U kind=(p>>21)&7,count=((p>>24)&63)*(l==6?4:1);
+#if H18_RANGES==1
+                    if(withheld(kind<4?0:1,dst))continue;
+#endif
 #if H18_MODE>=7
                     if(!sprites.project(q,dx,dy,dz,weight,r))continue;
 #else
@@ -92,6 +130,9 @@
                     if(!card(26+kind*4+variant,worldX,q.y,worldZ,q.width,q.size,q.light,h,false)){
                         ++r.overflow;continue;
                     }
+#endif
+#if H5_VALIDATE
+                    anchors.add(q.x,q.y,q.z,q.size,p,32|l);
 #endif
                     ++r.stands[l-4];r.clusters[l-4]+=count;
                     if(kind<4){r.tree+=count;r.farTree=std::max(r.farTree,dst);}

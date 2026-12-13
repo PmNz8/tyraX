@@ -33,6 +33,8 @@ def job(disk,arm,*labels):
                 raw=(source/'elf'/(tag+'.bin')).read_bytes()
                 assert raw
                 write(target/(tag+'.bin.gz'),gzip.compress(raw,compresslevel=3,mtime=0))
+        anchors=source/'elf/H18.sites'
+        if anchors.exists():write(target/'H18.sites.gz',gzip.compress(anchors.read_bytes(),compresslevel=3,mtime=0))
         if b.get('settings18',{}).get('PROFILE'):
             write(target/'H18.cost',(source/'elf/H18.cost').read_bytes())
         if b['logger'] in (1,2):

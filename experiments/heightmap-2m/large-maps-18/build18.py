@@ -50,10 +50,20 @@ def inject(units,params):
     after('#include "fence12.hpp"','#include "scenery18.hpp"')
     after('    scene.init(input+66624,inputEnd-input-66624,parts);',
           '    if(parts==3)flora::forest.init();')
+    if params['RANGES']:
+        units['config.hpp']+=b'namespace study::flora { inline int band18=-1; }\n'
+        # Two capture-only builds. Leave camera, meshes and clocks alone.
+        g=change(g,'        if(parts)scene.send(shot);','''        flora::band18=k<150?-1:I((k-150)/4);
+        if(parts)scene.send(shot);''')
+        if params['RANGES']==1:
+            units['scene.hpp']=change(units['scene.hpp'].decode(),
+                '            village.send();','            if(flora::band18!=18)village.send();').encode()
+            units['scene.hpp']=change(units['scene.hpp'].decode(),
+                '        if(active&2)village.release();','        if((active&2)&&flora::band18!=18)village.release();').encode()
     after('        if(parts)scene.send(shot);','        if(parts==3)flora::forest.draw(s,media);')
     if params['MODE']>=5:g=change(g,'flora::forest.draw(s,media);','flora::forest.draw(s,media,shot);')
     after('        if(parts)scene.release();','        if(parts==3)flora::forest.release();')
-    after('        scene.record16(k);','        flora::forest.record(k,parts==3);')
+    after('        scene.record16(k);','        flora::forest.record(k,parts==3,witness);')
     after('    save16();','    flora::forest.save();')
     units['game.cpp']=g.encode()
 
@@ -63,7 +73,7 @@ def build(arm,parent='light17',mode='2',world='draft2',atlas='atlas1',*opts):
     b,units,p=load_base(parent)
     if parent in ('light17','verifyLight'):routes18.install(units,change)
     options=dict(MODE=int(mode),LEAF=8400,STONE=16800,EDGE_R=178,MED_R=584,HIGH_R=1330,FAR_R=2100,PEAK_R=3350,ALPHA=46,TREE=25,HIGH=9,MID=15,UNDER=19,
-                 PROFILE=0,BLEND=1,VECTOR=1)
+                 PROFILE=0,BLEND=1,VECTOR=1,RANGES=0,ROCK_R=1870,ORDER=1)
     for flag in opts:
         k,v=flag.split('=')
         assert k in options

@@ -99,7 +99,38 @@ def group(cards,species,variant):
         out.alpha_composite(Image.fromarray(part),(l,t))
     return out.resize((64,32),Image.Resampling.BOX),(-span*.5,bottom,span*.5,top)
 
-def sheet(shapes,raw,out):
+def layered(cards,species,variant):
+    # A shallow front row and an uneven back row. At 1 km a single trunk
+    # falls below half a pixel. Break up the long light slit beneath it.
+    if species>=4 or variant==0:return group(cards,species,variant)
+    rng=random.Random(40819+variant*19+species*71);r=rng.uniform
+    n=(1,3,8,19)[variant]
+    span=(12,23,33,45)[variant];low=-5.5;hi=25.
+    options=((1,2,2,3,5),(5,4,4,2,5,4),(1,1,1,2,3),(6,6,6,1))[species]
+    size=6
+    out=Image.new('RGBA',(64*size,32*size))
+    for k in range(n):
+        xx=r(-.5,.5)*(span-11)
+        if k<min(n-1,4):
+            xx=((k+.5)/min(n-1,4)-.5)*(span-9)
+        tile,(x0,y0,x1,y1)=cards[rng.choice(options)]
+        far=1.-k/max(1,n-1)
+        scale=r(.85,1.3)*(1.08 if k==1 else 1.)
+        if rng.randrange(2):tile=tile.transpose(Image.Transpose.FLIP_LEFT_RIGHT);x0,x1=-x1,-x0
+        yy=far*(2.5+variant*1.95)-4.5+r(-1.6,1.6)
+        top=yy+scale*y1
+        if top>hi-1:yy-=top-hi+1
+        l=round((.5+(xx+x0*scale)/span)*out.width)
+        t=round((hi-yy-y1*scale)/(hi-low)*out.height)
+        width=round((x1-x0)*scale/span*out.width)
+        height=round((y1-y0)*scale/(hi-low)*out.height)
+        part=np.array(tile.resize((width,height),Image.Resampling.BILINEAR))
+        gradient=(r(.86,1.14)*np.linspace(1.09,.74,height))[:,None,None]
+        part[:,:,:3]=np.clip(part[:,:,:3]*gradient,0,255)
+        out.alpha_composite(Image.fromarray(part),(l,t))
+    return out.resize((64,32),Image.Resampling.BOX),(-span*.5,low,span*.5,hi)
+
+def sheet(shapes,raw,out,layers=False):
     dst=Image.new('RGBA',(512,256))
     for i in [1,2]:
         dst.paste(Image.fromarray(raw[i]).resize((128,128),Image.Resampling.LANCZOS),(0,(i-1)*128))
@@ -126,8 +157,9 @@ def sheet(shapes,raw,out):
             card=capture(shapes[i,0],raw[1 if 14<=i<=21 else 0],n,angle)
         cards[i]=card
         place(x,y,card)
+    render=layered if layers else group
     for kind in range(6):
-        for v in range(4):place(128+kind*64,128+v*32,group(cards,kind,v))
+        for v in range(4):place(128+kind*64,128+v*32,render(cards,kind,v))
     # The last two 32 px cells carry actual overhead foliage, avoiding
     # edge-on stems when looking steeply down past the actor.
     for j,i in enumerate((2,4)):
