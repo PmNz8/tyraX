@@ -292,3 +292,12 @@ The check pairs the two rows for each group, route and scene setting, compares p
 [Counts by model](results/siteLevels.csv) connect the two placement tests. All 212,263 large rock locations share the tree distance rule. The 85,426 spires and 121,145 cliffs participate in the far groups, while 5,692 lower ledges remain individual. The three coarse levels each see the same 206,571 eligible rock sites.
 
 To verify a game image locally, append `--iso "path/to/TyraX_H2_18_Rush_PLAY-Q.iso"`. This reads the image once and verifies the whole DVD and the recorded byte extents of the boot configuration, game ELF, world data and page checksum. The published records are the reference. The consistency checks alone cannot authenticate a run or establish how the game will behave on a different device.
+
+
+### Compare a recovered screen capture
+
+[Playback measurements](results/playback18.json) cover one high-speed pass above a spruce and one close pass along the shale wall. The two programs on both tours are `control18` for C17c and `woods18` for Rush. The additional runs used the rebuilt discs, recovered observer executables and the offline PCSX2 kit. The two ordinary DVD boots are separate checks with HostFS disabled.
+
+Run `python -I -S -B verify18.py --capture "path/to/one.rgba"` to identify a local 448 by 448 RGBA observation. The recorded steps are 350 and 351 on `oak40` and 335 and 473 on `shale`. Each example is exactly 802,816 bytes including the GS alpha channel. PNG files and H.264 frames encode a different byte stream.
+
+The same option accepts the complete `H6.gs` file for either camera at a capture interval of one step. The reference file hash covers the entire original recording. A second hash is the SHA-256 of the concatenated **binary** SHA-256 digests of the consecutive raw frames starting at step 150. It permits comparison after the lead-in even if the opening timings changed. This check compares only against the listed runs and samples. A mismatch in a new run may require looking at state and optical timing. No local media or screenshots are uploaded.

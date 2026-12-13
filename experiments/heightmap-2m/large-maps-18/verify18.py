@@ -1,4 +1,4 @@
-"""Check the published measurements from a checkout. Only --iso needs private data.
+"""Check published measurements. Only --iso and --capture need local game data.
 
 This checks the supplied records against each other. Repeating the measurement
 or proving an executable was run requires the separate raw evidence.
@@ -136,7 +136,82 @@ def coverage(product):
           f"sampled submissions {decisions['submissions']}")
 
 
-def run(iso=None):
+def playback(index, runs, discs):
+    """Check receipt identities and bounds before using any capture hashes."""
+    require((index['width'], index['height'], index['format'], index['step']) == (448, 448, 'RGBA8', 1),
+            'wrong capture format')
+    cases = {'oak40': (1090, [350, 351]), 'shale': (490, [335, 473])}
+    arms = {'control18': 'C17c', 'woods18': 'H18'}
+    pending = {(arm, route) for arm in arms for route in cases}
+    for r in index['recordings']:
+        arm, route = pair = r['arm'], r['route']
+        require(pair in pending, 'duplicate or unexpected recording')
+        pending.remove(pair)
+        n, samples = cases[route]
+        require((r['first'], r['n']) == (150, n), f'wrong window in {pair}')
+        require(r['disc'] == discs[arms[arm]]['sha256'], f'wrong capture disc in {pair}')
+        require(r['program'] == runs[arm]['elf']['sha256'], f'wrong capture program in {pair}')
+        require(r['reference']['bytes'] == (150 + n) * 448 * 448 * 4, f'capture size in {pair}')
+        require([e['k'] for e in r['examples']] == samples, f'wrong sample steps in {pair}')
+        for k in ('view', 'rider', 'equalCut', 'equalOrder', 'rgba', 'rgb'):
+            require(type(r[k]) is int and 0 <= r[k] <= n, f'invalid {k} in {pair}')
+        require(r['rgba'] <= r['rgb'] and r['equalOrder'] <= r['equalCut'], f'inconsistent counts in {pair}')
+        values = [r['reference']['sha256']]
+        for entry in [r, *r['examples']]:
+            values.extend((entry['original'], entry['recovery']))
+        require(all(re.fullmatch('[a-f0-9]{64}', s) for s in values), f'bad frame digest in {pair}')
+        hits = sum(e['original'] == e['recovery'] for e in r['examples'])
+        require(hits <= r['rgba'] <= n - len(samples) + hits, f'inconsistent examples in {pair}')
+        require((r['original'] == r['recovery']) == (r['rgba'] == n), f'inconsistent sequence in {pair}')
+    require(not pending, 'incomplete recording set')
+    print('Checked 4 recording pairs and 8 example pairs against their program and disc identities.')
+
+
+def check_capture(path, index):
+    """Read either a raw RGBA frame or a complete H6.gs file, without decoding video."""
+    frame = index['width'] * index['height'] * 4
+    size = path.stat().st_size
+    rows = index['recordings']
+    variants = ('original', 'recovery')
+    matches = []
+    if size == frame:
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        for r in rows:
+            for e in r['examples']:
+                for key in variants:
+                    if e[key] == digest:
+                        matches.append(f"{r['arm']} {r['route']} step {e['k']} {key}")
+    else:
+        possible = [r for r in rows if r['reference']['bytes'] == size]
+        require(possible, 'expected a raw 448 x 448 RGBA frame or a supported full recording')
+        complete, sequence = hashlib.sha256(), hashlib.sha256()
+        samples = {}
+        # The file includes the lead-in. Only the sequence comparison excludes it.
+        with path.open('rb') as f:
+            for k in range(size // frame):
+                pixels = f.read(frame)
+                require(len(pixels) == frame, 'unexpected end of recording')
+                complete.update(pixels)
+                if k >= possible[0]['first']:
+                    item = hashlib.sha256(pixels).digest()
+                    sequence.update(item)
+                    samples[k] = item.hex()
+            require(not f.read(1), 'recording grew during verification')
+        for r in possible:
+            if complete.hexdigest() == r['reference']['sha256']:
+                require(sequence.hexdigest() == r['original'], 'raw file and sequence receipts disagree')
+                matches.append(f"{r['arm']} {r['route']} original including lead-in")
+            for key in variants:
+                if sequence.hexdigest() != r[key]:
+                    continue
+                require(all(samples[e['k']] == e[key] for e in r['examples']), 'recorded example mismatch')
+                matches.append(f"{r['arm']} {r['route']} {key} after lead-in")
+    require(matches, 'no match among the recorded examples or sequences')
+    for s in matches:
+        print('Matched', s)
+
+
+def run(iso=None, capture=None):
     product = read('products18')
     disc_layout(product)
     discs = dict(C17c=read('playq17', PARENT)['disc'], H18=product['dvd'])
@@ -156,6 +231,10 @@ def run(iso=None):
         usage = max(float(r['bytesGSMax']) for r in rows if r['edition'] == side)
         require(usage == mem['gs'] - (mem['gsGrowth'] if side == 'C17c' else 0), f'GS in {side}')
     coverage(product)
+    evidence = read('playback18')
+    playback(evidence, runs, discs)
+    if capture is not None:
+        check_capture(capture, evidence)
     if iso is not None:
         check_image(iso, product['dvd'])
 
@@ -163,4 +242,6 @@ def run(iso=None):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--iso', type=Path, help='also read a local copy of the Rush game disc')
-    run(parser.parse_args().iso)
+    parser.add_argument('--capture', type=Path, help='match a raw RGBA example or a full H6.gs recording')
+    args = parser.parse_args()
+    run(args.iso, args.capture)
