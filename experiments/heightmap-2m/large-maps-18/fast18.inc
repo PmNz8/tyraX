@@ -24,6 +24,10 @@
         dst[1].dw[1]=g.uv1;
         dst[2].dw[0]=GS_SET_XYZ(U(x1),U(b),zf);
         dst[2].dw[1]=0;
+#if H18_PROFILE
+        timing.area+=U(std::max(0.f,std::min(x1,36352.f)-std::max(l,29184.f))*
+            std::max(0.f,std::min(b,36352.f)-std::max(top,29184.f))*(1.f/256));
+#endif
         r.cardV+=2;
         return true;
     }

@@ -16,7 +16,7 @@ MODELS18=[
     ('Ruby_Bush',1.05,1.3),('Pink_Thicket',.93,1.65),('Forest_Fern',1,.98),
     ('Green_Stump',.86,1.60),('Mossy_Log',.88,1.05),('Granite',1.22,2.24),
     ('Mossy_Boulder',1.05,1.86),('Shale',1.7,.37),('Basalt',1.16,3.54),
-    ('Grey_Crag',1.2,1.08),('Black_Spire',1.44,12.8),('Cliff_Wall',1.35,9.8),
+    ('Grey_Crag',1.2,1.08),('Black_Spire',1.54,10.2),('Cliff_Wall',1.29,8.4),
     ('Sandstone_Ledge',1.27,3),('Broadleaf',1,.81),
     ('Grass',1,.60),('Flower',1,.67),('Sedge',1,.92)]
 CROWNS=['Needle','Crown','Saw_Ridge','Twin_Pass']
@@ -100,6 +100,11 @@ def library():
                     p[trunk,2]*=factor[trunk]
                 # Extend the bottom, keeping crown and shoulder elevations independent of LOD.
                 if family==STONE:
+                    if i==20:
+                        # Eroded shoulder. The entire family keeps its base.
+                        p[:,1]*=1+.070*p[:,0]-.009*p[:,0]**2
+                        p[:,0]*=1-.33*t
+                        p[:,2]+=t*.68
                     p[:,1]-=target*(.09+.30*np.maximum(0,1-t*3.1))
                 elif i in (11,22):p[:,1]-=.11
                 else:p[:,1]-=np.minimum(target*.15,.74)*np.clip(1-7*t,0,1)
@@ -112,7 +117,7 @@ def library():
             else:
                 # Normals retain signed horizontal components to orient the rock face
                 # towards the same southern sun after instance yaw is applied.
-                ambient=.81+.18*no[:,1]
+                ambient=(.92 if i in (19,20) else .83)+.19*no[:,1]
                 normal=no[:,[0,2]]*.32
             shapes[i,lod]=(p,uv,ambient,normal)
     return shapes,atlases,files

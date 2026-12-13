@@ -25,7 +25,7 @@ void shade(const std::string& palette){
         int from=job*128,to=std::min(N,from+128);
         int start=std::max(0,from/4-2),end=std::min(grid,to/4+10);
         constexpr float altitude[]={0,16.9f,12.8f,12.4f,11.6f,11.1f,9.3f,10.3f,
-            2.1f,1.3f,1.65f,.98f,1.6f,1.05f,2.24f,1.86f,.37f,3.54f,1.08f,12.8f,9.8f,3.f,.81f};
+            2.1f,1.3f,1.65f,.98f,1.6f,1.05f,2.24f,1.86f,.37f,3.54f,1.08f,10.2f,8.4f,3.f,.81f};
         for(int j=start;j<end;j++)for(int i=0;i<grid;i++){
             U p=sites[j*grid+i];U id=(p>>16)&31u;if(!id)continue;
             U h=s::hash(i,j);float x=i*8+s::offset(h),z=j*8+s::offset(h>>5);

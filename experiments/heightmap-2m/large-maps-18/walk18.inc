@@ -28,10 +28,16 @@
                 if(dst>hiSq||(!individual&&dst<=loSq))continue;
 #if H18_MODE>=7
                 float weight=1.f;
+#if H18_MODE>=8
+                float b=dst*q.change.upperSq;
+                if(l!=6 && b>.82f)weight=std::min(weight,3.21f-2.68f*b);
+                if(!individual)weight=std::min(weight,2.68f*(dst*q.change.lowerSq)-2.21f);
+#else
                 if(l!=6&&dst>q.change.upperSq*.8f)
                     weight=coverage(dst,q.change.upperSq);
                 if(!individual&&dst<q.change.lowerSq*1.2f)
                     weight*=1.f-coverage(dst,q.change.lowerSq);
+#endif
                 if(weight<(.5f+H18_ALPHA)*(1.f/128))continue;
 #endif
                 U p=q.word,h=q.hash;
@@ -58,8 +64,15 @@
                         if(!ok){++r.overflow;ok=card(id,worldX,q.y,worldZ,q.size,q.size,q.light,h,false);}
                     }else{
 #if H18_MODE>=7
+#if H18_MODE>=9
+                        ok=tree&&id!=s::Snag&&dy<-5.f&&square(dy)>.36f*dst&&
+                           sprites.roof(q,id,dx,dy,dz,dst,weight,r);
+                        if(weight*128>H18_ALPHA)ok=sprites.project(q,dx,dy,dz,weight,r)||ok;
+                        if(!ok)continue;
+#else
                         if(!sprites.project(q,dx,dy,dz,weight,r))continue;
                         ok=true;
+#endif
 #else
                         if(!visible(dx,dy+((tree||rock)?5.f:1.f),dz,(tree||rock?16.f:5.f)*q.size))continue;
                         ok=card(id,worldX,q.y,worldZ,q.size,q.size,q.light,h,false);

@@ -34,3 +34,10 @@ if __name__=='__main__':
     for arm in sys.argv[1:]:
         for f in sorted((RESULTS/arm).iterdir()):
             if (f/'H6.bin.gz').exists():preview(f)
+
+COSTS='l0 l1 l2 l3 l4 l5 l6 peaks form hit miss sprite spTail vif tail area reused fade'.split()
+def cost(path):
+    d=np.fromfile(path/'H18.cost','<u4').reshape(-1,len(COSTS))
+    m,t,r,l=load(path)
+    assert len(d)==min(len(l),1450)
+    return {name:d[:,i].astype(float)/(1 if name in ('hit','miss','area','reused','fade')else CYCLES)for i,name in enumerate(COSTS)}

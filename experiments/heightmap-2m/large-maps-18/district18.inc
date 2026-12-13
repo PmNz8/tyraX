@@ -5,7 +5,7 @@
 #include "cloud18.inc"
 static const Tile18* cutouts;
 #endif
-struct Plant18 {
+struct alignas(H18_MODE>=8?16:4) Plant18 {
     float x,y,z,size;
     U word,hash;
     float width,light;
@@ -20,7 +20,7 @@ struct District {
     Plant18 p[16];
 };
 struct Directory {
-    static constexpr int Capacity=H18_MODE>=7?300:384;
+    static constexpr int Capacity=H18_MODE>=8?244:H18_MODE>=7?300:384;
     H hints[51][256];
     District cache[Capacity];
     I next;
@@ -28,7 +28,15 @@ struct Directory {
         I part=i+16*j;
         auto& handle=hints[slot][part];
         auto& maybe=cache[handle];
-        if(maybe.key==key&&maybe.part==U(part))return maybe;
+        if(maybe.key==key&&maybe.part==U(part)){
+#if H18_PROFILE
+            ++timing.hit;
+#endif
+            return maybe;
+        }
+#if H18_PROFILE
+        ++timing.miss;
+#endif
         handle=next;
         if(++next>=Capacity)next=0;
         auto& row=cache[handle];
@@ -93,6 +101,10 @@ struct Directory {
                 square((id>=s::Granite&&id<=s::Crag?75.f:52.f)+.12f*((h>>16)&255u)):1e10f;
             out.change.lowerSq=individual?0:square(reach(out.x,out.z,l,side));
             out.change.upperSq=l==6?square(H18_FAR_R):square(reach(out.x,out.z,individual?4:l+1,individual?32:2*side));
+#if H18_MODE>=8
+            if(!individual)out.change.lowerSq=1.f/out.change.lowerSq;
+            out.change.upperSq=1.f/out.change.upperSq;
+#endif
 #endif
         }
         return row;

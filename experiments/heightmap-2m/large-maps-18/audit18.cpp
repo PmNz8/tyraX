@@ -139,6 +139,7 @@ int main(int argc,char** argv){
     check(std::fgetc(f)==EOF&&std::fgetc(g)==EOF,"Length");
     std::fclose(f);std::fclose(g);
     save(argv[4],herbs);
+    save(std::string(argv[4])+".index",colours);
     std::printf("{\"worst\":%.10f,\"mean\":%.10f,\"levels\":[",maxError,meanError/sites.size());
     for(int i=0;i<7;i++){
         auto& t=totals[i];

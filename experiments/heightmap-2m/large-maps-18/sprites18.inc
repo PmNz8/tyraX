@@ -7,7 +7,7 @@ struct Sprites {
     static constexpr I MaxSprites=2304;
     alignas(64) qword_t packet[6+3*MaxSprites+2];
     float wx,wy,wz,rx,rz,ux,uy,uz,width,depth,offset;
-    float cx,cy,cz;
+    float cx,cy,cz,height;
     I count;
 
     void init(const Tile18* tiles,U n){
@@ -25,10 +25,13 @@ struct Sprites {
         wx=p[3];wy=p[7];wz=p[11];
         rx=p[0]*32768.f;rz=p[8]*32768.f;
         ux=p[1]*32768.f;uy=p[5]*32768.f;uz=p[9]*32768.f;
-        width=proj[0]*32768.f;
+        width=proj[0]*32768.f;height=-proj[5]*32768.f;
         depth=proj[14]*8388607.5f;
         offset=(1.f-proj[10])*8388607.5f;
         cx=clip.x-16384.f;cy=clip.y;cz=clip.z-16384.f;
+#if H18_MODE>=8 && H18_VECTOR
+        vectorSetup(clip);
+#endif
         count=0;
     }
     bool quad(const Tile18& t,U id,float x,float y,float z,float sx,float sy,float light,U h){
@@ -61,7 +64,14 @@ struct Sprites {
         return true;
     }
 #if H18_MODE>=7
+#if H18_MODE>=8 && H18_VECTOR
+#include "vector18.inc"
+#else
 #include "fast18.inc"
+#endif
+#endif
+#if H18_MODE>=9
+#include "roof18.inc"
 #endif
     void send(Tyra::Texture* texture,Report& r){
         if(!count)return;
@@ -96,7 +106,13 @@ struct Sprites {
         dma_channel_wait(DMA_CHANNEL_GIF,0);
         dma_channel_send_normal(DMA_CHANNEL_GIF,p,8+count*3,0,0);
         dma_channel_wait(DMA_CHANNEL_GIF,0);
+#if H18_PROFILE
+        U wait=tx::stamp();timing.sprite=wait-start;
+#endif
         renderer.sync.align2D();
+#if H18_PROFILE
+        timing.spTail=tx::stamp()-wait;
+#endif
         ++r.bags;r.submit+=tx::stamp()-start;
     }
 };

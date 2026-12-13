@@ -28,6 +28,12 @@ static_assert(sizeof(Report)==84);
 static Report samples[22100];
 static U size18;
 #endif
+#if H18_PROFILE
+struct Costs {
+    U layer[7],peaks,form,hit,miss,sprite,spTail,vif,tail,area,reused,fade;
+};
+static Costs costs[1450],timing;
+#endif
 // Source data are permanent. Position, texture and tint streams are published once.
 template<int N> struct Batch:Stream<N> {
     using Parent=Stream<N>;
@@ -137,7 +143,7 @@ struct Frame {
 #endif
     void init(){
         const U* header=reinterpret_cast<const U*>(scenery18);
-        assert(header[0]==0x1838424c&&header[2]==34&&header[4]>=50);
+        assert(header[0]==0x1838424c&&header[2]==34&&header[4]>=(H18_MODE>=9?52u:50u));
         auto advance=[](const B* p,U bytes){return p+((bytes+63)&~63u);};
         const U dim=header[1];
         const B* p=scenery18+64;
@@ -180,6 +186,9 @@ struct Frame {
 #if H18_MODE>=6
         if(b.retain({b.used,U(id*4+level),x,y,z,size,cx,sx,light,alpha})){
             b.used+=count;
+#if H18_PROFILE
+            timing.reused+=count;
+#endif
             ++r.lod[level];r.meshV+=count;
             return true;
         }
@@ -354,6 +363,9 @@ struct Frame {
         leaves.used=stone.used=0;
 #endif
         r={};
+#if H18_PROFILE
+        timing={};
+#endif
         clip=surf.clip;rightX=-float(surf.dz);rightZ=float(surf.dx);
 #if H18_MODE>=3
         sprites.begin(clip);
@@ -370,10 +382,16 @@ struct Frame {
 #endif
 #endif
         landmarks();
+#if H18_PROFILE
+        timing.peaks=tx::stamp()-t;
+#endif
         for(int i=0;i<51;i++){
             const auto& slot=media.slots[i];U key=slot.key;
             if(key==none)continue;
             I l=level(key),x=ix(key)*(128<<l),z=iz(key)*(128<<l);
+#if H18_PROFILE
+            U startLayer=tx::stamp();
+#endif
             const auto& v=covers18[i];
             if(!l)herbs(slot,v,x,z);
 #if H18_MODE>=4
@@ -391,7 +409,14 @@ struct Frame {
                 if(lower<upper)layer<false>(v,l,x,z,lower,upper);
 #endif
             }
+#if H18_PROFILE
+            timing.layer[l]+=tx::stamp()-startLayer;
+#endif
         }
+#if H18_PROFILE
+        U beforeHeld=tx::stamp();
+        timing.fade=deferred;
+#endif
 #if H18_MODE>=6
         // First the whole opaque grove. A foreground cutaway can only
         // blend over already-drawn vegetation, never punch a hole in it.
@@ -412,6 +437,9 @@ struct Frame {
 #endif
         U prepared=tx::stamp();
         r.project=prepared-t;
+#if H18_PROFILE
+        timing.form=prepared-beforeHeld;
+#endif
 #if H18_MODE<6
         leaves.draw(r);stone.draw(r);
         tx::pipe.core.flushDeferred();
@@ -428,7 +456,13 @@ struct Frame {
             stone.draw(r);leaves.draw(r);
             tx::pipe.core.flushDeferred();
             Tyra::Vif1Queue::drain();
+#if H18_PROFILE
+            U ready=tx::stamp();timing.vif=ready-t;
+#endif
             tx::view.core.sync.align3D();
+#if H18_PROFILE
+            timing.tail=tx::stamp()-ready;
+#endif
             r.submit+=tx::stamp()-t;
         }
 #endif
@@ -438,6 +472,9 @@ struct Frame {
 #if H7_LOG==1 || H7_LOG==2
         if(k>=std::size(samples))abort();
         samples[k]=active?r:Report{};size18=k+1;
+#if H18_PROFILE
+        if(k<std::size(costs))costs[k]=timing;
+#endif
 #endif
     }
     void save(){
@@ -445,6 +482,12 @@ struct Frame {
         auto* f=std::fopen("host:H18.bin","wb");
         if(!f||std::fwrite(samples,sizeof(Report),size18,f)!=size18)abort();
         std::fclose(f);
+#if H18_PROFILE
+        f=std::fopen("host:H18.cost","wb");
+        U ncost=std::min<U>(size18,std::size(costs));
+        if(!f||std::fwrite(costs,sizeof(Costs),ncost,f)!=ncost)abort();
+        std::fclose(f);
+#endif
         printf("H18 frames=%u frame=%u resident=%u peaks=%u\n",size18,U(sizeof(Frame)),U(sizeof(covers18)),n);
 #endif
     }

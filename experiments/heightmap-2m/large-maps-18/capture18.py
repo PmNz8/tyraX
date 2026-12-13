@@ -59,11 +59,11 @@ def herbs(i,size):
         y=r(.13,.74)+.35*abs(x-.5)
         width=r(.012,.036)
         level=r(.59,1.31)
-        rgb=(153,165,68) if i!=25 else (139,124,57)
+        rgb=(104,153,58) if i!=25 else (170,143,69)
         shade=tuple(int(c*level) for c in rgb)
         draw.polygon([((x-width)*n,.96*n),(tipx*n,y*n),((x+width)*n,.96*n)],fill=shade)
-        if i==24 and not k%3:
-            draw.ellipse(((tipx-.034)*n,(y-.038)*n,(tipx+.034)*n,(y+.038)*n),
+        if i==24 and not k%2:
+            draw.ellipse(((tipx-.048)*n,(y-.054)*n,(tipx+.048)*n,(y+.054)*n),
                          fill=rng.choice(((255,208,135),(250,180,212),(255,237,203))))
         elif i==25 and k%3==0:
             draw.line((tipx*n,y*n,tipx*n,(y-.085)*n),(231,194,122),5)
@@ -122,11 +122,19 @@ def sheet(shapes,raw,out):
             x,y,n=384+32*(u%4),32*(u//4),32
         if i>=23:card=herbs(i,n)
         else:
-            angle=.23 if i in (3,13) else .62
+            angle=.23 if i in (3,13) else .92 if i in (20,21) else .62
             card=capture(shapes[i,0],raw[1 if 14<=i<=21 else 0],n,angle)
         cards[i]=card
         place(x,y,card)
     for kind in range(6):
         for v in range(4):place(128+kind*64,128+v*32,group(cards,kind,v))
+    # The last two 32 px cells carry actual overhead foliage, avoiding
+    # edge-on stems when looking steeply down past the actor.
+    for j,i in enumerate((2,4)):
+        p,uv,light,normal=shapes[i,0]
+        top=p[:,[0,2,1]].copy()
+        top[:,2]*=-1
+        face,extent=capture((top,uv,light,normal),raw[0],32,0)
+        place(448+j*32,96,(face,extent))
     dst.save(out/'projection.png')
     return np.array(dst),coords

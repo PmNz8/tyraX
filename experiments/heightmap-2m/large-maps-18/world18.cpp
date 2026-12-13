@@ -40,7 +40,8 @@ void keepClear(const std::string& path){
     int kind;float x0,z0,x1,z1,w;
     clearance.resize(pixels);
     while(std::fscanf(in,"%d%f%f%f%f%f",&kind,&x0,&z0,&x1,&z1,&w)==6){
-        float small=(kind?w:0.f)+1.85f,medium=small+3.1f,large=small+9.f;
+        float lane=kind?w:0.f;
+        float small=lane+2.55f,medium=lane+4.95f,large=lane+10.85f;
         constexpr int pad=80;
         for(int z=std::max(0,int((std::min(z0,z1)-pad)*.5f));z<=std::min(N-1,int((std::max(z0,z1)+pad)*.5f));z++)
         for(int x=std::max(0,int((std::min(x0,x1)-pad)*.5f));x<=std::min(N-1,int((std::max(x0,x1)+pad)*.5f));x++){
@@ -98,8 +99,10 @@ U plant(int i,int j){
     }else if(!(clearance[k]&2)){
         float rock=(c.material==2?.27f:c.material==1?.11f:c.material==3?.068f:.009f)+.30f*rubble;
         if(randAt(i,j,6)<rock){
-            if(!(clearance[k]&4)&&c.material!=0&&a<.065f+.24f*rubble)
-                model=c.material==1&&h<420&&t<.39f?s::Ledge:t<.56f?s::Spire:s::Cliff;
+            float vein=noise(x,z,106.f,315);
+            float spine=(.022f+.22f*rubble)*(.18f+1.50f*ramp(.28f,.86f,vein));
+            if(!(clearance[k]&4)&&c.material!=0&&a<spine)
+                model=c.material==1&&h<420&&t<.39f?s::Ledge:t<.43f?s::Spire:s::Cliff;
             else model=t<.22f?s::Crag:t<.40f?s::Shale:t<.62f?s::Granite:t<.81f&&h<610?s::Moss:s::Basalt;
         }else if(c.material<=1&&h<603&&randAt(i,j,7)<(.13f+.27f*patch+.13f*dew)*(c.material==1?.55f:1)*stable){
             if(a<.14f&&forest>.30f)model=t<.6f||clearance[k]&4?s::Stump:s::Log;
