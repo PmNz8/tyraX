@@ -1,0 +1,302 @@
+// Bounded submission experiment. Everything stays live until both parent fences.
+#pragma once
+#include "seed18.hpp"
+extern "C" const unsigned char scenery18[],scenery18End[],peaks18[],peaks18End[];
+asm(".section .rodata\n.balign 64\n.global scenery18\nscenery18:\n.incbin \"library.bin\"\n.global scenery18End\nscenery18End:\n"
+    ".balign 64\n.global peaks18\npeaks18:\n.incbin \"peaks.bin\"\n.global peaks18End\npeaks18End:\n.previous");
+namespace study::flora {
+namespace s=seed18;
+using H=std::uint16_t;
+struct Vertex {
+    float x,y,z,light;
+    H u,v;
+    std::int8_t nx,nz;
+    H pad;
+};
+struct Shape {H start[6];float radius,low,high;};
+struct Tile18 {float s,t,u,v,l,b,r,h;};
+struct Peak {float x,y,z,size,cx,sx;U id,sun;};
+static_assert(sizeof(Vertex)==24&&sizeof(Shape)==24&&sizeof(Tile18)==32&&sizeof(Peak)==32);
+struct Report {
+    U project,submit,signature,blocks,examined,meshV,cardV;
+    H plants[3],lod[3],stands[3],herbs,summits,bags,overflow,clusters[3];
+    float farTree,farRock,farPeak;
+    U tree,rock,root;
+};
+static_assert(sizeof(Report)==84);
+#if H7_LOG==1 || H7_LOG==2
+static Report samples[22100];
+static U size18;
+#endif
+// Source data are permanent. Position, texture and tint streams are published once.
+template<int N> struct Batch:Stream<N> {
+    using Parent=Stream<N>;
+    using Parent::bags;using Parent::pos;using Parent::uv;using Parent::used;
+    alignas(64) Record tint[N];
+    Tyra::StaPipColorBag colour[Parent::count];
+    void create(const B* p,const B* palette,const char* name,U w,U h){
+        Tyra::TextureBuilderData data;
+        data.name=name;data.width=w;data.height=h;
+        data.data=const_cast<B*>(p);data.bpp=Tyra::bpp8;
+        data.clutWidth=data.clutHeight=16;
+        data.clut=const_cast<B*>(palette);
+        auto* t=Parent::texture=new Tyra::Texture(&data);
+        for(I i=0;i<Parent::count;i++){
+            auto& bag=bags[i];bag.info=&tx::info;bag.color=colour+i;
+            bag.texture=Parent::chunks+i;bag.texture->texture=t;
+            bag.texture->coordinates=uv+i*tx::span;
+            bag.vertices=pos+i*tx::span;
+            colour[i].single=nullptr;colour[i].many=reinterpret_cast<Tyra::Color*>(tint+i*tx::span);
+            bag.bboxVersion=1;bag.immutableStreams=false;bag.cacheWholeBody=false;
+        }
+    }
+    bool fits(int n){return used+n<=N;}
+    void emit(float x,float y,float z,float u,float v,float light){
+        pos[used].set(x,y,z,1.f);
+        uv[used].set(u,v,1.f,1.f);
+        tint[used].set(light,light,light,128.f);++used;
+    }
+    void quad(float x,float y,float z,float a,float b,float w,float h,float dx,float dz,
+              const Tile18& t,float lo,float hi){
+        float x0=x+a*dx,z0=z+a*dz,x1=x+w*dx,z1=z+w*dz;
+        emit(x0,y+b,z0,t.s,t.v,lo);emit(x0,y+h,z0,t.s,t.t,hi);emit(x1,y+h,z1,t.u,t.t,hi);
+        emit(x0,y+b,z0,t.s,t.v,lo);emit(x1,y+h,z1,t.u,t.t,hi);emit(x1,y+b,z1,t.u,t.v,lo);
+    }
+    void draw(Report& r){
+        if(used){
+            r.bags+=(used+tx::span-1)/tx::span;
+            Parent::send();
+        }
+    }
+};
+constexpr float sn[16]={0,.38268343f,.70710678f,.92387953f,1,.92387953f,.70710678f,.38268343f,
+                        0,-.38268343f,-.70710678f,-.92387953f,-1,-.92387953f,-.70710678f,-.38268343f};
+inline float square(float x){return x*x;}
+constexpr bool crossed=H18_MODE==1;
+struct Frame {
+    const Shape* models;
+    const Tile18* tiles;
+    const Vertex* points;
+    const Peak* peaks;
+    U n;
+    Batch<H18_LEAF> leaves;
+    Batch<H18_STONE> stone;
+    Report r;
+    Surface::Clip clip;
+    float rightX,rightZ;
+    void init(){
+        const U* header=reinterpret_cast<const U*>(scenery18);
+        assert(header[0]==0x1838424c&&header[2]==34&&header[4]>=50);
+        auto advance=[](const B* p,U bytes){return p+((bytes+63)&~63u);};
+        const U dim=header[1];
+        const B* p=scenery18+64;
+        leaves.create(p,p+dim*dim,"Forest18",dim,dim);
+        p+=dim*dim+1024;
+        stone.create(p,p+131072,"Grove18",512,256);
+        p+=131072+1024;
+        models=reinterpret_cast<const Shape*>(p);p=advance(p,header[2]*sizeof(Shape));
+        tiles=reinterpret_cast<const Tile18*>(p);p=advance(p,header[4]*sizeof(Tile18));
+        points=reinterpret_cast<const Vertex*>(p);
+        assert(advance(p,header[3]*sizeof(Vertex))==scenery18End);
+        peaks=reinterpret_cast<const Peak*>(peaks18+64);
+        n=Drive::le(peaks18);assert(peaks18End==peaks18+64+n*sizeof(Peak));
+    }
+    inline bool visible(float x,float y,float z,float pad)const{
+        for(auto& p:clip.p)if(x*p.x+y*p.y+z*p.z < -pad)return false;
+        return true;
+    }
+    template<int K> bool object(Batch<K>& b,U id,I level,float x,float y,float z,float size,
+                                float cx,float sx,float light){
+        auto* h=&models[id].start[2*level];I count=h[1];
+        if(!b.fits(count))return false;
+        const auto* src=points+h[0];
+        cx*=size;sx*=size;
+        float arg=light*(1.f/127.f)/size;
+        for(I i=0;i<count;i++){
+            const auto& p=src[i];
+            float bright=p.light*light;
+            if(&b.texture==&stone.texture)bright+=arg*(p.nx*sx+p.nz*cx);
+            b.emit(x+cx*p.x-sx*p.z,y+size*p.y,z+sx*p.x+cx*p.z,
+                   p.u*(1.f/32768.f),p.v*(1.f/32768.f),bright);
+        }
+        ++r.lod[level];r.meshV+=count;
+        return true;
+    }
+    bool card(U id,float x,float y,float z,float sx,float sy,float light,U h,bool fixed){
+        const auto& t=tiles[id];
+        if(!stone.fits(fixed?12:6))return false;
+        float l=t.l*sx,b=t.b*sy,a=t.r*sx,c=t.h*sy;
+        float dx=rightX,dz=rightZ;
+        if(fixed){
+            dx=sn[((h>>11)+4)&15];dz=sn[(h>>11)&15];
+        }else if(h&16384){dx=-dx;dz=-dz;}
+        float lo=light*(id>=26?.83f:.92f);
+        stone.quad(x,y,z,l,b,a,c,dx,dz,t,lo,light);
+        if(fixed)stone.quad(x,y,z,l,b,a,c,-dz,dx,t,lo,light);
+        r.cardV+=fixed?12:6;
+        return true;
+    }
+    void landmarks(){
+        for(U j=0;j<n;j++){
+            const auto& q=peaks[j];float x=q.x-clip.x,z=q.z-clip.z;
+            float d=x*x+z*z;
+            if(d>square(H18_PEAK_R)||!visible(x,q.y+15.f-clip.y,z,75.f))continue;
+            I lod=d<square(187.f)?0:d<square(542.f)?1:2;
+            if(!object(stone,q.id,lod,q.x-16384.f,q.y,q.z-16384.f,q.size,q.cx,q.sx,
+                       56.f+q.sun*4.85f)){++r.overflow;continue;}
+            ++r.summits;r.farPeak=std::max(r.farPeak,d);r.signature^=j;
+        }
+    }
+    void plant(U p,I a,I b,float ox,float oz){
+        U id=(p>>16)&31u;
+        if(!id)return;
+        bool tree=s::tall(id),rock=s::outcrop(id);
+        U h=s::hash(a,b);
+        float x=ox+s::offset(h),z=oz+s::offset(h>>5);
+        float y=float(p&65535u)*(1.f/64);
+        float dx=x-clip.x,dz=z-clip.z,dy=y-clip.y;
+        float d=dx*dx+dz*dz;
+        float size=s::size(p>>25);
+        float jitter=float((h>>16)&255u);
+        if(d>square(H18_EDGE_R)||(!(tree||rock)&&
+              d+dy*dy>square((id>=s::Granite&&id<=s::Crag?75.f:52.f)+.12f*jitter)))return;
+        if(!visible(dx,dy+((tree||rock)?5.f:1.f),dz,(tree||rock?16.f:5.f)*size))return;
+        float metric=(d+dy*dy)/square(size*(.88f+.00092f*jitter));
+        x-=16384.f;z-=16384.f;
+        float light=52.f+4.9f*((p>>21)&15u);
+        U lane=tree?0:rock?1:2;
+        bool drawn=false;
+        if(metric<square((tree||rock)?(crossed?49.f:25.f):(crossed?38.f:19.f))){
+            I tier=metric<square(crossed?17.f:9.f)?0:metric<square(crossed?28.f:15.f)?1:2;
+            float cx=sn[((h>>11)+4)&15],sx=sn[(h>>11)&15];
+            if(id>=s::Granite&&id<=s::Ledge)drawn=object(stone,id,tier,x,y,z,size,cx,sx,light);
+            else drawn=object(leaves,id,tier,x,y,z,size,cx,sx,light);
+            if(!drawn)++r.overflow;
+        }
+        if(!drawn&&!card(id,x,y,z,size,size,light,h,crossed)){++r.overflow;return;}
+        ++r.plants[lane];r.signature^=p+h;
+        if(tree){r.farTree=std::max(r.farTree,d);++r.tree;}
+        if(rock){r.farRock=std::max(r.farRock,d);++r.rock;}
+    }
+    void stand(U p,I l,I a,I b,float ox,float oz,float side,float lower,float upper){
+        if(!p)return;
+        float x=ox+(float((p>>12)&7)+.5f)*side*.125f,z=oz+(float((p>>15)&7)+.5f)*side*.125f;
+        float dx=x-clip.x,dz=z-clip.z;
+        float d=dx*dx+dz*dz;
+        if(d<=lower*lower||d>upper*upper)return;
+        float y=float(p&4095)*.25f;
+        if(!visible(dx,y+6.f-clip.y,dz,side*.88f+15.f))return;
+        U kind=(p>>21)&7,count=((p>>24)&63)*(l==6?4:1);
+        U family=kind*4;
+        U variant=count<2?0:count<5?1:count<10?2:3;
+        float scale=.78f+(p>>30)*.147f;
+        float width=variant==0?scale:variant==1?(l==4?1.f:1.28f):variant==2?(l==4?1.f:1.5f):
+                     (l==4?1.04f:l==5?1.82f:3.37f);
+        U h=s::hash(a,b,l);
+        float light=54.f+10.4f*((p>>18)&7);
+        if(!card(26+family+variant,x-16384.f,y,z-16384.f,width,scale,light,h,crossed)){
+            ++r.overflow;return;
+        }
+        ++r.stands[l-4];r.clusters[l-4]+=count;r.signature^=p+h;
+        if(kind<4){r.tree+=count;r.farTree=std::max(r.farTree,d);}
+        else{r.rock+=count;r.farRock=std::max(r.farRock,d);}
+    }
+    void herbs(const Slot& slot,const Cover18& cover,int ox,int oz){
+        const float u=clip.x-ox,v=clip.z-oz;
+        constexpr float range=36.f;
+        if(u<-range||v<-range||u>128+range||v>128+range)return;
+        I bx=std::max(0,I((u-range)*.25f)),ex=std::min(31,I((u+range)*.25f));
+        I bz=std::max(0,I((v-range)*.25f)),ez=std::min(31,I((v+range)*.25f));
+        for(I j=bz;j<=ez;j++)for(I i=bx;i<=ex;i++){
+            U kind=(cover.extra[j*16+i/2]>>((i&1)*4))&15;
+            if(!kind)continue;
+            U h=s::hash(ox/4+i,oz/4+j,19);
+            float x=i*4+.5f*s::offset(h),z=j*4+.5f*s::offset(h>>5);
+            float dx=x-u,dz=z-v;
+            float d=dx*dx+dz*dz;
+            float limit=range-((h>>16)&255)*.045f;
+            if(d>limit*limit)continue;
+            I a=I(x*.5f),b=I(z*.5f);
+            float f=x*.5f-a,g=z*.5f-b;
+            auto p=slot.h+a+65*b;
+            float y=f+g<=1?p[0]+f*(p[1]-p[0])+g*(p[65]-p[0]):
+                p[66]+(1-f)*(p[65]-p[66])+(1-g)*(p[1]-p[66]);
+            if(d+square(y-clip.y)>limit*limit||!visible(dx,y-clip.y,dz,3.f))continue;
+            U id=((kind-1)&3)==3?U(s::Shale):s::Grass+((kind-1)&3);
+            float size=s::size(h>>20)*(id==s::Shale?.46f:1.f);
+            if(!card(id,x+ox-16384.f,y,z+oz-16384.f,size,size,kind>4?72.f:125.f,h,crossed||d<81)){
+                ++r.overflow;continue;
+            }
+            ++r.herbs;r.root^=h+kind;
+        }
+    }
+    template<bool individual> void layer(const Cover18& cover,I l,I ox,I oz,float lower,float upper){
+        float u=clip.x-ox,v=clip.z-oz;
+        const I side=s::side(l),step=l==6?8:4,m=64/step,block=step*side;
+        if(u<-upper||v<-upper||u>side*64+upper||v>side*64+upper)return;
+        float inv=1.f/block;
+        I bx=std::max(0,I((u-upper)*inv)),ex=std::min(m-1,I((u+upper)*inv));
+        I bz=std::max(0,I((v-upper)*inv)),ez=std::min(m-1,I((v+upper)*inv));
+        float rmin=square(std::max(0.f,lower-.71f*block));
+        float rmax=square(upper+.71f*block);
+        for(I j=bz;j<=ez;j++)for(I i=bx;i<=ex;i++){
+            I at=2*(m*j+i);I lo=cover.extra[at],hi=cover.extra[at+1];
+            if(lo>hi)continue;
+            float x=i*block+block*.5f-u,z=j*block+block*.5f-v;
+            float d=x*x+z*z;
+            if(d<rmin||d>rmax||!visible(x,(lo+hi)*2+6.f-clip.y,z,
+                    block*.83f+(hi-lo)*2.4f+side*.8f+16.f))continue;
+            ++r.blocks;
+            for(I b=j*step;b<(j+1)*step;b++)for(I a=i*step;a<(i+1)*step;a++){
+                U p=cover.sites[b*64+a];
+                ++r.examined;
+                if constexpr(individual)plant(p,ox/8+a,oz/8+b,ox+a*8,oz+b*8);
+                else stand(p,l,ox/side+a,oz/side+b,ox+a*side,oz+b*side,float(side),lower,upper);
+            }
+        }
+    }
+    void draw(const Surface& surf,const Cache& media){
+        U t=tx::stamp();
+        leaves.used=stone.used=0;r={};
+        clip=surf.clip;rightX=-float(surf.dz);rightZ=float(surf.dx);
+        landmarks();
+        for(int i=0;i<51;i++){
+            const auto& slot=media.slots[i];U key=slot.key;
+            if(key==none)continue;
+            I l=level(key),x=ix(key)*(128<<l),z=iz(key)*(128<<l);
+            const auto& v=covers18[i];
+            if(!l)herbs(slot,v,x,z);
+            else if(l==2)layer<true>(v,l,x,z,0,H18_EDGE_R);
+            else if(l>=4){
+                float lower=l==4?H18_EDGE_R:l==5?H18_MED_R:H18_HIGH_R;
+                float upper=l==4?H18_MED_R:l==5?H18_HIGH_R:H18_FAR_R;
+                upper=std::min(upper,float(H18_FAR_R));
+                if(lower<upper)layer<false>(v,l,x,z,lower,upper);
+            }
+        }
+        U prepared=tx::stamp();
+        r.project=prepared-t;
+        leaves.draw(r);stone.draw(r);
+        tx::pipe.core.flushDeferred();
+        r.submit=tx::stamp()-prepared;
+    }
+    void release(){
+        leaves.release();stone.release();
+    }
+    void record(U k,bool active){
+#if H7_LOG==1 || H7_LOG==2
+        if(k>=std::size(samples))abort();
+        samples[k]=active?r:Report{};size18=k+1;
+#endif
+    }
+    void save(){
+#if H7_LOG==1 || H7_LOG==2
+        auto* f=std::fopen("host:H18.bin","wb");
+        if(!f||std::fwrite(samples,sizeof(Report),size18,f)!=size18)abort();
+        std::fclose(f);
+        printf("H18 frames=%u frame=%u resident=%u peaks=%u\n",size18,U(sizeof(Frame)),U(sizeof(covers18)),n);
+#endif
+    }
+};
+static Frame forest;
+}

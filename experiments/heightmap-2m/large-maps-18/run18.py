@@ -1,0 +1,40 @@
+"""Run one original optical harness at a time and preserve every deferred trace."""
+from paths18 import *
+import run17,lab16,routes18,stats16
+import gzip,shutil
+
+lab16.ROUTES.update(routes18.TRIPS)
+def job(disk,arm,*labels):
+    ref=disk=='original'
+    image=PARENT/'playq/final/candidate.iso' if ref else WORK/(disk+'.iso')
+    lab16.baseline.base.old.MEDIA=image
+    os.environ['H2ISO']=str(image)
+    b=doc(RESULTS/arm/'build.json')
+    assert ref==('pages18' not in b)
+    if not ref:
+        receipt=doc(image.with_suffix('.json'))
+        page=receipt['files']['PAGES.BIN']
+        assert all(page[k]==v for k,v in b['pages18'].items())
+    for label in labels:
+        print('Start',disk,arm,label,flush=True)
+        lab16.launch(arm,label)
+        source=WORK/'runs'/arm/label
+        target=RESULTS/arm/label
+        s=(source/'emulog.txt').read_text(errors='replace')
+        for tag in ('H17','H18'):
+            status=[line.split(tag+' ',1)[1]for line in s.splitlines() if tag+' ' in line]
+            if status:write(target/(tag+'.log'),'\n'.join(status)+'\n')
+            if tag=='H17' and label!='disc':assert not any('resident=0' in line for line in status)
+        if label=='disc':continue
+        for tag,required in [('H17',b['validation']),('H18',not ref and b['logger'] in (1,2))]:
+            if required:
+                raw=(source/'elf'/(tag+'.bin')).read_bytes()
+                assert raw
+                write(target/(tag+'.bin.gz'),gzip.compress(raw,compresslevel=3,mtime=0))
+        if b['logger'] in (1,2):
+            rec=stats16.reduce(arm,label)
+            stats16.show(rec)
+            v=rec['pop']['visible']
+            if v.get('n'):print('Service',v['service'],'GS',v['bytesGS']['peak'],flush=True)
+if __name__=='__main__':
+    for s in sys.argv[1:]:job(*s.split(':'))

@@ -42,3 +42,23 @@ The first generator reproduces the same 8 m records on two complete runs. `seed1
 The height and lighting streams remain intact. Within existing padding e0 carries four-bit ground cover per 4 m cell. On e2 and e4–6, a 16 KiB extension carries 64² stems or summaries of the actual crowns and outcrops at 32, 64 and 128 m. Bounds and an independent checksum fit before the terrain checksum. The transfer grows from 9 to 17 sectors only there. E1 and e3 stay byte-identical. This costs 72,613,888 bytes without scheduling a separate object read. Test the increased transfer time in play.
 
 The art pass reads the 30 selected models in three mesh resolutions from GLB, preserving authored UVs and the near indexed atlas. Each cutout is a depth-tested re-projection of its textured mesh. The second indexed sheet also holds stone and summit textures, groups of different populations, and three generated herb clumps. The summit pass considers local maxima with real relief, rejects protected areas and sinks the base rings of all three levels below their support samples. The exported recipe records source fingerprints. The originals are never modified.
+
+## Matched optical screen
+
+In the pinned environment the initial names are `draft2` and `atlas1`.
+
+```powershell
+py -3.14 -S -B build18.py B01 dvd:B01:opt1 A01:light17:1 Ref01:light17:0
+py -3.14 -S -B run18.py original:Ref01:oak-n370_10_1_3 opt1:A01:oak-n370_10_1_3 opt1:B01:oak-n370_10_1_3
+py -3.14 -S -B measure18.py Ref01 A01 B01
+```
+
+Replace oak by crowns or open. For GS readback use the separate label suffix `-n235_10_1_3_75`. All three observers take the first 150 frames for entry and a stationary hold. The next 220 timed samples have no image readback. A01 keeps meshes longer then crosses two captures. B01 shortens the spatial zone and expands a single vertical facing quad. Both use the same generator, camouflaged by neither changes to the terrain nor changes to the controller. No VIF stream can change or be released before both original fences. The optical record is checked before its owner changes. Cold-start waits are reported separately.
+
+| Service mean in motion, ms | C17c observer + cameras | A01 | B01 |
+| --- | ---: | ---: | ---: |
+| Oak grove, walking | 6.553 | 14.559 | 11.269 |
+| Aerial crowns | 7.207 | 11.930 | 10.610 |
+| Settlement departure | 8.382 | 11.339 | 10.542 |
+
+Neither is a release candidate. The fixed crosses improve some high angles but amplify geometry and overdraw. Both have rows of distant crowns and groups floating on steep terrain. The B01 live oak workload spends 3.49 ms just gathering and emitting the scene streams. Screen-space emission, spatial reuse, coverage and contact deserve separate trials. The standard Tyra particle billboard expands one center in VU1 but samples the full texture. The required per-instance atlas rectangles are not supported by that program.
