@@ -1,0 +1,44 @@
+# H2 stage 18 · Vegetation, scree and high ridges
+
+This standalone experiment adds a deterministic landscape to the optical H2 prototype. The parent is [draft #25](https://github.com/PmNz8/tyraX/pull/25) at `bf9b09c2ed2fcbed56e925ab05ebc314f859456d`. Its GitHub head and branch both matched that commit before work began. The working game starts from the generated **PLAY-Q** units (queue change `2c40729f`). Timed and image comparisons use the existing C17c observers (`445da66f`). They have no ordinary controller log to defer. Do not mix the controllers with the service traces.
+
+## Design brief recorded before screening
+
+Keep the 448-square progressive view, original aspect correction, fog, 60 degree FOV, 4,096 m horizon, 2 m finest grid, 7,168-triangle terrain limit, 51 slots, 192 nodes, per-frame M1, settlement visibility, dragon and presentation fences. No terrain slots for decoration, no second optical queue and no per-frame world generation.
+
+The reference PLAY-Q process uses 7,569,408 bytes including the heap bound and stack. Its GS high water is 2,886,656 bytes. The base terrain limit stays at 4,499,327 bytes. Keep the existing terrain and colour ledger and debit extensions separately.
+
+| Growth allowance over parent | Reason |
+| --- | --- |
+| 3 MiB EE | Roughly one MiB for optical payloads and local queries, one for geometry, buffers and transitions and one for texture data, code and slack. Leaves over 9.7 MiB to the 20 MiB net goal. |
+| 448 KiB GS | Indexed cutouts and a second sheet for silhouettes and rock surfaces. Leaves over 800 KiB for other content. No framebuffer change. |
+| 96 MiB disc | A small number of extra sectors on selected levels, with no extra seek or reads for objects. |
+| +1.6 ms mean and +2.6 ms P99 | Matched representative full views at both speeds, settlements and normal biome tours. Starting at the historical 6.98 / 10.34 ms, this would still leave about 3.7 ms at P99. Also report full populations, stressful views, losses, peaks, the actual disc path and time spent in the projector. A repeatable new missed presentation in realistic play is a problem even within these service targets. |
+
+Screen at matched poses first. Compare real supplied meshes with different distant representations, including fixed crossed captures and view-facing coverage. Test clumps and actual screen contribution at different ranges. Keep both rejected trials and underperforming camera angles. Select by continuity, quality, time and memory together. Only the chosen solution enters full qualification.
+
+## Prior art and input contract
+
+- The editor's [runtime graph](../../../docs/procedural-runtime.md) supports terrain masks and procedural choices but not these sampled pre-lighting colours. Its reported graph workspace scales with generated points. H2 already has a stable world lattice and authoritative optical heights.
+- [Deep forest](../../../examples/deep-forest/README.md) shares meshes and groups by spatial cell. Its 210-unit far limit and 7,000 rows over 560 × 560 units make the direct world-wide table unsuitable here. A 36-byte row at that density would take over 800 MiB before mesh storage. The fixed crossed planes are a useful control.
+- The [impostor path](../../../docs/impostors.md) offers azimuth capture, binary cutouts and colour padding. A billboard per distant stem would still generate far too many submissions. We can retain the technique in a small set of bounded streams.
+- The private owner library supplies 31 vegetation shapes, 19 rock shapes and six summits with two finishes. Their GLBs are Y-up and the source palettes are linear. The package READMEs credit the lighter vegetation and its source atlas to the owner's Drakan-derived collection. Use the user's files locally. The repository holds recipes and numerical evidence only.
+- Stage 17 assigns a dominant material class at 16 m intervals on the first three levels. Its class zero combines dark and pale grass. Read the unlit RGBA-like albedo records at 2 m (fourth byte is the class), relief and deterministic regional fields for habitat. The lighting field affects exposure separately. Exclude foundations, lanes and footpaths. Keep these decisions independent of fog, camera, cut, slot order and time.
+
+Set the environment with `environment18.ps1`. Parent points to the existing clean stage 17 folder with `base`, `dane`, `final` and `playq`. Area is a separate private folder. Models is the root containing the supplied vegetation, rock and summit packages. The sibling stage 17 source and recovered runtime are read-only.
+
+## Offline prototype
+
+With the environment loaded, run the three steps in this directory with the pinned Python. The empty output folders are relative to the private data directory.
+
+```powershell
+py -3.14 -S -B author18.py world
+py -3.14 -S -B flora18.py atlas 512
+py -3.14 -S -B summit18.py world atlas
+```
+
+The first generator reproduces the same 8 m records on two complete runs. `seed18.hpp` defines the world key and layout. Records keep the root sampled at the finest triangle and nearest 1/64 m, model, exposure, size, habitat and protection. Where loaded, a future fauna query needs only the e2 record at floor(x/8), floor(z/8). Bits 28–30 distinguish meadow, glade, wood, highland, ochre, talus, snow and settled land. A surrounding window is preferable for forest edges. If absent, defer the query or resolve from author data. Missing residency and an empty model are not habitat types.
+
+The height and lighting streams remain intact. Within existing padding e0 carries four-bit ground cover per 4 m cell. On e2 and e4–6, a 16 KiB extension carries 64² stems or summaries of the actual crowns and outcrops at 32, 64 and 128 m. Bounds and an independent checksum fit before the terrain checksum. The transfer grows from 9 to 17 sectors only there. E1 and e3 stay byte-identical. This costs 72,613,888 bytes without scheduling a separate object read. Test the increased transfer time in play.
+
+The art pass reads the 30 selected models in three mesh resolutions from GLB, preserving authored UVs and the near indexed atlas. Each cutout is a depth-tested re-projection of its textured mesh. The second indexed sheet also holds stone and summit textures, groups of different populations, and three generated herb clumps. The summit pass considers local maxima with real relief, rejects protected areas and sinks the base rings of all three levels below their support samples. The exported recipe records source fingerprints. The originals are never modified.

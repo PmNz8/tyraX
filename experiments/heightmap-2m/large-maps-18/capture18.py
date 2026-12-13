@@ -1,0 +1,127 @@
+"""Reproject the same textured meshes into alpha cutouts for the PS2."""
+import math,random
+import numpy as np
+from PIL import Image,ImageDraw
+
+def capture(shape,texture,size,yaw):
+    # Orthographic, looking slightly down into the crown. Each source
+    # cutout contributes depth only where the corresponding leaf exists.
+    p,uv,light,norm=shape
+    right=p[:,0]*math.cos(yaw)-p[:,2]*math.sin(yaw)
+    depth=p[:,2]*math.cos(yaw)+p[:,0]*math.sin(yaw)
+    y=p[:,1]+depth*.085
+    n=size*4
+    x0,x1=right.min(),right.max()
+    y0,y1=y.min(),y.max()
+    sx=(x1-x0)/(size-3)
+    sy=(y1-y0)/(size-3)
+    x0-=sx*1.5;x1+=sx*1.5
+    y0-=sy*1.5;y1+=sy*1.5
+    x=(right-x0)*(n/(x1-x0))
+    y=(y1-y)*(n/(y1-y0))
+    colour=np.zeros((n,n,4),dtype='u1')
+    z=np.full((n,n),np.inf)
+    d=texture.shape[0]
+    light=light+norm[:,1]*.45
+    for k in range(0,len(p),3):
+        part=slice(k,k+3)
+        xx=x[part];yy=y[part]
+        l,r=int(xx.min()),int(xx.max())+1
+        t,b=int(yy.min()),int(yy.max())+1
+        u,v=np.meshgrid(np.arange(l,r)+.5-xx[0],np.arange(t,b)+.5-yy[0])
+        ax,bx=xx[1:]-xx[0];ay,by=yy[1:]-yy[0]
+        det=ax*by-bx*ay
+        if abs(det)<.00001:continue
+        a=(u*by-v*bx)/det;c=(v*ax-u*ay)/det
+        j,i=np.nonzero((a>=0)&(c>=0)&(a+c<=1))
+        if not len(i):continue
+        w=np.array([1-a[j,i]-c[j,i],a[j,i],c[j,i]]).T
+        ix,iy=np.clip((w@uv[part]*d).astype(int).T,0,d-1)
+        rgb=texture[iy,ix]
+        dz=w@depth[part]
+        xx=l+i;yy=t+j
+        keep=(rgb[:,3]>=104)&(dz<z[yy,xx])
+        if not keep.any():continue
+        xk=xx[keep];yk=yy[keep]
+        z[yk,xk]=dz[keep]
+        colour[yk,xk,:3]=np.clip(rgb[keep,:3]*(w[keep]@light[part])[:,None],0,255)
+        colour[yk,xk,3]=255
+    return Image.fromarray(colour).resize((size,size),Image.Resampling.BOX),(x0,y0,x1,y1)
+
+def herbs(i,size):
+    rng=random.Random(231+i);r=rng.uniform
+    n=size*5
+    a=Image.new('RGBA',(n,n))
+    draw=ImageDraw.Draw(a)
+    for k in range(48):
+        x=r(.14,.86)
+        tipx=min(.955,max(.045,x+r(-.175,.175)))
+        y=r(.13,.74)+.35*abs(x-.5)
+        width=r(.012,.036)
+        level=r(.59,1.31)
+        rgb=(153,165,68) if i!=25 else (139,124,57)
+        shade=tuple(int(c*level) for c in rgb)
+        draw.polygon([((x-width)*n,.96*n),(tipx*n,y*n),((x+width)*n,.96*n)],fill=shade)
+        if i==24 and not k%3:
+            draw.ellipse(((tipx-.034)*n,(y-.038)*n,(tipx+.034)*n,(y+.038)*n),
+                         fill=rng.choice(((255,208,135),(250,180,212),(255,237,203))))
+        elif i==25 and k%3==0:
+            draw.line((tipx*n,y*n,tipx*n,(y-.085)*n),(231,194,122),5)
+    scale=(1.61,1.34,1.26)[i-23]
+    return a.resize((size,size),Image.Resampling.BOX),(-scale/2,-.12,scale/2,(.60,.67,.92)[i-23])
+
+def group(cards,species,variant):
+    # Stored in 64 by 32 pixels, but with a metric aspect ratio per group.
+    rng=random.Random(509+variant+species*31);r=rng.uniform
+    n=(1,3,7,15)[variant]
+    sources=((2,3,2,1),(4,5,4,4),(1,1,3,2),(6,6,6,6),(20,21,20,19),(19,20,19,19))[species]
+    extent=(0,12,23,30)[variant]
+    span=extent+(14 if species in (1,4) else 10)
+    bottom=(-6 if species>=4 else -2.25)
+    top=(20,15,20,12,13,15)[species]
+    m=4
+    out=Image.new('RGBA',(64*m,32*m))
+    for k in range(n):
+        tile,(x0,y0,x1,y1)=cards[rng.choice(sources) if n>1 else sources[0]]
+        scale=r(.84,1.13) if n>1 else 1
+        x=0 if n==1 else (k/(n-1)-.5)*extent+r(-1.6,1.6)
+        y=r(-.85,.85) if n>1 else 0
+        if rng.randrange(2):tile=tile.transpose(Image.Transpose.FLIP_LEFT_RIGHT);x0,x1=-x1,-x0
+        l=round((.5+(x+x0*scale)/span)*out.width)
+        t=round((top-y-y1*scale)/(top-bottom)*out.height)
+        width=round((x1-x0)*scale/span*out.width)
+        height=round((y1-y0)*scale/(top-bottom)*out.height)
+        out.alpha_composite(tile.resize((width,height),Image.Resampling.BILINEAR),(l,t))
+    return out.resize((64,32),Image.Resampling.BOX),(-span*.5,bottom,span*.5,top)
+
+def sheet(shapes,raw,out):
+    dst=Image.new('RGBA',(512,256))
+    for i in [1,2]:
+        dst.paste(Image.fromarray(raw[i]).resize((128,128),Image.Resampling.LANCZOS),(0,(i-1)*128))
+    cards={}
+    coords=[(0.,)*8]
+    def place(x,y,card):
+        a,bounds=card
+        w,h=a.size
+        dst.paste(a,(x,y))
+        coords.append(((x+.5)/512,(y+.5)/256,(x+w-.5)/512,(y+h-.5)/256,*bounds))
+    for i in range(1,26):
+        if i<=7:
+            u=i-1
+            x,y,n=128+64*(u%4),64*(u//4),64
+        elif i<=11:
+            u=i-8
+            x,y,n=320+32*(u%2),64+32*(u//2),32
+        else:
+            u=i-12
+            x,y,n=384+32*(u%4),32*(u//4),32
+        if i>=23:card=herbs(i,n)
+        else:
+            angle=.23 if i in (3,13,20,21) else .62
+            card=capture(shapes[i,0],raw[1 if 14<=i<=21 else 0],n,angle)
+        cards[i]=card
+        place(x,y,card)
+    for kind in range(6):
+        for v in range(4):place(128+kind*64,128+v*32,group(cards,kind,v))
+    dst.save(out/'projection.png')
+    return np.array(dst),coords
