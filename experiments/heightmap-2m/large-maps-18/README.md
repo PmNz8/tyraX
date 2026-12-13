@@ -2,6 +2,12 @@
 
 This standalone experiment adds a deterministic landscape to the optical H2 prototype. The parent is [draft #25](https://github.com/PmNz8/tyraX/pull/25) at `bf9b09c2ed2fcbed56e925ab05ebc314f859456d`. Its GitHub head and branch both matched that commit before work began. The working game starts from the generated **PLAY-Q** units (queue change `2c40729f`). Timed and image comparisons use the existing C17c observers (`445da66f`). They have no ordinary controller log to defer. Do not mix the controllers with the service traces.
 
+## Qualified game and measurements
+
+The [measurement record](RESULTS.md) covers the final Rush game, its queued controller, timing distributions, screen comparisons and outstanding risks. In PCSX2 the paired representative mean increased by 0.932 ms, with six lost periods in each version. The heaviest paired turns reached 15.143 ms at P99 in Rush. The qualified game retains short mesh distances for plants and rocks. The additional projection and clipping experiments in the record were diagnostic builds only.
+
+Run `python -I -S -B verify18.py` from this directory to check the published numbers against their inputs. Optional local checks are described [below](#compare-a-recovered-screen-capture). The independent rebuild matched the game disc and all 32 executable entries. Physical PS2 performance remains untested. Earlier attempts below are kept for comparison.
+
 ## Design brief recorded before screening
 
 Keep the 448-square progressive view, original aspect correction, fog, 60 degree FOV, 4,096 m horizon, 2 m finest grid, 7,168-triangle terrain limit, 51 slots, 192 nodes, per-frame M1, settlement visibility, dragon and presentation fences. No terrain slots for decoration, no second optical queue and no per-frame world generation.
