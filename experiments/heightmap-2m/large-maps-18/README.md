@@ -158,9 +158,13 @@ py -3.14 -S -B -u canopy18.py test view check report
 py -3.14 -S -B -u layers18.py test report
 py -3.14 -S -B -u collect18.py
 py -3.14 -S -B -u score18.py
+py -3.14 -S -B -u animation18.py
 py -3.14 -S -B -u quality18.py
 py -3.14 -S -B -u ledger18.py
 py -3.14 -S -B -u return18.py loop18
+py -3.14 -S -B -u compare18.py
+py -3.14 -S -B -u missing18.py
+py -3.14 -S -B -u qualification18.py
 ```
 
 Keep a single optical guest. The standalone script targets only the newly opened emulator, with one full PAD flight including F8 and two shorter paced repeats without F8. It checks the original timing profile, no HostFS, no program replacement, normal optical speed and the actual embedded ELF. Do not mix the separate fast boot check with the three host-paced journeys. The diagnostic runner uses a guest override for observation or camera replay. All map reads still use CDVD. In another shell with the same environment, `collect18.py --watch` can observe completed traces instead of waiting for the end of the run. The independent camera and post-cap triangle checks are CPU-heavy. Contact and topology checks must reconstruct the full vertex output even if the ray oracle already cached an identical cut.
@@ -178,7 +182,7 @@ The following passes do not alter the selected program. The local release includ
 - `sample18.py test report` measures overlapping transparent sprites and fences separately. Mean clipped rectangle area spans 0.278 screen equivalents on frost to 5.143 under oaks. The maximum in thicket is 5.819. This includes invisible fragments and excludes spatial leaves. No physical GS claim follows from the emulated waits.
 - Run `compare18.py` and `missing18.py` after the collectors and tables. The ray test checks the actual hit, G95 and stricter full-phase counts for matched rows. The footprint test checks all visible timed camera positions against unresident pages, lens and size bounds. A positive estimate can still be occluded. The five-metre samples toward a canopy top do not test every side pixel. The all-resident summit list needs no page-supply test.
 - `freeze18.py --initial shoot review` records the first input pause. It can cancel the request or allow a previous velocity to persist. `freeze18.py shoot review` instead continues the turn for 28 steps and then restores the selected pilot for every observation. The camera matches the original positions and angles exactly. This time the two optical passes supplied the target page. The only image difference requested is withholding that decoration page in one pass. Across 125 paired readbacks at pan step 284 and thicket steps 332, 335 and 338, the page contributed one to six sprite commands per view and zero changed RGB pixels. These poses have settled cuts, which can differ from the original moving cut. Keep the earlier supply delays in the record.
-- `video18.py capture` records additional continuous 448-square GS images on 17 tours, including the recovered turn cases. Use `video18.py native films views rim canopy` for alignment checks and side-by-side H.264 playback via local FFmpeg and ffprobe. The left view uses the camera control, the right uses the treatment. These frames come from the GS after the actual flip. Play the full-rate runs at 60000/1001 fps and the three-step runs at 20000/1001 fps. Capture time is excluded from all timing budgets.
+- `sampling18.py capture` records continuous 448-square GS images on 28 tours, including the recovered turn cases. It supersedes the initial 17-tour plan in `video18.py` and samples all 19 original films at both rates. Choose the extended plan before recording. Use the image commands below for alignment checks and side-by-side H.264 playback via local FFmpeg and ffprobe. The left view uses the camera control, the right uses the treatment. These frames come from the GS after the actual flip. Play the full-rate runs at 60000/1001 fps and the three-step runs at 20000/1001 fps. Capture time is excluded from all timing budgets.
 - The paired representative aggregate includes both speed settings, the world tours and all 23 additional normal biome tours. The historical representative subset is also retained. Deliberate pressure and failure injections remain in the absolute full-scene tables. The supplementary load and rim tours are reported separately.
 
 ### Additional stress and image diagnostics
@@ -188,14 +192,14 @@ The first set of natural turns reached 6,984 submitted terrain triangles near bu
 The restore includes the extra camera and switch ELFs. The timed commands above cover their records. For the image passes run these additional commands after the main campaign.
 
 ~~~powershell
-py -3.14 -S -B video18.py capture
-py -3.14 -S -B video18.py native films views rim canopy
-py -3.14 -S -B motion18.py native films report
+py -3.14 -S -B sampling18.py capture
+py -3.14 -S -B video18.py canopy rim views films
+py -3.14 -S -B sampling18.py encode motion
 ~~~
 
 Both additional arms have their own source and program digests in [the pressure receipt](results/canopy18.json). As with the rim tours, only game.cpp and routes16.hpp differ from the respective camera control or selected timed treatment. The report tests simultaneous pressure, at least one submitted house, at least fifty individual trees, and then an actual angular rate of 90 degrees per second or more. An occupied building packet does not establish an unobstructed view. All affected frames remain in the absolute cost report.
 
-The optional cross-build check uses the archived C17c evidence. Run `geometry18.py` with the extracted reference results directory as argument after the 34 corresponding optical witnesses have passed. It keeps both the original step numbers and a second constant offset per run keyed to first movement. It checks matching cuts without selecting by triangle count or output. The same-step comparison found 538 pose-matched pairs with every position in the same order. Four additional comparisons at differing cameras had a different submitted count, despite equal grids. The motion-aligned comparison found 1,791 pose-matched pairs including 505 under pressure. All 11,452,511 submitted triangles matched in order. The samples from the two alignment methods overlap.
+The optional cross-build check uses the archived C17c evidence. Run `geometry18.py` with the extracted reference results directory as argument after the 34 corresponding optical witnesses have passed. It keeps both the original step numbers and a second constant offset per run keyed to first movement. It checks matching cuts without selecting by triangle count or output. On corrected Rush the same-step comparison found 732 pose-matched pairs with every position in the same order. Six additional comparisons at differing poses had a different submitted count, despite equal grids. The motion-aligned comparison found 1,754 pose-matched pairs including 505 under pressure. All 11,238,121 submitted triangles matched in order. With the full timing signatures, 1,671 such pairs remained, 464 under pressure. The samples from the two alignment methods overlap.
 
 Use the motion check only as a review aid. A tile is 16 by 16 pixels. Two side strips and an upper strip give 448 tiles, avoiding most of the animated actor. A flagged transition changes luma by at least 24 in at least 64 pixels of one tile. For each of the two previous and two subsequent transitions at most 16 pixels in that tile may meet that threshold. A moving edge, a heading change and genuine disocclusion all qualify. Compare equal capture rates and inspect flagged frames before attributing a change. The probe reads the original RGBA bytes, never the H.264 approximation.
 
@@ -229,11 +233,21 @@ On the EE, PLZCW with a zero high word and 0x30 in the low word produced **two**
 
 Retain the original [Rush identities](results/rush-initial). The fix applies across all new mode 20 programs, including PLAY-Q. The proofs also check the observed case and 42 halfway or adjacent inputs at startup. They continue to compare the original and accelerated computations at runtime. Mismatches write the guest failure marker. Rebuild all programs and requalify the new disc from scratch. No terrain, placement or presentation settings change.
 
-## Corrected disc under test
+## Corrected disc and program identity
 
 Use the receipts at the root of [results](results) for the corrected build. The current Rush image contains 1,688,090,624 bytes. The PLAY-Q executable is 4,421,704 bytes with a 9,125,900-byte load segment. The old and corrected Rush editions use identical pages, models and positions. The image changed by one sector. Verify the SHA-256 values in the receipt even if the image length looks familiar.
 
-The fresh validation series starts with `proof roots witness` before the timing groups. The first 4,000-step NW pass logged all 43 checks and all seven legs. Reversing the illumination inputs alone changed 16,727,202 plot exposures and the full 33,957,132 occupied herb samples, with no change in placement or habitat. Neither test establishes frame rate. The release comparison requires separate service, presentation, image, memory and independent restore evidence.
+The fresh validation series started with `proof roots witness` before the timing groups. The first 4,000-step NW pass logged all 43 checks and all seven legs. Reversing the illumination inputs alone changed 16,727,202 plot exposures and the full 33,957,132 occupied herb samples, with no change in placement or habitat. Neither test establishes frame rate. The release comparison separates service, presentation, image, memory and independent restore evidence.
+
+## Additional pose matching
+
+`animation18.py` retains the ordinary paired counts and exports a stricter comparison after `score18.py`. A clip transition saves the previous local pose for a 180 ms interpolation. A common frame number, sample and phase of the incoming clip can therefore coexist with different bone positions. For each clip change keep the previous state and remaining interpolation time, including any previous interpolation still in progress. Compare these additional inputs at both the original and the first-motion offsets. The control file is `mixing.csv`. The two earlier poses are listed in `otherPose.csv` for rejected matches. These are input checks, not bitwise proofs of the rendered matrices. Absolute times, losses and controller logs retain every applicable observation.
+
+The filter kept all 105,519 same-step full-scene matches. It removed 121 of 132,911 motion-aligned matches. All 121 came from the first eleven steps of a clip change on each of eleven runs. Contact classification was unchanged. For the other 132,790 motion-aligned pairs the reconstructed minimum distances matched. With the original step numbers, all 39,198 representative matches survived and the mean difference stayed at +0.932 ms.
+
+The additional `qualification18.py` exporter reads the final tables. It checks row coverage, additive counters, means and maxima against the aggregate timers and writes [a compact summary](results/qualification18.json) and [one row per optical run](results/optical18.csv). These are measured results for this run. They are separate from reproducible build fingerprints. Parts 0 and 3 denote terrain only and the full scene. The means, quantiles and peaks are service times in ms. The interval columns measure presentation spacing in ms. The `over10` target applies to terrain only. The disc, ELF and trace columns hold SHA-256 digests. The same-step and first-motion comparisons can share frames and cannot be added to each other.
+
+The source bundle for the sealed game predates these optional checks. Add the separate observer files to that bundle, or use the latest experiment scripts with the same pinned game and driver inputs. The extended motion check and animation filters have no EE code changes.
 
 ## Optional visibility and placement observers
 
