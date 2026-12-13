@@ -132,3 +132,35 @@ Flint (17) packs hot entries into 64 bytes instead of 80, including the scale of
 A small boulder still crossed the walking actor in the shale camera. Sorrel (19) extends the partial cutaway to low shrubs and boulders and retains the summit skirt when a draw is deferred. Taller, uneven herb silhouettes use the same positions and texture sizes. The independently checked footprint margin for these cards is at least 0.545 m along paths. In the 11,450 records across 24 short trips there were no capacity overruns. Highest leaf, stone and direct sprite counts were 2,934 / 1,548 / 716. The tangle screen was 11.200 ms, P99 13.18. Keep the 5,616 / 3,456 / 2,304 ceilings to handle denser poses. The cheaper Rill changes little in the timings and has a worse sight line, and the 4096-m stand trials are hard to distinguish at the horizon. Select Sorrel for qualification with the original display and controller budget.
 
 Use `author18.py draft6`, `flora18.py atlas10 512 layered mip soft wood grass`, `summit18.py draft6 atlas10 skirts`, `audit18.py draft6 atlas10` and `release18.py`. The latter retains the original diagnostic parent binaries for the legacy controls. Only the additional tours need a new C17c camera driver. Use `campaign18.py plan` to validate all old numeric configurations and `campaign18.py` to run a single guest at a time. Groups can be supplied explicitly. Never mix optical controls, terrain-only, validation or image captures with full-scene timing. The measurements of the final release and its controller are still outstanding.
+
+## Product checks and independent clocks
+
+The release overlay is fixed at `01d49a63b330b360cd8cad8d6468e99792ceb06c`. Keep that identity when using the later observer and packaging scripts. The profile probe and the supplemental rim routes share the overlay but have separate configuration and driver hashes. The profile arm differs from woods18 only in config.hpp. The northern/eastern/southern rim pair changes only game.cpp and routes16.hpp relative to its respective timed parent.
+
+For a new offline build, extract the stage 18 source archive to a short path on Windows and use the matching private input folder. Run from that directory with AVX2 and stock CPython 3.14 via the Windows launcher.
+
+```powershell
+./rebuild18.ps1 -Root F:\restored18 -Owner F:\owner18
+```
+
+The owner folder contains the checksummed stage 17 source, its five private archives in zrodla17, the three local model packs in one ZIP and wejscie.json. Use the complete set from the same release. The bootstrap checks the manifest and all seven archives before using the recovered stage 17 toolchain. It restores the parent, regenerates the world and sheets, decodes all new records, links the programs and masters the disc. No BIOS or emulator is required to reproduce the media. Check `finish/final/results/seal18.json` and `finish/final/candidate.iso`. The control and PLAY-Q identities, source-map fingerprints, optical extents, site bytes, library, independent checks and scenario tables are pinned in [the product receipt](results/products18.json). Runtime clocks, scratch paths, PE timestamps and screenshots are not product identifiers.
+
+To retest on the same machine, from the extracted source use a separate PowerShell session with an existing legally configured PCSX2. This changes only the environment of the current shell. Use a fresh build tree with no previous emulator traces.
+
+```powershell
+$root18 = 'F:\restored18'
+& ./environment18.ps1 -Parent "$root18\b" -Source17 "$root18\src17" -Area $root18 -Models "$root18\models" -Run finish -Pcsx2Dir 'F:\tools\PCSX2'
+py -3.14 -S -B -u dvd18.py
+py -3.14 -S -B -u campaign18.py
+py -3.14 -S -B -u rim18.py test view check
+py -3.14 -S -B -u sample18.py test report
+py -3.14 -S -B -u collect18.py
+py -3.14 -S -B -u score18.py
+py -3.14 -S -B -u quality18.py
+py -3.14 -S -B -u ledger18.py
+py -3.14 -S -B -u return18.py loop18
+```
+
+Keep a single optical guest. The standalone script targets only the newly opened emulator, with one full PAD flight including F8 and two shorter paced repeats without F8. It checks the original timing profile, no HostFS, no program replacement, normal optical speed and the actual embedded ELF. Do not mix the separate fast boot check with the three host-paced journeys. The diagnostic runner uses a guest override for observation or camera replay. All map reads still use CDVD. In another shell with the same environment, `collect18.py --watch` can observe completed traces instead of waiting for the end of the run. The independent camera and post-cap triangle checks are CPU-heavy. Contact and topology checks must reconstruct the full vertex output even if the ray oracle already cached an identical cut.
+
+The default campaign has 440 jobs. The additional ten settlement poses use two matched timed runs per pose and five pairs of captures. The 12 cost probes are separate from all absolute and paired timing. They report the sum of clipped direct-sprite rectangle areas in units of one 448-square screen. The sum includes transparent and hidden fragments and excludes spatial meshes. It measures projected footprint, not actual shaded fragments or memory bandwidth. Use `score18.py --partial` and `quality18.py --partial` to inspect work in progress without finalizing tables. Keep unpaired steps in the absolute results. A matched comparison requires the same camera, rider, capped cut, request and buildings. Report forced cuts separately from normal limits.
