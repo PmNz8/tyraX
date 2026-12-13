@@ -88,7 +88,7 @@ def culling(raw):
     return change(raw,before,before+'''
         const bool result=filter18(x,z,s,lo,hi,row);
 #if H5_VALIDATE
-        if(result!=exact18(x,z,s,lo,hi,row))abort();
+        if(result!=exact18(x,z,s,lo,hi,row))::fail(61,U(x));
 #endif
         return result;
     }
@@ -118,6 +118,11 @@ def culling(raw):
     bool exact18(I x,I z,I s,const float* lo,const float* hi,I row)const{''')
 
 def quantize(raw):
+    # PLZCW produces two word counts. A 32-bit asm output lets GCC
+    # assume that register is already sign-extended. That is false for
+    # the upper count, which can survive into a 64-bit comparison.
+    raw=change(raw,'U n;asm("plzcw %0,%1":"=r"(n):"r"(x>>1));return I(n);',
+               'std::uint64_t n;asm("plzcw %0,%1":"=r"(n):"r"(x>>1));return I(U(n));')
     before='    I k=I((u>>23)&255)-126;'
     raw=change(raw,before,'''    if((u-0x3f000000u)<(0x49000000u-0x3f000000u)){
         return std::int64_t((u&0x7fffff)|0x800000) << ((u>>23)-126);
@@ -132,7 +137,7 @@ def quantize(raw):
         U bits=(U(120+shift)<<23)+U((n+((1ull<<(shift-1))-1)+tie)>>shift);
         float y;std::memcpy(&y,&bits,4);
 #if H5_VALIDATE
-        if(y!=rounded(a,-29))abort();
+        if(y!=rounded(a,-29))::fail(62,U(a>>32));
 #endif
         return y;
     }
@@ -160,11 +165,37 @@ def expand(raw):
                 if(!(bounds[0]<=f&&f<=bounds[1]))return false;''','''                bad|=U(magnitude(bits)-lower>limit);
 #if H5_VALIDATE
                 float f;std::memcpy(&f,&bits,4);
-                if((magnitude(bits)-lower<=limit)!=(bounds[0]<=f&&f<=bounds[1]))abort();
+                if((magnitude(bits)-lower<=limit)!=(bounds[0]<=f&&f<=bounds[1]))::fail(63,U(j));
 #endif''')
     return change(raw,'if(j!=4225||','if(bad||j!=4225||')
 
+def validate20(source):
+    source=change(source,'#include "adapter.hpp"','''#if H5_VALIDATE
+namespace { void fail(unsigned,unsigned); }
+#endif
+#include "adapter.hpp"''')
+    key='    if(policy!=2&&policy!=10)fail(52,0);'
+    return change(source,key,key+r'''
+#if H5_VALIDATE
+    // Include the NW regression, plus both sides of ties for each shift.
+    // The test input must reach the native EE code, even at -O3.
+    auto sample18=[](std::int64_t a,U expected){
+        volatile std::int64_t value=a;
+        const float h=Surface::fromQ(value);
+        U bits;std::memcpy(&bits,&h,4);
+        if(bits!=expected)fail(64,bits);
+    };
+    sample18(0x61acec6000ll,0x444359d9u);
+    for(I high=32;high<=38;high++)for(I bit=0;bit<=1;bit++)for(I offset=-1;offset<=1;offset++){
+        const std::int64_t step=1ll<<(high-23);
+        const auto value=(1ll<<high)+bit*step+step/2+offset;
+        sample18(value,(U(high+98)<<23)+bit+U(offset>0||(offset==0&&bit)));
+    }
+    printf("H18 checked Q29 cases=43\n");
+#endif''')
+
 def install20(units):
+    units['game.cpp']=validate20(units['game.cpp'].decode()).encode()
     for path,operation in [('budget.hpp',gate),('surface.hpp',culling),('numbers.hpp',quantize),
                            ('morph17.inc',colour),('page17.inc',expand),('residency.hpp',install)]:
         units[path]=operation(units[path].decode()).encode()
