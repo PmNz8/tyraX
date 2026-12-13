@@ -130,7 +130,12 @@ def layered(cards,species,variant):
         out.alpha_composite(Image.fromarray(part),(l,t))
     return out.resize((64,32),Image.Resampling.BOX),(-span*.5,low,span*.5,hi)
 
-def sheet(shapes,raw,out,layers=False):
+def sheet(shapes,raw,out,layers=False,mip=False,wood=False):
+    def soft_tree(src,n,power):
+        leaf=np.array(src.resize((n,n),Image.Resampling.BOX))
+        alpha=leaf[:,:,3].astype(float)/255.
+        leaf[:,:,3]=np.rint(255*alpha**power)
+        return Image.fromarray(leaf)
     dst=Image.new('RGBA',(512,256))
     for i in [1,2]:
         dst.paste(Image.fromarray(raw[i]).resize((128,128),Image.Resampling.LANCZOS),(0,(i-1)*128))
@@ -158,8 +163,18 @@ def sheet(shapes,raw,out,layers=False):
         cards[i]=card
         place(x,y,card)
     render=layered if layers else group
-    for kind in range(6):
-        for v in range(4):place(128+kind*64,128+v*32,render(cards,kind,v))
+    stands=[render(cards,k,v) for k in range(6) for v in range(4)]
+    def reduced(index,w,h):
+        # The GS filters texel neighbours. Pre-integrate the larger footprint
+        # of a stand for each optical level and keep fractional coverage.
+        tile,box=stands[index]
+        rgba=np.array(tile.resize((w,h),Image.Resampling.BOX))
+        alpha=rgba[:,:,3].astype(float)/255
+        rgba[:,:,3]=np.rint(255*alpha**(.88 if h==24 else .76 if h==16 else .70))
+        return Image.fromarray(rgba),box
+    for i,card in enumerate(stands):
+        if mip:place(128+48*(i%8),128+(i//8)*24,reduced(i,48,24))
+        else:place(128+(i//4)*64,128+(i%4)*32,card)
     # The last two 32 px cells carry actual overhead foliage, avoiding
     # edge-on stems when looking steeply down past the actor.
     for j,i in enumerate((2,4)):
@@ -167,6 +182,17 @@ def sheet(shapes,raw,out,layers=False):
         top=p[:,[0,2,1]].copy()
         top[:,2]*=-1
         face,extent=capture((top,uv,light,normal),raw[0],32,0)
+        if wood:face=soft_tree(face,24,.82).resize((32,32),Image.Resampling.BILINEAR)
         place(448+j*32,96,(face,extent))
+    if mip:
+        # Keep the first 52 indices stable, including the overhead pair.
+        for i in range(24):place(128+(i%12)*32,200+(i//12)*16,reduced(i,32,16))
+        if wood:
+            for i in range(24):place(128+(i%12)*16,232+(i//12)*12,reduced(i,16,12))
+            for i in range(7):
+                pict,ext=cards[1+i]
+                place(320+i*24,232,(soft_tree(pict,24,.60),ext))
+        else:
+            for i in range(24):place(128+(i%16)*24,232+(i//16)*12,reduced(i,24,12))
     dst.save(out/'projection.png')
     return np.array(dst),coords

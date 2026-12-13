@@ -162,12 +162,38 @@ def vertices(shapes):
     assert len(data)%72==0 and len(data)//24<65536
     return bytes(meta),bytes(data)
 
-def build(out,dim,layers=False):
+def coverage(sheet,wood=False):
+    # All four opacity levels share one CLUT. Reserve 45 entries for
+    # filtered crown silhouettes. Keep foreground mesh sheets untouched.
+    rgb=sheet[:,:,:3].copy()
+    a=sheet[:,:,3]
+    partial=(a>=56)&(a<225)
+    partial[:128]=False
+    if wood:partial[96:128,448:]=(a[96:128,448:]>=56)&(a[96:128,448:]<225)
+    partial[:,:128]=False
+    opaque=(a>=104)&~partial
+    dst=np.full(a.shape,255,'u1')
+    table=np.zeros((256,4),dtype='u1')
+    for mask,base,n,alpha in ((opaque,0,210,255),(partial,210,15,96)):
+        active=rgb[mask]
+        q=Image.fromarray(active[None,:,:]).quantize(colors=n,dither=Image.Dither.NONE)
+        p=np.array(q.getpalette(),dtype='u1').reshape(-1,3)
+        table[base:base+len(p),:3]=p
+        table[base:base+n,3]=alpha
+        dst[mask]=np.asarray(q).ravel()+base
+    for k in (1,2):
+        table[210+15*k:225+15*k]=table[210:225]
+        table[210+15*k:225+15*k,3]=96+54*k
+        dst[partial & (a>=69+54*k)]+=15
+    table[255,:3]=[69,84,46]
+    return dst,table
+
+def build(out,dim,layers=False,mip=False,soft=False,wood=False):
     from capture18 import sheet
     out.mkdir(exist_ok=True,parents=True)
     shapes,raw,files=library()
-    spread,coords=sheet(shapes,raw,out,layers)
-    tex,clut=indexed(spread)
+    spread,coords=sheet(shapes,raw,out,layers,mip,wood)
+    tex,clut=coverage(spread,wood) if soft else indexed(spread)
     src=MODELS/VEG/'Textures'
     flower=src/f'Vegetation{dim}.idx8';rgb=src/'Vegetation.rgba8'
     for f in (flower,rgb):files[f.relative_to(MODELS).as_posix()]=entry(f)
@@ -181,6 +207,9 @@ def build(out,dim,layers=False):
     Image.fromarray(clut[tex]).save(out/'canopy.png')
     summary=dict(input=files,content=entry(library_path),names=[n for n,_,_ in MODELS18],
                  vertexCount=len(stream)//24,shapes=len(shapes),sheet=dim,tiles=len(coords),layers=layers)
+    if wood:summary.update(wood=True)
+    if mip or soft:summary.update(mip=mip,soft=soft)
     save(out/'library.json',summary)
     print('Shapes',len(shapes),'vertices',len(stream)//24,'tiles',len(coords),'bytes',summary['content'])
-if __name__=='__main__':build(DATA/sys.argv[1],int(sys.argv[2]) if len(sys.argv)>2 else 512,'layered' in sys.argv[3:])
+if __name__=='__main__':build(DATA/sys.argv[1],int(sys.argv[2]) if len(sys.argv)>2 else 512,'layered' in sys.argv[3:],
+                             'mip' in sys.argv[3:],'soft' in sys.argv[3:],'wood' in sys.argv[3:])

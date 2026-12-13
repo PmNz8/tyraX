@@ -107,7 +107,14 @@
 #if H18_MODE>=9
                         ok=tree&&id!=s::Snag&&dy<-5.f&&square(dy)>.36f*dst&&
                            sprites.roof(q,id,dx,dy,dz,dst,weight,r);
+#if H18_MODE>=16
+                        if(weight*128>H18_ALPHA){
+                            U filter=tree&&id<=7&&d3>square(q.size*(57.f+.061f*((h>>8)&255)))?id:0;
+                            ok=sprites.project(q,dx,dy,dz,weight,r,filter)||ok;
+                        }
+#else
                         if(weight*128>H18_ALPHA)ok=sprites.project(q,dx,dy,dz,weight,r)||ok;
+#endif
                         if(!ok)continue;
 #else
                         if(!sprites.project(q,dx,dy,dz,weight,r))continue;

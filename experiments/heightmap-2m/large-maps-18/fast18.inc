@@ -1,4 +1,8 @@
-    inline bool project(const Plant18& q,float dx,float dy,float dz,float alpha,Report& r){
+    inline bool project(const Plant18& q,float dx,float dy,float dz,float alpha,Report& r
+#if H18_MODE>=16
+                        ,U wood=0
+#endif
+    ){
         const auto& g=q.icon;
         float w=wx*dx+wy*dy+wz*dz;
         if(w<=1.5f)return false;
@@ -23,6 +27,9 @@
         dst[1].dw[1]=g.uv1;
         dst[2].dw[0]=GS_SET_XYZ(U(x1),U(b),zf);
         dst[2].dw[1]=0;
+#if H18_MODE>=16
+        if(wood)softUV(q,wood,dst);
+#endif
 #if H18_PROFILE
         timing.area+=U(std::max(0.f,std::min(x1,36352.f)-std::max(l,29184.f))*
             std::max(0.f,std::min(b,36352.f)-std::max(top,29184.f))*(1.f/256));

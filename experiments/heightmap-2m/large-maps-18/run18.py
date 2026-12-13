@@ -8,6 +8,8 @@ for name in set(lab16.ROUTES).intersection(routes18.TRIPS):
 lab16.ROUTES.update(routes18.TRIPS)
 # The older ridge route belongs to the lower-level driver.
 lab16.ROUTES['ridge17']=(25,1000)
+# east-40 also uses the lower-level driver. The new east camera is route 133.
+lab16.ROUTES['east17']=(33,3380)
 def job(disk,arm,*labels):
     ref=disk=='original'
     image=PARENT/'playq/final/candidate.iso' if ref else WORK/(disk+'.iso')

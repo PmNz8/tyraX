@@ -93,6 +93,9 @@ struct Directory {
             U kind=(p>>21)&7,count=((p>>24)&63)*(l==6?4:1);
             U vsize=count<2?0:count<5?1:count<10?2:3;
             U id=individual?((p>>16)&31u):26+4*kind+vsize;
+#if H18_MODE>=15
+            if(!individual&&l>4)id+=2+24*(l-4);
+#endif
             const auto& t=cutouts[id];
             bool flip=h&16384;
             float w=individual?out.size:out.width;

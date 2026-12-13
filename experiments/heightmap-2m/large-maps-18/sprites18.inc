@@ -47,6 +47,20 @@ struct Sprites {
             texture[i]={u|a,v|b,v|a,u|b};
         }
     }
+#if H18_MODE>=16
+    void registerWood(const Tile18* t){
+        for(int i=0;i<7;i++){
+            U u=U(8192*t[i].s),v=U(8192*t[i].u),a=U(4096*t[i].t)<<16,b=U(4096*t[i].v)<<16;
+            texture[i+53]={u|a,v|b,v|a,u|b};
+        }
+    }
+    inline void softUV(const Plant18& q,U id,qword_t* p)const{
+        auto& m=texture[52+id];
+        bool flip=q.hash&16384;
+        p[0].dw[1]=flip?m.mirrorFirst:m.first;
+        p[1].dw[1]=flip?m.mirrorSecond:m.second;
+    }
+#endif
     void begin(const Surface::Clip& clip){
         auto& core=tx::view.core.renderer3D;
         const auto* p=core.getViewProj().data;

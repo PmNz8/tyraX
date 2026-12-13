@@ -191,7 +191,16 @@ struct Frame {
         models=reinterpret_cast<const Shape*>(p);p=advance(p,header[2]*sizeof(Shape));
         tiles=reinterpret_cast<const Tile18*>(p);p=advance(p,header[4]*sizeof(Tile18));
 #if H18_MODE>=3
+#if H18_MODE>=16
+        assert(header[4]==107);
+        sprites.init(tiles,52);
+        sprites.registerWood(tiles+100);
+#elif H18_MODE>=15
+        assert(header[4]==100);
+        sprites.init(tiles,52);
+#else
         sprites.init(tiles,header[4]);
+#endif
 #if H18_MODE>=7
         cutouts=tiles;
 #endif

@@ -16,7 +16,11 @@
             "lqc2 $vf30, 160(%0)\n\tlqc2 $vf31, 176(%0)\n\t"
             ::"r"(source):"memory");
     }
-    inline bool project(const Plant18& q,float dx,float dy,float dz,float alpha,Report& r){
+    inline bool project(const Plant18& q,float dx,float dy,float dz,float alpha,Report& r
+#if H18_MODE>=16
+                        ,U wood=0
+#endif
+    ){
         static_assert(offsetof(Plant18,icon)==32&&alignof(Plant18)==16);
         const auto& g=q.icon;
         alignas(16) struct {I x,y,r,b,depth,fog,pad;float w;} result;
@@ -59,6 +63,9 @@
         p[0].dw[1]=g.uv0;
         p[1].sw[0]=U(a)|(U(b)<<16);p[1].sw[1]=zf;p[1].dw[1]=g.uv1;
         p[2].sw[0]=U(c)|(U(d)<<16);p[2].sw[1]=zf;p[2].dw[1]=0;
+#if H18_MODE>=16
+        if(wood)softUV(q,wood,p);
+#endif
 #if H18_PROFILE
         timing.area+=std::max(0,std::min(c,36352)-std::max(a,29184))*
                      std::max(0,std::min(d,36352)-std::max(b,29184))/256;
