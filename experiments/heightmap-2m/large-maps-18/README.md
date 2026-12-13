@@ -135,7 +135,7 @@ Use `author18.py draft6`, `flora18.py atlas10 512 layered mip soft wood grass`, 
 
 ## Product checks and independent clocks
 
-The first overlay was fixed at `01d49a63b330b360cd8cad8d6468e99792ceb06c`. The [Sorrel receipts](results/sorrel) and commit `e3d20932` retain the interrupted configuration. Use the current release identity in the bootstrap for the second build. The profile probe and the supplemental rim routes share the overlay but have separate configuration and driver hashes. The profile arm differs from woods18 only in config.hpp. The northern/eastern/southern rim pair changes only game.cpp and routes16.hpp relative to its respective timed parent.
+The current program overlay is `17bf35d8468b2dfed7b14dac86ae5a34ba5036aa`. The first overlay was fixed at `01d49a63b330b360cd8cad8d6468e99792ceb06c`. The [Sorrel receipts](results/sorrel) and commit `e3d20932` retain the interrupted configuration. Use the current release identity in the bootstrap for the second build. The profile probe and the supplemental rim routes share the overlay but have separate configuration and driver hashes. The profile arm differs from woods18 only in config.hpp. The northern/eastern/southern rim pair changes only game.cpp and routes16.hpp relative to its respective timed parent.
 
 For a new offline build, extract the stage 18 source archive to a short path on Windows and use the matching private input folder. Run from that directory with AVX2 and stock CPython 3.14 via the Windows launcher.
 
@@ -154,6 +154,8 @@ py -3.14 -S -B -u dvd18.py
 py -3.14 -S -B -u campaign18.py
 py -3.14 -S -B -u rim18.py test view check
 py -3.14 -S -B -u sample18.py test report
+py -3.14 -S -B -u canopy18.py test view check report
+py -3.14 -S -B -u layers18.py test report
 py -3.14 -S -B -u collect18.py
 py -3.14 -S -B -u score18.py
 py -3.14 -S -B -u quality18.py
@@ -176,20 +178,18 @@ The following passes do not alter the selected program. The local release includ
 - `sample18.py test report` measures overlapping transparent sprites and fences separately. Mean clipped rectangle area spans 0.278 screen equivalents on frost to 5.143 under oaks. The maximum in thicket is 5.819. This includes invisible fragments and excludes spatial leaves. No physical GS claim follows from the emulated waits.
 - Run `compare18.py` and `missing18.py` after the collectors and tables. The ray test checks the actual hit, G95 and stricter full-phase counts for matched rows. The footprint test checks all visible timed camera positions against unresident pages, lens and size bounds. A positive estimate can still be occluded. The five-metre samples toward a canopy top do not test every side pixel. The all-resident summit list needs no page-supply test.
 - `freeze18.py --initial shoot review` records the first input pause. It can cancel the request or allow a previous velocity to persist. `freeze18.py shoot review` instead continues the turn for 28 steps and then restores the selected pilot for every observation. The camera matches the original positions and angles exactly. This time the two optical passes supplied the target page. The only image difference requested is withholding that decoration page in one pass. Across 125 paired readbacks at pan step 284 and thicket steps 332, 335 and 338, the page contributed one to six sprite commands per view and zero changed RGB pixels. These poses have settled cuts, which can differ from the original moving cut. Keep the earlier supply delays in the record.
-- `video18.py capture` records additional continuous 448-square GS images on nine tours. Use `video18.py native films views rim` for alignment checks and side-by-side H.264 playback via local FFmpeg and ffprobe. The left view uses the camera control, the right uses the treatment. These frames come from the GS after the actual flip. Play the full-rate runs at 60000/1001 fps and the three-step runs at 20000/1001 fps. Capture time is excluded from all timing budgets.
+- `video18.py capture` records additional continuous 448-square GS images on 17 tours, including the recovered turn cases. Use `video18.py native films views rim canopy` for alignment checks and side-by-side H.264 playback via local FFmpeg and ffprobe. The left view uses the camera control, the right uses the treatment. These frames come from the GS after the actual flip. Play the full-rate runs at 60000/1001 fps and the three-step runs at 20000/1001 fps. Capture time is excluded from all timing budgets.
 - The paired representative aggregate includes both speed settings, the world tours and all 23 additional normal biome tours. The historical representative subset is also retained. Deliberate pressure and failure injections remain in the absolute full-scene tables. The supplementary load and rim tours are reported separately.
 
 ### Additional stress and image diagnostics
 
 The first set of natural turns reached 6,984 submitted terrain triangles near buildings and a dense canopy. Those high-cost shots did not trigger the final cut there. To make the conjunction testable, sample near the actual village coordinates, favour forward wedges with many trees and feed the unmodified planner into the host reconstruction with a settled cut. This ranking cannot establish what is rendered. The private screening log records 6,861 candidate positions, 49 for which the approximation reached pressure, then an angular refinement and selection of eight inhabited directions. They use the normal 7,168 limit. No density edits, forced page state or dropped synchronisation. These extra cameras are a selected stress population, excluded from the representative budget.
 
-Run the following from the stage directory, in addition to the earlier qualification commands, before reducing the complete tables.
+The restore includes the extra camera and switch ELFs. The timed commands above cover their records. For the image passes run these additional commands after the main campaign.
 
 ~~~powershell
-py -3.14 -S -B canopy18.py build seal
-py -3.14 -S -B canopy18.py test view
-py -3.14 -S -B canopy18.py check report
-py -3.14 -S -B video18.py canopy
+py -3.14 -S -B video18.py capture
+py -3.14 -S -B video18.py native films views rim canopy
 py -3.14 -S -B motion18.py native films report
 ~~~
 
@@ -212,3 +212,11 @@ Batch colour operations in independent groups of three or four on VU0. Keep the 
 Finally unroll the independent page checks, validate the nonnegative binary32 height interval in unsigned order, normalize signed zero only for comparison and copy aligned chunks after all checks. Keep the staging area, version, schedule, hash recurrences, victim check and slot count. Spokes step 197 I/O dropped from 1.404 to 0.983 ms. The intermediate Stream screen still has two long align waits of 7.98 and 33.23 ms (three missed periods). Keep them in the evidence. The Rush pilot recorded zero lost periods in 6,346 visible steps, 16.05 ms worst service and 213 matched RGBA views with zero differing pixels. Only 6,279 of its visible steps match all compared Sorrel fields including the active grid array. One observed cause is a DVD completion at step 412 instead of 411 after Sorrel missed a period on 407.
 
 Select Rush (20) for a fresh optical qualification. These are pilot numbers. The final source adds a defensive bound check, assertions in validation programs and a mode guard for legacy builds. The complete comparison must use its own media and observers.
+
+## Controlling for the faster terrain path
+
+The version comparison bundles a faster terrain path with additional geometry and sprites. To measure just the visible layer, [the switch test](layers18.py) uses a second pair of diagnostic programs over the same Rush disc. Both initialize the forest, its GS resources, the larger drive stage and the complete checked pages. Both keep the baked ground shadows, animated actor and all settlements. Only the extra per-frame preparation and rendering of the decorations are conditional.
+
+The [switch receipt](results/layers18.json) pins both ELFs and 32 ordered runs. After normalizing the 14 equal-length arm names in assertion strings, the binary images differ by exactly one initialized bit. The first 150 steps of these dedicated probes cover loading and a controller hold. Keep all later visible observations in the absolute table, then match the full five fingerprints before computing per-frame differences. Include both queue waits and long aligns. These probes are outside the 440 jobs and the budget populations.
+
+The product receipt contains 19 rebuilt programs. The stationary page check, selected pressure and switch pairs add six more, each with a separate receipt. The restored C17c ELF programs for the historical controls remain unchanged. The Rush optical image holds 1,688,088,576 bytes. The EE load segment grew by 2,449,408 bytes before the heap adjustment. The ordinary program with HostFS disabled reached frame 900. On the second qualification, 2,255 matched high turns with at least 50 individual trees, one submitted building and a binding terrain cap had a service mean of 13.618 ms, P99 of 15.204 and no missed periods. Both versions missed the ray threshold on the same additional perch frame (2,185 of 2,304 hits). Keep this separate from the historical main tours.

@@ -12,23 +12,29 @@ FRAMES=448*448*4
 
 def native():
     jobs={}
-    for i,name in enumerate(EACH):
-        l=name+'-q1_10_1_3_1001'
-        for a in (('control18','woods18')if i%2 else ('woods18','control18')):
+    for i,(before,after,l) in enumerate(pairs('native')):
+        for a in ((before,after) if i%2 else (after,before)):
             jobs[a+'/'+l]=run18.lab16.config(l)
     save(RESULTS/'native18.json',jobs)
     for k,c in jobs.items():
         a,l=k.split('/')
         if not campaign.complete(a,l):
             if (WORK/'hold18').exists():raise SystemExit('Paused before '+k)
-            run18.job('original' if a=='control18'else 'candidate',a,l)
+            run18.job('original' if a in campaign.CONTROLS else 'candidate',a,l)
         assert campaign.complete(a,l) and doc(RESULTS/k/'run.json')['config']==c
         assert recording(a,l).stat().st_size==FRAMES*int(c.split()[3])
 
 def recording(arm,label):return WORK/'runs'/arm/label/'elf/H6.gs'
 def pairs(kind):
     if kind=='native':
-        for name in EACH:yield 'control18','woods18',name+'-q1_10_1_3_1001'
+        import canopy18,rim18
+        rim18.configure()
+        canopy18.configure()
+        for before,after,names in [
+            ('control18','woods18',EACH),
+            ('canopyC','canopy18','gables spokes millwood woodpass perch'.split()),
+            ('rimC','rim18','rimturn bough boughlow'.split())]:
+            for name in names:yield before,after,name+'-q1_10_1_3_1001'
     elif kind=='canopy':
         import canopy18
         for n in canopy18.PHOTO:yield 'canopyC','canopy18',n+'-q1_10_1_3_1015'

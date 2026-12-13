@@ -14,7 +14,7 @@ $models18 = Join-Path $root18 'models'
 $env:PYTHONUTF8 = '1'
 $env:PYTHONOPTIMIZE = ''
 $env:PYTHONPATH = ''
-$env:H18_REVISION = '01d49a63b330b360cd8cad8d6468e99792ceb06c'
+$env:H18_REVISION = '17bf35d8468b2dfed7b14dac86ae5a34ba5036aa'
 function Invoke-Stage18Python {
     $ErrorActionPreference = 'Continue'
     & py -3.14 -S -B -u @args 2>&1 | ForEach-Object { Write-Output $_.ToString() }
@@ -39,6 +39,7 @@ try {
     Invoke-Stage18Python freeze18.py build
     Invoke-Stage18Python supplement18.py
     Invoke-Stage18Python canopy18.py build seal
+    Invoke-Stage18Python layers18.py build seal
 } finally {
     Pop-Location
 }
