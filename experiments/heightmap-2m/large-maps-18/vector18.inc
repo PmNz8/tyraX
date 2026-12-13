@@ -54,8 +54,7 @@
         if(U(a|b|c|d)>65535)return false;
         if(count>=MaxSprites){++r.overflow;return false;}
         U zf=result.depth|(U(std::min(I(255),result.fog))<<24);
-        auto* p=packet+6+count*3;
-        ++count;
+        auto* p=request(result.w);
         p[0].sw[0]=g.rgb|(U(alpha*128.f)<<24);p[0].sw[1]=0x3f800000;
         p[0].dw[1]=g.uv0;
         p[1].sw[0]=U(a)|(U(b)<<16);p[1].sw[1]=zf;p[1].dw[1]=g.uv1;

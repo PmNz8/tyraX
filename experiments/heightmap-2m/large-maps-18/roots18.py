@@ -48,13 +48,52 @@ def targets(arm):
     master=np.memmap(MASTER,mode='r',dtype='<f4',shape=(16385,16385))
     return sites,micro,peak,master
 
+def footing_data(build):
+    out=DATA/build['atlas18']
+    b=(out/'library.bin').read_bytes()
+    magic,dim,n,w,t=struct.unpack_from('<5I',b)
+    assert magic==0x1838424c and n==34
+    at=64+dim*dim+2*1024+131072
+    vertex=at+((24*n+63)//64)*64+((32*t+63)//64)*64
+    feet={}
+    for m in range(26,34):
+        rec=struct.unpack_from('<6H3f',b,at+24*m)
+        for lod in range(3):
+            start,count=rec[2*lod:2*lod+2]
+            points=np.ndarray((count,3),'<f4',buffer=b,offset=vertex+start*24,strides=(24,4))
+            feet[m,lod]=np.unique(points[points[:,1]<=rec[-2]+.01],axis=0).astype(float)
+            assert len(feet[m,lod])>=3
+    return feet,doc(out/'peaks.json').get('skirts',[])
+
+def rings(k,spike,word,peaks,feet,skirts,frame,tri):
+    out=[]
+    for j in np.nonzero(spike>=64)[0]:
+        lod=int(spike[j]-64)
+        i=int(word[j])
+        x,y,z,scale,c,s,m,_=peaks[i]
+        p=feet[int(m),lod]
+        drop=(skirts[i] if lod==2 else 4 if lod==1 else 0)if skirts else 0
+        q=p*scale
+        a=x+c*q[:,0]-s*q[:,2]
+        b=z+s*q[:,0]+c*q[:,2]
+        top,hit,spread=intersections(a,b,tri)
+        gap=(q[:,1]+y-drop-top)[hit]
+        item=dict(k=k,id=i,lod=lod,metres=float(np.hypot(x-frame['x'],z-frame['z'])),
+            count=len(p),hits=int(hit.sum()),positive=int((gap>0).sum()),drop=drop,
+            maxGap=float(gap.max())if len(gap) else None)
+        out.append(item)
+    return out
+
 def check(arm,label,source=None):
     if source is None:source=targets(arm)
     sites,micro,peaks,master=source
     f=RESULTS/arm/label
     _,_,r,l=load(f)
     fields=['k','x','z','y','flag','id','size','camera','actor','master','surface','wedge','word']
-    bunch=[];witnesses=0;worst=0.
+    bunch=[];witnesses=0;worst=0.;ring=[]
+    b=doc(f.parent/'build.json')
+    feet,skirts=footing_data(b)
+    if b['settings18']['MODE']<11:skirts=[]
     with gzip.open(f/'H6.xyz.gz') as xyz,gzip.open(f/'H18.sites.gz') as trace:
         for index,v in enumerate(r):
             if not v['witness']:continue
@@ -90,6 +129,7 @@ def check(arm,label,source=None):
             assert np.all(np.abs(size[close]-(.72+.082*((word[close]>>25)&7)))<1e-5)
             top,hit,gap=intersections(x,z,tri)
             worst=max(gap,worst)
+            if np.any(spike):ring.extend(rings(k,flag,word,peaks,feet,skirts,v,tri))
             top[~hit]=np.nan
             camera=np.hypot(x-v['x'],z-v['z'])
             actor=np.hypot(x-v['px'],z-v['pz'])
@@ -102,6 +142,7 @@ def check(arm,label,source=None):
     a={field:d[:,i]for i,field in enumerate(fields)}
     summary=dict(arm=arm,label=label,witnesses=witnesses,maxContactSpread=worst,
         sources={q:sha(f/q) for q in ('H18.sites.gz','H6.xyz.gz','H6.bin.gz','H18.bin.gz')},counts=stats(a))
+    save(RESULTS/'rings18'/arm/(label+'.json'),ring)
     own=RESULTS/'roots18'/arm;own.mkdir(parents=True,exist_ok=True)
     path=own/(label+'.npz')
     if not path.exists():np.savez_compressed(path,**a)

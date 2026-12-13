@@ -2,7 +2,24 @@
 from flora18 import *
 import random
 
-def summit(world,out):
+def footing(height,points,origin):
+    # Evaluate both diagonals. A morph between valid endpoints cannot dip
+    # below their minimum. These are geometric reference lattices. Verify
+    # any residual risk separately against actual witness triangles.
+    x,z=points
+    low=origin
+    for step in (2,4,8,16,32,64,128,256):
+        u=x/step;v=z/step
+        i=u.astype(int);j=v.astype(int)
+        a=u-i;b=v-j
+        n=step//2;i*=n;j*=n
+        h0=height[j,i];h1=height[j,i+n];h2=height[j+n,i];h3=height[j+n,i+n]
+        normal=np.where(a+b<=1,h0*(1-a-b)+h1*a+h2*b,h3*(a+b-1)+h1*(1-b)+h2*(1-a))
+        other=np.where(a<=b,h0*(1-b)+h2*(b-a)+h3*a,h0*(1-a)+h1*(a-b)+h3*b)
+        low=np.minimum(low,np.minimum(normal,other))
+    return max(0,math.ceil(float(np.max(origin-low))+1.))
+
+def summit(world,out,extend=False):
     height=np.memmap(MASTER,dtype='<f4',mode='r',shape=(16385,16385))
     sites=np.memmap(world/'sites.bin',dtype='<u4',mode='r',shape=(4096,4096))
     coarse=height[2::4,2::4].copy()
@@ -16,7 +33,7 @@ def summit(world,out):
         a=np.concatenate([shapes[m,v][0] for v in range(3)])
         q=np.unique(a[a[:,1]<a[:,1].min()+.01],axis=0)
         feet[m]=q
-    accepted=[];mincover=[]
+    accepted=[];mincover=[];skirts=[]
     for u,v in zip(i+r,j+r):
         b=sites[v-7:v+8,u-7:u+8]
         if (b>>31).any():continue
@@ -44,10 +61,11 @@ def summit(world,out):
         sun=(int(sites[v,u])>>21)&15
         accepted.append((x,y,z,size,cx,sx,m,sun))
         mincover.append(cover)
+        skirts.append(footing(height,(2*ix,2*iz),y+dy) if extend else 0)
     assert 20<len(accepted)<1200
-    data=struct.pack('<16I',len(accepted),*([0]*15))+b''.join(struct.pack('<6fII',*q)for q in accepted)
+    data=struct.pack('<16I',len(accepted),*([0]*15))+b''.join(struct.pack('<6fII',*q[:-1],q[-1]|(drop<<8))for q,drop in zip(accepted,skirts,strict=True))
     f=write(out/'peaks.bin',data)
-    result=dict(count=len(accepted),minCover=min(mincover),content=entry(f),list=accepted)
+    result=dict(count=len(accepted),minCover=min(mincover),content=entry(f),list=accepted,skirts=skirts)
     save(out/'peaks.json',result)
     print('Summits',len(accepted),'ring minimum',min(mincover),'bytes',len(data))
-if __name__=='__main__':summit(DATA/sys.argv[1],DATA/sys.argv[2])
+if __name__=='__main__':summit(DATA/sys.argv[1],DATA/sys.argv[2],'skirts' in sys.argv[3:])

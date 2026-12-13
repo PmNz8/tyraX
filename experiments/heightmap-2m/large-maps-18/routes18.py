@@ -42,6 +42,12 @@ SHOTS=[
     ('ridge',15942,15496,65,-3,94,0,380),
     ('surge',27779,21818,40,13,94,1,1420),
     ('runnel',15272,16782,-34,-2,94,1,940),
+    ('thicket',7606,10788,0,9,2,1,990),              # 139
+    ('tangle',23698,11460,0,8,2,1,770),
+    ('moss',26061,13308,0,16,2,1,920),
+    ('shale',17052,5892,0,12,2,1,640),
+    ('scarp',32397,21312,0,16,2,1,680),
+    ('cedar',28775,22704,0,17,2,1,780),
 ]
 TRIPS={q[0]:(98+i,q[-1]) for i,q in enumerate(SHOTS)}
 
@@ -72,6 +78,9 @@ def install(units,change):
             turn=(k/105)%2==0?.79:-.79;
         }else if(route==121){
             turn=k>=184&&k<318?.78:k>=478&&k<623?-.73:0.;
+        }else if(route>=139&&route<=144){
+            turn=k<75?0.:k<288?1.:k<519?-1.:.17;
+            f=k<72?1.:k<=434?.09:.96;
         }else if(route==124){
             // Two equal sticks and 2800 m each way. Allow time to reveal
             // before leaving, to admit new pages and to settle after return.

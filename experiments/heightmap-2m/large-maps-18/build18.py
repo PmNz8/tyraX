@@ -73,11 +73,17 @@ def build(arm,parent='light17',mode='2',world='draft2',atlas='atlas1',*opts):
     b,units,p=load_base(parent)
     if parent in ('light17','verifyLight'):routes18.install(units,change)
     options=dict(MODE=int(mode),LEAF=8400,STONE=16800,EDGE_R=178,MED_R=584,HIGH_R=1330,FAR_R=2100,PEAK_R=3350,ALPHA=46,TREE=25,HIGH=9,MID=15,UNDER=19,
-                 PROFILE=0,BLEND=1,VECTOR=1,RANGES=0,ROCK_R=1870,ORDER=1)
+                 PROFILE=0,BLEND=1,VECTOR=1,RANGES=0,ROCK_R=1870,ORDER=1,LONGFORM=0)
     for flag in opts:
         k,v=flag.split('=')
         assert k in options
         options[k]=int(v)
+    if options['LONGFORM']:
+        # A long out-and-back retains every post-cap decision and delivery,
+        # unlike the older prefix-sampled long driver. Diagnostic only.
+        assert parent=='light17' and b['logger']==1
+        units['game.cpp']=change(units['game.cpp'].decode(),'reportBuffer[14*1024*1024]',
+                                  'reportBuffer[18*1024*1024]').encode()
     info={}
     if options['MODE']:
         inject(units,options)

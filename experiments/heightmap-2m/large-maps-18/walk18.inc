@@ -84,7 +84,11 @@
                     U flags=8;
 #endif
                     if(metric<square((tree||rock)?H18_TREE:H18_UNDER)){
+#if H18_MODE>=12
+                        if(!solid(id,dx,dy,dz,q.size))continue;
+#else
                         if(!visible(dx,dy+((tree||rock)?5.f:1.f),dz,(tree||rock?16.f:5.f)*q.size))continue;
+#endif
                         I lod=metric<square(H18_HIGH)?0:metric<square(H18_MID)?1:2;
                         float c=sn[((h>>11)+4)&15],sine=sn[(h>>11)&15];
                         if(id>=s::Granite&&id<=s::Ledge)

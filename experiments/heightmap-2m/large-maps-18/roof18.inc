@@ -25,7 +25,7 @@
         U zf=U(depth*inv+offset)|(fog<<24);
         auto& cell=texture[id==4||id==5?51:50];
         bool flip=q.hash&16384;
-        auto* p=packet+6+count*3;++count;
+        auto* p=request(w);
         p[0].sw[0]=q.icon.rgb|(U(coverage*128)<<24);p[0].sw[1]=0x3f800000;
         p[0].dw[1]=flip?cell.mirrorFirst:cell.first;
         p[1].dw[0]=GS_SET_XYZ(U(x0),U(t),zf);

@@ -9,6 +9,35 @@ struct Sprites {
     float wx,wy,wz,rx,rz,ux,uy,uz,width,depth,offset;
     float cx,cy,cz,height;
     I count;
+#if H18_ORDER==2
+    // A front silhouette may blend against sky and then hide the stand
+    // behind it. Only reorder the near sprites. Each list has a bounded
+    // reserve and spills to the ordinary stream without dropping a sprite.
+    static constexpr int Near=448,Depths=48;
+    qword_t foreground[Near*3];
+    H next[Near],head[Depths];
+    I saved;
+    qword_t* request(float w){
+        if(w>=192.f||saved>=Near)return packet+6+(count++-saved)*3;
+        I bin=std::clamp(I(w*.25f),0,Depths-1);
+        I n=saved++;
+        next[n]=head[bin];head[bin]=H(n+1);++count;
+        return foreground+n*3;
+    }
+    void order(){
+        qword_t* p=packet+6+(count-saved)*3;
+        for(I i=Depths-1;i>=0;--i)for(I j=head[i];j;j=next[j-1]){
+            auto* in=foreground+3*(j-1);
+            asm volatile(
+                "lq $8,0(%0)\n\tlq $9,16(%0)\n\tlq $10,32(%0)\n\t"
+                "sq $8,0(%1)\n\tsq $9,16(%1)\n\tsq $10,32(%1)"
+                : : "r"(in),"r"(p) : "$8","$9","$10","memory");
+            p+=3;
+        }
+    }
+#else
+    qword_t* request(float){return packet+6+count++*3;}
+#endif
 
     void init(const Tile18* tiles,U n){
         assert(n<=64);
@@ -33,6 +62,9 @@ struct Sprites {
         vectorSetup(clip);
 #endif
         count=0;
+#if H18_ORDER==2
+        std::memset(head,0,sizeof(head));saved=0;
+#endif
     }
     bool quad(const Tile18& t,U id,float x,float y,float z,float sx,float sy,float light,U h){
         x-=cx;y-=cy;z-=cz;
@@ -53,8 +85,7 @@ struct Sprites {
         U fog=w<=230?255:U((8240.f-w)*(255.f/8010.f));
         U zf=U(depth*inv+offset)|(fog<<24);
         auto& v=texture[id];
-        qword_t* q=packet+6+count*3;
-        ++count;
+        qword_t* q=request(w);
         q[0].dw[0]=(0x3f80000080000000ull|(col*0x010101u));
         q[0].dw[1]=flip?v.mirrorFirst:v.first;
         q[1].dw[0]=GS_SET_XYZ(U(l),U(a),zf);
@@ -76,6 +107,9 @@ struct Sprites {
     void send(Tyra::Texture* texture,Report& r){
         if(!count)return;
         U start=tx::stamp();
+#if H18_ORDER==2
+        order();
+#endif
         auto& renderer=tx::view.core;
         auto& mgr=renderer.texture;
         auto buffers=mgr.useTexture(texture);

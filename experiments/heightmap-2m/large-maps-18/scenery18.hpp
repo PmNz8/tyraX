@@ -56,7 +56,7 @@ struct Anchors {
 static Anchors anchors;
 #endif
 #if H7_LOG==1 || H7_LOG==2
-static Report samples[22100];
+static Report samples[H18_LONGFORM?9400:22100];
 static U size18;
 #endif
 #if H18_PROFILE
@@ -199,8 +199,22 @@ struct Frame {
         for(auto& p:clip.p)if(x*p.x+y*p.y+z*p.z < -pad)return false;
         return true;
     }
+#if H18_MODE>=12
+    float horizontalNorm[4];
+    inline bool solid(U id,float x,float y,float z,float size)const{
+        // Support function of the full oriented mesh's enclosing cylinder.
+        // Include every LOD, the leaning trunk and the below-ground root.
+        const Shape& m=models[id];
+        for(I i=0;i<4;i++){
+            const auto& p=clip.p[i];
+            float extent=m.radius*horizontalNorm[i]+p.y*(p.y<0?m.low:m.high);
+            if(x*p.x+y*p.y+z*p.z+size*extent < -.125f)return false;
+        }
+        return true;
+    }
+#endif
     template<int K> bool object(Batch<K>& b,U id,I level,float x,float y,float z,float size,
-                                float cx,float sx,float light){
+                                float cx,float sx,float light,float skirt=0){
         auto* h=&models[id].start[2*level];I count=h[1];
 #if H18_MODE>=5
         float alpha=(s::tall(id)||s::outcrop(id))?
@@ -215,7 +229,11 @@ struct Frame {
             float across=(square(dx-u*ax)+square(dz-u*az))/square(radius+3.f);
             float above=(clip.y+ay*u-y-models[id].high*size)*.18f+.3f;
             float k=std::clamp(std::max(above,(across-.64f)*.80f),0.f,1.f);
+#if H18_MODE>=11
+            alpha=128.f*k*k*(3.f-2.f*k);
+#else
             alpha=6.f+122.f*k*k*(3.f-2.f*k);
+#endif
         }
 #endif
 #endif
@@ -244,7 +262,11 @@ struct Frame {
             const auto& p=src[i];
             float bright=p.light*light;
             if(&b.texture==&stone.texture)bright+=arg*(p.nx*sx+p.nz*cx);
-            b.emit(x+cx*p.x-sx*p.z,y+size*p.y,z+sx*p.x+cx*p.z,
+            float anchored=y+size*p.y;
+#if H18_MODE>=11
+            if(id>=26&&p.y<=models[id].low+.01f)anchored-=skirt;
+#endif
+            b.emit(x+cx*p.x-sx*p.z,anchored,z+sx*p.x+cx*p.z,
                    p.u*(1.f/32768.f),p.v*(1.f/32768.f),bright);
 #if H18_MODE>=5
             b.tint[b.used-1].w=alpha;
@@ -283,7 +305,13 @@ struct Frame {
 #endif
             I lod=d<square(187.f)?0:d<square(542.f)?1:2;
             if(!object(stone,q.id,lod,q.x-16384.f,q.y,q.z-16384.f,q.size,q.cx,q.sx,
-                       56.f+q.sun*4.85f)){++r.overflow;continue;}
+#if H18_MODE>=11
+                       56.f+(q.sun&15u)*4.85f,lod==2?float(q.sun>>8):lod==1?4.f:0.f)){
+#else
+                       56.f+q.sun*4.85f)){
+#endif
+                ++r.overflow;continue;
+            }
 #if H5_VALIDATE
             anchors.add(q.x,q.y,q.z,q.size,j,64|U(lod));
 #endif
@@ -440,6 +468,12 @@ struct Frame {
             clip.p[i].z+=adjust*sprites.wz;
         }
 #endif
+#endif
+#if H18_MODE>=12
+        for(I k=0;k<4;k++){
+            const auto& p=clip.p[k];
+            horizontalNorm[k]=std::sqrt(p.x*p.x+p.z*p.z);
+        }
 #endif
         landmarks();
 #if H18_PROFILE

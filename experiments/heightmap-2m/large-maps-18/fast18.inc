@@ -16,8 +16,7 @@
         if(count>=MaxSprites){++r.overflow;return false;}
         U fog=w<=230.f?255:U((8240.f-w)*(255.f/8010.f));
         U zf=U(depth*inv+offset)|(fog<<24);
-        qword_t* dst=packet+6+count*3;
-        ++count;
+        qword_t* dst=request(w);
         dst[0].dw[0]=0x3f80000000000000ull|(g.rgb|(U(alpha*128.f)<<24));
         dst[0].dw[1]=g.uv0;
         dst[1].dw[0]=GS_SET_XYZ(U(l),U(top),zf);
