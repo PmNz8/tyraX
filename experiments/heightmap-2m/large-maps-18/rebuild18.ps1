@@ -34,6 +34,10 @@ try {
     Invoke-Stage18Python rim18.py build
     Invoke-Stage18Python sample18.py build
     Invoke-Stage18Python receipt18.py
+    Invoke-Stage18Python habitat18.py census
+    Invoke-Stage18Python freeze18.py --initial build
+    Invoke-Stage18Python freeze18.py build
+    Invoke-Stage18Python supplement18.py
 } finally {
     Pop-Location
 }

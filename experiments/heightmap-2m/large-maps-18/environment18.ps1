@@ -4,7 +4,7 @@ param(
     [Parameter(Mandatory=$true)][string]$Models,
     [string]$Run = 'work',
     [string]$Source17,
-    [string]$Pcsx2Dir = 'F:\CD\PS2_ALT\.tyrax-tools\PCSX2'
+    [string]$Pcsx2Dir = (Join-Path (Split-Path -Parent ([IO.Path]::GetFullPath($Area))) '.tyrax-tools\PCSX2')
 )
 if (!$Source17) { $Source17 = Join-Path $PSScriptRoot '..\large-maps-17' }
 $env:H18_PARENT = (Resolve-Path -LiteralPath $Parent).Path

@@ -56,7 +56,10 @@ def names(g,l):
         yield 'full'
         yield 'group-'+g
         if g in runs.MAIN:yield 'main'
-        if g in ('world','short','dvd') and not l.startswith('nw-'):yield 'representative'
+        if g in ('world','short','dvd') and not l.startswith('nw-'):yield 'historicalRepresentatives'
+        if g in ('world','short','dvd','biomes') and not l.startswith('nw-'):yield 'representative'
+        if route(l) not in ('pressure','relocate','fault','reserve'):yield 'normal'
+        if g in ('short','dvd') and l.startswith('speed'):yield 'atSpeed'
         if g in ('biomes','load','rim'):yield 'added'
         if g in ('load','rim'):yield 'loaded'
     yield 'case-'+route(l)+'-'+l[-1]
@@ -157,7 +160,7 @@ def timing(partial=False,with_rim=True):
             u.update({'aligned_'+k:t for k,t in more.items()})
             if exact.any():
                 for n in names(g,l):
-                    if n.startswith('case-')or n in ('main','full','representative','terrain','added'):
+                    if n.startswith('case-')or n in ('main','full','representative','terrain','added','normal','atSpeed'):
                         enter(n+'-aligned','C17c',v[exact]);enter(n+'-aligned','H18',w[exact])
         pairs.append(u)
         if x is None:continue
