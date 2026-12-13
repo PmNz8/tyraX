@@ -15,8 +15,13 @@ inline bool withheld(unsigned what,float d){
 }
 #endif
 using H=std::uint16_t;
+#if H18_MODE>=13
+struct alignas(16) Vertex {
+    std::int16_t x,y,z,light;
+#else
 struct Vertex {
     float x,y,z,light;
+#endif
     H u,v;
     std::int8_t nx,nz;
     H pad;
@@ -24,7 +29,7 @@ struct Vertex {
 struct Shape {H start[6];float radius,low,high;};
 struct Tile18 {float s,t,u,v,l,b,r,h;};
 struct Peak {float x,y,z,size,cx,sx;U id,sun;};
-static_assert(sizeof(Vertex)==24&&sizeof(Shape)==24&&sizeof(Tile18)==32&&sizeof(Peak)==32);
+static_assert(sizeof(Vertex)==(H18_MODE>=13?16:24)&&sizeof(Shape)==24&&sizeof(Tile18)==32&&sizeof(Peak)==32);
 struct Report {
     U project,submit,signature,blocks,examined,meshV,cardV;
     H plants[3],lod[3],stands[3],herbs,summits,bags,overflow,clusters[3];
@@ -177,6 +182,7 @@ struct Frame {
         assert(header[0]==0x1838424c&&header[2]==34&&header[4]>=(H18_MODE>=9?52u:50u));
         auto advance=[](const B* p,U bytes){return p+((bytes+63)&~63u);};
         const U dim=header[1];
+        assert(header[5]==(H18_MODE>=13?16u:0u));
         const B* p=scenery18+64;
         leaves.create(p,p+dim*dim,"Forest18",dim,dim);
         p+=dim*dim+1024;
@@ -212,6 +218,9 @@ struct Frame {
         }
         return true;
     }
+#endif
+#if H18_MODE>=13 && H18_EXPAND
+#include "timber18.inc"
 #endif
     template<int K> bool object(Batch<K>& b,U id,I level,float x,float y,float z,float size,
                                 float cx,float sx,float light,float skirt=0){
@@ -257,16 +266,29 @@ struct Frame {
 #endif
         const auto* src=points+h[0];
         cx*=size;sx*=size;
+#if H18_MODE>=13 && H18_EXPAND
+        if(&b.texture==&leaves.texture){
+            timber(b,src,count,x,y,z,cx,size,sx,light,alpha);
+            ++r.lod[level];r.meshV+=count;
+            return true;
+        }
+#endif
         float arg=light*(1.f/127.f)/size;
         for(I i=0;i<count;i++){
             const auto& p=src[i];
+#if H18_MODE>=13
+            float px=p.x*(1.f/512),py=p.y*(1.f/512),pz=p.z*(1.f/512);
+            float bright=p.light*(1.f/8192)*light;
+#else
+            float px=p.x,py=p.y,pz=p.z;
             float bright=p.light*light;
-            if(&b.texture==&stone.texture)bright+=arg*(p.nx*sx+p.nz*cx);
-            float anchored=y+size*p.y;
-#if H18_MODE>=11
-            if(id>=26&&p.y<=models[id].low+.01f)anchored-=skirt;
 #endif
-            b.emit(x+cx*p.x-sx*p.z,anchored,z+sx*p.x+cx*p.z,
+            if(&b.texture==&stone.texture)bright+=arg*(p.nx*sx+p.nz*cx);
+            float anchored=y+size*py;
+#if H18_MODE>=11
+            if(id>=26&&py<=models[id].low+.01f)anchored-=skirt;
+#endif
+            b.emit(x+cx*px-sx*pz,anchored,z+sx*px+cx*pz,
                    p.u*(1.f/32768.f),p.v*(1.f/32768.f),bright);
 #if H18_MODE>=5
             b.tint[b.used-1].w=alpha;
@@ -372,7 +394,7 @@ struct Frame {
         if(kind<4){r.tree+=count;r.farTree=std::max(r.farTree,d);}
         else{r.rock+=count;r.farRock=std::max(r.farRock,d);}
     }
-    void herbs(const Slot& slot,const Cover18& cover,int ox,int oz){
+    void herbs(const Slot& slot,Cover18& cover,int ox,int oz){
         const float u=clip.x-ox,v=clip.z-oz;
         constexpr float range=36.f;
         if(u<-range||v<-range||u>128+range||v>128+range)return;
@@ -385,17 +407,36 @@ struct Frame {
         for(I j=bz;j<=ez;j++)for(I i=bx;i<=ex;i++){
             U kind=(cover.extra[j*16+i/2]>>((i&1)*4))&15;
             if(!kind)continue;
-            U h=s::hash(ox/4+i,oz/4+j,19);
-            float x=i*4+.5f*s::offset(h),z=j*4+.5f*s::offset(h>>5);
+            U h;
+            float x,y,z;
+#if H18_MODE>=14 && H18_CACHE
+            U& ready=cover.sites[j+2];
+            U* cell=cover.sites+64+(j*32+i)*3;
+            if(ready&(1u<<i)){
+                h=cell[0];
+                std::memcpy(&y,cell+1,4);
+                x=float(cell[2]&65535u)*(1.f/64);
+                z=float(cell[2]>>16)*(1.f/64);
+            }else
+#endif
+            {
+                h=s::hash(ox/4+i,oz/4+j,19);
+                x=i*4+.5f*s::offset(h);z=j*4+.5f*s::offset(h>>5);
+                I a=I(x*.5f),b=I(z*.5f);
+                float f=x*.5f-a,g=z*.5f-b;
+                auto p=slot.h+a+65*b;
+                y=f+g<=1?p[0]+f*(p[1]-p[0])+g*(p[65]-p[0]):
+                    p[66]+(1-f)*(p[65]-p[66])+(1-g)*(p[1]-p[66]);
+#if H18_MODE>=14 && H18_CACHE
+                ready|=1u<<i;
+                cell[0]=h;std::memcpy(cell+1,&y,4);
+                cell[2]=U(x*64.f)|(U(z*64.f)<<16);
+#endif
+            }
             float dx=x-u,dz=z-v;
             float d=dx*dx+dz*dz;
             float limit=range-((h>>16)&255)*.045f;
             if(d>limit*limit)continue;
-            I a=I(x*.5f),b=I(z*.5f);
-            float f=x*.5f-a,g=z*.5f-b;
-            auto p=slot.h+a+65*b;
-            float y=f+g<=1?p[0]+f*(p[1]-p[0])+g*(p[65]-p[0]):
-                p[66]+(1-f)*(p[65]-p[66])+(1-g)*(p[1]-p[66]);
             if(d+square(y-clip.y)>limit*limit||!visible(dx,y-clip.y,dz,3.f))continue;
             U id=((kind-1)&3)==3?U(s::Shale):s::Grass+((kind-1)&3);
             float size=s::size(h>>20)*(id==s::Shale?.46f:1.f);
@@ -503,7 +544,7 @@ struct Frame {
 #if H18_PROFILE
             U startLayer=tx::stamp();
 #endif
-            const auto& v=covers18[i];
+            auto& v=covers18[i];
             if(!l)herbs(slot,v,x,z);
 #if H18_MODE>=4
             else if(l==2)walk<true>(v,key,i,l,x,z,0,H18_EDGE_R);

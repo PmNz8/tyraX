@@ -22,7 +22,14 @@ struct alignas(64) Cover18 {
 #if H18_MODE>=10
         // No extension words for level zero. Its validated header is a
         // conservative height bound over all 65 x 65 full-detail samples.
-        else std::memcpy(sites,src,8);
+        else{
+            std::memcpy(sites,src,8);
+#if H18_MODE>=14 && H18_CACHE
+            // Only 128 bytes of ready bits need invalidation. In a level
+            // zero slot the rest can store exact, lazily expanded roots.
+            std::memset(sites+2,0,32*4);
+#endif
+        }
 #endif
     }
 };

@@ -61,6 +61,7 @@ def footing_data(build):
         for lod in range(3):
             start,count=rec[2*lod:2*lod+2]
             points=np.ndarray((count,3),'<f4',buffer=b,offset=vertex+start*24,strides=(24,4))
+            if build['settings18']['MODE']>=13:points=np.rint(points*512)/512
             feet[m,lod]=np.unique(points[points[:,1]<=rec[-2]+.01],axis=0).astype(float)
             assert len(feet[m,lod])>=3
     return feet,doc(out/'peaks.json').get('skirts',[])

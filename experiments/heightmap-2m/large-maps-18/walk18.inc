@@ -52,7 +52,11 @@
                 float b=dst*q.change.upperSq;
 #if H18_MODE>=10
                 if(l==6){
+#if H18_MODE>=14 && H18_VEIL
+                    weight=std::min(weight,1.35f*(1.f-b));
+#else
                     weight=std::min(weight,4.2f*(1.f-b));
+#endif
                     if(((q.word>>21)&7)>=4)weight=std::min(weight,2.4f*(1.f-dst/square(H18_ROCK_R)));
                 }else
 #endif

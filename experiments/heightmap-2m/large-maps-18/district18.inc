@@ -80,6 +80,12 @@ struct Directory {
                 }else if(count>1){
                     out.width*=patch*(l==4?1.04f:l==5?.92f:.82f);
                     out.size*=l==4?1.10f:1.02f;
+#if H18_MODE>=14 && H18_VEIL
+                    if(l==6){
+                        out.width*=.89f;
+                        out.size*=1.24f;
+                    }
+#endif
                 }
 #endif
             }
@@ -101,6 +107,15 @@ struct Directory {
                 square((id>=s::Granite&&id<=s::Crag?75.f:52.f)+.12f*((h>>16)&255u)):1e10f;
             out.change.lowerSq=individual?0:square(reach(out.x,out.z,l,side));
             out.change.upperSq=l==6?square(H18_FAR_R):square(reach(out.x,out.z,individual?4:l+1,individual?32:2*side));
+#if H18_MODE>=14 && H18_VEIL
+            if(l==6){
+                // Small islands dissolve sooner. Keep the densest stands
+                // nearly to the horizon with a soft atmospheric falloff.
+                float density=std::min(1.f,float(count)*(1.f/60));
+                float row=.77f+.21f*density+.00028f*((h>>8)&255);
+                out.change.upperSq=square(float(H18_FAR_R)*row);
+            }
+#endif
 #if H18_MODE>=8
             if(!individual)out.change.lowerSq=1.f/out.change.lowerSq;
             out.change.upperSq=1.f/out.change.upperSq;
