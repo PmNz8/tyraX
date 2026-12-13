@@ -14,7 +14,7 @@ $models18 = Join-Path $root18 'models'
 $env:PYTHONUTF8 = '1'
 $env:PYTHONOPTIMIZE = ''
 $env:PYTHONPATH = ''
-$env:H18_REVISION = '17bf35d8468b2dfed7b14dac86ae5a34ba5036aa'
+$env:H18_REVISION = 'f7cbfd464c3d0464c69e33ace7573cc3e9a97b8a'
 function Invoke-Stage18Python {
     $ErrorActionPreference = 'Continue'
     & py -3.14 -S -B -u @args 2>&1 | ForEach-Object { Write-Output $_.ToString() }

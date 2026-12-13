@@ -2,7 +2,7 @@
 from paths18 import *
 import release18 as rel
 
-SOURCE='17bf35d8468b2dfed7b14dac86ae5a34ba5036aa'
+SOURCE='f7cbfd464c3d0464c69e33ace7573cc3e9a97b8a'
 REFERENCE=HERE/'results/products18.json'
 
 def media():
