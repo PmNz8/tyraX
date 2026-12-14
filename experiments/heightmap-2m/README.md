@@ -1,5 +1,7 @@
 # Resident heightfield experiment
 
+[Stage 22 · Merlin PLAY-Q](large-maps-22/README.md) packs the Cirrus height stream as UINT16 and runs every-step morphing in INT32. The 51-slot build saves 332,672 B of EE memory. See the [timings, quality checks and cache decision](large-maps-22/RESULTS.md).
+
 [Stage 21 · Cirrus PLAY-Q](large-maps-21/README.md) raises the flight ceiling to 256 m and spreads the existing gulls and ravens across a wider height range. See the [altitude decision](large-maps-21/RESULTS.md).
 
 [Stage 20 · Kestrel PLAY-Q](large-maps-20/README.md) adds wing-driven acceleration, gliding, banked turns and independent look to Talon. See the [flight and camera results](large-maps-20/RESULTS.md).
