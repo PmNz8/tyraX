@@ -1,5 +1,7 @@
 # Resident heightfield experiment
 
+[Stage 23 · Lark PLAY-Q](large-maps-23/README.md) adds a resident SPU2 mix for flight, hunting and life on the ground. [Listen to a DVD flight](large-maps-23/results/lark-flight.mp3) or see the [timings and memory use](large-maps-23/RESULTS.md).
+
 [Stage 22 · Merlin PLAY-Q](large-maps-22/README.md) packs the Cirrus height stream as UINT16 and runs every-step morphing in INT32. The 51-slot build saves 332,672 B of EE memory. See the [timings, quality checks and cache decision](large-maps-22/RESULTS.md).
 
 [Stage 21 · Cirrus PLAY-Q](large-maps-21/README.md) raises the flight ceiling to 256 m and spreads the existing gulls and ravens across a wider height range. See the [altitude decision](large-maps-21/RESULTS.md).
