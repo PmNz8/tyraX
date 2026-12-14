@@ -1,5 +1,7 @@
 # Resident heightfield experiment
 
+[Stage 20 · Kestrel PLAY-Q](large-maps-20/README.md) adds wing-driven acceleration, gliding, banked turns and independent look to Talon. See the [flight and camera results](large-maps-20/RESULTS.md).
+
 [Stage 19 · Talon PLAY-Q](large-maps-19/README.md) adds wildlife, close-range hunting and flight energy to the Rush optical game. See the [measurements and remaining limits](large-maps-19/RESULTS.md).
 
 The [third large-map study](large-maps-3/README.md) qualifies full and alternate-frame morphing, pitch-sensitive selection, collision and two-bank safety on PC. See the [decision in Polish](large-maps-3/RAPORT_PL.md), [event-level comparison](large-maps-3/results/EVENTS.md) and [replay guide](large-maps-3/RESUME.md). The full-rate trial is retained as a partial improvement.
