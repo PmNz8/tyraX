@@ -16,10 +16,10 @@ inline float approach(float x,float target,float step){return x+std::clamp(targe
 inline float lag(float x,float target,float dt,float time){
     return lerp(x,target,dt/(time+dt));
 }
-inline float axis(int raw){
+inline float axis(int raw,bool linear=false){
     int d=raw-128;
     float t=unit((float(std::abs(d))-22.f)/(d>=0?105.f:106.f));
-    return (d<0?-1.f:1.f)*t*(.68f+.32f*t);
+    return (d<0?-1.f:1.f)*t*(linear?1.f:.68f+.32f*t);
 }
 struct Stick {
     float roll=0,pull=0,look=0,tilt=0,trim=0;
@@ -36,7 +36,7 @@ struct Ride {
     float speed=0,rise=0,bank=0,nose=0,track=0,course=0,heading=0;
     float wheel=0,braking=0,motor=0,pulse=0,phase=.06f,airMix=1,cruise=0,flap=1;
     float liftoff=0,clock=0,rate=.135f,stepS=0,side=0,terrain=0,relief=0;
-    float orbit=0,tilt=0,pan=0,tiltRate=0,release=0,trail=0,viewPitch=18;
+    float orbit=0,tilt=0,pan=0,tiltRate=0,trail=0,viewPitch=18;
     float fov=60,boom=9.6f,bob=0,height=10,lensSpeed=0;
     double tangent=.5773502691896258;
     Mode mode=Hover;
@@ -46,17 +46,20 @@ struct Ride {
         airMix=mode==Walk?0.f:1.f;cruise=range(initial,2,10);flap=1.f-cruise;
     }
     void look(const Stick& u,float dt,float height){
-        // Integrate deflection so the player can hold a side or rear view.
-        // On release the arm returns along the same arc, with a speed cap.
-        bool input=u.look!=0||u.tilt!=0;
-        release=input?.16f:std::max(0.f,release-dt);
-        float rateX=input?u.look*132.f:release?0.f:std::clamp(-orbit*5.7f,-174.f,174.f);
-        float rateY=input?u.tilt*88.f:release?0.f:std::clamp(-tilt*6,-105.f,105.f);
-        pan=lag(pan,rateX,dt,.065f);tiltRate=lag(tiltRate,rateY,dt,.065f);
-        orbit=std::clamp(orbit+pan*dt,-178.f,178.f);
-        tilt=std::clamp(tilt+tiltRate*dt,-36.f,49.f);
-        if(!release&&std::abs(orbit)<.06f&&std::abs(pan)<.5f)orbit=pan=0;
-        if(!release&&std::abs(tilt)<.06f&&std::abs(tiltRate)<.5f)tilt=tiltRate=0;
+        // Stick displacement selects a fixed offset from the chase view.
+        // Bound travel on large changes and stop exactly at the target.
+        auto follow=[dt](float& angle,float& velocity,float target,float limit){
+            float delta=target-angle;
+            float rate=std::clamp(delta*7.5f,-limit,limit);
+            velocity=lag(velocity,rate,dt,.04f);
+            float step=velocity*dt;
+            if(delta==0 || (delta*step>=0 && std::abs(step)>=std::abs(delta)) ||
+               (std::abs(delta)<.03f && std::abs(velocity)<.4f)){
+                angle=target;velocity=0;
+            }else if(delta*step>0)angle+=step;
+        };
+        follow(orbit,pan,178.f*u.look,174.f);
+        follow(tilt,tiltRate,u.tilt*(u.tilt<0?36.f:49.f),105.f);
         // A little horizontal lag conveys the turn without banking the horizon.
         trail=lag(trail,-.105f*wheel,dt,.13f);
         float high=range(height,5,14);

@@ -1,5 +1,11 @@
 # Kestrel PLAY-Q · flight results
 
+## Position-based look follow-up
+
+The [stick test](results/camera.csv) held 10% horizontal input for 300 steps. The camera settled at 17.8° and stayed there. Half travel reached ±89°. Releasing one axis left the other active. A controller run on the updated DVD reached 178° and returned to zero, with both catches and no late or lost periods across 1,314 reported updates. The host test swept all 256 axis values. The original measurements below describe the earlier rate-based look build at `b2498a48`.
+
+## Original campaign
+
 **Keep the 34 m/s dive demand and the 60–64° lens for playtesting.** The 25 full-scene tours met the presentation target. One new high-speed descent missed one period. The narrowest full-tour margin was 0.419 ms. All figures come from PCSX2 2.8.2 with nominal EE timing, normal DVD latency and 448 × 448 rendering. Physical PS2 timing and player preference remain open.
 
 ## Motion and camera

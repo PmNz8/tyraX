@@ -29,7 +29,7 @@ def overlay(src,trace,previous):
             bite19=click.Cross;
             u.roll=std::clamp(axis(l.h)+!!b.DpadRight-!!b.DpadLeft,-1.f,1.f);
             u.pull=std::clamp(axis(l.v)+!!b.DpadDown-!!b.DpadUp,-1.f,1.f);
-            u.look=axis(r.h);u.tilt=axis(r.v);
+            u.look=axis(r.h,true);u.tilt=axis(r.v,true);
             u.toggle=click.Triangle;u.brake=b.L2;
             u.power=b.R2||b.Square;u.trim=!!b.R1-!!b.L1;
         }

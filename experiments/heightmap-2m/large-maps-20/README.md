@@ -11,12 +11,14 @@ Start in a hover. Hold R2 straight ahead for about five seconds. Watch the lower
 | Input | In flight | On the ground |
 | --- | --- | --- |
 | Left stick or D-pad | Left/right banks, forward dives, back climbs | Turn, walk forward/back at up to 4 m/s |
-| Right stick | Independent look with a smooth return | Same |
+| Right stick | Stick position sets the view angle on both axes | Same |
 | R2 or Square | Hold for wing power, release for coasting | Hold through takeoff for a running start |
 | L2 | Brake to hover | Hold to sidestep |
 | R1 / L1 | Add climb or descent input | — |
 | Triangle | Start or cancel the landing approach | Take off |
 | Cross | Try to catch the marked animal | Same |
+
+The camera eases toward the selected angle and holds it for as long as the stick stays there. After the dead zone, half travel looks 89° to the side and full travel looks 178° back. Vertical travel offsets the chase pitch by up to 36° up or 49° down, subject to camera limits and terrain clearance. Releasing either axis recentres just that axis.
 
 The right meter shows horizontal speed, vertical input response and height above the ground. Normal flight stays between 5 and 96 m, with an automatic pullout near the ground. The landing sequence can go lower. The left meter starts at 72/100. Sustained level power averages about 0.44 units/s, clean gliding 0.042 and hovering 0.14. A climb costs an additional 0.019 per commanded metre. Exhaustion bleeds speed toward 11 m/s and limits climb demand to 5 m/s. Hunting, landing and takeoff remain available. Ground recovery adds 2.6/s up to 22 and removes exhaustion at 10. The four species retain Talon's rewards and reach.
 
