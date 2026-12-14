@@ -7,7 +7,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 PARENT = "4cf509f1501c04d6c4a33aebad711a0cf770dd7f"
-NAME = "TyraX_H2_23_Lark_PLAY-Q"
+NAME = "TyraX_H2_23a_Lark_PLAY-Q"
 DISC = "TyraX_H2_22_Merlin_PLAY-Q.iso"
 SECTOR = 2048
 LEAD = 262
@@ -30,6 +30,22 @@ def sources(args, src, patch):
                 air=le(p+2);airBytes=le(p+10);
             }
             if(p[32]==11&&!std::memcmp(p+33,"PAGES.BIN;1",11)){'''))
+    # The EE compiler otherwise outlines these lookups in the per-grid loops.
+    edit("picker.hpp", ("inline U bank(U k){", "__attribute__((always_inline)) inline U bank(U k){"))
+    edit("residency.hpp",
+         ("I find(U k)const{return resident.get(k,ready)-1;}",
+          "__attribute__((always_inline)) I find(U k)const{return resident.get(k,ready)-1;}"),
+         ("    void plan(Planner& p,U frame,double x,double z,double vx,double vz){\n"
+          "        count=0;demand.clear();request(foot(x,z));\n"
+          "        if(vx||vz)request(foot(x+.4*vx,z+.4*vz));",
+          (HERE / "cross23a.inc").read_text(encoding="utf-8").rstrip()))
+    edit("h5.cpp", ("media.plan(p,k,a.x,a.z,a.vx,a.vz);", "media.plan(p,k,a.x,a.z,a.vx,a.vz,dt);"))
+    if not args.old_look:
+        flight = (src / "flight20.hpp").read_text(encoding="utf-8")
+        begin = flight.index("        // Stick displacement")
+        end = flight.index("        // A little horizontal lag", begin)
+        edit("flight20.hpp", ("float orbit=0,tilt=0,", "float lookHold=0,orbit=0,tilt=0,"),
+             (flight[begin:end], (HERE / "look23a.inc").read_text(encoding="utf-8")))
     if not args.trace:
         edit("h5.cpp", ('            post17::report(k,', '''            sound23::report(k,staging);
             post17::report(k,'''))
@@ -131,6 +147,7 @@ if __name__ == "__main__":
     p.add_argument("--bank", type=Path, default=HERE / "bank")
     p.add_argument("--dvd", action="store_true")
     p.add_argument("--trace", action="store_true")
+    p.add_argument("--old-look", action="store_true", help="Isolate the page fix in diagnostics")
     p.add_argument("--blocking", action="store_true", help="Compare synchronous dispatch")
     args = p.parse_args()
     if args.dvd and args.trace:

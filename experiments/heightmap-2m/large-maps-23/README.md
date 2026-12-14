@@ -1,5 +1,7 @@
 # H2 stage 23 · Lark PLAY-Q
 
+**[23a update](23a.md)** fixes a missed page at diagonal crossings. The build below now produces `TyraX_H2_23a_Lark_PLAY-Q.iso`. Right-stick travel maps to ±135° horizontally. Look movement runs at one third speed and holds the last offset for two seconds after release. The original measurements and listening sample below describe [23 before the patch](https://github.com/PmNz8/tyraX/commit/406e22100b675b6bad500bebed718bf8aed7c54d).
+
 Lark adds stereo flight, animal and landscape sounds to [Merlin](../large-maps-22/README.md) at [PR #30 head](https://github.com/PmNz8/tyraX/commit/4cf509f1501c04d6c4a33aebad711a0cf770dd7f). It loads the whole sound bank before flight. The DVD drive is then available exclusively to the world.
 
 **[Listen to the flight](results/lark-flight.mp3)** · [Measurements](RESULTS.md) · [Sound sources and authoring](AUDIO.md) · [Controls](../large-maps-20/README.md#first-flight)
@@ -35,7 +37,7 @@ From this directory, choose a short new `$work` path.
 py -3.14 -X utf8 -B build23.py $project $work --dvd
 ```
 
-[build23.py](build23.py) expands the earlier source layers, reads the packed root and payload from Merlin, compiles the new game and inserts `bank/AIR.BIN` just before the original page stream. The ISO and ELF appear together in `$work`. Boot `TyraX_H2_23_Lark_PLAY-Q.iso` directly. Rebuilding needs neither the previous FP32 disc nor a sound design environment.
+[build23.py](build23.py) expands the earlier source layers, reads the packed root and payload from Merlin, compiles the new game and inserts `bank/AIR.BIN` just before the original page stream. The ISO and ELF appear together in `$work`. Boot `TyraX_H2_23a_Lark_PLAY-Q.iso` directly. Rebuilding needs neither the previous FP32 disc nor a sound design environment.
 
 ## Optional probes
 
