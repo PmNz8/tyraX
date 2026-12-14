@@ -1,5 +1,7 @@
 # Resident heightfield experiment
 
+[Stage 21 · Cirrus PLAY-Q](large-maps-21/README.md) raises the flight ceiling to 256 m and spreads the existing gulls and ravens across a wider height range. See the [altitude decision](large-maps-21/RESULTS.md).
+
 [Stage 20 · Kestrel PLAY-Q](large-maps-20/README.md) adds wing-driven acceleration, gliding, banked turns and independent look to Talon. See the [flight and camera results](large-maps-20/RESULTS.md).
 
 [Stage 19 · Talon PLAY-Q](large-maps-19/README.md) adds wildlife, close-range hunting and flight energy to the Rush optical game. See the [measurements and remaining limits](large-maps-19/RESULTS.md).
