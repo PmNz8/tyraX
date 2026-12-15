@@ -1,0 +1,30 @@
+{
+  "EmuCore": {
+    "HostFs": "true",
+    "EnablePINE": "false",
+    "EnableFastBoot": "true"
+  },
+  "EmuCore/GS": {
+    "Renderer": "13",
+    "upscale_multiplier": "1",
+    "VsyncEnable": "false",
+    "UseVSyncForTiming": "false"
+  },
+  "EmuCore/Speedhacks": {
+    "EECycleRate": "0",
+    "EECycleSkip": "0",
+    "fastCDVD": "false",
+    "vuThread": "true",
+    "vu1Instant": "true"
+  },
+  "EmuCore/CPU/Recompiler": {
+    "EnableEE": "true",
+    "EnableVU1": "true",
+    "EnableVU0": "true"
+  },
+  "SPU2/Output": {
+    "Backend": "Null",
+    "OutputMuted": "false",
+    "StandardVolume": "100"
+  }
+}

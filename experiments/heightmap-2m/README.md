@@ -1,5 +1,7 @@
 # Resident heightfield experiment
 
+[Stage 23b · Oxide-VCL in Lark PLAY-Q](large-maps-23b/README.md) adds an optional mixed VU1 build. The [full-scene comparison](large-maps-23b/RESULTS.md) keeps the original programs as the default.
+
 [Stage 23a · Lark PLAY-Q](large-maps-23/23a.md) fixes a missed page near terrain corners and gives the right stick a slower ±135° sweep with a two-second hold.
 
 [Stage 23 · Lark PLAY-Q](large-maps-23/README.md) adds a resident SPU2 mix for flight, hunting and life on the ground. [Listen to a DVD flight](large-maps-23/results/lark-flight.mp3) or see the [timings and memory use](large-maps-23/RESULTS.md).
